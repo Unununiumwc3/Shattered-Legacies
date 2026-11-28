@@ -15,6 +15,7 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1851419187, 6, Support); // nZj3 Harpy Storm-hag
       yield return new(1851419192, 12, Support); // nZj8 Harpy Scavenger
       yield return new(1851419193, 200, Support); // nZj9 Harpy Spiritweaver
+      yield return new(1851419235, 200, Support); // nZjc Harpy Egg
       yield return new(1851419188, 200, Barracks); // nZj4 Harpy Nest
       yield return new(1851419189, 1, Altar); // nZj5 Harpy Roost
       yield return new(1331325494, 1, Support); // OZj6 Serena Bloodfeather

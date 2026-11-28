@@ -126,6 +126,7 @@ ShatteredLegacies/
 | `MacroTools/Factions/Faction.cs` | `SetPlayerColor` (a successor keeps the player's colour, scoreboard included) | 0.53 |
 | `Objectives/TurnBased/ObjectiveExpire.cs` | `ExpirationOffset`: deadlines of a faction that arrives mid-game count from its arrival | 0.53 |
 | `Objectives/UnitBased/ObjectiveHostilesInAreaAreDead.cs` | only living creeps count (a WL bug: corpses could never die again) -- could go upstream | 0.53 |
+| `Objectives/ControlPointBased/ObjectiveControlPoint.cs` | only living creeps count when a mid-game faction adds a CP quest (corpses of already-dead creeps could never die again) | 0.89 |
 | `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | registers the fork's factions' object limits (`ShatteredLegacies/FactionObjectLimits/`) | 0.54, 0.58 (Kezan Enterprise) |
 | `MacroTools/UserInterface/FactionMultiboard.cs` | `ExtraLines` / `RefreshExtraLines`: extra lines under the teams (the fork's end goals, `Rules/ScoreboardLines`) | 0.59 |
 | `MacroTools/Utils/RefundSystem.cs` | summoned units have no items to drop (a WL bug) -- could go upstream | 0.57 |

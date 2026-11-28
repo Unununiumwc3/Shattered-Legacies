@@ -154,7 +154,7 @@ HARPY_HEROES = [
     ("OZj7", "Ofar", "Storm Witch of the Bloodfury", "Sister Hatelash", "ANfl,ANsi,AUsl,ANto",
      "units\\creeps\\HarpyWitch\\HarpyWitch", "BTNHarpyWitch.blp", "INT", "Support",
      "The winds of Stonetalon answer her shriek. Forked Lightning, Silence, Sleep; ultimate Tornado.",
-     1.0, []),
+     1.85, []),
     ("OZja", "Ofar", "Matriarch of the Dry Hills", "Sister Rathtalon", "AEfk,AEar,ANba,ANst",
      "units\\creeps\\Harpy\\Harpy", "BTNHarpy.blp", "AGI", "Support",
      "Huntress of the Barrens' dry hills, rallying the flocks to strike from above. Fan of Knives, Trueshot Aura, "
@@ -179,9 +179,16 @@ def write_upgrade(oid, base, mods):
 
 
 def harpies():
+    harpy_extra = {
+        "nZj0": [s("uabi", "A03T,ACev"), n("umpm", 150), n("umpi", 150), {"Id": "umpr", "Type": 2, "Value": 1.5},
+                 s("utub", "Light flying ranged scout that hurls pin-feathers. Has Evasion and can cast Wind Walk "
+                           "to turn invisible and move faster.")],
+        "nZj1": [s("uabi", "A05H,A0EH"), s("udaa", "A0EH"),
+                 s("utub", "Swift flying ranged raider that hurls poisoned pin-feathers. Has Slow Poison and Frenzy.")],
+    }
     for oid, base, name, _, gold, food, bt in HARPY_UNITS:
         write(oid, base, merged(base, [s("unam", name), s("unsf", "(Harpies)"), n("ugol", gold), n("ulum", 0),
-                                       n("ufoo", food), n("ubld", bt)]))
+                                       n("ufoo", food), n("ubld", bt)] + harpy_extra.get(oid, [])))
     # Unselectable autonomous flying scavenger for the Broodmother (Locust + Invulnerable, like Kezan trade ships)
     write("nZj8", "nhar", merged("nhar", [
         s("unam", "Harpy Scavenger"), s("unsf", "(Harpies)"), s("uabi", "Aloc,Avul"), s("umvt", "fly"),
@@ -189,16 +196,28 @@ def harpies():
         s("umdl", "units\\creeps\\Harpy\\Harpy"), r("usca", 0.55), s("uico", BTN + "BTNHarpy.blp"),
         n("uaen", 0), n("ufoo", 0), n("ugol", 0), n("ulum", 0), n("upoi", 0),
         s("utub", "An autonomous harpy scavenger that collects corpses from nearby battles to feed the Broodmother.")]))
-    # Permanent ethereal caster harpy asset (Aetl hidden passive + Ethereal armor + magic attack)
+    # Spectral caster harpy (aesthetic ethereal look via tint + runtime vertex alpha; attacks normally with magic)
     write("nZj9", "nhrw", merged("nhrw", [
-        s("unam", "Harpy Spiritweaver"), s("unsf", "(Harpies)"), s("uabi", "Aetl,ACcy,ACr2"),
+        s("unam", "Harpy Spiritweaver"), s("unsf", "(Harpies)"), s("uabi", "ACcy,ACr2"),
         s("uarm", "Ethereal"), s("ua1t", "magic"), s("ua1g", "air,ground,structure,debris,ward"),
         n("ua1b", 26), n("uhpm", 420), n("umpm", 400), n("umpi", 200),
         s("umdl", "units\\creeps\\HarpyWitch\\HarpyWitch"), r("usca", 1.25),
+        n("uclr", 145), n("uclg", 205), n("uclb", 255),
         s("uico", BTN + "BTNEtherealFormOn.blp"),
         n("ugol", 220), n("ulum", 0), n("ufoo", 2), n("ubld", 28),
-        s("utub", "Permanently ethereal harpy caster immune to physical attacks. Deals magic damage and casts Cyclone "
+        s("utub", "Spectral harpy caster shrouded in ethereal mist. Deals magic damage and casts Cyclone "
                   "and Rejuvenation.")]))
+    # Vulnerable harpy egg laid by the Broodmother (auto-hatches after 15s unless destroyed)
+    write("nZjc", "nchg", [
+        s("unam", "Harpy Egg"), s("unsf", "(Harpies)"), s("uabi", ""), s("upgr", ""),
+        s("umdl", "Doodads\\Dungeon\\Terrain\\EggSack\\EggSack1.mdl"),
+        s("uico", BTN + "BTNHatchingEgg.blp"), r("usca", 0.9), r("ussc", 1.0),
+        {"Id": "ucol", "Type": 2, "Value": 16}, n("uhpm", 300), n("udef", 10), s("udty", "large"),
+        {"Id": "uhpr", "Type": 2, "Value": 0.0}, n("umpm", 15), n("umpi", 0),
+        {"Id": "umpr", "Type": 2, "Value": 0.0}, n("umvs", 0), n("uaen", 0), s("utyp", "ward"),
+        n("udea", 0), n("ufoo", 2), n("ugol", 0), n("ulum", 0), n("upoi", 0),
+        s("usnd", ""), s("utub", "A harpy egg laid by the Broodmother. Auto-hatches into a harpy after 15 seconds "
+                                 "unless destroyed.")])
     for oid, base, title, proper, skills, model, icon, attr, _, story, scale, extra in HARPY_HEROES:
         hero(oid, base, title, proper, skills, model, icon, attr, "(Harpies)", story,
              [s("umvt", "fly"), {"Id": "umvh", "Type": 2, "Value": 240}] + extra, scale=scale)
@@ -219,13 +238,14 @@ def harpies():
                                           s("utub", "The matriarchs' roost. Trains Storm-hags and the harpy heroes, "
                                                     "revives them; provides food.")]))
     limits = [(u[0], 200 if u[0] != "nZj3" else 6, u[3], u[2]) for u in HARPY_UNITS]
-    limits += [("nZj8", 12, "Support", "Harpy Scavenger"), ("nZj9", 200, "Support", "Harpy Spiritweaver")]
+    limits += [("nZj8", 12, "Support", "Harpy Scavenger"), ("nZj9", 200, "Support", "Harpy Spiritweaver"),
+               ("nZjc", 200, "Support", "Harpy Egg")]
     limits += [("nZj4", 200, "Barracks", "Harpy Nest"), ("nZj5", 1, "Altar", "Harpy Roost")]
     limits += [(h[0], 1, h[8], h[3]) for h in HARPY_HEROES]
     limits += [("R09X", 200, None, "Flight"), ("RZj0", 1, None, "Quest Completed: Matriarch of the Dry Hills"),
                ("RZj1", 1, None, "Quest Completed: The Relics of Teldrassil")]
     consts = list(zip(["Scout", "Rogue", "Windwitch", "StormHag"], [u[0] for u in HARPY_UNITS]))
-    consts += [("Scavenger", "nZj8"), ("Spiritweaver", "nZj9")]
+    consts += [("Scavenger", "nZj8"), ("Spiritweaver", "nZj9"), ("Egg", "nZjc")]
     consts += [("Nest", "nZj4"), ("Roost", "nZj5"), ("Serena", "OZj6"), ("Hatelash", "OZj7"),
                ("Rathtalon", "OZja"), ("Shelda", "OZjb"), ("QuestRathtalon", "RZj0"), ("QuestShelda", "RZj1")]
     return "Harpy", limits, consts

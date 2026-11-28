@@ -88,8 +88,10 @@ O04H	main	used	hero	Champion of the Twilight's Hammer	(Creep)	Orkn	orc	war3mapIm
 O04N	main	used	hero	Trade Prince of the Bilgewater Cartel	(Creep)	Orkn	orc	war3mapImported\Hero_GoblinPrince.mdl	main	ReplaceableTextures\CommandButtons\BTNGoblinPrince.blp	-	o03O	-	-	-	-	A00C,A0GK,A0JB,A0M2,A0OB,AInv,Aamk	R09Z
 O06L	main	used	hero	Warlord of the Warsong Clan	(Orcish Horde)	Obla	orc	war3mapImported\GarroshHellscream.mdl	main	ReplaceableTextures\CommandButtons\BTNGarrosh Hellscream.blp	Orcish Horde,Warsong	o020,oalt	-	-	-	-	A0TF,A0TW,A0TY,A0VU,A0VX,AInv,Aamk	R062
 O06M	main	used	hero	Ascendant Councillor of Flame	(Creep)	Orkn	orc	war3mapImported\EliteTwilighAscendant2.mdl	main	ReplaceableTextures\CommandButtons\BTNChaosBerserk.blp	-	o03C	-	-	-	-	A02G,A0DV,A0GK,AInv,AOr2,AOww,Aamk	-
-OZj6	main	used	hero	Matriarch of the Bloodfeathers	(Harpies)	Obla	orc	units\creeps\HarpyQueen\HarpyQueen	stock	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	-	nZj5	-	-	-	-	AEev,AEsh,AInv,AOcr,AOww,Aamk	-
+OZj6	main	used	hero	Matriarch of the Bloodfeathers	(Harpies)	Obla	orc	units\creeps\HarpyQueen\HarpyQueen	stock	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	-	nZj5	-	-	-	-	AEev,AEsh,AInv,AOcr,AUls,Aamk	-
 OZj7	main	used	hero	Storm Witch of the Bloodfury	(Harpies)	Ofar	orc	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNHarpyWitch.blp	-	nZj5	-	-	-	-	AInv,ANfl,ANsi,ANto,AUsl,Aamk	-
+OZja	main	used	hero	Matriarch of the Dry Hills	(Harpies)	Ofar	orc	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	nZj5	-	-	-	-	AEar,AEfk,AInv,ANba,ANst,Aamk	RZj0
+OZjb	main	used	hero	Matriarch of Teldrassil	(Harpies)	Ofar	orc	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNHarpyWitch.blp	-	nZj5	-	-	-	-	AEsf,AHab,AInv,ANht,AOcl,Aamk	RZj1
 OZki	main	used	hero	Trade Prince of the Bilgewater Cartel	(Goblin)	Orkn	orc	war3mapImported\Goblin prince.mdl	main	ReplaceableTextures\CommandButtons\BTNGoblinPrince.blp	-	oZk3	-	-	-	-	A0GK,A0M2,A0OB,AInv,AZkd,AZke,Aamk	-
 OZl0	main	used	hero	Khan of the Kolkar	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AInv,AOae,AOre,AOsh,AOws,Aamk	-
 OZl1	main	used	hero	Khan of the Galak	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AEar,AEev,AInv,ANba,ANst,Aamk	-
@@ -1134,12 +1136,15 @@ nZi0	main	used	building	Dark Iron Arms Vault	(Dark Iron)	nmrk	human	war3mapImpor
 nZi1	main	used	unit	Dark Iron Dreadnaught	(Dark Iron)	nbal	human	war3mapImported\DwarfDreadNaughtRocket.mdl	main	ReplaceableTextures\CommandButtons\BTNDreadnaughtDwarf.blp	-	hZi9	-	-	-	-	-	-
 nZi2	main	used	unit	Dark Iron War Golem	(Dark Iron)	nwrg	human	war3mapImported\Unit_DwarfGolem.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfGolem.blp	-	hZi9	-	-	-	-	A0CC,ACrk	-
 nZiy	main	used	building	Shadowforge Black Market	-	ngme	other	war3mapImported\DwarvenTurret.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	IZi0,IZi1,IZi2,IZz0,IZz1,IZz2,IZz3	Aneu,Apit,Avul	-
-nZj0	main	used	unit	Harpy Scout	(Harpies)	nhar	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	nZj4	-	-	-	-	-	-
-nZj1	main	used	unit	Harpy Rogue	(Harpies)	nhrr	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	nZj4	-	-	-	-	-	-
+nZj0	main	used	unit	Harpy Scout	(Harpies)	nhar	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	nZj4	-	-	-	-	A03T,ACev	-
+nZj1	main	used	unit	Harpy Rogue	(Harpies)	nhrr	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	nZj4	-	-	-	-	A05H,A0EH	-
 nZj2	main	used	unit	Harpy Windwitch	(Harpies)	nhrw	creeps	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNHarpyWitch.blp	-	nZj4	-	-	-	-	ACff	-
 nZj3	main	used	unit	Harpy Storm-hag	(Harpies)	nhrh	creeps	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNHarpyWitch.blp	-	nZj5	-	-	-	-	ACcs,ACsl	-
-nZj4	main	used	building	Harpy Nest	(Harpies)	nhns	other	buildings\other\HarpyNest\HarpyNest	stock	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	-	-	nZj0,nZj1,nZj2	-	-	-	-	-
-nZj5	main	used	building	Harpy Roost	(Harpies)	nhns	other	buildings\other\HarpyNest\HarpyNest	stock	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	-	-	OZj6,OZj7,nZj3	-	-	-	-	-
+nZj4	main	used	building	Harpy Nest	(Harpies)	nhns	other	buildings\other\HarpyNest\HarpyNest	stock	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	-	-	nZj0,nZj1,nZj2,nZj9	-	R09X	-	-	-
+nZj5	main	used	building	Harpy Roost	(Harpies)	nhns	other	buildings\other\HarpyNest\HarpyNest	stock	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	-	-	OZj6,OZj7,OZja,OZjb,nZj3	-	-	-	-	-
+nZj8	main	used	unit	Harpy Scavenger	(Harpies)	nhar	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	-	-	-	-	-	Aloc,Avul	-
+nZj9	main	used	unit	Harpy Spiritweaver	(Harpies)	nhrw	creeps	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	-	nZj4	-	-	-	-	ACcy,ACr2	-
+nZjc	main	used	unit	Harpy Egg	(Harpies)	nchg	orc	Doodads\Dungeon\Terrain\EggSack\EggSack1.mdl	stock	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	-	-
 nZk0	main	used	unit	Ogre Mercenary	(goblin)	nogo	orc	units\creeps\Ogre\Ogre.mdl	stock	ReplaceableTextures\CommandButtons\BTNOgre.blp	-	oZk4	-	-	-	-	ACbh,Aion	-
 nZk1	main	used	unit	Shredder	(goblin)	ngir	orc	units\creeps\IronGolem\IronGolem	stock	ReplaceableTextures\CommandButtons\BTNJunkGolem.blp	-	oZk7	-	-	-	-	A0OA,A0YG,A0YK,AZg5,AZk3,AZka,AZkz,Arlm	-
 nZk2	main	used	unit	Oil Rig	(Warsong)	nzep	orc	war3mapImported\DUMMY.mdl	missing	ReplaceableTextures\CommandButtons\BTNOilStation.blp	-	hZk1	-	-	-	-	Aloc,Avul	-
@@ -1154,7 +1159,7 @@ nZp4	main	used	unit	Defias Enforcer	(Defias)	nenf	creeps	units\creeps\Bandit\Ban
 nZq0	main	used	unit	Xavius	(Lord of the Satyrs)	nsth	creeps	war3mapImported\SatyrHeadhunter.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp	-	-	-	-	-	-	ACcr,ACrk,ACsl,AInv	-
 nZq1	main	used	unit	Peroth'arn	(Satyr lord)	nsth	creeps	units\creeps\satyrhellcaller\satyrhellcaller	stock	ReplaceableTextures\CommandButtons\BTNSatyr.blp	-	-	-	-	-	-	ACrk,ACsl	-
 nZq2	main	used	unit	Snarlmane	(Blackmane chief)	ngos	creeps	units\creeps\GnollOverseer\GnollOverseer	stock	ReplaceableTextures\CommandButtons\BTNGnollKing.blp	-	-	-	-	-	-	ACbh,ACrk,AInv	-
-nZq3	main	used	building	The Broodmother	(Harpies' seat)	nhns	other	units\undead\MeatWagon\MeatWagon.mdl	stock	ReplaceableTextures\CommandButtons\BTNMeatWagon.blp	-	-	-	-	-	-	-	-
+nZq3	main	used	unit	The Broodmother	(Harpies' seat)	eilw	nightelf	units\other\IllidanEvilCaged\IllidanEvilCaged	stock	ReplaceableTextures\CommandButtons\BTNCagedIllidan.blp	-	-	-	-	-	-	-	-
 nZq4	main	used	unit	Plague Boar	(Razorfen plague)	nqb1	orc	Units\Creeps\QuillBeast\QuillBeast	stock	ReplaceableTextures\CommandButtons\BTNQuillBeast.blp	-	-	-	-	-	-	-	-
 nZq5	main	used	building	Harbour: ship to Kalimdor	(the late crossing)	nwgt	other	buildings\other\Waygate\Waygate	stock	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-
 nZq6	main	used	building	Harbour: ship to Northrend	(the late crossing)	nwgt	other	buildings\other\Waygate\Waygate	stock	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-

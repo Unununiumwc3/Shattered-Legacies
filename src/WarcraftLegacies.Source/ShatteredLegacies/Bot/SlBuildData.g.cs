@@ -201,7 +201,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1750755683, 64 }, // hZic
       { 1750755685, 64 }, // hZie
       { 1750755686, 64 }, // hZif
-      { 1750755704, 64 }, // hZix
       { 1750755705, 64 }, // hZiy
       { 1750756144, 128 }, // hZk0
       { 1750756145, 160 }, // hZk1

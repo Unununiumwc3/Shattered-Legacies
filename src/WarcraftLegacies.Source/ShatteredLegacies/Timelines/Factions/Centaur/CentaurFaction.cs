@@ -21,13 +21,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
     public CentaurFaction()
       : base(FactionName, playercolor.Brown, @"ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp")
     {
+      FoodMaximum = 60;
       ControlPointDefenderUnitTypeId = UNIT_N0B6_CONTROL_POINT_DEFENDER_FROSTWOLF; // the Tauren's towers, taken
       Nicknames = new List<string> { "centaur", "centaurs", "khans", "kolkar" };
       IntroText = () => Loc.Format(
         "You are playing as {faction}.\n\nThe Tauren are broken, and the one who broke them is the Apex Predator of the "
         + "plains -- the centaur ride with him by the Blood-Oath of the Hunt, and with whoever holds Thunder Bluff "
-        + "after him. You train nothing: warriors ride in every turn at your camp. Win the other four khans to raise "
-        + "the horde.",
+        + "after him. You train nothing: warriors ride in every turn at your camp (up to 60 food). Win the other four "
+        + "khans to raise the horde.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Centaur Khans")}|r"));
       ProcessObjectInfo(CentaurObjectInfo.GetAllObjectLimits());
     }

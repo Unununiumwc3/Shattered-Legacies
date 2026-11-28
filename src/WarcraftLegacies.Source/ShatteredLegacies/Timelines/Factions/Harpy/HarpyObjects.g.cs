@@ -9,6 +9,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     internal const int StormHag = 1851419187; // nZj3
     internal const int Scavenger = 1851419192; // nZj8
     internal const int Spiritweaver = 1851419193; // nZj9
+    internal const int Egg = 1851419235; // nZjc
     internal const int Nest = 1851419188; // nZj4
     internal const int Roost = 1851419189; // nZj5
     internal const int Serena = 1331325494; // OZj6

@@ -17,9 +17,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
   // - run: the Black Empire's units are left behind; the nests become theirs -- Harpy Nests (harpies, Flight research,
   //   food) and, the one at the heart of the colony, the Harpy Roost hut (Storm-hags, the four matriarch heroes);
   //   Stonetalon Peak is theirs; Serena Bloodfeather spawns at the Harpy Roost hut with a flock.
-  // - seat: the stationary, conquerable Broodmother (Prison Wagon) beside the nests (CaptureSeat + Conquest).
-  //   Autonomous flying scavengers collect corpses from nearby battles and feed her (2 corpses = 1 new harpy for the
-  //   Harpy faction's army, fighting for whoever controls the Broodmother).
+  // - seat: the movable, conquerable Broodmother (Prison Wagon) beside the nests (CaptureSeat + Conquest).
+  //   Whoever holds her controls the wagon; autonomous flying scavengers collect corpses within 1500 range and feed
+  //   her (3 corpses = 1 vulnerable Harpy Egg that hatches in 15s, up to 60 food).
   internal static class HarpyFallback
   {
     internal const float RoostX = -18505f; // the heart of the colony
@@ -84,10 +84,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       SpawnAtHut(p, HarpyObjects.Serena, 1);
       Spawn.Units(p, RoostSpawnX + 256f, RoostSpawnY - 220f, Flock);
       var overlord = LastConqueror.Of("Black Empire");
-      // The seat is THE BROODMOTHER -- a stationary caged hostage (Prison Wagon) by the nests; whoever brings her to
-      // 0 life takes her (CaptureSeat), and the harpies serve that player's team while scavengers feed her corpses.
-      var brood = CreateUnit(p, Objects088.Broodmother, BroodX, BroodY, 270f);
-      _broodmother = new CaptureSeat(brood, overlord != null && overlord != p ? overlord : p, BroodText);
+      var keeper = overlord != null && GetPlayerId(overlord) < 24 && overlord != p ? overlord : p;
+      // The seat is THE BROODMOTHER -- a movable caged hostage (Prison Wagon) controlled by whoever holds her;
+      // bringing her to 0 life transfers ownership and the harpies' loyalty (CaptureSeat + Conquest).
+      var brood = CreateUnit(keeper, Objects088.Broodmother, BroodX, BroodY, 270f);
+      _broodmother = new CaptureSeat(brood, keeper, BroodText, true, p);
       Conquest.Register(p, _ => _broodmother.Holder, overlord != p ? overlord : null, true);
       HarpyBroodmother.Start(p, brood);
       ProtectNests(p);

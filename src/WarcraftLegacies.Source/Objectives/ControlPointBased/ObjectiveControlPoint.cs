@@ -44,7 +44,14 @@ public sealed class ObjectiveControlPoint : Objective
     if (range > 0)
     {
       RegisterKillTriggers(range);
-      CurrentKillCount = 0;
+      if (_maxKillCount > 0) // [SL]: avoid 0/0 when creeps died before a mid-game faction joined
+      {
+        CurrentKillCount = 0;
+      }
+      else
+      {
+        SetDescription("You control {target}", ("{target}", Loc.Get(_target.Name)));
+      }
     }
     else
     {
@@ -54,7 +61,7 @@ public sealed class ObjectiveControlPoint : Objective
 
   public override void OnAdd(Faction whichFaction)
   {
-    Progress = IsPlayerOnSameTeamAsAnyEligibleFaction(_target.Unit.Owner)
+    Progress = _currentKillCount == _maxKillCount && IsPlayerOnSameTeamAsAnyEligibleFaction(_target.Unit.Owner)
       ? QuestProgress.Complete
       : QuestProgress.Incomplete;
 
@@ -77,7 +84,7 @@ public sealed class ObjectiveControlPoint : Objective
     var unitsNearby = GlobalGroup
       .EnumUnitsInRange(targetX, targetY, range)
         .Where(x => x.Owner == player.NeutralAggressive && !x.IsUnitType(unittype.Ancient) &&
-         !x.IsUnitType(unittype.Sapper) && !x.IsUnitType(unittype.Structure));
+         !x.IsUnitType(unittype.Sapper) && !x.IsUnitType(unittype.Structure) && x.Alive); // [SL]: ignore dead creeps when quest is added mid-game
 
     foreach (var unit in unitsNearby)
     {

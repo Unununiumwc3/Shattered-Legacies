@@ -126,7 +126,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       Spawn.Units(p, StartX, StartY, new[] { CentaurObjects.LehPrah });
       Spawn.Units(p, StartX + 256f, StartY - 256f, Band);
       Levy = new TurnLevy(p, centaur, StartX + 128f, StartY - 384f, CentaurObjects.Outrunner,
-        CentaurObjects.Outrunner, CentaurObjects.Archer);
+        CentaurObjects.Outrunner, CentaurObjects.Archer).WithFoodCap(60);
       HeroRevival.Register(p, centaur, StartX, StartY, 60f);
       var overlord = LastConqueror.Of("Tauren Tribes");
       Conquest.Register(p, UNIT_N03M_THUNDERBLUFF, overlord != p ? overlord : null, true);

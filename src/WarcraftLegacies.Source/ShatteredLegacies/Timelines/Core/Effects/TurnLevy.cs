@@ -14,6 +14,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
     private readonly Faction _faction;
     private readonly float _x, _y;
     private readonly List<int> _types = new();
+    private int _maxFood;
 
     internal TurnLevy(player p, Faction faction, float x, float y, params int[] types)
     {
@@ -23,6 +24,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
       _y = y;
       _types.AddRange(types);
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, Levy, 1, () => Active);
+    }
+
+    internal TurnLevy WithFoodCap(int maxFood)
+    {
+      _maxFood = maxFood;
+      return this;
     }
 
     internal int PerTurn => _types.Count;
@@ -40,6 +47,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 
       for (var i = 0; i < _types.Count; i++)
       {
+        if (_maxFood > 0 && GetPlayerState(_player, PLAYER_STATE_RESOURCE_FOOD_USED) + GetFoodUsed(_types[i]) > _maxFood)
+        {
+          continue;
+        }
+
         CreateUnit(_player, _types[i], _x + 64f * (i % 5), _y - 64f * (i / 5), 270f);
       }
     }

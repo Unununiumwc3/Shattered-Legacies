@@ -18,11 +18,6 @@
       "Value": 0
     },
     {
-      "Id": "utub",
-      "Type": 3,
-      "Value": "Light flying ranged unit that hurls pin-feathers. "
-    },
-    {
       "Id": "unam",
       "Type": 3,
       "Value": "Harpy Rogue"
@@ -47,6 +42,21 @@
     {
       "Id": "ubld",
       "Value": 24
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A05H,A0EH"
+    },
+    {
+      "Id": "udaa",
+      "Type": 3,
+      "Value": "A0EH"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Swift flying ranged raider that hurls poisoned pin-feathers. Has Slow Poison and Frenzy."
     }
   ]
 }

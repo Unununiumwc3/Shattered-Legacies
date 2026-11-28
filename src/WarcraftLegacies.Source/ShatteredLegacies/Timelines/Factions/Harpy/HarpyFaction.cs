@@ -12,9 +12,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
   // 0.85.0 (maintainer): the Harpies of Stonetalon -- the Black Empire's fallback (HarpyFallback). With N'Zoth's psychic
   // tether severed the harpies fall into Magical Thralldom: they imprint on the banner of whoever shattered their old
   // master, and thereafter serve whoever holds their caged Broodmother.
-  // Rework: autonomous flying scavengers collect corpses from nearby battles to feed the Broodmother (2 corpses = 1 new
-  // harpy for the harpy army); Flight is researchable at Harpy Nests; permanently ethereal Harpy Spiritweavers join the
-  // roster; Sister Rathtalon (Northern Barrens) and Fury Shelda (Teldrassil) unlock via quests and spawn at the Roost hut.
+  // Rework: autonomous flying scavengers collect corpses within 1500 range of the movable Broodmother wagon (3 corpses
+  // = 1 Harpy Egg that hatches in 15s, up to 60 food); whoever holds the Broodmother controls the wagon; Flight is
+  // researchable at Harpy Nests; spectral Harpy Spiritweavers join the roster; Sister Rathtalon (Northern Barrens) and
+  // Fury Shelda (Teldrassil) unlock via quests and spawn at the Roost hut.
   public sealed class HarpyFaction : Faction
   {
     internal const string FactionName = "Harpies";
@@ -22,14 +23,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     public HarpyFaction()
       : base(FactionName, playercolor.Lavender, @"ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp")
     {
+      FoodMaximum = 60;
       ControlPointDefenderUnitTypeId = UNIT_N0DV_CONTROL_POINT_DEFENDER_NZOTH_TOWER; // the Black Empire's, left over
       Nicknames = new List<string> { "harpy", "harpies", "stonetalon", "broodmother" };
       IntroText = () => Loc.Format(
         "You are playing as {faction}.\n\nN'Zoth's whispers are gone, and the harpies follow the banner of whoever "
-        + "holds the caged Broodmother at Stonetalon. Autonomous scavengers gather corpses from nearby battles to feed "
-        + "her -- every two deliveries hatch a new harpy for your army. Research Flight at a Harpy Nest, train your "
-        + "flocks and ethereal Spiritweavers, and call Sister Rathtalon and Fury Shelda to the Roost hut. Your nests "
-        + "cannot fall.",
+        + "holds the caged Broodmother wagon. Autonomous scavengers harvest corpses within 1500 range of her -- every "
+        + "three deliveries lay a Harpy Egg that hatches in 15 seconds (up to 60 food). Research Flight at a Harpy Nest, "
+        + "train your flocks and spectral Spiritweavers, and call Sister Rathtalon and Fury Shelda to the Roost hut. "
+        + "Your nests cannot fall.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Harpies of Stonetalon")}|r"));
       ProcessObjectInfo(HarpyObjectInfo.GetAllObjectLimits());
     }

@@ -1,28 +1,35 @@
 using System.Collections.Generic;
 using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
 {
-  // Autonomous corpse-scavenging and brood-feeding system for the Stonetalon Harpies (modeled after KezanEnterpriseTrade).
-  // - Small, unselectable flying scavengers (HarpyObjects.Scavenger, Locust + Invulnerable) patrol around the Broodmother.
-  // - Whenever a biological, non-hero, non-structure, non-harpy unit dies within the local hunting grounds, its corpse is
-  //   tracked once. An idle scavenger claims the nearest available corpse, flies out, consumes/removes it on pickup, and
-  //   visibly carries a corpse model back to the Broodmother.
-  // - The Broodmother's mana bar shows feeding progress (100 mana per delivery; 2 deliveries = 200 = 1 new harpy).
-  // - Each hatched harpy joins the Harpy faction's own army beside the Broodmother, fighting for whoever holds her.
+  // Autonomous corpse-scavenging and egg-laying system for the Stonetalon Harpies (modeled after KezanEnterpriseTrade).
+  // - Small, unselectable flying scavengers (HarpyObjects.Scavenger, Locust + Invulnerable) patrol around the movable
+  //   Broodmother wagon (owned and moved by whoever currently holds her).
+  // - Whenever a biological, non-hero, non-structure, non-harpy unit dies within 1500 range of the Broodmother, its
+  //   corpse is tracked once. An idle scavenger claims the nearest in-range corpse, consumes it on pickup, and carries
+  //   a corpse model back to the Broodmother's live position.
+  // - The Broodmother's mana bar shows feeding progress (100 mana per delivery; 3 deliveries = 300 = 1 Harpy Egg).
+  // - Eggs spawn near the Broodmother (reserving 2 food) and auto-hatch into harpies after 15 seconds unless killed.
+  // - Production pauses whenever the Harpy faction reaches 60 food.
+  // - Also applies aesthetic-only ghostly translucency to Harpy Spiritweavers (nZj9) so they look ethereal while attacking.
   internal static class HarpyBroodmother
   {
     private const int ScavengerCount = 5;
-    private const int DeliveriesPerHarpy = 2;
+    private const int DeliveriesPerEgg = 3;
     private const float ManaPerDelivery = 100f;
-    private const float HuntingRadius = 5000f;
+    private const float HuntingRadius = 1500f;
     private const float CorpseLifetime = 75f;
     private const float PickupReach = 150f;
     private const float DropReach = 200f;
     private const float TickEvery = 0.75f;
     private const float MaxLegTime = 35f;
-    private const int MaxBroodHarpies = 24;
+    private const float EggHatchTime = 15f;
+    private const float EggRadius = 175f;
+    private const int MaxFood = 60;
+    private const int EggFoodCost = 2;
 
     private const int StateIdle = 0;
     private const int StateSeeking = 1;
@@ -43,10 +50,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       internal bool Consumed;
     }
 
+    internal sealed class Egg
+    {
+      internal unit Unit;
+      internal int UnitType;
+      internal string UnitName;
+      internal float LayTime;
+    }
+
     internal static player Owner;
     internal static unit Brood;
     internal static float Clock;
     internal static int Deliveries;
+    internal static int EggsLaid;
     internal static int Hatched;
 
     internal static List<unit> Scavengers = new();
@@ -55,7 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     internal static List<effect> CarryFx = new();
     internal static List<float> LegStart = new();
     internal static List<Corpse> Corpses = new();
-    internal static List<unit> BroodHarpies = new();
+    internal static List<Egg> Eggs = new();
 
     private static readonly int[] BroodRoster =
     {
@@ -83,11 +99,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       Owner = owner;
       Brood = broodmother;
       Deliveries = 0;
+      EggsLaid = 0;
       Hatched = 0;
-      BlzSetUnitMaxMana(Brood, DeliveriesPerHarpy * R2I(ManaPerDelivery));
+      BlzSetUnitMaxMana(Brood, DeliveriesPerEgg * R2I(ManaPerDelivery));
       SetUnitState(Brood, UNIT_STATE_MANA, 0f);
 
+      StyleExistingSpiritweavers();
       SpawnScavengers();
+
+      var train = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(train, Owner, EVENT_PLAYER_UNIT_TRAIN_FINISH, null);
+      TriggerAddAction(train, () => AiApi.Safe("harpy style trained", () => StyleSpiritweaver(GetTrainedUnit())));
 
       var death = CreateTrigger();
       for (var i = 0; i < 28; i++)
@@ -99,6 +121,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
 
       var tick = CreateTimer();
       TimerStart(tick, TickEvery, true, () => AiApi.Safe("harpy brood tick", Tick));
+    }
+
+    internal static void StyleSpiritweaver(unit u)
+    {
+      if (u != null && GetUnitTypeId(u) == HarpyObjects.Spiritweaver)
+      {
+        SetUnitVertexColor(u, 145, 205, 255, 135);
+      }
+    }
+
+    private static void StyleExistingSpiritweavers()
+    {
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, Owner, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        StyleSpiritweaver(u);
+      }
+
+      DestroyGroup(g);
     }
 
     private static void SpawnScavengers()
@@ -122,6 +166,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     private static bool Alive(unit u) =>
       u != null && GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f;
 
+    private static bool CanFitEgg() =>
+      GetPlayerState(Owner, PLAYER_STATE_RESOURCE_FOOD_USED) + EggFoodCost <= MaxFood;
+
+    private static bool WithinHuntingRange(float x, float y, float bx, float by)
+    {
+      var dx = x - bx;
+      var dy = y - by;
+      return dx * dx + dy * dy <= HuntingRadius * HuntingRadius;
+    }
+
     private static bool CorpseValid(Corpse c) =>
       c != null && !c.Consumed && c.Unit != null && GetUnitTypeId(c.Unit) != 0
       && Clock - c.DeathTime <= CorpseLifetime;
@@ -141,6 +195,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
 
       var type = GetUnitTypeId(u);
       if (type == HarpyObjects.Scavenger
+          || type == HarpyObjects.Egg
+          || type == Objects088.Broodmother
           || GetOwningPlayer(u) == Owner
           || IsUnitType(u, UNIT_TYPE_STRUCTURE)
           || IsUnitType(u, UNIT_TYPE_MECHANICAL)
@@ -153,9 +209,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
 
       var x = GetUnitX(u);
       var y = GetUnitY(u);
-      var dx = x - GetUnitX(Brood);
-      var dy = y - GetUnitY(Brood);
-      if (dx * dx + dy * dy > HuntingRadius * HuntingRadius)
+      if (!WithinHuntingRange(x, y, GetUnitX(Brood), GetUnitY(Brood)))
       {
         return;
       }
@@ -179,8 +233,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
         return;
       }
 
+      TickEggs();
       PruneCorpses();
-      TryHatchPending();
+      TryLayEgg();
 
       var bx = GetUnitX(Brood);
       var by = GetUnitY(Brood);
@@ -214,6 +269,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       }
     }
 
+    private static void TickEggs()
+    {
+      for (var i = Eggs.Count - 1; i >= 0; i--)
+      {
+        var egg = Eggs[i];
+        if (!Alive(egg.Unit))
+        {
+          Eggs.RemoveAt(i);
+          continue;
+        }
+
+        var elapsed = Clock - egg.LayTime;
+        if (elapsed >= EggHatchTime)
+        {
+          var ex = GetUnitX(egg.Unit);
+          var ey = GetUnitY(egg.Unit);
+          RemoveUnit(egg.Unit);
+          var harpy = CreateUnit(Owner, egg.UnitType, ex, ey, 270f);
+          StyleSpiritweaver(harpy);
+          Hatched++;
+          DestroyEffect(AddSpecialEffect(HatchEffect, ex, ey));
+          Tag(harpy, "+1 " + egg.UnitName, 170, 255, 170);
+          Eggs.RemoveAt(i);
+        }
+        else
+        {
+          SetUnitState(egg.Unit, UNIT_STATE_MANA, elapsed);
+        }
+      }
+    }
+
     private static void PruneCorpses()
     {
       for (var i = Corpses.Count - 1; i >= 0; i--)
@@ -227,21 +313,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
 
     private static void TickIdle(int i, unit u, float bx, float by)
     {
-      var corpse = NearestFreeCorpse(GetUnitX(u), GetUnitY(u));
-      if (corpse != null)
+      if (Deliveries < DeliveriesPerEgg || CanFitEgg())
       {
-        corpse.ClaimedBy = i;
-        Targets[i] = corpse;
-        States[i] = StateSeeking;
-        LegStart[i] = Clock;
-        IssuePointOrderById(u, ORDER_MOVE, corpse.X, corpse.Y);
-        return;
+        var corpse = NearestFreeCorpse(GetUnitX(u), GetUnitY(u), bx, by);
+        if (corpse != null)
+        {
+          corpse.ClaimedBy = i;
+          Targets[i] = corpse;
+          States[i] = StateSeeking;
+          LegStart[i] = Clock;
+          IssuePointOrderById(u, ORDER_MOVE, corpse.X, corpse.Y);
+          return;
+        }
       }
 
-      // Perch near the Broodmother when idle and no corpses are available
+      // Perch near the Broodmother when idle, capped, or when no corpses are in range
       var dx = GetUnitX(u) - bx;
       var dy = GetUnitY(u) - by;
-      if (dx * dx + dy * dy > 320f * 320f && GetUnitCurrentOrder(u) == 0)
+      if (dx * dx + dy * dy > 320f * 320f)
       {
         var angle = 6.2832f * i / ScavengerCount;
         IssuePointOrderById(u, ORDER_MOVE, bx + 160f * Cos(angle), by + 160f * Sin(angle));
@@ -251,7 +340,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     private static void TickSeeking(int i, unit u, float bx, float by)
     {
       var target = Targets[i];
-      if (!CorpseValid(target))
+      if (!CorpseValid(target) || !WithinHuntingRange(target.X, target.Y, bx, by))
       {
         ReleaseTarget(i);
         States[i] = StateIdle;
@@ -310,10 +399,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
         return;
       }
 
-      if (GetUnitCurrentOrder(u) == 0)
-      {
-        IssuePointOrderById(u, ORDER_MOVE, bx, by);
-      }
+      // Continuously track the Broodmother in case her keeper is moving her
+      IssuePointOrderById(u, ORDER_MOVE, bx, by);
     }
 
     private static void DeliverCorpse(int i, float bx, float by)
@@ -323,61 +410,61 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       States[i] = StateIdle;
       LegStart[i] = Clock;
 
-      if (Deliveries < DeliveriesPerHarpy)
+      if (Deliveries < DeliveriesPerEgg)
       {
         Deliveries++;
         SetUnitState(Brood, UNIT_STATE_MANA, Deliveries * ManaPerDelivery);
-        if (Deliveries < DeliveriesPerHarpy)
+        if (Deliveries < DeliveriesPerEgg)
         {
-          Tag(Brood, "Fed (" + I2S(Deliveries) + "/" + I2S(DeliveriesPerHarpy) + ")", 200, 140, 255);
+          Tag(Brood, "Fed (" + I2S(Deliveries) + "/" + I2S(DeliveriesPerEgg) + ")", 200, 140, 255);
         }
       }
 
-      TryHatchPending();
+      TryLayEgg();
     }
 
-    private static void TryHatchPending()
+    private static void TryLayEgg()
     {
-      if (Deliveries < DeliveriesPerHarpy || !Alive(Brood))
+      if (Deliveries < DeliveriesPerEgg || !Alive(Brood))
       {
         return;
       }
 
-      for (var i = BroodHarpies.Count - 1; i >= 0; i--)
+      if (!CanFitEgg())
       {
-        if (!Alive(BroodHarpies[i]))
-        {
-          BroodHarpies.RemoveAt(i);
-        }
-      }
-
-      if (BroodHarpies.Count >= MaxBroodHarpies)
-      {
-        SetUnitState(Brood, UNIT_STATE_MANA, DeliveriesPerHarpy * ManaPerDelivery);
+        SetUnitState(Brood, UNIT_STATE_MANA, DeliveriesPerEgg * ManaPerDelivery);
         return;
       }
 
       Deliveries = 0;
       SetUnitState(Brood, UNIT_STATE_MANA, 0f);
 
-      var idx = Hatched % BroodRoster.Length;
-      var sx = GetUnitX(Brood) + GetRandomReal(-140f, 140f);
-      var sy = GetUnitY(Brood) - 220f;
-      var harpy = CreateUnit(Owner, BroodRoster[idx], sx, sy, 270f);
-      BroodHarpies.Add(harpy);
-      Hatched++;
-      DestroyEffect(AddSpecialEffect(HatchEffect, sx, sy));
-      Tag(Brood, "+1 " + BroodNames[idx], 170, 255, 170);
+      var idx = EggsLaid % BroodRoster.Length;
+      var angle = 2.39996f * EggsLaid;
+      var ex = GetUnitX(Brood) + EggRadius * Cos(angle);
+      var ey = GetUnitY(Brood) + EggRadius * Sin(angle);
+      var eggUnit = CreateUnit(Owner, HarpyObjects.Egg, ex, ey, 270f);
+      SetUnitState(eggUnit, UNIT_STATE_MANA, 0f);
+      Eggs.Add(new Egg
+      {
+        Unit = eggUnit,
+        UnitType = BroodRoster[idx],
+        UnitName = BroodNames[idx],
+        LayTime = Clock
+      });
+      EggsLaid++;
+      DestroyEffect(AddSpecialEffect(FeedEffect, ex, ey));
+      Tag(eggUnit, "Harpy Egg", 220, 200, 255);
     }
 
-    private static Corpse NearestFreeCorpse(float x, float y)
+    private static Corpse NearestFreeCorpse(float x, float y, float bx, float by)
     {
       Corpse best = null;
       var bestDist = float.MaxValue;
       for (var i = 0; i < Corpses.Count; i++)
       {
         var c = Corpses[i];
-        if (!CorpseValid(c) || c.ClaimedBy >= 0)
+        if (!CorpseValid(c) || c.ClaimedBy >= 0 || !WithinHuntingRange(c.X, c.Y, bx, by))
         {
           continue;
         }

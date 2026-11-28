@@ -13,7 +13,7 @@ Ids: ?Zq? -- kept in content_088_ids.json, a new name gets the next free id (nev
   same hero skills in both forms, the same primary attribute
 - Xavius and Peroth'arn (demi-heroes of the Furbolgs), the Claw of Ursoc (artifact), Benediction (Majordomo's drop)
 - Snarlmane (a Blackmane gnoll boss with an artifact; Mmmrrrggglll is the 24p's, imported)
-- the Broodmother (the harpies' seat, a caged hostage that cannot move)
+- the Broodmother (the harpies' seat, a movable caged hostage wagon)
 - Acherus in flight (a flying transport) with Remorseless Winter, Army of the Dead and Death's Advance; the research
   "The Ebon Hold Rises" and its condition
 - the plague boars, the zombie plague (a dispellable debuff) and Amnennar the Coldbringer
@@ -188,15 +188,16 @@ def main():
 
     # ------------------------------------------------------------ the Broodmother (the harpies' seat)
     brood = I("Broodmother", "n", "unit")
-    write("unit", brood, "nhns", merged(mods_of("unit", "nhns"), [
+    write("unit", brood, "eilw", [
         s("unam", "The Broodmother"), s("upro", "The Broodmother"), s("unsf", "(Harpies' seat)"),
         s("umdl", "units\\other\\IllidanEvilCaged\\IllidanEvilCaged"),
         s("uico", BTN + "BTNCagedIllidan.blp"), real("usca", 1.3),
-        n("uhpm", 3000), n("udef", 5), n("umpm", 200), n("umpi", 0), r("umpr", 0.0),
-        n("ufoo", 0), n("ugol", 0), n("ulum", 0), s("utra", ""),
-        s("utub", "The harpies' caged broodmother. Scavengers feed her corpses from nearby battles -- her mana bar "
-                  "shows feeding progress (2 corpses = 1 new harpy for the harpy army). The harpies serve whoever "
-                  "holds her: bring her to 0 life to take her.")]))
+        n("uhpm", 3000), n("udef", 5), n("umpm", 300), n("umpi", 0), r("umpr", 0.0),
+        n("umvs", 200), n("uaen", 0), n("ufoo", 0), n("ugol", 0), n("ulum", 0),
+        s("utub", "The harpies' caged broodmother. Whoever holds her controls this wagon and can move her to the "
+                  "battlefront or secure her. Scavengers harvest corpses within 1500 range -- every 3 corpses "
+                  "(300 mana) lay a Harpy Egg that hatches in 15 seconds (up to 60 food). Bring her to 0 life "
+                  "to take her and claim the harpies' loyalty.")])
 
     # ------------------------------------------------------------ Acherus in flight
     winter = I("RemorselessWinter", "A", "ability")
