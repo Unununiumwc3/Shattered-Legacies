@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Factions;
+using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 {
@@ -8,6 +10,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
   internal static class HeroRevival
   {
     internal static void Register(player p, Faction faction, float x, float y, float delay)
+    {
+      Register(p, faction, x, y, null, delay);
+    }
+
+    internal static void Register(player p, Faction faction, float defaultX, float defaultY,
+      Dictionary<int, Point> byHeroType, float delay)
     {
       var t = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_DEATH, null);
@@ -23,10 +31,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
         TimerStart(wait, delay, false, () =>
         {
           DestroyTimer(wait);
-          if (GetUnitTypeId(hero) != 0 && GetUnitState(hero, UNIT_STATE_LIFE) <= 0.405f && GetOwningPlayer(hero) == p
+          var heroType = GetUnitTypeId(hero);
+          if (heroType != 0 && GetUnitState(hero, UNIT_STATE_LIFE) <= 0.405f && GetOwningPlayer(hero) == p
               && p.GetPlayerData().Faction == faction)
           {
-            ReviveHero(hero, x, y, true);
+            var rx = defaultX;
+            var ry = defaultY;
+            if (byHeroType != null && byHeroType.TryGetValue(heroType, out var spot))
+            {
+              rx = spot.X;
+              ry = spot.Y;
+            }
+
+            ReviveHero(hero, rx, ry, true);
           }
         });
       });

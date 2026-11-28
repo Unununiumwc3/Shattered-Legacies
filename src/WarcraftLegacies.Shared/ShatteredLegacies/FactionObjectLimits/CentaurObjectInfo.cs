@@ -18,6 +18,8 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1852007777, 200, Marksman); // ncea ncea
       yield return new(1852008813, 200, Marksman); // ncim ncim
       yield return new(1852009331, 200, Support); // ncks ncks
+      yield return new(1851419701, 200, Support); // nZl5 Centaur Shaman
+      yield return new(1851419702, 5, TownHall); // nZl6 Great Centaur Tent
     }
   }
 }

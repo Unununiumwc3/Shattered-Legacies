@@ -12,5 +12,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
     internal const int Archer = 1852007777; // ncea
     internal const int Impaler = 1852008813; // ncim
     internal const int Sorcerer = 1852009331; // ncks
+    internal const int Shaman = 1851419701; // nZl5
+    internal const int GreatTent = 1851419702; // nZl6
+    internal const int HealingWard = 1096444981; // AZl5
+    internal const int GaleWinds = 1096444982; // AZl6
   }
 }

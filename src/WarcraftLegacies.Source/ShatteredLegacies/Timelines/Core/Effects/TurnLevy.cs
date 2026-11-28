@@ -15,6 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
     private readonly float _x, _y;
     private readonly List<int> _types = new();
     private int _maxFood;
+    private System.Action<unit> _onSpawn;
 
     internal TurnLevy(player p, Faction faction, float x, float y, params int[] types)
     {
@@ -29,6 +30,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
     internal TurnLevy WithFoodCap(int maxFood)
     {
       _maxFood = maxFood;
+      return this;
+    }
+
+    internal TurnLevy WithOnSpawn(System.Action<unit> onSpawn)
+    {
+      _onSpawn = onSpawn;
       return this;
     }
 
@@ -52,7 +59,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
           continue;
         }
 
-        CreateUnit(_player, _types[i], _x + 64f * (i % 5), _y - 64f * (i / 5), 270f);
+        var u = CreateUnit(_player, _types[i], _x + 64f * (i % 5), _y - 64f * (i / 5), 270f);
+        _onSpawn?.Invoke(u);
       }
     }
   }

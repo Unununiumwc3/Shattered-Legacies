@@ -39,6 +39,34 @@ def r(fid, value):
     return {"Id": fid, "Type": 1, "Value": value}
 
 
+def u(fid, value):
+    return {"Id": fid, "Type": 2, "Value": value}
+
+
+def sl(fid, value, level=1, ptr=None):
+    m = {"Level": level}
+    if ptr is not None:
+        m["Pointer"] = ptr
+    m.update({"Id": fid, "Type": 3, "Value": value})
+    return m
+
+
+def nl(fid, value, level=1, ptr=None):
+    m = {"Level": level}
+    if ptr is not None:
+        m["Pointer"] = ptr
+    m.update({"Id": fid, "Value": value})
+    return m
+
+
+def ul(fid, value, level=1, ptr=None):
+    m = {"Level": level}
+    if ptr is not None:
+        m["Pointer"] = ptr
+    m.update({"Id": fid, "Type": 2, "Value": value})
+    return m
+
+
 def main_mods(base):
     """the main map's changes of a stock unit (WL's creep stats), without the fields we set ourselves"""
     f = os.path.join(MAP, "UnitData", base + ".json")
@@ -52,6 +80,12 @@ def merged(base, mods):
 
 def write(oid, base, mods):
     with open(os.path.join(MAP, "UnitData", oid + ".json"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"OldId": base, "NewId": oid, "Unk": [0], "Modifications": mods}, indent=2,
+                           ensure_ascii=False))
+
+
+def write_ability(oid, base, mods):
+    with open(os.path.join(MAP, "AbilityData", oid + ".json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps({"OldId": base, "NewId": oid, "Unk": [0], "Modifications": mods}, indent=2,
                            ensure_ascii=False))
 
@@ -107,33 +141,90 @@ def defias():
 # ---------------------------------------------------------------- the Centaur Khans
 # the five khans (warcraft.wiki.gg "khan": the clans' current khans); the clan's camp is in CentaurFallback.cs
 KHANS = [
-    ("OZl0", "Khan of the Kolkar", "Khan Leh'Prah", "AOsh,AOws,AOae,AOre", "STR",
-     "The Kolkar ride the Barrens around Thunder Bluff -- the first to swear the Blood-Oath of the Hunt. Shockwave, "
-     "War Stomp, Endurance Aura; ultimate Reincarnation."),
-    ("OZl1", "Khan of the Galak", "Khan Ablinh", "AEar,AEev,ANba,ANst", "AGI",
-     "The Galak archers of the southern Barrens and the Needles. Trueshot Aura, Evasion, Black Arrow; ultimate "
-     "Stampede."),
-    ("OZl2", "Khan of the Maraudine", "Khan Hratha", "AOcl,AOhx,ANht,AOvd", "INT",
-     "The Maraudine, sons of Theradras, raid the coast of Durotar. Chain Lightning, Hex, Howl of Terror; ultimate Big "
-     "Bad Voodoo."),
-    ("OZl3", "Khan of the Magram", "Khan Kammah", "AHbh,AHtc,ANca,AHav", "STR",
-     "The Magram rule the wastes of Desolace -- the strongest clan, by their own word. Bash, Thunder Clap, Cleaving "
-     "Attack; ultimate Avatar."),
-    ("OZl4", "Khan of the Gelkis", "Khan Shodo", "AEer,AOhw,AEah,AOeq", "INT",
-     "The Gelkis earthcallers keep Theradras' old ways at the edge of Feralas. Entangling Roots, Healing Wave, Thorns "
-     "Aura; ultimate Earthquake."),
+    ("OZl0", "Khan of the Kolkar", "Khan Leh'Prah", "AOsh,AOws,AOcr,AOre", "STR", "AZl0",
+     "The Kolkar ride the Barrens around Thunder Bluff -- the first to swear the Blood-Oath of the Hunt. Innate "
+     "Endurance Aura (+10% movement speed, +5% attack speed). Shockwave, War Stomp, Critical Strike; ultimate "
+     "Reincarnation."),
+    ("OZl1", "Khan of the Galak", "Khan Ablinh", "AEfk,AEev,ANba,ANst", "AGI", "AZl1",
+     "The Galak archers of the southern Barrens and the Needles. Innate Trueshot Aura (+10% ranged attack damage). "
+     "Fan of Knives, Evasion, Black Arrow; ultimate Stampede."),
+    ("OZl2", "Khan of the Maraudine", "Khan Hratha", "AOcl,AOhx,ANht,AOvd", "INT", "AZl2",
+     "The Maraudine, sons of Theradras, raid the coast of Durotar. Innate Brilliance Aura (+0.75 mana/sec). Chain "
+     "Lightning, Hex, Howl of Terror; ultimate Big Bad Voodoo."),
+    ("OZl3", "Khan of the Magram", "Khan Kammah", "AHbh,AHtc,ANca,AHav", "STR", "AZl3",
+     "The Magram rule the wastes of Desolace -- the strongest clan, by their own word. Innate Command Aura (+8% "
+     "attack damage). Bash, Thunder Clap, Cleaving Attack; ultimate Avatar."),
+    ("OZl4", "Khan of the Gelkis", "Khan Shodo", "AEer,AOhw,AOsw,AOeq", "INT", "AZl4",
+     "The Gelkis earthcallers keep Theradras' old ways at the edge of Feralas. Innate Thorns Aura (10% melee damage "
+     "returned). Entangling Roots, Healing Wave, Serpent Ward; ultimate Earthquake."),
+]
+KHAN_AURAS = [
+    ("AZl0", "SCae", "Endurance Aura",
+     "Increases nearby friendly units' movement speed by 10% and attack speed by 5%.",
+     [ul("Oae1", 0.10, ptr=1), ul("Oae2", 0.05, ptr=2)]),
+    ("AZl1", "ACat", "Trueshot Aura",
+     "Increases nearby friendly units' ranged attack damage by 10%.",
+     [ul("Ear1", 0.10, ptr=1)]),
+    ("AZl2", "ACba", "Brilliance Aura",
+     "Gives additional mana regeneration of 0.75 mana per second to nearby friendly units.",
+     [ul("Hab1", 0.75, ptr=1)]),
+    ("AZl3", "ACac", "Command Aura",
+     "Gives 8% extra damage to the attacks of nearby friendly units.",
+     [ul("Cac1", 0.08, ptr=1)]),
+    ("AZl4", "ACah", "Thorns Aura",
+     "Gives nearby friendly units a damage shield that returns 10% of melee attack damage to attackers.",
+     [ul("Eah1", 0.10, ptr=1)]),
 ]
 CENTAUR_UNITS = [("ncen", "Fighter"), ("ncea", "Marksman"), ("ncim", "Marksman"), ("ncks", "Support")]
 
 
 def centaur():
-    for oid, title, proper, skills, attr, story in KHANS:
+    for aid, base, name, tip, data in KHAN_AURAS:
+        write_ability(aid, base, [
+            n("aher", 0), n("alev", 1), s("areq", ""), s("arqa", ""), s("arac", "orc"),
+            ul("aare", 900.0), n("abpx", 3), n("abpy", 1),
+            s("anam", name), s("ansf", "(Centaur Khan)"),
+            sl("atp1", name), sl("aub1", tip)] + data)
+    write_ability("AZl5", "Ahwd", [
+        n("aher", 0), n("alev", 1), s("areq", ""), s("arqa", ""), s("arac", "orc"),
+        s("anam", "Healing Ward"), s("ansf", "(Centaur Shaman)"),
+        s("aart", BTN + "BTNHealingWard.blp"), n("abpx", 0), n("abpy", 2), s("ahky", "Q"),
+        sl("hwdu", "ohwd"), nl("amcs", 150), ul("acdn", 20.0), ul("adur", 25.0), ul("ahdu", 25.0),
+        ul("aran", 500.0),
+        sl("atp1", "Healing Ward [|cffffcc00Q|r]"),
+        sl("aub1", "Summons an immovable ward that heals nearby friendly non-mechanical units for 2% of their max "
+                   "hit points per second. Lasts 25 seconds.")])
+    write_ability("AZl6", "ANcl", [
+        n("aher", 0), n("alev", 1), s("areq", ""), s("arqa", ""), s("arac", "orc"),
+        s("anam", "Gale Winds"), s("ansf", "(Centaur Shaman)"),
+        s("aart", BTN + "BTNTornado.blp"), n("abpx", 1), n("abpy", 2), s("ahky", "W"),
+        s("aani", "spell"), s("acat", ""), s("acap", ""), s("aeat", ""), s("atat", ""),
+        ul("aare", 600.0), nl("amcs", 100), ul("acdn", 25.0), ul("adur", 10.0), ul("ahdu", 10.0),
+        ul("Ncl1", 0.0, ptr=1), nl("Ncl2", 0, ptr=2), nl("Ncl3", 1, ptr=3), nl("Ncl5", 0, ptr=5),
+        sl("Ncl6", "roar", ptr=6),
+        sl("atp1", "Gale Winds [|cffffcc00W|r]"),
+        sl("aub1", "Calls a rushing wind around the shaman, increasing nearby allied units' movement speed by 30% "
+                   "for 10 seconds.")])
+    for oid, title, proper, skills, attr, aura, story in KHANS:
         hero(oid, "Otch", title, proper, skills, "units\\creeps\\CentaurKhan\\CentaurKhan", "BTNCentaurKhan.blp",
-             attr, "(Centaur)", story, scale=1.15)
+             attr, "(Centaur)", story, [s("uabi", "AInv," + aura)], scale=1.15)
+    write("nZl5", "ncks", merged("ncks", [
+        s("unam", "Centaur Shaman"), s("unsf", "(Centaur)"), s("uabi", "AZl5,AZl6"), s("udaa", ""),
+        s("ua1t", "magic"), n("ua1b", 22), n("uhpm", 580), n("umpm", 400), n("umpi", 250), u("umpr", 1.25),
+        n("ufoo", 3), n("umvs", 350), s("umdl", "units\\creeps\\CentaurKhan\\CentaurKhan"), r("usca", 1.25),
+        n("uclr", 145), n("uclg", 215), n("uclb", 255), s("uico", BTN + "BTNSpiritWalker.blp"),
+        s("utub", "Ethereal centaur spirit-caller that hurls magic bolts. Casts Healing Ward and Gale Winds.")]))
+    write("nZl6", "nct2", merged("nct2", [
+        s("unam", "Great Centaur Tent"), s("unsf", "(Centaur)"), r("usca", 1.45), r("ussc", 1.45),
+        n("ufma", 60), n("ugol", 0), n("ulum", 0), s("uico", BTN + "BTNCentaurKhan.blp"),
+        s("utub", "The great war-tent of a Centaur clan. Provides food, anchors the clan's camp, and cannot be "
+                  "destroyed.")]))
     limits = [(k[0], 1, "Support" if k[4] == "INT" else "Tank", k[2]) for k in KHANS]
-    limits += [(u, 200, cat, u) for u, cat in CENTAUR_UNITS]
+    limits += [(u_id, 200, cat, u_id) for u_id, cat in CENTAUR_UNITS]
+    limits += [("nZl5", 200, "Support", "Centaur Shaman"), ("nZl6", 5, "TownHall", "Great Centaur Tent")]
     consts = list(zip(["LehPrah", "Ablinh", "Hratha", "Kammah", "Shodo"], [k[0] for k in KHANS]))
-    consts += list(zip(["Outrunner", "Archer", "Impaler", "Sorcerer"], [u for u, _ in CENTAUR_UNITS]))  # WL's creeps
+    consts += list(zip(["Outrunner", "Archer", "Impaler", "Sorcerer"], [u_id for u_id, _ in CENTAUR_UNITS]))  # WL's creeps
+    consts += [("Shaman", "nZl5"), ("GreatTent", "nZl6"), ("HealingWard", "AZl5"), ("GaleWinds", "AZl6")]
     return "Centaur", limits, consts
 
 

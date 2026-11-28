@@ -93,11 +93,11 @@ OZj7	main	used	hero	Storm Witch of the Bloodfury	(Harpies)	Ofar	orc	units\creeps
 OZja	main	used	hero	Matriarch of the Dry Hills	(Harpies)	Ofar	orc	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	nZj5	-	-	-	-	AEar,AEfk,AInv,ANba,ANst,Aamk	RZj0
 OZjb	main	used	hero	Matriarch of Teldrassil	(Harpies)	Ofar	orc	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNHarpyWitch.blp	-	nZj5	-	-	-	-	AEsf,AHab,AInv,ANht,AOcl,Aamk	RZj1
 OZki	main	used	hero	Trade Prince of the Bilgewater Cartel	(Goblin)	Orkn	orc	war3mapImported\Goblin prince.mdl	main	ReplaceableTextures\CommandButtons\BTNGoblinPrince.blp	-	oZk3	-	-	-	-	A0GK,A0M2,A0OB,AInv,AZkd,AZke,Aamk	-
-OZl0	main	used	hero	Khan of the Kolkar	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AInv,AOae,AOre,AOsh,AOws,Aamk	-
-OZl1	main	used	hero	Khan of the Galak	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AEar,AEev,AInv,ANba,ANst,Aamk	-
-OZl2	main	used	hero	Khan of the Maraudine	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AInv,ANht,AOcl,AOhx,AOvd,Aamk	-
-OZl3	main	used	hero	Khan of the Magram	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AHav,AHbh,AHtc,AInv,ANca,Aamk	-
-OZl4	main	used	hero	Khan of the Gelkis	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AEah,AEer,AInv,AOeq,AOhw,Aamk	-
+OZl0	main	used	hero	Khan of the Kolkar	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AInv,AOcr,AOre,AOsh,AOws,AZl0,Aamk	-
+OZl1	main	used	hero	Khan of the Galak	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AEev,AEfk,AInv,ANba,ANst,AZl1,Aamk	-
+OZl2	main	used	hero	Khan of the Maraudine	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AInv,ANht,AOcl,AOhx,AOvd,AZl2,Aamk	-
+OZl3	main	used	hero	Khan of the Magram	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AHav,AHbh,AHtc,AInv,ANca,AZl3,Aamk	-
+OZl4	main	used	hero	Khan of the Gelkis	(Centaur)	Otch	orc	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	AEer,AInv,AOeq,AOhw,AOsw,AZl4,Aamk	-
 OZmg	main	used	hero	Warlord of the Dragonmaw	(Fel Horde)	Oths	orc	war3mapImported\OrcNercroMagus.mdl	main	ReplaceableTextures\CommandButtons\BTNNecroMagus.blp	-	oZm3	-	-	-	-	A013,A02B,A0GK,AInv,AUan,AZm8,Aamk	-
 OZmh	main	used	hero	Shaman of the Dragonmaw	(Fel Horde)	Orkn	orc	war3mapImported\Hero_Zuluhed.mdl	main	ReplaceableTextures\CommandButtons\BTNShaman.blp	-	oZm3	-	-	-	-	A0B4,A0GK,AHab,AInv,AZmc,Aamk,Heal	-
 OZp5	main	used	hero	Kingpin of the Defias	(Defias)	Obla	orc	units\creeps\BanditLord\BanditLord	stock	ReplaceableTextures\CommandButtons\BTNBanditLord.blp	-	-	-	-	-	-	AEfk,AInv,AOcr,AOmi,AOwk,Aamk,Asal	-
@@ -1149,6 +1149,8 @@ nZk0	main	used	unit	Ogre Mercenary	(goblin)	nogo	orc	units\creeps\Ogre\Ogre.mdl	
 nZk1	main	used	unit	Shredder	(goblin)	ngir	orc	units\creeps\IronGolem\IronGolem	stock	ReplaceableTextures\CommandButtons\BTNJunkGolem.blp	-	oZk7	-	-	-	-	A0OA,A0YG,A0YK,AZg5,AZk3,AZka,AZkz,Arlm	-
 nZk2	main	used	unit	Oil Rig	(Warsong)	nzep	orc	war3mapImported\DUMMY.mdl	missing	ReplaceableTextures\CommandButtons\BTNOilStation.blp	-	hZk1	-	-	-	-	Aloc,Avul	-
 nZk5	main	used	unit	Trading Zeppelin	(Warsong)	nzep	orc	units\creeps\GoblinZeppelin\GoblinZeppelin	stock	ReplaceableTextures\CommandButtons\BTNGoblinZeppelin.blp	-	oZkj	-	-	-	-	Aloc,Avul	oZkd
+nZl5	main	used	unit	Centaur Shaman	(Centaur)	ncks	creeps	units\creeps\CentaurKhan\CentaurKhan	stock	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-	-	-	-	-	-	AZl5,AZl6	-
+nZl6	main	used	building	Great Centaur Tent	(Centaur)	nct2	other	buildings\other\CentaurTent2\CentaurTent2	stock	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	-	-	-	-	-	-	-	-
 nZm0	main	used	unit	Dragon Whelp	(Dragonmaw)	nbdk	orc	units\creeps\RedDragonWelp\RedDragonWelp.mdl	stock	ReplaceableTextures\CommandButtons\BTNRedDragon.blp	-	oZm6	-	-	-	-	-	-
 nZm1	main	used	unit	Ancient Red Dragon	(Dragonmaw)	nbdk	orc	units\creeps\RedDragon\RedDragon.mdl	stock	ReplaceableTextures\CommandButtons\BTNdragon1.blp	-	oZm6	-	-	-	-	AZm6,AZm7	oZm2
 nZp0	main	used	unit	Defias Bandit	(Defias)	nban	creeps	units\creeps\Bandit\Bandit	stock	ReplaceableTextures\CommandButtons\BTNBandit.blp	-	-	-	-	-	-	Asal,Ashm	-

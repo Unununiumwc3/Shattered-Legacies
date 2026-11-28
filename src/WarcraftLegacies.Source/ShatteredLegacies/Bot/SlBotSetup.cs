@@ -53,8 +53,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
         NazjatarObjects.PillarOfWaves, NazjatarObjects.MonumentOfCurrents, NazjatarObjects.TempleOfTides });
       AiApi.RegisterHeroes(NazjatarFaction.FactionName, new List<int>
         { NazjatarObjects.LadyNazjar, NazjatarObjects.Azshara, NazjatarObjects.Atoph });
-      // 0.85.0: the Defias (no buildings: recruits by code), the Centaur Khans (no buildings), the Harpies (the Roost)
+      // 0.85.0: the Defias (no buildings: recruits by code), the Centaur Khans (Great Centaur Tents), the Harpies (the Roost)
       AiApi.RegisterHeroes(DefiasFaction.FactionName, new List<int> { DefiasObjects.Ratsbon, DefiasObjects.Clessington });
+      AiApi.RegisterHeadquarters(CentaurFaction.FactionName, new[] { CentaurObjects.GreatTent });
       AiApi.RegisterHeroes(CentaurFaction.FactionName, new List<int> { CentaurObjects.LehPrah, CentaurObjects.Ablinh,
         CentaurObjects.Hratha, CentaurObjects.Kammah, CentaurObjects.Shodo });
       AiApi.RegisterHeadquarters(HarpyFaction.FactionName, new[] { HarpyObjects.Roost });

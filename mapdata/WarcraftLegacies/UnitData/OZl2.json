@@ -21,11 +21,6 @@
       "Value": "AOcl,AOhx,ANht,AOvd,Aamk"
     },
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "AInv"
-    },
-    {
       "Id": "unsf",
       "Type": 3,
       "Value": "(Centaur)"
@@ -71,7 +66,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "The Maraudine, sons of Theradras, raid the coast of Durotar. Chain Lightning, Hex, Howl of Terror; ultimate Big Bad Voodoo."
+      "Value": "The Maraudine, sons of Theradras, raid the coast of Durotar. Innate Brilliance Aura (+0.75 mana/sec). Chain Lightning, Hex, Howl of Terror; ultimate Big Bad Voodoo."
     },
     {
       "Id": "upra",
@@ -82,6 +77,11 @@
       "Id": "usca",
       "Type": 1,
       "Value": 1.15
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,AZl2"
     }
   ]
 }

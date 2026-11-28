@@ -1,0 +1,56 @@
+{
+  "OldId": "nct2",
+  "NewId": "nZl6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "uubs",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Great Centaur Tent"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Centaur)"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.45
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.45
+    },
+    {
+      "Id": "ufma",
+      "Value": 60
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCentaurKhan.blp"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The great war-tent of a Centaur clan. Provides food, anchors the clan's camp, and cannot be destroyed."
+    }
+  ]
+}

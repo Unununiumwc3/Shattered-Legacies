@@ -36,6 +36,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
     public override void OnRegistered()
     {
       SharedFactionConfigSetup.AddSharedFactionConfig(this);
+    }
+
+    internal void AddClanQuests()
+    {
       var galak = AddQuest(Khan(0));
       var maraudine = AddQuest(Khan(1));
       var magram = AddQuest(Khan(2));
@@ -76,12 +80,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       }
     }
 
-    protected override string RewardDescription => "3 more warriors every turn (an Outrunner, an Impaler and a "
-                                                   + "Sorcerer) and 300 gold";
+    protected override string RewardDescription => "3 more warriors every turn (an Outrunner, a Sorcerer and a "
+                                                   + "Shaman) and 300 gold";
 
     protected override void OnComplete(Faction whichFaction)
     {
-      CentaurFallback.Levy?.Add(CentaurObjects.Outrunner, CentaurObjects.Impaler, CentaurObjects.Sorcerer);
+      CentaurFallback.Levy?.Add(CentaurObjects.Outrunner, CentaurObjects.Sorcerer, CentaurObjects.Shaman);
       var p = whichFaction.Player;
       if (p != null)
       {
