@@ -18,7 +18,7 @@
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AEsh,AEev,AOcr,AOww,Aamk"
+      "Value": "AEsh,AEev,AOcr,AUls,Aamk"
     },
     {
       "Id": "uabi",
@@ -71,7 +71,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Freed from the whispers of the deep, she follows the banner of whoever broke them. Shadow Strike, Evasion, Critical Strike; ultimate Bladestorm."
+      "Value": "Freed from the whispers of the deep, she follows the banner of whoever broke them. Strikes both ground and air foes in melee. Shadow Strike, Evasion, Critical Strike; ultimate Locust Swarm."
     },
     {
       "Id": "upra",
@@ -81,7 +81,7 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.0
+      "Value": 2.0
     },
     {
       "Id": "umvt",
@@ -92,6 +92,29 @@
       "Id": "umvh",
       "Type": 2,
       "Value": 240
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.5
+    },
+    {
+      "Id": "ua1g",
+      "Type": 3,
+      "Value": "air,ground,structure,debris,item,ward"
+    },
+    {
+      "Id": "ua1w",
+      "Type": 3,
+      "Value": "normal"
+    },
+    {
+      "Id": "ua1r",
+      "Value": 128
+    },
+    {
+      "Id": "uaen",
+      "Value": 1
     }
   ]
 }

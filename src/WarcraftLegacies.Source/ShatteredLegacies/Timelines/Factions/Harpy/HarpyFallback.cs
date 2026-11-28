@@ -14,10 +14,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
   // and banner of whichever commander shattered their old master.
   // - map setup: WL's harpy nests at Stonetalon (Neutral Passive) stay visible and become indestructible; N'Zoth's
   //   slayer is recorded.
-  // - run: the Black Empire's units are left behind; the nests become theirs -- Harpy Nests (harpies, food) and, the
-  //   one at the heart of the colony, the Harpy Roost (Storm-hags, the two heroes); Stonetalon Peak is theirs (the
-  //   Roost's CP: whoever holds it); Serena Bloodfeather and a flock. A VASSAL of whoever holds Stonetalon Peak (at the
-  //   start: N'Zoth's slayer), never defeated, its nests indestructible.
+  // - run: the Black Empire's units are left behind; the nests become theirs -- Harpy Nests (harpies, Flight research,
+  //   food) and, the one at the heart of the colony, the Harpy Roost hut (Storm-hags, the four matriarch heroes);
+  //   Stonetalon Peak is theirs; Serena Bloodfeather spawns at the Harpy Roost hut with a flock.
+  // - seat: the stationary, conquerable Broodmother (Prison Wagon) beside the nests (CaptureSeat + Conquest).
+  //   Autonomous flying scavengers collect corpses from nearby battles and feed her (2 corpses = 1 new harpy for the
+  //   Harpy faction's army, fighting for whoever controls the Broodmother).
   internal static class HarpyFallback
   {
     internal const float RoostX = -18505f; // the heart of the colony
@@ -29,12 +31,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
                                      + "her new keeper: {0}.";
     private static CaptureSeat _broodmother;
     private static readonly List<unit> _nests = new();
+    internal static unit RoostUnit;
+    internal static float RoostSpawnX = RoostX;
+    internal static float RoostSpawnY = RoostY;
 
     private static readonly int[] Flock =
     {
       HarpyObjects.Scout, HarpyObjects.Scout, HarpyObjects.Scout, HarpyObjects.Scout, HarpyObjects.Scout,
       HarpyObjects.Scout, HarpyObjects.Rogue, HarpyObjects.Rogue, HarpyObjects.Rogue, HarpyObjects.Rogue,
-      HarpyObjects.Windwitch, HarpyObjects.Windwitch
+      HarpyObjects.Windwitch, HarpyObjects.Windwitch, HarpyObjects.Spiritweaver
     };
 
     internal const string ArrivalText =
@@ -76,27 +81,46 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       LeaveBehind.ToNeutralHostile(p, keep);
       TakeNests(p);
       StartCps.Force(p, UNIT_N01U_STONETALON_PEAK);
-      Spawn.Units(p, RoostX, RoostY - 300f, new[] { HarpyObjects.Serena });
-      Spawn.Units(p, RoostX + 256f, RoostY - 300f, Flock);
+      SpawnAtHut(p, HarpyObjects.Serena, 1);
+      Spawn.Units(p, RoostSpawnX + 256f, RoostSpawnY - 220f, Flock);
       var overlord = LastConqueror.Of("Black Empire");
-      // 0.88.0 (maintainer): the seat is THE BROODMOTHER -- a caged hostage by the nests that cannot move; whoever
-      // brings her to 0 life takes her (CaptureSeat), and the harpies serve that player's team. At the start she is
-      // held by N'Zoth's slayer.
+      // The seat is THE BROODMOTHER -- a stationary caged hostage (Prison Wagon) by the nests; whoever brings her to
+      // 0 life takes her (CaptureSeat), and the harpies serve that player's team while scavengers feed her corpses.
       var brood = CreateUnit(p, Objects088.Broodmother, BroodX, BroodY, 270f);
       _broodmother = new CaptureSeat(brood, overlord != null && overlord != p ? overlord : p, BroodText);
       Conquest.Register(p, _ => _broodmother.Holder, overlord != p ? overlord : null, true);
+      HarpyBroodmother.Start(p, brood);
       ProtectNests(p);
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
       }
 
-      p.RepositionCamera(new Point(RoostX, RoostY));
+      p.RepositionCamera(new Point(RoostSpawnX, RoostSpawnY));
       AiApi.LogPin("Black Empire fallback -> Harpies" + (overlord != null ? ", conqueror P"
         + I2S(GetPlayerId(overlord)) : ", no conqueror"));
     }
 
-    // WL's nests become the faction's: the one nearest the colony's heart is the Roost
+    // Spawns a Harpy hero beside the central Harpy Roost hut.
+    internal static unit SpawnAtHut(player p, int heroType, int level)
+    {
+      if (p == null)
+      {
+        return null;
+      }
+
+      var x = RoostUnit != null && GetUnitTypeId(RoostUnit) != 0 ? GetUnitX(RoostUnit) : RoostSpawnX;
+      var y = (RoostUnit != null && GetUnitTypeId(RoostUnit) != 0 ? GetUnitY(RoostUnit) : RoostSpawnY) - 200f;
+      var hero = CreateUnit(p, heroType, x, y, 270f);
+      if (level > 1)
+      {
+        SetHeroLevel(hero, level, false);
+      }
+
+      return hero;
+    }
+
+    // WL's nests become the faction's: the one nearest the colony's heart is the Roost hut
     private static void TakeNests(player p)
     {
       unit roost = null;
@@ -127,9 +151,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
         }
 
         float x = GetUnitX(n), y = GetUnitY(n);
+        var isRoost = n == roost;
         RemoveUnit(n);
-        var made = CreateUnit(p, n == roost ? HarpyObjects.Roost : HarpyObjects.Nest, x, y, 270f);
+        var made = CreateUnit(p, isRoost ? HarpyObjects.Roost : HarpyObjects.Nest, x, y, 270f);
         SetUnitInvulnerable(made, true);
+        if (isRoost)
+        {
+          RoostUnit = made;
+          RoostSpawnX = x;
+          RoostSpawnY = y;
+        }
       }
     }
 

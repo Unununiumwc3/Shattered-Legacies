@@ -190,10 +190,13 @@ def main():
     brood = I("Broodmother", "n", "unit")
     write("unit", brood, "nhns", merged(mods_of("unit", "nhns"), [
         s("unam", "The Broodmother"), s("upro", "The Broodmother"), s("unsf", "(Harpies' seat)"),
-        s("umdl", "units\\undead\\MeatWagon\\MeatWagon.mdl"), s("uico", BTN + "BTNMeatWagon.blp"), real("usca", 1.3),
-        n("uhpm", 3000), n("udef", 5), n("ufoo", 0), n("ugol", 0), n("ulum", 0), s("utra", ""),
-        s("utub", "The harpies' broodmother, kept caged by whoever conquered her. The harpies serve whoever holds "
-                  "her: bring her to 0 life to take her.")]))
+        s("umdl", "units\\other\\IllidanEvilCaged\\IllidanEvilCaged"),
+        s("uico", BTN + "BTNCagedIllidan.blp"), real("usca", 1.3),
+        n("uhpm", 3000), n("udef", 5), n("umpm", 200), n("umpi", 0), r("umpr", 0.0),
+        n("ufoo", 0), n("ugol", 0), n("ulum", 0), s("utra", ""),
+        s("utub", "The harpies' caged broodmother. Scavengers feed her corpses from nearby battles -- her mana bar "
+                  "shows feeding progress (2 corpses = 1 new harpy for the harpy army). The harpies serve whoever "
+                  "holds her: bring her to 0 life to take her.")]))
 
     # ------------------------------------------------------------ Acherus in flight
     winter = I("RemorselessWinter", "A", "ability")

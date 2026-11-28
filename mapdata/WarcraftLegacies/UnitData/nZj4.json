@@ -33,7 +33,12 @@
     {
       "Id": "utra",
       "Type": 3,
-      "Value": "nZj0,nZj1,nZj2"
+      "Value": "nZj0,nZj1,nZj2,nZj9"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "R09X"
     },
     {
       "Id": "ufma",
@@ -47,7 +52,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "A nest of the Stonetalon harpies. Trains Harpy Scouts, Rogues and Windwitches; provides food."
+      "Value": "A nest of the Stonetalon harpies. Trains Harpy Scouts, Rogues, Windwitches and Spiritweavers; researches Flight and provides food."
     }
   ]
 }

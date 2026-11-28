@@ -267,9 +267,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
       {
         Trigger = "N'Zoth is lost",
         Description = "With N'Zoth's tether severed the harpies of Stonetalon imprint on the banner of whoever slew "
-                      + "him: you play the Harpies -- their nests, a few harpy kinds and two matriarchs -- sworn to "
-                      + "whoever holds the caged Broodmother by the nests. Everything else of the Black Empire is "
-                      + "lost.",
+                      + "him: you play the Harpies -- their nests, ethereal casters, four matriarchs and autonomous "
+                      + "scavengers that feed corpses from nearby battles to the caged Broodmother -- sworn to "
+                      + "whoever holds her. Everything else of the Black Empire is lost.",
         Decision = HourglassData.DecisionBlackEmpire, Condition = HourglassData.ConditionBlackEmpire,
         Hq = new[] { UNIT_U01Z_OLD_GOD_NZOTH },
         RequireTriggerForForcedFallback = true,

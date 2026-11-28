@@ -58,7 +58,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       AiApi.RegisterHeroes(CentaurFaction.FactionName, new List<int> { CentaurObjects.LehPrah, CentaurObjects.Ablinh,
         CentaurObjects.Hratha, CentaurObjects.Kammah, CentaurObjects.Shodo });
       AiApi.RegisterHeadquarters(HarpyFaction.FactionName, new[] { HarpyObjects.Roost });
-      AiApi.RegisterHeroes(HarpyFaction.FactionName, new List<int> { HarpyObjects.Serena, HarpyObjects.Hatelash });
+      AiApi.RegisterHeroes(HarpyFaction.FactionName, new List<int>
+        { HarpyObjects.Serena, HarpyObjects.Hatelash, HarpyObjects.Rathtalon, HarpyObjects.Shelda });
       // 0.86.0: the Dark Iron (Ironforge's tree as copies; Dagran is WL's legend) and the Furbolgs (lodge + Nafien)
       // 0.87.0: the Throne of Thaurissan is their HQ, the Shrine of Ursoc the Furbolgs' (inside their dens)
       AiApi.RegisterHeadquarters(DarkIronFaction.FactionName, new[] { DarkIronObjects.ThroneOfThaurissan,
