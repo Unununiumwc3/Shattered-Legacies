@@ -712,7 +712,7 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.OpOrders++;
       SimpleBot.OrdersIssued++;
       AiScheduler.CountOrder(u, x, y);
-      IssuePointOrder(u, "attack", x, y);
+      AiNativeTrace.Point(u, "attack", x, y);
     }
 
     // ---- 0.44: stalled units (engine overload vs. target flapping) ------------------------------------------

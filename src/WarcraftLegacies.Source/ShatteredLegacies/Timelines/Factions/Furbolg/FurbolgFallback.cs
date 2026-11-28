@@ -90,7 +90,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       {
         Levy(p);
         Empower(p);
-      }), 1, () => p.GetPlayerData().Faction == furbolgs);
+      }), 1, () => p.GetPlayerData().Faction == furbolgs, diagnosticName: "FurbolgFallback:89");
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
@@ -145,6 +145,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
     // +3 damage, +1 armour, +60 life per tree on every furbolg of theirs (the difference to what it has)
     private static void Empower(player p)
     {
+      var removed = new List<unit>();
+      foreach (var entry in _applied)
+        if (GetUnitTypeId(entry.Key) == 0) removed.Add(entry.Key);
+      foreach (var removedUnit in removed) _applied.Remove(removedUnit);
       var level = Trees(p);
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, p, null);

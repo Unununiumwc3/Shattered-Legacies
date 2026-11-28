@@ -32,6 +32,6 @@ public sealed class TurnResearch
       {
         player.SetTechResearched(turnResearch._researchId, 1);
       }
-    });
+    }, diagnosticName: "TurnResearch:29");
   }
 }

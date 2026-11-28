@@ -198,7 +198,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         {
           SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + ArrivalIncome);
         }
-      });
+      }, diagnosticName: "TimelineSystem:195");
     }
 
     private static void Later(System.Action action)

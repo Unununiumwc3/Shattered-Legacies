@@ -23,7 +23,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
       _x = x;
       _y = y;
       _types.AddRange(types);
-      GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, Levy, 1, () => Active);
+      GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, Levy, 1, () => Active, diagnosticName: "TurnLevy:25");
     }
 
     internal TurnLevy WithFoodCap(int maxFood)

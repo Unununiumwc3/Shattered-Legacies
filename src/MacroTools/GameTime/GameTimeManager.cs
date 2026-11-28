@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 
 namespace MacroTools.GameTime;
@@ -60,21 +60,21 @@ public static class GameTimeManager
   }
 
   /// <summary>Execute once on the given turn.</summary>
-  public static void RegisterOnTurn(int startTurn, Action callback, Func<bool>? condition = null)
+  public static void RegisterOnTurn(int startTurn, Action callback, Func<bool>? condition = null, string diagnosticName = "")
   {
-    _turnScheduler.Register(startTurn, callback, startTurn, 1, condition);
+    _turnScheduler.Register(startTurn, callback, startTurn, 1, condition, diagnosticName);
   }
 
   /// <summary>Execute repeatedly every N turns starting from startTurn, bounded.</summary>
-  public static void RegisterOnTurnRange(int startTurn, int endTurn, Action callback, int interval = 1, Func<bool>? condition = null)
+  public static void RegisterOnTurnRange(int startTurn, int endTurn, Action callback, int interval = 1, Func<bool>? condition = null, string diagnosticName = "")
   {
-    _turnScheduler.Register(startTurn, callback, endTurn, interval, condition);
+    _turnScheduler.Register(startTurn, callback, endTurn, interval, condition, diagnosticName);
   }
 
   /// <summary>Execute repeatedly every N turns starting from startTurn, indefinitely.</summary>
-  public static void RegisterOnTurnRepeating(int startTurn, Action callback, int interval = 1, Func<bool>? condition = null)
+  public static void RegisterOnTurnRepeating(int startTurn, Action callback, int interval = 1, Func<bool>? condition = null, string diagnosticName = "")
   {
-    _turnScheduler.Register(startTurn, callback, TurnCallback.Infinite, interval, condition);
+    _turnScheduler.Register(startTurn, callback, TurnCallback.Infinite, interval, condition, diagnosticName);
   }
 
   /// <summary>Skips the game forward a number of turns.</summary>
@@ -88,9 +88,14 @@ public static class GameTimeManager
 
   private static void EndTurn()
   {
-    Turn++;
-    GameTimeDialog.UpdateTitle();
-    _turnScheduler.Process(Turn);
+    Utils.RuntimeTrace.Enter("turn:" + (Turn + 1));
+    try
+    {
+      Turn++;
+      GameTimeDialog.UpdateTitle();
+      _turnScheduler.Process(Turn);
+    }
+    finally { Utils.RuntimeTrace.Exit(); }
   }
 
   [EditorBrowsable(EditorBrowsableState.Never)]

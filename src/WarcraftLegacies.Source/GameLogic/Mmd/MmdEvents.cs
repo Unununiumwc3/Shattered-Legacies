@@ -256,7 +256,7 @@ public static class MmdEvents
 
         stats.CpMinutesOwned += 1f;
       }
-    });
+    }, diagnosticName: "MmdEvents:240");
   }
 
   private static void SetupGoldTracking()
@@ -320,7 +320,7 @@ public static class MmdEvents
 
         stats.TurnsSurvived = GameTimeManager.Turn;
       }
-    });
+    }, diagnosticName: "MmdEvents:306");
   }
 
   private static void SetupCapitalEvents()

@@ -54,6 +54,6 @@ public static class CheatSkipCinematic
       {
         _skipTrigger.Dispose();
       }
-    });
+    }, diagnosticName: "CheatSkipCinematic:51");
   }
 }

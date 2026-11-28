@@ -147,7 +147,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         while ((u = FirstOfGroup(g)) != null)
         {
           GroupRemoveUnit(g, u);
-          if (cast >= PerCast || !Victim(u))
+          if (cast >= PerCast) break;
+          if (!Victim(u))
           {
             continue;
           }

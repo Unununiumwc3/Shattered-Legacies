@@ -20,6 +20,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     private const int RefineOn = 852150;  // faeriefireon (Refine Oil, Faerie Fire based since 0.62)
     private const int RefineOff = 852151; // faeriefireoff
 
+    private static unit _supply;
+    private static int _scanIn = 30;
     internal static player Owner;
     internal static int OilRate;                  // oil per minute the platforms pump (the scoreboard)
     internal static List<unit> Platforms = new();
@@ -45,10 +47,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       TriggerAddAction(trained, () => AiApi.Safe("kezan oil rig", OnTrained));
       var ordered = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(ordered, p, EVENT_PLAYER_UNIT_ISSUED_ORDER, null);
-      TriggerAddAction(ordered, () => AiApi.Safe("kezan refine toggle", OnOrder));
+      TriggerAddAction(ordered, () =>
+      {
+        var order = GetIssuedOrderId();
+        if ((order == 852150 || order == 852151) && Refineries.Contains(GetTriggerUnit()))
+          AiApi.Safe("kezan refine toggle unit=" + I2S(GetHandleId(GetTriggerUnit())) + " order=" + I2S(order), OnOrder);
+      });
       var cast = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(cast, p, EVENT_PLAYER_UNIT_SPELL_EFFECT, null);
-      TriggerAddAction(cast, () => AiApi.Safe("kezan refine cast", OnCast));
+      TriggerAddAction(cast, () =>
+      {
+        if (GetSpellAbilityId() == KezanEnterpriseConfig.RefineAbility)
+          AiApi.Safe("kezan refine cast unit=" + I2S(GetHandleId(GetTriggerUnit())) + " ability=" + I2S(GetSpellAbilityId()), OnCast);
+      });
+      var constructed = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(constructed, p, EVENT_PLAYER_UNIT_CONSTRUCT_FINISH, null);
+      TriggerRegisterPlayerUnitEvent(constructed, p, EVENT_PLAYER_UNIT_UPGRADE_FINISH, null);
+      TriggerAddAction(constructed, () => RegisterRefinery(GetTriggerUnit()));
+      var acquired = CreateTrigger();
+      for (var id = 0; id < 28; id++)
+        TriggerRegisterPlayerUnitEvent(acquired, Player(id), EVENT_PLAYER_UNIT_CHANGE_OWNER, null);
+      TriggerAddAction(acquired, () => RegisterRefinery(GetTriggerUnit()));
       FindRefineries();
       Update();
     }
@@ -64,15 +83,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (GetUnitTypeId(u) == KezanEnterpriseConfig.OilRefinery && Alive(u) && !Refineries.Contains(u))
-        {
-          Refineries.Add(u);
-          AutoOn.Add(true);
-          IssueImmediateOrderById(u, RefineOn); // autocast on (bots never touch it)
-        }
+        RegisterRefinery(u);
       }
 
       DestroyGroup(g);
+    }
+
+    private static void RegisterRefinery(unit u)
+    {
+      if (u == null || GetOwningPlayer(u) != Owner || GetUnitTypeId(u) != KezanEnterpriseConfig.OilRefinery
+          || !Alive(u) || Refineries.Contains(u)) return;
+      Refineries.Add(u);
+      AutoOn.Add(true);
+      IssueImmediateOrderById(u, RefineOn);
     }
 
     private static void OnOrder()
@@ -106,6 +129,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     // the first Oil Supply the player has that stands (the oil store)
     internal static unit Supply()
     {
+      if (Alive(_supply) && GetOwningPlayer(_supply) == Owner
+          && GetUnitTypeId(_supply) == KezanEnterpriseObjects.OilSupply) return _supply;
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, Owner, null);
       unit found = null;
@@ -116,10 +141,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         if (found == null && GetUnitTypeId(u) == KezanEnterpriseObjects.OilSupply && Alive(u))
         {
           found = u;
+          break;
         }
       }
 
       DestroyGroup(g);
+      _supply = found;
       return found;
     }
 
@@ -182,7 +209,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     // every 5 s: each refinery with autocast on whose Refine Oil is ready refines (and goes on cooldown)
     private static void AutoRefine()
     {
-      FindRefineries(); // one that came later
+      _scanIn -= 5;
+      if (_scanIn <= 0)
+      {
+        _scanIn = 30;
+        FindRefineries(); // fallback for script-created buildings without construction events
+      }
       for (var i = Refineries.Count - 1; i >= 0; i--)
       {
         var r = Refineries[i];

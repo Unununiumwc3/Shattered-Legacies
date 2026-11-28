@@ -372,7 +372,7 @@ namespace WarcraftLegacies.Source.Ai
     // Switch: -orders idle|all (AiDebug). Counters for the dump's UNITS section and the heartbeat file.
     internal static bool OrdersIdleOnly = true;
     internal static int OrdersIssued;          // all attack orders since game start (army + gather)
-    internal static string[] TaskRing = new string[48]; // last started periodic tasks (freeze diagnosis); 0.40: 12 -> 48
+    internal static string[] TaskRing = new string[128]; // bounded entry/exit/error breadcrumbs
                                                          // (combat and production run through Safe now)
     internal static int TaskRingPos;
     private const float ObjectiveRadius = 1500f;   // v14: scripted-doctrine step clear/capture radius
@@ -2465,15 +2465,19 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Safe(string name, System.Action task)
     {
-      TaskRing[TaskRingPos] = TimeTag(_clock) + " " + name; // 0.39: freeze diagnosis (heartbeat file)
-      TaskRingPos = (TaskRingPos + 1) % TaskRing.Length;
+      MacroTools.Utils.RuntimeTrace.Enter(name);
       try
       {
         task();
       }
       catch (System.Exception e)
       {
+        MacroTools.Utils.RuntimeTrace.Record("error " + name + ": " + e.Message);
         TickError(name, e);
+      }
+      finally
+      {
+        MacroTools.Utils.RuntimeTrace.Exit();
       }
     }
 
@@ -2507,7 +2511,14 @@ namespace WarcraftLegacies.Source.Ai
       AiScheduler.AddWave(k++, "kill targets", AiMissions.AssignKillTargets);         // v31/v34.2
       AiScheduler.AddWave(k++, "cp grants", AiMissions.RunCpGrants);                  // v31
       AiScheduler.AddWave(k++, "ragnaros", AiMissions.RunRagnarosMission);
-      AiScheduler.AddWave(k++, "hero visits", AiHeroVisits.Run);                      // 0.35.2
+      k++; // preserve every subsequent wave task's phase
+      for (var visitBot = 0; visitBot < 24; visitBot++)
+      {
+        var index = visitBot;
+        var visit = AiScheduler.Add("hero visits " + I2S(index), 60, (31 + index * 2) % 60,
+          () => AiHeroVisits.RunForBot(index), true);
+        visit.Wave = true;
+      }
       AiScheduler.AddWave(k++, "quest runner", AiQuestRunner.Run);                    // 0.76.0
       AiScheduler.AddWave(k++, "hero care", AiHeroCare.Run);                          // 0.36
       AiScheduler.AddWave(k++, "hero skills", AiHeroSkills.Run);                      // 0.38
@@ -2840,7 +2851,7 @@ namespace WarcraftLegacies.Source.Ai
           OpOrders++;
           OrdersIssued++;
           AiScheduler.CountOrder(u, tx, ty); // 0.40: distance bucket, idle at target
-          IssuePointOrder(u, "attack", tx, ty);
+          AiNativeTrace.Point(u, "attack", tx, ty);
         }
       }
     }
@@ -2853,7 +2864,7 @@ namespace WarcraftLegacies.Source.Ai
         OpOrders++;
         OrdersIssued++;
         AiScheduler.CountOrder(u, ax, ay); // 0.40
-        IssuePointOrder(u, "attack", ax, ay); // v12: fight to the rally point, not walk blindly
+        AiNativeTrace.Point(u, "attack", ax, ay); // v12: fight to the rally point, not walk blindly
       }
     }
 
@@ -2942,7 +2953,7 @@ namespace WarcraftLegacies.Source.Ai
   {
     // Bump on every code drop. Shown by the -version command and in every -dump header, so we can always
     // tell which AI build a map actually contains (a stale build looked exactly like "the new commands are broken").
-    public const string Build = "0.89.5";
+    public const string Build = "0.89.6";
 
     public static void Setup()
     {

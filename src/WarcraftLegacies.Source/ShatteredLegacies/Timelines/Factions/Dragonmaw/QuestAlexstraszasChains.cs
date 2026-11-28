@@ -48,7 +48,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
         {
           _drakes.Add(CreateUnit(p, RedDrake, GrimBatolX, GrimBatolY - 256f, 270f));
         }
-      }), 1, () => !_broken && p.GetPlayerData().Faction == whichFaction);
+      }), 1, () => !_broken && p.GetPlayerData().Faction == whichFaction, diagnosticName: "QuestAlexstraszasChains:44");
 
       var death = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(death, p, EVENT_PLAYER_UNIT_DEATH, null);

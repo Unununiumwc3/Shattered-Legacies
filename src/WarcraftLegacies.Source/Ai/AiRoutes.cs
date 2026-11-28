@@ -136,6 +136,7 @@ namespace WarcraftLegacies.Source.Ai
         if (open != _rockOpen[gidx])
         {
           _compDirty = true; // 0.47: theatres follow the rocks
+          ClearTrees();
         }
 
         _rockOpen[gidx] = open;
@@ -577,7 +578,7 @@ namespace WarcraftLegacies.Source.Ai
 
       if (!Chain(GetOwningPlayer(u), u, x, y))
       {
-        IssuePointOrder(u, "move", x, y);
+        AiNativeTrace.Point(u, "move", x, y);
       }
     }
 
@@ -1671,7 +1672,7 @@ namespace WarcraftLegacies.Source.Ai
     // 0.44.2: TreeSlots trees kept at once (flat arrays, slot s at offset s * Nodes). One tree only (0.44.1) was
     // recomputed whenever the loop alternated between destinations -- the attack group's target and the rest's
     // staging CP: up to 78318 ops in one slot in the 9.5-hour game.
-    private const int TreeSlots = 4;
+    private const int TreeSlots = 32;
     private static float[] _rdist;
     private static int[] _rnext;      // next node toward the destination
     private static int[] _rnextEdge;  // edge used for that step: >= 0 walking edge, < 0 portal edge -(i + 1)
@@ -1679,7 +1680,9 @@ namespace WarcraftLegacies.Source.Ai
     private static List<int>[] _padjIn; // node -> portal edges ENDING there (for the backward search)
     private static int[] _treeTo = new int[TreeSlots];
     private static player[] _treePlayer = new player[TreeSlots];
-    private static float[] _treeAt = new float[TreeSlots];
+    private static bool[][] _treeAccess = new bool[TreeSlots][];
+    private static float[][] _entryCosts = new float[29][];
+    private static float[] _costAt = new float[29];
     private static int _treeNext;
     private static int _tb;           // offset of the slot in use
     internal static int Trees;
@@ -1695,9 +1698,10 @@ namespace WarcraftLegacies.Source.Ai
     // the slot holding the tree for (p, to) at this moment -- computed if needed (round-robin replacement)
     private static int TreeFor(player p, int to)
     {
+      RefreshEntryCosts(p);
       for (var k = 0; k < TreeSlots; k++)
       {
-        if (_treeTo[k] == to && _treePlayer[k] == p && _treeAt[k] == SimpleBot.Clock)
+        if (_treeTo[k] == to && _treePlayer[k] == p && SameAccess(k, p))
         {
           return k;
         }
@@ -1709,12 +1713,46 @@ namespace WarcraftLegacies.Source.Ai
       return s;
     }
 
+    // Enemy-held nodes affect path costs as well as topology. Snapshot once per
+    // player/AI tick (the old cache's validity window), invalidating only on change.
+    private static void RefreshEntryCosts(player p)
+    {
+      var pid = p == null ? 28 : GetPlayerId(p);
+      var costs = _entryCosts[pid];
+      if (costs != null && _costAt[pid] == SimpleBot.Clock) return;
+      var changed = costs == null;
+      if (costs == null) costs = new float[AiRouteData.Nodes];
+      for (var i = 0; i < costs.Length; i++)
+      {
+        var cost = EnterCost(p, i);
+        if (costs[i] != cost) changed = true;
+        costs[i] = cost;
+      }
+      SimpleBot.WaveOps += costs.Length;
+      _entryCosts[pid] = costs;
+      _costAt[pid] = SimpleBot.Clock;
+      if (changed)
+        for (var i = 0; i < TreeSlots; i++)
+          if (_treePlayer[i] == p) _treeTo[i] = -1;
+    }
+
+    private static bool SameAccess(int slot, player p)
+    {
+      var access = _treeAccess[slot];
+      if (access == null || access.Length != _pUnit.Count) return false;
+      for (var i = 0; i < access.Length; i++)
+        if (access[i] != PortalAllowed(p, i)) return false;
+      return true;
+    }
+
     private static void BackwardTree(player p, int to, int slot)
     {
       Trees++;
       _treeTo[slot] = to;
       _treePlayer[slot] = p;
-      _treeAt[slot] = SimpleBot.Clock;
+      var access = new bool[_pUnit.Count];
+      for (var i = 0; i < access.Length; i++) access[i] = PortalAllowed(p, i);
+      _treeAccess[slot] = access;
       var n = AiRouteData.Nodes;
       if (_rdist == null)
       {
@@ -1791,7 +1829,7 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      nd += EnterCost(p, v);
+      nd += _entryCosts[p == null ? 28 : GetPlayerId(p)][v];
       if (_rdist[_tb + u] < 0f || nd < _rdist[_tb + u])
       {
         _rdist[_tb + u] = nd;
@@ -1886,7 +1924,7 @@ namespace WarcraftLegacies.Source.Ai
 
           if (points == 0)
           {
-            IssueTargetOrderById(u, OrderSmart, gate);
+            AiNativeTrace.TargetId(u, OrderSmart, gate);
           }
           else
           {
@@ -2124,7 +2162,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         AiScheduler.CountOrder(u, x, y);
         AiProbe.Sample(u, x, y); // 0.46: before the order -- only units that are idle now are sampled
-        IssuePointOrderById(u, OrderAttack, x, y);
+        AiNativeTrace.PointId(u, OrderAttack, x, y);
       }
       else
       {

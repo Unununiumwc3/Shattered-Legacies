@@ -93,7 +93,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         {
           SetPlayerTechResearched(Player(i), HourglassData.EliteCondition, 1);
         }
-      }));
+      }), diagnosticName: "EliteChoices:90");
       var t = CreateTimer();
       TimerStart(t, 5f, true, () => AiApi.Safe("elite choices", Check));
     }

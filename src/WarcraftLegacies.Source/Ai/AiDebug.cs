@@ -71,12 +71,14 @@ public static class AiDebug
   {
     // 0.39.9: -version works in every build (also Access = Off): read-only, shows which map and bot build is running.
     Register("-version", OnVersion, Level.Read);
+    RuntimeTrace.Observer = OnTrace;
 
     if (Access == CommandAccess.Off)
     {
       return;
     }
 
+    RegisterLoose("-trace", OnTraceCommand, Level.Heavy);
     Register("-debug1", () => Toggle(On1, "state"), Level.Heavy);
     Register("-debug2", () => Toggle(On2, "load"), Level.Heavy);
     Register("-debug3", () => Toggle(On3, "decisions"), Level.Heavy);
@@ -194,7 +196,8 @@ public static class AiDebug
     PreloadGenClear();
     PreloadGenStart();
     Preload("WLAI heartbeat build=" + AiSetup.Build + " t=" + FileTime(SimpleBot.Clock) + " units-on-map=" + I2S(_hbMapUnits)
-            + " turn=" + I2S(GameTimeManager.Turn) + " orders/min=" + I2S(_hbOrdersPerMin) + " orders=" + SimpleBot.OrdersMode());
+            + " turn=" + I2S(GameTimeManager.Turn) + " orders/min=" + I2S(_hbOrdersPerMin) + " orders=" + SimpleBot.OrdersMode()
+            + " trace=" + _traceMode + " max-depth=" + I2S(RuntimeTrace.MaxDepth) + " trace-errors=" + I2S(RuntimeTrace.ObserverErrors));
     if (Logger.LastError is { } error)
     {
       var line = error.Replace("\r", " ").Replace("\n", " ");
@@ -210,6 +213,46 @@ public static class AiDebug
     }
 
     PreloadGenEnd("WLAI_heartbeat.txt");
+  }
+
+  // Default: two checkpoints per turn. Per-callback persistence is opt-in.
+  // "all" deliberately adds file I/O at every traced callback; use for a short reproduction.
+  private static string _traceMode = "boundary";
+  private static void OnTraceCommand()
+  {
+    var text = GetEventPlayerChatString();
+    if (text == "-trace off") _traceMode = "off";
+    else if (text == "-trace all") _traceMode = "all";
+    else if (text == "-trace boundary") _traceMode = "boundary";
+    else if (text == "-trace turn") _traceMode = "turn";
+    else
+    {
+      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12, "Use -trace boundary|turn|all|off with -autodump. turn/all add diagnostic file I/O.");
+      return;
+    }
+    RuntimeTrace.NativeDetails = _traceMode == "all";
+    DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12, "Freeze checkpoints: " + _traceMode + " (requires -autodump).");
+  }
+
+  private static void OnTrace(string message)
+  {
+    var entry = SimpleBot.TimeTag(SimpleBot.Clock) + " " + message;
+    SimpleBot.TaskRing[SimpleBot.TaskRingPos] = entry;
+    SimpleBot.TaskRingPos = (SimpleBot.TaskRingPos + 1) % SimpleBot.TaskRing.Length;
+    if (_autoDumpFor == null || _traceMode == "off" ||
+        (_traceMode != "all" && !message.Contains("turn:") && !(_traceMode == "turn" && message.Contains("callback:")))) return;
+    if (GetLocalPlayer() != _autoDumpFor) return;
+    PreloadGenClear();
+    PreloadGenStart();
+    Preload("WLAI checkpoint build=" + AiSetup.Build + " t=" + FileTime(SimpleBot.Clock)
+      + " turn=" + I2S(GameTimeManager.Turn) + " mode=" + _traceMode + " max-depth=" + I2S(RuntimeTrace.MaxDepth));
+    Preload(entry.Length > PreloadChunk ? entry.Substring(0, PreloadChunk) : entry);
+    for (var i = 0; i < RuntimeTrace.Stack.Count; i++)
+    {
+      var frame = "active " + I2S(i) + " " + RuntimeTrace.Stack[i];
+      Preload(frame.Length > PreloadChunk ? frame.Substring(0, PreloadChunk) : frame);
+    }
+    PreloadGenEnd("WLAI_checkpoint.txt");
   }
 
   private static int CountMapUnits()
@@ -799,7 +842,7 @@ public static class AiDebug
     var p = GetTriggerPlayer();
     DisplayTimedTextToPlayer(p, 0, 0, 20, "|cffffcc00Bot AI|r " + AiSetup.Build + " (commands: " + (Access == CommandAccess.HostOnly ? "host only" : "everyone")
       + ") -- full list: README.md."
-      + " Most used: -dump  -autodump  -why  -track  -portals  -heroes  -edges  -xy  -id  -autopilot  -version");
+      + " Most used: -dump  -autodump  -trace boundary|turn|all|off  -why  -track  -portals  -heroes  -edges  -xy  -id  -autopilot  -version");
   }
 
   // 0.52: the map title in -version; a map that hosts the bot sets its own through AiApi.SetMapTitle.

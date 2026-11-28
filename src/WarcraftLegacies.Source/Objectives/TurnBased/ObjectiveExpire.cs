@@ -35,11 +35,11 @@ public sealed class ObjectiveExpire : Objective
     _questName = questName;
     ShowsInPopups = false;
 
-    GameTimeManager.RegisterOnTurn(expirationTurn, OnExpire);
+    GameTimeManager.RegisterOnTurn(expirationTurn, OnExpire, diagnosticName: "ObjectiveExpire:38");
 
     if (expirationTurn > WarningTurnsBeforeExpiry)
     {
-      GameTimeManager.RegisterOnTurn(expirationTurn - WarningTurnsBeforeExpiry, OnWarning);
+      GameTimeManager.RegisterOnTurn(expirationTurn - WarningTurnsBeforeExpiry, OnWarning, diagnosticName: "ObjectiveExpire:42");
     }
   }
 

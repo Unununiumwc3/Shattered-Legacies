@@ -136,10 +136,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       Conquest.Register(p, DungeonObjects.ThroneRoom, _controller, true);
       ProtectHalls(p);
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("dark iron charter",
-        () => Charter(p)), 1, () => p.GetPlayerData().Faction == darkIron);
+        () => Charter(p)), 1, () => p.GetPlayerData().Faction == darkIron, diagnosticName: "DarkIronFallback:138");
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + GatebreakerTurns, () =>
         AiApi.Safe("dark iron gatebreaker", () => Gatebreaker(p)), GatebreakerTurns,
-        () => p.GetPlayerData().Faction == darkIron);
+        () => p.GetPlayerData().Faction == darkIron, diagnosticName: "DarkIronFallback:140");
       if (_statue != null)
       {
         UnitAddAbility(_statue, DarkIronForcesObjects.WillOfTheEmperor);
@@ -290,7 +290,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       {
         CreateUnit(p, DarkIronObjects.WarGolem, fx, fy, 270f);
         CreateUnit(p, DarkIronObjects.MortarTeam, fx + 128f, fy, 270f);
-      }, 1, () => p.GetPlayerData().Faction == faction);
+      }, 1, () => p.GetPlayerData().Faction == faction, diagnosticName: "DarkIronFallback:289");
     }
 
     private static bool IsHall(unit u)

@@ -28,13 +28,14 @@ namespace WarcraftLegacies.Source.Ai
     private static readonly Dictionary<string, float> _since = new();
     private static readonly Dictionary<string, float> _pauseUntil = new();
 
-    public static void Run()
+    public static void RunForBot(int botIndex)
     {
+      if (botIndex >= SimpleBot.Bots.Count) return;
       var list = AiConfig.HeroVisits;
       for (var v = 0; v < list.Count; v++)
       {
         var hv = list[v];
-        for (var b = 0; b < SimpleBot.Bots.Count; b++)
+        for (var b = botIndex; b <= botIndex; b++)
         {
           var p = SimpleBot.Bots[b];
           var key = I2S(v) + "|" + I2S(GetPlayerId(p));
@@ -45,7 +46,7 @@ namespace WarcraftLegacies.Source.Ai
           var open = q != null && q.Progress == QuestProgress.Incomplete;
           var hero = _hero.ContainsKey(key) ? _hero[key] : null;
           float hx = hv.X, hy = hv.Y;
-          if (hv.AtBookPedestal)
+          if (hv.AtBookPedestal && (open || hero != null))
           {
             AiRitual.Pedestal(ref hx, ref hy); // 0.50: WL puts the Book in Dalaran OR Gilneas -- where it really is
           }

@@ -48,7 +48,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
         CreateUnit(p, DragonmawObjects.DragonRider, PortX, PortY - 256f, 270f);
         CreateUnit(p, DragonmawObjects.DragonRider, PortX + 128f, PortY - 256f, 270f);
-      }), 3, () => p.GetPlayerData().Faction == whichFaction);
+      }), 3, () => p.GetPlayerData().Faction == whichFaction, diagnosticName: "QuestOldPact:41");
     }
 
     private static bool ClanInPlay()

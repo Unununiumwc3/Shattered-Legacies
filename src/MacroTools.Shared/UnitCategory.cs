@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace MacroTools.Shared;
 
@@ -123,7 +123,7 @@ public static class UnitCategoryExtensions
     return category.ToString();
   }
 
-  public static string ToFriendlyString(this List<UnitCategory> categories, Func<string, string>? translate = null)
+  public static string ToFriendlyString(this List<UnitCategory> categories)
   {
     var parts = new List<string>(categories.Count);
 
@@ -132,7 +132,7 @@ public static class UnitCategoryExtensions
       var categoryName = category.ToFriendlyString();
       if (!string.IsNullOrEmpty(categoryName))
       {
-        parts.Add(translate?.Invoke(categoryName) ?? categoryName);
+        parts.Add(categoryName);
       }
     }
 

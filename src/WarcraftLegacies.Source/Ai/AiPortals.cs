@@ -24,9 +24,10 @@ namespace WarcraftLegacies.Source.Ai
     private const string FxIn = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl";
     private const string FxOut = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl";
 
-    private static trigger _enter;
     private static Dictionary<region, unit> _gateOf = new();
-    private static HashSet<unit> _watched = new();
+    private static Dictionary<unit, region> _watched = new();
+    private static Dictionary<unit, rect> _watchBounds = new();
+    private static Dictionary<unit, trigger> _watchTriggers = new();
     private static Dictionary<unit, unit> _ticket = new();     // unit -> waygate it should take
     private static Dictionary<unit, float> _exitX = new();
     private static Dictionary<unit, float> _exitY = new();
@@ -44,25 +45,28 @@ namespace WarcraftLegacies.Source.Ai
     // called for the waygate of every portal edge (AiRoutes.AddPortalEdge); once per waygate
     internal static void Watch(unit gate)
     {
-      if (gate == null || _watched.Contains(gate))
+      if (gate == null || GetUnitTypeId(gate) == 0) return;
+      float gx = GetUnitX(gate), gy = GetUnitY(gate);
+      if (_watched.ContainsKey(gate))
       {
+        var old = _watchBounds[gate];
+        if (GetRectCenterX(old) == gx && GetRectCenterY(old) == gy) return;
+        var existing = _watched[gate];
+        RegionClearRect(existing, old);
+        SetRect(old, gx - Area, gy - Area, gx + Area, gy + Area);
+        RegionAddRect(existing, old);
         return;
       }
-
-      if (_enter == null)
-      {
-        _enter = CreateTrigger();
-        TriggerAddAction(_enter, OnEnter);
-      }
-
-      _watched.Add(gate);
-      float gx = GetUnitX(gate), gy = GetUnitY(gate);
       var box = Rect(gx - Area, gy - Area, gx + Area, gy + Area);
       var reg = CreateRegion();
       RegionAddRect(reg, box);
-      RemoveRect(box);
+      var enter = CreateTrigger();
+      TriggerAddAction(enter, OnEnter);
+      TriggerRegisterEnterRegion(enter, reg, null);
+      _watched[gate] = reg;
+      _watchBounds[gate] = box;
+      _watchTriggers[gate] = enter;
       _gateOf[reg] = gate;
-      TriggerRegisterEnterRegion(_enter, reg, null);
     }
 
     // on issue (AiRoutes.Chain): close enough to teleport now -- the enter event will not come
@@ -77,6 +81,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void SetTicket(unit u, unit gate, float ex, float ey, float dx, float dy)
     {
+      Watch(gate); // moved gates must have their entry region updated before issuing a ticket
       _ticket[u] = gate;
       _exitX[u] = ex;
       _exitY[u] = ey;
@@ -97,10 +102,32 @@ namespace WarcraftLegacies.Source.Ai
     // result does not depend on the dictionary's iteration order (desync-safe).
     internal static void Clean()
     {
+      var goneGates = new List<unit>();
+      var liveGates = new List<unit>();
+      foreach (var entry in _watched)
+      {
+        if (GetUnitTypeId(entry.Key) == 0 || GetUnitState(entry.Key, UNIT_STATE_LIFE) <= 0.405f)
+          goneGates.Add(entry.Key);
+        else liveGates.Add(entry.Key);
+      }
+      foreach (var liveGate in liveGates) Watch(liveGate);
+      foreach (var gate in goneGates)
+      {
+        var reg = _watched[gate];
+        DestroyTrigger(_watchTriggers[gate]);
+        RemoveRegion(reg);
+        RemoveRect(_watchBounds[gate]);
+        _gateOf.Remove(reg);
+        _watched.Remove(gate);
+        _watchBounds.Remove(gate);
+        _watchTriggers.Remove(gate);
+        _fxAt.Remove(gate);
+      }
       var dead = new List<unit>();
       foreach (var kv in _ticket)
       {
-        if (GetUnitTypeId(kv.Key) == 0 || GetUnitState(kv.Key, UNIT_STATE_LIFE) <= 0.405f)
+        if (GetUnitTypeId(kv.Key) == 0 || GetUnitState(kv.Key, UNIT_STATE_LIFE) <= 0.405f
+            || GetUnitTypeId(kv.Value) == 0 || GetUnitState(kv.Value, UNIT_STATE_LIFE) <= 0.405f)
         {
           dead.Add(kv.Key);
         }

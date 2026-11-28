@@ -90,25 +90,28 @@ namespace WarcraftLegacies.Source.Ai
       SlotNo++;
       var afterOver = LastSlotOps > Budget;
       var slotOps = 0;
-      if (Enforce && !afterOver && _carry.Count > 0)
+      var ran = new HashSet<AiTask>();
+      if (Enforce && _carry.Count > 0)
       {
-        var carried = _carry;
-        _carry = new List<AiTask>();
-        for (var i = 0; i < carried.Count; i++)
+        // Drain only while this slot has room. A single task remains indivisible.
+        while (_carry.Count > 0 && slotOps < Budget)
         {
-          slotOps += RunTask(carried[i]);
+          var task = _carry[0];
+          _carry.RemoveAt(0);
+          slotOps += RunTask(task);
+          ran.Add(task);
         }
       }
 
       for (var i = 0; i < Tasks.Count; i++)
       {
         var t = Tasks[i];
-        if (SlotNo < t.Period || (SlotNo - t.Phase) % t.Period != 0)
+        if (ran.Contains(t) || SlotNo < t.Period || (SlotNo - t.Phase) % t.Period != 0)
         {
           continue;
         }
 
-        if (t.Deferrable && afterOver)
+        if (t.Deferrable && (afterOver || slotOps >= Budget))
         {
           WouldDefer++;
           if (Enforce)

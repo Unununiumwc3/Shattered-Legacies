@@ -5,6 +5,12 @@ builds were tagged `4.8.2-ai.<build>` in the deleted fork). The `-version` comma
 same version. Up to 0.51.1 this file also held the changes of the fork that hosts the bot (Shattered Legacies); from
 0.52.0 on those are in `../ShatteredLegacies/CHANGELOG.md`.
 
+## 0.89.6 - Freeze checkpoints and runtime lifecycle refactors
+
+Pair callback entry/exit/error records with nested stacks and explicit turn registration labels. Add `-trace boundary|turn|all|off` and a separate checkpoint file. Intensive tracing covers central army/route native orders and bomber damage. Diagnostic failures cannot stop callbacks.
+
+Reuse route trees across ticks with live access checks, spread hero visits per bot, bound scheduler backlog draining, reposition and dispose portal regions, cache oil supply lookup, maintain refinery registrations, stop completed range scans early, and prune removed Furbolg handles. Include generated-Lua regression checks and `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`. Build-only tooltip translation no longer adds a conflicting delegate signature to runtime metadata; the reference audit recognizes scoped local functions. Based on botified-dev 9e7b51fa (including both Harpy updates). These changes do not establish or claim to fix the reported freeze.
+
 ## 0.89.5 - Spread portal discovery across four scheduler slots
 
 Keep the previous portal graph live while scanning owners in batches. Refresh live destinations and scripted routes after the final batch. Dump summaries show peak task work and the latest heartbeat entries.

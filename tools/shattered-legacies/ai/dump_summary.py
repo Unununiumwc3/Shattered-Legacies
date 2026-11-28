@@ -98,7 +98,7 @@ def parse(path):
 
 def heartbeat(path):
     lines = decode(path)
-    return lines if lines and lines[0].startswith("WLAI heartbeat") else None
+    return lines if lines and lines[0].startswith(("WLAI heartbeat", "WLAI checkpoint")) else None
 
 
 def team_short(line):
