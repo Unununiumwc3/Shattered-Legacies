@@ -1,0 +1,144 @@
+{
+  "OldId": "Hlgr",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0W3,AInv"
+    },
+    {
+      "Id": "uagi",
+      "Value": 28
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "ubld",
+      "Value": 13
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 16
+    },
+    {
+      "Id": "ua1b",
+      "Value": 20
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AHtb,AOae,A038,AHav,Aamk"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1450
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "upri",
+      "Value": 17
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "R023"
+    },
+    {
+      "Id": "ustr",
+      "Value": 42
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 2.4
+    },
+    {
+      "Id": "usma",
+      "Value": 1
+    },
+    {
+      "Id": "usrg",
+      "Value": 0
+    },
+    {
+      "Id": "usst",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Grand Marshal"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Scarlet)"
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Emperor of Mankind"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Garithos"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Othmar Garithos"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Warrior hero, adept at supporting armies."
+    },
+    {
+      "Id": "ubpx",
+      "Value": 3
+    },
+    {
+      "Id": "udef",
+      "Value": 9
+    },
+    {
+      "Id": "uint",
+      "Value": 28
+    },
+    {
+      "Id": "usca",
+      "Value": 1.25,
+      "Type": 1
+    }
+  ],
+  "NewId": "HZg1"
+}

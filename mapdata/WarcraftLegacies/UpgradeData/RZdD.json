@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Not yet: the Consortium"
+      "Value": "Fallback: Ethereals"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Not yet: the Consortium"
+      "Value": "Fallback: Ethereals"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Rogue ethereal raiders of the Consortium will be the Fel Horde's fallback -- not built yet."
+      "Value": "Rogue Ethereum traders establish Aeris Landing beside Oshu'gun: you play the Ethereals, dispatching crystal caravans to Halaa and Shattrath and serving whoever holds Oshu'gun."
     }
   ]
 }

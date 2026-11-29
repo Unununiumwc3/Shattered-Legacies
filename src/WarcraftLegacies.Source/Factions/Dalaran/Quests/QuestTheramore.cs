@@ -18,6 +18,7 @@ namespace WarcraftLegacies.Source.Factions.Dalaran.Quests;
 public sealed class QuestTheramore : QuestData
 {
   private readonly List<unit> _rescueUnits;
+  private readonly Capital _violetCitadel;
   private const int RequiredResearchId = UPGRADE_R0A7_ESCAPE_TO_THERAMORE_DALARAN;
 
   /// <summary>
@@ -27,12 +28,12 @@ public sealed class QuestTheramore : QuestData
     "The distant lands of Kalimdor remain untouched by human civilization. If the Third War proceeds poorly, it may become necessary to abandon Dalaran and establish a refuge there.",
     @"ReplaceableTextures\CommandButtons\BTNOldRock.blp")
   {
+    _violetCitadel = violetCitadel;
     AddObjective(new ObjectiveControlLegend(jaina, false)
     {
       ResearchId = UPGRADE_R0A8_YOUR_TEAM_CONTROLS_JAINA_PROUDMOORE
     });
     AddObjective(new ObjectiveResearch(RequiredResearchId, UNIT_H002_THE_VIOLET_CITADEL_DALARAN_OTHER));
-    AddObjective(new ObjectiveUnitAlive(violetCitadel.Unit));
     AddObjective(new ObjectiveSelfExists());
     _rescueUnits = theramoreRect.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures);
   }
@@ -43,7 +44,7 @@ public sealed class QuestTheramore : QuestData
 
   /// <inheritdoc />
   protected override string RewardDescription =>
-    "Gain control of all units at Theramore and teleport all of your units within Dalaran to Theramore. Dalaran becomes hostile";
+    "Gain control of all units at Theramore. If the Violet Citadel still stands, teleport your remaining units in Dalaran to Theramore and abandon Dalaran's structures. Accessible from the Hourglass of Fate if the Citadel falls.";
 
   /// <inheritdoc />
   public override string PenaltyFlavour =>
@@ -63,6 +64,14 @@ public sealed class QuestTheramore : QuestData
     else
     {
       player.NeutralVictim.RescueGroup(_rescueUnits);
+    }
+
+    var citadelStanding = _violetCitadel.Unit != null
+                          && _violetCitadel.Unit.Alive
+                          && _violetCitadel.Unit.Owner == completingFaction.Player;
+    if (!citadelStanding)
+    {
+      return;
     }
 
     var theramoreCenter = Regions.Theramore.Center;

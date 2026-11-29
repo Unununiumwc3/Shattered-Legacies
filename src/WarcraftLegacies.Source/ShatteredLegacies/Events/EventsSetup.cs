@@ -16,7 +16,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       BossDrops.Setup();
       KalimdorCrossing.Setup();
       QuilboarPlague.Setup();
+      GarithosCampaign.Setup();
+      Timelines.Factions.Furbolg.NafienSpells.Setup();
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, Objects088.KalecgosDragon); // one hero in two forms
+      AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, FourCC("HZq5"));
+      AiApi.RegisterHeroFamily(UNIT_HANT_GRAND_MAGUS_OF_THE_KIRIN_TOR_DALARAN, FourCC("HZq2"));
+      AiApi.RegisterHeroFamily(UNIT_HAAH_THE_FALLEN_GUARDIAN_DALARAN, FourCC("HZq3"));
+      AiApi.RegisterHeroFamily(UNIT_H09N_MATRIARCH_OF_TIRISFAL_DALARAN, FourCC("HZq4"));
       var t = CreateTimer();
       TimerStart(t, 1f, false, () =>
       {

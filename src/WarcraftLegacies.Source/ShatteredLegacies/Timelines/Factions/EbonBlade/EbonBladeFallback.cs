@@ -71,7 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
       });
     }
 
-    private static void Run(player p, TurningPointDef def)
+    internal static void Run(player p, TurningPointDef def)
     {
       var keep = new List<unit>();
       var glass = Hourglass.Get(GetPlayerId(p));
@@ -87,11 +87,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
       var hold = CreateUnit(p, Acherus, AcherusX, AcherusY, 270f);
       SetUnitInvulnerable(hold, true);
       AcherusFlight.Start(p, hold); // 0.88.0: the four at level 10 -> "The Ebon Hold Rises", Acherus flies
+      var spectralHero = Heroes[0]; // Thassarian (UZe1)
       for (var i = 0; i < Heroes.Length; i++)
       {
         var h = CreateUnit(p, Heroes[i], HeroX + 128f * (i % 2), HeroY - 128f * (i / 2), 270f);
         SetHeroLevel(h, 6, false);
+        if (Heroes[i] == spectralHero)
+        {
+          // Purely cosmetic spectral visual treatment (no Ethereal combat rules)
+          SetUnitVertexColor(h, 145, 220, 255, 130);
+        }
       }
+
+      var revTrig = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(revTrig, p, EVENT_PLAYER_HERO_REVIVE_FINISH, null);
+      TriggerAddAction(revTrig, () =>
+      {
+        var rev = GetTriggerUnit();
+        if (GetUnitTypeId(rev) == spectralHero)
+        {
+          SetUnitVertexColor(rev, 145, 220, 255, 130);
+        }
+      });
 
       var cp = AiApi.SafeCp(UNIT_N04R_ICECROWN_CITADEL);
       var holder = cp != null && cp.Unit != null ? GetOwningPlayer(cp.Unit) : null;

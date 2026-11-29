@@ -249,7 +249,8 @@ namespace WarcraftLegacies.Source.Ai
       var call = new AiRecallCall { Pid = pid, Hq = hq, At = SimpleBot.Clock + Warning };
       var hx = GetUnitX(hq);
       var hy = GetUnitY(hq);
-      var got = Pick(p, hx, hy, need, call.Units);
+      // Own faction: teleport ALL eligible troops, including those currently attacking.
+      var got = Pick(p, hx, hy, int.MaxValue, call.Units, includeAttacking: true);
       if (got <= 0 && need <= 0)
       {
         return;
@@ -267,7 +268,9 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         var before = call.Units.Count;
-        var gave = Pick(q, hx, hy, (need - got) < Spare(q, hx, hy) ? need - got : Spare(q, hx, hy), call.Units);
+        // Allied bots: teleport ONLY troops that are currently NOT attacking.
+        var gave = Pick(q, hx, hy, (need - got) < Spare(q, hx, hy) ? need - got : Spare(q, hx, hy), call.Units,
+          includeAttacking: false);
         if (gave > 0)
         {
           got += gave;
@@ -307,25 +310,28 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.LogPin("recall: " + Last);
     }
 
-    // what an allied bot can give: half of its free, far units' food
+    // what an allied bot can give: half of its non-attacking, far units' food
     private static int Spare(player q, float hx, float hy)
     {
       var tmp = new List<unit>();
-      return Pick(q, hx, hy, 100000, tmp, true) / 2;
+      return Pick(q, hx, hy, 100000, tmp, includeAttacking: false, dryRun: true) / 2;
     }
 
-    // adds free, far units of p until `need` food; returns the food added (dryRun: counts only)
-    private static int Pick(player p, float hx, float hy, int need, List<unit> into, bool dryRun = false)
+    // adds eligible units of p until `need` food; returns the food added (dryRun: counts only)
+    private static int Pick(player p, float hx, float hy, int need, List<unit> into, bool includeAttacking, bool dryRun = false)
     {
       var got = 0;
       var looked = 0;
+      var pid = GetPlayerId(p);
+      var minDist = includeAttacking ? Radius : FarFrom;
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, p, null);
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (got >= need || looked >= MaxCandidates || !Alive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE)
+        if ((!includeAttacking && (got >= need || looked >= MaxCandidates))
+            || !Alive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE)
             || IsUnitType(u, UNIT_TYPE_PEON) || IsUnitHidden(u) || IsUnitLoaded(u) || GetUnitMoveSpeed(u) <= 1f
             || AiFerries.InTransit(u) || AiFerries.IsBoat(u) || AiState.MissionUnits.Contains(u)
             || u == SimpleBot._ragHero || AiRitual.Owns(u) || _hold.ContainsKey(u) || into.Contains(u))
@@ -335,13 +341,13 @@ namespace WarcraftLegacies.Source.Ai
 
         var dx = GetUnitX(u) - hx;
         var dy = GetUnitY(u) - hy;
-        if (dx * dx + dy * dy < FarFrom * FarFrom)
+        if (dx * dx + dy * dy < minDist * minDist)
         {
           continue;
         }
 
         looked++;
-        if (Fighting(u))
+        if (!includeAttacking && IsAttacking(pid, u))
         {
           continue;
         }
@@ -355,6 +361,22 @@ namespace WarcraftLegacies.Source.Ai
 
       DestroyGroup(g);
       return got;
+    }
+
+    private static bool IsAttacking(int pid, unit u)
+    {
+      if (AiArmy.IsInAttackGroup(pid, u))
+      {
+        return true;
+      }
+
+      var order = GetUnitCurrentOrder(u);
+      if (order == 851983 || order == 851984 || order == 851985) // attack, attackground, attackonce
+      {
+        return true;
+      }
+
+      return Fighting(u);
     }
 
     private static bool Fighting(unit u)

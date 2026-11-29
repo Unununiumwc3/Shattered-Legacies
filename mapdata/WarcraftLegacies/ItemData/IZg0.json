@@ -1,0 +1,33 @@
+{
+  "OldId": "gold",
+  "NewId": "IZg0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Imperial Tax Coin (250g)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Imperial Tax Coin"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A heavy gold coin looted from the Imperial Tax Convoy. Worth 250 gold."
+    },
+    {
+      "Id": "igol",
+      "Value": 250
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AIgo"
+    }
+  ]
+}

@@ -40,7 +40,7 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.2
+      "Value": 1.0
     },
     {
       "Id": "upap",
@@ -51,6 +51,21 @@
       "Id": "utub",
       "Type": 3,
       "Value": "The necropolis of the Knights of the Ebon Blade. Revives its death knights; it cannot be destroyed."
+    },
+    {
+      "Id": "umdl",
+      "Value": "buildings\\undead\\Necropolis\\Necropolis",
+      "Type": 3
+    },
+    {
+      "Id": "uani",
+      "Value": "upgrade,second",
+      "Type": 3
+    },
+    {
+      "Id": "uico",
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBlackCitadel.blp",
+      "Type": 3
     }
   ]
 }

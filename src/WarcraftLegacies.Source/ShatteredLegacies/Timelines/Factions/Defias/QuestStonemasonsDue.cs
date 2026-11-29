@@ -58,7 +58,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       }
     }
 
-    protected override string RewardDescription => "Edwin VanCleef, the Defias Kingpin, joins you";
+    protected override string RewardDescription => "Edwin VanCleef, the Defias Kingpin, joins you and +25% Brotherhood demi-hero chance";
 
     public override string RewardFlavour =>
       "The debt is paid in Stormwind's own gold. Edwin VanCleef steps out of the Deadmines' shadows to lead his "
@@ -76,6 +76,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       var y = DefiasFallback.StartY;
       var edwin = CreateUnit(p, Objects088.VanCleef, x, y, 270f);
       SetHeroLevel(edwin, 6, false);
+      DefiasExperiencePower.Active?.Advance(p);
       AiApi.LogPin("Defias: Edwin VanCleef joins P" + I2S(GetPlayerId(p)));
     }
   }

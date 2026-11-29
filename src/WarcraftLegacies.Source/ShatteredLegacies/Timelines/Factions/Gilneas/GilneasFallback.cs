@@ -63,8 +63,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
       var taken = StartArea.Take(p, _units, gilneas);
-      var cps = StartCps.Give(p, UNIT_N046_GILNEAS_CITY, UNIT_N08X_KEEL_HARBOR, UNIT_N031_DUSKHAVEN, UNIT_N06V_BLACKWALD,
-        UNIT_N084_TEMPEST_REACH);
+      var cps = (StartCps.Force(p, UNIT_N046_GILNEAS_CITY) ? 1 : 0)
+                + StartCps.Give(p, UNIT_N08X_KEEL_HARBOR, UNIT_N031_DUSKHAVEN, UNIT_N06V_BLACKWALD,
+                  UNIT_N084_TEMPEST_REACH);
       SetPlayerTechResearched(p, UPGRADE_R02R_QUEST_COMPLETED_LIBERATION_OF_GILNEAS, 1);
       var castle = AllLegends.Gilneas.GilneasCastle.Unit;
       var at = castle != null ? castle.GetPosition() : Regions.Gilneas.Center;

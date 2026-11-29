@@ -43,6 +43,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       (HourglassData.EliteZandalariA, HourglassData.EliteZandalariB, "oZxh", "eZx0"),
       (HourglassData.EliteForsakenA, HourglassData.EliteForsakenB, "nZf3", "uZfb"),
       (HourglassData.EliteKezanA, HourglassData.EliteKezanB, "oZkh", "hZk5"),
+      (HourglassData.EliteTwilightA, HourglassData.EliteTwilightB, "oZwf", "nZw3"),
+      (HourglassData.EliteDarkIronA, HourglassData.EliteDarkIronB, "hZil", "hZz2"),
     };
 
     // WL's own elite researches, listed on every Hourglass -- hidden where the faction has none of them
@@ -139,12 +141,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             continue; // both must be the faction's (the Illidari field draenei Seers too, but no Vindicators)
           }
 
-          faction.ModObjectLimit(a, -la);
-          faction.ModObjectLimit(b, -lb);
+          // Dark Iron's elite choice is a mechanical-vs-living upgrade path (keep both hZil and hZz2 trainable).
+          var keepUnits = Pairs[i].ResA == HourglassData.EliteDarkIronA;
+          if (!keepUnits)
+          {
+            faction.ModObjectLimit(a, -la);
+            faction.ModObjectLimit(b, -lb);
+          }
           faction.ModObjectLimit(Pairs[i].ResA, 1);
           faction.ModObjectLimit(Pairs[i].ResB, 1);
-          list.Add(new LockedPair(i, la, lb));
-          AiApi.Log("elite choice " + faction.Name + ": " + Pairs[i].A + " / " + Pairs[i].B + " locked");
+          list.Add(new LockedPair(i, keepUnits ? 0 : la, keepUnits ? 0 : lb));
+          AiApi.Log("elite choice " + faction.Name + ": " + Pairs[i].A + " / " + Pairs[i].B + (keepUnits ? " (upgrade path)" : " locked"));
         }
 
         _locked[faction] = list;
@@ -197,8 +204,46 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       var entry = list[i];
       var unitType = FourCC(first ? Pairs[pair].A : Pairs[pair].B);
       var limit = first ? entry.LimitA : entry.LimitB;
-      faction.ModObjectLimit(unitType, limit);
-      AiApi.LogPin("elite choice " + faction.Name + ": " + GetObjectName(unitType) + " (" + I2S(limit) + ")");
+      if (limit > 0)
+      {
+        faction.ModObjectLimit(unitType, limit);
+      }
+
+      var resId = first ? Pairs[pair].ResA : Pairs[pair].ResB;
+      if (resId == HourglassData.EliteDalaranA)
+      {
+        // Dalaran Path A: grant troop Teleportation (RDTP) exclusively to Path A
+        SetPlayerTechResearched(p, UPGRADE_RDTP_TELEPORTATION_DALARAN, 1);
+      }
+      else if (resId == HourglassData.EliteDalaranB)
+      {
+        // Dalaran Path B: +200 extra max mana for all Dalaran spellcaster units (RZq8)
+        SetPlayerTechResearched(p, FourCC("RZq8"), 1);
+      }
+      else if (resId == HourglassData.EliteKezanA)
+      {
+        // Kezan Path A: higher tank unit cap (+5 Assault Tank, +6 Shredder)
+        faction.ModObjectLimit(FourCC("hZk4"), 5);
+        faction.ModObjectLimit(FourCC("nZk1"), 6);
+      }
+      else if (resId == HourglassData.EliteKezanB)
+      {
+        // Kezan Path B: more oil ships (+6 Oil Tanker, +4 Fuel Transport)
+        faction.ModObjectLimit(FourCC("oZkk"), 6);
+        faction.ModObjectLimit(FourCC("uZk0"), 4);
+      }
+      else if (resId == HourglassData.EliteDarkIronA)
+      {
+        // Dark Iron Path A: mechanical units more tanky (+4 armor, +250 HP)
+        SetPlayerTechResearched(p, FourCC("RZq6"), 1);
+      }
+      else if (resId == HourglassData.EliteDarkIronB)
+      {
+        // Dark Iron Path B: living units slightly stronger (+3 dmg, +75 HP)
+        SetPlayerTechResearched(p, FourCC("RZq7"), 1);
+      }
+
+      AiApi.LogPin("elite choice " + faction.Name + ": " + GetObjectName(resId));
     }
 
     private static void BotPick(player p, List<LockedPair> pairs)

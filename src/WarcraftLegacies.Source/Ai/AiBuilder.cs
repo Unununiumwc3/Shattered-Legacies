@@ -690,6 +690,27 @@ namespace WarcraftLegacies.Source.Ai
         Explain(p, s, "no town hall; " + s.LastBuildFailure);
         // Other producers may still be recoverable if this faction cannot reconstruct a hall.
       }
+      // Prioritize free farms up to the faction cap (6 standard, 3 for Sunfury/Kael), counting under construction.
+      var farmTypes = new List<int>();
+      var towerTypes = new List<int>();
+      SimpleBot.AddCategory(fac, UnitCategory.Farm, farmTypes);
+      SimpleBot.AddCategory(fac, UnitCategory.Tower, towerTypes);
+      for (var fi = 0; fi < farmTypes.Count; fi++)
+      {
+        var ftype = farmTypes[fi];
+        if (SimpleBot.ListHas(towerTypes, ftype))
+        {
+          continue;
+        }
+
+        var flimit = p.GetPlayerData().GetObjectLimit(ftype);
+        var fcap = flimit > 0 && flimit < 6 ? flimit : 6;
+        if (GetPlayerTechCount(p, ftype, true) < fcap && Build(p, s, workers, hallTypes, ftype, false, false, 0f, 0f))
+        {
+          return;
+        }
+      }
+
       // Restore minimum troop production at the HQ before trying to expand. Includes altars after military sites.
       var all = ProductionTypes(fac);
       var types = AiBuildPlan.WorkerBuildings(p, workers, all, fac);
@@ -711,6 +732,10 @@ namespace WarcraftLegacies.Source.Ai
         for (var i = 0; i < types.Count; i++)
         {
           var type = types[i];
+          if (shipyards.Contains(type) || SimpleBot.IsShipyardType(type))
+          {
+            continue; // bots never construct shipyards
+          }
           var hall = SimpleBot.ListHas(hallTypes, type);
           var count = hall && AiBuildData.Products.ContainsKey(type) ? productionHalls : GetPlayerTechCount(p, type, true);
           if (count >= wanted || (wanted == 2 && !AiBuildData.Products.ContainsKey(type))
@@ -718,7 +743,7 @@ namespace WarcraftLegacies.Source.Ai
           {
             continue;
           }
-          s.Shore = shipyards.Contains(type);
+          s.Shore = false;
           if (Build(p, s, workers, hallTypes, type, false, false, 0f, 0f))
           {
             return;

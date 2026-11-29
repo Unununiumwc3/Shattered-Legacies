@@ -1,0 +1,43 @@
+{
+  "OldId": "Obla",
+  "NewId": "OZg1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Defias Raider Captain"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Bazil Thredd"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\BanditLord\\BanditLord"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBanditLord.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.25
+    },
+    {
+      "Id": "uhpm",
+      "Value": 750
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOcr,AEev,AOwk,AOmi"
+    }
+  ]
+}

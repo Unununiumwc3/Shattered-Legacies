@@ -1,0 +1,43 @@
+{
+  "OldId": "narg",
+  "NewId": "nZe3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Arcane Golem"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Ethereals)"
+    },
+    {
+      "Id": "uclr",
+      "Value": 160
+    },
+    {
+      "Id": "uclg",
+      "Value": 140
+    },
+    {
+      "Id": "uclb",
+      "Value": 255
+    },
+    {
+      "Id": "uhpm",
+      "Value": 950
+    },
+    {
+      "Id": "ugol",
+      "Value": 26
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    }
+  ]
+}

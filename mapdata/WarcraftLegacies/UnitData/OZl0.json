@@ -76,12 +76,17 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.15
+      "Value": 1.65
     },
     {
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv,AZl0"
+    },
+    {
+      "Id": "ussc",
+      "Value": 1.65,
+      "Type": 1
     }
   ]
 }

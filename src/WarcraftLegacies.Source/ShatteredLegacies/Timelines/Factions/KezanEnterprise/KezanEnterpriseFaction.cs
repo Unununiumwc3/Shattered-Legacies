@@ -39,6 +39,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       AddQuest(fortune);
       KezanEnterpriseGoal.Quest = fortune;
       SharedFactionConfigSetup.AddSharedFactionConfig(this);
+      // Intercontinental Artillery unlocks as a quest reward (QuestExplosiveEngineering).
+      SetObjectLimit(KezanEnterpriseObjects.IntercontinentalArtillery, 0);
     }
   }
 }

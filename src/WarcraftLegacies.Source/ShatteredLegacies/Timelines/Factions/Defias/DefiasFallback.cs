@@ -60,7 +60,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       Spawn.Units(p, StartX + 256f, StartY - 256f, Band);
       JoinCamp(p);
       Levy = new TurnLevy(p, defias, StartX + 128f, StartY - 512f, DefiasObjects.Bandit, DefiasObjects.Bandit,
-        DefiasObjects.Bandit, DefiasObjects.Brigand);
+        DefiasObjects.Bandit, DefiasObjects.Brigand)
+        .WithOnSpawn(u => DefiasExperiencePower.Active?.OnUnitSpawned(u));
+      DeadminesArena.Setup();
       HeroRevival.Register(p, defias, StartX, StartY, 60f);
       var overlord = LastConqueror.Of("Stormwind");
       Conquest.Register(p, DungeonObjects.Deadmines, overlord != p ? overlord : null, true);

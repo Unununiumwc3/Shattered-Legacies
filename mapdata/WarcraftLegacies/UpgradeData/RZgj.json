@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Elite: War Zeppelins"
+      "Value": "Elite: Oil Armada (+Oil Ship Cap)"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Elite: War Zeppelins"
+      "Value": "Elite: Oil Armada (+Oil Ship Cap)"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Your faction can field only one elite unit: War Zeppelins (6). Tinkers can no longer be trained -- the choice cannot be undone."
+      "Value": "Your faction can field only one elite unit: Oil Armada (+Oil Ship Cap) (6). Armored Division (+Tank Cap) can no longer be trained -- the choice cannot be undone."
     }
   ]
 }

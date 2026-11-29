@@ -45,6 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       var magram = AddQuest(Khan(2));
       var gelkis = AddQuest(Khan(3));
       StartingQuest = galak;
+      AddQuest(new QuestBloodFeast());
       AddQuest(new QuestFiveKhans(galak, maraudine, magram, gelkis));
     }
 

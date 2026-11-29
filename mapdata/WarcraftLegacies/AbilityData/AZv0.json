@@ -72,7 +72,7 @@
     {
       "Id": "Ncl2",
       "Level": 1,
-      "Value": 2
+      "Value": 0
     },
     {
       "Id": "Ncl3",
@@ -100,7 +100,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "The Exodar flies to the landing spot nearest the target point. 90 seconds in flight -- nobody gets in or out meanwhile. Only while the Exodar's bridge is held by the draenei or their master."
+      "Value": "Opens the dimensional navigation chart to set course for one of 9 named regions across Azeroth and Outland. Requires holding the Exodar bridge."
     }
   ]
 }

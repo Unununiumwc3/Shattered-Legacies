@@ -644,6 +644,31 @@ namespace WarcraftLegacies.Source.Ai
       DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 6, "attacking " + (AtkOn ? "ON" : "OFF"));
     }
 
+    private static HashSet<int> _shipyardTypes;
+
+    internal static bool IsShipyardType(int typeId)
+    {
+      if (_shipyardTypes == null)
+      {
+        _shipyardTypes = new HashSet<int>
+        {
+          FourCC("oZkc"), FourCC("uZf7"), FourCC("oZm7"), FourCC("oZxc"), FourCC("hZid"), FourCC("oZw8")
+        };
+      }
+      var all = FactionManager.GetAllFactions();
+      for (var i = 0; i < all.Count; i++)
+      {
+        if (all[i].TryGetObjectByCategory(UnitCategory.Shipyard, out var ids) && ids != null)
+        {
+          for (var j = 0; j < ids.Count; j++)
+          {
+            _shipyardTypes.Add(ids[j]);
+          }
+        }
+      }
+      return _shipyardTypes.Contains(typeId);
+    }
+
     internal static void AddCategory(Faction f, UnitCategory cat, List<int> into)
     {
       if (f.TryGetObjectByCategory(cat, out var ids) && ids != null)
@@ -912,19 +937,7 @@ namespace WarcraftLegacies.Source.Ai
           {
             SetPlayerTechResearched(p, AiConfig.CombatUpgrades[ui], techLvl);
           }
-
-          // 0.36: food floor. Humans kill a bot's farms and its production stops for good (bots never build).
-          // WC3 recomputes the cap whenever a food building is made or lost, so this is re-applied every turn.
-          // Only ever raises: a bot with more farms keeps its higher cap.
-          if (GetPlayerState(p, PLAYER_STATE_FOOD_CAP_CEILING) < FoodFloor)
-          {
-            SetPlayerState(p, PLAYER_STATE_FOOD_CAP_CEILING, FoodFloor);
-          }
-
-          if (GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP) < FoodFloor)
-          {
-            SetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP, FoodFloor);
-          }
+          // Shared food system (§2.1): bots use the exact same farm + CP food cap as humans (no FoodFloor override).
         }
 
         var faction = p.GetPlayerData().Faction;
@@ -1030,8 +1043,8 @@ namespace WarcraftLegacies.Source.Ai
           {
             altarUnits.Add(u);
           }
-          else if (AiData.Trains.ContainsKey(tid) || ListHas(barracks, tid) || ListHas(siegeShops, tid)
-                   || ListHas(magicBuildings, tid) || ListHas(flyBuildings, tid))
+          else if (!IsShipyardType(tid) && (AiData.Trains.ContainsKey(tid) || ListHas(barracks, tid) || ListHas(siegeShops, tid)
+                   || ListHas(magicBuildings, tid) || ListHas(flyBuildings, tid)))
           {
             trainers.Add(u);
           }
@@ -2966,6 +2979,7 @@ namespace WarcraftLegacies.Source.Ai
       AiStats.Setup();     // 0.38: count what bots train (dump section TRAINED)
       AiRitual.Setup();    // 0.49: the Book of Medivh ritual (bot casters, invulnerable while channelling)
       AiFerries.Setup();   // 0.50: bot ferries (replace the AI ship waygates)
+      AiGates.Setup();     // watch newly spawned and repaired gates from game start
       AiRecall.Setup();    // 0.79.0: emergency HQ teleport (own troops + allied bots)
       AiHeroSkills.Setup(); // 0.38: bot heroes learn skills on level-up
       // 0.39.10: a fork's own content is set up from GameSetup.cs itself, never from here.

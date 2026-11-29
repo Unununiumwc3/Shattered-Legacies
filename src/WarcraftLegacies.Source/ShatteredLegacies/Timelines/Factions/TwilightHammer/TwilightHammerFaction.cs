@@ -41,6 +41,8 @@ public sealed class TwilightHammerFaction : Faction
   public override void OnRegistered()
   {
     SharedFactionConfigSetup.AddSharedFactionConfig(this);
+    // Nether Dragons unlock as a quest reward when Deathwing arrives (QuestHourOfTwilight).
+    SetObjectLimit(TwilightHammerObjects.NetherDragon, 0);
     PlayerUnitEvents.Register(UnitTypeEvent.Damaging, ThunderFists, TwilightHammerObjects.Chogall);
     AddCampaignQuests(); // 0.89.0: a start faction -- its quests from the start
     AddQuest(new QuestOldPact());

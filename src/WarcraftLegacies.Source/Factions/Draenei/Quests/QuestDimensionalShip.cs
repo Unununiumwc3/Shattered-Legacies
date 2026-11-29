@@ -31,7 +31,7 @@ public sealed class QuestDimensionalShip : QuestData
 
     AddObjective(new ObjectiveQuestComplete(prerequisite));
     AddObjective(new ObjectiveTurn(20));
-    AddObjective(new ObjectiveBuildInRect(questRect, "inside the Exodar", UNIT_O056_ARCANE_WELL_DRAENEI_FARM, 10));
+    AddObjective(new ObjectiveBuildInRect(questRect, "inside the Exodar", UNIT_O056_ARCANE_WELL_DRAENEI_FARM, 5));
     AddObjective(new ObjectiveControlLevel(UNIT_N0BL_EXODAR_REGALIS, 20));
     _objectivePowerSource = new ObjectivePowerSource(_dimensionalGenerator, new[]
     {

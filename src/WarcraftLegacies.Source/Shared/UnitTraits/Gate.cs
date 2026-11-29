@@ -42,7 +42,9 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   public void OnSpellFinish()
   {
     var triggerUnit = @event.Unit;
-    if (triggerUnit.UnitType == _openedId)
+    var isOpen = triggerUnit.UnitType == _openedId;
+    SetUnitPathing(triggerUnit, !isOpen);
+    if (isOpen)
     {
       triggerUnit.SetAnimation(_openAnimation);
     }
@@ -51,7 +53,9 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   /// <inheritdoc/>
   public void OnCreated(unit createdUnit)
   {
-    if (createdUnit.UnitType == _openedId)
+    var isOpen = createdUnit.UnitType == _openedId;
+    SetUnitPathing(createdUnit, !isOpen);
+    if (isOpen)
     {
       createdUnit.SetAnimation(_openAnimation);
     }
@@ -67,6 +71,7 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   public void OnUpgrade()
   {
     var triggerUnit = @event.Unit;
+    SetUnitPathing(triggerUnit, triggerUnit.UnitType != _openedId);
     TurnBasedHitpointsManager.UnRegister(triggerUnit);
     TurnBasedHitpointsManager.Register(triggerUnit, HitPointPercentagePerTurn);
   }

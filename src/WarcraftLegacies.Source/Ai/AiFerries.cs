@@ -58,7 +58,16 @@ namespace WarcraftLegacies.Source.Ai
     private static HashSet<unit> _boats = new();
     private static List<AiVoyage> _voyages = new();
     private static HashSet<int> _announced = new(); // 0.87.0: late ferries announced once
+    private static HashSet<string> _eventOpen = new(); // event-gated ferries (FromTurn < 0)
     private static bool _ready;
+
+    internal static void OpenEventFerry(string nameA)
+    {
+      if (!string.IsNullOrEmpty(nameA))
+      {
+        _eventOpen.Add(nameA);
+      }
+    }
     internal static int Boarded;
     internal static int Landed;
     internal static int Voyages;
@@ -130,7 +139,12 @@ namespace WarcraftLegacies.Source.Ai
 
       for (var k = 0; k < _link.Count; k++)
       {
-        var from = AiGraph.Portals[_link[k]].FromTurn; // 0.87.0: a late ferry has no edges before its turn
+        var pl = AiGraph.Portals[_link[k]];
+        var from = pl.FromTurn; // 0.87.0: a late ferry has no edges before its turn; < 0 = event-gated
+        if (from < 0 && !_eventOpen.Contains(pl.NameA))
+        {
+          continue;
+        }
         if (from > 0 && MacroTools.GameTime.GameTimeManager.Turn < from)
         {
           continue;
@@ -138,7 +152,6 @@ namespace WarcraftLegacies.Source.Ai
 
         if (from > 0 && _announced.Add(k))
         {
-          var pl = AiGraph.Portals[_link[k]];
           for (var i = 0; i < 24; i++)
           {
             DisplayTimedTextToPlayer(Player(i), 0, 0, 20, "|cffffcc00Turn " + I2S(from) + ":|r a new sea route over "

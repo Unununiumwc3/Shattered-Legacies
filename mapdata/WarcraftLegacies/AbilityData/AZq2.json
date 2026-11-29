@@ -105,6 +105,22 @@
       "Id": "auu1",
       "Type": 3,
       "Value": "Kalecgos takes his mortal shape again: a caster."
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "aubx",
+      "Value": 2
+    },
+    {
+      "Id": "auby",
+      "Value": 1
     }
   ]
 }

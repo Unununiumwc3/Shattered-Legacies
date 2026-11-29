@@ -20,7 +20,7 @@ MAP = os.path.join(ROOT, "mapdata", "WarcraftLegacies")
 CS = os.path.join(ROOT, "src", "WarcraftLegacies.Source", "ShatteredLegacies", "Timelines", "Core", "HourglassData.g.cs")
 
 BUILDING = "nZh0"
-WL_RESEARCHES = ["R0XZ"]  # WL's own turning-point researches, also listed on the Hourglass (Scarlet Crusade)
+WL_RESEARCHES = ["R0XZ", "R0A7"]  # WL's own turning-point researches on the Hourglass (Scarlet Crusade, Escape to Theramore)
 ICONS = "ReplaceableTextures\\CommandButtons\\"
 # command-card button per decision (x, y); default (0, 0). A faction with two turning points needs two positions.
 BUTTONS = {"Forsaken": (1, 0), "LordaeronGilneas": (1, 0),
@@ -36,12 +36,12 @@ WL_ELITE = ["RV01", "RV02", "RK01", "RK02", "RT01", "RT02", "RZ03", "RZo1", "ZB2
 # locked (Events/EliteChoices.cs holds the units). key, choice A (title, icon), choice B (title, icon). Buttons (2, 2) and
 # (3, 2); open from turn 10 (the condition RZe0, granted by code).
 ELITE_CONDITION = "RZe0"
-# 0.88.0: other researches on the Hourglass (content_088.py): The Plague Goes South (the Scourge; also at the Throne)
-EXTRA = ["RZq2"]
+# 0.88.0: other researches on the Hourglass (content_088.py + Garithos Frozen Throne choices)
+EXTRA = ["RZq2", "RZgX", "RZgY"]
 ELITE = [
     ("Stormwind", ("Stormwind Champions", "BTNTheCaptain"), ("Conjurers", "BTNSorceress")),
     ("Lordaeron", ("Paladins", "BTNHeroPaladin"), ("Pegasus Knights", "BTNGryphonRider")),
-    ("Dalaran", ("Kirin Tor", "BTNKirinTor"), ("Blue Dragons", "BTNAzureDragon")),
+    ("Dalaran", ("Kirin Tor (Teleportation)", "BTNKirinTor"), ("Blue Dragons (+200 Caster Mana)", "BTNAzureDragon")),
     ("Quelthalas", ("Farstriders", "BTNHighElvenArcher"), ("Blood Mages", "BTNBloodElfSupplyWagon")),
     ("Kultiras", ("Musketeers", "BTNRifleman"), ("Sea Giants", "BTNSeaGiant")),
     ("Gilneas", ("Greyguards", "BTNDireWolf"), ("Worgen Shamans", "BTNTimberWolf")),
@@ -57,7 +57,9 @@ ELITE = [
     ("Ashtongue", ("Vindicators", "BTNDranaiAkama"), ("Seers", "BTNDraeneiSeer")),
     ("Zandalari", ("Boneseers", "BTNShadowHunter"), ("Direhorns", "BTNKotoBeast")),
     ("Forsaken", ("Elder Banshees", "BTNBanshee"), ("Val'kyr", "BTNValkyr")),
-    ("Kezan", ("Tinkers", "BTNHeroTinker"), ("War Zeppelins", "BTNGoblinZeppelin")),
+    ("Kezan", ("Armored Division (+Tank Cap)", "BTNHeroTinker"), ("Oil Armada (+Oil Ship Cap)", "BTNGoblinZeppelin")),
+    ("Twilight", ("Battlemasters", "BTNChaosBlademaster"), ("Orcish Death Knights", "BTNHeroDeathKnight")),
+    ("DarkIron", ("Iron Constructs (Tanky Mech)", "BTNSteamTank"), ("Anvilrage Might (Stronger Living)", "BTNHeroMountainKing")),
 ]
 
 
@@ -97,7 +99,7 @@ TURNING_POINTS = [
     ("LordaeronGilneas", "Lordaeron", "RZdJ", "RZcJ", "Fallback: Gilneas",
      "Lordaeron's survivors flee to Gilneas: you play the Kingdom of Gilneas behind the Greymane Wall, with Genn "
      "Greymane, in the North Alliance -- whoever takes Gilneas City makes Gilneas bend the knee. Everything left in "
-     "Lordaeron is lost.", "Capital Palace lost",
+     "Lordaeron is lost.", "Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed",
      "BTNGreymane"),
     ("Ironforge", "Ironforge", "RZd4", "RZc4", "Fallback: Dark Iron of Shadowforge",
      "A Dark Iron force tunnels up to claim the Great Anvil: you play the Dark Iron -- Anvilrage guards, bear riders, "
@@ -138,9 +140,10 @@ TURNING_POINTS = [
      "\"The Dimensional Ship\" makes it fly. The rest of the Legion is lost.", "Legion Stronghold lost",
      "BTNBOSSVelen"),
     # 0.89.0 (maintainer): the Dragonmaw are Twilight's fallback now; the Fel Horde gets the Consortium (later)
-    ("FelHorde", "Fel Horde", "RZdD", "RZcD", "Not yet: the Consortium",
-     "Rogue ethereal raiders of the Consortium will be the Fel Horde's fallback -- not built yet.",
-     "Kil'sorrow Fortress destroyed", "BTNEtherealFormOn"),
+    ("FelHorde", "Fel Horde", "RZdD", "RZcD", "Fallback: Ethereals",
+     "Rogue Ethereum traders establish Aeris Landing beside Oshu'gun: you play the Ethereals, dispatching crystal "
+     "caravans to Halaa and Shattrath and serving whoever holds Oshu'gun.", "Kil'sorrow Fortress destroyed",
+     "BTNEtherealFormOn"),
     ("Twilight", "Twillight", "RZdK", "RZcK", "Fallback: Dragonmaw",
      "Cho'gall is dead and Grim Batol is lost: the Dragonmaw throw off the cult. You play the Dragonmaw Clan at "
      "Dragonmaw Port with Nek'rosh Skullcrusher and the red dragons, sworn to whoever holds the port. Everything else "

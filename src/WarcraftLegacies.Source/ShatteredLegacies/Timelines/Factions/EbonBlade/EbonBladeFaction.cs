@@ -29,6 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
     public override void OnRegistered()
     {
       SharedFactionConfigSetup.AddSharedFactionConfig(this);
+      StartingQuest = AddQuest(new QuestEbonHoldRises());
     }
   }
 }

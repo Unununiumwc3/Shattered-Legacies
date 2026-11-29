@@ -77,6 +77,50 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       + "Tyrande's kin to fall. Now the gates of Nazjatar open -- and the naga swear themselves to those who broke "
       + "the Sentinels, for whoever holds the Eternal Palace holds the Empress's favour.";
 
+    private static readonly List<unit> _beachhead = new();
+    private static readonly List<unit> _towers = new();
+    private static readonly Dictionary<int, List<unit>> _districts = new();
+    private static readonly HashSet<int> _claimedDistricts = new();
+    private static readonly int ExploitSeaFloor = FourCC("RZb3");
+    private static readonly int BuildEmpire = FourCC("RZb4");
+    private static readonly int[] SeaFloorItems =
+    {
+      FourCC("rat9"), // Claws of Attack +9
+      FourCC("ratc"), // Claws of Attack +12
+      FourCC("rde3"), // Ring of Protection +4
+      FourCC("rde4"), // Ring of Protection +5
+      FourCC("rin1"), // Mantle of Intelligence +3
+      FourCC("rst1"), // Gauntlets of Ogre Strength +3
+      FourCC("rag1"), // Slippers of Agility +3
+      FourCC("rwiz"), // Sobi Mask
+      FourCC("rhth"), // Khadgar's Gem of Health
+      FourCC("pmna"), // Pendant of Mana
+      FourCC("belv"), // Boots of Quel'Thalas +6
+      FourCC("bgst"), // Belt of Giant Strength +6
+      FourCC("ciri"), // Robe of the Magi +6
+      FourCC("wolg"), // Wirt's Other Leg
+    };
+
+    private static int DistrictOf(int idx)
+    {
+      // Beachhead (Eternal Palace): Temple of Azshara [0], Altar [2], Shrine [3], DeepSeaVault [6],
+      // FirstGuardian [7], SpawningGrounds [9], 2 CoralBeds [10,15].
+      // Heart of Azeroth district: PillarOfWaves [1], RoyalPyramid [4], CoralBed [17].
+      // Gishan Cavern district: DepthVoidPortal [5], SpawningGrounds [8], CoralBeds [11,12,13,14,16].
+      // Note: all TidalGuardian towers (nZba) are held back for "Build the Empire" (RZb4).
+      if (idx == 1 || idx == 4 || idx == 17)
+      {
+        return DungeonObjects.HeartOfAzeroth;
+      }
+
+      if (idx == 5 || idx == 8 || idx == 11 || idx == 12 || idx == 13 || idx == 14 || idx == 16)
+      {
+        return DungeonObjects.GishanCavern;
+      }
+
+      return DungeonObjects.EternalPalace;
+    }
+
     private static void Prepare()
     {
       var t = CreateTimer();
@@ -89,6 +133,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
           var u = CreateUnit(waiting, BaseTypes[i], BaseX[i], BaseY[i], 270f);
           SetUnitInvulnerable(u, true);
           _base.Add(u);
+          if (BaseTypes[i] == NazjatarObjects.TidalGuardian)
+          {
+            _towers.Add(u);
+            continue;
+          }
+
+          var district = DistrictOf(i);
+          if (district == DungeonObjects.EternalPalace)
+          {
+            _beachhead.Add(u);
+          }
+          else
+          {
+            if (!_districts.TryGetValue(district, out var list))
+            {
+              list = new List<unit>();
+              _districts[district] = list;
+            }
+            list.Add(u);
+          }
         }
       });
       Watch(UNIT_E00J_AUBERDINE_SENTINELS_OTHER);
@@ -143,20 +207,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       SwapFaction.Run(p, naga);
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
-      for (var i = 0; i < _base.Count; i++)
+      // Grant only the Eternal Palace beachhead on arrival; outer districts transfer when their CP is captured.
+      for (var i = 0; i < _beachhead.Count; i++)
       {
-        var u = _base[i];
+        var u = _beachhead[i];
         if (GetUnitTypeId(u) != 0)
         {
           SetUnitOwner(u, p, true);
-          SetUnitInvulnerable(u, false);
+          SetUnitInvulnerable(u, IsHall(u));
         }
       }
+
+      WatchDistrictCp(p, DungeonObjects.HeartOfAzeroth, "Heart of Azeroth");
+      WatchDistrictCp(p, DungeonObjects.GishanCavern, "Gishan Cavern");
+      WatchTempleResearches(p);
 
       VoidDungeons.Open(VoidDungeons.Nazjatar);
       StartCps.Force(p, DungeonObjects.EternalPalace); // 0.87.0: the seat only -- the other three are guarded by creeps
       var s = NazjatarObjects.MurgulSlave;
-      Spawn.Units(p, -19200f, -30100f, new[] { s, s, s, s, s, NazjatarObjects.LadyNazjar });
+      Spawn.Units(p, -21800f, -29600f, new[] { s, s, s, s, s, NazjatarObjects.LadyNazjar });
       var army = new List<int>();
       for (var k = 0; k < ArmyTypes.Length; k++)
       {
@@ -166,7 +235,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         }
       }
 
-      Spawn.Units(p, StartX, StartY, army.ToArray());
+      Spawn.Units(p, -21600f, -29800f, army.ToArray());
       var overlord = _conqueror != null && _conqueror != p ? _conqueror : null;
       Conquest.Register(p, DungeonObjects.EternalPalace, overlord, true);
       ProtectHalls(p);
@@ -175,9 +244,97 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
       }
 
-      p.RepositionCamera(new Point(StartX, StartY));
+      p.RepositionCamera(new Point(-21800f, -29600f));
       AiApi.LogPin("Sentinels fallback -> Nazjatar" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))
         : ", no conqueror"));
+    }
+
+    private static void WatchDistrictCp(player p, int cpType, string districtName)
+    {
+      var cp = AiApi.SafeCp(cpType);
+      if (cp == null || cp.Unit == null)
+      {
+        return;
+      }
+
+      var t = CreateTrigger();
+      TriggerRegisterUnitEvent(t, cp.Unit, EVENT_UNIT_CHANGE_OWNER);
+      TriggerAddAction(t, () =>
+      {
+        if (GetOwningPlayer(cp.Unit) != p || !_claimedDistricts.Add(cpType))
+        {
+          return;
+        }
+
+        if (_districts.TryGetValue(cpType, out var list))
+        {
+          var count = 0;
+          for (var i = 0; i < list.Count; i++)
+          {
+            var u = list[i];
+            if (GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+            {
+              SetUnitOwner(u, p, true);
+              SetUnitInvulnerable(u, IsHall(u));
+              count++;
+            }
+          }
+
+          DisplayTimedTextToPlayer(p, 0, 0, 12f,
+            "|cff33ccff" + districtName + " reclaimed!|r " + I2S(count) + " Naga structures join your command.");
+          AiApi.LogPin("Nazjatar reclaimed " + districtName + ": " + I2S(count) + " structures -> P" + I2S(GetPlayerId(p)));
+        }
+      });
+    }
+
+    private static void WatchTempleResearches(player p)
+    {
+      var t = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_RESEARCH_FINISH, null);
+      TriggerAddAction(t, () => AiApi.Safe("nazjatar temple research", () =>
+      {
+        var res = GetResearched();
+        if (res == ExploitSeaFloor)
+        {
+          var count = GetRandomInt(5, 7);
+          var spawned = 0;
+          for (var attempt = 0; attempt < 40 && spawned < count; attempt++)
+          {
+            var ix = GetRandomReal(-22400f, -18800f);
+            var iy = GetRandomReal(-30400f, -26800f);
+            if (IsTerrainPathable(ix, iy, PATHING_TYPE_WALKABILITY))
+            {
+              continue;
+            }
+
+            var itemId = SeaFloorItems[GetRandomInt(0, SeaFloorItems.Length - 1)];
+            CreateItem(itemId, ix, iy);
+            spawned++;
+          }
+
+          DisplayTimedTextToPlayer(p, 0, 0, 12f,
+            "|cff33ccffExploit the Sea Floor:|r " + I2S(spawned) + " sunken treasures have surfaced across Nazjatar!");
+          AiApi.LogPin("Nazjatar Exploit the Sea Floor: spawned " + I2S(spawned) + " items");
+        }
+        else if (res == BuildEmpire)
+        {
+          var granted = 0;
+          for (var i = 0; i < _towers.Count; i++)
+          {
+            var u = _towers[i];
+            if (GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+            {
+              SetUnitOwner(u, p, true);
+              SetUnitInvulnerable(u, false);
+              granted++;
+            }
+          }
+
+          DisplayTimedTextToPlayer(p, 0, 0, 12f,
+            "|cff33ccffBuild the Empire:|r " + I2S(granted) + " Tidal Guardian towers awaken across Nazjatar!");
+          AiApi.LogPin("Nazjatar Build the Empire: granted " + I2S(granted) + " towers");
+        }
+      }));
     }
 
     private static bool IsHall(unit u)

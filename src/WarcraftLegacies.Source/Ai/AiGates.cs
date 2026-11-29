@@ -64,6 +64,21 @@ namespace WarcraftLegacies.Source.Ai
     // that are only shown or handed over) do not "enter" -- the 5-min whole-map sweep below stays for those.
     // Cost: one HashSet lookup per created unit.
     private static trigger _gateWatch;
+    private static trigger _gateUpgradeWatch;
+
+    internal static void Setup()
+    {
+      if (_gateSet == null)
+      {
+        _gateSet = new HashSet<int>();
+        for (var i = 0; i < AiGraph.GateTypes.Count; i++)
+        {
+          _gateSet.Add(AiGraph.GateTypes[i]);
+        }
+      }
+
+      WatchNewGates();
+    }
 
     private static void WatchNewGates()
     {
@@ -77,6 +92,22 @@ namespace WarcraftLegacies.Source.Ai
       _gateWatch = CreateTrigger();
       TriggerRegisterEnterRegion(_gateWatch, world, null);
       TriggerAddAction(_gateWatch, OnUnitEntersMap);
+
+      _gateUpgradeWatch = CreateTrigger();
+      for (var i = 0; i < 24; i++)
+      {
+        TriggerRegisterPlayerUnitEvent(_gateUpgradeWatch, Player(i), EVENT_PLAYER_UNIT_UPGRADE_FINISH, null);
+      }
+      TriggerAddAction(_gateUpgradeWatch, OnGateUpgraded);
+    }
+
+    private static void OnGateUpgraded()
+    {
+      var u = GetTriggerUnit();
+      if (_gateSet != null && _gateSet.Contains(GetUnitTypeId(u)) && !_gates.Contains(u))
+      {
+        _gates.Add(u);
+      }
     }
 
     private static void OnUnitEntersMap()
@@ -84,7 +115,7 @@ namespace WarcraftLegacies.Source.Ai
       var u = GetTriggerUnit();
       if (!AiGraph.RemoveGates)
       {
-        if (_gateSet != null && _gateSet.Contains(GetUnitTypeId(u)))
+        if (_gateSet != null && _gateSet.Contains(GetUnitTypeId(u)) && !_gates.Contains(u))
         {
           _gates.Add(u); // 0.77.0: a new gate -- kept, opened if a bot owns it
         }
@@ -121,20 +152,19 @@ namespace WarcraftLegacies.Source.Ai
       if (!_gatesListed)
       {
         _gatesListed = true;
-        _gateSet = new HashSet<int>();
-        for (var i = 0; i < AiGraph.GateTypes.Count; i++)
+        Setup();
+        var grp = CreateGroup();
+        GroupEnumUnitsInRect(grp, GetWorldBounds(), null);
+        unit gu;
+        while ((gu = FirstOfGroup(grp)) != null)
         {
-          _gateSet.Add(AiGraph.GateTypes[i]);
-          if (MacroTools.PreplacedWidgets.AllPreplacedWidgets.Units.TryGetAll(AiGraph.GateTypes[i], out var pre))
+          GroupRemoveUnit(grp, gu);
+          if (_gateSet.Contains(GetUnitTypeId(gu)) && !_gates.Contains(gu))
           {
-            for (var k = 0; k < pre.Count; k++)
-            {
-              _gates.Add(pre[k]);
-            }
+            _gates.Add(gu);
           }
         }
-
-        WatchNewGates();
+        DestroyGroup(grp);
       }
 
       for (var i = _gates.Count - 1; i >= 0; i--)

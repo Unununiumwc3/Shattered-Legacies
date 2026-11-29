@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Elite: Kirin Tor"
+      "Value": "Elite: Kirin Tor (Teleportation)"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Elite: Kirin Tor"
+      "Value": "Elite: Kirin Tor (Teleportation)"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Your faction can field only one elite unit: Kirin Tor (6). Blue Dragons can no longer be trained -- the choice cannot be undone."
+      "Value": "Your faction can field only one elite unit: Kirin Tor (Teleportation) (6). Blue Dragons (+200 Caster Mana) can no longer be trained -- the choice cannot be undone."
     }
   ]
 }

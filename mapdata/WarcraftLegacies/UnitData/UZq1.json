@@ -56,6 +56,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "A quilboar lich of Razorfen Downs, the Scourge's herald in Kalimdor."
+    },
+    {
+      "Id": "uhab",
+      "Value": "A0L1,A0Z4,A00Y,AZqA,Aamk",
+      "Type": 3
     }
   ]
 }

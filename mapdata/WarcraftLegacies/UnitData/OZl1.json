@@ -18,7 +18,7 @@
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AEfk,AEev,ANba,ANst,Aamk"
+      "Value": "AEfk,AEev,ANba,AZl7,Aamk"
     },
     {
       "Id": "unsf",
@@ -41,12 +41,12 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNCentaurKhan.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCentaurArcher.blp"
     },
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\creeps\\CentaurKhan\\CentaurKhan"
+      "Value": "units\\creeps\\CentaurArcher\\CentaurArcher"
     },
     {
       "Id": "uawt",
@@ -76,12 +76,45 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.15
+      "Value": 1.65
     },
     {
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv,AZl1"
+    },
+    {
+      "Id": "ussc",
+      "Value": 1.65,
+      "Type": 1
+    },
+    {
+      "Id": "ua1w",
+      "Value": "missile",
+      "Type": 3
+    },
+    {
+      "Id": "ua1r",
+      "Value": 600
+    },
+    {
+      "Id": "ua1m",
+      "Value": "Abilities\\Weapons\\Arrow\\ArrowMissile.mdl",
+      "Type": 3
+    },
+    {
+      "Id": "ua1z",
+      "Value": 1100
+    },
+    {
+      "Id": "ua1t",
+      "Value": "pierce",
+      "Type": 3
+    },
+    {
+      "Id": "ua1g",
+      "Value": "air,ground,structure,ward",
+      "Type": 3
     }
   ]
 }

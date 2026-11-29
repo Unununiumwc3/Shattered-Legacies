@@ -108,24 +108,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static void Open(string why)
     {
       _open = true;
-      var passive = Player(PLAYER_NEUTRAL_PASSIVE);
-      var north = CreateUnit(passive, Objects088.DockNorthrend, NorthX, NorthY, 270f);
-      var south = CreateUnit(passive, Objects088.DockKalimdor, SouthX, SouthY, 270f);
-      SetUnitInvulnerable(north, true);
-      SetUnitInvulnerable(south, true);
-      WaygateSetDestination(north, SouthX, SouthY - 250f);
-      WaygateSetDestination(south, NorthX, NorthY - 250f);
-      WaygateActivate(north, true);
-      WaygateActivate(south, true);
+      // Harbor waygate portals removed; retain only the event-triggered bot transport ship from Azshara Coast to Northrend.
+      AiApi.OpenFerry("Ship to Northrend");
       for (var i = 0; i < 24; i++)
       {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 25, "|cffffcc00The sea route between Northrend and Kalimdor is "
-          + "open!|r " + why + " Harbours: the Borean Tundra's coast and Moonglade's north shore.");
+        DisplayTimedTextToPlayer(Player(i), 0, 0, 25, "|cffffcc00The sea route between Azshara Coast and Northrend is "
+          + "open!|r " + why);
       }
 
       PingMinimap(NorthX, NorthY, 6f);
-      PingMinimap(SouthX, SouthY, 6f);
-      AiApi.LogPin("Kalimdor <-> Northrend crossing open");
+      AiApi.LogPin("Azshara Coast <-> Northrend bot transport open");
     }
   }
 }

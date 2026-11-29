@@ -21,6 +21,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   {
     private static CaptureSeat _seat;
     private static bool _dreadlord;
+    private static readonly int DreadAntonidas = FourCC("HZq2");
+    private static readonly int DreadMedivh = FourCC("HZq3");
+    private static readonly int DreadAegwynn = FourCC("HZq4");
+    private static readonly int DreadKalecgos = FourCC("HZq5");
 
     internal const string ConquestText =
       "|cffffcc00Jaina's Sanctum has fallen.|r Theramore lays down its arms -- Jaina Proudmoore serves its new masters.";
@@ -42,8 +46,125 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       var evil = IsEvil(_seat.Holder);
       if (evil != _dreadlord)
       {
-        Morph(evil);
+        _dreadlord = evil;
+        Announce(evil);
       }
+
+      // Sync every alive Dalaran hero (including heroes who were dead during the flip and later revived)
+      SyncRoster(_dreadlord);
+    }
+
+    private static void Announce(bool evil)
+    {
+      var text = evil
+        ? "|cffff0000Theramore has a dark master now.|r Jaina Proudmoore's mask slips -- beneath it waits a dreadlord, and her court reveals its true Nathrezim forms."
+        : "|cffffcc00Theramore is free of its dark master.|r The dreadlord disguises fall away: Jaina Proudmoore and her heroes are themselves again.";
+      for (var i = 0; i < 24; i++)
+      {
+        DisplayTimedTextToPlayer(Player(i), 0, 0, 15, text);
+      }
+
+      AiApi.LogPin("Theramore roster -> " + (evil ? "dreadlords" : "regular"));
+    }
+
+    private static void SyncLegend(MacroTools.Legends.LegendaryHero hero, int normalType, int dreadType, bool evil)
+    {
+      var u = hero?.Unit;
+      if (u == null || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        return;
+      }
+
+      var want = evil ? dreadType : normalType;
+      if (GetUnitTypeId(u) == want)
+      {
+        return;
+      }
+
+      var p = GetOwningPlayer(u);
+      var selected = IsUnitSelected(u, p);
+      hero.UnitType = want;
+      var replaced = hero.Unit;
+      if (replaced != null && selected && GetLocalPlayer() == p)
+      {
+        SelectUnit(replaced, true);
+      }
+    }
+
+    private static void SyncKalecgos(bool evil)
+    {
+      var owner = _seat?.Unit != null ? GetOwningPlayer(_seat.Unit) : null;
+      if (owner == null)
+      {
+        return;
+      }
+
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, owner, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        var tid = GetUnitTypeId(u);
+        if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          continue;
+        }
+
+        var isKalecNormal = tid == Objects088.KalecgosHuman || tid == Objects088.KalecgosDragon;
+        var isKalecDread = tid == DreadKalecgos;
+        if ((evil && !isKalecNormal) || (!evil && !isKalecDread))
+        {
+          continue;
+        }
+
+        var targetType = evil ? DreadKalecgos : Objects088.KalecgosHuman;
+        var x = GetUnitX(u);
+        var y = GetUnitY(u);
+        var face = GetUnitFacing(u);
+        var xp = GetHeroXP(u);
+        var hpPct = GetUnitState(u, UNIT_STATE_LIFE) / GetUnitState(u, UNIT_STATE_MAX_LIFE);
+        var mp = GetUnitState(u, UNIT_STATE_MANA);
+        var selected = IsUnitSelected(u, owner);
+        var items = new item[6];
+        for (var s = 0; s < 6; s++)
+        {
+          items[s] = UnitItemInSlot(u, s);
+          if (items[s] != null)
+          {
+            UnitRemoveItemFromSlot(u, s);
+          }
+        }
+
+        RemoveUnit(u);
+        var nu = CreateUnit(owner, targetType, x, y, face);
+        SetHeroXP(nu, xp, false);
+        SetUnitState(nu, UNIT_STATE_LIFE, GetUnitState(nu, UNIT_STATE_MAX_LIFE) * (hpPct > 0.05f ? hpPct : 1f));
+        SetUnitState(nu, UNIT_STATE_MANA, mp);
+        for (var s = 0; s < 6; s++)
+        {
+          if (items[s] != null)
+          {
+            UnitAddItem(nu, items[s]);
+          }
+        }
+
+        if (selected && GetLocalPlayer() == owner)
+        {
+          SelectUnit(nu, true);
+        }
+      }
+
+      DestroyGroup(g);
+    }
+
+    private static void SyncRoster(bool evil)
+    {
+      SyncLegend(AllLegends.Dalaran.Jaina, UNIT_HJAI_ARCHMAGE_OF_DALARAN_DALARAN, Objects088.JainaDreadlord, evil);
+      SyncLegend(AllLegends.Dalaran.Antonidas, UNIT_HANT_GRAND_MAGUS_OF_THE_KIRIN_TOR_DALARAN, DreadAntonidas, evil);
+      SyncLegend(AllLegends.Dalaran.Medivh, UNIT_HAAH_THE_FALLEN_GUARDIAN_DALARAN, DreadMedivh, evil);
+      SyncLegend(AllLegends.Dalaran.Aegwynn, UNIT_H09N_MATRIARCH_OF_TIRISFAL_DALARAN, DreadAegwynn, evil);
+      SyncKalecgos(evil);
     }
 
     // Dalaran in Theramore: its Sanctum becomes the seat
@@ -84,38 +205,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       var name = data.Faction?.Name;
       return name == "Fel Horde" || name == "Dragonmaw" || name == "Scourge" || name == "Legion"
              || name == "Black Empire" || name == "Ahn'qiraj";
-    }
-
-    private static void Morph(bool evil)
-    {
-      var jaina = AllLegends.Dalaran.Jaina;
-      var u = jaina.Unit;
-      if (u == null || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
-      {
-        return; // not there or dead: once she is back, the next check changes her
-      }
-
-      _dreadlord = evil;
-      var p = GetOwningPlayer(u);
-      var selected = IsUnitSelected(u, p);
-      jaina.UnitType = evil ? Objects088.JainaDreadlord : UNIT_HJAI_ARCHMAGE_OF_DALARAN_DALARAN;
-      var hero = jaina.Unit;
-      if (hero != null && selected && GetLocalPlayer() == p)
-      {
-        SelectUnit(hero, true);
-      }
-
-      var text = evil
-        ? "|cffff0000Theramore has a dark master now.|r Jaina Proudmoore's mask slips -- beneath it waits a dreadlord. "
-          + "Garithos always said so."
-        : "|cffffcc00Theramore is free of its dark master.|r The dreadlord's shape falls away: Jaina Proudmoore is herself "
-          + "again.";
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 15, text);
-      }
-
-      AiApi.LogPin("Jaina -> " + (evil ? "dreadlord" : "Jaina"));
     }
   }
 }

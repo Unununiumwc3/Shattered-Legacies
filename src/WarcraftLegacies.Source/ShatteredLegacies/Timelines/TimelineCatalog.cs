@@ -34,21 +34,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
   {
     internal static List<TurningPointDef> All = new()
     {
-      // WL runs it (automatic when the Violet Citadel falls) -- no Hourglass
-      new TurningPointDef("Dalaran", "Theramore", TurningPointKind.Fallback, TurningPointSource.Wl),
+      // WL runs it (player choice at Violet Citadel or Hourglass of Fate)
+      new TurningPointDef("Dalaran", "Theramore", TurningPointKind.Fallback, TurningPointSource.Wl)
+        { WlResearch = UPGRADE_R0A7_ESCAPE_TO_THERAMORE_DALARAN },
       // WL runs it (research at Tyr's Hand); the Hourglass lists WL's research too
       new TurningPointDef("Lordaeron", "Scarlet Crusade", TurningPointKind.Fallback, TurningPointSource.Wl)
         { WlResearch = 1378900058 },          // R0XZ The Scarlet Crusade
-      // 0.85.0 (maintainer): the Capital Palace lost -> GILNEAS (was Stormwind's fallback, 0.76.0-0.84.0): the last
-      // humans of the north seek shelter behind the Greymane Wall (Factions/Gilneas/GilneasFallback.cs)
+      // 0.85.0 (maintainer): Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed -> GILNEAS
       new TurningPointDef("Lordaeron", "Gilneas", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
-        Trigger = "The Capital Palace is lost",
-        Description = "If Lordaeron's capital falls, its survivors flee to Gilneas: you play the Kingdom of Gilneas "
-                      + "behind the Greymane Wall, led by Genn Greymane, in the North Alliance -- until someone takes "
-                      + "Gilneas City. Everything left in Lordaeron is lost.",
+        Trigger = "Tyr's Hand, Capital Palace, and Stratholme Castle are all destroyed",
+        Description = "If Tyr's Hand, Capital Palace, and Stratholme Castle all fall, Lordaeron's survivors flee to Gilneas: "
+                      + "you play the Kingdom of Gilneas behind the Greymane Wall, led by Genn Greymane, in the North Alliance "
+                      + "-- until someone takes Gilneas City. Everything left in Lordaeron is lost.",
         Decision = HourglassData.DecisionLordaeronGilneas, Condition = HourglassData.ConditionLordaeronGilneas,
-        Hq = new[] { UNIT_H000_CAPITAL_PALACE_LORDAERON },
+        Hq = new[]
+        {
+          UNIT_H000_CAPITAL_PALACE_LORDAERON,
+          UNIT_H01G_STRATHOLME_CASTLE_LORDAERON_OTHER,
+          UNIT_H030_TYR_S_HAND_CITADEL_LORDAERON_OTHER
+        },
         X = 7168f, Y = 512f,                   // Gilneas City
         HeroType = 0,                          // Genn Greymane leads them (GilneasFallback)
         Prepare = () => GilneasFallback.Prepare(),
@@ -218,13 +223,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Hq = new[] { 1966092359 },             // u00G Legion Stronghold
         RequireTriggerForForcedFallback = true,
       },
-      // 0.89.0 (maintainer): the Dragonmaw are Twilight's fallback now -- the Fel Horde gets the Consortium (rogue
-      // ethereal raiders) later; until then an info row on the Hourglass
-      new TurningPointDef("Fel Horde", "the Consortium (later)", TurningPointKind.Fallback, TurningPointSource.NotYet)
+      // §4.3 Fel Horde -> Ethereals at Aeris Landing near Oshu'gun (human and bot fallback)
+      new TurningPointDef("Fel Horde", "Ethereals", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
+        Trigger = "Kil'sorrow Fortress is destroyed",
+        Description = "When the Fel Horde falls, rogue Ethereum traders establish Aeris Landing beside Oshu'gun: "
+                      + "you play the Ethereals, trading crystals with Halaa and Shattrath and serving whoever holds Oshu'gun.",
         Decision = HourglassData.DecisionFelHorde, Condition = HourglassData.ConditionFelHorde,
         MakeTrigger = () => new ObjectiveCapitalDead(AllLegends.FelHorde.KilsorrowFortress)
           { ResearchId = HourglassData.ConditionFelHorde },
+        X = Factions.Ethereals.EtherealFallback.CampX,
+        Y = Factions.Ethereals.EtherealFallback.CampY,
+        Run = (p, def) => Factions.Ethereals.EtherealFallback.Run(p, def),
+        Announcement = "|cffaa88ffThe Fel Horde has fallen.|r Rogue Ethereals establish Aeris Landing beside Oshu'gun!",
       },
       // 0.89.0 (maintainer): Twilight's Hammer is a start faction (P20, Factions/TwilightHammer/TwilightStart) -- its
       // fallback is the Dragonmaw Clan at Dragonmaw Port: Grim Batol lost while Cho'gall is dead

@@ -10,6 +10,12 @@ into the upstream PR: `Ai/` + `[BOT]` hooks) is in `../Ai/TODO.md`. Fork code us
 
 Design: `Timelines/SCENARIO_CONCEPTS.md` (what) and `Timelines/TIMELINES.md` (how, incl. the faction template).
 
+## Open design items
+
+- `[you]` **Ethereal path quests (§4.3)**: Choose the two competing quest objectives for the Ethereals (Fel Horde's fallback).
+  - **Confirmed sequence**: The faction arrives as the **Ethereals** and receives two competing quests. Completing one immediately fails the other and unlocks the matching elite research. Researching that elite choice grants the faction its final name (**Consortium** or **Protectorate**) and its path rewards; until the research finishes, the faction keeps the **Ethereals** name. Bots must be able to pursue either quest and research the unlocked path, and simultaneous completions must resolve as a single choice.
+  - **Open question (objectives to choose)**: Candidate ideas include a deliberate trade contract to Halaa and Shattrath for the Consortium and a prisoner rescue for the Protectorate, or centering both quests on a single captive (ransom delivery vs breakout). Gameplay implementation is deferred until the objectives are settled.
+
 ## WL 5.0.4 alignment (0.72.0; ledger: `UPSTREAM.md`)
 
 - **Bundle 1 playtest (0.72.0)**: `-testkit`, `-testkit items`, `-testkit foes` near a free spot; cast every new button

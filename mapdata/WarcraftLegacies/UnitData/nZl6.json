@@ -13,7 +13,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Great Centaur Tent"
+      "Value": "Great Chieftain's War Tent"
     },
     {
       "Id": "unsf",
@@ -23,12 +23,12 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.45
+      "Value": 2.15
     },
     {
       "Id": "ussc",
       "Type": 1,
-      "Value": 1.45
+      "Value": 2.15
     },
     {
       "Id": "ufma",

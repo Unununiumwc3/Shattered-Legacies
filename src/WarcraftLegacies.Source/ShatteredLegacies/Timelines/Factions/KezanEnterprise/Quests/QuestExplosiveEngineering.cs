@@ -18,6 +18,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       ResearchId = KezanEnterpriseObjects.QuestExplosiveEngineering;
     }
 
-    protected override string RewardDescription => "Gazlowe, the Chief Engineer, can be trained at the Altar of Industry";
+    protected override string RewardDescription => "Gazlowe, the Chief Engineer, can be trained at the Altar of Industry, and unlocks the Intercontinental Artillery";
+
+    protected override void OnComplete(MacroTools.Factions.Faction whichFaction)
+    {
+      whichFaction.SetObjectLimit(KezanEnterpriseObjects.IntercontinentalArtillery, 1);
+    }
   }
 }

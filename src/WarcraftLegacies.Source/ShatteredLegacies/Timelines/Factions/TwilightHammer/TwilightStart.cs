@@ -63,6 +63,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         Place(p, TwilightHammerObjects.Cultist, 19648f + 64f * (i % 2), -6784f - 64f * (i / 2));
       }
       Gate(p);
+      DeepholmEvent.Setup(p);
+      MawOfMadness.Setup(p);
       AiApi.LogPin("Twilight's Hammer starts (P20)");
     }
 

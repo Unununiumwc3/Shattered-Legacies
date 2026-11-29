@@ -24,7 +24,7 @@ internal sealed partial class ChineseTranslation
     Add(SlText.GuideInDevelopment, "许多转折点仍在开发中。");
 
     Add(SlText.CreditsTitle, "致谢");
-    Add(SlText.CreditsNotice, "Shattered Legacies: Botified Realm 是基于 Warcraft Legacies 的非官方探索版／原型。它并非官方版本，也与 Warcraft Legacies 团队无关。本地图尝试借助大语言模型（LLM）构建一套基于图结构的机器人系统。");
+    Add(SlText.CreditsNotice, "Shattered Legacies 是基于 Warcraft Legacies 的非官方探索版／原型。它并非官方版本，也与 Warcraft Legacies 团队无关。本地图尝试借助大语言模型（LLM）构建一套基于图结构的机器人系统。");
     Add(SlText.CreditsThanks, "Warcraft Legacies 团队衷心感谢……");
 
     Add(SlText.HintFallbacks, "失去都城并不意味着终结。许多阵营会退守，并以新的阵营身份回归。");

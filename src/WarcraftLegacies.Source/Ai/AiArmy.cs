@@ -46,6 +46,24 @@ namespace WarcraftLegacies.Source.Ai
     internal static bool Smart = true;
     internal static List<unit> Units = new();
 
+    internal static bool IsInAttackGroup(int pid, unit u)
+    {
+      if (pid < 0 || pid >= 24 || u == null)
+      {
+        return false;
+      }
+      var baseIdx = pid * AiTheatres.MaxTheatres;
+      for (var t = 0; t < AiTheatres.MaxTheatres; t++)
+      {
+        var idx = baseIdx + t;
+        if (idx < _group.Length && _group[idx] != null && _group[idx].Contains(u))
+        {
+          return true;
+        }
+      }
+      return false;
+    }
+
     private static HashSet<unit>[] _group = new HashSet<unit>[AiTheatres.Agents];
     private static bool[] _whole = new bool[AiTheatres.Agents];
     private static bool[] _hasStage = new bool[AiTheatres.Agents];

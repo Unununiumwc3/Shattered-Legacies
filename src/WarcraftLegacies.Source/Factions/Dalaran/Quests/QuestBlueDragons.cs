@@ -21,13 +21,14 @@ public sealed class QuestBlueDragons : QuestData
     "The Nexus has been captured. The Blue Dragonflight fights for Dalaran.";
 
   /// <inheritdoc/>
-  protected override string RewardDescription => "Learn to train Blue Dragons";
+  protected override string RewardDescription =>
+    "Learn to train Blue Dragons from the Manaforge and the Nexus (requires choosing Blue Dragons at the Hourglass of Fate)";
 
   /// <inheritdoc/>
   protected override void OnComplete(Faction completingFaction)
   {
     completingFaction.Player?.DisplayUnitTypeAcquired(UNIT_N0AC_BLUE_DRAGON_DALARAN,
-      "You can now train Blue Dragons from Military Quarters and the Nexus.");
+      "You can now train Blue Dragons from the Manaforge and the Nexus (once Blue Dragons is chosen at the Hourglass of Fate).");
   }
 
   /// <inheritdoc/>

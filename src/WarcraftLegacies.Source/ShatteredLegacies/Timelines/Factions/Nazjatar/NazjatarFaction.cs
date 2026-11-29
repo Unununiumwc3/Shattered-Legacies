@@ -33,7 +33,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
     public override void OnRegistered()
     {
       SharedFactionConfigSetup.AddSharedFactionConfig(this);
-      StartingQuest = AddQuest(new QuestNagaReward("The Empress Awakens",
+      StartingQuest = AddQuest(new QuestNagaDistrict("The Queen's Foothold",
+        "The outer caverns of Nazjatar have been overrun by deep-sea beasts. Secure Gishan Cavern to reclaim its submerged production halls.",
+        "BTNNagaSpawningGrounds", "Reclaim Gishan Cavern's prebuilt Naga structures and receive 200 gold",
+        200, false, DungeonObjects.GishanCavern));
+      AddQuest(new QuestNagaDistrict("Reclaim the Depths",
+        "The Heart of Azeroth lies guarded by ancient leviathans. Seize the chamber to restore the eastern Pillar of Waves and Royal Pyramid.",
+        "BTNTempleOfTides", "Reclaim the Heart of Azeroth's prebuilt Naga structures and receive 300 gold",
+        300, false, DungeonObjects.HeartOfAzeroth));
+      AddQuest(new QuestNagaDistrict("The Queen's Dominion",
+        "Unite all outer districts of Nazjatar beneath Queen Azshara's banner to rally an elite vanguard from the abyss.",
+        "BTNNagaMyrmidonRoyalGuard", "Receive a vanguard of Naga Royal Guards and Myrmidons at the Eternal Palace",
+        0, true, DungeonObjects.GishanCavern, DungeonObjects.HeartOfAzeroth, DungeonObjects.LightlessCavern));
+      AddQuest(new QuestNagaReward("The Empress Awakens",
         "Azshara's palace sank beneath the Maelstrom ten thousand years ago; her old shores still remember her. Take "
         + "the Maelstrom and the Azshara Coast, and the Empress of Nazjatar rises to lead her people herself.",
         "BTNNagaSummoner", "Queen Azshara can be trained at the Altar of the Depths, and Trench Hydras at the Depth "
@@ -47,6 +59,53 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         + "Maelstrom guards the way down. Hold both and the deep sends its immortal guardians.",
         "BTNFacelessMadness", "Immortal Guardians can be trained at the Depth Void Portal",
         NazjatarObjects.QuestGuardians, UNIT_N04Y_NAZJATAR, DungeonObjects.HeartOfAzeroth));
+    }
+  }
+
+  internal sealed class QuestNagaDistrict : QuestData
+  {
+    private readonly string _reward;
+    private readonly int _gold;
+    private readonly bool _spawnVanguard;
+
+    internal QuestNagaDistrict(string title, string text, string icon, string reward, int gold, bool spawnVanguard,
+      params int[] cpTypes) : base(title, text, @"ReplaceableTextures\CommandButtons\" + icon + ".blp")
+    {
+      _reward = reward;
+      _gold = gold;
+      _spawnVanguard = spawnVanguard;
+      foreach (var cp in cpTypes)
+      {
+        AddObjective(new ObjectiveControlPoint(cp));
+      }
+    }
+
+    protected override string RewardDescription => _reward;
+
+    protected override void OnComplete(Faction completingFaction)
+    {
+      var p = completingFaction.Player;
+      if (p == null)
+      {
+        return;
+      }
+
+      if (_gold > 0)
+      {
+        SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + _gold);
+      }
+
+      if (_spawnVanguard)
+      {
+        for (var i = 0; i < 4; i++)
+        {
+          CreateUnit(p, NazjatarObjects.NagaIncursor, -21700f + 96f * i, -29600f, 270f);
+        }
+        for (var i = 0; i < 2; i++)
+        {
+          CreateUnit(p, NazjatarObjects.ImmortalGuardian, -21650f + 128f * i, -29450f, 270f);
+        }
+      }
     }
   }
 

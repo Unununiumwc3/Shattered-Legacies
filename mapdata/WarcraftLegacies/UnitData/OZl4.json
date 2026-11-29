@@ -18,7 +18,7 @@
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AEer,AOhw,AOsw,AOeq,Aamk"
+      "Value": "AEer,AOhw,AOsw,AZl8,Aamk"
     },
     {
       "Id": "unsf",
@@ -76,12 +76,17 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.15
+      "Value": 1.65
     },
     {
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv,AZl4"
+    },
+    {
+      "Id": "ussc",
+      "Value": 1.65,
+      "Type": 1
     }
   ]
 }

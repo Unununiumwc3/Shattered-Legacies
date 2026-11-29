@@ -12,20 +12,23 @@ namespace WarcraftLegacies.Source.Ai
   //   6: Ship to Kezan <-> Ship to Nazmir: 2 points, 2083 long, from -1600,-11968 to -1216,-9920
   //   7: Ship to Menethil <-> Ship to Tol Barad: 4 points, 1717 long, from 11328,-2112 to 12992,-2240
   //   8: Ship to Kezan <-> Ship to Kul Tiras: 2 points, 778 long, from 1088,-6080 to 320,-6208
+  //   9: Ship to Northrend <-> Ship to Azshara Coast: 5 points, 11476 long, from -4416,4928 to -8768,15424
   internal static class AiLaneData
   {
-    internal static int Lanes = 9;
-    internal static int[] LaneStart = { 0, 3, 7, 10, 13, 16, 20, 22, 26 };
-    internal static int[] LaneCount = { 3, 4, 3, 3, 3, 4, 2, 4, 2 };
+    internal static int Lanes = 10;
+    internal static int[] LaneStart = { 0, 3, 7, 10, 13, 16, 20, 22, 26, 28 };
+    internal static int[] LaneCount = { 3, 4, 3, 3, 3, 4, 2, 4, 2, 5 };
     internal static float[] LaneX =
     {
       -2368f, -3008f, -4416f, -6080f, -5568f, -5184f, -4288f, -7616f, -6976f, -5056f, -5184f, -5824f, -7488f, 6592f, 6720f, 7616f,
-      4800f, 5824f, 7872f, 8256f, -1600f, -1216f, 11328f, 12736f, 12864f, 12992f, 1088f, 320f
+      4800f, 5824f, 7872f, 8256f, -1600f, -1216f, 11328f, 12736f, 12864f, 12992f, 1088f, 320f, -4416f, -6848f, -8256f, -8768f,
+      -8768f
     };
     internal static float[] LaneY =
     {
       3648f, 3648f, 4928f, 2496f, 2368f, 2112f, 2112f, -4544f, -4416f, -4416f, -11712f, -12096f, -14144f, -12352f, -10048f, -10048f,
-      -14528f, -16704f, -18752f, -18880f, -11968f, -9920f, -2112f, -2112f, -2240f, -2240f, -6080f, -6208f
+      -14528f, -16704f, -18752f, -18880f, -11968f, -9920f, -2112f, -2112f, -2240f, -2240f, -6080f, -6208f, 4928f, 12224f, 14016f, 15296f,
+      15424f
     };
   }
 }

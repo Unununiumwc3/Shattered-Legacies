@@ -82,6 +82,15 @@
       "Id": "ussc",
       "Type": 1,
       "Value": 1.5
+    },
+    {
+      "Id": "ufma",
+      "Value": 3
+    },
+    {
+      "Id": "utub",
+      "Value": "|cffffcc00Provides +3 food while held.|r",
+      "Type": 3
     }
   ]
 }

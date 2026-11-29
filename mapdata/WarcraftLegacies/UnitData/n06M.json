@@ -32,7 +32,7 @@
     },
     {
       "Id": "ugol",
-      "Value": 8
+      "Value": 0
     },
     {
       "Id": "ugor",
@@ -131,6 +131,10 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "MoonWell"
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
     }
   ]
 }

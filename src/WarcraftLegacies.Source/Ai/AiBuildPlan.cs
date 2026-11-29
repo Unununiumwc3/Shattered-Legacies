@@ -50,12 +50,17 @@ namespace WarcraftLegacies.Source.Ai
     internal static List<int> WorkerBuildings(player p, List<unit> workers, List<int> military, Faction faction)
     {
       // Establish the first fighting producer and an altar early. The remaining
-      // menu entries include prerequisite, supply, shop, tower and naval buildings.
+      // menu entries include prerequisite, supply, shop and tower buildings (never shipyards).
       var types = new List<int>();
+      var shipyards = new List<int>();
+      SimpleBot.AddCategory(faction, UnitCategory.Shipyard, shipyards);
       SimpleBot.AddCategory(faction, UnitCategory.Altar, types);
       for (var i = 0; i < military.Count; i++)
       {
-        types.Add(military[i]);
+        if (!SimpleBot.ListHas(shipyards, military[i]))
+        {
+          types.Add(military[i]);
+        }
       }
       SimpleBot.AddCategory(faction, UnitCategory.Research, types);
       for (var w = 0; w < workers.Count; w++)
@@ -67,7 +72,8 @@ namespace WarcraftLegacies.Source.Ai
         var menu = AiBuildData.Menus[GetUnitTypeId(workers[w])];
         for (var i = 0; i < menu.Length; i++)
         {
-          if (p.GetPlayerData().GetObjectLimit(menu[i]) > 0 && !types.Contains(menu[i]))
+          if (p.GetPlayerData().GetObjectLimit(menu[i]) > 0 && !types.Contains(menu[i])
+              && !SimpleBot.ListHas(shipyards, menu[i]) && !SimpleBot.IsShipyardType(menu[i]))
           {
             types.Add(menu[i]);
           }

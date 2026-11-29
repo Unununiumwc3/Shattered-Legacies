@@ -64,7 +64,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private readonly float _radius;
     private readonly int _seconds;
     private readonly rect _rect;
+    private readonly string _place;
     private int _held;
+    private effect _fx;
+    private lightning _beam;
+    private texttag _tag;
 
     public rect VisitRect => _rect;
     public Legend VisitLegend => _hero;
@@ -79,6 +83,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       _y = y;
       _radius = radius;
       _seconds = seconds;
+      _place = place;
       _rect = Rect(x - radius / 2f, y - radius / 2f, x + radius / 2f, y + radius / 2f);
       SetDescription(hero.Name + " channels at " + place + " for " + I2S(seconds) + " seconds");
       Position = new Point(x, y);
@@ -87,10 +92,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       TimerStart(t, 1f, true, () => AiApi.Safe("channel objective", Tick));
     }
 
+    private void ClearVisuals()
+    {
+      if (_fx != null)
+      {
+        DestroyEffect(_fx);
+        _fx = null;
+      }
+
+      if (_beam != null)
+      {
+        DestroyLightning(_beam);
+        _beam = null;
+      }
+
+      if (_tag != null)
+      {
+        DestroyTextTag(_tag);
+        _tag = null;
+      }
+    }
+
     private void Tick()
     {
       if (Progress == QuestProgress.Complete)
       {
+        ClearVisuals();
         return;
       }
 
@@ -99,9 +126,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
                && EligibleFactions.Contains(GetOwningPlayer(u))
                && SquareRoot((GetUnitX(u) - _x) * (GetUnitX(u) - _x) + (GetUnitY(u) - _y) * (GetUnitY(u) - _y))
                <= _radius;
-      _held = ok ? _held + 1 : 0;
+      if (!ok)
+      {
+        _held = 0;
+        ClearVisuals();
+        return;
+      }
+
+      _held++;
+      if (_fx == null)
+      {
+        _fx = AddSpecialEffectTarget("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl", u, "origin");
+        _beam = AddLightningEx("DRAM", true, GetUnitX(u), GetUnitY(u), 90f, _x, _y, 180f);
+        SetUnitAnimation(u, "channel");
+      }
+      else if (_beam != null)
+      {
+        MoveLightningEx(_beam, true, GetUnitX(u), GetUnitY(u), 90f, _x, _y, 180f);
+      }
+
+      if (_tag != null)
+      {
+        DestroyTextTag(_tag);
+      }
+      _tag = CreateTextTag();
+      SetTextTagText(_tag, "|cff66ccffChanneling " + _place + ": " + I2S(_seconds - _held) + "s|r", 0.024f);
+      SetTextTagPos(_tag, GetUnitX(u) - 80f, GetUnitY(u), 120f);
+      SetTextTagPermanent(_tag, true);
+
       if (_held >= _seconds)
       {
+        ClearVisuals();
         Progress = QuestProgress.Complete;
       }
     }

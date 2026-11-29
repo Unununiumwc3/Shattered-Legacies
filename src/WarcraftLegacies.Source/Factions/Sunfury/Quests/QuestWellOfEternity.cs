@@ -17,8 +17,16 @@ public sealed class QuestWellOfEternity : QuestData
   {
     _well = AllPreplacedWidgets.Units.Get(UNIT_N0DZ_THE_WELL_OF_ETERNITY_SUNFURY_OTHER);
     _well.IsVisible = false;
+    _well.IsInvulnerable = true;
     AddObjective(new ObjectiveChannelRect(Regions.MaelstromChannel, "The Maelstrom", kiljaeden, 420, 90, Title));
     Global = true;
+  }
+
+  /// <inheritdoc/>
+  protected override void OnAdd(Faction whichFaction)
+  {
+    _well.IsVisible = true;
+    _well.IsInvulnerable = false;
   }
 
   /// <inheritdoc/>
@@ -33,6 +41,7 @@ public sealed class QuestWellOfEternity : QuestData
   protected override void OnComplete(Faction completingFaction)
   {
     _well.IsVisible = true;
+    _well.IsInvulnerable = false;
     _well.SetOwner(completingFaction.Player);
   }
 }

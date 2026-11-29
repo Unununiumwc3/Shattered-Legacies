@@ -31,7 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionScourge = 1381655362; // RZcB
     internal const int DecisionLegion = 1381655619; // RZdC Fallback: Draenei
     internal const int ConditionLegion = 1381655363; // RZcC
-    internal const int DecisionFelHorde = 1381655620; // RZdD Not yet: the Consortium
+    internal const int DecisionFelHorde = 1381655620; // RZdD Fallback: Ethereals
     internal const int ConditionFelHorde = 1381655364; // RZcD
     internal const int DecisionTwilight = 1381655627; // RZdK Fallback: Dragonmaw
     internal const int ConditionTwilight = 1381655371; // RZcK
@@ -46,7 +46,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     // every research the Hourglass lists (decisions + WL's own), for the per-player limits
     internal static int[] Decisions = { 1381655601, 1381655625, 1381655603, 1381655626, 1381655604, 1381655605, 1381655606, 1381655607, 1381655609, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655622, 1381655623, 1381655624 };
-    internal static int[] WlResearches = { 1378900058 }; // R0XZ
+    internal static int[] WlResearches = { 1378900058, 1378894135 }; // R0XZ, R0A7
 
     // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)
     internal const int EliteCondition = 1381655856; // RZe0
@@ -54,8 +54,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int EliteStormwindB = 1381656369; // RZg1 Conjurers
     internal const int EliteLordaeronA = 1381655858; // RZe2 Paladins
     internal const int EliteLordaeronB = 1381656370; // RZg2 Pegasus Knights
-    internal const int EliteDalaranA = 1381655859; // RZe3 Kirin Tor
-    internal const int EliteDalaranB = 1381656371; // RZg3 Blue Dragons
+    internal const int EliteDalaranA = 1381655859; // RZe3 Kirin Tor (Teleportation)
+    internal const int EliteDalaranB = 1381656371; // RZg3 Blue Dragons (+200 Caster Mana)
     internal const int EliteQuelthalasA = 1381655860; // RZe4 Farstriders
     internal const int EliteQuelthalasB = 1381656372; // RZg4 Blood Mages
     internal const int EliteKultirasA = 1381655861; // RZe5 Musketeers
@@ -86,7 +86,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int EliteZandalariB = 1381656424; // RZgh Direhorns
     internal const int EliteForsakenA = 1381655913; // RZei Elder Banshees
     internal const int EliteForsakenB = 1381656425; // RZgi Val'kyr
-    internal const int EliteKezanA = 1381655914; // RZej Tinkers
-    internal const int EliteKezanB = 1381656426; // RZgj War Zeppelins
+    internal const int EliteKezanA = 1381655914; // RZej Armored Division (+Tank Cap)
+    internal const int EliteKezanB = 1381656426; // RZgj Oil Armada (+Oil Ship Cap)
+    internal const int EliteTwilightA = 1381655915; // RZek Battlemasters
+    internal const int EliteTwilightB = 1381656427; // RZgk Orcish Death Knights
+    internal const int EliteDarkIronA = 1381655916; // RZel Iron Constructs (Tanky Mech)
+    internal const int EliteDarkIronB = 1381656428; // RZgl Anvilrage Might (Stronger Living)
   }
 }

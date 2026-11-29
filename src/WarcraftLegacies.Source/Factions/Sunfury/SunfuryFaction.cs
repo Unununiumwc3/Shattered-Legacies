@@ -72,6 +72,7 @@ public sealed class SunfuryFaction : Faction
       AllLegends.Sunfury.Kael));
     AddQuest(new QuestForgottenKnowledge());
     AddQuest(new QuestWellOfEternity(AllLegends.Sunfury.Kiljaeden));
+    AddQuest(new QuestReplenishSunwell(AllLegends.Quel.Sunwell));
     AddQuest(new QuestExtractSunwellVial(AllLegends.Quel.Sunwell, Artifacts.SunwellVial));
   }
 }

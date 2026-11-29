@@ -28,6 +28,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal static Instance Deadmines;
     internal static Instance Timbermaw;
     internal static Instance Exodar;
+    internal static Instance Deepholm;
 
     internal static void Setup()
     {
@@ -68,10 +69,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         FurbolgFallback.LodgeX, FurbolgFallback.LodgeY - 260f);
       SetUnitOwner(Timbermaw.Entrance, Player(26), true); // Neutral Extra like before (README): visible, a building
 
-      // the ship is placed when the Draenei arrive (ExodarShip.Land); until then nothing leads in
-      Exodar = new Instance("The Exodar", new Rectangle(-28544f, 12800f, -25088f, 16128f), circle, -26200f, 13400f,
-        -26200f, 13660f);
+      // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25334, 15181)
+      Exodar = new Instance("The Exodar", new Rectangle(-28544f, 12800f, -25088f, 16128f), circle, -25334f, 15181f,
+        -25590f, 15181f);
       Exodar.Prepare(new int[0], new float[0], new float[0]);
+
+      // Deepholm: completely separate dungeon north of Deadmines (2304-unit void barrier); entrance opens on Turn 15
+      Deepholm = Make("Deepholm", new Rectangle(-28416f, -20608f, -25472f, -16384f), circle, -26944f, -20096f,
+        -26944f, -19840f);
     }
 
     private static Instance Make(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,

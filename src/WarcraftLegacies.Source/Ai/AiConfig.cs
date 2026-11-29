@@ -908,6 +908,8 @@ public static class AiGraph
     // Tiras (Stormsong coast) <-> Kezan; with Stormwind <-> Kul Tiras and Kezan <-> Nazmir <-> Gadgetzan the bots'
     // armies can cross between the Eastern Kingdoms and Kalimdor. Announced when it opens (AiFerries).
     new PortalLink(1338f, -6112f, 138f, -6662f, "hbot", "Ship to Kezan", "Ship to Kul Tiras", "ship", 30),
+    // Event-gated bot transport ship between Azshara Coast and Northrend (opened by KalimdorCrossing; replaces the removed harbor waygate portal).
+    new PortalLink(-4476f, 4880f, -8600f, 15400f, "hbot", "Ship to Northrend", "Ship to Azshara Coast", "ship", -1),
     // 0.49: the Argus <-> Northrend (prelegion) and Argus <-> Felwood (legion) bot waygates are removed for good.
     // 0.37: the Old Gods rift (phase "oldgods", AiGates.OpenOldGodsRift): Maw of Gor'ma (beside the decorative
     // portal doodads ~400 from the CP) <-> the unused preplaced portal n07E in the Twilight Highlands, which is

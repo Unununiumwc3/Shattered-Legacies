@@ -119,6 +119,15 @@
       "Id": "unsf",
       "Type": 3,
       "Value": " (Sea)"
+    },
+    {
+      "Id": "ufma",
+      "Value": 3
+    },
+    {
+      "Id": "utub",
+      "Value": "|cffffcc00Provides +3 food while held.|r",
+      "Type": 3
     }
   ]
 }

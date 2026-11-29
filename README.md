@@ -1,7 +1,7 @@
-# Shattered Legacies: Botified Realm
+# Shattered Legacies
 
 > **This is not Warcraft Legacies.**
-> Shattered Legacies: Botified Realm is an unofficial exploration/prototype based on
+> Shattered Legacies is an unofficial exploration/prototype based on
 > [Warcraft Legacies](https://github.com/AzerothWarsLR/WarcraftLegacies). It is not the official
 > version and is not affiliated with or endorsed by the Warcraft Legacies team.
 >

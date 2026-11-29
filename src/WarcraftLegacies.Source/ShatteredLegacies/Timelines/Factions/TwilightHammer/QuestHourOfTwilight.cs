@@ -10,12 +10,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 internal sealed class QuestHourOfTwilight : QuestData
 {
   internal QuestHourOfTwilight(params QuestData[] prerequisites) : base("The Hour of Twilight",
-    "Unite the ascendants, claim the Hammer of Twilight, and hold Grim Batol with a tier-four cult to awaken Deathwing.",
+    "Unite the ascendants, claim the Hammer of Twilight, and hold Grim Batol with a Twilight Fortress to awaken Deathwing.",
     @"ReplaceableTextures\CommandButtons\BTNDeathwing.blp")
   {
     Global = true;
     AddObjective(new ObjectiveControlCapital(AllLegends.Neutral.GrimBatol, false));
-    AddObjective(new ObjectiveResearch(TwilightHammerObjects.TierFour, TwilightHammerObjects.Fortress));
+    AddObjective(new ObjectiveUpgrade(TwilightHammerObjects.Fortress, TwilightHammerObjects.GreatHall));
     foreach (var quest in prerequisites)
     {
       var objective = new ObjectiveQuestComplete(quest);
@@ -27,10 +27,11 @@ internal sealed class QuestHourOfTwilight : QuestData
     }
   }
 
-  protected override string RewardDescription => "Reach Twillight's end goal. Deathwing emerges over Grim Batol as a hero.";
+  protected override string RewardDescription => "Deathwing emerges over Grim Batol as a hero and unlocks Nether Dragons (4).";
 
   protected override void OnComplete(Faction whichFaction)
   {
+    whichFaction.ModObjectLimit(TwilightHammerObjects.NetherDragon, 4);
     CreateUnit(whichFaction.Player, TwilightHammerObjects.Deathwing,
       17344f, -3456f, 270f);
   }

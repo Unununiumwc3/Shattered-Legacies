@@ -79,7 +79,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Kultiras
       var heir = LeaveBehind.ToHeir(p, KezanEnterpriseConfig.Heir, keep);
       var taken = StartArea.Take(p, _startUnits, enterprise, KezanEnterpriseObjects.MainEquivalents);
       Indestructible(p); // 0.62: WL's rescue had made the Trading Center and the Oil Supply vulnerable
-      StartCps.Give(p, UNIT_N04Z_KEZAN);
+      StartCps.Force(p, UNIT_N04Z_KEZAN);
 
       var placed = Spawn.Buildings(p, KezanEnterpriseConfig.StartX, KezanEnterpriseConfig.StartY,
         KezanEnterpriseConfig.StartBuildings);
