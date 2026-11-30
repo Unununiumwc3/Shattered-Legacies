@@ -96,7 +96,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       }
 
       Spawn.Units(p, StartX + 192f, StartY - 256f, army.ToArray());
-      Conquest.Register(p, UNIT_N050_ZULDAZAR, overlord, true);
+      Conquest.Register(p, UNIT_N050_ZULDAZAR, overlord);
       ProtectHalls(p);
       for (var i = 0; i < 24; i++)
       {

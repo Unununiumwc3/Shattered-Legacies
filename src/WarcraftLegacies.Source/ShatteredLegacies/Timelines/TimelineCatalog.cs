@@ -110,8 +110,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "Everything else of Stormwind is lost.",
         Decision = HourglassData.DecisionStormwind, Condition = HourglassData.ConditionStormwind,
         Hq = new[] { UNIT_H00X_STORMWIND_KEEP_STORMWIND_OTHER },
-        RequireTriggerForForcedFallback = true,
-      },
+},
       // superseded: Dwarven Expedition (name open) -- base near the Storm Peaks, frost dwarves, a quest at Ulduar (P5)
       // 0.86.0 (maintainer): the Great Forge lost -> the Dark Iron of Shadowforge, bound by the Mercenary Charter to
       // whoever holds the Siege Foundry (Factions/DarkIron); was "Explorers' League (placeholder)"
@@ -124,8 +123,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "their Throne Room. Everything else of Ironforge is lost.",
         Decision = HourglassData.DecisionIronforge, Condition = HourglassData.ConditionIronforge,
         Hq = new[] { UNIT_H001_THE_GREAT_FORGE_IRONFORGE_OTHER },
-        RequireTriggerForForcedFallback = true,
-      },
+},
       // 0.39.5 (maintainer): Kul Tiras keeps Katherine and becomes a mercenary faction on Kezan. 0.58: rebuilt -- a
       // faction of its own (KezanEnterpriseFaction, the 24p goblin tree), the base on Kezan hidden until then
       // (Timelines/Factions/Kultiras/KultirasFallback.cs).
@@ -157,8 +155,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "Everything else of the druids is lost.",
         Decision = HourglassData.DecisionDruids, Condition = HourglassData.ConditionDruids,
         Hq = new[] { UNIT_N002_NORDRASSIL_DRUIDS_OTHER, UNIT_N06D_CENARION_HOLD_SENTINELS_OTHER },
-        RequireTriggerForForcedFallback = true,
-      },
+},
       // 0.84.0 (maintainer): both Sentinels HQs lost -> the naga of Azshara in the Nazjatar dungeon, sworn to whoever
       // holds the Eternal Palace (Factions/Nazjatar). Maiev's "Chase Illidan to Outland" (the fallback until 0.83)
       // becomes a sub-path without losing the Sentinels (TODO.md).
@@ -170,8 +167,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "Everything else of the Sentinels is lost.",
         Decision = HourglassData.DecisionSentinels, Condition = HourglassData.ConditionSentinels,
         Hq = new[] { UNIT_E00J_AUBERDINE_SENTINELS_OTHER, UNIT_E00M_FEATHERMOON_STRONGHOLD_SENTINELS_OTHER },
-        RequireTriggerForForcedFallback = true,
-      },
+},
       // superseded: the Draenei pick takes Maiev's Watchers too (P19)
       // 0.87.1 (maintainer): no second fallback for the Draenei -- they are themselves the Legion's fallback and are
       // conquered through the Exodar's bridge (the "Draenei of Shattrath" placeholder is gone)
@@ -182,7 +178,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Trigger = "Orgrimmar is lost",
         Description = TwilightHammerFallback.HordeOfferDescription,
         Decision = HourglassData.DecisionOrcishHorde, Condition = HourglassData.ConditionOrcishHorde,
-        Hq = new[] { UNIT_O01B_ORGRIMMAR_WARSONG }, RequireTriggerForForcedFallback = true,
+        Hq = new[] { UNIT_O01B_ORGRIMMAR_WARSONG },
         Announcement = "|cffffcc00The Horde of Kalimdor is broken.|r",
       },
       // 0.85.0 (maintainer): Thunder Bluff lost -> the Centaur Khans (Factions/Centaur); Skywall moved to Ahn'Qiraj
@@ -192,7 +188,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Description = "Whoever broke the Tauren is the Apex Predator of the plains: the centaur swear him the "
                       + "Blood-Oath of the Hunt. You play the Centaur Khans -- warriors every turn at the camp by "
                       + "Thunder Bluff, four more khans to win -- sworn to whoever holds Thunder Bluff.",
-        Hq = new[] { UNIT_O00J_THUNDER_BLUFF_FROSTWOLF_OTHER }, RequireTriggerForForcedFallback = true,
+        Hq = new[] { UNIT_O00J_THUNDER_BLUFF_FROSTWOLF_OTHER },
         Decision = HourglassData.DecisionTauren, Condition = HourglassData.ConditionTauren,
       },
       // evil factions: shown on the Hourglass only (greyed out, "Not available yet"), names from the concepts
@@ -207,8 +203,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Decision = HourglassData.DecisionScourge, Condition = HourglassData.ConditionScourge,
         Hq = new[] { 1966092336 },             // u000 Frozen Throne
         Prerequisite = EbonBladeFallback.LichKingGone,
-        RequireTriggerForForcedFallback = true,
-        Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is broken.|r His death knights wake "
+Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is broken.|r His death knights wake "
                        + "free: the Knights of the Ebon Blade ride out of Acherus -- they serve whoever holds Icecrown.",
       },
       // 0.80.0 (maintainer): the Legion Stronghold lost -> the Draenei (no Sentinels pick any more), joining the
@@ -221,8 +216,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "near your conqueror and can fly again. Everything else of the Legion is lost.",
         Decision = HourglassData.DecisionLegion, Condition = HourglassData.ConditionLegion,
         Hq = new[] { 1966092359 },             // u00G Legion Stronghold
-        RequireTriggerForForcedFallback = true,
-      },
+},
       // §4.3 Fel Horde -> Ethereals at Aeris Landing near Oshu'gun (human and bot fallback)
       new TurningPointDef("Fel Horde", "Ethereals", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
@@ -246,8 +240,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Decision = HourglassData.DecisionTwilight, Condition = HourglassData.ConditionTwilight,
         Hq = new[] { UNIT_H01Z_GRIM_BATOL_CREEP_TWILIGHT },
         Prerequisite = TwilightHammerFallback.ChogallDead,
-        RequireTriggerForForcedFallback = true,
-        Announcement = "|cffffcc00The Twilight's Hammer is broken.|r",
+Announcement = "|cffffcc00The Twilight's Hammer is broken.|r",
       },
       // 0.63 (maintainer): the Black Temple destroyed -> Akama's Ashtongue Deathsworn, sworn to whoever destroyed it, then
       // to whoever holds its CP (Timelines/Factions/Illidari/IllidariFallback.cs)
@@ -283,8 +276,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "whoever holds her. Everything else of the Black Empire is lost.",
         Decision = HourglassData.DecisionBlackEmpire, Condition = HourglassData.ConditionBlackEmpire,
         Hq = new[] { UNIT_U01Z_OLD_GOD_NZOTH },
-        RequireTriggerForForcedFallback = true,
-      },
+},
       // 0.85.0 (maintainer): C'Thun lost -> SKYWALL (was the Tauren's; the Zandalari stay the Orcish Horde's), sworn
       // to C'Thun's slayer, then to whoever holds the Vortex Pinnacle (Factions/Skywall)
       new TurningPointDef("Ahn'qiraj", TurningPointKind.Fallback, SkywallFallback.Path)
@@ -295,8 +287,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "left of Ahn'Qiraj is lost.",
         Decision = HourglassData.DecisionAhnqiraj, Condition = HourglassData.ConditionAhnqiraj,
         Hq = new[] { UNIT_U00R_OLD_GOD_CTHUN },
-        RequireTriggerForForcedFallback = true,
-        Announcement = "|cffffcc00C'Thun has fallen.|r Al'Akir's storms sweep over the desert -- Skywall claims the "
+Announcement = "|cffffcc00C'Thun has fallen.|r Al'Akir's storms sweep over the desert -- Skywall claims the "
                        + "Lost City and serves the one who slew the Old God.",
       },
     };

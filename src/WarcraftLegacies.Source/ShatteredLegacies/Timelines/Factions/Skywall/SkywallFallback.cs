@@ -12,7 +12,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall;
 // 0.76.0 (maintainer): Skywall is CONQUERED, never defeated. It serves the team of whoever holds the Vortex Pinnacle
 // CP (Core/Conquest.cs, seat nVXP; at the start: Thunder Bluff's conqueror -- 0.85.0: C'Thun's slayer, Skywall is
 // Ahn'Qiraj's fallback now) and switches sides when someone else takes
-// it. It cannot lose the game (EliminationRule) and its HQ buildings -- the halls, the Vortex Pinnacle, the Sulfuron
+// it. Its HQ buildings -- the halls, the Vortex Pinnacle, the Sulfuron
 // Spire -- are indestructible while Skywall owns them (also ones built or upgraded later).
 internal static class SkywallFallback
 {
