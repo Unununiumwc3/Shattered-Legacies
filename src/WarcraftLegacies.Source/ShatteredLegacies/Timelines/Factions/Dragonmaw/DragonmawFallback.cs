@@ -4,7 +4,6 @@ using MacroTools.Factions;
 using MacroTools.PreplacedWidgets;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Setup;
-using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer;
@@ -105,8 +104,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
     private static void Establish(player p, player overlord)
     {
       StartCps.Force(p, UNIT_N08T_DRAGONMAW_PORT);
-      Conquest.Register(p, UNIT_N08T_DRAGONMAW_PORT, overlord != null && GetPlayerId(overlord) < 24 ? overlord : null,
-        true);
+      Conquest.Register(p, UNIT_N08T_DRAGONMAW_PORT, overlord != null && GetPlayerId(overlord) < 24 ? overlord : null);
       ProtectHalls(p);
     }
 
@@ -170,7 +168,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
     internal static void FromTwilight(player p, player overlord)
     {
       Arrive(p, overlord, FromTwilightText);
-      EliminationRule.GiveGrace(p, 2);
       AiApi.LogPin("TURNING POINT P" + I2S(GetPlayerId(p)) + " Twilight -> Dragonmaw");
     }
   }

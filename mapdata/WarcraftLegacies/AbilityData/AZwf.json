@@ -251,6 +251,138 @@
       "Id": "arut",
       "Value": "Level 1: Attacks ignite the ground for 10 initial and 2 lingering damage per interval.|nLevel 2: Attacks ignite the ground for 20 initial and 4 lingering damage per interval.|nLevel 3: Attacks ignite the ground for 30 initial and 6 lingering damage per interval.",
       "Type": 3
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.5
+    },
+    {
+      "Level": 1,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 5,
+      "Id": "Hfs5",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 6,
+      "Id": "Hfs6",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.5
+    },
+    {
+      "Level": 2,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 5,
+      "Id": "Hfs5",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 6,
+      "Id": "Hfs6",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.5
+    },
+    {
+      "Level": 3,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 5,
+      "Id": "Hfs5",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 6,
+      "Id": "Hfs6",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 150.0
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800.0
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Level": 2,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "Bbof"
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 150.0
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800.0
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Level": 3,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "Bbof"
     }
   ]
 }

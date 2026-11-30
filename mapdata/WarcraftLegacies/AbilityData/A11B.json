@@ -152,7 +152,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Tortolla, Lady Naz\u0027jar, Naga)"
+      "Value": "(Tortolla, Lady Naz'jar, Naga)"
     },
     {
       "Id": "ahky",
@@ -187,7 +187,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Calls forth giant waves that explode upon enemies.|nLasts \u003CA11B,Dur1\u003E seconds.|n|n|cffffcc00Level 1|r - \u003CA11B,DataA1\u003E waves per second dealing \u003CA11B,DataC1\u003E damage each. |n|cffffcc00Level 2|r - \u003CA11B,DataA2\u003E waves per second dealing \u003CA11B,DataC2\u003E damage each. |n|cffffcc00Level 3|r - \u003CA11B,DataA3\u003E waves per second dealing \u003CA11B,DataC3\u003E damage each."
+      "Value": "Calls forth giant waves that explode upon enemies.|nLasts <A11B,Dur1> seconds.|n|n|cffffcc00Level 1|r - <A11B,DataA1> waves per second dealing <A11B,DataC1> damage each. |n|cffffcc00Level 2|r - <A11B,DataA2> waves per second dealing <A11B,DataC2> damage each. |n|cffffcc00Level 3|r - <A11B,DataA3> waves per second dealing <A11B,DataC3> damage each."
     },
     {
       "Level": 1,
@@ -211,19 +211,59 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth \u003CA11B,DataA1\u003E giant waves per second that explode upon enemies, dealing \u003CA11B,DataC1\u003E damage each.|nLasts \u003CA11B,Dur1\u003E seconds."
+      "Value": "Calls forth <A11B,DataA1> giant waves per second that explode upon enemies, dealing <A11B,DataC1> damage each.|nLasts <A11B,Dur1> seconds."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth \u003CA11B,DataA2\u003E giant waves per second that explode upon enemies, dealing \u003CA11B,DataC2\u003E damage each.|nLasts \u003CA11B,Dur2\u003E seconds."
+      "Value": "Calls forth <A11B,DataA2> giant waves per second that explode upon enemies, dealing <A11B,DataC2> damage each.|nLasts <A11B,Dur2> seconds."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth \u003CA11B,DataA3\u003E giant waves per second that explode upon enemies, dealing \u003CA11B,DataC3\u003E damage each.|nLasts \u003CA11B,Dur3\u003E seconds."
+      "Value": "Calls forth <A11B,DataA3> giant waves per second that explode upon enemies, dealing <A11B,DataC3> damage each.|nLasts <A11B,Dur3> seconds."
+    },
+    {
+      "Level": 1,
+      "Pointer": 5,
+      "Id": "Nst5",
+      "Type": 2,
+      "Value": 0.2
+    },
+    {
+      "Level": 2,
+      "Pointer": 5,
+      "Id": "Nst5",
+      "Type": 2,
+      "Value": 0.2
+    },
+    {
+      "Level": 3,
+      "Pointer": 5,
+      "Id": "Nst5",
+      "Type": 2,
+      "Value": 0.2
+    },
+    {
+      "Level": 3,
+      "Pointer": 3,
+      "Id": "Nst3",
+      "Type": 2,
+      "Value": 50.0
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 180.0
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 180.0
     }
   ]
 }

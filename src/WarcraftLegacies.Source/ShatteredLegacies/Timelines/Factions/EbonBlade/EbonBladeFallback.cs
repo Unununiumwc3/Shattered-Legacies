@@ -113,7 +113,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
       var cp = AiApi.SafeCp(UNIT_N04R_ICECROWN_CITADEL);
       var holder = cp != null && cp.Unit != null ? GetOwningPlayer(cp.Unit) : null;
       var overlord = holder != null && GetPlayerId(holder) < 24 && holder != p ? holder : _breaker;
-      Conquest.Register(p, UNIT_N04R_ICECROWN_CITADEL, overlord, true);
+      Conquest.Register(p, UNIT_N04R_ICECROWN_CITADEL, overlord);
       p.RepositionCamera(new Point(AcherusX, AcherusY));
       AiApi.LogPin("Scourge fallback -> Ebon Blade, overlord "
                    + (overlord != null ? "P" + I2S(GetPlayerId(overlord)) : "none (own team)"));

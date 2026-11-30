@@ -237,7 +237,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
 
       Spawn.Units(p, -21600f, -29800f, army.ToArray());
       var overlord = _conqueror != null && _conqueror != p ? _conqueror : null;
-      Conquest.Register(p, DungeonObjects.EternalPalace, overlord, true);
+      Conquest.Register(p, DungeonObjects.EternalPalace, overlord);
       ProtectHalls(p);
       for (var i = 0; i < 24; i++)
       {

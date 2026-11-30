@@ -15,8 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
   // - the start: Register(vassal, seat, overlord) -- the overlord's team (the Ashtongue: who destroyed the Black
   //   Temple), or a team of its own when there is none.
   // Checked every 2 s (a CP has no event of its own here).
-  // 0.76.0: second user, Skywall (seat: the Vortex Pinnacle CP) -- registered UNDEFEATABLE: it is never defeated
-  // (EliminationRule), only conquered; its halls are indestructible (SkywallFallback).
+  // 0.90.2: zero-CP elimination was removed; every fallback stays in play and switches sides when its seat is conquered.
   internal static class Conquest
   {
     internal static List<player> Vassals = new();
@@ -26,23 +25,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     // Include the vassal in the callback signature. CSharp.lua caches Func<player> at the same key prefix as Action<player>.
     internal static List<System.Func<player, player>> SeatHolders = new();
     internal static List<player> Holders = new(); // per vassal: who held the seat at the last check
-    internal static HashSet<player> Undefeatable = new();
     // 0.87.0: a vassal's own line when its seat is taken (Gilneas' mercy text); none = the plain "now serve" line
     internal static Dictionary<player, string> ConquestTexts = new();
     internal static bool Running;
 
     // 0.81.0: keepTeam -- the vassal stays in its team now; only a LATER conquest of its seat moves it (Kezan)
-    internal static void Register(player vassal, int seatCp, player overlord, bool undefeatable = false,
+    internal static void Register(player vassal, int seatCp, player overlord,
       bool keepTeam = false, string conquestText = null)
     {
       if (conquestText != null)
       {
         ConquestTexts[vassal] = conquestText;
-      }
-
-      if (undefeatable)
-      {
-        Undefeatable.Add(vassal);
       }
 
       Vassals.Add(vassal);
@@ -54,17 +47,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     }
 
     // 0.88.0: the seat is whatever holder(vassal) says (a captured unit, an artifact's carrier); null = nobody
-    internal static void Register(player vassal, System.Func<player, player> holder, player overlord, bool undefeatable = false,
+    internal static void Register(player vassal, System.Func<player, player> holder, player overlord,
       bool keepTeam = false, string conquestText = null)
     {
       if (conquestText != null)
       {
         ConquestTexts[vassal] = conquestText;
-      }
-
-      if (undefeatable)
-      {
-        Undefeatable.Add(vassal);
       }
 
       Vassals.Add(vassal);

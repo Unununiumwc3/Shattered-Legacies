@@ -2,20 +2,45 @@
 from copy import deepcopy
 
 
-def set_field(obj, key, value, level=0):
+def set_field(obj, key, value, level=0, pointer=None):
     mods = obj["Modifications"]
     for mod in mods:
         if mod["Id"] == key and mod.get("Level", 0) == level:
             mod["Value"] = value
+            if pointer is not None:
+                mod["Pointer"] = pointer
             return
     mod = {"Id": key, "Value": value}
     if level:
         mod["Level"] = level
+    if pointer is not None:
+        mod["Pointer"] = pointer
     if isinstance(value, str):
         mod["Type"] = 3
     elif isinstance(value, float):
         mod["Type"] = 2
     mods.append(mod)
+
+
+# Stock Level-1 defaults for 1-level base abilities converted to multi-level hero skills.
+# WC3 leaves omitted fields on levels 2+ at 0.00, which can lock the engine on periodic spells (Hfs2/Hfs4 = 0).
+_STOCK_RANK_DEFAULTS = {
+    "AZwd": {  # OldId ANfs (FlameStrikeImprovedCreep)
+        "Hfs2": (0.33, 2), "Hfs4": (1.0, 4), "Hfs5": (0.75, 5), "Hfs6": (0.0, 6),
+        "acas": (1.33, None), "adur": (8.0, None), "ahdu": (2.67, None), "aran": (800.0, None),
+        "abuf": ("BHfs", None), "aeff": ("XHfs", None),
+        "atar": ("ground,enemy,neutral,friend,structure,self", None),
+    },
+    "AZwf": {  # OldId Abof (BallsOfFire)
+        "Hfs2": (0.5, 2), "Hfs4": (1.0, 4), "Hfs5": (1.0, 5), "Hfs6": (0.0, 6),
+        "aare": (150.0, None), "aran": (800.0, None), "acdn": (10.0, None), "abuf": ("Bbof", None),
+    },
+    "AZwe": {  # OldId ANcf (BreathOfFire)
+        "Ucs2": (99999.0, 2), "Ucs3": (800.0, 3), "Ucs4": (150.0, 4),
+        "adur": (5.0, None), "ahdu": (5.0, None), "amcs": (75, None),
+        "abuf": ("BNbf", None), "atar": ("ground,air,structure", None),
+    },
+}
 
 
 def configure(obj):
@@ -58,6 +83,11 @@ def configure(obj):
             for rank in range(2, count + 1):
                 if not any(other["Id"] == mod["Id"] and other.get("Level") == rank for other in obj["Modifications"]):
                     obj["Modifications"].append(dict(deepcopy(mod), Level=rank))
+    # Backfill stock base-ability fields on every rank (especially Hfs2/Hfs4 intervals) so levels 2+ never default to 0.
+    for key, (default_val, ptr) in _STOCK_RANK_DEFAULTS.get(raw, {}).items():
+        for rank in range(1, count + 1):
+            if not any(other["Id"] == key and other.get("Level") == rank for other in obj["Modifications"]):
+                set_field(obj, key, default_val, rank, pointer=ptr)
     icon = {0: "BTNFireForTheCannon", 1: "BTNWallOfFire", 2: "BTNCommand", 3: "PASMoltenBoulder"}[column]
     set_field(obj, "arar", "ReplaceableTextures\\CommandButtons\\" + icon + ".blp")
     descriptions = []

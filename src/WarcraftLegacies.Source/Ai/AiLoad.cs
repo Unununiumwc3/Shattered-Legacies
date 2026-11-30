@@ -253,7 +253,7 @@ namespace WarcraftLegacies.Source.Ai
   // is not touched. Base per faction can be set by a fork through AiApi.SetBudgetBase.
   internal static class AiBudget
   {
-    internal static bool On = false; // Shared food system (§2.1): bots use the same farm + CP food cap as humans
+    internal static bool On = true; // 0.90.2: re-enabled (30 + 5/CP) to bound map unit count & WC3 pathfinder latency; toggle via -cap off|on
     internal static int Base = 30; // 0.48.2: was 40 (maintainer: a bit laggy, tune food down)
     internal static int PerCp = 5; // 0.48.5: was 7 (stutter at turn 15, 3852 units at 15 min); 0.48.2: 8 -> 7
     internal static int[] Budget = new int[24];

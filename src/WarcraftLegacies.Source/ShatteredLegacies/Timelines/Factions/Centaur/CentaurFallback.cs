@@ -202,7 +202,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       var centaur = new CentaurFaction();
       SwapFaction.Run(p, centaur);
       // 3. Switch onto the conqueror's team before evaluating clan CP quests.
-      Conquest.Register(p, UNIT_N03M_THUNDERBLUFF, overlord != p ? overlord : null, true);
+      Conquest.Register(p, UNIT_N03M_THUNDERBLUFF, overlord != p ? overlord : null);
       // 4. Claim Kolkar camp, spawn Leh'Prah and starting warband, start Levy, and register per-Khan HeroRevival.
       TakeCamp(p, _kolkar, _kolkarGreatHut);
       var spawnX = _kolkarHutX;

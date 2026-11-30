@@ -67,6 +67,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       TriggerRegisterUnitEvent(death, _champion, EVENT_UNIT_DEATH);
       TriggerAddAction(death, () => AiApi.Safe("arena champ death", () =>
       {
+        DestroyTrigger(death);
         var killer = GetKillingUnit();
         var winner = (_challenger != null && GetUnitState(_challenger, UNIT_STATE_LIFE) > 0.405f) ? _challenger : killer;
         if (winner != null && GetUnitTypeId(winner) != 0 && GetUnitState(winner, UNIT_STATE_LIFE) > 0.405f)
@@ -137,6 +138,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           var dist = SquareRoot(distSq);
           var nx = dist > 1f ? ArenaX + dx / dist * PushRadius : ArenaX + PushRadius;
           var ny = dist > 1f ? ArenaY + dy / dist * PushRadius : ArenaY;
+          AiApi.RecordArenaPush();
           SetUnitPosition(u, nx, ny);
         }
       }

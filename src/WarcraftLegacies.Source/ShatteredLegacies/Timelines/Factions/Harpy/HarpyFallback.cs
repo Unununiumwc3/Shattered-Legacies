@@ -89,7 +89,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
       // bringing her to 0 life transfers ownership and the harpies' loyalty (CaptureSeat + Conquest).
       var brood = CreateUnit(keeper, Objects088.Broodmother, BroodX, BroodY, 270f);
       _broodmother = new CaptureSeat(brood, keeper, BroodText, true, p);
-      Conquest.Register(p, _ => _broodmother.Holder, overlord != p ? overlord : null, true);
+      Conquest.Register(p, _ => _broodmother.Holder, overlord != p ? overlord : null);
       HarpyBroodmother.Start(p, brood);
       ProtectNests(p);
       for (var i = 0; i < 24; i++)

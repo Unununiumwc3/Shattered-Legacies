@@ -1208,9 +1208,11 @@ namespace WarcraftLegacies.Source.Ai
 
     private static int FirstHop(int here, int node)
     {
-      while (_prev[node] >= 0 && _prev[node] != here)
+      var guard = 0;
+      while (_prev[node] >= 0 && _prev[node] != here && guard <= AiRouteData.Nodes)
       {
         node = _prev[node];
+        guard++;
       }
       return node;
     }
@@ -1736,8 +1738,11 @@ namespace WarcraftLegacies.Source.Ai
           if (_treePlayer[i] == p) _treeTo[i] = -1;
     }
 
+    internal static int SameAccessCalls;
+
     private static bool SameAccess(int slot, player p)
     {
+      SameAccessCalls++;
       var access = _treeAccess[slot];
       if (access == null || access.Length != _pUnit.Count) return false;
       for (var i = 0; i < access.Length; i++)

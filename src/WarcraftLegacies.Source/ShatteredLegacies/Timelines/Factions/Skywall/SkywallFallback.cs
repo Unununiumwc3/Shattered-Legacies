@@ -82,7 +82,7 @@ internal static class SkywallFallback
     }
     // 0.76.0: the Vortex Pinnacle CP is the seat -- given above, so Skywall holds it at registration
     var conqueror = LastConqueror.Of("Ahn'qiraj");
-    Conquest.Register(p, UNIT_NVXP_THE_VORTEX_PINNACLE, conqueror != p ? conqueror : null, true);
+    Conquest.Register(p, UNIT_NVXP_THE_VORTEX_PINNACLE, conqueror != p ? conqueror : null);
     ProtectHq(p);
     p.RepositionCamera(Start);
   }

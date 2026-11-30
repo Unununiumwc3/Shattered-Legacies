@@ -72,8 +72,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       AllLegends.Gilneas.Genn.ForceCreate(p, at, 270f);
       ChangeTeam.JoinOrAlone(p, TeamSetup.NorthAlliance);
       // 0.87.0 (maintainer): CONQUERABLE -- in the North Alliance until someone takes Gilneas City; then Gilneas begs
-      // for mercy and serves that player's team (the mercy text, agreed 0.81). It can still be defeated.
-      Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, false, true, MercyText);
+      // for mercy and serves that player's team (the mercy text, agreed 0.81).
+      Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
       p.RepositionCamera(at);
       AiApi.LogPin(def.Faction + " fallback -> Gilneas: " + I2S(taken) + " units, " + I2S(cps) + " more CPs, team "
                    + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name : "-"));

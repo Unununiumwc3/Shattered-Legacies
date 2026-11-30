@@ -49,6 +49,13 @@ namespace WarcraftLegacies.Source.Ai
     // stops the caller. Also records the task for the freeze heartbeat.
     public static void Safe(string name, System.Action task) => SimpleBot.Safe(name, task);
 
+    // 0.90.2: pre-op freeze checkpoint and diagnostic counters for non-Ai code (Gate, DeadminesArena, QuilboarPlague, TimelineSystem).
+    public static void Checkpoint(string tag) => AiDebug.FlushCheckpoint(tag);
+    public static void RecordGatePathToggle() => AiFreezeWatch.RecordGatePathToggle();
+    public static void RecordArenaPush() => AiFreezeWatch.RecordArenaPush();
+    public static void SetPlagueActive() => AiFreezeWatch.PlagueActive = true;
+    public static void SetLastTurningPoint(string text) => AiFreezeWatch.LastTurningPoint = text;
+
     // --- world -----------------------------------------------------------------------------------------------
 
     // ControlPointManager.GetFromUnitType THROWS for non-CP ids; this returns null instead.

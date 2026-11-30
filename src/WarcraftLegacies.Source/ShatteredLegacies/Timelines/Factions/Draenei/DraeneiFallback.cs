@@ -104,7 +104,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       Spawn.Units(p, StartX + 128f, StartY - 192f, Guard);
       var team = victor != null && GetPlayerId(victor) < 24 ? victor.GetPlayerData().Team : null;
       // 0.87.0: a vassal of the bridge -- the conqueror's team (none: their own), then whoever takes the Exodar's CP
-      Conquest.Register(p, UNIT_N0BL_EXODAR_REGALIS, team != null ? victor : null, false, false, ConquestText);
+      Conquest.Register(p, UNIT_N0BL_EXODAR_REGALIS, team != null ? victor : null, false, ConquestText);
       ExodarShip.LandNear(victor);
       var text = team == null || team == TeamSetup.Alliance || team == TeamSetup.NorthAlliance
                  || team == TeamSetup.SouthAlliance || team == TeamSetup.NightElves || team == TeamSetup.Horde

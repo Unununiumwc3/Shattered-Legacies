@@ -108,7 +108,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       if (oshugun != null)
       {
         var seat = new CaptureSeat(oshugun, overlord ?? p);
-        Conquest.Register(p, _ => seat.Holder, overlord != p ? overlord : null, false, true);
+        Conquest.Register(p, _ => seat.Holder, overlord != p ? overlord : null, true);
       }
 
       // Automated crystal trade loop (Aeris Landing <-> Halaa & Shattrath)

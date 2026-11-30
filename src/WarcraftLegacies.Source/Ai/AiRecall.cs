@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Legends;
+using MacroTools.Utils;
 
 namespace WarcraftLegacies.Source.Ai
 {
@@ -414,23 +415,36 @@ namespace WarcraftLegacies.Source.Ai
 
       var hx = GetUnitX(hq);
       var hy = GetUnitY(hq);
-      for (var i = 0; i < call.Units.Count; i++)
+      AiDebug.FlushCheckpoint("op=recall-arrive pid=P" + I2S(call.Pid) + " units=" + I2S(call.Units.Count)
+        + " hx=" + I2S(R2I(hx)) + " hy=" + I2S(R2I(hy)));
+      var movedNow = 0;
+      RuntimeTrace.Enter("recall-arrive");
+      try
       {
-        var u = call.Units[i];
-        if (!Alive(u) || IsUnitHidden(u) || IsUnitLoaded(u))
+        for (var i = 0; i < call.Units.Count; i++)
         {
-          _hold.Remove(u);
-          continue;
-        }
+          var u = call.Units[i];
+          if (!Alive(u) || IsUnitHidden(u) || IsUnitLoaded(u))
+          {
+            _hold.Remove(u);
+            continue;
+          }
 
-        var a = GetRandomReal(0f, 6.2832f);
-        var r = GetRandomReal(300f, 750f);
-        SetUnitPosition(u, hx + r * Cos(a), hy + r * Sin(a)); // the engine picks the nearest free spot
-        DestroyEffect(AddSpecialEffectTarget(FxArrive, u, "origin"));
-        IssuePointOrderById(u, 851983, hx, hy); // attack-move onto the HQ
-        _hold[u] = SimpleBot.Clock + Hold;
-        Moved++;
+          var a = GetRandomReal(0f, 6.2832f);
+          var r = GetRandomReal(300f, 750f);
+          SetUnitPosition(u, hx + r * Cos(a), hy + r * Sin(a)); // the engine picks the nearest free spot
+          DestroyEffect(AddSpecialEffectTarget(FxArrive, u, "origin"));
+          IssuePointOrderById(u, 851983, hx, hy); // attack-move onto the HQ
+          _hold[u] = SimpleBot.Clock + Hold;
+          Moved++;
+          movedNow++;
+        }
       }
+      finally
+      {
+        RuntimeTrace.Exit();
+      }
+      AiDebug.FlushCheckpoint("op=recall-arrive-done pid=P" + I2S(call.Pid) + " moved=" + I2S(movedNow));
     }
 
     internal static void OnCommand()

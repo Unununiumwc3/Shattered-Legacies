@@ -169,6 +169,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       _started = true;
       _scourge = p;
+      AiApi.SetPlagueActive();
       var lich = CreateUnit(p, Objects088.Amnennar, DownsX, DownsY, 270f);
       SetHeroLevel(lich, 6, false);
 

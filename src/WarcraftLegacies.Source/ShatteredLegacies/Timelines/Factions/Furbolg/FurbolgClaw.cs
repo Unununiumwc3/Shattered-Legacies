@@ -25,7 +25,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
 
     internal static void Start(player p, player conqueror)
     {
-      Conquest.Undefeatable.Add(p);
       p.GetPlayerData().Faction?.Unally(); // a team of its own
       SplitFaction.UnallyOutsideTeam(p);
       var x = FurbolgFallback.ShrineX;
@@ -65,7 +64,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       _lost = true;
       Hostile(_xavius);
       Hostile(_perotharn);
-      Conquest.Register(p, _ => Holder(), holder, true);
+      Conquest.Register(p, _ => Holder(), holder);
       var name = holder.GetPlayerData().Faction?.Name ?? GetPlayerName(holder);
       for (var i = 0; i < 24; i++)
       {

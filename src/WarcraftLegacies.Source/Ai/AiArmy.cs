@@ -52,10 +52,9 @@ namespace WarcraftLegacies.Source.Ai
       {
         return false;
       }
-      var baseIdx = pid * AiTheatres.MaxTheatres;
       for (var t = 0; t < AiTheatres.MaxTheatres; t++)
       {
-        var idx = baseIdx + t;
+        var idx = pid + 24 * t;
         if (idx < _group.Length && _group[idx] != null && _group[idx].Contains(u))
         {
           return true;
@@ -94,6 +93,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float StageKeep = 2500f; // 0.46.2: keep the staging point if the new one is this close
     internal static int StageKept;         // 0.46.2: staging kept (new one close), set on the route
     internal static int StageRoute;
+    internal static int SelectOps;         // 0.90.2: inner-loop work in Select (previously uncounted by scheduler)
 
     // 0.48.3 (AiTrack trail): g = in an attack group of one of the bot's theatres, w = that theatre sends the whole
     // army, r = rest
@@ -548,6 +548,7 @@ namespace WarcraftLegacies.Source.Ai
       var food = 0;
       while (food < _need[AiTheatres.S(pid)] || all)
       {
+        SelectOps += n;
         var best = -1;
         for (var i = 0; i < n; i++)
         {

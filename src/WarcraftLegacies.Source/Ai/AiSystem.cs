@@ -645,24 +645,29 @@ namespace WarcraftLegacies.Source.Ai
     }
 
     private static HashSet<int> _shipyardTypes;
+    private static int _shipyardFactionCount;
 
     internal static bool IsShipyardType(int typeId)
     {
-      if (_shipyardTypes == null)
-      {
-        _shipyardTypes = new HashSet<int>
-        {
-          FourCC("oZkc"), FourCC("uZf7"), FourCC("oZm7"), FourCC("oZxc"), FourCC("hZid"), FourCC("oZw8")
-        };
-      }
       var all = FactionManager.GetAllFactions();
-      for (var i = 0; i < all.Count; i++)
+      if (_shipyardTypes == null || _shipyardFactionCount != all.Count)
       {
-        if (all[i].TryGetObjectByCategory(UnitCategory.Shipyard, out var ids) && ids != null)
+        if (_shipyardTypes == null)
         {
-          for (var j = 0; j < ids.Count; j++)
+          _shipyardTypes = new HashSet<int>
           {
-            _shipyardTypes.Add(ids[j]);
+            FourCC("oZkc"), FourCC("uZf7"), FourCC("oZm7"), FourCC("oZxc"), FourCC("hZid"), FourCC("oZw8")
+          };
+        }
+        _shipyardFactionCount = all.Count;
+        for (var i = 0; i < all.Count; i++)
+        {
+          if (all[i].TryGetObjectByCategory(UnitCategory.Shipyard, out var ids) && ids != null)
+          {
+            for (var j = 0; j < ids.Count; j++)
+            {
+              _shipyardTypes.Add(ids[j]);
+            }
           }
         }
       }
@@ -2966,11 +2971,12 @@ namespace WarcraftLegacies.Source.Ai
   {
     // Bump on every code drop. Shown by the -version command and in every -dump header, so we can always
     // tell which AI build a map actually contains (a stale build looked exactly like "the new commands are broken").
-    public const string Build = "0.90.1";
+    public const string Build = "0.90.2";
 
     public static void Setup()
     {
       AiDebug.Setup();
+      AiFreezeWatch.Setup(); // 0.90.2: pre-cast multi-level spell & risky native checkpoints
       QuestAutoComplete.Setup();
       SimpleBot.Setup();
       AiAutopilot.Setup(); // 0.35

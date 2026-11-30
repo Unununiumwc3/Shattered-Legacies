@@ -195,9 +195,12 @@ public static class AiDebug
 
     PreloadGenClear();
     PreloadGenStart();
+    var unitsAge = _hbCountedAt < 0f ? -1 : R2I(SimpleBot.Clock - _hbCountedAt);
     Preload("WLAI heartbeat build=" + AiSetup.Build + " t=" + FileTime(SimpleBot.Clock) + " units-on-map=" + I2S(_hbMapUnits)
+            + " units-age=" + I2S(unitsAge) + "s"
             + " turn=" + I2S(GameTimeManager.Turn) + " orders/min=" + I2S(_hbOrdersPerMin) + " orders=" + SimpleBot.OrdersMode()
             + " trace=" + _traceMode + " max-depth=" + I2S(RuntimeTrace.MaxDepth) + " trace-errors=" + I2S(RuntimeTrace.ObserverErrors));
+    AiFreezeWatch.AppendHeartbeat(8);
     if (Logger.LastError is { } error)
     {
       var line = error.Replace("\r", " ").Replace("\n", " ");
@@ -215,9 +218,10 @@ public static class AiDebug
     PreloadGenEnd("WLAI_heartbeat.txt");
   }
 
-  // Default: two checkpoints per turn. Per-callback persistence is opt-in.
-  // "all" deliberately adds file I/O at every traced callback; use for a short reproduction.
+  // Default: two checkpoints per turn + bounded pre-op checkpoints (multi-level spells, recall arrive, turning points).
+  // "spells" also flushes every hero cast; "all" adds file I/O at every traced callback (short reproductions only).
   private static string _traceMode = "boundary";
+  internal static bool TraceSpells => _traceMode == "spells" || _traceMode == "all";
   private static void OnTraceCommand()
   {
     var text = GetEventPlayerChatString();
@@ -225,13 +229,23 @@ public static class AiDebug
     else if (text == "-trace all") _traceMode = "all";
     else if (text == "-trace boundary") _traceMode = "boundary";
     else if (text == "-trace turn") _traceMode = "turn";
+    else if (text == "-trace spells") _traceMode = "spells";
     else
     {
-      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12, "Use -trace boundary|turn|all|off with -autodump. turn/all add diagnostic file I/O.");
+      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12, "Use -trace boundary|turn|spells|all|off with -autodump. turn/spells/all add diagnostic file I/O.");
       return;
     }
     RuntimeTrace.NativeDetails = _traceMode == "all";
     DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12, "Freeze checkpoints: " + _traceMode + " (requires -autodump).");
+  }
+
+  internal static void FlushCheckpoint(string tag)
+  {
+    var entry = SimpleBot.TimeTag(SimpleBot.Clock) + " " + tag;
+    SimpleBot.TaskRing[SimpleBot.TaskRingPos] = entry;
+    SimpleBot.TaskRingPos = (SimpleBot.TaskRingPos + 1) % SimpleBot.TaskRing.Length;
+    if (_autoDumpFor == null || _traceMode == "off") return;
+    WriteCheckpoint(entry);
   }
 
   private static void OnTrace(string message)
@@ -241,6 +255,11 @@ public static class AiDebug
     SimpleBot.TaskRingPos = (SimpleBot.TaskRingPos + 1) % SimpleBot.TaskRing.Length;
     if (_autoDumpFor == null || _traceMode == "off" ||
         (_traceMode != "all" && !message.Contains("turn:") && !(_traceMode == "turn" && message.Contains("callback:")))) return;
+    WriteCheckpoint(entry);
+  }
+
+  private static void WriteCheckpoint(string entry)
+  {
     if (GetLocalPlayer() != _autoDumpFor) return;
     PreloadGenClear();
     PreloadGenStart();
@@ -1000,6 +1019,11 @@ public static class AiDebug
             + " | production peak " + I2S(SimpleBot.MaxProdOps)
             + " | wave-tick " + I2S(SimpleBot.LastWaveOps) + "/" + I2S(SimpleBot.MaxWaveOps)
             + " | last gate sweep " + I2S(AiGates.LastSweepOps));
+      o.Add("uncounted-ops: select-ops=" + I2S(AiArmy.SelectOps)
+            + " same-access-calls=" + I2S(AiRoutes.SameAccessCalls)
+            + " | gate-path=" + I2S(AiFreezeWatch.GatePathToggles)
+            + " arena-push=" + I2S(AiFreezeWatch.ArenaPushes)
+            + " plague=" + (AiFreezeWatch.PlagueActive ? "1" : "0"));
       AiArmy.Lines(o);      // 0.41: orders by reason, attack group per bot
       AiWake.Lines(o);      // 0.48.5: sleeping creeps woken at the target
       AiRitual.Lines(o);    // 0.49: the Book of Medivh ritual (bot casters)

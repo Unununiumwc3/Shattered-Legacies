@@ -133,7 +133,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       AllLegends.Ironforge.Dagran.ForceCreate(p, new Point(StartX, StartY), 270f);
       var overlord = LastConqueror.Of("Ironforge");
       _controller = overlord != p ? overlord : null;
-      Conquest.Register(p, DungeonObjects.ThroneRoom, _controller, true);
+      Conquest.Register(p, DungeonObjects.ThroneRoom, _controller);
       ProtectHalls(p);
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("dark iron charter",
         () => Charter(p)), 1, () => p.GetPlayerData().Faction == darkIron, diagnosticName: "DarkIronFallback:138");

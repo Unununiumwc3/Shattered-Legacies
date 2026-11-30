@@ -309,6 +309,26 @@
       "Id": "aub1",
       "Type": 3,
       "Value": "The hero blasts and area with Arcane Energy dealing 240 damage to units caught in the area of effect"
+    },
+    {
+      "Level": 4,
+      "Pointer": 4,
+      "Id": "Hbz4",
+      "Type": 2,
+      "Value": 0.5
+    },
+    {
+      "Level": 4,
+      "Pointer": 5,
+      "Id": "Hbz5",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800.0
     }
   ]
 }
