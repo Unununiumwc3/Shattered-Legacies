@@ -101,12 +101,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       // Watch for Sentinel/Druid recapture to cleanse the Temple (Amnennar permanently keeps his Lich form)
-      var watch = CreateTimer();
-      TimerStart(watch, 4f, true, () => AiApi.Safe("temple cleanse watch", () =>
+      AiRepeat watch = null;
+      watch = AiApi.Every("temple cleanse watch", 4f, () =>
       {
         if (!_templeCorrupted)
         {
-          DestroyTimer(watch);
+          watch.Stop();
           return;
         }
 
@@ -114,7 +114,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         if (tUnit == null || GetUnitTypeId(tUnit) == 0 || GetUnitState(tUnit, UNIT_STATE_LIFE) <= 0.405f)
         {
           CleanseTemple();
-          DestroyTimer(watch);
+          watch.Stop();
           return;
         }
 
@@ -139,10 +139,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           if (!hasScourge)
           {
             CleanseTemple();
-            DestroyTimer(watch);
+            watch.Stop();
           }
         }
-      }));
+      });
     }
 
     private static void CleanseTemple()
@@ -198,8 +198,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SetDescription("Bring Amnennar to the Temple of the Moon and channel corruption for " + I2S(seconds) + " seconds");
       Position = new Point(x, y);
       DisplaysPosition = true;
-      var t = CreateTimer();
-      TimerStart(t, 1f, true, () => AiApi.Safe("amnennar ritual", Tick));
+      AiApi.Every("amnennar ritual", 1f, Tick);
     }
 
     private void ClearVisuals()

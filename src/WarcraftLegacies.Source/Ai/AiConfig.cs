@@ -9,9 +9,6 @@ namespace WarcraftLegacies.Source.Ai;
 // ---------------------------------------------------------------------------------------------------------
 public static class AiWorld
 {
-  // One teleport/portal effect for everything (ship model does not exist in the map; this one is present).
-  public const string TeleportFx = "Abilities\\Spells\\Demon\\DarkPortal\\DarkPortalTarget.mdl";
-
   // A real waygate unit (units walking onto it are teleported). This is the map's Dark Portal Waygate
   // 'n036', which FelHorde/Stormwind already use, so its model is confirmed to render. Swap if a patch
   // ever changes it (generic Way Gate 'nwgt' = 1853319028 is the fallback).
@@ -27,34 +24,6 @@ public static class AiWorld
   public const int PortalBurnUnitsAbility = 1093677389;      // A01M
   public const int PortalBurnStructuresAbility = 1093677619; // A023
 
-  // Monuments per theatre. Owning all three is an alternative to the %-gate (see WaveActive).
-  public static readonly List<int> CombinedMonuments = new()
-  {
-    1848652882, // Icecrown Citadel (north)
-    1848652122, // Arathi Highlands (middle)
-    1848651849, // Black Temple (south / Outland)
-  };
-
-  public static readonly List<int> KalimdorMonuments = new()
-  {
-    1851016791, // Throne of the Four Winds
-    1848652116, // Northern Barrens
-    1848652112, // Nordrassil
-  };
-
-  // Fewer than this many enemy units may remain on the home landmass for a group to launch/continue an invasion.
-  public const int EnemyLeaveThreshold = 10;
-
-  // When a wave's home CP sits on landmass -1 (islands like Kul Tiras -- the downsample can't resolve them),
-  // the wave gates count within this radius of the home CP instead of by landmass (which would span the whole
-  // map's coastline and make the %/enemy gate impossible). Big enough to cover an island, small enough to
-  // exclude the mainland landing.
-  public const float HomeWaveRadius = 6000f;
-
-  // LEGION SUMMON portal pair (spawned fresh at summon -- replaces hunting the invisible quest portal).
-  //   nether end = Antoran Wastes (the demon staging), exit end = beside Felwood (Kalimdor). Verify with -xy.
-  public const float LegionNetherX = 19456f;  // Antoran Wastes / Twisting Nether -- verify with -xy
-  public const float LegionNetherY = -25008f;
   // 0.49: the v34 Argus hub constants (bot portal Argus <-> Northrend / Felwood, the Legion's host collected at Felwood,
   // WL's Demon Portal moved beside Quel'Danas) are gone -- the Legion arrives through WL's own Demon Portal at the
   // ritual's caster, and Argus <-> Tomb of Sargeras is a bot pseudo-portal (AiPortals).
@@ -231,7 +200,6 @@ public static class AiConfig
   public const int EmeraldPortalUnitType = 1848653638; // n07F
   // 0.39.5: CPs handed to the Scourge when "Plague of Undeath" lands: Terrordale, Deathknell (new CP n1B2)
   public static readonly int[] PlagueHandoverCps = { 1848661060, 1848721970 };
-  public const int TerrordaleCpId = 1848661060;
   public const string PlagueQuestTitle = "Plague of Undeath";
   // 0.38.1: Old Gods rift, second trigger: the Maw of Gor'ma held by a non-Old-Gods faction and N'Zoth dead
   public const int MawCpId = 1850560327;
@@ -246,8 +214,6 @@ public static class AiConfig
     "Under the Burning Sky", // the Legion's summoning (AiRitual)
     "Lord of the Firelands", // the Ragnaros mission (AiMissions.RunRagnarosMission)
   };
-  // 0.39: Emerald Portals (n07F) -- the preplaced dead pair is replaced by an AI portal pair ("always")
-  public const int EmeraldPortalType = 1848653638;
   // 0.39: Feathermoon -- 3 building spots in Regions.FeathermoonUnlock (first = maintainer's spot; walkable, clear)
   public const int FeathermoonCpId = 1848653141;
   public static readonly float[] FeathermoonSpotX = { -20316f, -20736f, -20160f };
@@ -263,13 +229,6 @@ public static class AiConfig
   {
     { "Scourge", 150 },
     { "Legion", 150 },
-  };
-
-  // v31: a faction whose frontier choice should head for one CP along the shortest graph route (taking the
-  // CPs in between). Active only while the goal is in the faction's current edge set and not yet owned.
-  public static readonly Dictionary<string, int> Goals = new()
-  {
-    { "Legion", 1848652112 }, // Nordrassil (Mount Hyjal) -- after the summon the Legion is on the Kalimdor set
   };
 
   // v31: a bot hunts one specific unit (by TYPE id, searched once near X/Y) from AtSec until it is dead.
@@ -411,45 +370,6 @@ public static class AiConfig
     { UNIT_UEAR_CHAMPION_OF_THE_SCOURGE_SCOURGE, UNIT_N023_LORD_OF_THE_SCOURGE_SCOURGE },
   };
 
-  // Per-faction ordered attack march. Fill X,Y via in-game -xy (fly to each spot, read its coords). AfterSec
-  // time-gates a step (0 = from start, 600 = after 10 min). A step left at (0,0) is an unfilled placeholder
-  // and is skipped. The bot advances to the next step once a step's area has no enemy army AND no CP/capital
-  // it doesn't own. Any faction not listed here (or with every step still unfilled) falls back to the generic
-  // nearest-control-point-then-capital picker, so this is purely additive.
-  public static readonly Dictionary<string, List<DoctrineStep>> Doctrine = new()
-  {
-    { "Scourge", new List<DoctrineStep>
-      {
-        // under 10 min: clear Northrend
-        new DoctrineStep(0f, 0f, 0f),   // Storm Peaks
-        new DoctrineStep(0f, 0f, 0f),   // Drak'Tharon
-        new DoctrineStep(0f, 0f, 0f),   // The Nexus
-        new DoctrineStep(0f, 0f, 0f),   // Borean Tundra
-        new DoctrineStep(0f, 0f, 0f),   // Dragonblight
-        new DoctrineStep(0f, 0f, 0f),   // Venture Bay
-        new DoctrineStep(0f, 0f, 0f),   // Howling Fjord
-        new DoctrineStep(0f, 0f, 0f),   // Grizzly Hills
-        new DoctrineStep(0f, 0f, 0f),   // Zul'Drak
-        // after 10 min: push south through Lordaeron & Quel'Thalas to the Sunwell, then west to Ironforge
-        new DoctrineStep(0f, 0f, 600f), // Lordaeron City
-        new DoctrineStep(0f, 0f, 600f), // Andorhal
-        new DoctrineStep(0f, 0f, 600f), // Strahnbrad
-        new DoctrineStep(0f, 0f, 600f), // Dalaran
-        new DoctrineStep(0f, 0f, 600f), // Southshore
-        new DoctrineStep(0f, 0f, 600f), // Tranquillien (runestone dies first via attack-move)
-        new DoctrineStep(0f, 0f, 600f), // Eversong Woods (runestone)
-        new DoctrineStep(0f, 0f, 600f), // Silvermoon
-        new DoctrineStep(0f, 0f, 600f), // Quel'Danas / Sunwell
-        new DoctrineStep(0f, 0f, 600f), // Stratholme
-        new DoctrineStep(0f, 0f, 600f), // Gilneas City
-        new DoctrineStep(0f, 0f, 600f), // Arathi Highlands
-        new DoctrineStep(0f, 0f, 600f), // Dun Modr
-        new DoctrineStep(0f, 0f, 600f), // Wetlands
-        new DoctrineStep(0f, 0f, 600f), // Dun Morogh
-        new DoctrineStep(0f, 0f, 600f), // Ironforge
-      }
-    },
-  };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -574,306 +494,134 @@ public sealed class CpGrant
   }
 }
 
-public sealed class Edge
-{
-  public readonly int A;
-  public readonly int B;
-  public readonly float OpenTime; // seconds before this edge may be used (0 = always). Bridges/portals use this.
-  public readonly string Gate;    // named gate flag that must be open ("" = none). e.g. "greymane".
-  public readonly float Weight;   // 0.35.3: a target reached over this edge counts as Weight x its distance (1 = normal)
-
-  public Edge(int a, int b)
-  {
-    A = a;
-    B = b;
-    OpenTime = 0f;
-    Gate = "";
-    Weight = 1f;
-  }
-
-  public Edge(int a, int b, float openTime, string gate)
-  {
-    A = a;
-    B = b;
-    OpenTime = openTime;
-    Gate = gate;
-    Weight = 1f;
-  }
-
-  public Edge(int a, int b, float openTime, string gate, float weight)
-  {
-    A = a;
-    B = b;
-    OpenTime = openTime;
-    Gate = gate;
-    Weight = weight;
-  }
-}
-
-// EXAMPLE: 3-node chain + one detour spur. Replace the 0s with real control-point ids from -ids.
+// The bot's map data that is not generated: northern nodes, Argus, portals / ferries, gate types, one-shots, events.
 public static class AiGraph
 {
-  // COMBINED continent: Northrend + Lordaeron + Eastern Kingdoms + Outland, one connected graph.
-  // Conditional edges (bridges/portals) carry an open-time; the Greymane gate carries a flag.
-  // Auto-generated from the authored node list; edit the list and regenerate rather than hand-editing.
-  public static readonly List<Edge> Combined = new()
+
+  // 0.91.0: the control points of the old hand-written "Combined" graph (Northrend, Lordaeron, the Eastern Kingdoms,
+  // Outland) -- the graph itself is gone (the route planner uses AiRoutes.g.cs). Kept for one rule only: at the Legion's
+  // betrayal its northern CPs go to the Scourge (AiLegion.LegionNorthHandover).
+  internal static HashSet<int> NorthernNodes = new()
   {
-    new Edge(1848652882, 1848653892), // Icecrown Citadel <-> Icecrown Glacier
-    new Edge(1848653892, 1848657219), // Icecrown Glacier <-> Mord’rethar
-    new Edge(1848657219, 1848652370), // Mord’rethar <-> Crystalsong Forest
-    new Edge(1848652370, 1848652371), // Crystalsong Forest <-> Storm Peaks
-    new Edge(1848652370, 1848652592), // Crystalsong Forest <-> Drak'Tharon Keep
-    new Edge(1848652592, 1848651848), // Drak'Tharon Keep <-> Zul'Drak
-    new Edge(1848652592, 1848652629), // Drak'Tharon Keep <-> Grizzly Hills
-    new Edge(1848652629, 1848652362), // Grizzly Hills <-> Howling Fjords
-    new Edge(1848652362, 1848653657), // Howling Fjords <-> Venture Bay
-    new Edge(1848653657, 1848652369), // Venture Bay <-> Dragonblight
-    new Edge(1848652369, 1848651847), // Dragonblight <-> Borean Tundra
-    new Edge(1848651847, 1848654152), // Borean Tundra <-> En'Kilah
-    new Edge(1848651847, 1848659544), // 0.39.3: Borean Tundra <-> The Nexus (new CP n0NX; replaces the Nexus area clear)
-    new Edge(1848654152, 1848651846), // En'Kilah <-> Sholazar Basin
-    new Edge(1848651846, 1848653892), // Sholazar Basin <-> Icecrown Glacier
-    new Edge(1848652362, 1848652102, 600f, ""), // Howling Fjords <-> Tirisfal Glades
-    new Edge(1848652102, 1848652100), // Tirisfal Glades <-> Silverpine Forest
-    new Edge(1848652100, 1848652098), // Silverpine Forest <-> Dalaran
-    new Edge(1848652098, 1848653901), // Dalaran <-> Southshore
-    new Edge(1848653901, 1848652089), // Southshore <-> Alterac Mountains
-    new Edge(1848652089, 1848652099), // Alterac Mountains <-> Strahnbrad
-    new Edge(1848652099, 1848652104), // Strahnbrad <-> Andorhal
-    new Edge(1848652104, 1848652852), // Andorhal <-> Hearthglen
-    new Edge(1848652852, 1848652616), // Hearthglen <-> Brill
-    new Edge(1848652616, 1848652103), // Brill <-> Lordaeron City
-    new Edge(1848652103, 1848652102), // Lordaeron City <-> Tirisfal Glades
-    new Edge(1848652104, 1848652624), // Andorhal <-> Corin's Crossing
-    new Edge(1848652624, 1848652375), // Corin's Crossing <-> Tyr's Hand
-    new Edge(1848652375, 1848652887), // Tyr's Hand <-> Havenshire
-    new Edge(1848652104, 1848652109), // Andorhal <-> Stratholme
-    new Edge(1848652624, 1848652110), // Corin's Crossing <-> Tranquillien
-    new Edge(1848652110, 1848652118), // Tranquillien <-> Zul'Aman
-    new Edge(1848652110, 1848652108), // Tranquillien <-> Eversong Woods
-    new Edge(1848652108, 1848652111), // Eversong Woods <-> Silvermoon
-    new Edge(1848652111, 1848652622), // Silvermoon <-> Quel'Danas
-    // 0.38: 1-gold CPs (new map data) so bots also attack areas they used to skip
-    new Edge(1848660801, 1848652111), // Sunsail Anchorage (n0SA, Quel'thalas harbour) <-> Silvermoon
-    new Edge(1848661060, 1848652109), // Terrordale (n0TD, Scourge camp) <-> Stratholme
-    new Edge(1848660550, 1848652108), // Runestone Falithas (n0RF) <-> Eversong Woods
-    new Edge(1848652099, 1848652105), // Strahnbrad <-> Caer Darrow
-    new Edge(1848652105, 1848652097), // Caer Darrow <-> Hinterlands
-    new Edge(1848652097, 1848657218), // Hinterlands <-> Jintha'Alor
-    new Edge(1848657218, 1848652122), // Jintha'Alor <-> Arathi Highlands
-    new Edge(1848652122, 1848652107), // Arathi Highlands <-> Stromgarde
-    new Edge(1848652107, 1848652088), // Stromgarde <-> Durnholde
-    new Edge(1848652088, 1848653901), // Durnholde <-> Southshore
-    new Edge(1848652088, 1848652099), // Durnholde <-> Strahnbrad
-    new Edge(1848652122, 1848652088), // Arathi Highlands <-> Durnholde (v30: direct link, per map)
-    // 0.35.3: weight 3 -- the Thandol bridge is often still closed; dwarves marched north while their allies died
-    // 0.37.2: gate "thandol" instead of a fixed 20:00 -- the bridge is blocked by WL's invulnerable "Bridge Rocks"
-    // (LTrc in Regions.BridgeAmbient), removed by WL at turn 30; AiGates opens the gate when they are gone.
-    new Edge(1848652122, 1848652087, 0f, "thandol", 3f), // Arathi Highlands <-> Dun Modr
-    new Edge(1848652087, 1848652632), // Dun Modr <-> Grim Batol
-    new Edge(1848652632, 1848654150), // Grim Batol <-> Southern Highlands
-    new Edge(1848654150, 1848653908), // Southern Highlands <-> Dragonmaw Port
-    new Edge(1848653908, 1848652886), // Dragonmaw Port <-> Northern Highlands
-    new Edge(1848652087, 1848652086), // Dun Modr <-> Wetlands
-    new Edge(1848652086, 1848653399), // Wetlands <-> Menethil Harbour
-    new Edge(1848652086, 1848652084), // Wetlands <-> Dun Morogh
-    new Edge(1848652084, 1848652085), // Dun Morogh <-> Ironforge
-    new Edge(1848652084, 1848653400), // Dun Morogh <-> Gnomeregan
-    new Edge(1848652086, 1848652083), // Wetlands <-> Loch Modan
-    new Edge(1848652083, 1848652084), // Loch Modan <-> Dun Morogh (v31: direct link, per map)
-    new Edge(1848652083, 1848652365), // Loch Modan <-> Northern Badlands
-    new Edge(1848652365, 1848652376), // Northern Badlands <-> Searing Gorge
-    new Edge(1848652376, 1848652340), // Searing Gorge <-> Blackrock Depths
-    new Edge(1848652376, 1848652082), // Searing Gorge <-> Burning Steppes
-    new Edge(1848652082, 1848652101), // Burning Steppes <-> Fuselight
-    new Edge(1848652365, 1848652101), // Northern Badlands <-> Fuselight (v30: direct link, per map)
-    new Edge(1848652082, 1848652081), // Burning Steppes <-> Redridge Mountains
-    new Edge(1848652081, 1848651861), // Redridge Mountains <-> Swamp of Sorrows
-    new Edge(1848651861, 1848651860), // Swamp of Sorrows <-> Nethergarde Keep
-    new Edge(1848651860, 1848656185), // Nethergarde Keep <-> Blasted Lands
-    new Edge(1848652081, 1848651866), // Redridge Mountains <-> Elwynn Forest
-    new Edge(1848651866, 1848652080), // Elwynn Forest <-> Stormwind City
-    new Edge(1848651866, 1848652364), // Elwynn Forest <-> Westfall
-    new Edge(1848652364, 1848651862), // Westfall <-> Duskwood
-    new Edge(1848651862, 1848651864), // Duskwood <-> Stranglethorn
-    new Edge(1848651864, 1848651863), // Stranglethorn <-> Zul'Gurub
-    new Edge(1848651864, 1848651852), // Stranglethorn <-> Booty Bay
-    new Edge(1848651852, 1848652631), // Booty Bay <-> Jaguero Isle
-    new Edge(1848651864, 1848652361), // Stranglethorn <-> Western Stranglethorn
-    new Edge(1848651862, 1848651865), // Duskwood <-> Deadwind Pass
-    new Edge(1848651865, 1848651861), // Deadwind Pass <-> Swamp of Sorrows
-    new Edge(1848651860, 1848651859, 600f, ""), // Nethergarde Keep <-> Hellfire Peninsula
-    new Edge(1848651859, 1835282482), // Hellfire Peninsula <-> East-Zangarmarsh
-    new Edge(1835282482, 1848652366), // East-Zangarmarsh <-> Blade's Edge Mountains
-    new Edge(1848652366, 1848652367), // Blade's Edge Mountains <-> Netherstorm
-    new Edge(1848652367, 1848656727), // Netherstorm <-> Farahlon
-    new Edge(1848656727, 1848653649), // Farahlon <-> Area 52
-    new Edge(1848653649, 1848652366), // Area 52 <-> Blade's Edge Mountains
-    new Edge(1835282482, 1835282481), // East-Zangarmarsh <-> West-Zangarmarsh
-    new Edge(1835282481, 1848656726), // West-Zangarmarsh <-> Halaar
-    new Edge(1848656726, 1848654169), // Halaar <-> Kil'sorrow Fortress
-    new Edge(1848656726, 1848651842), // Halaar <-> Nagrand
-    new Edge(1835282482, 1848651842), // East-Zangarmarsh <-> Nagrand
-    new Edge(1835282482, 1848654168), // East-Zangarmarsh <-> Shattrath City
-    new Edge(1848654168, 1848652372), // Shattrath City <-> Terokkar Forest
-    new Edge(1848652372, 1848654166), // Terokkar Forest <-> Shadowmoon Valley
-    new Edge(1848654166, 1835282483), // Shadowmoon Valley <-> Warden's Cage
-    new Edge(1835282483, 1835282484), // Warden's Cage <-> Altar of Shatar
-    new Edge(1835282484, 1848651849), // Altar of Shatar <-> Black Temple
-    new Edge(1848652100, 1848652854, 0f, "greymane"), // Silverpine Forest <-> Gilneas City
-    new Edge(1848652854, 1848653912), // Gilneas City <-> Keel Harbor
-    new Edge(1848652854, 1848652593), // Gilneas City <-> Duskhaven
-    new Edge(1848652593, 1848653398), // Duskhaven <-> Blackwald
-    new Edge(1848652622, 1848651825), // Quel'Danas <-> The Sunwell (triggers Legion)
-    new Edge(1848652622, 1848653625), // Quel'Danas <-> Sunwell Corrupted
-
-    // ---- v34: Kul Tiras island (ship portal Tiragarde Sound <-> Stormwind City, see AiGraph.Portals) ----
-    new Edge(1848656470, 1848656471), // Drustvar <-> Stormsong Valley
-    new Edge(1848656471, 1848652119), // Stormsong Valley <-> Boralus
-    new Edge(1848652119, 1848656472), // Boralus <-> Tiragarde Sound
-    new Edge(1848656472, 1848652080), // Tiragarde Sound <-> Stormwind City (ship)
-    new Edge(1848656472, 1848653644), // Tiragarde Sound <-> Balor (same island, ground path -- v34.1)
-    new Edge(1848653644, 1848652361), // Balor <-> Western Stranglethorn (ship -- v34.1)
-    new Edge(1848651853, 1848654150), // Highbank <-> Southern Highlands (land, same ground area -- v34.2)
-    new Edge(1848653905, 1848653399), // Tol Barad <-> Menethil Harbour (ship -- 0.35.3)
-
-    // ---- v34: Argus. Open from the start (the Legion clears its home first), reached from Northrend by the
-    // Antoran <-> Crystalsong portal until the summon; after it, Argus links to Quel'Danas (WL's demon portal).
-    // 0.38 weights (maintainer): inside Argus cheap (0.5), in/out of Argus expensive; Felwood (2, Kalimdor list) is
-    // cheaper than the Sunwell side (3).
-    new Edge(1848656454, 1848656456, 0f, "", 0.5f), // Antoran Wastes <-> Eredath
-    new Edge(1848656454, 1848656455, 0f, "", 0.5f), // Antoran Wastes <-> Krokuun
-    new Edge(1848656454, 1848652609, 0f, "", 0.5f), // Antoran Wastes <-> Nath'raxas Hold
-    // 0.38.1: in/out 3 -> 6 -- the summoned Legion still went straight to the Sunwell in the 0.38 test
-    // 0.39: 6 -> 15 -- the Scourge still marched into Argus at the start (0.38.1 test)
-    new Edge(1848656454, 1848652370, 0f, "prelegion", 15f), // Antoran Wastes <-> Crystalsong Forest (portal, until the summon)
-    new Edge(1848656454, 1848652622, 0f, "legion", 6f),    // Antoran Wastes <-> Quel'Danas (demon portal, after the summon)
-    new Edge(1848656184, 1848652890), // Nazmir <-> restored Kezan (ship)
-    // 0.39.4: new CPs (maintainer's spots) -- connected to the two nearest nodes; check with -edges
-    new Edge(1848721717, 1848652097), // 0.39.4: Seradane (new CP n1A5) <-> Hinterlands
-    new Edge(1848721719, 1848652886), // 0.39.4: Dragonmaw Gates (new CP n1A7) <-> Northern Highlands
-    new Edge(1848721719, 1848652632), // 0.39.4: Dragonmaw Gates (new CP n1A7) <-> Grim Batol
-    new Edge(1848721721, 1848652886), // 0.39.4: Thundermar (new CP n1A9) <-> Northern Highlands
-    new Edge(1848721721, 1848653908), // 0.39.4: Thundermar (new CP n1A9) <-> Dragonmaw Port
-    new Edge(1848721968, 1848652366), // 0.39.4: Sporeggar (new CP n1B0) <-> Blade's Edge Mountains
-    new Edge(1848721968, 1835282481), // 0.39.4: Sporeggar (new CP n1B0) <-> West-Zangarmarsh
-    new Edge(1848721969, 1848652366), // 0.39.4: Sylvanaar (new CP n1B1) <-> Blade's Edge Mountains
-    new Edge(1848721969, 1848652367), // 0.39.4: Sylvanaar (new CP n1B1) <-> Netherstorm
-    new Edge(1848721720, 1848654150), // 0.39.5: Twilight Shore (new CP n1A8) <-> Southern Highlands
-    new Edge(1848721720, 1848652101), // 0.39.5: Twilight Shore (new CP n1A8) <-> Fuselight
-    new Edge(1848721970, 1848652102), // 0.39.5: Deathknell (new CP n1B2) <-> Tirisfal Glades
-    new Edge(1848721970, 1848652616), // 0.39.5: Deathknell (new CP n1B2) <-> Brill
+    1848652882, // Icecrown Citadel
+    1848653892, // Icecrown Glacier
+    1848657219, // Mord’rethar
+    1848652370, // Crystalsong Forest
+    1848652371, // Storm Peaks
+    1848652592, // Drak'Tharon Keep
+    1848651848, // Zul'Drak
+    1848652629, // Grizzly Hills
+    1848652362, // Howling Fjords
+    1848653657, // Venture Bay
+    1848652369, // Dragonblight
+    1848651847, // Borean Tundra
+    1848654152, // En'Kilah
+    1848659544, // The Nexus (new CP n0NX; replaces the Nexus area clear)
+    1848651846, // Sholazar Basin
+    1848652102, // Tirisfal Glades
+    1848652100, // Silverpine Forest
+    1848652098, // Dalaran
+    1848653901, // Southshore
+    1848652089, // Alterac Mountains
+    1848652099, // Strahnbrad
+    1848652104, // Andorhal
+    1848652852, // Hearthglen
+    1848652616, // Brill
+    1848652103, // Lordaeron City
+    1848652624, // Corin's Crossing
+    1848652375, // Tyr's Hand
+    1848652887, // Havenshire
+    1848652109, // Stratholme
+    1848652110, // Tranquillien
+    1848652118, // Zul'Aman
+    1848652108, // Eversong Woods
+    1848652111, // Silvermoon
+    1848652622, // Quel'Danas
+    1848660801, // Sunsail Anchorage (n0SA, Quel'thalas harbour)
+    1848661060, // Terrordale (n0TD, Scourge camp)
+    1848660550, // Runestone Falithas (n0RF)
+    1848652105, // Caer Darrow
+    1848652097, // Hinterlands
+    1848657218, // Jintha'Alor
+    1848652122, // Arathi Highlands
+    1848652107, // Stromgarde
+    1848652088, // Durnholde
+    1848652087, // Dun Modr
+    1848652632, // Grim Batol
+    1848654150, // Southern Highlands
+    1848653908, // Dragonmaw Port
+    1848652886, // Northern Highlands
+    1848652086, // Wetlands
+    1848653399, // Menethil Harbour
+    1848652084, // Dun Morogh
+    1848652085, // Ironforge
+    1848653400, // Gnomeregan
+    1848652083, // Loch Modan
+    1848652365, // Northern Badlands
+    1848652376, // Searing Gorge
+    1848652340, // Blackrock Depths
+    1848652082, // Burning Steppes
+    1848652101, // Fuselight
+    1848652081, // Redridge Mountains
+    1848651861, // Swamp of Sorrows
+    1848651860, // Nethergarde Keep
+    1848656185, // Blasted Lands
+    1848651866, // Elwynn Forest
+    1848652080, // Stormwind City
+    1848652364, // Westfall
+    1848651862, // Duskwood
+    1848651864, // Stranglethorn
+    1848651863, // Zul'Gurub
+    1848651852, // Booty Bay
+    1848652631, // Jaguero Isle
+    1848652361, // Western Stranglethorn
+    1848651865, // Deadwind Pass
+    1848651859, // Hellfire Peninsula
+    1835282482, // East-Zangarmarsh
+    1848652366, // Blade's Edge Mountains
+    1848652367, // Netherstorm
+    1848656727, // Farahlon
+    1848653649, // Area 52
+    1835282481, // West-Zangarmarsh
+    1848656726, // Halaar
+    1848654169, // Kil'sorrow Fortress
+    1848651842, // Nagrand
+    1848654168, // Shattrath City
+    1848652372, // Terokkar Forest
+    1848654166, // Shadowmoon Valley
+    1835282483, // Warden's Cage
+    1835282484, // Altar of Shatar
+    1848651849, // Black Temple
+    1848652854, // Gilneas City
+    1848653912, // Keel Harbor
+    1848652593, // Duskhaven
+    1848653398, // Blackwald
+    1848651825, // The Sunwell (triggers Legion)
+    1848653625, // Sunwell Corrupted
+    1848656470, // Drustvar
+    1848656471, // Stormsong Valley
+    1848652119, // Boralus
+    1848656472, // Tiragarde Sound
+    1848653644, // Balor (same island, ground path -- v34.1)
+    1848651853, // Highbank
+    1848653905, // Tol Barad
+    1848656454, // Antoran Wastes
+    1848656456, // Eredath
+    1848656455, // Krokuun
+    1848652609, // Nath'raxas Hold
+    1848656184, // Nazmir
+    1848652890, // restored Kezan (ship)
+    1848721717, // 0.39.4: Seradane (new CP n1A5)
+    1848721719, // 0.39.4: Dragonmaw Gates (new CP n1A7)
+    1848721721, // 0.39.4: Thundermar (new CP n1A9)
+    1848721968, // 0.39.4: Sporeggar (new CP n1B0)
+    1848721969, // 0.39.4: Sylvanaar (new CP n1B1)
+    1848721720, // 0.39.5: Twilight Shore (new CP n1A8)
+    1848721970, // 0.39.5: Deathknell (new CP n1B2)
+    1848653876, // Tempest Reach (0.39 runtime edge)
   };
 
-  // Placeholder edge sets for the other theatres. Fill these as the node system is extended; until then a
-  // faction switched onto them simply falls back to the generic nearest-CP picker (empty -> null).
-  // KALIMDOR: one connected graph. Kalimdor-native factions resolve onto this set at runtime (by which
-  // graph holds the CPs they own). The Legion nether (Argus) edges are gated behind the "legion" flag,
-  // opened at the summon, so the nether only joins the Kalimdor graph once Archimonde is called.
-  public static readonly List<Edge> Kalimdor = new()
-  {
-    new Edge(1848652112, 1848656457), // Nordrassil <-> Shrine to Malorne
-    new Edge(1848656457, 1848653635), // Shrine to Malorne <-> Felwood
-    // 0.39: the Emerald Portals (WL's preplaced n07F pair had no destination) -- made real in AiGraph.Portals
-    new Edge(1848656457, 1848652343), // Shrine to Malorne <-> Feralas (Emerald Portal)
-    new Edge(1848653635, 1848652357), // Felwood <-> Moonglade
-    new Edge(1848656457, 1848656176), // Shrine to Malorne <-> Ascendant's Rise
-    new Edge(1848656176, 1848652120), // Ascendant's Rise <-> Winterspring
-    new Edge(1848652120, 1848652115), // Winterspring <-> Azshara Coast
-    new Edge(1848652115, 1848654162), // Azshara Coast <-> Eldarath
-    new Edge(1848654162, 1848653648), // Eldarath <-> Orgrimmar
-    new Edge(1848653648, 1848652634), // Orgrimmar <-> Durotar
-    new Edge(1848652634, 1848652374), // Durotar <-> Echo Isles
-    new Edge(1848652374, 1848654147), // Echo Isles <-> Alcaz Isle
-    new Edge(1848654147, 1848656198), // Alcaz Isle <-> Dustwallow Marsh
-    new Edge(1848658515, 1848654147), // 0.37.2: Jaina's Sanctum (new CP n0JS, Theramore) <-> Alcaz Isle
-    new Edge(1848656198, 1848652338), // Dustwallow Marsh <-> Stonemaul
-    new Edge(1848654162, 1848653909), // Eldarath <-> Southern Ashenvale
-    new Edge(1848653909, 1848652116), // Southern Ashenvale <-> Northern Barrens
-    new Edge(1848652116, 1848652353), // Northern Barrens <-> Southern Barrens
-    new Edge(1848652353, 1848654151), // Southern Barrens <-> Mulgore
-    new Edge(1848654151, 1848652621), // Mulgore <-> Thunderbluff
-    new Edge(1848652353, 1848651857), // Southern Barrens <-> Spinebark Grove
-    new Edge(1848651857, 1848653393), // Spinebark Grove <-> Dire Maul
-    new Edge(1848653393, 1848653141), // Dire Maul <-> Feathermoon
-    new Edge(1848653141, 1848653127), // Feathermoon <-> Isle of Dread
-    new Edge(1848653127, 1851021132), // Isle of Dread <-> Twilight Landing
-    new Edge(1851021132, 1850636641), // Twilight Landing <-> Ny'alotha
-    new Edge(1851021132, 1850560327), // Twilight Landing <-> Maw of Gor'ma
-    // 0.37: Old Gods rift (AiConfig.OldGods*, opens when an Old Gods faction takes Nordrassil). Kalimdor list ONLY:
-    // 0.37.x also had it in Combined, which made the Maw an EK node -> Black Empire resolved to the EK graph.
-    new Edge(1850560327, 1848653908, 0f, "oldgods"), // Maw of Gor'ma <-> Dragonmaw Port (rift)
-    new Edge(1848653909, 1848652114), // Southern Ashenvale <-> Astranaar
-    new Edge(1848652114, 1848652113), // Astranaar <-> Northern Ashenvale
-    new Edge(1848652113, 1848653635), // Northern Ashenvale <-> Felwood
-    new Edge(1848660816, 1848652113), // 0.39.3: Sulfuron Spire (new CP n0SP, in front of the Spire) <-> Northern Ashenvale
-    new Edge(1848652113, 1848652373), // Northern Ashenvale <-> Darkshore
-    new Edge(1848652373, 1848653382), // Darkshore <-> Silvermyst Island
-    // 0.87.0: Silvermyst Island <-> Exodar Regalis removed -- the Exodar is in the void now, reached by its ship
-    new Edge(1848653382, 1848652378), // Silvermyst Island <-> Azuremyst Isle
-    new Edge(1848652373, 1848654148), // Darkshore <-> Auberdine
-    new Edge(1848654148, 1848652377), // Auberdine <-> Teldrassil
-    new Edge(1848652373, 1848653364), // Darkshore <-> Grove of the Ancients
-    new Edge(1848653364, 1848652114), // Grove of the Ancients <-> Astranaar
-    new Edge(1848652114, 1848653134), // Astranaar <-> Windshear Crossing
-    new Edge(1848653134, 1848652117), // Windshear Crossing <-> Stonetalon Peak
-    new Edge(1848652117, 1848652121), // Stonetalon Peak <-> Desolace
-    new Edge(1848652121, 1848652623), // Desolace <-> Ranazjar Isle
-    new Edge(1848652121, 1848652343), // Desolace <-> Feralas
-    new Edge(1848652343, 1848653393), // Feralas <-> Dire Maul
-    new Edge(1848656182, 1848652116), // Ratchet <-> Northern Barrens
-    new Edge(1848656182, 1848652353), // Ratchet <-> Southern Barrens
-    new Edge(1848656182, 1848656198), // Ratchet <-> Dustwallow Marsh
-    new Edge(1848656182, 1848653393), // Ratchet <-> Dire Maul
-    new Edge(1848656182, 1848651857), // Ratchet <-> Spinebark Grove
-    new Edge(1848651857, 1848652342), // Spinebark Grove <-> Thousand Needles (v30: n026 was missing)
-    new Edge(1848652342, 1848656462), // Thousand Needles <-> Shimmering Flats (v30: replaces Spinebark <-> Shimmering Flats)
-    new Edge(1848656462, 1848653123), // Shimmering Flats <-> Gadgetzan
-    new Edge(1848656462, 1848654130), // Shimmering Flats <-> Zul'Farrak
-    new Edge(1848654130, 1848652336), // Zul'Farrak <-> Tanaris
-    new Edge(1848652336, 1848656459), // Tanaris <-> Lost City of the Tol'vir
-    new Edge(1848656459, 1851152464), // Lost City of the Tol'vir <-> The Vortex Pinnacle
-    new Edge(1848652336, 1848656452), // Tanaris <-> Uldum
-    new Edge(1848656452, 1851016791), // Uldum <-> Throne of the Four Winds
-    new Edge(1848652336, 1848652341), // Tanaris <-> Un'Goro Crater
-    new Edge(1848652341, 1848651857), // Un'Goro Crater <-> Spinebark Grove
-    new Edge(1848651857, 1848652855), // Spinebark Grove <-> Silithus
-    new Edge(1848652855, 1848652363), // Silithus <-> Ruins of Ahn'Qiraj
-    new Edge(1848652363, 1848651851), // Ruins of Ahn'Qiraj <-> Tunnels of Ahn'Qiraj
-    new Edge(1848651851, 1850495813), // Tunnels of Ahn'Qiraj <-> Temple of Ahn'Qiraj
-    new Edge(1848652855, 1848653127), // Silithus <-> Isle of Dread
-    // 0.38: weight 2 (maintainer) -- in/out of Argus expensive, Felwood cheaper than the Sunwell side (3)
-    new Edge(1848656454, 1848653635, 0f, "legion", 1f), // Antoran Wastes <-> Felwood (portal; 0.38.1: 2 -> 1, the Legion's way)
-
-    // ---- v34: Kalimdor islands (ship portals in AiGraph.Portals) ----
-    new Edge(1848653107, 1848653145), // Val'sharah <-> Azsuna
-    new Edge(1848653107, 1848652594), // Val'sharah <-> Suramar
-    // 0.36: Tomb of Sargeras (n00J), same island as Val'sharah; open once WL's shared quest opened the Tomb
-    new Edge(1848653107, 1848651850, 0f, "tomb"), // Val'sharah <-> Tomb of Sargeras
-    new Edge(1848652594, 1848653146), // Suramar <-> Stormheim
-    new Edge(1848653145, 1848652115), // Azsuna <-> Azshara Coast (ship)
-    new Edge(1848651856, 1848652344), // The Abyss <-> Maelstrom
-    new Edge(1848654162, 1848651856), // Eldarath <-> The Abyss (ship)
-    new Edge(1848652374, 1848652889), // Echo Isles <-> Nazjatar (ship)
-    new Edge(1848653104, 1848656184), // Zuldazar <-> Nazmir
-    new Edge(1848656184, 1848653123), // Nazmir <-> Gadgetzan (ship)
-    new Edge(1848656184, 1848652890), // Nazmir <-> restored Kezan (ship)
-    // 0.39.4: new CPs (maintainer's spots) -- connected to the two nearest nodes; check with -edges
-    // 0.39.5 (maintainer): walls removed above; new links
-    new Edge(1848721715, 1851016791), // Ramkahen <-> Throne of the Four Winds
-    new Edge(1848721712, 1848721713, 0f, "", 0.5f), // Scarab Wall <-> Hive'Zora (cheap: Kalimdor must finish Ahn'Qiraj)
-    new Edge(1848721712, 1848651851), // 0.39.4: Scarab Wall (new CP n1A0) <-> Tunnels of Ahn'Qiraj
-    new Edge(1848721712, 1850495813), // 0.39.4: Scarab Wall (new CP n1A0) <-> Temple of Ahn'Qiraj
-    new Edge(1848721713, 1848652363), // 0.39.4: Hive'Zora (new CP n1A1) <-> Ruins of Ahn'Qiraj
-    new Edge(1848721714, 1848652363), // 0.39.4: Hive'Ashi (new CP n1A2) <-> Ruins of Ahn'Qiraj
-    new Edge(1848721715, 1848656452), // 0.39.4: Ramkahen (new CP n1A3) <-> Uldum
-    new Edge(1848721715, 1848656459), // 0.39.4: Ramkahen (new CP n1A3) <-> Lost City of the Tol'vir
-    new Edge(1848721716, 1848653127), // 0.39.4: Hive'Regal (new CP n1A4) <-> Isle of Dread
-    new Edge(1848721718, 1848653107), // 0.39.4: Broken Shore (new CP n1A6) <-> Val'sharah
-    new Edge(1848721718, 1848652594), // 0.39.4: Broken Shore (new CP n1A6) <-> Suramar
-  };
-
-  // v34: Argus nodes (Legion home). Listed in Combined, but never handed to the Scourge at the betrayal.
+  // v34: Argus nodes (Legion home). Among the northern nodes, but never handed to the Scourge at the betrayal.
   // 0.39.7: also used so that only the Legion targets these CPs before the summon (AiSystem, AiLegion).
   // Defined only here -- a second ArgusNodes list in this class breaks the map build (duplicate definition).
   public static readonly HashSet<int> ArgusNodes = new()
@@ -922,20 +670,11 @@ public static class AiGraph
   // ship portals now (Kezan 0.34.2, Tol Barad 0.35.3). Tomb of Sargeras 1848651850: gated edge since 0.36.
   //   Unresolved       : Highbank 1848651853 (island), Balor 1848653644, Whipping Wind 1848653914
 
-  public static readonly List<Edge> Outland = new();
+  // Gate unit-types (closed AND open variants of every wall-gate family in the map). A gate of these types that a bot
+  // owns is kept open (AiBotGates, 0.91.0). A strict id set -- the "DEMON_GATE" unit spawners and the Dark Portal
+  // Waygate are deliberately NOT here. (0.77-0.90 also had a switched-off gate REMOVAL; deleted in 0.91.0.)
 
-  // The node system is per-faction continent-STATE now: an event (invasion arrival, Legion summon) writes a
-  // faction's current edge-set name, and the walker reads whichever set is named. No time-gate, no fallback
-  // to "non-node" -- a faction is only ever on ONE continent's edges at a time.
-  // Gate unit-types (closed AND open variants of every wall-gate family in the map). Bot-owned gates of these
-  // exact types are removed so a bot can never wall its own army in. This is a strict id set -- the "DEMON_GATE"
-  // unit spawners and the Dark Portal Waygate are deliberately NOT here, so nothing but real gates is touched.
-  // 0.77.0 (maintainer): gates stay in the game. The gate removal (AiGates.SweepBotGates / SweepDestructibleGates: every
-  // gate unit and gate doodad on the map removed) is kept but OFF; bots open the gates they own and keep them open
-  // (AiGates.KeepBotGatesOpen). true = the old removal again. (In AiGraph with the gate type lists.)
-  public const bool RemoveGates = false;
-
-  // closed forms of the gates (each opens with the Robo-Goblin-based morph, A0NZ / A0O0 ...)
+  // closed forms of the gates (the morph's normal form; "robogoblin" opens them -- A0NZ / A0O0 ...)
   public static readonly HashSet<int> ClosedGateTypes = new()
   {
     1747988555, // h00K Horizontal Wooden
@@ -977,21 +716,6 @@ public static class AiGraph
     1211118674, // H04R
   };
 
-  // Destructible GATE doodads (the Gate_LTg / ElvenGate_LTe / etc. orientations -- these are destructibles,
-  // NOT units, which is why "Elven Gate" / "Horizontal Wooden Gate" survived the unit sweep). Killed once to
-  // open every chokepoint. Bridges (YT00-YT09, LT08) and tree/stone walls are NOT here -- only openable gates.
-  // NOTE: these are big-endian FourCC (what the runtime GetDestructableTypeId returns), NOT the byte-reversed
-  // values from the War3Api.Object DestructableType enum -- using the enum values here matched nothing.
-  public static readonly List<int> GateDestructibles = new()
-  {
-    1280599857, 1280599858, 1280599859, 1280599860, // Gate_LTg1..4 (wooden gate orientations)
-    1280599345, 1280599346, 1280599347, 1280599348, // ElvenGate_LTe1..4
-    1096050481, 1096050482, 1096050483, 1096050484, // DemonicGate_ATg1..4
-    1146382133, 1146382134, 1146382135, 1146382136, // IronGate_DTg5..8
-    1146382129, 1146382130, 1146382131, 1146382132, // DungeonGate_DTg1..4
-    1146381105, 1146381106,                         // CliffCaveGate_DTc1..2
-  };
-
   // Nodes the walker passes through but must never capture (so a scripted event can still fire there).
   public static readonly List<int> SkipNodes = new()
   {
@@ -1029,59 +753,6 @@ public static class AiGraph
     new OneShot(20480f, 17472f, 0, 5000f, AllianceFactions),
     // (v31: the Sapphiron xy test moved to AiConfig.KillTargets -- found by unit type 'ubdr', hunted until dead.)
   };
-
-  // v34: Combined + Kalimdor as one list, built once (the merge EVENT happens at the Legion summon).
-  private static List<Edge> _all;
-
-  public static List<Edge> AllEdges()
-  {
-    if (_all == null)
-    {
-      _all = new List<Edge>();
-      _all.AddRange(Combined);
-      _all.AddRange(Kalimdor);
-    }
-
-    return _all;
-  }
-
-  public static List<Edge> EdgesByName(string name)
-  {
-    switch (name)
-    {
-      case "Combined": return Combined;
-      case "Northrend": return Combined;        // aliases: the continent is one graph now
-      case "EasternKingdoms": return Combined;
-      case "Kalimdor": return Kalimdor;
-      case "Outland": return Combined;          // Outland is reached via the Combined graph's portal edges
-      case "All": return AllEdges();            // v34: merged world graph (after the Legion summon)
-      default: return null;
-    }
-  }
-
-  // The edge set a faction starts on. Scourge and Legion both open on the Combined graph; the 10-min bridges
-  // in that graph gate their advance south naturally, so no edge-set swap is needed pre-summon.
-  public static string DefaultEdgeSet(string factionName, float clockSec)
-  {
-    // 0.35.2: Illidan and the Fel Horde play from Outland (Combined graph). Since v34 the Broken Isles are Kalimdor
-    // nodes, and owning some of them flipped Illidan to Kalimdor -> "nothing reachable", army parked at the edge.
-    if (factionName == "Scourge" || factionName == "Legion" || factionName == "Illidan" || factionName == "Fel Horde")
-    {
-      return "Combined";
-    }
-
-    // 0.38: the Old Gods play from Kalimdor (Black Empire resolved to EK through the rift edge in 0.37.x)
-    if (AiConfig.OldGodsFactions.Contains(factionName))
-    {
-      return "Kalimdor";
-    }
-
-    return null;
-  }
-
-  // Back-compat: kept for any caller still asking for edges by clock.
-  public static List<Edge> ActiveEdges(string factionName, float clockSec)
-    => EdgesByName(DefaultEdgeSet(factionName, clockSec));
 
   public static readonly List<NodeEvent> Events = new()
   {
@@ -1133,97 +804,3 @@ public sealed class NodeEvent
   }
 }
 
-// ---------------------------------------------------------------------------------------------------------
-//  REINFORCEMENT WAVES  (a faction group that dominates its home continent ships fresh units to a new front)
-//  Active only while the group holds >= Threshold of the control points on its HOME landmass (defined by
-//  HomeCpId). That gate IS the stop/restart: lose the home continent -> waves pause; retake it -> they resume.
-//  Every IntervalSec, units of the group that are STILL on the home landmass teleport to the destination
-//  (reinforcements only -- units already at the front are left alone). Dest = DestCpId, or DestX/DestY if 0.
-// ---------------------------------------------------------------------------------------------------------
-public sealed class DestPoint
-{
-  public readonly int CpId; // resolve to this control point's position; 0 -> use X/Y
-  public readonly float X;
-  public readonly float Y;
-
-  public DestPoint(int cpId, float x, float y)
-  {
-    CpId = cpId;
-    X = x;
-    Y = y;
-  }
-}
-
-// A staged invasion: prep message -> units gather at the staging point (GatherSec) -> portals open at both
-// ends (ChannelSec) -> the assembled units jump to one RANDOM destination. Near-zero cost: two effects, a few
-// pings, and orders. Active only while the group holds Threshold of its home landmass AND (if set) TriggerCpId.
-public sealed class WaveConfig
-{
-  public readonly List<string> Factions;
-  public readonly int HomeCpId;      // defines the home landmass + the %-gate CP set
-  public readonly int TriggerCpId;   // if != 0, must also be owned (AND) for the wave to be active
-  public readonly float Threshold;
-  public readonly float GatherX;     // staging point on the home continent (0,0 -> home CP position)
-  public readonly float GatherY;
-  public readonly List<DestPoint> Dests; // one is chosen at random each invasion
-  public readonly string PortalModel;    // effect shown at both ends (a portal, or a ship for naval)
-  public readonly float GatherSec;   // time units get to assemble
-  public readonly float ChannelSec;  // portal channel time before the jump
-  public readonly float IntervalSec; // cooldown between invasions
-  public readonly string PrepMsg;
-  public readonly string ArriveMsg;
-  public readonly string StopMsg;
-  public readonly string DestEdgeSet; // v24: node set the group adopts on arrival ("" -> leave state unchanged)
-
-  public WaveConfig(List<string> factions, int homeCpId, int triggerCpId, float threshold, float gatherX,
-    float gatherY, List<DestPoint> dests, string portalModel, float gatherSec, float channelSec,
-    float intervalSec, string prepMsg, string arriveMsg, string stopMsg, string destEdgeSet = "")
-  {
-    Factions = factions;
-    HomeCpId = homeCpId;
-    TriggerCpId = triggerCpId;
-    Threshold = threshold;
-    GatherX = gatherX;
-    GatherY = gatherY;
-    Dests = dests;
-    PortalModel = portalModel;
-    GatherSec = gatherSec;
-    ChannelSec = channelSec;
-    IntervalSec = intervalSec;
-    PrepMsg = prepMsg;
-    ArriveMsg = arriveMsg;
-    StopMsg = stopMsg;
-    DestEdgeSet = destEdgeSet;
-  }
-}
-
-public static class AiWaves
-{
-  // One confirmed-present asset for every wave's "gate opens" beat (no ship model exists in the map).
-  private const string PortalFx = AiWorld.TeleportFx;
-  private const string ShipFx = AiWorld.TeleportFx;
-
-  public static readonly List<WaveConfig> All = new()
-  {
-    // 0.37: the OLD GODS wave (and -ogwave) is removed -- replaced by the Old Gods rift (a real waygate pair Maw of
-    // Gor'ma <-> Twilight Highlands, opened when an Old Gods faction takes Nordrassil; AiGates.OpenOldGodsRift).
-    // The wave runner stays (empty list = no waves) for possible future waves.
-
-    // 0.35.1: the Kul Tiras wave (gather on the island, teleport to the mainland coast) is removed -- Kul Tiras
-    // reaches the mainland through its two ship portals (Tiragarde <-> Stormwind, Balor <-> Stranglethorn).
-  };
-}
-
-public sealed class DoctrineStep
-{
-  public readonly float X;
-  public readonly float Y;
-  public readonly float AfterSec;
-
-  public DoctrineStep(float x, float y, float afterSec)
-  {
-    X = x;
-    Y = y;
-    AfterSec = afterSec;
-  }
-}

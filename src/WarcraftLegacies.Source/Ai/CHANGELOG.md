@@ -5,6 +5,65 @@ builds were tagged `4.8.2-ai.<build>` in the deleted fork). The `-version` comma
 same version. Up to 0.51.1 this file also held the changes of the fork that hosts the bot (Shattered Legacies); from
 0.52.0 on those are in `../ShatteredLegacies/CHANGELOG.md`.
 
+## 0.91.0 - Bot gates by events, recall 24 + 24, fork timers in the scheduler, one diagnostics class, cleanup
+
+Freeze hunt, continued (0.90.3 was a draft and is part of this build). The 0.90.2 single-player game that froze
+between 21:29 and 21:39 does not name the cause (`tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`, "Reading a
+freeze"); this build removes engine-heavy changes of 0.90.1 that came without a playtest, puts all periodic work of the
+map into one place the diagnostics see, and deletes code that no longer ran. No playtest yet (`TODO.md` "Freeze").
+
+Behaviour
+- **Gates** (`AiBotGates`, new): every WL gate a bot owns stands open; a player's gates are his to switch. A WL gate
+  is one morph switch (the same Robo-Goblin button opens and closes; the unit type is the state), so the bot reacts to
+  events instead of watching: a gate enters the map (also gates that spawn later), changes owner, is closed again by a
+  morph, finishes an upgrade -> "robogoblin" order; a 60-s sweep catches the rest, a refused order is retried after
+  15 s. Replaces 0.90.1's `AiGates.Setup` watching and 0.77's `KeepBotGatesOpen`. WL's `Shared/UnitTraits/Gate.cs` is
+  upstream's again (fork change, `../ShatteredLegacies/CHANGELOG.md`); `AiApi.RecordGatePathToggle` is gone with it.
+- **Recall** (the emergency HQ teleport, `AiRecall`): at most 24 of the bot's own units (heroes first, then by food,
+  also while attacking -- 0.90.1's intent) and, counted separately, at most 24 units of allied bots (idle ones only,
+  as before). 0.90.1 sent EVERY unit of the faction -- Dalaran: 79 units for a need of 16 food, set down beside the HQ
+  in one tick. Landing spots: a flood fill over walkable cells on the HQ's cliff level toward the enemy (96-unit cells,
+  at most 400) -- no unit is set down on a hill it cannot leave; dump "put back on the landing level".
+- **`-botbreak` pauses every bot task** (was: only the 15-s wave cycle) -- the map runs on without bot logic, the first
+  freeze test. The fork's tasks and the latency probe run on (`AiTask.Always`); heartbeat "botbreak=", pinned line.
+- Spell rules: Nafien's Ancestral Totem (AZu0) and Bear's Charge (AZu1) cast, Acherus' Land / Take Flight (AZe3)
+  skipped (`gen_spells.py --check` reported them unreviewed); `AiSpells.g.cs`, the fork's `SlAiSpells.g.cs` and
+  `AiAutocast.g.cs` regenerated (`gen_spells.py` writes FourCC references).
+
+Diagnostics
+- **`AiDiag`** (new) holds all freeze / error diagnostics: `Safe`, the first TICK ERROR of every task (dump section
+  ERRORS, never pushed out; heartbeat "tick-errors="), heartbeat, checkpoints, `-trace`, the cast ring of 0.90.2.
+  `AiFreezeWatch` and `AiNativeTrace` are deleted; `AiApi.Safe` / `Checkpoint` / `RecordArenaPush` call `AiDiag`.
+- **Heartbeat every 5 s** (was 10 s); it also names recall, gates, plague and the last turning point.
+- **Log folder**: every file goes to `CustomMapData\ShatteredLegacies\` (`AiApi.SetLogFolder`, set by the fork's
+  `SlBotSetup`; WL without the fork keeps `CustomMapData\`).
+- The builder's "completed" lines go to the event log, not the pinned log (they filled its 150 lines by minute 15).
+- `dump_summary.py` reads the ERRORS section.
+
+Structure (no behaviour change)
+- **The fork's repeating timers run in the scheduler**: `AiApi.Every(name, seconds, run)` returns an `AiRepeat`
+  (`Stop()`); 46 of the fork's 47 `TimerStart(..., true, ...)` use it (Exodar's 0.1-s ship movement keeps its timer).
+  Every one of them is now in the task ring (heartbeat "task" lines), the LOAD table and `AiDiag.Safe`.
+- **Deleted** (phase 2, `TODO.md`): the hand-written CP graph (`AiGraph` edges, edge sets, `ActiveEdges`), invasion
+  waves (`AiWaveRunner`, `WaveConfig`), goals, doctrine steps, the old frontier picker and its fallbacks, graph merge,
+  gate removal and the gate / destructable sweeps of `AiGates`, `OpenThandolIfDue`, `RemovePreplacedRiftPortal`,
+  `-route`, `-orders`, `-ship`, `-edges`, dump sections WAVES / EDGES. `AiRoutes.Pick` is the only target picker; with
+  no target the army holds where it stands.
+- **Split** (members moved unchanged): `AiSystem.cs` 2994 -> 477 lines (SimpleBot) + `AiCombat`, `AiProduction`,
+  `AiWaveTasks`, `AiQuestAutoComplete`, `AiGeography`, `AiState`, `AiSetup`; `AiRoutes.cs` 2440 -> 1449 +
+  `AiRouteLive`, `AiRouteChains`; `AiDebug.cs` 1690 -> 806 + `AiDump`.
+- Map data check: `tools/shattered-legacies/content/check_ability_levels.py` replaces the hand list of 0.90.2 (see the
+  fork's changelog).
+
+## 0.90.2 / 0.90.1 (no entry at the time; summary from the commits)
+
+- 0.90.1: recall sends all own troops (see 0.91.0), bots never build shipyards (`SimpleBot.IsShipyardType`), farms
+  first in the builder, no food floor, `AiBudget.On = false`, gates watched from the start (`AiGates.Setup`), an
+  event-gated ferry Azshara Coast <-> Northrend (`AiApi.OpenFerry`).
+- 0.90.2: `AiFreezeWatch` (hero / periodic AoE casts in the heartbeat, pre-cast checkpoint for level >= 2), recall
+  arrival checkpoints, `AiBudget.On = true` again, `IsShipyardType` cached per faction count, `AiArmy.IsInAttackGroup`
+  index fixed (`pid + 24 x theatre`), loop guard in `AiRoutes.FirstHop`.
+
 ## 0.89.6 - Freeze checkpoints and runtime lifecycle refactors
 
 Pair callback entry/exit/error records with nested stacks and explicit turn registration labels. Add `-trace boundary|turn|all|off` and a separate checkpoint file. Intensive tracing covers central army/route native orders and bomber damage. Diagnostic failures cannot stop callbacks.

@@ -308,7 +308,7 @@ namespace WarcraftLegacies.Source.Ai
         b.CreatedAt = SimpleBot.Clock;
         s.Forward.Add(b);
       }
-      SimpleBot.LogPin("builder: " + s.Faction + " completed " + GetObjectName(pr.Type));
+      SimpleBot.Log("builder: " + s.Faction + " completed " + GetObjectName(pr.Type)); // 0.91.0: event log, not pinned (filled PINNED by 4 min)
       s.Projects.Remove(pr);
       s.NextPlan = 0f;
     }
@@ -544,7 +544,7 @@ namespace WarcraftLegacies.Source.Ai
     private static void Evaluate(player p, Faction fac, AiBuildState s)
     {
       var builderTypes = new List<int>();
-      SimpleBot.AddCategory(fac, UnitCategory.Builder, builderTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Builder, builderTypes);
       // Scourge also categorizes lumber ghouls as builders; they cannot construct.
       for (var i = builderTypes.Count - 1; i >= 0; i--)
       {
@@ -559,10 +559,10 @@ namespace WarcraftLegacies.Source.Ai
       var halls = new List<unit>();
       var hallTypes = new List<int>();
       // Faction categories are the fallback if the starting HQ was already destroyed.
-      SimpleBot.AddCategory(fac, UnitCategory.TownHall, hallTypes);
-      SimpleBot.AddCategory(fac, UnitCategory.Keep, hallTypes);
-      SimpleBot.AddCategory(fac, UnitCategory.Castle, hallTypes);
-      if (s.HallType != 0 && !SimpleBot.ListHas(hallTypes, s.HallType))
+      AiProduction.AddCategory(fac, UnitCategory.TownHall, hallTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Keep, hallTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Castle, hallTypes);
+      if (s.HallType != 0 && !AiProduction.ListHas(hallTypes, s.HallType))
       {
         hallTypes.Add(s.HallType);
       }
@@ -575,7 +575,7 @@ namespace WarcraftLegacies.Source.Ai
       if (halls.Count > 0)
       {
         s.HallType = GetUnitTypeId(halls[0]);
-        if (!SimpleBot.ListHas(hallTypes, s.HallType))
+        if (!AiProduction.ListHas(hallTypes, s.HallType))
         {
           hallTypes.Add(s.HallType);
         }
@@ -693,12 +693,12 @@ namespace WarcraftLegacies.Source.Ai
       // Prioritize free farms up to the faction cap (6 standard, 3 for Sunfury/Kael), counting under construction.
       var farmTypes = new List<int>();
       var towerTypes = new List<int>();
-      SimpleBot.AddCategory(fac, UnitCategory.Farm, farmTypes);
-      SimpleBot.AddCategory(fac, UnitCategory.Tower, towerTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Farm, farmTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Tower, towerTypes);
       for (var fi = 0; fi < farmTypes.Count; fi++)
       {
         var ftype = farmTypes[fi];
-        if (SimpleBot.ListHas(towerTypes, ftype))
+        if (AiProduction.ListHas(towerTypes, ftype))
         {
           continue;
         }
@@ -715,7 +715,7 @@ namespace WarcraftLegacies.Source.Ai
       var all = ProductionTypes(fac);
       var types = AiBuildPlan.WorkerBuildings(p, workers, all, fac);
       var shipyards = new List<int>();
-      SimpleBot.AddCategory(fac, UnitCategory.Shipyard, shipyards);
+      AiProduction.AddCategory(fac, UnitCategory.Shipyard, shipyards);
       var productionHalls = 0;
       for (var h = 0; h < halls.Count; h++)
       {
@@ -732,11 +732,11 @@ namespace WarcraftLegacies.Source.Ai
         for (var i = 0; i < types.Count; i++)
         {
           var type = types[i];
-          if (shipyards.Contains(type) || SimpleBot.IsShipyardType(type))
+          if (shipyards.Contains(type) || AiProduction.IsShipyardType(type))
           {
             continue; // bots never construct shipyards
           }
-          var hall = SimpleBot.ListHas(hallTypes, type);
+          var hall = AiProduction.ListHas(hallTypes, type);
           var count = hall && AiBuildData.Products.ContainsKey(type) ? productionHalls : GetPlayerTechCount(p, type, true);
           if (count >= wanted || (wanted == 2 && !AiBuildData.Products.ContainsKey(type))
               || p.GetPlayerData().GetObjectLimit(type) < wanted)
@@ -863,11 +863,11 @@ namespace WarcraftLegacies.Source.Ai
           structures.Add(u);
         }
         if (!IsUnitType(u, UNIT_TYPE_STRUCTURE) && AiBuildData.Menus.ContainsKey(GetUnitTypeId(u)) &&
-            (SimpleBot.ListHas(builderTypes, GetUnitTypeId(u)) || IsUnitType(u, UNIT_TYPE_PEON)))
+            (AiProduction.ListHas(builderTypes, GetUnitTypeId(u)) || IsUnitType(u, UNIT_TYPE_PEON)))
         {
           workers.Add(u);
         }
-        else if (IsUnitType(u, UNIT_TYPE_TOWNHALL) || SimpleBot.ListHas(hallTypes, GetUnitTypeId(u)))
+        else if (IsUnitType(u, UNIT_TYPE_TOWNHALL) || AiProduction.ListHas(hallTypes, GetUnitTypeId(u)))
         {
           halls.Add(u);
         }
@@ -927,10 +927,10 @@ namespace WarcraftLegacies.Source.Ai
       for (var c = 0; c < ProducerCats.Length; c++)
       {
         var cat = new List<int>();
-        SimpleBot.AddCategory(f, ProducerCats[c], cat);
+        AiProduction.AddCategory(f, ProducerCats[c], cat);
         for (var i = 0; i < cat.Count; i++)
         {
-          if (AiData.Trains.ContainsKey(cat[i]) && !SimpleBot.ListHas(types, cat[i]))
+          if (AiData.Trains.ContainsKey(cat[i]) && !AiProduction.ListHas(types, cat[i]))
           {
             types.Add(cat[i]);
           }
@@ -976,7 +976,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < s.Projects.Count; i++)
       {
         if (s.Projects[i].Type == type
-            || (SimpleBot.ListHas(hallTypes, type) && SimpleBot.ListHas(hallTypes, s.Projects[i].Type)))
+            || (AiProduction.ListHas(hallTypes, type) && AiProduction.ListHas(hallTypes, s.Projects[i].Type)))
         {
           s.LastBuildFailure = GetObjectName(type) + " already ordered";
           return false;
@@ -998,7 +998,7 @@ namespace WarcraftLegacies.Source.Ai
         float ax = fixedX, ay = fixedY;
         if (fixedAnchor)
         {
-          if (AiRoutes.CompAt(GetUnitX(worker), GetUnitY(worker)) != AiRoutes.CompAt(ax, ay))
+          if (AiRouteLive.CompAt(GetUnitX(worker), GetUnitY(worker)) != AiRouteLive.CompAt(ax, ay))
           {
             continue;
           }
@@ -1029,7 +1029,7 @@ namespace WarcraftLegacies.Source.Ai
         }
         sawAnchor = true;
         // Retry distinct sites immediately for a rejected worker order; do not require a second worker.
-        var comp = AiRoutes.CompAt(GetUnitX(worker), GetUnitY(worker));
+        var comp = AiRouteLive.CompAt(GetUnitX(worker), GetUnitY(worker));
         var halfWidth = AiBuildSites.HalfWidth(type);
         AiBuildCandidates sites = null;
         for (var k = 0; k < s.Sites.Count; k++)

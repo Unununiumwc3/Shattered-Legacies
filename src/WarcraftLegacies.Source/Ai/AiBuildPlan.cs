@@ -53,16 +53,16 @@ namespace WarcraftLegacies.Source.Ai
       // menu entries include prerequisite, supply, shop and tower buildings (never shipyards).
       var types = new List<int>();
       var shipyards = new List<int>();
-      SimpleBot.AddCategory(faction, UnitCategory.Shipyard, shipyards);
-      SimpleBot.AddCategory(faction, UnitCategory.Altar, types);
+      AiProduction.AddCategory(faction, UnitCategory.Shipyard, shipyards);
+      AiProduction.AddCategory(faction, UnitCategory.Altar, types);
       for (var i = 0; i < military.Count; i++)
       {
-        if (!SimpleBot.ListHas(shipyards, military[i]))
+        if (!AiProduction.ListHas(shipyards, military[i]))
         {
           types.Add(military[i]);
         }
       }
-      SimpleBot.AddCategory(faction, UnitCategory.Research, types);
+      AiProduction.AddCategory(faction, UnitCategory.Research, types);
       for (var w = 0; w < workers.Count; w++)
       {
         if (!AiBuildData.Menus.ContainsKey(GetUnitTypeId(workers[w])))
@@ -73,7 +73,7 @@ namespace WarcraftLegacies.Source.Ai
         for (var i = 0; i < menu.Length; i++)
         {
           if (p.GetPlayerData().GetObjectLimit(menu[i]) > 0 && !types.Contains(menu[i])
-              && !SimpleBot.ListHas(shipyards, menu[i]) && !SimpleBot.IsShipyardType(menu[i]))
+              && !AiProduction.ListHas(shipyards, menu[i]) && !AiProduction.IsShipyardType(menu[i]))
           {
             types.Add(menu[i]);
           }

@@ -33,8 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       }
 
       _maw = CreateUnit(twilightPlayer, MawUnitId, MawX, MawY, 225f);
-      var t = CreateTimer();
-      TimerStart(t, 1f, true, () => AiApi.Safe("maw of madness", () => Tick(twilightPlayer)));
+      AiApi.Every("maw of madness", 1f, () => Tick(twilightPlayer));
     }
 
     private static void Tick(player owner)

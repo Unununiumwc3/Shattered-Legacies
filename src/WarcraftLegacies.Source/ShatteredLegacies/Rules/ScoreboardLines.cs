@@ -13,8 +13,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
 
     internal static void Setup()
     {
-      var t = CreateTimer();
-      TimerStart(t, RefreshEvery, true, () => AiApi.Safe("scoreboard lines", FactionMultiboard.RefreshExtraLines));
+      AiApi.Every("scoreboard lines", RefreshEvery, FactionMultiboard.RefreshExtraLines);
     }
 
     internal static void Add(Func<string> line)

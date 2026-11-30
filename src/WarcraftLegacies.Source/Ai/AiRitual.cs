@@ -308,7 +308,7 @@ namespace WarcraftLegacies.Source.Ai
         SimpleBot.LogPin("Legion ritual: WL error while completing the summon quest -- " + e.Message);
       }
 
-      SimpleBot.Safe("legion ritual: portal", () => PlacePortal(_chanX, _chanY));
+      AiDiag.Safe("legion ritual: portal", () => PlacePortal(_chanX, _chanY));
       EndChannel("summoned");
       _done = true;
       Release();

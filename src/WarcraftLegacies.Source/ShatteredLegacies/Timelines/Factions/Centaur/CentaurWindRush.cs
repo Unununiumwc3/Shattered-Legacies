@@ -26,7 +26,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
     }
 
     internal static List<Entry> Active = new();
-    private static timer _tickTimer;
+    private static AiRepeat _tickTimer; // 0.91.0: a scheduler task (AiApi.Every)
 
     internal CentaurWindRush(int id) : base(id)
     {
@@ -97,8 +97,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
         return;
       }
 
-      _tickTimer = CreateTimer();
-      TimerStart(_tickTimer, TickEvery, true, () => AiApi.Safe("centaur gale winds", Tick));
+      _tickTimer = AiApi.Every("centaur gale winds", TickEvery, Tick);
     }
 
     private static void Tick()

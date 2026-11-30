@@ -121,7 +121,7 @@ scheduler with 0.25-s slots (`AiScheduler`). Per service, in this order:
 | Ferries (8 sea links: Kalimdor islands, Kul Tiras, Tol Barad, Kezan, Balor; replace the AI ship waygates) | from the start; a pier is no entry while an enemy holds its CP | bot-only (`AiFerries`, 0.50): units board hidden, a boat sails the lane (`tools/shattered-legacies/ai/gen_lanes.py`), they land at the far pier |
 | Water Passageways (Thandol Span; Highbank <-> western Kalimdor) -- SHIPS only, on deep water | always | WL (n03Q / n03S, Neutral Passive); no army edge since 0.46.1 |
 
-`-edges` in game draws the route graph the bots use (0.46); `-edges old` the old hand-written one.
+`-edges` in game draws the route graph the bots use (0.46; the old hand-written graph is deleted since 0.91.0).
 
 Designs of the planned parts: `CONCEPTS.md` 6-9. The engine is the limit: with thousands of units and orders, WC3's
 pathfinder queue delays every order (players feel 1-2 s); see `CONCEPTS.md` 9.
@@ -188,7 +188,7 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 |---|---|---|
 | `-version` | always | Map name and bot build (works in every build, also with `Access = Off`) |
 | `-help` | read | Version, command access and the most used commands |
-| `-dump` | read | Full snapshot to `Documents\Warcraft III\CustomMapData\WLAI_dump_<time>.txt` |
+| `-dump` | read | Full snapshot to `Documents\Warcraft III\CustomMapData\ShatteredLegacies\WLAI_dump_<time>.txt` (0.91.0; WL without the fork: `CustomMapData\`) |
 | `-why` / `-why <pid>` | read | One line per bot (state, target, reason) / detailed trace for one bot |
 | `-track` / `-track <pid>` / `-track off` | read | Unit trail (0.48.3): lists and pings the followed units / follows up to 8 units of that bot (default P11 Druids) / off. The dump's TRAIL section has every order, turnaround and death of them |
 | `-portals` | read | Labels and pings every AI portal for 30 s; says whether the graphs are merged |
@@ -197,12 +197,11 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-id` | read | Type id, name, owner, position of your selected unit |
 | `-fac` | read | Each bot's faction and its unit/building types per category |
 | `-autodump` | heavy | Toggle: a dump every 5 minutes |
-| `-edges` / `-edges old` | heavy | Toggle: draws the ROUTE graph the bots use (0.46: white walking, grey closed by rocks, purple portals) / the OLD hand-written graph (fallback only) |
+| `-edges` | heavy | Toggle: draws the ROUTE graph the bots use (0.46: white walking, grey closed by rocks, purple portals) |
 | `-ids` | heavy | Every control point's id above it for 30 s |
 | `-debug1` … `-debug4` | heavy | Repeating readouts: state / load / decisions / economy |
 | `-tp x y` | heavy | Moves your selected units to x, y (testing) |
 | `-icontest N` | heavy | Minimap icon variant N (1-6) on your selected unit (which one shows?) |
-| `-orders smart\|idle\|all` | control | Army orders: smart = attack group + rest at the staging CP (default, 0.41); idle = 0.39-0.40 (whole army, idle units re-ordered); all = before 0.39 |
 | `-creeps on\|off` | control | Creep camps in own areas as targets (default, 0.44.3; one-shots off) or the hand-placed one-shots (0.44.2) |
 | `-gather on\|off\|ab\|ab2` | control | Gather points: routes longer than 5 nodes wait at the last own node (80 % of the group or 60 s); default off (0.46.3: no difference in any game phase) |
 | `-spread on\|off\|ab\|ab2` | control | Spread chain points: each unit its own spot around a node (test); default off (0.46.3: more stalled late) |
@@ -217,23 +216,21 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-wake on\|off` | control | Wake sleeping creeps (night) at the bot's target once 3 of its units stand within 900 -- units never attack sleeping creeps on their own (default on, 0.48.5) |
 | `-regroup on\|off\|ab\|ab2` | control | Regroup: an army that fell below half of 10 / 15 / 40 units (early / mid / late) gathers at the staging point and attacks again as one wave at 10 / 15 / 40; default ab (slot bit 3) |
 | `-chain on\|off` | control | Army movement: chains of queued attack-moves along the graph, waygates clicked (default, 0.44) or one order to the target (0.43) |
-| `-route on\|off` | control | Targeting: route planner on the generated graph with waypoints (default, 0.42) or the old frontier graph (0.41) |
 | `-budget on\|off` | control | Load budget: report only (default) or let deferrable tasks slide after a busy slot (test) |
-| `-botbreak` `-prod` `-atk` | ⚠ | Toggle all bot logic / production / attacking |
+| `-botbreak` `-prod` `-atk` | ⚠ | Toggle all bot logic (0.91.0: every bot task; the fork's tasks and diagnostics run on) / production / attacking |
 | `-gold0` … `-gold200` | ⚠ | Gold every bot gets per production turn (default 25 ≈ 100 gold/min; Scourge/Legion 150 %) |
 | `-ogrift` | ⚠ | Force the Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) open |
-| `-ship` | ⚠ | Ship-portal asset test |
 | `-autopilot` | always | See "Playing with bots" |
 
 ## The dump file
 
 `call Preload( "…" )` wraps every line — send the file as it is. Sections:
-**PINNED** (one-off events, `TICK ERROR`/`FAILED` lines — read first), **UNITS** (units per player, orders), **TEAMS** (CPs per team), **TRAINED** (what each bot trained / never trained), **PORTALS**, **LOAD** (units touched per tick,
+**ERRORS** (0.91.0: the first `TICK ERROR` of every task, never pushed out — read first), **PINNED** (one-off events, `TICK ERROR`/`FAILED` lines), **UNITS** (units per player, orders), **TEAMS** (CPs per team), **TRAINED** (what each bot trained / never trained), **PORTALS**, **LOAD** (units touched per tick,
 the multiplayer lag indicator; since 0.40 also the scheduler, orders by distance and one line per periodic task; since
 0.41-0.44 the army orders line (change / idle-away / rest / refill / exit, chains, stalled %), switches per bot, bot
 income paid), **ROUTES** (0.42+: per bot target / score / front / next node; waygates, creep camps, gather counters),
-**SPELLS** (0.70: casts per bot / spell, big-fight checks, refusals, re-chains), **BOTS** (target, reason, frontiers, army by landmass, heroes), **WAVES**,
-**PERMADEAD**, **EVENT LOG** (last 300 changes), **NODES**, **EDGES**.
+**SPELLS** (0.70: casts per bot / spell, big-fight checks, refusals, re-chains), **BOTS** (target, reason, frontiers, army by landmass, heroes),
+**PERMADEAD**, **EVENT LOG** (last 300 changes), **TURNAROUNDS** / **TRAIL**, **NODES** (0.91.0: WAVES and EDGES are gone).
 
 ## Measuring a game
 
@@ -257,8 +254,8 @@ after a summon the Demon Portal stands where the ritual was cast. The release-sp
    that the scan marks OK means: requirement not met yet (often a quest -- the scan names it) or not reached yet.
 
 ## If the game freezes
-With `-autodump` on, `CustomMapData\WLAI_heartbeat.txt` is rewritten every 10 s (time, units on the map, orders
-per minute, last tasks) -- send it with the dumps after a freeze.
+With `-autodump` on, `CustomMapData\ShatteredLegacies\WLAI_heartbeat.txt` is rewritten every 5 s (0.91.0; time, units
+on the map, orders per minute, errors, recall / gates, last casts and tasks; `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`) -- send it with the dumps after a freeze.
 So far freezes came only with alt-tabbing on Linux/Proton, picture frozen while sound kept playing -- most likely
 the graphics layer, not the map. The steps to tell the two apart are in `TODO.md` ("Freeze check"). A map/script hang
 also happens without alt-tabbing and, in multiplayer, freezes every player.

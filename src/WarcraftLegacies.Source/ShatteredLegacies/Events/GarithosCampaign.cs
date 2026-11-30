@@ -157,12 +157,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static void StartMonitors(player p)
     {
       // Poll Treason! (net >2 CP loss), Arthas at court (capital lost & retaken), and Frozen Throne shatter
-      var t = CreateTimer();
-      TimerStart(t, 4f, true, () => AiApi.Safe("garithos monitor", () =>
+      AiRepeat t = null;
+      t = AiApi.Every("garithos monitor", 4f, () =>
       {
         if (p.GetPlayerData().Faction?.Name != "Lordaeron")
         {
-          DestroyTimer(t);
+          t.Stop();
           return;
         }
 
@@ -202,7 +202,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             UnlockFrozenThroneChoices(p);
           }
         }
-      }));
+      });
 
       // Listen for Frozen Throne Hourglass decision (RZgX Destroy vs RZgY Become Lich King)
       var resTrig = CreateTrigger();
@@ -492,7 +492,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       protected override void OnComplete(Faction whichFaction)
       {
-        if (whichFaction.Player != null) EmpowerGarithos(whichFaction.Player);
+        if (whichFaction.Player != null) GarithosCampaign.EmpowerGarithos(whichFaction.Player);
       }
     }
 
@@ -506,8 +506,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         SetDescription("Channel Garithos at the World Tree for 60 seconds before Archimonde wins");
         Position = Regions.ArchimondeChannel.Center;
         DisplaysPosition = true;
-        var t = CreateTimer();
-        TimerStart(t, 1f, true, () => AiApi.Safe("garithos tree race", () =>
+        AiApi.Every("garithos tree race", 1f, () =>
         {
           if (Progress == QuestProgress.Complete || Progress == QuestProgress.Failed)
           {
@@ -549,7 +548,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             if (_fx != null) { DestroyEffect(_fx); _fx = null; }
             Progress = QuestProgress.Complete;
           }
-        }));
+        });
       }
     }
 
@@ -567,7 +566,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       protected override void OnComplete(Faction whichFaction)
       {
-        if (whichFaction.Player != null) ProclaimEmpire(whichFaction.Player);
+        if (whichFaction.Player != null) GarithosCampaign.ProclaimEmpire(whichFaction.Player);
       }
     }
 
@@ -576,8 +575,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       internal ObjectiveGarithosNorthrend()
       {
         SetDescription("Bring Empowered Garithos to Northrend");
-        var t = CreateTimer();
-        TimerStart(t, 2f, true, () => AiApi.Safe("garithos northrend", () =>
+        AiApi.Every("garithos northrend", 2f, () =>
         {
           if (Progress == QuestProgress.Complete) return;
           var g = CurrentGarithos;
@@ -586,7 +584,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           {
             Progress = QuestProgress.Complete;
           }
-        }));
+        });
       }
     }
   }

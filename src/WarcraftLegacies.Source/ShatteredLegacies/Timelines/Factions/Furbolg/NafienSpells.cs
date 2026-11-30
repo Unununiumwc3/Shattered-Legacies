@@ -109,6 +109,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
 
       var ex = sx;
       var ey = sy;
+      var cliff = GetTerrainCliffLevel(sx, sy);
       if (dist > 1f)
       {
         var ux = dx / SquareRoot(dx * dx + dy * dy);
@@ -117,7 +118,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         {
           var nx = sx + ux * d;
           var ny = sy + uy * d;
-          if (IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY))
+          // 0.91.0: walkable AND on the caster's cliff level -- a walkable spot on a hill left Nafien stranded there
+          if (IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY) || GetTerrainCliffLevel(nx, ny) != cliff)
           {
             break;
           }

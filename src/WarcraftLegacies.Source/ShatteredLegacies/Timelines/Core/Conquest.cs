@@ -96,8 +96,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       if (!Running)
       {
         Running = true;
-        var t = CreateTimer();
-        TimerStart(t, 2f, true, () => AiApi.Safe("conquest", Check));
+        AiApi.Every("conquest", 2f, Check);
       }
     }
 

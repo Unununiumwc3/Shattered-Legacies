@@ -162,10 +162,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         TriggerAddAction(trained, () => AiApi.Safe("slave camps sale", OnTrained));
       }
 
-      var sync = CreateTimer();
-      TimerStart(sync, 5f, true, () => AiApi.Safe("slave camps owners", SyncOwners));
-      var restock = CreateTimer();
-      TimerStart(restock, KezanEnterpriseConfig.CampRestockEvery, true, () => AiApi.Safe("slave camps stock", Restock));
+      AiApi.Every("slave camps owners", 5f, SyncOwners);
+      AiApi.Every("slave camps stock", KezanEnterpriseConfig.CampRestockEvery, Restock);
       SyncOwners();
     }
 

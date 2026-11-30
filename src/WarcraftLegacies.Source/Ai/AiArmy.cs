@@ -3,7 +3,7 @@ using MacroTools.Extensions;
 
 namespace WarcraftLegacies.Source.Ai
 {
-  // 0.41 (refactor phase 2): army orders. Mode "smart" (default; -orders smart|idle|all switches for A/B tests):
+  // 0.41 (refactor phase 2): army orders. Mode "smart" (the only mode since 0.91.0; -orders is gone):
   // - An ATTACK GROUP goes to the target: the units nearest to it until their food covers the need (enemy food near
   //   the target x 1.5 + structures there x 8, at least 50). If the need is 80 % of the army or more, the whole army
   //   goes. The REST waits at the staging point: the bot's own CP nearest to the target (same landmass).
@@ -43,7 +43,6 @@ namespace WarcraftLegacies.Source.Ai
       return attackers >= 3 && airFood >= 6;
     }
 
-    internal static bool Smart = true;
     internal static List<unit> Units = new();
 
     internal static bool IsInAttackGroup(int pid, unit u)
@@ -518,7 +517,7 @@ namespace WarcraftLegacies.Source.Ai
       var reachN = 0;
       for (var i = 0; i < n; i++)
       {
-        reach[i] = AiRoutes.Reachable(p, GetUnitX(Units[i]), GetUnitY(Units[i]), x, y);
+        reach[i] = AiRouteChains.Reachable(p, GetUnitX(Units[i]), GetUnitY(Units[i]), x, y);
         if (reach[i])
         {
           reachN++;
@@ -628,7 +627,7 @@ namespace WarcraftLegacies.Source.Ai
 
       // 0.46.2: on the route (AiRoutes.StagePoint), and kept when the new one is within StageKeep of the old --
       // the rest of the army stops walking between own CPs at every target change
-      if (AiRoutes.StagePoint(p, pid, out var rx, out var ry))
+      if (AiRouteChains.StagePoint(p, pid, out var rx, out var ry))
       {
         if (had && (rx - oldX) * (rx - oldX) + (ry - oldY) * (ry - oldY) < StageKeep * StageKeep)
         {
@@ -723,7 +722,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       AiTrack.Ordered(u, x, y, kind);
-      if (AiRoutes.Chain(GetOwningPlayer(u), u, x, y))
+      if (AiRouteChains.Chain(GetOwningPlayer(u), u, x, y))
       {
         return;
       }
@@ -731,7 +730,7 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.OpOrders++;
       SimpleBot.OrdersIssued++;
       AiScheduler.CountOrder(u, x, y);
-      AiNativeTrace.Point(u, "attack", x, y);
+      AiDiag.Point(u, "attack", x, y);
     }
 
     // ---- 0.44: stalled units (engine overload vs. target flapping) ------------------------------------------
@@ -815,7 +814,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static string ShortLine()
     {
-      return "army " + (Smart ? "smart" : "old") + " orders: change=" + I2S(OrdChange) + " idle-away="
+      return "army orders: change=" + I2S(OrdChange) + " idle-away="
              + I2S(OrdIdleFar) + " rest=" + I2S(OrdRestMove) + " refill=" + I2S(OrdRefill) + " advance="
              + I2S(OrdAdvance) + " exit=" + I2S(OrdExit) + " | chains " + (AiRoutes.Chains ? "on" : "off") + " issued=" + I2S(AiRoutes.ChainsIssued)
              + " points=" + I2S(AiRoutes.ChainPoints) + " fallback=" + I2S(AiRoutes.ChainFallback) + " | stalled "

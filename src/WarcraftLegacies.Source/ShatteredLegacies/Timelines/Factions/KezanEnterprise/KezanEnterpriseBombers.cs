@@ -44,8 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         if (GetSpellAbilityId() == KezanEnterpriseConfig.DetonateAbility)
           AiApi.Safe("kezan bomber cast unit=" + I2S(GetHandleId(GetTriggerUnit())) + " ability=" + I2S(GetSpellAbilityId()), OnCast);
       });
-      var tick = CreateTimer();
-      TimerStart(tick, 0.5f, true, () => AiApi.Safe("kezan bomber watch", Watch));
+      AiApi.Every("kezan bomber watch", 0.5f, Watch);
     }
 
     private static void Add(unit u)

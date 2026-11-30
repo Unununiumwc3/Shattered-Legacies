@@ -59,8 +59,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue
       var ordered = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(ordered, p, EVENT_PLAYER_UNIT_ISSUED_ORDER, null);
       TriggerAddAction(ordered, () => AiApi.Safe("ashtongue purify toggle", OnOrder));
-      var tick = CreateTimer();
-      TimerStart(tick, 1f, true, () => AiApi.Safe("ashtongue purify", Tick));
+      AiApi.Every("ashtongue purify", 1f, Tick);
     }
 
     private static bool Alive(unit u) => u != null && GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f;

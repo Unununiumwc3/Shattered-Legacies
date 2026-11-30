@@ -35,8 +35,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       _claw = new Artifact(it);
       ArtifactManager.Register(_claw);
       UnitAddItem(_xavius, it);
-      var t = CreateTimer();
-      TimerStart(t, 1f, true, () => AiApi.Safe("claw of ursoc", () => Check(p)));
+      AiApi.Every("claw of ursoc", 1f, () => Check(p));
       AiApi.LogPin("Furbolgs: Xavius holds the Claw of Ursoc (conqueror "
                    + (conqueror != null ? "P" + I2S(GetPlayerId(conqueror)) : "none") + ")");
     }

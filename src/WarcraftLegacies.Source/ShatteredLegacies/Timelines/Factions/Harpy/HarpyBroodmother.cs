@@ -119,8 +119,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
 
       TriggerAddAction(death, () => AiApi.Safe("harpy brood death", OnUnitDeath));
 
-      var tick = CreateTimer();
-      TimerStart(tick, TickEvery, true, () => AiApi.Safe("harpy brood tick", Tick));
+      AiApi.Every("harpy brood tick", TickEvery, Tick);
     }
 
     internal static void StyleSpiritweaver(unit u)

@@ -95,6 +95,9 @@ ZBIB   skip     -      -    -       -      Ice Block (Lich): freezes EVERY unit 
 ZBIM   point    enemy  -    -       -      Inspire Madness (C'Thun): enemies in the area
 AZs6   point    enemy  4    -       -      Dark Lady's Command (Sylvanas, 0.79.0): Inspire Madness, enemies in the area
 AZl6   instant  ally   3    600     -      Gale Winds (Centaur Shaman): +30% movement speed for 10s
+AZu0   point    ally   3    -       -      Ancestral Totem (Nafien, 0.91.0): a healing / armour / speed ward among allies (NafienSpells)
+AZu1   point    enemy  -    -       -      Bear's Charge (Nafien, 0.91.0): charge into enemies, damage + stun on impact (NafienSpells)
+AZe3   skip     -      -    -       -      Land / Take Flight (Acherus, 0.91.0): the Ebon Hold's own landing logic (AcherusFlight)
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

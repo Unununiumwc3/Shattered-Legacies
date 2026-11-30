@@ -369,7 +369,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       _clockT = CreateTimer();
       TimerStart(_clockT, 100000000f, false, () => { });
-      AiScheduler.Add("latency probe", 1, 0, Check, false); // every slot (0.25 s)
+      AiScheduler.Add("latency probe", 1, 0, Check, false).Always = true; // every slot (0.25 s); diagnostics: on during -botbreak
     }
 
     private static float Now() => _clockT != null ? TimerGetElapsed(_clockT) : 0f;

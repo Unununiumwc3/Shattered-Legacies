@@ -176,7 +176,7 @@ namespace WarcraftLegacies.Source.Ai
         var more = AiData.AltarHeroes[atid];
         for (var i = 0; i < more.Length; i++)
         {
-          if (!SimpleBot.ListHas(cand, more[i]))
+          if (!AiProduction.ListHas(cand, more[i]))
           {
             cand.Add(more[i]);
           }
@@ -196,7 +196,7 @@ namespace WarcraftLegacies.Source.Ai
           continue; // v28: died permanently (e.g. Cenarius) -- WL would adopt a re-trained copy, so never train it
         }
 
-        if (p.GetPlayerData().GetObjectLimit(hid) <= 0 || AltarReserved(p, null, hid) || HaveHero(p, hid, owned) || !SimpleBot.RequirementsMet(p, hid))
+        if (p.GetPlayerData().GetObjectLimit(hid) <= 0 || AltarReserved(p, null, hid) || HaveHero(p, hid, owned) || !AiProduction.RequirementsMet(p, hid))
         {
           continue; // already alive, or still locked (quest not done)
         }
@@ -253,7 +253,7 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
         var why = p.GetPlayerData().GetObjectLimit(type) <= 0 ? "disabled"
-          : !SimpleBot.RequirementsMet(p, type) ? "missing prerequisite"
+          : !AiProduction.RequirementsMet(p, type) ? "missing prerequisite"
           : AltarCount[pid] == 0 ? "no altar" : "unlocked";
         lines.Add("  missing hero " + GetObjectName(type) + " " + why);
       }

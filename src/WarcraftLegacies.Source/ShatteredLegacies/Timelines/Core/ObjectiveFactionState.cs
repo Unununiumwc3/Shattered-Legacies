@@ -2,6 +2,7 @@ using System;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Quests;
+using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 {
@@ -18,8 +19,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       _factionName = factionName;
       _test = test;
       SetDescription(text);
-      var t = CreateTimer();
-      TimerStart(t, 5f, true, Check);
+      AiApi.Every("faction state objective", 5f, Check); // 0.91.0: scheduler (was a WC3 timer)
     }
 
     // "<quest title>" of the faction has been completed

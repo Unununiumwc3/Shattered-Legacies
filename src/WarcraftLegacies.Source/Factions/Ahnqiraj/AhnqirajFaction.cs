@@ -53,7 +53,7 @@ public sealed class AhnqirajFaction : Faction
     SharedFactionConfigSetup.AddSharedFactionConfig(this);
     RegisterQuests();
     // [SL] (0.78.0, maintainer): no "Rebuilding of Ahn'Qiraj" -- the Gates of Ahn'Qiraj belong to Ahn'Qiraj from the
-    // start (closed, attackable; a bot opens them, AiGates.KeepBotGatesOpen). PlayerSetup sets the player first.
+    // start (closed, attackable; a bot opens them, AiBotGates since 0.91.0). PlayerSetup sets the player first.
     if (Player != null)
     {
       _gateAhnQiraj.SetOwner(Player);

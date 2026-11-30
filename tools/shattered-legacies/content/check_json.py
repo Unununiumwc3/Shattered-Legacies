@@ -80,41 +80,17 @@ for f in files:
                     missing += 1
                     bad += 1
                     print(f"{os.path.relpath(f, ROOT)}: {m['Id']} names the ability {t!r}, which does not exist")
-# 0.90.2: multi-level periodic AoE abilities must explicitly define positive interval fields on ranks above the stock
-# base level count (omitted fields on 1-level bases like ANfs/Abof evaluate to 0.00 in WC3 and can hard-freeze on cast).
-PERIODIC_GUARDS = {
-    "ANfs": (1, ("Hfs2", "Hfs4", "adur", "ahdu")),
-    "ACfs": (1, ("Hfs2", "Hfs4", "adur", "ahdu")),
-    "Abof": (1, ("Hfs2", "Hfs4", "adur", "ahdu")),
-    "AHfs": (3, ("Hfs2", "Hfs4", "adur", "ahdu")),
-    "ANst": (1, ("Nst1", "Nst5", "adur", "ahdu")),
-    "AEtq": (1, ("Etq2", "adur", "ahdu")),
-}
-periodic_bad = 0
-for f in files:
-    if os.path.basename(os.path.dirname(f)) != "AbilityData":
-        continue
-    d = json.load(open(f, encoding="utf-8-sig"))
-    old = d.get("OldId")
-    if old not in PERIODIC_GUARDS:
-        continue
-    stock_lv, req_fields = PERIODIC_GUARDS[old]
-    mods = d.get("Modifications", [])
-    alev = next((m["Value"] for m in mods if m["Id"] == "alev"), stock_lv)
-    if alev <= stock_lv:
-        continue
-    by_lvl = {}
-    for m in mods:
-        lv = m.get("Level", 0)
-        if lv >= 1:
-            by_lvl.setdefault(lv, {})[m["Id"]] = m.get("Value")
-    for lv in range(stock_lv + 1, alev + 1):
-        have = by_lvl.get(lv, {})
-        for fid in req_fields:
-            val = have.get(fid)
-            if val is None or (isinstance(val, (int, float)) and val <= 0):
-                periodic_bad += 1
-                bad += 1
-                print(f"{os.path.relpath(f, ROOT)}: OldId={old} L{lv} missing/non-positive {fid}={val!r}")
+# 0.90.2 / 0.91.0: a periodic spell whose interval falls back to 0 on a level the base does not have freezes the game
+# on the cast (AZwf). check_ability_levels.py finds these for every base from War3Api's stock data -- no hand list.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_ability_levels
+periodic = check_ability_levels.check(ROOT)
+if periodic is None:
+    print("ability levels: src/War3Api.Object/Generated is not in the checkout -- skipped")
+    periodic = []
+for line in periodic:
+    print(f"mapdata/WarcraftLegacies/AbilityData/{line}")
+periodic_bad = len(periodic)
+bad += periodic_bad
 print(f"json check: {len(files)} files, {bad} issues ({odd} unusual field types, {missing} unknown object ids, {periodic_bad} periodic-level gaps)")
 sys.exit(1 if bad else 0)

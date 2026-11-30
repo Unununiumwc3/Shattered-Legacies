@@ -22,7 +22,16 @@ Changes outside `Ai/` that the bot needs are marked `// [BOT]` (hook) or `// [WO
 `WORKAROUNDS.md` (incl. map data and runtime map changes; "blocks PR" yes/no). Other markers (`// [SL]`) belong to
 the fork. Find them with `grep -rn "\[BOT\]\|\[WORKAROUND\]" src`.
 
-## Current development build (0.89.0)
+## Current development build (0.91.0)
+
+0.91.0: bot gates by events (`AiBotGates`), recall 24 own + 24 allied, the fork's timers in the scheduler
+(`AiApi.Every`), one diagnostics class (`AiDiag`), logs in `CustomMapData\ShatteredLegacies`, old code deleted,
+the biggest classes split (Files below). No playtest yet.
+
+0.89.3 - 0.91.0 are a freeze hunt (single player at 10-20 min, multiplayer dropped at the start in 0.90.1): the
+diagnostics are in `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`, the open work in `TODO.md` "Freeze".
+
+## Development build 0.89.0
 
 What changed since 0.71 (details: `CHANGELOG.md`):
 - 0.72 - 0.74: the WL 5.0.4 hero kits; skills learned round robin; free instant revive; Dalaran Way Gates; heroes
@@ -103,20 +112,30 @@ mode). Upstream WL for comparison: `https://github.com/AzerothWarsLR/WarcraftLeg
 
 | File | Class(es) | Contents |
 |---|---|---|
-| `AiSystem.cs` | SimpleBot, QuestAutoComplete, Geography, AiState, AiSetup | core loop (combat round-robin 0.5 s, production tick 1 s -- one bot per tick, defense, heroes, graph targeting, logging), quest automation, landmass grid, shared runtime collections, setup + version |
+| `AiSystem.cs` | SimpleBot | core state and loop wiring: bots, clock, logging (`Log` / `LogPin`), switches (`-botbreak` / `-prod` / `-atk`), defense, heroes, graph targeting (0.91.0: 476 lines; the rest moved to the files below) |
+| `AiCombat.cs` | AiCombat | 0.91.0 (from SimpleBot): combat round robin (0.5 s, one bot per tick), attack / defence decisions |
+| `AiProduction.cs` | AiProduction | 0.91.0 (from SimpleBot): production tick (1 s, one bot per tick), training, hero revive |
+| `AiWaveTasks.cs` | AiWaveTasks | 0.91.0 (from SimpleBot): the 15-s wave cycle's subtasks and hero visits in the scheduler |
+| `AiQuestAutoComplete.cs` | QuestAutoComplete | 0.91.0 (from AiSystem.cs): quest automation (timed / early quests) |
+| `AiGeography.cs` | Geography | 0.91.0 (from AiSystem.cs): landmass grid |
+| `AiState.cs` | AiState, BotDiag | 0.91.0 (from AiSystem.cs): shared runtime collections, per-bot diagnostics |
+| `AiSetup.cs` | AiSetup | 0.91.0 (from AiSystem.cs): setup + version (`AiSetup.Build`) |
 | `AiTech.cs` | AiTech | tech pools, building credits, free/event/quest upgrades, CP-capture counter |
 | `AiMissions.cs` | AiMissions | Ragnaros, kill targets, area clears, one-shots, CP grants, Kul Tiras repair, palace handover, banned forms (former worker-consuming starter kit removed) |
 | `AiBuilder.cs` | AiBuilder, AiBuildState, AiBuildProject, AiBuildBase | worker training, native construction event lifecycle, missing-production recovery, forward base limits |
 | `AiBuildSites.cs` | AiBuildSites | original HQ / owned-or-allied CP fallback, walking graph checks, construction site and front selection |
 | `AiLegion.cs` | AiLegion | Legion summon/betrayal, Argus start base, node events (Sunwell), demon portal fix, all AI portals |
-| `AiWaveRunner.cs` | AiWaveRunner | invasion-wave runner; no waves configured since 0.37.1 (`AiWaves.All` empty) |
-| `AiGates.cs` | AiGates | gate removal (+ new gates on entering the map), named graph gates (greymane, tomb, thandol, oldgods), Old Gods rift, Emerald Portals, graph merge |
+| `AiGates.cs` | AiGates | named graph gates (greymane, tomb, thandol, oldgods), Old Gods rift, Emerald Portals (0.91.0: gate removal, sweeps, graph merge deleted) |
+| `AiBotGates.cs` | AiBotGates | 0.91.0: every WL gate a bot owns stands open (events: enters the map, changes owner, closed by a morph, upgrade; 60-s sweep, 15-s retry); players' gates untouched |
+| `AiRecall.cs` | AiRecall, AiRecallCall | 0.79 emergency HQ teleport; 0.91.0: at most 24 own units + 24 allied (allied count separate, idle allies only), heroes first, set down on walkable cells of the HQ's cliff level |
 | `AiAutopilot.cs` | AiAutopilot | `-autopilot` |
 | `AiGoldVote.cs` | AiGoldVote | bot strength vote at 49 s (the old game-mode vote slot) (sets `SimpleBot.BotGoldBonus`) |
 | `AiHeroVisits.cs` | AiHeroVisits | quests that need a hero at a place (Yogg-Saron, Tomb, Soul Gem, ...); config `AiConfig.HeroVisits` |
 | `AiChoices.cs` | AiChoices | bot picks in WL's click menus (orc faction random, Scourge always invades); hook `MacroTools/UserInterface/BotChoicePolicy.cs` |
 | `AiData.g.cs` | AiData | GENERATED (tools/shattered-legacies/ai/gen_ai_data.py): train lists, altar heroes, requirements, hero skill order of WL's factions -- re-run after WL updates |
 | `AiRoutes.cs` | AiRoutes | route planner (0.42): live edge state (rocks every 15 s, waygates every 30 s, enemy structures / creeps per node area), territory Dijkstra -> target, route from the group's area, commit + 30-s re-plan; movement chains (0.44, backward route trees, 4 kept); leftover / creep targets (0.44.1/0.44.3); gather points (0.45) |
+| `AiRouteLive.cs` | AiRouteLive | 0.91.0 (from AiRoutes): live edge checks -- rocks, enemy structures, creeps, waygates |
+| `AiRouteChains.cs` | AiRouteChains | 0.91.0 (from AiRoutes): movement chains, backward route trees, `Reachable` |
 | `AiDefense.cs` | AiDefense | 0.43.2: which CP the army defends -- same landmass, within 9000, min 30 s, 45-s cooldown |
 | `AiIncome.cs` | AiIncome | 0.44.2: pays computer slots the CP income WL pays only to human slots (`PlayerData.TotalIncome`, per second) |
 | `AiPortals.cs` | AiPortals | 0.46: pseudo-portals (tickets, enter-region trigger per waygate, teleport + rest of the chain), Dark Portal edge, WL waygate dump |
@@ -129,8 +148,8 @@ mode). Upstream WL for comparison: `https://github.com/AzerothWarsLR/WarcraftLeg
 | `AiTheatres.cs` | AiTheatres | 0.47: theatres per bot (walking components), state slots, restrictions, dump |
 | `AiRoutes.g.cs` | AiRouteData | GENERATED (`tools/shattered-legacies/ai/gen_routes.py`, map data only): nodes (CPs + area nodes), walking edges, rock groups. Report: `ROUTES.md` |
 | `AiArmy.cs` | AiArmy | 0.41: army orders -- attack group sized from the target, rest at the staging CP, orders only for idle units away from their point (`-orders smart`) |
-| `AiScheduler.cs` | AiScheduler, AiTask | 0.40: the one timer for all periodic bot work (0.25-s slots, period + fixed phase per task), load counters and budget |
-| `AiApi.cs` | AiApi | **the bot's public surface** for code outside `Ai/` (players, logging, `Safe`, build spots, data hooks `RegisterHeroes` / `AddProductionData`) |
+| `AiScheduler.cs` | AiScheduler, AiTask | 0.40: the one timer for all periodic bot work (0.25-s slots, period + fixed phase per task), load counters and budget; 0.91.0: also the fork's repeating work (`AiApi.Every`), `-botbreak` pauses every task but those (`AiTask.Always`) |
+| `AiApi.cs` | AiApi, AiRepeat | **the bot's public surface** for code outside `Ai/` (players, logging, `Safe`, build spots, data hooks `RegisterHeroes` / `AddProductionData`; 0.91.0: `Every` for the fork's repeating work, `SetLogFolder`) |
 | `AiHeroSkills.cs` | AiHeroSkills | bot heroes learn skills (level-up event + wave tick) |
 | `AiSpells.cs` | AiSpellBook, AiSpellFight, AiSpells | 0.70: bots cast WL's Channel spells in big fights (spell table + fork rows, big-fight gate with a per-cell unit cache, casting, channel protection / re-chain for AiArmy, `-spells`, dump SPELLS) |
 | `AiAutocast.cs` | AiAutocast | 0.71: autocast on for every autocast ability of bot / autopilot units (once per unit and ability; heroes once learned), dump SPELLS "autocast" |
@@ -140,9 +159,11 @@ mode). Upstream WL for comparison: `https://github.com/AzerothWarsLR/WarcraftLeg
 | `AiSpells.g.cs` | AiSpellData | GENERATED (`tools/shattered-legacies/ai/gen_spells.py` from map data + `spell_rules.txt`): one row per cast Channel spell, carrier unit types |
 | `AiStats.cs` | AiStats | what bots train (train-finish event) -> dump section TRAINED (0.38) |
 | `AiHeroCare.cs` | AiHeroCare, AiStandings | stranded bot heroes (walk back / to the altar); team CP standings (dump TEAMS, 80/90 pins) |
-| `AiConfig.cs` | AiConfig, AiGraph, AiWorld, ... | data: CP graph edges, portals, quest rules, kill targets, coordinates |
+| `AiConfig.cs` | AiConfig, AiGraph, AiWorld, ... | data: portals, quest rules, kill targets, coordinates (0.91.0: the old CP graph edges / waves / doctrine / goals deleted) |
 | `AiUpgrades.cs` | AiUpgrades | data: tech pools per faction, building upgrades, event researches |
-| `AiDebug.cs` | AiDebug | chat commands, `-dump` writer, readouts, **the command switch `Access`** |
+| `AiDebug.cs` | AiDebug | chat commands, readouts, **the command switch `Access`** |
+| `AiDump.cs` | AiDump | 0.91.0 (from AiDebug): the `-dump` / `-autodump` file, every section |
+| `AiDiag.cs` | AiDiag | 0.91.0: all freeze / error diagnostics in one class (`Safe`, ERRORS, heartbeat, checkpoints, `-trace`, cast ring, log folder `CustomMapData\ShatteredLegacies`); replaces AiFreezeWatch, AiNativeTrace |
 | `tools/shattered-legacies/ai/check_refs.py` | | cross-class refs + CSharp.lua limits (run before every build) |
 | `CONCEPTS.md` | | designs: movement steps, theatres, pseudo-portals / ferries, unit budget, load measuring; gold, production places, quest requirements |
 | `WORKAROUNDS.md` | | everything the bot needs outside `Ai/` (hooks, workarounds, runtime map changes, version-bound data) |
@@ -175,8 +196,11 @@ mode). Upstream WL for comparison: `https://github.com/AzerothWarsLR/WarcraftLeg
 4. Never `string.Replace` with user/game text that may contain `%` (Lua pattern). WL's `Loc.Format` is fixed.
 5. Avoid `GetHandleId` (key dictionaries by unit/player objects instead).
 6. Every periodic task is registered in `AiScheduler` (0.40; no new periodic timers) and runs through
-   `SimpleBot.Safe(name, task)`; errors go to the pinned log once
-   (`TICK ERROR in ...`), never abort the tick. Commands and dump sections are isolated the same way.
+   `AiDiag.Safe(name, task)`; errors go to the pinned log and the dump section ERRORS once
+   (`TICK ERROR in ...`), never abort the tick. Commands and dump sections are isolated the same way. 0.91.0: the
+   fork's repeating work too -- `AiApi.Every(name, seconds, run)` instead of `CreateTimer` + `TimerStart(..., true,
+   ...)`; it returns an `AiRepeat` (`Stop()` ends it). Exceptions only with a reason in a comment (Exodar's 0.1-s
+   ship movement). One-shot timers (`TimerStart(..., false, ...)`) stay as they are.
 7. `partial` classes do NOT help with the limits (still one Lua function). Split into separate classes.
 8. Class names must be unique in the namespace -- `dotnet build` of the CLI does not compile the AI code, only the
    map build does ("namespace already contains a definition for ..."). `check_refs.py` reports DUPLICATE CLASS.
@@ -342,10 +366,24 @@ What cost the most games to find out. Details and numbers: `README.md` "Already 
 ## WL facts that bit us
 
 Engine / API
+- **A periodic spell with a 0 interval hangs the game for good** (0.90.2: Deathwing's Searing Breath AZwf, base Abof,
+  levels 2-3 without Hfs2 / Hfs4 -> 0.00 s). No Lua error, no log line, the picture stops. An ability with more levels
+  than its base takes the stock column for the missing fields, and that column is 0 for a 1-level base (no column at
+  all above level 4). `tools/shattered-legacies/content/check_ability_levels.py` (run by `check_json.py`) checks every
+  ability against War3Api's stock data -- run it after every ability data change.
+- **A freeze leaves only what was written before it.** The heartbeat (every 5 s since 0.91.0; written to `CustomMapData\ShatteredLegacies` since 0.91.0) and the checkpoints are
+  the whole record; event-trigger callbacks (`TriggerAddAction`) are not in the task ring unless they go through
+  `AiApi.Safe`. A ring that ends with matched begin / end pairs says: not inside a periodic task that ran before the
+  last heartbeat -- nothing more.
 - `ControlPointManager.Instance.GetFromUnitType()` **throws** for non-CP ids -> always `SimpleBot.SafeCp()`.
 - Player slots 24+ (neutrals) also report `PLAYER_SLOT_STATE_PLAYING`; only 0-23 are real players.
 - `LegendaryHero.PermaDies` is set-only; detect death via `LegendaryHero.Died` or ability `LEgo`.
 - Gates are lowercase-h custom units; gate destructables use big-endian FourCC.
+- **A WL gate is ONE morph switch** (Robo-Goblin based, A0NZ / A0O0 on both forms): the same button opens and
+  closes, there is no "open" or "close" event of its own. The state is the unit type -- closed = the normal form
+  (h00K ...), open = the morphed form (h00L ...); `AiGraph.ClosedGateTypes` lists the closed ones. Open with order
+  "robogoblin", close with "unrobogoblin"; a closed-again gate shows up as SPELL_FINISH of the morph on a closed type.
+  0.91.0 `AiBotGates` keeps bots' gates open from these events (a player who takes the gate keeps the switch).
 - WL removes Neutral-Passive units from whole areas at runtime -> AI-created portals are owned by Neutral Extra (26).
 - Some heroes can't walk (Old Gods' god heroes): anything sending "the best hero" must filter `GetUnitMoveSpeed > 1`.
 - Choice names (`IChoice.Name`) and other `Loc.Get` text are localized PER CLIENT -- never base a synced decision on

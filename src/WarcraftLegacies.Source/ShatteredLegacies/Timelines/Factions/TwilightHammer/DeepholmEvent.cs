@@ -53,19 +53,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       WatchDeepholmCp();
 
       // Phase 1: flicker staggered Purge animations at the arch until Turn 15, then open Deepholm
-      var flicker = CreateTimer();
       var step = 0;
-      TimerStart(flicker, 1.2f, true, () => AiApi.Safe("deepholm rift", () =>
+      AiRepeat flicker = null;
+      flicker = AiApi.Every("deepholm rift", 1.2f, () =>
       {
         if (_riftOpen)
         {
-          DestroyTimer(flicker);
+          flicker.Stop();
           return;
         }
 
         if (GameTimeManager.Turn >= OpenTurn)
         {
-          DestroyTimer(flicker);
+          flicker.Stop();
           OpenRift();
           return;
         }
@@ -74,7 +74,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         var ox = (step % 3 - 1) * 45f;
         var oy = ((step / 3) % 2 == 0 ? 30f : -30f);
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\Purge\\PurgeBuffTarget.mdl", ArchX + ox, ArchY + oy));
-      }));
+      });
     }
 
     private static void PrepareChamber()
@@ -118,12 +118,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
     private static void WatchDeepholmCp()
     {
-      var t = CreateTimer();
-      TimerStart(t, 3f, true, () => AiApi.Safe("deepholm cp watch", () =>
+      AiRepeat t = null;
+      t = AiApi.Every("deepholm cp watch", 3f, () =>
       {
         if (_buildingsClaimed || _awakened)
         {
-          DestroyTimer(t);
+          t.Stop();
           return;
         }
 
@@ -131,7 +131,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         if (cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) == _twilight)
         {
           _buildingsClaimed = true;
-          DestroyTimer(t);
+          t.Stop();
           for (var i = 0; i < _chamberProducers.Count; i++)
           {
             var b = _chamberProducers[i];
@@ -146,7 +146,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
           DisplayTimedTextToPlayer(_twilight, 0, 0, 15f,
             "|cffff6600Deepholm Core secured!|r Rally Twilight combat troops into the glowing ritual circle before Deathwing to reforge the Destroyer.");
         }
-      }));
+      });
     }
 
     private static void OpenRift()
@@ -168,12 +168,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       AiApi.LogPin("Deepholm rift opened on Turn " + I2S(GameTimeManager.Turn));
 
       // Start the 1s sacrifice ritual tick
-      var rit = CreateTimer();
-      TimerStart(rit, 1f, true, () => AiApi.Safe("deepholm ritual", () =>
+      AiRepeat rit = null;
+      rit = AiApi.Every("deepholm ritual", 1f, () =>
       {
         if (_awakened || _dormant == null || GetUnitTypeId(_dormant) == 0)
         {
-          DestroyTimer(rit);
+          rit.Stop();
           return;
         }
 
@@ -184,7 +184,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         }
 
         TrySacrifice();
-      }));
+      });
     }
 
     private static void TrySacrifice()

@@ -10,6 +10,19 @@ into the upstream PR: `Ai/` + `[BOT]` hooks) is in `../Ai/TODO.md`. Fork code us
 
 Design: `Timelines/SCENARIO_CONCEPTS.md` (what) and `Timelines/TIMELINES.md` (how, incl. the faction template).
 
+## 0.91.0 playtest (freeze hunt; bot side: `../Ai/TODO.md` "Freeze")
+
+Logs: `Documents\Warcraft III\CustomMapData\ShatteredLegacies\` (new folder since 0.91.0).
+- `[you]` Gates: every gate a bot owns stands open -- from the start, after a capture, and gates that spawn later in
+  the game; a gate a player owns is his to switch (he can still use a bot ally's open gate). Armies (yours and the
+  bots') pass Stormwind's / Quel'thalas' / Lordaeron's gates; nobody gets stuck in a gate that closes.
+- `[you]` Fork content on the scheduler (0.91.0: 46 repeating timers -> `AiApi.Every`): Kezan oil / trade / slave camps
+  / bombers, Quilboar plague, Deepholm, Maw of Madness, Acherus flight, Centaur wind rush / blood feast, Ashtongue,
+  Garithos, Amnennar, Hourglass and the objectives behave as in 0.90.2 (same periods, rounded to 0.25 s).
+- `[you]` Nafien's Bear's Charge no longer ends on a cliff the bear cannot leave.
+- `[you]` One multiplayer game with two clients up to minute 2 (the 0.90.1 start drop) -- 0.91.0 changes code that
+  runs in the first minute (the fork's timers, the log folder, the gates).
+
 ## Open design items
 
 - `[you]` **Ethereal path quests (§4.3)**: Choose the two competing quest objectives for the Ethereals (Fel Horde's fallback).

@@ -31,8 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     internal static void Setup()
     {
-      var t = CreateTimer();
-      TimerStart(t, 2f, true, () => AiApi.Safe("theramore", Check));
+      AiApi.Every("theramore", 2f, Check);
     }
 
     private static void Check()

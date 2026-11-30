@@ -38,8 +38,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
       _homeX = GetUnitX(hold);
       _homeY = GetUnitY(hold);
 
-      var t = CreateTimer();
-      TimerStart(t, 5f, true, () => AiApi.Safe("acherus rises", () =>
+      AiApi.Every("acherus rises", 5f, () =>
       {
         if (_flyer != null || GetUnitTypeId(hold) == 0)
         {
@@ -58,7 +57,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
         {
           AiApi.FreeOrder(p, hold, Objects088.EbonHoldRises);
         }
-      }));
+      });
 
       // Visual channeling cultists during the 1-minute research
       var startTrig = CreateTrigger();
@@ -248,8 +247,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
     // Simple periodic bot relocation to a friendly CP near the active front (or safe friendly CP)
     private static void StartBotRelocation(player p)
     {
-      var t = CreateTimer();
-      TimerStart(t, 35f, true, () => AiApi.Safe("acherus bot move", () =>
+      AiApi.Every("acherus bot move", 35f, () =>
       {
         if (!AiApi.IsBot(p) || _flyer == null || _burning || GetUnitTypeId(_flyer) == 0)
         {
@@ -312,7 +310,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
         {
           SetRooted(_flyer, true);
         }
-      }));
+      });
     }
 
     // 0 life: it burns, hangs still and invulnerable, mends to full in 60 s (handles both flying and landed forms)
@@ -340,8 +338,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
         var fire = AddSpecialEffectTarget("Environment\\LargeBuildingFire\\LargeBuildingFire1.mdl", flyer, "origin");
         var step = GetUnitState(flyer, UNIT_STATE_MAX_LIFE) / Mend;
         var ticks = 0;
-        var t = CreateTimer();
-        TimerStart(t, 1f, true, () =>
+        AiRepeat t = null;
+        t = AiApi.Every("acherus mends", 1f, () =>
         {
           ticks++;
           SetUnitState(flyer, UNIT_STATE_LIFE, GetUnitState(flyer, UNIT_STATE_LIFE) + step);
@@ -350,7 +348,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
             return;
           }
 
-          DestroyTimer(t);
+          t.Stop();
           DestroyEffect(fire);
           PauseUnit(flyer, false);
           SetUnitInvulnerable(flyer, false);
@@ -440,8 +438,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
     internal ObjectiveEbonHoldLevel()
     {
       SetDescription("All four Deathlords reach level 10 together (0/4)");
-      var t = CreateTimer();
-      TimerStart(t, 5f, true, () => AiApi.Safe("ebon hold quest lvl", () =>
+      AiApi.Every("ebon hold quest lvl", 5f, () =>
       {
         if (Progress == QuestProgress.Complete)
         {
@@ -463,7 +460,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
             SetDescription("All four Deathlords reach level 10 together (" + I2S(count) + "/4)");
           }
         }
-      }));
+      });
     }
   }
 
@@ -472,8 +469,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
     internal ObjectiveEbonHoldRisen()
     {
       SetDescription("Research The Ebon Hold Rises at Acherus");
-      var t = CreateTimer();
-      TimerStart(t, 3f, true, () => AiApi.Safe("ebon hold quest rise", () =>
+      AiApi.Every("ebon hold quest rise", 3f, () =>
       {
         if (Progress == QuestProgress.Complete)
         {
@@ -484,7 +480,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
         {
           Progress = QuestProgress.Complete;
         }
-      }));
+      });
     }
   }
 }

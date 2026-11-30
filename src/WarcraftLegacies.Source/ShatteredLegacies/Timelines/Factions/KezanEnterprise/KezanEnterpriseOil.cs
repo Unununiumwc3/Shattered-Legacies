@@ -38,10 +38,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       }
 
       Owner = p;
-      var tick = CreateTimer();
-      TimerStart(tick, 10f, true, () => AiApi.Safe("kezan oil", Update));
-      var refine = CreateTimer();
-      TimerStart(refine, 5f, true, () => AiApi.Safe("kezan refine", AutoRefine));
+      AiApi.Every("kezan oil", 10f, Update);
+      AiApi.Every("kezan refine", 5f, AutoRefine);
       var trained = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(trained, p, EVENT_PLAYER_UNIT_TRAIN_FINISH, null);
       TriggerAddAction(trained, () => AiApi.Safe("kezan oil rig", OnTrained));

@@ -49,7 +49,7 @@ namespace WarcraftLegacies.Source.Ai
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (found == null && GetOwningPlayer(u) == p && (IsUnitType(u, UNIT_TYPE_TOWNHALL) || SimpleBot.ListHas(hallTypes, GetUnitTypeId(u)))
+        if (found == null && GetOwningPlayer(u) == p && (IsUnitType(u, UNIT_TYPE_TOWNHALL) || AiProduction.ListHas(hallTypes, GetUnitTypeId(u)))
             && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
         {
           found = u;
@@ -69,7 +69,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         GroupRemoveUnit(g, u);
         if (GetOwningPlayer(u) == p && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
-            && SimpleBot.ListHas(types, GetUnitTypeId(u)))
+            && AiProduction.ListHas(types, GetUnitTypeId(u)))
         {
           count++;
         }
@@ -119,7 +119,7 @@ namespace WarcraftLegacies.Source.Ai
         done[u] = true;
         for (var e = 0; e < AiRouteData.Edges; e++)
         {
-          if (!AiRoutes.WalkEdgeOpen(e))
+          if (!AiRouteLive.WalkEdgeOpen(e))
           {
             continue;
           }
@@ -190,8 +190,8 @@ namespace WarcraftLegacies.Source.Ai
     {
       x = GetUnitX(worker);
       y = GetUnitY(worker);
-      var comp = AiRoutes.CompAt(x, y);
-      var homeComp = AiRoutes.CompAt(hx, hy);
+      var comp = AiRouteLive.CompAt(x, y);
+      var homeComp = AiRouteLive.CompAt(hx, hy);
       var cps = ControlPointManager.Instance.GetAllControlPoints();
       if (comp == homeComp && AnyHallNear(p, hallTypes, hx, hy, 1900f) != null && Safe(p, hx, hy))
       {
@@ -236,7 +236,7 @@ namespace WarcraftLegacies.Source.Ai
           {
             match = match || ids[h] == capital.UnitType;
           }
-          if (match && comp >= 0 && AiRoutes.CompAt(GetUnitX(home), GetUnitY(home)) == comp && Safe(p, GetUnitX(home), GetUnitY(home)))
+          if (match && comp >= 0 && AiRouteLive.CompAt(GetUnitX(home), GetUnitY(home)) == comp && Safe(p, GetUnitX(home), GetUnitY(home)))
           {
             x = GetUnitX(home);
             y = GetUnitY(home);
@@ -250,7 +250,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < cps.Count; i++)
       {
         var u = cps[i].Unit;
-        if (!FriendlyCp(u, p) || AiRoutes.CompAt(GetUnitX(u), GetUnitY(u)) != comp)
+        if (!FriendlyCp(u, p) || AiRouteLive.CompAt(GetUnitX(u), GetUnitY(u)) != comp)
         {
           continue;
         }
@@ -291,7 +291,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         for (var e = 0; e < AiRouteData.Edges; e++)
         {
-          if (!AiRoutes.WalkEdgeOpen(e))
+          if (!AiRouteLive.WalkEdgeOpen(e))
           {
             continue;
           }
@@ -317,7 +317,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       x = 0f;
       y = 0f;
-      if (!AiRoutes.StagePoint(p, GetPlayerId(p), out var sx, out var sy))
+      if (!AiRouteChains.StagePoint(p, GetPlayerId(p), out var sx, out var sy))
       {
         return false;
       }
@@ -343,7 +343,7 @@ namespace WarcraftLegacies.Source.Ai
         var nearestWorker = -1f;
         for (var w = 0; w < workers.Count; w++)
         {
-          if (AiRoutes.CompAt(GetUnitX(workers[w]), GetUnitY(workers[w])) != AiRoutes.CompOfNode(n))
+          if (AiRouteLive.CompAt(GetUnitX(workers[w]), GetUnitY(workers[w])) != AiRouteLive.CompOfNode(n))
           {
             continue;
           }
@@ -403,7 +403,7 @@ namespace WarcraftLegacies.Source.Ai
 
     private static void CollectSites(player p, AiBuildState state, AiBuildCandidates sites, bool standard)
     {
-      if (!AiRoutes.StagePoint(p, GetPlayerId(p), out var rallyX, out var rallyY))
+      if (!AiRouteChains.StagePoint(p, GetPlayerId(p), out var rallyX, out var rallyY))
       {
         rallyX = sites.AnchorX;
         rallyY = sites.AnchorY;
@@ -428,7 +428,7 @@ namespace WarcraftLegacies.Source.Ai
           var y = sites.AnchorY + radius * Sin(angle);
           if ((SimpleBot.Clock < state.BadUntil && Dist2(x, y, state.BadX, state.BadY) < 192f * 192f)
               || !(sites.Shore ? ShoreOpen(x, y, sites.Component) : FootprintOpen(x, y, standard, sites.HalfWidth)
-                  && AiRoutes.CompAt(x, y) == sites.Component && ExitOpen(x, y, rallyX, rallyY, sites.HalfWidth))
+                  && AiRouteLive.CompAt(x, y) == sites.Component && ExitOpen(x, y, rallyX, rallyY, sites.HalfWidth))
               || !StructureClear(x, y, sites.HalfWidth) || !Safe(p, x, y))
           {
             continue;
@@ -461,7 +461,7 @@ namespace WarcraftLegacies.Source.Ai
         var angle = i * 0.785398f;
         var px = x + 160f * Cos(angle);
         var py = y + 160f * Sin(angle);
-        land = land || (!IsTerrainPathable(px, py, PATHING_TYPE_WALKABILITY) && AiRoutes.CompAt(px, py) == component);
+        land = land || (!IsTerrainPathable(px, py, PATHING_TYPE_WALKABILITY) && AiRouteLive.CompAt(px, py) == component);
         water = water || !IsTerrainPathable(px, py, PATHING_TYPE_FLOATABILITY);
       }
       return land && water;

@@ -209,7 +209,7 @@ namespace WarcraftLegacies.Source.Ai
       Teleports++;
       _depth++;
       AiTrack.Ordered(u, dx, dy, AiTrack.KPortal); // 0.48.3: measurement (rest of the chain after the teleport)
-      if (!AiRoutes.Chain(GetOwningPlayer(u), u, dx, dy))
+      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, dx, dy))
       {
         AiScheduler.CountOrder(u, dx, dy);
         IssuePointOrderById(u, OrderAttack, dx, dy);
@@ -282,12 +282,12 @@ namespace WarcraftLegacies.Source.Ai
       {
         _tombMarker = Marker(_tombMarker, TombX, TombY);
         _argusMarker = Marker(_argusMarker, ArgusX, ArgusY);
-        if (AiRoutes.AddPortalEdge(_tombMarker, ArgusLandX, ArgusLandY))
+        if (AiRouteLive.AddPortalEdge(_tombMarker, ArgusLandX, ArgusLandY))
         {
           BotPortals = BotPortals + " tomb->Argus";
         }
 
-        if (AiRoutes.AddPortalEdge(_argusMarker, TombLandX, TombLandY))
+        if (AiRouteLive.AddPortalEdge(_argusMarker, TombLandX, TombLandY))
         {
           BotPortals = BotPortals + " Argus->tomb";
         }
@@ -297,12 +297,12 @@ namespace WarcraftLegacies.Source.Ai
       {
         _riftMaw = Marker(_riftMaw, AiConfig.RiftMawX, AiConfig.RiftMawY);
         _riftHigh = Marker(_riftHigh, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY);
-        if (AiRoutes.AddPortalEdge(_riftMaw, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY))
+        if (AiRouteLive.AddPortalEdge(_riftMaw, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY))
         {
           BotPortals = BotPortals + " rift->Highlands";
         }
 
-        if (AiRoutes.AddPortalEdge(_riftHigh, AiConfig.RiftMawX, AiConfig.RiftMawY))
+        if (AiRouteLive.AddPortalEdge(_riftHigh, AiConfig.RiftMawX, AiConfig.RiftMawY))
         {
           BotPortals = BotPortals + " rift->Maw";
         }
@@ -366,12 +366,12 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var n = 0;
-      if (AiRoutes.AddPortalEdge(_dmA, GetUnitX(b), GetUnitY(b) - 192f))
+      if (AiRouteLive.AddPortalEdge(_dmA, GetUnitX(b), GetUnitY(b) - 192f))
       {
         n++;
       }
 
-      if (AiRoutes.AddPortalEdge(_dmB, GetUnitX(a), GetUnitY(a) - 192f))
+      if (AiRouteLive.AddPortalEdge(_dmB, GetUnitX(a), GetUnitY(a) - 192f))
       {
         n++;
       }
@@ -428,14 +428,14 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      if (AiRoutes.IsPortalEdgeGate(_dpEk) || AiRoutes.IsPortalEdgeGate(_dpOut))
+      if (AiRouteLive.IsPortalEdgeGate(_dpEk) || AiRouteLive.IsPortalEdgeGate(_dpOut))
       {
         DarkPortalState = "open (live waygate edges)";
         return;
       }
 
-      var a = AiRoutes.AddPortalEdge(_dpEk, DpToOutX, DpToOutY);
-      var b = AiRoutes.AddPortalEdge(_dpOut, DpToEkX, DpToEkY);
+      var a = AiRouteLive.AddPortalEdge(_dpEk, DpToOutX, DpToOutY);
+      var b = AiRouteLive.AddPortalEdge(_dpOut, DpToEkX, DpToEkY);
       DarkPortalState = "open (added by the bot: " + (a ? "EK->Outland " : "") + (b ? "Outland->EK" : "") + ")";
     }
 
@@ -517,7 +517,7 @@ namespace WarcraftLegacies.Source.Ai
         var dx = GetUnitX(u) - 22939f;
         var dy = GetUnitY(u) - (-29345f);
         var north = dx * dx + dy * dy < 300f * 300f;
-        if (AiRoutes.AddPortalEdge(u, north ? 3587f : 11000f, north ? 20680f : 6424f))
+        if (AiRouteLive.AddPortalEdge(u, north ? 3587f : 11000f, north ? 20680f : 6424f))
         {
           n++;
         }
@@ -554,7 +554,7 @@ namespace WarcraftLegacies.Source.Ai
       // 0.48.2: own line -- the dump cuts long lines (these parts were lost in 0.48.1)
       o.Add("portal states: Dark Portal " + DarkPortalState + "; bot portals:" + BotPortals + "; Legion teleporters "
             + LegionTeleporterState + "; Dalaran Way Gates " + DalaranGates);
-      o.Add(AiGates.GateLine());
+      o.Add(AiBotGates.Line());
 
       // WL's own waygates (not the AI pairs of Neutral Extra): where, owner, active, hidden, destination
       var g = CreateGroup();
@@ -578,7 +578,7 @@ namespace WarcraftLegacies.Source.Ai
           o.Add("  WL waygate " + GetUnitName(u) + " @" + I2S(R2I(GetUnitX(u))) + "," + I2S(R2I(GetUnitY(u)))
                 + " P" + I2S(pl) + " active=" + (WaygateIsActive(u) ? "1" : "0") + " hidden="
                 + (IsUnitHidden(u) ? "1" : "0") + " -> " + I2S(R2I(WaygateGetDestinationX(u))) + ","
-                + I2S(R2I(WaygateGetDestinationY(u))) + (AiRoutes.IsPortalEdgeGate(u) ? " edge" : " no-edge"));
+                + I2S(R2I(WaygateGetDestinationY(u))) + (AiRouteLive.IsPortalEdgeGate(u) ? " edge" : " no-edge"));
         }
       }
 

@@ -4,6 +4,40 @@ One version number for the whole map (`README.md`, "Map name and versions"). Bot
 `../Ai/CHANGELOG.md`; up to 0.51.1 that file held the fork's changes too (fallbacks 0.39.1-0.39.10, Kezan Enterprise
 0.39.5-0.39.8, map name 0.39.9, the extra CPs 0.39.4-0.46.2).
 
+## 0.91.0 - Freeze hunt: gates, timers, log folder
+
+Bot changes: `../Ai/CHANGELOG.md` 0.91.0 (bot gates by events, recall 24 own + 24 allied, `-botbreak` pauses every bot
+task, `AiDiag`, old code deleted, big classes split). 0.90.3 was a draft and is part of this build. No playtest yet.
+- **Gates: WL's `Shared/UnitTraits/Gate.cs` again** (byte for byte upstream's). 0.90.1 had added `SetUnitPathing` on
+  every gate's creation, open and close -- an unmarked change to a WL file, without a changelog line. It switched the
+  building's pathing on and off under units that stand in the gate (sieges at gates: Stormwind, 0.90.2's freeze). The
+  open / closed gate types carry their own pathing. Bots' gates stand open by the bot (`Ai/AiBotGates.cs`); players
+  switch theirs.
+- **Repeating timers -> `AiApi.Every`**: 46 periodic timers of the fork's content (Kezan oil / trade / slave camps /
+  bombers / bot, Quilboar plague, Deepholm, Maw of Madness, Acherus flight, Centaur blood feast / wind rush,
+  Ashtongue income / purification, Garithos, Amnennar, Great Alliance taxation, Elite choices, Kalimdor crossing,
+  Nexus, Theramore, Deadmines arena, Furbolg claw, Harpy broodmother, scoreboard, Hourglass, conquest,
+  objectives, timeline system, Dark Iron / Ethereal fallbacks) run as scheduler tasks: same periods
+  (rounded to 0.25 s), each one isolated by `AiDiag.Safe` and named in the heartbeat. Exodar's 0.1-s ship movement
+  keeps its own timer (comment in `ExodarShip.cs`). New repeating work uses `AiApi.Every`.
+- **Logs in `CustomMapData\ShatteredLegacies\`** (`SlBotSetup`: `AiApi.SetLogFolder("ShatteredLegacies")`).
+- **Nafien's Bear's Charge** stops at a change of cliff level (a walkable spot on a hill left him stranded there).
+- **Map data check**: `tools/shattered-legacies/content/check_ability_levels.py` -- every ability against War3Api's
+  stock data: an interval that is 0 on some level, or a delay / frequency that falls back to 0 on a level the base
+  does not have. Run by `check_json.py` (replaces 0.90.2's hand list of six bases). On the map of 0.90.1 it finds
+  exactly AZwf (0.90.2's fix), on this one nothing.
+- Garithos' quests call `GarithosCampaign.EmpowerGarithos` / `ProclaimEmpire` qualified (`check_refs.py`, rule 11).
+
+## 0.90.2 / 0.90.1 (no entry at the time)
+
+- 0.90.1 ("Fallback reworks, elite choices, garithos path, lag fixes, minimap reload, terrain changes"): Garithos'
+  campaign, Great Alliance taxation, Amnennar's ascension, the Centaur's Blood Feast, the Deadmines arena, the Defias'
+  shared experience, Acherus' flight kit, the Ethereals, Nafien's spells, Deepholm and the Maw of Madness, Theramore /
+  Nexus / Exodar reworks, new terrain and pathing map. Multiplayer games dropped to the score screen a few seconds in.
+- 0.90.2 ("Rework" + "fix 2"): ability data of 16 periodic spells (AZwf's 0-s interval among them), the zero-CP defeat
+  rule removed (`Rules/EliminationRule`, `PlayerElimination`, `TimelineSystem.ForceFallback`), conquest registration
+  without "undefeatable", freeze counters. Multiplayer starts again.
+
 ## 0.89.4 - Turn errors
 
 - Exclude all neutral slots from control-level growth. Elite research now reads the faction’s registered choices in the published Lua callback.

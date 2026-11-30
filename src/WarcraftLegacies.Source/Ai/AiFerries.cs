@@ -173,7 +173,7 @@ namespace WarcraftLegacies.Source.Ai
             _pierNode[pier] = AiRoutes.NodeAt(PierX(pier), PierY(pier));
           }
 
-          AiRoutes.AddPortalEdgeCost(_pier[pier], PierX(other), PierY(other), extra);
+          AiRouteLive.AddPortalEdgeCost(_pier[pier], PierX(other), PierY(other), extra);
         }
       }
     }
@@ -464,7 +464,7 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         AiTrack.Ordered(u, v.DestX[i], v.DestY[i], AiTrack.KPortal);
-        if (!AiRoutes.Chain(GetOwningPlayer(u), u, v.DestX[i], v.DestY[i]))
+        if (!AiRouteChains.Chain(GetOwningPlayer(u), u, v.DestX[i], v.DestY[i]))
         {
           AiScheduler.CountOrder(u, v.DestX[i], v.DestY[i]);
           IssuePointOrder(u, "attack", v.DestX[i], v.DestY[i]);

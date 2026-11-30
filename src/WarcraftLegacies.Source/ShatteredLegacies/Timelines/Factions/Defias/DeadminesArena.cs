@@ -37,8 +37,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", ArenaX, ArenaY);
       SpawnChampion();
 
-      var t = CreateTimer();
-      TimerStart(t, 0.5f, true, () => AiApi.Safe("deadmines arena", Tick));
+      AiApi.Every("deadmines arena", 0.5f, Tick);
     }
 
     private static void SpawnChampion()

@@ -24,8 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     internal static void Setup()
     {
-      var t = CreateTimer();
-      TimerStart(t, 10f, true, () => AiApi.Safe("kalimdor crossing", Check));
+      AiApi.Every("kalimdor crossing", 10f, Check);
     }
 
     private static void Check()

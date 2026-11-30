@@ -1,6 +1,5 @@
 ﻿using MacroTools.TurnBasedHitPoints;
 using MacroTools.UnitTraits;
-using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.Shared.UnitTraits;
 
@@ -43,10 +42,7 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   public void OnSpellFinish()
   {
     var triggerUnit = @event.Unit;
-    var isOpen = triggerUnit.UnitType == _openedId;
-    AiApi.RecordGatePathToggle();
-    SetUnitPathing(triggerUnit, !isOpen);
-    if (isOpen)
+    if (triggerUnit.UnitType == _openedId)
     {
       triggerUnit.SetAnimation(_openAnimation);
     }
@@ -55,10 +51,7 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   /// <inheritdoc/>
   public void OnCreated(unit createdUnit)
   {
-    var isOpen = createdUnit.UnitType == _openedId;
-    AiApi.RecordGatePathToggle();
-    SetUnitPathing(createdUnit, !isOpen);
-    if (isOpen)
+    if (createdUnit.UnitType == _openedId)
     {
       createdUnit.SetAnimation(_openAnimation);
     }
@@ -74,8 +67,6 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   public void OnUpgrade()
   {
     var triggerUnit = @event.Unit;
-    AiApi.RecordGatePathToggle();
-    SetUnitPathing(triggerUnit, triggerUnit.UnitType != _openedId);
     TurnBasedHitpointsManager.UnRegister(triggerUnit);
     TurnBasedHitpointsManager.Register(triggerUnit, HitPointPercentagePerTurn);
   }

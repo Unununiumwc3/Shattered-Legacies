@@ -36,8 +36,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
       _p = p;
       _capsAtStart = AiApi.CpCaptures(p);
-      var t = CreateTimer();
-      TimerStart(t, Every, true, () => AiApi.Safe("kezan oil bot", Tick));
+      AiApi.Every("kezan oil bot", Every, Tick);
     }
 
     private static void Tick()

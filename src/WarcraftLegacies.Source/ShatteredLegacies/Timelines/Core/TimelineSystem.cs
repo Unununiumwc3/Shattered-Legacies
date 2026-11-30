@@ -43,8 +43,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }
 
       Hourglass.Setup();
-      var check = CreateTimer();
-      TimerStart(check, CheckEvery, true, () => AiApi.Safe("timelines", Check));
+      AiApi.Every("timelines", CheckEvery, Check);
     }
 
     private static void Attach(Faction faction)

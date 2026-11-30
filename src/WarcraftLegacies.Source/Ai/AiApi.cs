@@ -47,14 +47,23 @@ namespace WarcraftLegacies.Source.Ai
 
     // Runs a periodic task isolated: an error is written once to the pinned log ("TICK ERROR in <name>") and never
     // stops the caller. Also records the task for the freeze heartbeat.
-    public static void Safe(string name, System.Action task) => SimpleBot.Safe(name, task);
+    public static void Safe(string name, System.Action task) => AiDiag.Safe(name, task);
 
-    // 0.90.2: pre-op freeze checkpoint and diagnostic counters for non-Ai code (Gate, DeadminesArena, QuilboarPlague, TimelineSystem).
-    public static void Checkpoint(string tag) => AiDebug.FlushCheckpoint(tag);
-    public static void RecordGatePathToggle() => AiFreezeWatch.RecordGatePathToggle();
-    public static void RecordArenaPush() => AiFreezeWatch.RecordArenaPush();
-    public static void SetPlagueActive() => AiFreezeWatch.PlagueActive = true;
-    public static void SetLastTurningPoint(string text) => AiFreezeWatch.LastTurningPoint = text;
+    // 0.90.2: pre-op freeze checkpoint and diagnostic counters for non-Ai code (DeadminesArena, QuilboarPlague,
+    // TimelineSystem). 0.91.0: the gate counter is gone with the gate pathing toggles (WL's Gate.cs is upstream again).
+    public static void Checkpoint(string tag) => AiDiag.Checkpoint(tag);
+
+    // 0.91.0: repeating work of code outside Ai/ -- runs in the bot's scheduler (0.25-s slots; the period is rounded
+    // to whole slots) through Safe, so it is in the heartbeat's task ring and the dump's load table. Use it instead of
+    // a periodic WC3 timer. Stop() ends it (instead of DestroyTimer).
+    public static AiRepeat Every(string name, float seconds, System.Action run) =>
+      new AiRepeat(AiScheduler.Every(name, seconds, run));
+    public static void RecordArenaPush() => AiDiag.RecordArenaPush();
+    public static void SetPlagueActive() => AiDiag.PlagueActive = true;
+    public static void SetLastTurningPoint(string text) => AiDiag.LastTurningPoint = text;
+
+    // 0.91.0: the diagnostic files (dumps, heartbeat, checkpoint) go to CustomMapData\<folder>\ (WC3 creates it)
+    public static void SetLogFolder(string folder) => AiDiag.LogFolder = folder ?? "";
 
     // --- world -----------------------------------------------------------------------------------------------
 
@@ -186,6 +195,22 @@ namespace WarcraftLegacies.Source.Ai
       {
         into[kv.Key] = kv.Value;
       }
+    }
+  }
+
+  // 0.91.0: a running AiApi.Every task
+  public sealed class AiRepeat
+  {
+    private readonly AiTask _task;
+
+    internal AiRepeat(AiTask task)
+    {
+      _task = task;
+    }
+
+    public void Stop()
+    {
+      _task.Stopped = true;
     }
   }
 }

@@ -1,4 +1,4 @@
-# Freeze diagnostics (0.89.6)
+# Freeze diagnostics (0.89.6; reading a freeze: 0.91.0)
 
 Use `-autodump` in a single-human test game. Normal operation records paired
 callback entry/exit/error breadcrumbs and maximum nesting depth in memory.
@@ -33,6 +33,32 @@ The dump summary accepts checkpoint files alongside dumps and heartbeat files:
 ```sh
 python tools/shattered-legacies/ai/dump_summary.py WLAI_dump_35m00s.txt WLAI_heartbeat.txt WLAI_checkpoint.txt
 ```
+
+## Reading a freeze (0.91.0)
+
+Files: `Documents\Warcraft III\CustomMapData\ShatteredLegacies\` since 0.91.0 (before: `CustomMapData\`).
+
+What the files can and cannot say, with the 0.90.2 game as the example (froze in single player at ~21:30):
+
+- `WLAI_heartbeat.txt` is rewritten every 5 s (10 s before 0.91.0). Its `t=` is the last moment Lua still ran a
+  timer: the freeze is between `t` and `t + 5 s` of game time. 0.90.2: `t=21m29s`.
+- The `task` lines are the newest ~128 begin / end records. Every `begin` with its `end` = the freeze did not start
+  inside a periodic task that had begun before the heartbeat. It can still be in a task, an event callback
+  (`TriggerAddAction` outside `AiApi.Safe`), a one-shot timer, a native, or the engine itself.
+- `cast` lines: the last hero / periodic-AoE casts and where. 0.90.2: P1's heroes at Stormwind Keep (a siege by P6).
+- `WLAI_checkpoint.txt` is written only before selected operations (turn boundaries, recall arrival, turning points,
+  watched spells at level >= 2). Older than the heartbeat = none of those ran in the last seconds.
+- No `SYSTEM ERROR` line in the heartbeat = no Lua error was logged.
+- Dumps: LOAD "order latency ... stuck" (units that never moved after an order) and "recall", "gates" show the trend.
+- 0.91.0: heartbeat `tick-errors=` and the dump section ERRORS hold the first TICK ERROR of every task, also when the
+  pinned log is full. `botbreak=1` = the game ran without bot tasks (`-botbreak`). All repeating work of the fork is a
+  scheduler task since 0.91.0, so a fork task shows up in the `task` lines too; only event triggers and one-shot
+  timers outside `AiApi.Safe` stay invisible.
+
+What tells the kinds of freeze apart is outside the files: sound / music going on, one CPU core at 100 %, and whether
+the game comes back after a minute (see `src/WarcraftLegacies.Source/Ai/TODO.md`, "Freeze").
+
+Known engine freeze: a periodic spell with a 0 interval (`tools/shattered-legacies/content/check_ability_levels.py`).
 
 ## Refactor regression checks
 

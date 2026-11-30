@@ -144,8 +144,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       {
         UnitAddAbility(_statue, DarkIronForcesObjects.WillOfTheEmperor);
         SetUnitAbilityLevel(_statue, DarkIronForcesObjects.WillOfTheEmperor, 4);
-        var t = CreateTimer();
-        TimerStart(t, 2f, true, () => AiApi.Safe("statue of thaurissan", StatueOwner));
+        AiApi.Every("statue of thaurissan", 2f, StatueOwner);
       }
       for (var i = 0; i < 24; i++)
       {

@@ -25,7 +25,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       if (pid < 0 || pid >= 24)
       {
-        return SimpleBot.FindDefenseTarget(p, ax, ay);
+        return AiCombat.FindDefenseTarget(p, ax, ay);
       }
 
       var now = SimpleBot.Clock;
@@ -33,10 +33,10 @@ namespace WarcraftLegacies.Source.Ai
       if (cur != null)
       {
         var alive = GetUnitTypeId(cur) != 0 && GetUnitState(cur, UNIT_STATE_LIFE) > 0.405f && GetOwningPlayer(cur) == p;
-        var enemies = alive ? SimpleBot.CountEnemiesNear(p, GetUnitX(cur), GetUnitY(cur)) : 0;
+        var enemies = alive ? AiCombat.CountEnemiesNear(p, GetUnitX(cur), GetUnitY(cur)) : 0;
         if (alive && (now - _since[AiTheatres.S(pid)] < DefendMinHold || enemies > SimpleBot.DefendThreshold))
         {
-          SimpleBot.NoteDefCount(enemies); // 0.46: for the log (was "0 enemy units" while kept)
+          AiCombat.NoteDefCount(enemies); // 0.46: for the log (was "0 enemy units" while kept)
           Kept++;
           return cur;
         }
@@ -45,13 +45,13 @@ namespace WarcraftLegacies.Source.Ai
         _ended[AiTheatres.S(pid)] = now;
       }
 
-      var cand = SimpleBot.FindDefenseTarget(p, ax, ay);
+      var cand = AiCombat.FindDefenseTarget(p, ax, ay);
       if (cand == null)
       {
         return null;
       }
 
-      if (!AiTheatres.Allowed(AiRoutes.CompAt(GetUnitX(cand), GetUnitY(cand))))
+      if (!AiTheatres.Allowed(AiRouteLive.CompAt(GetUnitX(cand), GetUnitY(cand))))
       {
         Skipped++;
         return null; // 0.47: another theatre's land -- that theatre defends it

@@ -840,7 +840,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < cats.Length && i < AiConfig.FeathermoonSpotX.Length; i++)
       {
         var types = new List<int>();
-        SimpleBot.AddCategory(f, cats[i], types);
+        AiProduction.AddCategory(f, cats[i], types);
         var t = Cheapest(types);
         if (t != 0)
         {
@@ -901,7 +901,7 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         var types = new List<int>();
-        SimpleBot.AddCategory(f, UnitCategory.Barracks, types);
+        AiProduction.AddCategory(f, UnitCategory.Barracks, types);
         var t = Cheapest(types);
         if (t == 0)
         {

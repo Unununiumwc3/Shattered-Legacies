@@ -122,7 +122,7 @@ namespace WarcraftLegacies.Source.Ai
       _curPid = pid;
       Offset = 0;
       _restrictComp = -1;
-      if (!On || !AiRoutes.On || pid < 0 || pid >= 24)
+      if (!On || pid < 0 || pid >= 24)
       {
         for (var t = 1; t < MaxTheatres; t++)
         {
@@ -139,7 +139,7 @@ namespace WarcraftLegacies.Source.Ai
       var food = new Dictionary<int, int>();
       for (var i = 0; i < n; i++)
       {
-        comp[i] = AiRoutes.CompAt(GetUnitX(all[i]), GetUnitY(all[i]));
+        comp[i] = AiRouteLive.CompAt(GetUnitX(all[i]), GetUnitY(all[i]));
         if (comp[i] < 0)
         {
           continue;
@@ -201,8 +201,8 @@ namespace WarcraftLegacies.Source.Ai
 
         if (next >= 0)
         {
-          SimpleBot.Log("P" + I2S(pid) + ": main theatre done in " + AiRoutes.CompName(main) + " -- moves to "
-                        + AiRoutes.CompName(next));
+          SimpleBot.Log("P" + I2S(pid) + ": main theatre done in " + AiRouteLive.CompName(main) + " -- moves to "
+                        + AiRouteLive.CompName(next));
           _doneComp[pid] = main;
           _doneUntil[pid] = SimpleBot.Clock + DoneFor;
           main = next;
@@ -286,7 +286,7 @@ namespace WarcraftLegacies.Source.Ai
         {
           _slotComp[s] = pick;
           Opened++;
-          SimpleBot.Log("P" + I2S(pid) + ": theatre " + I2S(t + 1) + " opened -- " + AiRoutes.CompName(pick) + " ("
+          SimpleBot.Log("P" + I2S(pid) + ": theatre " + I2S(t + 1) + " opened -- " + AiRouteLive.CompName(pick) + " ("
                         + I2S(pickFood) + " food)");
         }
       }
@@ -387,7 +387,7 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      SimpleBot.Log("P" + I2S(pid) + ": theatre " + I2S(t + 1) + " closed -- " + AiRoutes.CompName(_slotComp[s]));
+      SimpleBot.Log("P" + I2S(pid) + ": theatre " + I2S(t + 1) + " closed -- " + AiRouteLive.CompName(_slotComp[s]));
       _slotComp[s] = -1;
       _slotTarget[s] = "-";
       if (_slotUnits[s] != null)
@@ -496,13 +496,13 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        var s = "  P" + I2S(pid) + " main " + AiRoutes.CompName(_slotComp[pid]) + " " + I2S(_slotFood[pid]) + "f";
+        var s = "  P" + I2S(pid) + " main " + AiRouteLive.CompName(_slotComp[pid]) + " " + I2S(_slotFood[pid]) + "f";
         for (var t = 1; t < MaxTheatres; t++)
         {
           var k = pid + 24 * t;
           if (_slotComp[k] >= 0)
           {
-            s = s + " | T" + I2S(t + 1) + " " + AiRoutes.CompName(_slotComp[k]) + " " + I2S(_slotFood[k]) + "f -> "
+            s = s + " | T" + I2S(t + 1) + " " + AiRouteLive.CompName(_slotComp[k]) + " " + I2S(_slotFood[k]) + "f -> "
                 + _slotTarget[k];
           }
         }

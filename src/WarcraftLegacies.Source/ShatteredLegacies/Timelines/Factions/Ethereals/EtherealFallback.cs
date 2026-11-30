@@ -138,8 +138,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       ApplyCosmeticEthereal(w1);
       ApplyCosmeticEthereal(w2);
 
-      var t = CreateTimer();
-      TimerStart(t, 4f, true, () => AiApi.Safe("ethereal harvest fx", () =>
+      AiApi.Every("ethereal harvest fx", 4f, () =>
       {
         if (GetUnitTypeId(w1) != 0)
         {
@@ -152,17 +151,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
           DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl",
             CampX + 310f, CampY + 190f));
         }
-      }));
+      });
     }
 
     private static void StartTradeLoop(player p)
     {
-      var t = CreateTimer();
-      TimerStart(t, 2f, true, () => AiApi.Safe("ethereal trade", () =>
+      AiRepeat t = null;
+      t = AiApi.Every("ethereal trade", 2f, () =>
       {
         if (p.GetPlayerData().Faction?.Name != EtherealFaction.FactionName)
         {
-          DestroyTimer(t);
+          t.Stop();
           return;
         }
 
@@ -237,7 +236,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
           _traders.Add(new Trader { Unit = u, Route = route, Returning = false });
           _dispatchCd = 24f;
         }
-      }));
+      });
     }
 
     private static player EligibleDestination(int route)

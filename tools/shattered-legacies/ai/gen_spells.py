@@ -339,7 +339,8 @@ def main():
                             f"it; give Ncl6 a point / no-target order -- not cast")
             continue
         U = a.upper()
-        if not re.search(r"ABILITY_" + U + r"_\w+", refs) and str(be(a)) not in refs:
+        # 0.91.0: FourCC("AZu1") counts too (NafienSpells)
+        if not re.search(r"ABILITY_" + U + r"_\w+", refs) and str(be(a)) not in refs and f'FourCC("{a}")' not in refs:
             problems.append(f"{a} {name}: rule says {r['kind']} but no C# outside Ai/ uses it (no effect?) -- not cast")
             continue
         clash = []

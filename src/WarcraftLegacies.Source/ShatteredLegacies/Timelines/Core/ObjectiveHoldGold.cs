@@ -15,8 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     {
       _amount = amount;
       Refresh(0);
-      var t = CreateTimer();
-      TimerStart(t, 2f, true, () => AiApi.Safe("hold gold", Check));
+      AiApi.Every("hold gold", 2f, Check);
     }
 
     internal int Amount => _amount;

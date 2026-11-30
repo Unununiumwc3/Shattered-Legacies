@@ -60,8 +60,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       GameTimeManager.RegisterOnTurnRepeating(1, () => AiApi.Safe("great alliance tax", OnTurn));
 
-      var tick = CreateTimer();
-      TimerStart(tick, 1.5f, true, () => AiApi.Safe("tax convoy tick", TickConvoys));
+      AiApi.Every("tax convoy tick", 1.5f, TickConvoys);
     }
 
     private static void OpenThandolBridge()

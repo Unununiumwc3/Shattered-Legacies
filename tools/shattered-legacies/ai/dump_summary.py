@@ -1,7 +1,7 @@
 """Condenses the bot's -dump / -autodump files of ONE game into a short markdown block for
 src/WarcraftLegacies.Source/Ai/MEASUREMENTS.md, so measurements stay in the repo and a new chat can read them.
 
-Usage (from the repo root, on the copied CustomMapData files):
+Usage (from the repo root, on the copied files of CustomMapData\ShatteredLegacies; before 0.91.0 CustomMapData itself):
   python3 tools/shattered-legacies/ai/dump_summary.py ~/Downloads/game1/WLAI_dump_*.txt                 # print the block
   python3 tools/shattered-legacies/ai/dump_summary.py ~/Downloads/game1/WLAI_*.txt --append "1 human, 12 bots, Veteran"
   python3 tools/shattered-legacies/ai/dump_summary.py ... --real "t5=5:02 t10=10:30 t20=21:40"
@@ -89,7 +89,9 @@ def parse(path):
     d["teams"] = [ln for ln in d["sec"].get("TEAMS", [])[1:] if ":" in ln]
     d["load"] = d["sec"].get("LOAD", [])[1:]
     d["ab"] = ab_values(lines)  # 0.46.2
-    d["errors"] = [ln for ln in d["sec"].get("PINNED", []) if "TICK ERROR" in ln or "FAILED" in ln]
+    # 0.91.0: section ERRORS keeps every task's first TICK ERROR even when PINNED is full (150 lines)
+    d["errors"] = [ln for ln in d["sec"].get("ERRORS", []) + d["sec"].get("PINNED", [])
+                   if "TICK ERROR" in ln or "FAILED" in ln]
     d["errors"] += [ln for ln in lines if ln.startswith("## ERROR in")]
     # Since 0.89.3 the latest system error is written immediately after the dump header.
     d["errors"] += d["sec"].get("HEADER", [])[1:]

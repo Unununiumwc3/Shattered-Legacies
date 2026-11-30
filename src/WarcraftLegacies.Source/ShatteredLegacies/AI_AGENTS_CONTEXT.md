@@ -7,9 +7,15 @@ Read this first. Then, depending on the task:
 
 "AI" in file and class names means the **bots**; this file is about **AI assistants** working on the code.
 
-## State (0.89.0)
+## State (0.91.0)
 
-- **Development state**: 0.89.0 (patches on top of the last pushed tag; the maintainer applies, builds and
+- **0.89.3 - 0.91.0 are a freeze hunt** (single player freezes at 10-20 min; 0.90.1 dropped multiplayer at the start):
+  `../Ai/TODO.md` "Freeze", `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`. 0.90.1 came as one 4,000-line drop
+  (no version, no changelog): split such drops, one feature per version, so a playtest can name the version that broke.
+  0.91.0: logs in `CustomMapData\ShatteredLegacies\`; `-botbreak` at 0:00 runs the map without bot tasks (first
+  freeze test); every repeating fork timer is a scheduler task (rule 5 below).
+
+- **Development state**: 0.91.0 (patches on top of the last pushed tag; the maintainer applies, builds and
   playtests in bulk -- 0.86.1 is the last build he confirmed). Everything since 0.52 is in `CHANGELOG.md` (fork) and
   `../Ai/CHANGELOG.md` (bot).
 - **Every slot has its fallback**: `Timelines/TIMELINES.md` section 0 (base, seat, team, code). Most are **conquered,
@@ -137,6 +143,25 @@ Everything a new faction's content needs exists once; `Timelines/TIMELINES.md` s
 
 ## Pitfalls learned the hard way (each cost a playtest)
 
+- **Ability levels above the base's** (0.90.2, a hard freeze): an ability raised above its base's level count takes
+  the stock column for every field a higher level leaves out -- 0 for a 1-level base, nothing above level 4. A
+  periodic spell with a 0-s interval loops forever in the engine on the cast: the picture stops, no error (Deathwing's
+  Searing Breath AZwf, levels 2-3). Write every data field on every level (the generators too) and run
+  `tools/shattered-legacies/content/check_json.py` (it runs `check_ability_levels.py`).
+- **Multiplayer dropped every game at the start** (0.90.1): terrain visible, then -- when the factions and the
+  scoreboard were set up -- every client on WC3's score screen (where a desync, and also a defeat, puts you). Single
+  player was fine, so it was not seen before the multiplayer test. 0.90.2 + "fix 2" made it go away; they were not
+  tested one change at a time, so the cause is NOT isolated. What they changed at the start: `AiFreezeWatch.Setup` (now `AiDiag`),
+  `SimpleBot.IsShipyardType` (0.90.1 re-read every faction's categories for every candidate building in every
+  production / builder pass), `AiBudget.On`, the gate counters; turn 20+ only: the defeat rule removed. Lessons that
+  hold either way: test one multiplayer game with two clients after any change to code that runs in the first minute
+  (setup, picks, scoreboard, Hourglass, `OnCreated` of unit traits); no handle created inside `GetLocalPlayer()`; no
+  decision on localized text; no decision on the ORDER of a `Dictionary` / `HashSet` keyed by handles (CSharp.lua
+  enumerates them with Lua's `next`).
+- **Changes to WL files without a marker** (0.90.1: `SetUnitPathing` in `Shared/UnitTraits/Gate.cs`): nobody saw them
+  in the review lists, and they touch every game. Every change to a WL file gets its marker and its row (rule above),
+  and a changelog line -- also in a "lag fix" drop.
+
 - **A building's command card holds about 11 buttons** -- an altar also shows revive / hero buttons: the 0.63 temple
   trained 9 kinds and some (the Seer) were simply hidden. Spread production over buildings.
 - **Lightning between units**: give the heights from `BlzGetUnitZ` (+ an offset), not fixed numbers -- on uneven
@@ -223,6 +248,10 @@ don't -- keep whatever the file had) and desync safety. In addition, for fork co
    new (same id in both maps is often a DIFFERENT object).
 4. Fork code reaches the bot only through `AiApi`; a feature that needs bot data gets an `AiApi` method in the same drop
    (and a line in `../Ai/CHANGELOG.md`, since it is a bot change).
+5. **Repeating work: `AiApi.Every(name, seconds, run)`**, not `CreateTimer` + `TimerStart(..., true, ...)` (0.91.0).
+   It runs in the bot's scheduler (0.25-s slots), isolated by `AiDiag.Safe`, named in the heartbeat's task lines and the
+   dump's LOAD table -- a freeze in fork content then has a name. Keep the returned `AiRepeat` and call `Stop()` to end
+   it. One-shot timers stay plain WC3 timers; a period below 0.25 s keeps its own timer with a comment (Exodar).
 
 ## How we work
 

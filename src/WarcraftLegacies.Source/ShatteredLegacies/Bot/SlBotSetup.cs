@@ -24,6 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
     internal static void Setup()
     {
       AiApi.SetMapTitle("Shattered Legacies"); // -version (0.52; was a fixed text in the bot)
+      AiApi.SetLogFolder("ShatteredLegacies"); // 0.91.0: dumps / heartbeat / checkpoint in CustomMapData\ShatteredLegacies
       // Production data of the fork's buildings (generated, tools/shattered-legacies/ai/gen_ai_data.py) and the Kezan
       // Enterprise's heroes -- Gallywix first. 0.58: the Enterprise is a faction of its own with the 24p goblin tree
       // (KezanEnterpriseObjects); Katherine comes along by the fallback.

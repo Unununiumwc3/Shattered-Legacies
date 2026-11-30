@@ -16,7 +16,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
     private readonly Dictionary<unit, int> _applied = new();
     private int _kills;
     private trigger _deathTrig;
-    private timer _syncTimer;
+    private AiRepeat _syncTimer; // 0.91.0: a scheduler task (AiApi.Every)
 
     public BloodFeastPower()
     {
@@ -64,8 +64,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       }));
 
       // Periodically sync so newly-joined Khans or revived heroes receive the accumulated bonus exactly once
-      _syncTimer = CreateTimer();
-      TimerStart(_syncTimer, 4f, true, () => AiApi.Safe("blood feast sync", () => SyncAllHeroes(whichPlayer)));
+      _syncTimer = AiApi.Every("blood feast sync", 4f, () => SyncAllHeroes(whichPlayer));
     }
 
     public override void OnRemove(player whichPlayer)
@@ -78,7 +77,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
 
       if (_syncTimer != null)
       {
-        DestroyTimer(_syncTimer);
+        _syncTimer.Stop();
         _syncTimer = null;
       }
     }

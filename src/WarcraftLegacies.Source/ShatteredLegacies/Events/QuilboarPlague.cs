@@ -60,8 +60,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     internal static void Setup()
     {
-      var t = CreateTimer();
-      TimerStart(t, 5f, true, () => AiApi.Safe("plague goes south", Watch));
+      AiApi.Every("plague goes south", 5f, Watch);
       var done = CreateTrigger();
       for (var i = 0; i < 24; i++)
       {
@@ -229,12 +228,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       }
 
-      var spread = CreateTimer();
-      TimerStart(spread, 1.5f, true, () => AiApi.Safe("plague spread", Spread));
-      var march = CreateTimer();
-      TimerStart(march, 2f, true, () => AiApi.Safe("plague march", March));
-      var eat = CreateTimer();
-      TimerStart(eat, 1f, true, () => AiApi.Safe("plague eats", Eat));
+      AiApi.Every("plague spread", 1.5f, Spread);
+      AiApi.Every("plague march", 2f, March);
+      AiApi.Every("plague eats", 1f, Eat);
       var death = CreateTrigger();
       for (var i = 0; i < 28; i++)
       {

@@ -250,6 +250,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       BlzSetSpecialEffectZ(ship, Height);
       var steps = R2I(FlightTime / Step);
       var cur = 0;
+      // 0.91.0: the one WC3 timer left in the fork's code -- a 0.1-s animation, finer than the scheduler's 0.25-s slots
       var t = CreateTimer();
       TimerStart(t, Step, true, () =>
       {

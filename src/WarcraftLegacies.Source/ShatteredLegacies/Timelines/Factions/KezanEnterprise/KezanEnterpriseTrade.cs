@@ -45,8 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       var trained = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(trained, p, EVENT_PLAYER_UNIT_TRAIN_FINISH, null);
       TriggerAddAction(trained, () => AiApi.Safe("kezan trade", OnTrained));
-      var tick = CreateTimer();
-      TimerStart(tick, KezanEnterpriseConfig.TradeCheckEvery, true, () => AiApi.Safe("kezan trade", Tick));
+      AiApi.Every("kezan trade", KezanEnterpriseConfig.TradeCheckEvery, Tick);
     }
 
     private static bool Alive(unit u) =>

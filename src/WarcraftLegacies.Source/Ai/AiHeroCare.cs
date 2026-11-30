@@ -108,7 +108,7 @@ namespace WarcraftLegacies.Source.Ai
         if (SimpleBot.HasPerks(owner))
         {
           var loc = GetPlayerStartLocation(owner);
-          var altar = SimpleBot.FindAltar(owner, GetStartLocationX(loc), GetStartLocationY(loc));
+          var altar = AiProduction.FindAltar(owner, GetStartLocationX(loc), GetStartLocationY(loc));
           var useAltar = altar != null;
           if (useAltar)
           {

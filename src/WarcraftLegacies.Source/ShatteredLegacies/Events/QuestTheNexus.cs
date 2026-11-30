@@ -88,8 +88,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SetDescription(hero.Name + " channels at " + place + " for " + I2S(seconds) + " seconds");
       Position = new Point(x, y);
       DisplaysPosition = true;
-      var t = CreateTimer();
-      TimerStart(t, 1f, true, () => AiApi.Safe("channel objective", Tick));
+      AiApi.Every("channel objective", 1f, Tick);
     }
 
     private void ClearVisuals()
