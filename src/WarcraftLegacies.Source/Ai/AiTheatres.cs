@@ -112,6 +112,10 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    private static int[] _compBuf = new int[256];
+    private static readonly Dictionary<int, int> _foodBuf = new();
+    private static readonly List<unit> _mainBuf = new();
+
     // SimpleBot.Process, after the army pass: split AiArmy.Units into theatres. Afterwards AiArmy.Units holds the
     // main theatre's units (+ units without a theatre); true = (mx, my) is the main theatre's centre.
     internal static bool Split(int pid, out float mx, out float my)
@@ -135,8 +139,16 @@ namespace WarcraftLegacies.Source.Ai
       // food per component
       var all = AiArmy.Units;
       var n = all.Count;
-      var comp = new int[n];
-      var food = new Dictionary<int, int>();
+      if (n > _compBuf.Length)
+      {
+        var cap = _compBuf.Length;
+        while (cap < n) cap *= 2;
+        _compBuf = new int[cap];
+      }
+
+      var comp = _compBuf;
+      var food = _foodBuf;
+      food.Clear();
       for (var i = 0; i < n; i++)
       {
         comp[i] = AiRouteLive.CompAt(GetUnitX(all[i]), GetUnitY(all[i]));
@@ -292,7 +304,8 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       // distribute the units
-      var mainUnits = new List<unit>();
+      var mainUnits = _mainBuf;
+      mainUnits.Clear();
       float sx = 0f, sy = 0f;
       var sn = 0;
       for (var t = 1; t < MaxTheatres; t++)

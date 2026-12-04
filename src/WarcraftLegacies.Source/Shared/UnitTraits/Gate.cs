@@ -32,9 +32,13 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   {
     var dyingGate = @event.Unit;
     var dyingGateFacing = dyingGate.Facing;
-    dyingGate.Dispose();
+    // [BOT] Save coordinates and owner before Dispose() destroys the handle (prevents dead gate at 0,0 and null-killer crash).
+    var x = dyingGate.X;
+    var y = dyingGate.Y;
+    var owner = @event.KillingUnit != null ? @event.KillingUnit.Owner : dyingGate.Owner;
     TurnBasedHitpointsManager.UnRegister(dyingGate);
-    var deadGate = unit.Create(@event.KillingUnit.Owner, _deadId, dyingGate.X, dyingGate.Y, dyingGateFacing);
+    dyingGate.Dispose();
+    var deadGate = unit.Create(owner, _deadId, x, y, dyingGateFacing);
     deadGate.SetAnimation("death");
   }
 

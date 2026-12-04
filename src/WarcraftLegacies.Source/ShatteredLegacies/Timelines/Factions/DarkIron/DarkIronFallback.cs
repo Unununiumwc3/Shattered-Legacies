@@ -212,6 +212,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
     }
 
     // every 5 turns: a Gatebreaker for the Dark Iron's controller -- the Throne Room's holder, else their conqueror
+    private static readonly List<unit> _bonusUnits = new();
+    private const int MaxBonusUnits = 12;
+
+    private static bool CanSpawnBonus(player recipient)
+    {
+      for (var i = _bonusUnits.Count - 1; i >= 0; i--)
+      {
+        if (GetUnitTypeId(_bonusUnits[i]) == 0 || GetUnitState(_bonusUnits[i], UNIT_STATE_LIFE) <= 0.405f)
+        {
+          _bonusUnits.RemoveAt(i);
+        }
+      }
+
+      if (_bonusUnits.Count >= MaxBonusUnits)
+      {
+        return false;
+      }
+
+      var cap = GetPlayerState(recipient, PLAYER_STATE_RESOURCE_FOOD_CAP);
+      var used = GetPlayerState(recipient, PLAYER_STATE_RESOURCE_FOOD_USED);
+      return cap <= 0 || used < cap;
+    }
+
     private static void Gatebreaker(player p)
     {
       var cp = AiApi.SafeCp(DungeonObjects.ThroneRoom);
@@ -222,12 +245,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       }
 
       if (_controller == null || GetPlayerSlotState(_controller) != PLAYER_SLOT_STATE_PLAYING
-          || !IsPlayerAlly(_controller, p))
+          || !IsPlayerAlly(_controller, p) || !CanSpawnBonus(_controller))
       {
         return;
       }
 
-      CreateUnit(_controller, DarkIronForcesObjects.Gatebreaker, SurfaceX, SurfaceY, 270f);
+      _bonusUnits.Add(CreateUnit(_controller, DarkIronForcesObjects.Gatebreaker, SurfaceX, SurfaceY, 270f));
       DisplayTimedTextToPlayer(_controller, 0, 0, 15, "|cffffcc00Shadowforge pays its due:|r a Dark Iron Gatebreaker "
         + "waits for you at Shadowforge City.");
       if (GetLocalPlayer() == _controller)
@@ -247,14 +270,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
 
       var holder = GetOwningPlayer(cp.Unit);
       if (holder == p || GetPlayerId(holder) >= 24 || !IsPlayerAlly(holder, p)
-          || GetPlayerState(holder, PLAYER_STATE_RESOURCE_GOLD) < Tribute)
+          || GetPlayerState(holder, PLAYER_STATE_RESOURCE_GOLD) < Tribute
+          || !CanSpawnBonus(holder))
       {
         return;
       }
 
       SetPlayerState(holder, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(holder, PLAYER_STATE_RESOURCE_GOLD) - Tribute);
       SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + Tribute);
-      CreateUnit(holder, DarkIronObjects.MortarTeam, FoundryX + 128f, FoundryY - 256f, 270f);
+      _bonusUnits.Add(CreateUnit(holder, DarkIronObjects.MortarTeam, FoundryX + 128f, FoundryY - 256f, 270f));
       if (_forged.Add(holder))
       {
         var weapons = UPGRADE_RHME_COPPER_FORGED_WEAPONRY_UNIVERSAL_UPGRADE;
@@ -287,8 +311,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       var faction = p.GetPlayerData().Faction;
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () =>
       {
-        CreateUnit(p, DarkIronObjects.WarGolem, fx, fy, 270f);
-        CreateUnit(p, DarkIronObjects.MortarTeam, fx + 128f, fy, 270f);
+        if (!CanSpawnBonus(p))
+        {
+          return;
+        }
+
+        _bonusUnits.Add(CreateUnit(p, DarkIronObjects.WarGolem, fx, fy, 270f));
+        if (_bonusUnits.Count < MaxBonusUnits)
+        {
+          _bonusUnits.Add(CreateUnit(p, DarkIronObjects.MortarTeam, fx + 128f, fy, 270f));
+        }
       }, 1, () => p.GetPlayerData().Faction == faction, diagnosticName: "DarkIronFallback:289");
     }
 

@@ -270,7 +270,7 @@ namespace WarcraftLegacies.Source.Ai
     private const int EvalsPerSlot = 3;
     private const float MaxRange = 1200f;  // cast range cap (the Old Gods' spells reach the whole map)
     private const float Margin = 300f;     // units collected around the caster: MaxRange + Margin
-    private const int Candidates = 12;     // point spells: centres tried
+    private const int Candidates = 6;      // point spells: centres tried (pre-extracted arrays, 0 natives in CountAt)
     private const float ChannelCap = 20f;  // longest channel protected from army orders
     private const float RechainFor = 60f;  // a cast unit is re-chained when idle within this time
     private const int RefuseLimit = 3;
@@ -287,6 +287,12 @@ namespace WarcraftLegacies.Source.Ai
     private static Dictionary<unit, int> _chanOrder = new();
     private static Dictionary<unit, float> _rechain = new();
     private static List<unit> _near = new();
+    private static float[] _nearX = new float[128];
+    private static float[] _nearY = new float[128];
+    private static int[] _nearWorth = new int[128];
+    private static byte[] _nearSide = new byte[128]; // 1 = foe, 2 = friend, 0 = neither
+    private static bool[] _nearHurt = new bool[128];
+    private static int _nearCount;
     private static int _cursor;
     private static unit _pointUnit; // PickPoint: the unit at the chosen centre (fallback target)
     private static Dictionary<int, int> _castsOf = new();   // row -> casts
@@ -434,7 +440,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       Fights++;
-      Collect(u);
+      Collect(u, p);
       for (var i = 0; i < rows.Count; i++)
       {
         if (level >= Tier(rows[i]) && Ready(u, rows[i]) && TryCast(u, p, pid, rows[i]))
@@ -444,6 +450,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       _near.Clear();
+      _nearCount = 0;
       return true;
     }
 
@@ -472,14 +479,16 @@ namespace WarcraftLegacies.Source.Ai
              && GetUnitState(u, UNIT_STATE_MANA) >= BlzGetUnitAbilityManaCost(u, id, lvl - 1);
     }
 
-    // units within MaxRange + Margin of the caster (from the cell's list)
-    private static void Collect(unit u)
+    // units within MaxRange + Margin of the caster (pre-extracts x/y/side/worth/hurt once -> 0 natives in CountAt)
+    private static void Collect(unit u, player p)
     {
       _near.Clear();
+      _nearCount = 0;
       var x = GetUnitX(u);
       var y = GetUnitY(u);
       var list = AiSpellFight.Around(x, y);
       var reach = MaxRange + Margin;
+      var reachSq = reach * reach;
       for (var i = 0; i < list.Count; i++)
       {
         var t = list[i];
@@ -489,11 +498,44 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        var dx = GetUnitX(t) - x;
-        var dy = GetUnitY(t) - y;
-        if (dx * dx + dy * dy <= reach * reach)
+        var tx = GetUnitX(t);
+        var ty = GetUnitY(t);
+        var dx = tx - x;
+        var dy = ty - y;
+        if (dx * dx + dy * dy <= reachSq)
         {
+          if (_nearCount >= _nearX.Length)
+          {
+            var cap = _nearX.Length * 2;
+            var nx = new float[cap];
+            var ny = new float[cap];
+            var nw = new int[cap];
+            var ns = new byte[cap];
+            var nh = new bool[cap];
+            for (var k = 0; k < _nearCount; k++)
+            {
+              nx[k] = _nearX[k];
+              ny[k] = _nearY[k];
+              nw[k] = _nearWorth[k];
+              ns[k] = _nearSide[k];
+              nh[k] = _nearHurt[k];
+            }
+
+            _nearX = nx;
+            _nearY = ny;
+            _nearWorth = nw;
+            _nearSide = ns;
+            _nearHurt = nh;
+          }
+
+          var side = (byte)(AiSpellFight.Friend(t, p) ? 2 : (AiSpellFight.Foe(t, p) ? 1 : 0));
           _near.Add(t);
+          _nearX[_nearCount] = tx;
+          _nearY[_nearCount] = ty;
+          _nearWorth[_nearCount] = AiSpellFight.Worth(t);
+          _nearSide[_nearCount] = side;
+          _nearHurt[_nearCount] = side == 2 && Hurt(t);
+          _nearCount++;
         }
       }
     }
@@ -516,16 +558,29 @@ namespace WarcraftLegacies.Source.Ai
       return dx * dx + dy * dy <= r * r;
     }
 
-    // worth of the side's units within r of (x, y); hurt = 0.71.0: allies below 70 % life only
-    private static int CountAt(player p, int who, float x, float y, float r, bool hurt)
+    // worth of the side's units within r of (x, y); pure arithmetic over pre-extracted arrays (0 WC3 natives)
+    private static int CountAt(int who, float x, float y, float r, bool hurt)
     {
+      var want = (byte)(who == 2 ? 2 : 1);
+      var r2 = r * r;
       var w = 0;
-      for (var i = 0; i < _near.Count; i++)
+      for (var i = 0; i < _nearCount; i++)
       {
-        var t = _near[i];
-        if (Within(t, x, y, r) && Side(t, p, who) && (!hurt || Hurt(t)))
+        if (_nearSide[i] != want)
         {
-          w += AiSpellFight.Worth(t);
+          continue;
+        }
+
+        if (hurt && !_nearHurt[i])
+        {
+          continue;
+        }
+
+        var dx = _nearX[i] - x;
+        var dy = _nearY[i] - y;
+        if (dx * dx + dy * dy <= r2)
+        {
+          w += _nearWorth[i];
         }
       }
 
@@ -626,7 +681,7 @@ namespace WarcraftLegacies.Source.Ai
       else
       {
         var need = min > 0 ? min : (who == 3 ? 1 : 3);
-        if (CountAt(p, who == 2 ? 2 : 1, x, y, area, who == 2 && hurt) < need)
+        if (CountAt(who == 2 ? 2 : 1, x, y, area, who == 2 && hurt) < need)
         {
           return false;
         }
@@ -691,30 +746,39 @@ namespace WarcraftLegacies.Source.Ai
     {
       var x = GetUnitX(u);
       var y = GetUnitY(u);
+      var rangeSq = range * range;
+      var want = (byte)(who == 2 ? 2 : 1);
       var best = 0;
       var tried = 0;
       _pointUnit = null;
-      for (var i = 0; i < _near.Count && tried < Candidates; i++)
+      for (var i = 0; i < _nearCount && tried < Candidates; i++)
       {
-        var c = _near[i];
-        if (!Within(c, x, y, range) || !Side(c, p, who))
+        if (_nearSide[i] != want)
+        {
+          continue;
+        }
+
+        var cx = _nearX[i];
+        var cy = _nearY[i];
+        var dx = cx - x;
+        var dy = cy - y;
+        if (dx * dx + dy * dy > rangeSq)
         {
           continue;
         }
 
         tried++;
-        var cx = GetUnitX(c);
-        var cy = GetUnitY(c);
-        var w = CountAt(p, who, cx, cy, area, false);
+        var w = CountAt(who, cx, cy, area, false);
         if (w > best)
         {
           best = w;
           tx = cx;
           ty = cy;
-          _pointUnit = c;
+          _pointUnit = _near[i];
         }
       }
 
+      SimpleBot.OpUnits += tried;
       return best >= need;
     }
 

@@ -146,6 +146,7 @@ internal static class AiDump
     Section(o, "spells", () => { AiSpells.Lines(o); AiCastLog.Lines(o); }); // 0.70.0: bot spellcasting (casts, refusals, re-chains)
     Section(o, "autocast", () => AiAutocast.Lines(o)); // 0.71.0: autocast switched on
     Section(o, "quest runner", () => AiQuestRunner.Lines(o)); // 0.76.0
+    Section(o, "goals", () => AiGoals.Lines(o)); // Composable movement goals via AiApi
 
     o.Add("## BOTS");
     for (var b = 0; b < SimpleBot.BotCount; b++)
@@ -288,6 +289,11 @@ internal static class AiDump
 
     tline = tline + " for=" + I2S(R2I(SimpleBot.Clock - d.TargetSince)) + "s";
     o.Add(tline);
+    var goalLine = AiGoals.ActiveSummary(pid);
+    if (goalLine.Length > 0)
+    {
+      o.Add("  goal=" + goalLine);
+    }
 
     o.Add("  frontiers: neutral=" + I2S(d.Neutral) + " enemy=" + I2S(d.Enemy) + " locked<10m=" + I2S(d.Locked)
           + " uncapturable=" + I2S(d.Invuln) + " closed=" + I2S(d.Closed) + " skipnode=" + I2S(d.Skipped)

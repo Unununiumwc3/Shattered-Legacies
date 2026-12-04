@@ -218,6 +218,10 @@ public sealed class LegendaryHero : Legend
     return !_diesWithout.Any(x => x.Owner == owner && x.Alive);
   }
 
+  private unit? _registeredUnit; // [BOT] Track previous unit so Dies/Damaging handlers are unregistered properly on transform.
+
+  private void OnDealtDamage() => DealtDamage?.Invoke();
+
   /// <inheritdoc />
   protected override void OnChangeUnit()
   {
@@ -236,13 +240,19 @@ public sealed class LegendaryHero : Legend
       _ownerTrig.Dispose();
     }
 
-    PlayerUnitEvents.Unregister(UnitEvent.Dies, OnDeath, Unit);
+    if (_registeredUnit != null)
+    {
+      PlayerUnitEvents.Unregister(UnitEvent.Dies, OnDeath, _registeredUnit);
+      PlayerUnitEvents.Unregister(UnitEvent.Damaging, OnDealtDamage, _registeredUnit);
+      _registeredUnit = null;
+    }
 
     if (Unit == null)
     {
       return;
     }
 
+    _registeredUnit = Unit;
     _becomesRevivableTrig = trigger.Create();
     _becomesRevivableTrig.RegisterUnitEvent(Unit, unitevent.HeroRevivable);
     _becomesRevivableTrig.AddAction(OnBecomesUnrevivable);
@@ -258,7 +268,7 @@ public sealed class LegendaryHero : Legend
     {
       OnChangeOwner(new LegendChangeOwnerEventArgs(this, @event.ChangingUnitPrevOwner));
     });
-    PlayerUnitEvents.Register(UnitEvent.Damaging, () => DealtDamage?.Invoke(), Unit);
+    PlayerUnitEvents.Register(UnitEvent.Damaging, OnDealtDamage, Unit);
     Unit.SetColor(HasCustomColor ? _playerColor : Unit.Owner.Color);
     if (Unit.Experience < StartingXp)
     {

@@ -33,26 +33,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
     private static readonly int[] ArmyCounts = { 12, 10, 8, 4, 4 };
     private static List<unit> _base = new();
-    private static player _cthunKiller;
 
     private static void Prepare()
     {
       _base = StartArea.Prepare(Base, RescuePreparationMode.HideNonStructures);
-      var death = CreateTrigger();
-      for (var i = 0; i < 24; i++)
-      {
-        TriggerRegisterPlayerUnitEvent(death, Player(i), EVENT_PLAYER_UNIT_DEATH, null);
-      }
-
-      TriggerAddAction(death, () =>
-      {
-        var killer = GetKillingUnit();
-        if (GetUnitTypeId(GetTriggerUnit()) == UNIT_U00R_OLD_GOD_CTHUN && killer != null
-            && GetPlayerId(GetOwningPlayer(killer)) < 24 && GetOwningPlayer(killer) != GetOwningPlayer(GetTriggerUnit()))
-        {
-          _cthunKiller = GetOwningPlayer(killer);
-        }
-      });
+      // Reuse LastConqueror's single shared death trigger instead of registering another 24p global death trigger.
+      LastConqueror.Watch(UNIT_U00R_OLD_GOD_CTHUN, "Ahn'qiraj");
     }
 
     internal const string FromHordeText =
@@ -63,7 +49,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       "|cffffcc00C'Thun has fallen.|r From Zuldazar King Rastakhan raises the Zandalari Empire -- it will serve "
       + "whoever promises the trolls a united empire.";
 
-    private static void Run(player p, TurningPointDef def) => Arrive(p, _cthunKiller, FromAhnqirajText);
+    private static void Run(player p, TurningPointDef def) => Arrive(p, LastConqueror.Of("Ahn'qiraj"), FromAhnqirajText);
 
     // 0.81.0 (maintainer): the Orcish Horde's fallback too (not beaten by an Old God): first sworn to its conqueror
     internal static void FromHorde(player p, player conqueror) => Arrive(p, conqueror, FromHordeText);

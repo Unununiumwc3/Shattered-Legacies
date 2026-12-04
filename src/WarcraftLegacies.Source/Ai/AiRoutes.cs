@@ -1062,6 +1062,9 @@ namespace WarcraftLegacies.Source.Ai
     private static void Dijkstra(player p, int start)
     {
       Runs++;
+      AiRouteChains.RefreshEntryCosts(p);
+      var pid = p == null ? 28 : GetPlayerId(p);
+      var entryCosts = _entryCosts[pid];
       var relax = 0;
       for (var i = 0; i < AiRouteData.Nodes; i++)
       {
@@ -1110,7 +1113,7 @@ namespace WarcraftLegacies.Source.Ai
 
           var v = AiRouteData.EdgeA[e] == u ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
           relax++;
-          Relax(p, u, v, du + AiRouteData.EdgeCost[e], e);
+          Relax(entryCosts, u, v, du + AiRouteData.EdgeCost[e], e);
         }
 
         var padj = _padj[u];
@@ -1123,7 +1126,7 @@ namespace WarcraftLegacies.Source.Ai
           }
 
           relax++;
-          Relax(p, u, _pTo[pe], du + _pCost[pe], -(pe + 1));
+          Relax(entryCosts, u, _pTo[pe], du + _pCost[pe], -(pe + 1));
         }
       }
 
@@ -1131,14 +1134,14 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.WaveOps += relax;
     }
 
-    private static void Relax(player p, int u, int v, float nd, int edge)
+    private static void Relax(float[] entryCosts, int u, int v, float nd, int edge)
     {
       if (_done[v])
       {
         return;
       }
 
-      nd += EnterCost(p, v);
+      nd += entryCosts[v];
       if (_dist[v] < 0f || nd < _dist[v])
       {
         _dist[v] = nd;
@@ -1174,7 +1177,8 @@ namespace WarcraftLegacies.Source.Ai
     // 0.44.2: TreeSlots trees kept at once (flat arrays, slot s at offset s * Nodes). One tree only (0.44.1) was
     // recomputed whenever the loop alternated between destinations -- the attack group's target and the rest's
     // staging CP: up to 78318 ops in one slot in the 9.5-hour game.
-    internal const int TreeSlots = 32;
+    internal const int TreeSlots = 64;
+    internal static int _costVersion = 1;
     internal static float[] _rdist;
     internal static int[] _rnext;      // next node toward the destination
     internal static int[] _rnextEdge;  // edge used for that step: >= 0 walking edge, < 0 portal edge -(i + 1)

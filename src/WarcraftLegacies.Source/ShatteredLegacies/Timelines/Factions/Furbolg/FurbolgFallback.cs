@@ -128,13 +128,54 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       return count;
     }
 
+    private const int MaxEffectiveFood = 60;
+
+    // 4 of 5 Furbolg unit types have ufoo=0 in shared creep UnitData; count each 0-food Furbolg as 1 effective food
+    // so Furbolgs stay capped at 60 food/units total without altering Neutral Hostile creep stats.
+    private static int EffectiveFood(player p)
+    {
+      var foodUsed = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_USED);
+      var units = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (GetUnitState(u, UNIT_STATE_LIFE) > 0.405f && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          var f = GetUnitFoodUsed(u);
+          units += f > 0 ? f : 1;
+        }
+      }
+
+      DestroyGroup(g);
+      return units > foodUsed ? units : foodUsed;
+    }
+
     private static void Levy(player p)
     {
+      var used = EffectiveFood(p);
+      if (used >= MaxEffectiveFood)
+      {
+        return;
+      }
+
       var trees = Trees(p);
       CreateUnit(p, FurbolgObjects.Furbolg, LodgeX + 128f, LodgeY - 448f, 270f);
-      for (var i = 0; i < trees; i++)
+      used++;
+      for (var i = 0; i < trees && used < MaxEffectiveFood; i++)
       {
-        CreateUnit(p, Kinds[i % Kinds.Length], LodgeX + 192f + 64f * i, LodgeY - 448f, 270f);
+        var t = Kinds[i % Kinds.Length];
+        var cost = GetFoodUsed(t);
+        if (cost < 1) cost = 1;
+        if (used + cost > MaxEffectiveFood)
+        {
+          break;
+        }
+
+        CreateUnit(p, t, LodgeX + 192f + 64f * i, LodgeY - 448f, 270f);
+        used += cost;
       }
     }
 

@@ -20,6 +20,7 @@ public abstract class Hazard : IPeriodicDisposableAction
   protected unit? Caster { get; }
 
   private readonly float _interval;
+  private bool _disposed; // [BOT] Prevent double-Dispose() when Duration <= 0.
 
   /// <summary>
   /// The location of the <see cref="Hazard"/>.
@@ -57,12 +58,27 @@ public abstract class Hazard : IPeriodicDisposableAction
     if (Interval > 0)
     {
       RunInterval();
+      return;
+    }
+
+    // [BOT] Decrement Duration even when Interval == 0 (fixes immortal hazards such as UndyingGroveSpell).
+    Duration -= PeriodicEvents.SYSTEM_INTERVAL;
+    if (Duration <= 0)
+    {
+      Active = false;
     }
   }
 
   /// <inheritdoc />
   public void Dispose()
   {
+    // [BOT] Idempotent Dispose: PeriodicDisposableTrigger calls Dispose when Active becomes false.
+    if (_disposed)
+    {
+      return;
+    }
+
+    _disposed = true;
     Active = false;
     OnDispose();
   }
@@ -107,7 +123,8 @@ public abstract class Hazard : IPeriodicDisposableAction
     Duration -= PeriodicEvents.SYSTEM_INTERVAL;
     if (Duration <= 0)
     {
-      Dispose();
+      // [BOT] Let PeriodicDisposableTrigger invoke Dispose() exactly once instead of double-disposing.
+      Active = false;
     }
   }
 }

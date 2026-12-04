@@ -14,7 +14,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   {
     private const int Gold = 1500;
     private const float PillageShare = 0.5f;
+    private static readonly int PillageAbil = FourCC("Asal");
     private readonly ObjectiveCounter _pillaged;
+    private trigger _hitTrig;
     private float _sum;
 
     internal QuestStonemasonsDue() : base("The Stonemasons' Due",
@@ -24,27 +26,40 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     {
       _pillaged = new ObjectiveCounter("Gold pillaged", Gold);
       AddObjective(_pillaged);
-      var hit = CreateTrigger();
+      _hitTrig = CreateTrigger();
       for (var i = 0; i < 28; i++)
       {
-        TriggerRegisterPlayerUnitEvent(hit, Player(i), EVENT_PLAYER_UNIT_DAMAGED, null);
+        TriggerRegisterPlayerUnitEvent(_hitTrig, Player(i), EVENT_PLAYER_UNIT_DAMAGED, null);
       }
 
-      TriggerAddAction(hit, OnDamage);
+      TriggerAddAction(_hitTrig, OnDamage);
+    }
+
+    private void DestroyHitTrigger()
+    {
+      if (_hitTrig != null)
+      {
+        DestroyTrigger(_hitTrig);
+        _hitTrig = null;
+      }
     }
 
     private void OnDamage()
     {
-      if (Progress == QuestProgress.Complete)
+      if (Progress == QuestProgress.Complete || Progress == QuestProgress.Failed)
       {
+        DestroyHitTrigger();
         return;
       }
 
       var src = GetEventDamageSource();
+      if (src == null || GetOwningPlayer(src).GetPlayerData().Faction?.Name != DefiasFaction.FactionName)
+      {
+        return;
+      }
+
       var target = BlzGetEventDamageTarget();
-      if (src == null || target == null || !IsUnitType(target, UNIT_TYPE_STRUCTURE)
-          || GetUnitAbilityLevel(src, FourCC("Asal")) <= 0
-          || GetOwningPlayer(src).GetPlayerData().Faction?.Name != DefiasFaction.FactionName)
+      if (target == null || !IsUnitType(target, UNIT_TYPE_STRUCTURE) || GetUnitAbilityLevel(src, PillageAbil) <= 0)
       {
         return;
       }
@@ -66,6 +81,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 
     protected override void OnComplete(Faction whichFaction)
     {
+      DestroyHitTrigger();
       var p = whichFaction.Player;
       if (p == null)
       {

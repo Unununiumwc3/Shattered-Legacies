@@ -8,18 +8,17 @@ namespace WarcraftLegacies.Source.Ai
   // AiNativeTrace). The dump itself and the chat commands stay in AiDebug.
   // - Safe(): every periodic task, event callback and fork task runs through it; an error goes to the pinned log once
   //   ("TICK ERROR in ...") and to Errors (dump section ERRORS, heartbeat), and never stops the caller.
-  // - The task ring: the newest 128 begin / end / error records (RuntimeTrace, WL's turn callbacks included).
-  // - Heartbeat file every HeartbeatEvery s while -autodump is on; checkpoint file before selected operations.
-  // - Cast ring: the last hero / periodic-AoE casts (before the spell's effect runs).
-  // - Native order wrappers (detail records only with "-trace all").
+  // - Tracing is OFF by default (zero string / closure / disk-I/O overhead in normal play); enable with -trace.
+  // - Cast ring: zero-allocation circular buffer of the last 32 hero / multi-level casts, formatted only on heartbeat.
+  // - Heartbeat file every HeartbeatEvery s while -autodump is on; includes peak ops and top unit-count factions.
   // Files go to CustomMapData\<LogFolder>\ (a fork sets the folder through AiApi.SetLogFolder; none = CustomMapData).
   // Every file is written ONLY on the autodump player's machine: Preload creates no handles and changes no game state.
   // Nothing here decides anything in the game.
   internal static class AiDiag
   {
     internal const int PreloadChunk = 180; // keep every Preload() line short; longer lines are wrapped with "  ~"
-    private const float HeartbeatEvery = 5f; // 0.91.0: was 10 s
-    private const int CastRingSize = 16;
+    private const float HeartbeatEvery = 5f;
+    private const int CastRingSize = 32;
     private const int ArenaBurstThreshold = 10;
     private const float ArenaBurstWindow = 2f;
 
@@ -28,18 +27,28 @@ namespace WarcraftLegacies.Source.Ai
     internal static string[] TaskRing = new string[128];
     internal static int TaskRingPos;
     internal static List<string> Errors = new(); // first TICK ERROR per task name, in order
-    internal static string[] CastRing = new string[CastRingSize];
-    internal static int CastRingPos;
     internal static int ArenaPushes;
     internal static bool PlagueActive;
     internal static string LastTurningPoint = "none";
 
-    private static string _traceMode = "boundary";
-    private static HashSet<int> _watchedSpells;
+    // Zero-allocation circular cast ring (formatted to strings only when writing a heartbeat).
+    private static readonly float[] _castT = new float[CastRingSize];
+    private static readonly int[] _castPid = new int[CastRingSize];
+    private static readonly int[] _castUnit = new int[CastRingSize];
+    private static readonly int[] _castAbil = new int[CastRingSize];
+    private static readonly int[] _castLvl = new int[CastRingSize];
+    private static readonly int[] _castX = new int[CastRingSize];
+    private static readonly int[] _castY = new int[CastRingSize];
+    private static int _castPos;
+    private static int _castCount;
+
+    private static string _traceMode = "off";
     private static HashSet<string> _errorNames = new();
     private static float _arenaBurstStart = -999f;
     private static int _arenaBurstCount;
     private static int _hbMapUnits;
+    private static string _hbTopUnits = "-";
+    private static readonly int[] _hbPerPlayer = new int[24];
     private static float _hbCountedAt = -999f;
     private static int _hbLastOrders;
     private static float _hbLastOrdersAt;
@@ -49,28 +58,10 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Setup()
     {
-      RuntimeTrace.Observer = OnTrace;
+      // Keep RuntimeTrace.Observer detached by default (zero GC/closure churn during normal play).
+      RuntimeTrace.Observer = null;
       var hb = CreateTimer();
       TimerStart(hb, HeartbeatEvery, true, OnHeartbeat); // own timer: keeps writing if the scheduler breaks
-      _watchedSpells = new HashSet<int>
-      {
-        FourCC("AZwd"), // Deathwing W: Flame Strike (ANfs)
-        FourCC("AZwf"), // Deathwing R: Searing Breath (Abof)
-        FourCC("AZwe"), // Deathwing Q: Breath of Fire (ANcf)
-        FourCC("A06X"), // Archimonde: Nether Strike (AHfs)
-        FourCC("AHfs"), // Scarlet: Flame Strike (AHfs)
-        FourCC("A0F9"), // Kael'thas dummy: Resurgent Flame Strike (AHfs)
-        FourCC("ANrf"), // Cho'gall / Varimathras: Rain of Fire (ANrf)
-        FourCC("A0GW"), // Lady Ashvane: Make It Rain (ANrf)
-        FourCC("AZl7"), // Centaur Khan: Centaur Stampede (ANst)
-        FourCC("A11B"), // Tidal Storm (ANst)
-        FourCC("AZx7"), // Plague of Frogs (ANst)
-        FourCC("AEtq"), // Cenarius: Tranquility (AEtq)
-        FourCC("A15Q"), // Malfurion: Tranquility (AEtq)
-        FourCC("AZfp"), // Putress: Acid Rain (AEtq)
-        FourCC("A04J"), // Anasterian: Arcane Burst (AHbz)
-        FourCC("AHbz"), // Jaina: Blizzard (AHbz)
-      };
       var tr = CreateTrigger();
       for (var i = 0; i < 28; i++)
       {
@@ -84,19 +75,31 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Safe(string name, System.Action task)
     {
-      RuntimeTrace.Enter(name);
+      var trace = RuntimeTrace.Observer != null;
+      if (trace)
+      {
+        RuntimeTrace.Enter(name);
+      }
+
       try
       {
         task();
       }
       catch (System.Exception e)
       {
-        RuntimeTrace.Record("error " + name + ": " + e.Message);
+        if (trace)
+        {
+          RuntimeTrace.Record("error " + name + ": " + e.Message);
+        }
+
         TickError(name, e);
       }
       finally
       {
-        RuntimeTrace.Exit();
+        if (trace)
+        {
+          RuntimeTrace.Exit();
+        }
       }
     }
 
@@ -172,11 +175,13 @@ namespace WarcraftLegacies.Source.Ai
       var unitsAge = _hbCountedAt < 0f ? -1 : R2I(SimpleBot.Clock - _hbCountedAt);
       o.Add("WLAI heartbeat build=" + AiSetup.Build + " t=" + FileTime(SimpleBot.Clock) + " units-on-map="
             + I2S(_hbMapUnits) + " units-age=" + I2S(unitsAge) + "s turn=" + I2S(GameTimeManager.Turn)
-            + " orders/min=" + I2S(_hbOrdersPerMin) + " trace=" + _traceMode + " max-depth=" + I2S(RuntimeTrace.MaxDepth)
+            + " orders/min=" + I2S(_hbOrdersPerMin) + " max-ops=" + I2S(SimpleBot.MaxOpUnits)
+            + " trace=" + _traceMode + " max-depth=" + I2S(RuntimeTrace.MaxDepth)
             + " trace-errors=" + I2S(RuntimeTrace.ObserverErrors) + " tick-errors=" + I2S(Errors.Count)
             + " botbreak=" + (SimpleBot.BotBreak ? "1" : "0"));
       o.Add("diag recall=" + I2S(AiRecall.Calls) + "/" + I2S(AiRecall.Moved) + " arena-push=" + I2S(ArenaPushes)
-            + " plague=" + (PlagueActive ? "1" : "0") + " tp=" + LastTurningPoint + " " + AiBotGates.Line());
+            + " plague=" + (PlagueActive ? "1" : "0") + " top-units=" + _hbTopUnits
+            + " tp=" + LastTurningPoint + " " + AiBotGates.Line());
       if (Errors.Count > 0)
       {
         o.Add("last tick error " + Errors[Errors.Count - 1]);
@@ -187,15 +192,14 @@ namespace WarcraftLegacies.Source.Ai
         o.Add("last system error " + error.Replace("\r", " ").Replace("\n", " "));
       }
 
-      var count = 8;
-      var start = (CastRingPos - count + CastRingSize) % CastRingSize;
+      var count = _castCount < 12 ? _castCount : 12;
+      var start = (_castPos - count + CastRingSize) % CastRingSize;
       for (var i = 0; i < count; i++)
       {
-        var e = CastRing[(start + i) % CastRingSize];
-        if (e != null)
-        {
-          o.Add("cast " + e);
-        }
+        var idx = (start + i) % CastRingSize;
+        o.Add("cast " + SimpleBot.TimeTag(_castT[idx]) + " P" + I2S(_castPid[idx]) + " "
+              + AiDebug.RawCode(_castUnit[idx]) + " " + AiDebug.RawCode(_castAbil[idx])
+              + " L" + I2S(_castLvl[idx]) + " (" + I2S(_castX[idx]) + "," + I2S(_castY[idx]) + ")");
       }
 
       for (var i = 0; i < TaskRing.Length; i++)
@@ -212,19 +216,68 @@ namespace WarcraftLegacies.Source.Ai
 
     private static int CountMapUnits()
     {
+      for (var i = 0; i < 24; i++)
+      {
+        _hbPerPlayer[i] = 0;
+      }
+
       var g = CreateGroup();
       var bounds = GetWorldBounds();
       GroupEnumUnitsInRect(g, bounds, null);
-      var n = BlzGroupGetSize(g);
       RemoveRect(bounds);
+      var n = 0;
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        n++;
+        var pid = GetPlayerId(GetOwningPlayer(u));
+        if (pid >= 0 && pid < 24)
+        {
+          _hbPerPlayer[pid]++;
+        }
+      }
+
       DestroyGroup(g);
+
+      int b0 = -1, b1 = -1, b2 = -1;
+      for (var i = 0; i < 24; i++)
+      {
+        var c = _hbPerPlayer[i];
+        if (c <= 0)
+        {
+          continue;
+        }
+
+        if (b0 < 0 || c > _hbPerPlayer[b0])
+        {
+          b2 = b1;
+          b1 = b0;
+          b0 = i;
+        }
+        else if (b1 < 0 || c > _hbPerPlayer[b1])
+        {
+          b2 = b1;
+          b1 = i;
+        }
+        else if (b2 < 0 || c > _hbPerPlayer[b2])
+        {
+          b2 = i;
+        }
+      }
+
+      var top = "";
+      if (b0 >= 0) top += "P" + I2S(b0) + ":" + SimpleBot.FacName(Player(b0)) + "(" + I2S(_hbPerPlayer[b0]) + ")";
+      if (b1 >= 0) top += ",P" + I2S(b1) + ":" + SimpleBot.FacName(Player(b1)) + "(" + I2S(_hbPerPlayer[b1]) + ")";
+      if (b2 >= 0) top += ",P" + I2S(b2) + ":" + SimpleBot.FacName(Player(b2)) + "(" + I2S(_hbPerPlayer[b2]) + ")";
+      _hbTopUnits = top.Length > 0 ? top : "-";
       return n;
     }
 
     // ---- trace and checkpoints ---------------------------------------------------------------------------------
-    // Default "boundary": checkpoints at the turn boundaries + before selected operations (watched spells at level
-    // >= 2, recall arrival, turning points). "spells" also every hero cast; "turn" every turn callback; "all" every
-    // traced callback (heavy file I/O -- short reproductions only).
+    // Default "off": zero per-tick string/closure overhead and zero mid-combat PreloadGenEnd stalls.
+    // Opt-in modes (require -autodump): "boundary" (turn boundaries + checkpoints), "spells" (every hero / multi-level
+    // cast), "turn" (every turn callback), "all" (every traced callback + instrumented natives).
 
     internal static void OnTraceCommand()
     {
@@ -237,11 +290,17 @@ namespace WarcraftLegacies.Source.Ai
       else
       {
         DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12,
-          "Use -trace boundary|turn|spells|all|off with -autodump. turn/spells/all add diagnostic file I/O.");
+          "Use -trace off|boundary|turn|spells|all with -autodump. Default is off (zero overhead).");
         return;
       }
 
+      RuntimeTrace.Observer = _traceMode == "off" ? null : OnTrace;
       RuntimeTrace.NativeDetails = _traceMode == "all";
+      if (_traceMode == "off")
+      {
+        RuntimeTrace.Stack.Clear();
+      }
+
       DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 12, "Freeze checkpoints: " + _traceMode + " (requires -autodump).");
     }
 
@@ -253,13 +312,13 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Checkpoint(string tag)
     {
-      var entry = SimpleBot.TimeTag(SimpleBot.Clock) + " " + tag;
-      Ring(entry);
       if (AutoDumpFor == null || _traceMode == "off")
       {
         return;
       }
 
+      var entry = SimpleBot.TimeTag(SimpleBot.Clock) + " " + tag;
+      Ring(entry);
       WriteCheckpoint(entry);
     }
 
@@ -301,14 +360,13 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var abil = GetSpellAbilityId();
-      var watched = _watchedSpells != null && _watchedSpells.Contains(abil);
-      if (!watched && !IsUnitType(u, UNIT_TYPE_HERO))
+      var lvl = GetUnitAbilityLevel(u, abil);
+      if (!IsUnitType(u, UNIT_TYPE_HERO) && lvl < 2)
       {
         return;
       }
 
       var pid = GetPlayerId(GetOwningPlayer(u));
-      var lvl = GetUnitAbilityLevel(u, abil);
       var tgt = GetSpellTargetUnit();
       float tx;
       float ty;
@@ -328,15 +386,28 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
-      var abilCode = AiDebug.RawCode(abil);
-      var casterCode = AiDebug.RawCode(GetUnitTypeId(u));
-      CastRing[CastRingPos] = SimpleBot.TimeTag(SimpleBot.Clock) + " P" + I2S(pid) + " " + casterCode + " " + abilCode
-                              + " L" + I2S(lvl) + " (" + I2S(R2I(tx)) + "," + I2S(R2I(ty)) + ")";
-      CastRingPos = (CastRingPos + 1) % CastRingSize;
-      if ((watched && lvl >= 2) || TraceSpells)
+      var ix = R2I(tx);
+      var iy = R2I(ty);
+      var unitType = GetUnitTypeId(u);
+      _castT[_castPos] = SimpleBot.Clock;
+      _castPid[_castPos] = pid;
+      _castUnit[_castPos] = unitType;
+      _castAbil[_castPos] = abil;
+      _castLvl[_castPos] = lvl;
+      _castX[_castPos] = ix;
+      _castY[_castPos] = iy;
+      _castPos = (_castPos + 1) % CastRingSize;
+      if (_castCount < CastRingSize)
       {
-        var tag = "phase=pre-spell-effect abil=" + abilCode + " lvl=" + I2S(lvl) + " caster=" + casterCode + " pid=P"
-                  + I2S(pid) + " at=" + I2S(R2I(tx)) + "," + I2S(R2I(ty));
+        _castCount++;
+      }
+
+      // Only flush synchronous disk checkpoint when explicitly hunting freezes with -trace spells|all.
+      if (TraceSpells && AutoDumpFor != null)
+      {
+        var tag = "phase=pre-spell-effect abil=" + AiDebug.RawCode(abil) + " lvl=" + I2S(lvl)
+                  + " caster=" + AiDebug.RawCode(unitType) + " pid=P" + I2S(pid)
+                  + " at=" + I2S(ix) + "," + I2S(iy);
         RuntimeTrace.Record(tag);
         Checkpoint(tag);
       }
@@ -345,6 +416,11 @@ namespace WarcraftLegacies.Source.Ai
     internal static void RecordArenaPush()
     {
       ArenaPushes++;
+      if (AutoDumpFor == null || _traceMode == "off")
+      {
+        return;
+      }
+
       var now = SimpleBot.Clock;
       if (now - _arenaBurstStart > ArenaBurstWindow)
       {

@@ -26,16 +26,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static readonly int BanditKnight = FourCC("nbld");
     private static readonly int Bandit = FourCC("nban");
 
-    // 3 fixed ambush sites with 3 distinct Defias heroes
-    private static readonly float[] AmbushX = { 12200f, 15400f, 11800f };
-    private static readonly float[] AmbushY = { -8200f, -1800f, 3200f };
+    // 3 fixed ambush sites with 3 distinct Defias heroes (verified walkable in PathingMap.json)
+    private static readonly float[] AmbushX = { 12200f, 15400f, 11182f };
+    private static readonly float[] AmbushY = { -8200f, -1800f, 3366f };
     private static readonly int[] AmbushHero = { FourCC("OZg1"), FourCC("OZg2"), FourCC("OZg3") };
     private static readonly string[] AmbushName = { "Burning Steppes", "Thandol Approach", "Hillsbrad Foothills" };
+    private const int MaxAmbushPerSite = 6;
 
     private static bool _active;
     private static player _lordaeron;
     private static int _taxChest;
     private static int _turnCounter;
+    private static AiRepeat _convoyTask;
+    private static readonly List<unit>[] _siteUnits = { new(), new(), new() };
 
     private sealed class ActiveConvoy
     {
@@ -43,6 +46,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       internal int Gold;
       internal bool PassedBridge;
       internal bool Resolved;
+      internal trigger DeathTrig;
     }
 
     private static readonly List<ActiveConvoy> _convoys = new();
@@ -58,9 +62,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       _lordaeron = lordaeronPlayer;
       OpenThandolBridge();
 
-      GameTimeManager.RegisterOnTurnRepeating(1, () => AiApi.Safe("great alliance tax", OnTurn));
+      GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("great alliance tax", OnTurn),
+        1, () => _lordaeron != null && _lordaeron.GetPlayerData().Faction?.Name == "Lordaeron",
+        diagnosticName: "GreatAllianceTaxation:61");
 
-      AiApi.Every("tax convoy tick", 1.5f, TickConvoys);
+      _convoyTask = AiApi.Every("tax convoy tick", 1.5f, TickConvoys);
     }
 
     private static void OpenThandolBridge()
@@ -133,11 +139,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       var convoy = new ActiveConvoy { Unit = u, Gold = gold };
       _convoys.Add(convoy);
 
-      // Single death trigger -> drops fixed 250g Tax Coin
+      // Single death trigger -> drops fixed 250g Tax Coin (cleaned up on both death and delivery)
       var death = CreateTrigger();
+      convoy.DeathTrig = death;
       TriggerRegisterUnitEvent(death, u, EVENT_UNIT_DEATH);
       TriggerAddAction(death, () => AiApi.Safe("convoy destroyed", () =>
       {
+        DestroyTrigger(death);
+        convoy.DeathTrig = null;
         if (convoy.Resolved)
         {
           return;
@@ -152,15 +161,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       }));
 
-      // Spawn Defias ambush at 1 of 3 random sites ahead of the convoy
+      // Spawn Defias ambush at 1 of 3 random sites ahead of the convoy (capped at MaxAmbushPerSite living units/site)
       var site = GetRandomInt(0, 2);
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       var ax = AmbushX[site];
       var ay = AmbushY[site];
-      var hero = CreateUnit(hostile, AmbushHero[site], ax, ay, 225f);
-      SetHeroLevel(hero, 5, false);
-      for (var k = 0; k < 2; k++) CreateUnit(hostile, BanditKnight, ax - 80f + 160f * k, ay - 60f, 225f);
-      for (var k = 0; k < 3; k++) CreateUnit(hostile, Bandit, ax - 100f + 100f * k, ay + 80f, 225f);
+      var siteList = _siteUnits[site];
+      for (var i = siteList.Count - 1; i >= 0; i--)
+      {
+        if (GetUnitTypeId(siteList[i]) == 0 || GetUnitState(siteList[i], UNIT_STATE_LIFE) <= 0.405f)
+        {
+          siteList.RemoveAt(i);
+        }
+      }
+
+      if (siteList.Count < MaxAmbushPerSite)
+      {
+        var hero = CreateUnit(hostile, AmbushHero[site], ax, ay, 225f);
+        SetHeroLevel(hero, 5, false);
+        siteList.Add(hero);
+        for (var k = 0; k < 2 && siteList.Count < MaxAmbushPerSite; k++)
+        {
+          siteList.Add(CreateUnit(hostile, BanditKnight, ax - 80f + 160f * k, ay - 60f, 225f));
+        }
+
+        for (var k = 0; k < 3 && siteList.Count < MaxAmbushPerSite; k++)
+        {
+          siteList.Add(CreateUnit(hostile, Bandit, ax - 100f + 100f * k, ay + 80f, 225f));
+        }
+      }
 
       for (var i = 0; i < 24; i++)
       {
@@ -174,12 +203,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private static void TickConvoys()
     {
+      if (_convoys.Count == 0 && (_lordaeron == null || _lordaeron.GetPlayerData().Faction?.Name != "Lordaeron"))
+      {
+        _convoyTask?.Stop();
+        return;
+      }
+
       for (var i = _convoys.Count - 1; i >= 0; i--)
       {
         var c = _convoys[i];
         var u = c.Unit;
         if (c.Resolved || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
         {
+          if (c.DeathTrig != null)
+          {
+            DestroyTrigger(c.DeathTrig);
+            c.DeathTrig = null;
+          }
+
           _convoys.RemoveAt(i);
           continue;
         }
@@ -208,6 +249,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           if (dx * dx + dy * dy < 500f * 500f)
           {
             c.Resolved = true;
+            if (c.DeathTrig != null)
+            {
+              DestroyTrigger(c.DeathTrig);
+              c.DeathTrig = null;
+            }
+
             SetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD,
               GetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD) + c.Gold);
             RemoveUnit(u);

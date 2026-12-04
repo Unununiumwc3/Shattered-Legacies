@@ -33,6 +33,7 @@ public abstract class Channel : IPeriodicDisposableAction
   private readonly float _interval;
   private trigger? _cancelTrigger;
   private float _intervalLeft;
+  private bool _disposed; // [BOT] Prevent double-Dispose() when Duration <= 0.
 
   /// <summary>
   ///   The unit that is maintaining the channel. If it dies or is interrupted, the channel ends.
@@ -71,14 +72,29 @@ public abstract class Channel : IPeriodicDisposableAction
     if (Interval > 0)
     {
       RunInterval();
+      return;
+    }
+
+    // [BOT] Decrement Duration even when Interval == 0 so non-periodic channels expire properly.
+    Duration -= PeriodicEvents.SYSTEM_INTERVAL;
+    if (Duration <= 0)
+    {
+      Active = false;
     }
   }
 
   /// <inheritdoc />
   public void Dispose()
   {
+    // [BOT] Idempotent Dispose: PeriodicDisposableTrigger calls Dispose when Active becomes false.
+    if (_disposed)
+    {
+      return;
+    }
+
+    _disposed = true;
     Active = false;
-    _cancelTrigger.Dispose();
+    _cancelTrigger?.Dispose();
     _cancelTrigger = null;
     OnDispose();
   }
@@ -144,7 +160,8 @@ public abstract class Channel : IPeriodicDisposableAction
     Duration -= PeriodicEvents.SYSTEM_INTERVAL;
     if (Duration <= 0)
     {
-      Dispose();
+      // [BOT] Let PeriodicDisposableTrigger invoke Dispose() exactly once instead of double-disposing.
+      Active = false;
     }
   }
 }

@@ -112,10 +112,13 @@ namespace WarcraftLegacies.Source.Ai
           _mask.Remove(u);
           _next.Remove(u);
           _tries.Remove(u);
-          _units.RemoveAt(_cursor);
+          var last = _units.Count - 1;
+          _units[_cursor] = _units[last];
+          _units.RemoveAt(last);
           continue;
         }
 
+        var idx = _cursor;
         _cursor++;
         if (_next.TryGetValue(u, out var due) && SimpleBot.Clock < due)
         {
@@ -199,7 +202,13 @@ namespace WarcraftLegacies.Source.Ai
         _mask[u] = mask;
         if (all)
         {
-          _next[u] = SimpleBot.Clock + 100000f; // all on: never looked at again (kept to stay known)
+          // All autocasts handled: remove from active polling list immediately (keep _mask so Note() never re-adds).
+          _next.Remove(u);
+          _tries.Remove(u);
+          var last = _units.Count - 1;
+          _units[idx] = _units[last];
+          _units.RemoveAt(last);
+          _cursor = idx;
         }
       }
     }

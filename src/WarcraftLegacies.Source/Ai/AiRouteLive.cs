@@ -54,14 +54,21 @@ namespace WarcraftLegacies.Source.Ai
     internal static void CheckStructures(int first)
     {
       AiRoutes.Ready();
+      var anyChanged = false;
       var g = CreateGroup();
       for (var k = first; k < first + 6 && k < 24; k++)
       {
+        var hadAny = false;
         for (var i = 0; i < AiRouteData.Nodes; i++)
         {
-          AiRoutes._areaUnit[i * 24 + k] = null;
+          if (AiRoutes._areaUnit[i * 24 + k] != null)
+          {
+            hadAny = true;
+            AiRoutes._areaUnit[i * 24 + k] = null;
+          }
         }
 
+        var foundAny = false;
         GroupEnumUnitsOfPlayer(g, Player(k), null);
         unit u;
         while ((u = FirstOfGroup(g)) != null)
@@ -77,11 +84,21 @@ namespace WarcraftLegacies.Source.Ai
           if (node >= 0 && AiRoutes._areaUnit[node * 24 + k] == null)
           {
             AiRoutes._areaUnit[node * 24 + k] = u;
+            foundAny = true;
           }
+        }
+
+        if (hadAny || foundAny)
+        {
+          anyChanged = true;
         }
       }
 
       DestroyGroup(g);
+      if (anyChanged)
+      {
+        AiRoutes._costVersion++;
+      }
     }
 
     internal static bool FinishOff(unit cand)

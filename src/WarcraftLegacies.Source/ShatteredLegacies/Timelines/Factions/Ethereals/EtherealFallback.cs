@@ -87,8 +87,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
         }
       }
 
-      // Per-turn reinforcements at Aeris Landing
+      // Per-turn reinforcements at Aeris Landing (capped at 60 food total)
       _levy = new TurnLevy(p, eth, CampX, CampY - 320f, ShardGolemType, ArcaneGolemType, FateweaverType, NetherDrakeType)
+        .WithFoodCap(60)
         .WithOnSpawn(u =>
         {
           if (GetUnitTypeId(u) == FateweaverType)
@@ -138,15 +139,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       ApplyCosmeticEthereal(w1);
       ApplyCosmeticEthereal(w2);
 
-      AiApi.Every("ethereal harvest fx", 4f, () =>
+      AiRepeat fxTask = null;
+      fxTask = AiApi.Every("ethereal harvest fx", 4f, () =>
       {
-        if (GetUnitTypeId(w1) != 0)
+        if (p.GetPlayerData().Faction?.Name != EtherealFaction.FactionName)
+        {
+          fxTask?.Stop();
+          return;
+        }
+
+        var alive1 = GetUnitTypeId(w1) != 0;
+        var alive2 = GetUnitTypeId(w2) != 0;
+        if (!alive1 && !alive2)
+        {
+          fxTask?.Stop();
+          return;
+        }
+
+        if (alive1)
         {
           DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl",
             CampX - 310f, CampY + 190f));
         }
 
-        if (GetUnitTypeId(w2) != 0)
+        if (alive2)
         {
           DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl",
             CampX + 310f, CampY + 190f));

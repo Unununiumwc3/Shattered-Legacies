@@ -117,8 +117,70 @@ namespace WarcraftLegacies.Source.Ai
       return reserved;
     }
 
+    // Per-tick hero scan cache (eliminates 2x full GroupEnumUnitsOfPlayer per altar -> max 1 scan per tick)
+    // and per-(altar, heroType) 30s refusal backoff (eliminates thousands of repeated refused FreeOrders).
+    private static int _scanPid = -1;
+    private static float _scanAt = -1f;
+    private static readonly HashSet<int> _scanOwned = new();
+    private static readonly List<unit> _scanDeadNonLegends = new();
+    private static readonly Dictionary<unit, Dictionary<int, float>> _refuseUntil = new();
+
+    private static void EnsureHeroScan(player p)
+    {
+      var pid = GetPlayerId(p);
+      if (_scanPid == pid && _scanAt == SimpleBot.Clock)
+      {
+        return;
+      }
+
+      _scanPid = pid;
+      _scanAt = SimpleBot.Clock;
+      _scanOwned.Clear();
+      _scanDeadNonLegends.Clear();
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        SimpleBot.ProdOps++;
+        var t = GetUnitTypeId(u);
+        if (t != 0 && IsUnitType(u, UNIT_TYPE_HERO))
+        {
+          _scanOwned.Add(t);
+          if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f && !IsLegend(u))
+          {
+            _scanDeadNonLegends.Add(u);
+          }
+        }
+      }
+
+      DestroyGroup(g);
+    }
+
+    private static bool IsRefused(unit altar, int type)
+    {
+      return _refuseUntil.TryGetValue(altar, out var map) && map.TryGetValue(type, out var until) && SimpleBot.Clock < until;
+    }
+
+    private static void NoteRefused(unit altar, int type)
+    {
+      if (!_refuseUntil.TryGetValue(altar, out var map))
+      {
+        map = new Dictionary<int, float>();
+        _refuseUntil[altar] = map;
+      }
+
+      map[type] = SimpleBot.Clock + 30f;
+    }
+
     private static bool OrderHero(player p, unit altar, int type, unit hero)
     {
+      if (IsRefused(altar, type))
+      {
+        return false;
+      }
+
       var pid = GetPlayerId(p);
       if (HeroJobs[pid] == null)
       {
@@ -133,6 +195,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         HeroJobs[pid].Remove(job);
         HeroRefused[pid]++;
+        NoteRefused(altar, type);
         AltarReason[pid] = "WC3 refused " + GetObjectName(type);
         return false;
       }
@@ -155,11 +218,12 @@ namespace WarcraftLegacies.Source.Ai
       // 0.74.0: dead heroes first, always. The old turn-taking (a recruit after each revive) let a hero the bot was
       // SAVING for block the revive for good: the candidate loop below returns before the revive at its end
       // (autopilot with one altar: the hero never came back).
+      EnsureHeroScan(p);
       if (TryReviveAtAltar(p, altar))
       {
         return false;
       }
-      var owned = OwnedHeroTypes(p); // 0.81.0
+      var owned = _scanOwned; // 0.81.0 (cached per tick)
       var cand = new List<int>();
       if (AiConfig.Heroes.ContainsKey(faction.Name))
       {
@@ -363,24 +427,21 @@ namespace WarcraftLegacies.Source.Ai
         ReserveMissingFood(p, GetUnitTypeId(hero));
       }
 
-      // 0.81.0: dead heroes that are no legends (the fork's factions): revived the same way
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, p, null);
+      // 0.81.0: dead heroes that are no legends (the fork's factions): revived from per-tick cached scan
       unit dead = null;
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
+      for (var i = 0; i < _scanDeadNonLegends.Count; i++)
       {
-        GroupRemoveUnit(g, u);
-        if (dead == null && IsUnitType(u, UNIT_TYPE_HERO) && GetUnitTypeId(u) != 0
-            && GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f && !IsLegend(u)
-            && GetUnitAbilityLevel(u, SimpleBot.PermaDiesMarker) == 0 && !SimpleBot.PermaDead.Contains(GetUnitTypeId(u))
-            && p.GetPlayerData().GetObjectLimit(GetUnitTypeId(u)) > 0 && !AltarReserved(p, null, GetUnitTypeId(u)))
+        var u = _scanDeadNonLegends[i];
+        var ut = GetUnitTypeId(u);
+        if (ut != 0 && GetOwningPlayer(u) == p && GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f
+            && GetUnitAbilityLevel(u, SimpleBot.PermaDiesMarker) == 0 && !SimpleBot.PermaDead.Contains(ut)
+            && p.GetPlayerData().GetObjectLimit(ut) > 0 && !AltarReserved(p, null, ut))
         {
           dead = u;
+          break;
         }
       }
 
-      DestroyGroup(g);
       if (dead != null)
       {
         if (OrderHero(p, altar, GetUnitTypeId(dead), dead))

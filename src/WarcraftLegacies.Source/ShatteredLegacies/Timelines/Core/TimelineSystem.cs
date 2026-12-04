@@ -87,11 +87,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static void ArmAll()
     {
       _allArmed = true;
+      // Single whole-map scan shared across all ObjectiveHqLost instances (eliminates 15x full scans + 15 leaked rects at t=62s).
+      var byType = new Dictionary<int, List<unit>>();
+      var g = CreateGroup();
+      var bounds = GetWorldBounds();
+      GroupEnumUnitsInRect(g, bounds, null);
+      RemoveRect(bounds);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        var t = GetUnitTypeId(u);
+        if (!byType.TryGetValue(t, out var list))
+        {
+          list = new List<unit>();
+          byType[t] = list;
+        }
+
+        list.Add(u);
+      }
+
+      DestroyGroup(g);
       for (var i = 0; i < _quests.Count; i++)
       {
         if (_quests[i].HqLost != null)
         {
-          _quests[i].HqLost.Arm();
+          _quests[i].HqLost.Arm(byType);
         }
       }
     }

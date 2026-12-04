@@ -24,121 +24,137 @@ namespace WarcraftLegacies.Source.Ai
     private const float Pause = 300f;
     private const float AtTarget = 250f; // 0.37: within this the hero is "there": no new orders, no give-up
 
-    private static readonly Dictionary<string, unit> _hero = new();   // key: visit index + "|" + pid
-    private static readonly Dictionary<string, float> _since = new();
-    private static readonly Dictionary<string, float> _pauseUntil = new();
+    private static readonly Dictionary<int, unit> _hero = new();   // key: v * 24 + pid (zero string allocations)
+    private static readonly Dictionary<int, float> _since = new();
+    private static readonly Dictionary<int, float> _pauseUntil = new();
+    private static readonly unit[] _bestHeroCache = new unit[24];
+    private static readonly float[] _bestHeroAt = new float[24];
+
+    private static unit CachedBestHero(player p, int pid)
+    {
+      var h = _bestHeroCache[pid];
+      if (h != null && SimpleBot.Clock - _bestHeroAt[pid] < 10f
+          && GetUnitTypeId(h) != 0 && GetUnitState(h, UNIT_STATE_LIFE) > 0.405f && GetOwningPlayer(h) == p)
+      {
+        return h;
+      }
+
+      h = SimpleBot.BestHero(p);
+      _bestHeroCache[pid] = h;
+      _bestHeroAt[pid] = SimpleBot.Clock;
+      return h;
+    }
 
     public static void RunForBot(int botIndex)
     {
       if (botIndex >= SimpleBot.Bots.Count) return;
       var list = AiConfig.HeroVisits;
+      var p = SimpleBot.Bots[botIndex];
+      var pid = GetPlayerId(p);
+      var fac = p.GetPlayerData().Faction;
+      var perks = fac != null && SimpleBot.HasPerks(p);
       for (var v = 0; v < list.Count; v++)
       {
         var hv = list[v];
-        for (var b = botIndex; b <= botIndex; b++)
+        var key = v * 24 + pid;
+        var q = perks && (hv.Faction == "" || fac.Name == hv.Faction)
+          ? QuestAutoComplete.FindQuest(fac, hv.Quest)
+          : null;
+        var open = q != null && q.Progress == QuestProgress.Incomplete;
+        var hero = _hero.ContainsKey(key) ? _hero[key] : null;
+        float hx = hv.X, hy = hv.Y;
+        if (hv.AtBookPedestal && (open || hero != null))
         {
-          var p = SimpleBot.Bots[b];
-          var key = I2S(v) + "|" + I2S(GetPlayerId(p));
-          var fac = p.GetPlayerData().Faction;
-          var q = fac != null && SimpleBot.HasPerks(p) && (hv.Faction == "" || fac.Name == hv.Faction)
-            ? QuestAutoComplete.FindQuest(fac, hv.Quest)
-            : null;
-          var open = q != null && q.Progress == QuestProgress.Incomplete;
-          var hero = _hero.ContainsKey(key) ? _hero[key] : null;
-          float hx = hv.X, hy = hv.Y;
-          if (hv.AtBookPedestal && (open || hero != null))
-          {
-            AiRitual.Pedestal(ref hx, ref hy); // 0.50: WL puts the Book in Dalaran OR Gilneas -- where it really is
-          }
-
-          if (hero != null)
-          {
-            var alive = GetUnitTypeId(hero) != 0 && GetUnitState(hero, UNIT_STATE_LIFE) > 0.405f && GetOwningPlayer(hero) == p;
-            var dx = GetUnitX(hero) - hx;
-            var dy = GetUnitY(hero) - hy;
-            var there = dx * dx + dy * dy <= AtTarget * AtTarget;
-            // 0.37: never give up while standing at the target (Archimonde's 420 s channel outlasts GiveUp)
-            var late = !there && SimpleBot.Clock - _since[key] > GiveUp;
-            if (!open || !alive || late)
-            {
-              Release(key, hero);
-              if (late || (open && !alive))
-              {
-                _pauseUntil[key] = SimpleBot.Clock + Pause; // 0.37: also after "hero lost" (Old Hatreds looped)
-              }
-
-              SimpleBot.LogPin(SimpleBot.FacName(p) + ": hero visit '" + hv.Quest + "' "
-                               + (!open ? "done" : (!alive ? "hero lost" : "gave up after 8 min")));
-              continue;
-            }
-
-            if (!there)
-            {
-              AiRoutes.MoveVia(hero, hx, hy); // 0.37: not when there -- an order breaks a channel (0.50.1: by route)
-            }
-
-            if (hv.WithArmy)
-            {
-              Escort(p, hx, hy); // 0.39.6
-            }
-
-            continue;
-          }
-
-          if (!open || (_pauseUntil.ContainsKey(key) && SimpleBot.Clock < _pauseUntil[key]))
-          {
-            continue;
-          }
-
-          if (hv.Faction == "" && AnyUnderWay(v))
-          {
-            continue; // 0.36: shared quest -- another bot's hero is already on the way
-          }
-
-          if (hv.RequireCpId != 0 && !OwnsNode(p, hv.RequireCpId, hv.AllyCp))
-          {
-            continue;
-          }
-
-          if (hv.RequireGate != "" && !SimpleBot.GateOpen(hv.RequireGate))
-          {
-            continue; // 0.39.6: e.g. the Tomb of Sargeras is still closed
-          }
-
-          if (hv.WithArmy && !ArmyNear(p, hx, hy))
-          {
-            continue; // 0.39.6: wait until the army is close
-          }
-
-          if (hv.LastObjective && OpenObjectives(q) > 1)
-          {
-            continue; // 0.36: other objectives (turn, capital, Frozen Throne ...) still open
-          }
-
-          var best = hv.Hero != "" ? LegendUnit(p, hv.Hero) : SimpleBot.BestHero(p);
-          if (best == null || GetHeroLevel(best) < hv.MinLevel || best == SimpleBot._ragHero
-              || AiState.MissionUnits.Contains(best))
-          {
-            continue; // 0.36: never a hero that is already on a mission (another visit, Ragnaros)
-          }
-
-          if (hv.SameLandmass)
-          {
-            var lmT = Geography.Landmass(hx, hy);
-            if (lmT < 0 || Geography.Landmass(GetUnitX(best), GetUnitY(best)) != lmT)
-            {
-              continue;
-            }
-          }
-
-          _hero[key] = best;
-          _since[key] = SimpleBot.Clock;
-          AiState.MissionUnits.Add(best);
-
-          AiRoutes.MoveVia(best, hx, hy); // 0.50.1: by route (ferries, portals)
-          SimpleBot.LogPin(SimpleBot.FacName(p) + ": hero visit '" + hv.Quest + "' -- sends " + GetUnitName(best)
-                           + " (lvl " + I2S(GetHeroLevel(best)) + ")");
+          AiRitual.Pedestal(ref hx, ref hy); // 0.50: WL puts the Book in Dalaran OR Gilneas -- where it really is
         }
+
+        if (hero != null)
+        {
+          var alive = GetUnitTypeId(hero) != 0 && GetUnitState(hero, UNIT_STATE_LIFE) > 0.405f && GetOwningPlayer(hero) == p;
+          var dx = GetUnitX(hero) - hx;
+          var dy = GetUnitY(hero) - hy;
+          var there = dx * dx + dy * dy <= AtTarget * AtTarget;
+          // 0.37: never give up while standing at the target (Archimonde's 420 s channel outlasts GiveUp)
+          var late = !there && SimpleBot.Clock - _since[key] > GiveUp;
+          if (!open || !alive || late)
+          {
+            Release(key, hero);
+            if (late || (open && !alive))
+            {
+              _pauseUntil[key] = SimpleBot.Clock + Pause; // 0.37: also after "hero lost" (Old Hatreds looped)
+            }
+
+            SimpleBot.LogPin(SimpleBot.FacName(p) + ": hero visit '" + hv.Quest + "' "
+                             + (!open ? "done" : (!alive ? "hero lost" : "gave up after 8 min")));
+            continue;
+          }
+
+          if (!there)
+          {
+            AiRoutes.MoveVia(hero, hx, hy); // 0.37: not when there -- an order breaks a channel (0.50.1: by route)
+          }
+
+          if (hv.WithArmy)
+          {
+            Escort(p, hx, hy); // 0.39.6
+          }
+
+          continue;
+        }
+
+        if (!open || (_pauseUntil.ContainsKey(key) && SimpleBot.Clock < _pauseUntil[key]))
+        {
+          continue;
+        }
+
+        if (hv.Faction == "" && AnyUnderWay(v))
+        {
+          continue; // 0.36: shared quest -- another bot's hero is already on the way
+        }
+
+        if (hv.RequireCpId != 0 && !OwnsNode(p, hv.RequireCpId, hv.AllyCp))
+        {
+          continue;
+        }
+
+        if (hv.RequireGate != "" && !SimpleBot.GateOpen(hv.RequireGate))
+        {
+          continue; // 0.39.6: e.g. the Tomb of Sargeras is still closed
+        }
+
+        if (hv.WithArmy && !ArmyNear(p, hx, hy))
+        {
+          continue; // 0.39.6: wait until the army is close
+        }
+
+        if (hv.LastObjective && OpenObjectives(q) > 1)
+        {
+          continue; // 0.36: other objectives (turn, capital, Frozen Throne ...) still open
+        }
+
+        var best = hv.Hero != "" ? LegendUnit(p, hv.Hero) : CachedBestHero(p, pid);
+        if (best == null || GetHeroLevel(best) < hv.MinLevel || best == SimpleBot._ragHero
+            || AiState.MissionUnits.Contains(best))
+        {
+          continue; // 0.36: never a hero that is already on a mission (another visit, Ragnaros)
+        }
+
+        if (hv.SameLandmass)
+        {
+          var lmT = Geography.Landmass(hx, hy);
+          if (lmT < 0 || Geography.Landmass(GetUnitX(best), GetUnitY(best)) != lmT)
+          {
+            continue;
+          }
+        }
+
+        _hero[key] = best;
+        _since[key] = SimpleBot.Clock;
+        AiState.MissionUnits.Add(best);
+
+        AiRoutes.MoveVia(best, hx, hy); // 0.50.1: by route (ferries, portals)
+        SimpleBot.LogPin(SimpleBot.FacName(p) + ": hero visit '" + hv.Quest + "' -- sends " + GetUnitName(best)
+                         + " (lvl " + I2S(GetHeroLevel(best)) + ")");
       }
     }
 
@@ -162,7 +178,10 @@ namespace WarcraftLegacies.Source.Ai
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (GetOwningPlayer(u) == p && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !IsUnitType(u, UNIT_TYPE_PEON)
+        if (GetOwningPlayer(u) == p && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
+            && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !IsUnitType(u, UNIT_TYPE_PEON)
+            && !IsUnitHidden(u) && !IsUnitLoaded(u) && GetUnitMoveSpeed(u) > 1f
+            && !AiFerries.InTransit(u) && !AiFerries.IsBoat(u) && !AiRitual.Owns(u) && !AiSpells.Channelling(u)
             && !AiState.MissionUnits.Contains(u) && GetUnitCurrentOrder(u) == 0)
         {
           IssuePointOrder(u, "attack", x, y);
@@ -172,7 +191,7 @@ namespace WarcraftLegacies.Source.Ai
       DestroyGroup(g);
     }
 
-    private static void Release(string key, unit hero)
+    private static void Release(int key, unit hero)
     {
       if (!AiRitual.Owns(hero)) // 0.49: the Book carrier stays on its mission (the ritual channel must not be broken)
       {
@@ -188,7 +207,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       for (var i = 0; i < 24; i++)
       {
-        var key = I2S(v) + "|" + I2S(i);
+        var key = v * 24 + i;
         if (!_hero.ContainsKey(key))
         {
           continue;

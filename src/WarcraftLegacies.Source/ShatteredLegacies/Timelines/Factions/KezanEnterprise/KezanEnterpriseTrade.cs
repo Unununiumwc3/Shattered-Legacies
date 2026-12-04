@@ -205,10 +205,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
         if (Cargo[i] > 0)
         {
-          Unload(i);
+          if (Unload(i, out var supplyFull))
+          {
+            // Successfully unloaded everything
+          }
+          else if (supplyFull)
+          {
+            // Already at Trading Center and Oil Supply is full -> back off 10s instead of spamming shore moves every 2s.
+            TankerStart[i] = Clock - KezanEnterpriseConfig.TradeLegMax + 10f;
+            continue;
+          }
+
           if (Cargo[i] > 0)
           {
-            GoHomeTanker(i); // not home yet (stopped short), or the Oil Supply is full: try again
+            GoHomeTanker(i); // not home yet (stopped short): try again
             continue;
           }
         }
@@ -260,12 +270,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     }
 
     // at home: the cargo into the Oil Supply (what does not fit stays on board)
-    private static void Unload(int i)
+    private static bool Unload(int i, out bool supplyFull)
     {
+      supplyFull = false;
       var u = Tankers[i];
       if (!NearestCenter(GetUnitX(u), GetUnitY(u), out var hx, out var hy))
       {
-        return;
+        return false;
       }
 
       var dx = GetUnitX(u) - hx;
@@ -274,14 +285,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       var supply = KezanEnterpriseOil.Supply();
       if (supply == null || dx * dx + dy * dy > reach * reach)
       {
-        return;
+        return false;
       }
 
       var room = R2I(GetUnitState(supply, UNIT_STATE_MAX_MANA) - GetUnitState(supply, UNIT_STATE_MANA));
       var put = Cargo[i] < room ? Cargo[i] : room;
       if (put <= 0)
       {
-        return;
+        supplyFull = true;
+        return false;
       }
 
       SetUnitState(supply, UNIT_STATE_MANA, GetUnitState(supply, UNIT_STATE_MANA) + put);
@@ -289,6 +301,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       Cargo[i] = left;
       Delivered += put;
       Tag(u, "+" + I2S(put) + " oil", 80, 80, 80);
+      if (left > 0)
+      {
+        supplyFull = true;
+      }
+
+      return left == 0;
     }
 
     // the platform with the most oil that other tankers have not claimed yet (null = none worth going for)
@@ -338,22 +356,57 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       SetTextTagVisibility(tag, GetLocalPlayer() == Owner); // only the owner sees it (no game state)
     }
 
+    private static readonly List<unit> _centers = new();
+    private static float _centersAt = -100f;
+
+    private static void RefreshCenters()
+    {
+      if (_centers.Count > 0 && Clock - _centersAt < 15f)
+      {
+        var allAlive = true;
+        for (var i = _centers.Count - 1; i >= 0; i--)
+        {
+          var c = _centers[i];
+          if (GetUnitTypeId(c) != KezanEnterpriseObjects.TradingCenter || GetOwningPlayer(c) != Owner
+              || GetUnitState(c, UNIT_STATE_LIFE) <= 0.405f)
+          {
+            _centers.RemoveAt(i);
+            allAlive = false;
+          }
+        }
+
+        if (allAlive && _centers.Count > 0)
+        {
+          return;
+        }
+      }
+
+      _centers.Clear();
+      _centersAt = Clock;
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, Owner, null);
+      unit c2;
+      while ((c2 = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, c2);
+        if (GetUnitTypeId(c2) == KezanEnterpriseObjects.TradingCenter && GetUnitState(c2, UNIT_STATE_LIFE) > 0.405f)
+        {
+          _centers.Add(c2);
+        }
+      }
+
+      DestroyGroup(g);
+    }
+
     private static bool NearestCenter(float x, float y, out float hx, out float hy)
     {
       hx = 0f;
       hy = 0f;
+      RefreshCenters();
       var best = -1f;
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, Owner, null);
-      unit c;
-      while ((c = FirstOfGroup(g)) != null)
+      for (var i = 0; i < _centers.Count; i++)
       {
-        GroupRemoveUnit(g, c);
-        if (GetUnitTypeId(c) != KezanEnterpriseObjects.TradingCenter || GetUnitState(c, UNIT_STATE_LIFE) <= 0.405f)
-        {
-          continue;
-        }
-
+        var c = _centers[i];
         var dx = GetUnitX(c) - x;
         var dy = GetUnitY(c) - y;
         var d = dx * dx + dy * dy;
@@ -365,7 +418,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         }
       }
 
-      DestroyGroup(g);
       return best >= 0f;
     }
   }

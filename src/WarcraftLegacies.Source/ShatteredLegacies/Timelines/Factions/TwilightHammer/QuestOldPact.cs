@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.GameTime;
@@ -17,6 +18,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
   {
     private const float PortX = 21312f; // the Dragonmaw Port CP (n08T)
     private const float PortY = -3200f;
+    private const int MaxRiders = 8;
+    private readonly List<unit> _riders = new();
 
     internal QuestOldPact() : base("The Old Pact",
       "The Dragonmaw and the Twilight's Hammer marched together in the old Horde, and Zuluhed's clan once served the "
@@ -40,14 +43,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("old pact", () =>
       {
+        for (var i = _riders.Count - 1; i >= 0; i--)
+        {
+          if (GetUnitTypeId(_riders[i]) == 0 || GetUnitState(_riders[i], UNIT_STATE_LIFE) <= 0.405f)
+          {
+            _riders.RemoveAt(i);
+          }
+        }
+
         var cp = AiApi.SafeCp(UNIT_N08T_DRAGONMAW_PORT);
-        if (cp == null || cp.Unit == null || GetOwningPlayer(cp.Unit) != p || ClanInPlay())
+        if (cp == null || cp.Unit == null || GetOwningPlayer(cp.Unit) != p || ClanInPlay() || _riders.Count >= MaxRiders)
         {
           return;
         }
 
-        CreateUnit(p, DragonmawObjects.DragonRider, PortX, PortY - 256f, 270f);
-        CreateUnit(p, DragonmawObjects.DragonRider, PortX + 128f, PortY - 256f, 270f);
+        _riders.Add(CreateUnit(p, DragonmawObjects.DragonRider, PortX, PortY - 256f, 270f));
+        if (_riders.Count < MaxRiders)
+        {
+          _riders.Add(CreateUnit(p, DragonmawObjects.DragonRider, PortX + 128f, PortY - 256f, 270f));
+        }
       }), 3, () => p.GetPlayerData().Faction == whichFaction, diagnosticName: "QuestOldPact:41");
     }
 

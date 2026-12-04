@@ -38,7 +38,7 @@ public sealed class HealingWavePlus : Spell
     if (lastTarget != null)
     {
       var triggerEffect = effect.Create(TargetMarkEffect, lastTarget, "overhead");
-      EffectSystem.Add(triggerEffect, DeathTriggerDuration);
+      // [BOT] Let StartDeathTriggerTimer own triggerEffect disposal (avoids double-dispose with EffectSystem).
       StartDeathTriggerTimer(lastTarget, caster, healedUnits, triggerEffect);
     }
   }
@@ -93,32 +93,43 @@ public sealed class HealingWavePlus : Spell
     BuffSystem.Add(buff);
 
     var hasTriggeredWave = false;
+    var cleanedUp = false; // [BOT] Guard against double-disposing timers and mark effect.
 
     var deathCheckTimer = timer.Create();
+    var timeoutTimer = timer.Create();
+
+    void Cleanup()
+    {
+      if (cleanedUp)
+      {
+        return;
+      }
+
+      cleanedUp = true;
+      if (triggerEffect != null)
+      {
+        triggerEffect.Dispose();
+      }
+
+      deathCheckTimer.Dispose();
+      timeoutTimer.Dispose();
+    }
+
     deathCheckTimer.Start(0.1f, true, () =>
     {
       if (trackedTarget != null && trackedTarget.Life <= 0 && !hasTriggeredWave)
       {
-        PerformSecondaryWave(caster, trackedTarget, healedUnits);
         hasTriggeredWave = true;
-        if (triggerEffect != null)
-        {
-          triggerEffect.Dispose();
-        }
-        deathCheckTimer.Dispose();
+        Cleanup();
+        PerformSecondaryWave(caster, trackedTarget, healedUnits);
       }
       else if (trackedTarget == null)
       {
-        deathCheckTimer.Dispose();
+        Cleanup();
       }
     });
 
-    var timeoutTimer = timer.Create();
-    timeoutTimer.Start(DeathTriggerDuration, false, () =>
-    {
-      deathCheckTimer.Dispose();
-      timeoutTimer.Dispose();
-    });
+    timeoutTimer.Start(DeathTriggerDuration, false, Cleanup);
   }
 
   private void PerformSecondaryWave(unit caster, unit triggerPointUnit, HashSet<unit> healedUnits)
@@ -152,8 +163,7 @@ public sealed class HealingWavePlus : Spell
 
     if (lastHealedUnit != null)
     {
-      var healingWaveBuff = new HealingWaveBuff(caster, lastHealedUnit, DeathTriggerDuration);
-      BuffSystem.Add(healingWaveBuff);
+      // [BOT] StartDeathTriggerTimer already registers HealingWaveBuff (removed duplicate buff creation).
       StartDeathTriggerTimer(lastHealedUnit, caster, healedUnits);
     }
   }

@@ -445,6 +445,7 @@ namespace WarcraftLegacies.Source.Ai
       Committed[i] = null;
       CommitTime[i] = 0f;
       Cand[i] = 0;
+      AiBotGates.SyncPlayer(p);
     }
 
     internal static void RemoveBot(player p)
@@ -459,6 +460,9 @@ namespace WarcraftLegacies.Source.Ai
           Bots.RemoveAt(i);
         }
       }
+
+      AiBotGates.SyncPlayer(p);
+      AiGoals.ClearAll(p);
     }
 
     internal static bool IsBot(player p)

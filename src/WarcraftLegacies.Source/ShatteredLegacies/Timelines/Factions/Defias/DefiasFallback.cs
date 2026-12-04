@@ -61,6 +61,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       JoinCamp(p);
       Levy = new TurnLevy(p, defias, StartX + 128f, StartY - 512f, DefiasObjects.Bandit, DefiasObjects.Bandit,
         DefiasObjects.Bandit, DefiasObjects.Brigand)
+        .WithFoodCap(60)
         .WithOnSpawn(u => DefiasExperiencePower.Active?.OnUnitSpawned(u));
       DeadminesArena.Setup();
       HeroRevival.Register(p, defias, StartX, StartY, 60f);

@@ -9,39 +9,109 @@ namespace WarcraftLegacies.Source.Ai
   // attack-moves along the route with portal tickets, spread / staging / wait points.
   internal static class AiRouteChains
   {
+    private static bool[][] _accessSnap = new bool[29][];
+    private static float[] _accessAt = new float[29];
+    private static int[] _accessEpoch = new int[29];
+    private static int[] _treeEpoch = new int[AiRoutes.TreeSlots];
+    private static int[] _treeUse = new int[AiRoutes.TreeSlots];
+    private static int[] _costVer = new int[29];
+    private static int _useClock;
+
     internal static void ClearTrees()
     {
       for (var k = 0; k < AiRoutes.TreeSlots; k++)
       {
         AiRoutes._treeTo[k] = -1;
+        _treeEpoch[k] = 0;
+        _treeUse[k] = 0;
       }
     }
 
-    // the slot holding the tree for (p, to) at this moment -- computed if needed (round-robin replacement)
-    private static int TreeFor(player p, int to)
+    // Snapshot each player's portal-access flags at most once per SimpleBot.Clock tick (or portal count change)
+    // and bump _accessEpoch[pid] only on change -> TreeFor checks access in O(1) with 0 WC3 natives per unit.
+    private static int RefreshAccess(player p)
     {
-      RefreshEntryCosts(p);
-      for (var k = 0; k < AiRoutes.TreeSlots; k++)
+      var pid = p == null ? 28 : GetPlayerId(p);
+      var pCount = AiRoutes._pUnit.Count;
+      var snap = _accessSnap[pid];
+      if (snap != null && snap.Length == pCount && _accessAt[pid] == SimpleBot.Clock)
       {
-        if (AiRoutes._treeTo[k] == to && AiRoutes._treePlayer[k] == p && SameAccess(k, p))
+        return _accessEpoch[pid];
+      }
+
+      var changed = snap == null || snap.Length != pCount;
+      if (changed)
+      {
+        snap = new bool[pCount];
+        _accessSnap[pid] = snap;
+      }
+
+      for (var i = 0; i < pCount; i++)
+      {
+        var allow = AiRouteLive.PortalAllowed(p, i);
+        if (snap[i] != allow)
         {
-          return k;
+          snap[i] = allow;
+          changed = true;
         }
       }
 
-      var s = AiRoutes._treeNext;
-      AiRoutes._treeNext = (AiRoutes._treeNext + 1) % AiRoutes.TreeSlots;
-      BackwardTree(p, to, s);
-      return s;
+      _accessAt[pid] = SimpleBot.Clock;
+      if (changed || _accessEpoch[pid] == 0)
+      {
+        _accessEpoch[pid]++;
+      }
+
+      return _accessEpoch[pid];
+    }
+
+    // the slot holding the tree for (p, to) at this moment -- computed if needed (LRU eviction)
+    private static int TreeFor(player p, int to)
+    {
+      RefreshEntryCosts(p);
+      var epoch = RefreshAccess(p);
+      SameAccessCalls++;
+      var evict = 0;
+      var oldest = 2147483647;
+      for (var k = 0; k < AiRoutes.TreeSlots; k++)
+      {
+        if (AiRoutes._treeTo[k] == to && AiRoutes._treePlayer[k] == p && _treeEpoch[k] == epoch)
+        {
+          _useClock++;
+          _treeUse[k] = _useClock;
+          return k;
+        }
+
+        if (AiRoutes._treeTo[k] < 0)
+        {
+          evict = k;
+          oldest = -1;
+        }
+        else if (_treeUse[k] < oldest)
+        {
+          oldest = _treeUse[k];
+          evict = k;
+        }
+      }
+
+      BackwardTree(p, to, evict, epoch);
+      _useClock++;
+      _treeUse[evict] = _useClock;
+      return evict;
     }
 
     // Enemy-held nodes affect path costs as well as topology. Snapshot once per
-    // player/AI tick (the old cache's validity window), invalidating only on change.
-    private static void RefreshEntryCosts(player p)
+    // player/AI tick when structure/CP version changed (or at least every 5s).
+    internal static void RefreshEntryCosts(player p)
     {
       var pid = p == null ? 28 : GetPlayerId(p);
       var costs = AiRoutes._entryCosts[pid];
-      if (costs != null && AiRoutes._costAt[pid] == SimpleBot.Clock) return;
+      if (costs != null && (AiRoutes._costAt[pid] == SimpleBot.Clock
+          || (_costVer[pid] == AiRoutes._costVersion && SimpleBot.Clock - AiRoutes._costAt[pid] < 5f)))
+      {
+        return;
+      }
+
       var changed = costs == null;
       if (costs == null) costs = new float[AiRouteData.Nodes];
       for (var i = 0; i < costs.Length; i++)
@@ -53,30 +123,30 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.WaveOps += costs.Length;
       AiRoutes._entryCosts[pid] = costs;
       AiRoutes._costAt[pid] = SimpleBot.Clock;
+      _costVer[pid] = AiRoutes._costVersion;
       if (changed)
+      {
         for (var i = 0; i < AiRoutes.TreeSlots; i++)
-          if (AiRoutes._treePlayer[i] == p) AiRoutes._treeTo[i] = -1;
+        {
+          if (AiRoutes._treePlayer[i] == p)
+          {
+            AiRoutes._treeTo[i] = -1;
+            _treeUse[i] = 0;
+          }
+        }
+      }
     }
 
     internal static int SameAccessCalls;
 
-    private static bool SameAccess(int slot, player p)
-    {
-      SameAccessCalls++;
-      var access = AiRoutes._treeAccess[slot];
-      if (access == null || access.Length != AiRoutes._pUnit.Count) return false;
-      for (var i = 0; i < access.Length; i++)
-        if (access[i] != AiRouteLive.PortalAllowed(p, i)) return false;
-      return true;
-    }
-
-    private static void BackwardTree(player p, int to, int slot)
+    private static void BackwardTree(player p, int to, int slot, int epoch)
     {
       AiRoutes.Trees++;
       AiRoutes._treeTo[slot] = to;
       AiRoutes._treePlayer[slot] = p;
-      var access = new bool[AiRoutes._pUnit.Count];
-      for (var i = 0; i < access.Length; i++) access[i] = AiRouteLive.PortalAllowed(p, i);
+      _treeEpoch[slot] = epoch;
+      var pid = p == null ? 28 : GetPlayerId(p);
+      var access = _accessSnap[pid];
       AiRoutes._treeAccess[slot] = access;
       var n = AiRouteData.Nodes;
       if (AiRoutes._rdist == null)
@@ -131,9 +201,9 @@ namespace WarcraftLegacies.Source.Ai
           for (var k = 0; k < pin.Count; k++)
           {
             var pe = pin[k];
-            if (!AiRouteLive.PortalAllowed(p, pe))
+            if (access == null || pe >= access.Length || !access[pe])
             {
-              continue; // 0.48: another player's waygate
+              continue; // 0.48: another player's waygate (uses cached tick snapshot)
             }
 
             relax++;
@@ -288,6 +358,30 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.OpOrders++;
       SimpleBot.OrdersIssued++;
       return true;
+    }
+
+    // Batch helper for AiArmy.Select: resolves destination node and backward tree ONCE for an entire army loop.
+    internal static void PrepareTree(player p, float tx, float ty, out int toNode, out int tb)
+    {
+      AiRoutes.Ready();
+      toNode = AiRoutes.StartNode(tx, ty);
+      tb = toNode >= 0 ? TreeFor(p, toNode) * AiRouteData.Nodes : -1;
+    }
+
+    internal static bool ReachablePrepared(float ux, float uy, int toNode, int tb)
+    {
+      if (toNode < 0 || tb < 0)
+      {
+        return true;
+      }
+
+      var from = AiRoutes.StartNode(ux, uy);
+      if (from < 0 || from == toNode)
+      {
+        return true;
+      }
+
+      return AiRoutes._rdone[tb + from];
     }
 
     // 0.46: can a unit at (ux, uy) walk (or take a portal) to (tx, ty)? Unknown ground counts as reachable.

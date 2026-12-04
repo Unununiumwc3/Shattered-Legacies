@@ -25,9 +25,11 @@ import struct
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-HARD = re.compile(r"(?<!Per)Interval$")         # a time between ticks ("DamagePerInterval" is an amount)
+HARD = re.compile(r"(?<!Per)Interval(seconds)?$") # a time between ticks ("DamagePerInterval" is an amount)
 SOFT = re.compile(r"(Delay|Frequency|Period)$")
+MIN_INTERVAL = 0.05  # sub-frame periodic intervals (e.g. 0.001s on AUls / TP11) stall or freeze WC3
 STOCK_COLUMNS = 4  # AbilityData.slk has data columns for levels 1-4
+CRITICAL_FALLBACKS = ("adur", "ahdu", "aare", "Osh3", "Osh4")
 
 
 def _raw(number):
@@ -120,21 +122,29 @@ def check(root=ROOT):
             label = sorted(names.get(fid, ()))
             hard = any(HARD.search(n) for n in label)
             soft = any(SOFT.search(n) for n in label)
-            if not hard and not soft:
+            crit = fid in CRITICAL_FALLBACKS
+            if not hard and not soft and not crit:
                 continue
             stock_l1 = base_values.get(fid, {}).get(1) or 0
+            written_l1 = by_level.get(1, {}).get(fid)
             set_somewhere = any((lv.get(fid) or 0) > 0 for lv in by_level.values())
             if stock_l1 <= 0 and not set_somewhere:
+                continue
+            # For duration/area/distance fallbacks, skip if L1 was explicitly set to 0 by the map (e.g. permanent ward / single-target)
+            if crit and not hard and not soft and written_l1 is not None and written_l1 <= 0:
                 continue
             for level in range(1, int(alev) + 1):
                 written = by_level.get(level, {}).get(fid)
                 if written is not None:
-                    if hard and written <= 0:
-                        problems.append(f"{own} (base {base}, {alev} levels) level {level}: {fid} {label[0]} = {written}")
+                    if hard and written < MIN_INTERVAL:
+                        problems.append(f"{own} (base {base}, {alev} levels) level {level}: {fid} {label[0]} = {written} (< {MIN_INTERVAL})")
                     continue
                 fallback = base_values.get(fid, {}).get(level, 0) if level <= STOCK_COLUMNS else 0
                 if not fallback or fallback <= 0:
-                    problems.append(f"{own} (base {base}, {alev} levels) level {level}: {fid} {label[0]} not set, "
+                    # Skip crit fallbacks when the map only customized L1 to a tiny marker value or didn't raise above stock
+                    if crit and not hard and not soft and (written_l1 is not None and written_l1 < 0.05):
+                        continue
+                    problems.append(f"{own} (base {base}, {alev} levels) level {level}: {fid} {label[0] if label else fid} not set, "
                                     f"falls back to 0 -- set it like the level below")
     return problems
 

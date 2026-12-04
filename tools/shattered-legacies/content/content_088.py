@@ -246,8 +246,8 @@ def main():
         s("fart", BTN + "BTNPlagueCloud.blp"), s("ftat", "Abilities\\Spells\\Undead\\PlagueCloud\\PlagueCloudtarget.mdl")])
     plague = I("ZombiePlague", "A", "ability")
     write("ability", plague, "ACff", [
-        s("anam", "Zombie Plague"), s("ansf", "(plague boar)"), n("Fae1", 0, 1, 1), r("adur", 3600, 1),
-        r("ahdu", 3600, 1), r("acdn", 0, 1), n("amcs", 0, 1), r("aran", 600, 1), s("abuf", plague_buff, 1),
+        s("anam", "Zombie Plague"), s("ansf", "(plague boar)"), n("Fae1", 0, 1, 1), r("adur", 180, 1),
+        r("ahdu", 180, 1), r("acdn", 0, 1), n("amcs", 0, 1), r("aran", 600, 1), s("abuf", plague_buff, 1),
         s("atar", "air,ground,organic,enemy,neutral", 1), s("aart", BTN + "BTNPlagueCloud.blp")])
     boar = I("PlagueBoar", "n", "unit")
     write("unit", boar, "nqb1", merged(mods_of("unit", "nqb1"), [

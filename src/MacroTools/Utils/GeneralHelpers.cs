@@ -28,6 +28,8 @@ public static class GeneralHelpers
   public static Rectangle GetRectFromCircle(Point center, float radius) =>
     new(center.X - radius, center.Y - radius, center.X + radius, center.Y + radius);
 
+  private static readonly conditionfunc _enumDestructablesFilter = conditionfunc.Create(EnumDestructablesInCircleFilter); // [BOT] Reuse filter instead of leaking boolexpr on every call.
+
   /// <summary>
   /// Performs an action on all destructables in a circle.
   /// </summary>
@@ -40,8 +42,9 @@ public static class GeneralHelpers
 
     _enumDestructableCenter = center;
     _enumDestructableRadius = radius;
-    var circleAsRectangle = GetRectFromCircle(center, radius);
-    circleAsRectangle.Rect.EnumerateDestructables(conditionfunc.Create(EnumDestructablesInCircleFilter), actionFunc);
+    // [BOT] Reuse _tempRect + cached conditionfunc (eliminates rect and boolexpr handle leaks per call).
+    SetRect(_tempRect, center.X - radius, center.Y - radius, center.X + radius, center.Y + radius);
+    _tempRect.EnumerateDestructables(_enumDestructablesFilter, actionFunc);
   }
 
   /// <summary>

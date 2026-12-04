@@ -401,7 +401,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           while ((u = FirstOfGroup(g)) != null)
           {
             GroupRemoveUnit(g, u);
-            if (u == glass || GetUnitTypeId(u) == 0)
+            if (u == glass || GetUnitTypeId(u) == 0 || !u.IsRemovable())
             {
               continue;
             }
@@ -500,30 +500,45 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       private int _held;
       private effect _fx;
+      private QuestData _archQuest;
+      private bool _archLookedUp;
+      private AiRepeat _repeat;
 
       internal ObjectiveGarithosWorldTree()
       {
         SetDescription("Channel Garithos at the World Tree for 60 seconds before Archimonde wins");
         Position = Regions.ArchimondeChannel.Center;
         DisplaysPosition = true;
-        AiApi.Every("garithos tree race", 1f, () =>
+        _repeat = AiApi.Every("garithos tree race", 1f, () =>
         {
           if (Progress == QuestProgress.Complete || Progress == QuestProgress.Failed)
           {
             if (_fx != null) { DestroyEffect(_fx); _fx = null; }
+            _repeat?.Stop();
             return;
           }
 
-          // User-confirmed rule: Garithos FAILS if Archimonde wins the World Tree race
-          if (FactionManager.TryGetFactionByName("Legion", out var legion))
+          // User-confirmed rule: Garithos FAILS if Archimonde wins the World Tree race (safe lookup without throwing)
+          if (!_archLookedUp && FactionManager.TryGetFactionByName("Legion", out var legion))
           {
-            var archQuest = legion.GetQuestByType<QuestConsumeTree>();
-            if (archQuest != null && archQuest.Progress == QuestProgress.Complete)
+            var quests = legion.GetAllQuests();
+            for (var i = 0; i < quests.Count; i++)
             {
-              if (_fx != null) { DestroyEffect(_fx); _fx = null; }
-              Progress = QuestProgress.Failed;
-              return;
+              if (quests[i] is QuestConsumeTree)
+              {
+                _archQuest = quests[i];
+                _archLookedUp = true;
+                break;
+              }
             }
+          }
+
+          if (_archQuest != null && _archQuest.Progress == QuestProgress.Complete)
+          {
+            if (_fx != null) { DestroyEffect(_fx); _fx = null; }
+            Progress = QuestProgress.Failed;
+            _repeat?.Stop();
+            return;
           }
 
           var g = CurrentGarithos;
@@ -547,6 +562,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           {
             if (_fx != null) { DestroyEffect(_fx); _fx = null; }
             Progress = QuestProgress.Complete;
+            _repeat?.Stop();
           }
         });
       }
@@ -572,17 +588,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private sealed class ObjectiveGarithosNorthrend : Objective
     {
+      private AiRepeat _repeat;
+
       internal ObjectiveGarithosNorthrend()
       {
         SetDescription("Bring Empowered Garithos to Northrend");
-        AiApi.Every("garithos northrend", 2f, () =>
+        _repeat = AiApi.Every("garithos northrend", 2f, () =>
         {
-          if (Progress == QuestProgress.Complete) return;
+          if (Progress == QuestProgress.Complete)
+          {
+            _repeat?.Stop();
+            return;
+          }
+
           var g = CurrentGarithos;
           if (g != null && GetUnitTypeId(g) == GarithosEmpoweredId && GetUnitState(g, UNIT_STATE_LIFE) > 0.405f
               && GetUnitY(g) > 13000f)
           {
             Progress = QuestProgress.Complete;
+            _repeat?.Stop();
           }
         });
       }

@@ -17,6 +17,31 @@ namespace WarcraftLegacies.Source.Ai
     // 0.71.0: the escort's next stop (call it whenever it changes); the army walks ahead of the escort towards it
     public static void SetEscortGoal(player p, float x, float y) => AiMissions.SetEscortGoal(p, x, y);
 
+    // Composable movement goal API: fork quests, events and factions can declare strategic goals for bots without
+    // modifying AiRoutes/AiCombat. Goals route cleanly through AiRouteChains, AiPortals and AiFerries.
+    public static void SetPointGoal(player p, string key, int kind, float x, float y,
+      int priority = AiGoalPriority.Normal, float durationSec = 0f, float radius = 600f,
+      bool wholeArmy = true, bool completeOnArrive = false) =>
+      AiGoals.SetPoint(p, key, kind, x, y, priority, durationSec, radius, wholeArmy, completeOnArrive);
+
+    public static void SetUnitGoal(player p, string key, int kind, unit target,
+      int priority = AiGoalPriority.Normal, float durationSec = 0f, bool wholeArmy = true) =>
+      AiGoals.SetUnit(p, key, kind, target, priority, durationSec, wholeArmy);
+
+    public static void SetCpGoal(player p, string key, int cpUnitTypeId,
+      int priority = AiGoalPriority.Normal, float durationSec = 0f, bool wholeArmy = false)
+    {
+      var cp = SimpleBot.SafeCp(cpUnitTypeId);
+      if (cp != null && cp.Unit != null)
+      {
+        AiGoals.SetUnit(p, key, AiGoalKind.CaptureCp, cp.Unit, priority, durationSec, wholeArmy);
+      }
+    }
+
+    public static void ClearGoal(player p, string key) => AiGoals.Clear(p, key);
+    public static void ClearGoals(player p) => AiGoals.ClearAll(p);
+    public static bool HasGoal(player p, string key) => AiGoals.Has(p, key);
+
     public static bool IsBot(player p) => SimpleBot.IsBot(p);
 
     // 0.88.0: the bot's landmass id of a point (0 = Eastern Kingdoms / Northrend, 1 = Kalimdor; Geography's grid)

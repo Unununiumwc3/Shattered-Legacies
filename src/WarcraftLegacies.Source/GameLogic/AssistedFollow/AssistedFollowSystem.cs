@@ -22,6 +22,7 @@ public static class AssistedFollowSystem
   private static readonly HashSet<unit> _internallyOrderedUnits = new();
 
   private static bool _isSetup;
+  private static bool _eventsRegistered; // [BOT] Defer 7 global order triggers + 32 Hz tick until at least one player enables SmartFollow.
   private static int _pendingFollowerStateIndex;
 
   /// <summary>Returns whether Smart Follow is active for the specified player.</summary>
@@ -32,7 +33,11 @@ public static class AssistedFollowSystem
   public static void SetPlayerEnabled(player whichPlayer, bool enabled)
   {
     PlayerData.ByHandle(whichPlayer).UpdatePlayerSetting("SmartFollowEnabled", enabled);
-    if (!enabled)
+    if (enabled)
+    {
+      EnsureEventsRegistered();
+    }
+    else
     {
       ResetPlayerTracking(whichPlayer);
     }
@@ -47,6 +52,26 @@ public static class AssistedFollowSystem
     }
 
     _isSetup = true;
+    for (var i = 0; i < 24; i++)
+    {
+      var p = Player(i);
+      if (GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING && GetPlayerController(p) == MAP_CONTROL_USER
+          && IsPlayerEnabled(p))
+      {
+        EnsureEventsRegistered();
+        break;
+      }
+    }
+  }
+
+  private static void EnsureEventsRegistered()
+  {
+    if (_eventsRegistered)
+    {
+      return;
+    }
+
+    _eventsRegistered = true;
     PlayerUnitEvents.Register(UnitTypeEvent.ReceivesTargetOrder, OnTargetOrder);
     PlayerUnitEvents.Register(UnitTypeEvent.ReceivesPointOrder, OnPointOrder);
     PlayerUnitEvents.Register(UnitTypeEvent.ReceivesOrder, OnImmediateOrder);
@@ -186,6 +211,11 @@ public static class AssistedFollowSystem
 
   private static bool OnPeriodic()
   {
+    if (_pendingBindings.Count == 0 && _pendingFollowerStates.Count == 0)
+    {
+      return true;
+    }
+
     ProcessPendingBindings();
     ProcessPendingFollowerOrders();
     return true;

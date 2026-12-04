@@ -20,16 +20,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private const float Range = 420f;
     private const int PerCast = 3;
     private const float RoamSeconds = 30f;
+    private const float MaxBoarLife = 180f;
+    private const int MaxZombies = 40;
     private static readonly int Zombie = FourCC("nzom");
     private static readonly int InvulnerableAbil = FourCC("Avul");
+    private static readonly int LocustAbil = FourCC("Aloc");
+    private static readonly int TimedLifeBuff = FourCC("BTLF");
     private const string FxInfect = "Abilities\\Spells\\Undead\\PlagueCloud\\PlagueCloudCaster.mdl";
 
     // Destinations: Orgrimmar, Thunder Bluff, Nordrassil, Auberdine, Feathermoon, Theramore
     private static readonly float[] TargetX = { -7424f, -15552f, -10496f, -16640f, -20288f, -7488f };
     private static readonly float[] TargetY = { -448f, -4096f, 10944f, 10048f, -8768f, -8768f };
-    // Intermediate walkable waypoints (Barrens hub for northern routes, Mulgore for TB, Desolace/Feralas for Feathermoon, Dustwallow for Theramore)
-    private static readonly float[] MidX = { -11500f, -13800f, -12200f, -13500f, -16500f, -10200f };
-    private static readonly float[] MidY = { -4200f, -6200f, 1800f, 2500f, -8600f, -8500f };
+    // Intermediate walkable waypoints (verified against PathingMap.json)
+    private static readonly float[] MidX = { -11500f, -13800f, -11891f, -13722f, -16500f, -10200f };
+    private static readonly float[] MidY = { -4200f, -6200f, 1717f, 2628f, -8600f, -8756f };
 
     private sealed class BoarState
     {
@@ -43,12 +47,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       internal int StuckTicks;
       internal bool Arrived;
       internal float RoamLeft;
+      internal float LifeLeft;
     }
 
     private static readonly List<BoarState> _boars = new();
     private static readonly HashSet<unit> _infected = new();
+    private static readonly List<unit> _zombies = new();
+    private static readonly List<unit> _goneScratch = new();
     private static player _scourge;
     private static bool _started;
+    private static AiRepeat _watchTask;
+    private static AiRepeat _spreadTask;
+    private static AiRepeat _marchTask;
+    private static AiRepeat _eatTask;
+    private static trigger _noFireTrig;
+    private static trigger _deathTrig;
+    private static AbilitySpecificDummyCaster _plagueCaster;
 
     // Permanent first-fall tracking for the three required northern landmarks
     private static bool _dalaranSeen;
@@ -60,7 +74,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     internal static void Setup()
     {
-      AiApi.Every("plague goes south", 5f, Watch);
+      _watchTask = AiApi.Every("plague goes south", 5f, Watch);
       var done = CreateTrigger();
       for (var i = 0; i < 24; i++)
       {
@@ -77,6 +91,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             UpdateLandmarkFalls();
             if (CanUnlock(p))
             {
+              DestroyTrigger(done);
               Start(p);
             }
           });
@@ -167,6 +182,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static void Start(player p)
     {
       _started = true;
+      _watchTask?.Stop();
       _scourge = p;
       AiApi.SetPlagueActive();
       var lich = CreateUnit(p, Objects088.Amnennar, DownsX, DownsY, 270f);
@@ -182,9 +198,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       for (var k = 0; k < 4; k++) CreateUnit(p, FourCC("ugho"), DownsX - 150f + 100f * k, DownsY + 120f, 270f);
 
       // Prevent Scourge units (Amnennar and Razorfen defenders) from attacking their own event plague boars
-      var noFire = CreateTrigger();
-      TriggerRegisterPlayerUnitEvent(noFire, p, EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER, null);
-      TriggerAddAction(noFire, () =>
+      _noFireTrig = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(_noFireTrig, p, EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER, null);
+      TriggerAddAction(_noFireTrig, () =>
       {
         var tgt = GetOrderTargetUnit();
         if (tgt != null && GetUnitTypeId(tgt) == Objects088.PlagueBoar)
@@ -221,23 +237,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             DestY = TargetY[b] + GetRandomReal(-200f, 200f),
             LastX = ox,
             LastY = oy,
-            RoamLeft = RoamSeconds
+            RoamLeft = RoamSeconds,
+            LifeLeft = MaxBoarLife
           };
           IssuePointOrder(boar, "move", MidX[b] + GetRandomReal(-150f, 150f), MidY[b] + GetRandomReal(-150f, 150f));
           _boars.Add(st);
         }
       }
 
-      AiApi.Every("plague spread", 1.5f, Spread);
-      AiApi.Every("plague march", 2f, March);
-      AiApi.Every("plague eats", 1f, Eat);
-      var death = CreateTrigger();
+      _plagueCaster = DummyCasterManager.GetAbilitySpecificDummyCaster(Objects088.ZombiePlague, ORDER_FAERIE_FIRE);
+      _spreadTask = AiApi.Every("plague spread", 1.5f, Spread);
+      _marchTask = AiApi.Every("plague march", 2f, March);
+      _eatTask = AiApi.Every("plague eats", 1f, Eat);
+      _deathTrig = CreateTrigger();
       for (var i = 0; i < 28; i++)
       {
-        TriggerRegisterPlayerUnitEvent(death, Player(i), EVENT_PLAYER_UNIT_DEATH, null);
+        TriggerRegisterPlayerUnitEvent(_deathTrig, Player(i), EVENT_PLAYER_UNIT_DEATH, null);
       }
 
-      TriggerAddAction(death, () =>
+      TriggerAddAction(_deathTrig, () =>
       {
         var u = GetTriggerUnit();
         if (!_infected.Remove(u) || IsUnitType(u, UNIT_TYPE_HERO) || GetUnitTypeId(u) == Zombie)
@@ -245,7 +263,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           return;
         }
 
-        CreateUnit(_scourge, Zombie, GetUnitX(u), GetUnitY(u), GetUnitFacing(u));
+        // Prune dead zombies and cap active plague zombies to avoid late-game unit bloat
+        for (var i = _zombies.Count - 1; i >= 0; i--)
+        {
+          if (GetUnitTypeId(_zombies[i]) == 0 || GetUnitState(_zombies[i], UNIT_STATE_LIFE) <= 0.405f)
+          {
+            _zombies.RemoveAt(i);
+          }
+        }
+
+        if (_zombies.Count >= MaxZombies)
+        {
+          return;
+        }
+
+        var z = CreateUnit(_scourge, Zombie, GetUnitX(u), GetUnitY(u), GetUnitFacing(u));
+        UnitApplyTimedLife(z, TimedLifeBuff, 120f);
+        _zombies.Add(z);
       });
       for (var i = 0; i < 24; i++)
       {
@@ -258,6 +292,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       AiApi.LogPin("The plague goes south (P" + I2S(GetPlayerId(p)) + ")");
     }
 
+    private static void CheckDone()
+    {
+      if (_boars.Count > 0)
+      {
+        return;
+      }
+
+      if (_noFireTrig != null)
+      {
+        DestroyTrigger(_noFireTrig);
+        _noFireTrig = null;
+      }
+
+      _spreadTask?.Stop();
+      _marchTask?.Stop();
+
+      if (_infected.Count > 0)
+      {
+        return;
+      }
+
+      _eatTask?.Stop();
+      if (_deathTrig != null)
+      {
+        DestroyTrigger(_deathTrig);
+        _deathTrig = null;
+      }
+    }
+
     private static void March()
     {
       for (var i = _boars.Count - 1; i >= 0; i--)
@@ -266,6 +329,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         var boar = st.Unit;
         if (GetUnitTypeId(boar) == 0 || GetUnitState(boar, UNIT_STATE_LIFE) <= 0.405f)
         {
+          _boars.RemoveAt(i);
+          continue;
+        }
+
+        st.LifeLeft -= 2f;
+        if (st.LifeLeft <= 0f)
+        {
+          RemoveUnit(boar);
           _boars.RemoveAt(i);
           continue;
         }
@@ -335,11 +406,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           }
         }
       }
+
+      CheckDone();
     }
 
     private static void Spread()
     {
-      var caster = DummyCasterManager.GetGlobalDummyCaster();
+      if (_boars.Count == 0)
+      {
+        CheckDone();
+        return;
+      }
+
       for (var i = _boars.Count - 1; i >= 0; i--)
       {
         var boar = _boars[i].Unit;
@@ -362,18 +440,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             continue;
           }
 
-          // Cast from Target origin so dummy u00X (umvs=1) never fails turn-rate before RemoveAbility.
-          caster.CastUnit(boar, Objects088.ZombiePlague, ORDER_FAERIE_FIRE, 1, u, DummyCastOriginType.Target);
+          // Count every CastUnit attempt so immune/resistant units cannot trigger unbounded dummy-cast storms.
+          cast++;
+          _plagueCaster.CastUnit(boar, 1, u, DummyCastOriginType.Target);
           if (GetUnitAbilityLevel(u, Objects088.ZombiePlagueBuff) > 0)
           {
             _infected.Add(u);
             DestroyEffect(AddSpecialEffectTarget(FxInfect, u, "origin"));
-            cast++;
           }
         }
 
         DestroyGroup(g);
       }
+
+      CheckDone();
     }
 
     private static bool Victim(unit u)
@@ -382,11 +462,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       return GetPlayerId(owner) < 24
              && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
              && !IsUnitHidden(u)
+             && !IsUnitLoaded(u)
+             && !BlzIsUnitInvulnerable(u)
+             && GetUnitMoveSpeed(u) > 1f
              && !IsUnitType(u, UNIT_TYPE_STRUCTURE)
              && !IsUnitType(u, UNIT_TYPE_MECHANICAL)
              && !IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE)
              && !IsUnitType(u, UNIT_TYPE_ETHEREAL)
              && GetUnitAbilityLevel(u, InvulnerableAbil) == 0
+             && GetUnitAbilityLevel(u, LocustAbil) == 0
              && GetUnitTypeId(u) != Zombie
              && GetUnitAbilityLevel(u, Objects088.ZombiePlagueBuff) == 0
              && !_infected.Contains(u)
@@ -396,12 +480,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     // 2 life a second; dispelling removes the buff and immediately clears infection status
     private static void Eat()
     {
-      var gone = new List<unit>();
+      if (_infected.Count == 0)
+      {
+        CheckDone();
+        return;
+      }
+
+      _goneScratch.Clear();
       foreach (var u in _infected)
       {
         if (GetUnitTypeId(u) == 0)
         {
-          gone.Add(u);
+          _goneScratch.Add(u);
           continue;
         }
 
@@ -412,7 +502,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
         if (GetUnitAbilityLevel(u, Objects088.ZombiePlagueBuff) == 0)
         {
-          gone.Add(u);
+          _goneScratch.Add(u);
           continue;
         }
 
@@ -423,10 +513,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       }
 
-      for (var i = 0; i < gone.Count; i++)
+      for (var i = 0; i < _goneScratch.Count; i++)
       {
-        _infected.Remove(gone[i]);
+        _infected.Remove(_goneScratch[i]);
       }
+
+      CheckDone();
     }
   }
 }

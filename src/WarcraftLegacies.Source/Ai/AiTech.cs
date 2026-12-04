@@ -253,7 +253,13 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      if (!SimpleBot.IsBot(owner) || !ControlPointManager.Instance.UnitIsControlPoint(u))
+      if (!ControlPointManager.Instance.UnitIsControlPoint(u))
+      {
+        return;
+      }
+
+      AiRoutes._costVersion++;
+      if (!SimpleBot.IsBot(owner))
       {
         return;
       }

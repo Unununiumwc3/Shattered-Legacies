@@ -196,9 +196,14 @@ namespace WarcraftLegacies.Source.Ai
         var homeLm = HomeLandmass(p, lm);
         diag.HomeLm = homeLm;
 
-        var defend = AiDefense.Pick(p, pid, tx, ty); // 0.43.2: reach + hysteresis (was FindDefenseTarget(p): anywhere)
-        var escort = AiMissions.EscortTarget(p);
-        if (escort != null)
+        var criticalGoal = AiGoals.Resolve(p, pid, tx, ty, AiGoalPriority.Critical);
+        var defend = criticalGoal == null ? AiDefense.Pick(p, pid, tx, ty) : null; // 0.43.2: reach + hysteresis
+        var escort = criticalGoal == null ? AiMissions.EscortTarget(p) : null;
+        if (criticalGoal != null)
+        {
+          state = ExecuteGoal(p, pid, criticalGoal);
+        }
+        else if (escort != null)
         {
           state = "escort";
           NoteTarget(p, pid, escort, "escort");
@@ -263,9 +268,17 @@ namespace WarcraftLegacies.Source.Ai
           var fac = p.GetPlayerData().Faction;
           SimpleBot.BotTargetName[pid] = "-";
 
+          // High-priority scripted goal (AiGoalPriority.High+) outranks kill targets and territorial expansion.
+          var goal = AiGoals.Resolve(p, pid, tx, ty, AiGoalPriority.High);
+          if (goal != null)
+          {
+            state = ExecuteGoal(p, pid, goal);
+            handled = true;
+          }
+
           // v31: a scripted kill target (AiConfig.KillTargets, e.g. Scourge -> Sapphiron) outranks expansion until
           // the unit is dead. Whole army attack-moves it; defence above still pre-empts.
-          var kill = AiMissions.ActiveKillTarget(p, pid);
+          var kill = !handled ? AiMissions.ActiveKillTarget(p, pid) : null;
           if (kill != null)
           {
             state = "kill";
@@ -275,6 +288,17 @@ namespace WarcraftLegacies.Source.Ai
             IssueAttackToPoint(p, pid, GetUnitX(kill), GetUnitY(kill), true, GetUnitX(kill), GetUnitY(kill));
             AiWake.Near(p, pid, GetUnitX(kill), GetUnitY(kill)); // 0.48.5: a sleeping boss is never attacked
             handled = true;
+          }
+
+          // Standard scripted goal (Low..Normal) outranks default territorial expansion while yielding to defense/escort/kill.
+          if (!handled)
+          {
+            var stdGoal = AiGoals.Resolve(p, pid, tx, ty, 0);
+            if (stdGoal != null)
+            {
+              state = ExecuteGoal(p, pid, stdGoal);
+              handled = true;
+            }
           }
 
           // 0.42: route planner on the generated graph. From the attack group's centre (or the army's); orders go to
@@ -359,6 +383,33 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.BotLm[pid] = lm;
       SimpleBot.BotFac[pid] = hasFaction ? 1 : 0;
       SetState(p, pid, state);
+    }
+
+    private static string ExecuteGoal(player p, int pid, AiGoal goal)
+    {
+      AiGoals.Coords(goal, out var gx, out var gy);
+      var kindName = AiGoals.KindName(goal.Kind);
+      SimpleBot.BotTargetName[pid] = "G:" + goal.Key;
+      NoteTarget(p, pid, goal.TargetUnit, "goal:" + goal.Key + "(" + kindName + ")");
+      TrackStuck(p, pid, goal.TargetUnit);
+      var isDef = goal.Kind == AiGoalKind.DefendPoint;
+      if (isDef)
+      {
+        AiArmy.DefendCall = true;
+      }
+
+      IssueAttackToPoint(p, pid, gx, gy, goal.WholeArmy, gx, gy);
+      if (isDef)
+      {
+        AiArmy.DefendCall = false;
+      }
+
+      if (goal.Kind == AiGoalKind.AttackPoint || goal.Kind == AiGoalKind.CaptureCp || goal.Kind == AiGoalKind.KillUnit)
+      {
+        AiWake.Near(p, pid, gx, gy);
+      }
+
+      return "goal:" + kindName;
     }
 
     // v28: state/target bookkeeping for diagnostics. Logs CHANGES only.

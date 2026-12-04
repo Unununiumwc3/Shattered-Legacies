@@ -166,7 +166,9 @@ namespace WarcraftLegacies.Source.Ai
     {
       _enter = CreateTrigger();
       var world = CreateRegion();
-      RegionAddRect(world, GetWorldBounds());
+      var wb = GetWorldBounds();
+      RegionAddRect(world, wb);
+      RemoveRect(wb);
       TriggerRegisterEnterRegion(_enter, world, null);
       TriggerAddAction(_enter, OnEnter);
       ApplyAll();

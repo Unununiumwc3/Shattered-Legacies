@@ -15,6 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
   {
     private const float GrimBatolX = 17344f; // the Grim Batol CP (n03X)
     private const float GrimBatolY = -3456f;
+    private const int MaxDrakes = 8;
     private static readonly int RedDrake = FourCC("nrdr");
     private readonly List<unit> _drakes = new();
     private bool _broken;
@@ -43,8 +44,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
 
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("dragonmaw chains", () =>
       {
+        for (var i = _drakes.Count - 1; i >= 0; i--)
+        {
+          if (GetUnitTypeId(_drakes[i]) == 0 || GetUnitState(_drakes[i], UNIT_STATE_LIFE) <= 0.405f)
+          {
+            _drakes.RemoveAt(i);
+          }
+        }
+
         var cp = AiApi.SafeCp(UNIT_N03X_GRIM_BATOL);
-        if (!_broken && cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) == p)
+        if (!_broken && _drakes.Count < MaxDrakes && cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) == p)
         {
           _drakes.Add(CreateUnit(p, RedDrake, GrimBatolX, GrimBatolY - 256f, 270f));
         }
@@ -60,6 +69,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
         }
 
         _broken = true;
+        DestroyTrigger(death);
         AiApi.Safe("alexstrasza free", () => Break(p));
       });
     }

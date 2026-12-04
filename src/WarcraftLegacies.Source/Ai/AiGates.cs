@@ -152,29 +152,10 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      unit a = null;
-      unit b = null;
-      var g = CreateGroup();
-      GroupEnumUnitsInRect(g, GetWorldBounds(), null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, u);
-        if (GetUnitTypeId(u) == AiConfig.EmeraldPortalUnitType)
-        {
-          if (a == null)
-          {
-            a = u;
-          }
-          else
-          {
-            b = u;
-          }
-        }
-      }
-
-      DestroyGroup(g);
-      if (a == null || b == null)
+      // Targeted checks around the two Emerald Portal locations (eliminates every-15s full-map scan + leaked WorldBounds rect).
+      var a = SimpleBot.FindUnitOfType(AiConfig.EmeraldPortalUnitType, -8352f, 9136f, 700f);
+      var b = SimpleBot.FindUnitOfType(AiConfig.EmeraldPortalUnitType, -17920f, -6336f, 700f);
+      if (a == null || b == null || IsUnitHidden(a) || IsUnitHidden(b))
       {
         return; // not both visible yet -- try again next wave tick
       }

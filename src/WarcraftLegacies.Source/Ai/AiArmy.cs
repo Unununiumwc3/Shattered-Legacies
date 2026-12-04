@@ -234,13 +234,22 @@ namespace WarcraftLegacies.Source.Ai
 
       if (newTarget)
       {
-        var oldGroup = grp.Count > 0 ? new HashSet<unit>(grp) : null; // 0.48.3: measure group swaps (AiTrack)
+        _prevGroup.Clear();
+        if (grp.Count > 0)
+        {
+          foreach (var u0 in grp)
+          {
+            _prevGroup.Add(u0);
+          }
+        }
+
         _whole[AiTheatres.S(pid)] = false;
         Select(p, pid, fx, fy, grp, true);
+        var hadOld = _prevGroup.Count > 0;
         for (var i = 0; i < Units.Count; i++)
         {
           var u = Units[i];
-          if (oldGroup != null && oldGroup.Contains(u) && !grp.Contains(u) && GetUnitCurrentOrder(u) != 0)
+          if (hadOld && _prevGroup.Contains(u) && !grp.Contains(u) && GetUnitCurrentOrder(u) != 0)
           {
             AiTrack.Dropped(pid, u); // still walking its old chain to the old target -- nobody re-orders it now
           }
@@ -281,12 +290,17 @@ namespace WarcraftLegacies.Source.Ai
       _groupFood[AiTheatres.S(pid)] = groupFood;
       if (groupFood * 2 < _need[AiTheatres.S(pid)] && groupFood < armyFood)
       {
-        var before = new HashSet<unit>(grp);
+        _prevGroup.Clear();
+        foreach (var u0 in grp)
+        {
+          _prevGroup.Add(u0);
+        }
+
         Select(p, pid, fx, fy, grp, false);
         for (var i = 0; i < Units.Count; i++)
         {
           var u = Units[i];
-          if (grp.Contains(u) && !before.Contains(u))
+          if (grp.Contains(u) && !_prevGroup.Contains(u))
           {
             Issue(u, x, y, AiTrack.KRefill);
             OrdRefill++;
@@ -343,18 +357,18 @@ namespace WarcraftLegacies.Source.Ai
         var kind = exit ? AiTrack.KExit : AiTrack.KRechain;
         if (grp != null && grp.Contains(u) || _whole[AiTheatres.S(pid)])
         {
-          if (!exit && IsNear(u, _fx[AiTheatres.S(pid)], _fy[AiTheatres.S(pid)], AtTarget))
+          if (IsNear(u, _fx[AiTheatres.S(pid)], _fy[AiTheatres.S(pid)], AtTarget))
           {
-            continue; // already at its point -- nothing to re-chain
+            continue; // already at target -- do not spam orders even if near a waygate/ferry exit
           }
 
           Issue(u, _fx[AiTheatres.S(pid)], _fy[AiTheatres.S(pid)], kind);
         }
         else if (_hasStage[AiTheatres.S(pid)])
         {
-          if (!exit && IsNear(u, _stageX[AiTheatres.S(pid)], _stageY[AiTheatres.S(pid)], AtStage))
+          if (IsNear(u, _stageX[AiTheatres.S(pid)], _stageY[AiTheatres.S(pid)], AtStage))
           {
-            continue;
+            continue; // already at staging point -- do not spam orders near a waygate/ferry exit
           }
 
           Issue(u, _stageX[AiTheatres.S(pid)], _stageY[AiTheatres.S(pid)], kind);
@@ -488,86 +502,155 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    private static readonly HashSet<unit> _prevGroup = new();
+    private static float[] _selD2 = new float[256];
+    private static int[] _selIdx = new int[256];
+    private static int[] _selFood = new int[256];
+    private static bool[] _selReach = new bool[256];
+
+    private static void EnsureSelectBuf(int n)
+    {
+      if (n <= _selD2.Length)
+      {
+        return;
+      }
+
+      var cap = _selD2.Length;
+      while (cap < n)
+      {
+        cap *= 2;
+      }
+
+      _selD2 = new float[cap];
+      _selIdx = new int[cap];
+      _selFood = new int[cap];
+      _selReach = new bool[cap];
+    }
+
+    private static void QuickSortIdx(int lo, int hi)
+    {
+      while (lo < hi)
+      {
+        var pivot = _selD2[_selIdx[(lo + hi) / 2]];
+        var i = lo;
+        var j = hi;
+        while (i <= j)
+        {
+          while (_selD2[_selIdx[i]] < pivot) i++;
+          while (_selD2[_selIdx[j]] > pivot) j--;
+          if (i <= j)
+          {
+            var tmp = _selIdx[i];
+            _selIdx[i] = _selIdx[j];
+            _selIdx[j] = tmp;
+            i++;
+            j--;
+          }
+        }
+
+        // Recurse on smaller partition, tail-loop on larger (O(log N) stack depth)
+        if (j - lo < hi - i)
+        {
+          if (lo < j) QuickSortIdx(lo, j);
+          lo = i;
+        }
+        else
+        {
+          if (i < hi) QuickSortIdx(i, hi);
+          hi = j;
+        }
+      }
+    }
+
     // Group = nearest units until their food covers the need; fresh = also recompute need and staging point.
     private static void Select(player p, int pid, float x, float y, HashSet<unit> grp, bool fresh)
     {
+      var s = AiTheatres.S(pid);
       if (fresh)
       {
-        _need[AiTheatres.S(pid)] = Need(p, x, y);
+        _need[s] = Need(p, x, y);
         PickStage(p, pid, x, y);
       }
 
       grp.Clear();
       var n = Units.Count;
+      EnsureSelectBuf(n);
+      AiRouteChains.PrepareTree(p, x, y, out var toNode, out var tb);
       var armyFood = 0;
-      var d2 = new float[n];
-      var taken = new bool[n];
-      for (var i = 0; i < n; i++)
-      {
-        var dx = GetUnitX(Units[i]) - x;
-        var dy = GetUnitY(Units[i]) - y;
-        d2[i] = dx * dx + dy * dy;
-        armyFood += Food(Units[i]);
-      }
-
-      _armyFood[AiTheatres.S(pid)] = armyFood;
-
-      // 0.46: only units that have a way to the target (walking or a portal edge), unless none has
-      var reach = new bool[n];
       var reachN = 0;
       for (var i = 0; i < n; i++)
       {
-        reach[i] = AiRouteChains.Reachable(p, GetUnitX(Units[i]), GetUnitY(Units[i]), x, y);
-        if (reach[i])
+        var u = Units[i];
+        var ux = GetUnitX(u);
+        var uy = GetUnitY(u);
+        var dx = ux - x;
+        var dy = uy - y;
+        _selD2[i] = dx * dx + dy * dy;
+        var f = Food(u);
+        _selFood[i] = f;
+        armyFood += f;
+        var r = AiRouteChains.ReachablePrepared(ux, uy, toNode, tb);
+        _selReach[i] = r;
+        if (r)
         {
           reachN++;
         }
       }
 
-      if (reachN > 0 && reachN < n)
+      _armyFood[s] = armyFood;
+
+      // 0.46: only units that have a way to the target (walking or a portal edge), unless none has
+      var filterReach = reachN > 0 && reachN < n;
+      var m = 0;
+      for (var i = 0; i < n; i++)
       {
-        for (var i = 0; i < n; i++)
+        if (filterReach && !_selReach[i])
         {
-          if (!reach[i])
-          {
-            taken[i] = true;
-            Unreachable++;
-          }
+          Unreachable++;
+          continue;
         }
+
+        _selIdx[m] = i;
+        m++;
       }
 
       if (!AiTheatres.Secondary && AiRegroup.Holding(p, pid, n)) // 0.47: regroup is the main theatre's
       {
         grp.Clear(); // 0.46.2: regroup -- nobody attacks, every unit rests at the staging CP
-        _groupFood[AiTheatres.S(pid)] = 0;
+        _groupFood[s] = 0;
         return;
       }
 
-      var all = _need[AiTheatres.S(pid)] * 5 >= armyFood * 4; // need >= 80 % of the army -> everybody goes
+      var all = _need[s] * 5 >= armyFood * 4; // need >= 80 % of the army -> everybody goes (no sort needed)
       var food = 0;
-      while (food < _need[AiTheatres.S(pid)] || all)
+      if (all)
       {
-        SelectOps += n;
-        var best = -1;
-        for (var i = 0; i < n; i++)
+        SelectOps += m;
+        for (var i = 0; i < m; i++)
         {
-          if (!taken[i] && (best < 0 || d2[i] < d2[best]))
-          {
-            best = i;
-          }
+          var idx = _selIdx[i];
+          grp.Add(Units[idx]);
+          food += _selFood[idx];
+        }
+      }
+      else
+      {
+        if (m > 1)
+        {
+          QuickSortIdx(0, m - 1);
         }
 
-        if (best < 0)
+        SelectOps += m;
+        var need = _need[s];
+        for (var i = 0; i < m && food < need; i++)
         {
-          break;
+          var idx = _selIdx[i];
+          grp.Add(Units[idx]);
+          food += _selFood[idx];
         }
-
-        taken[best] = true;
-        grp.Add(Units[best]);
-        food += Food(Units[best]);
       }
 
-      _groupFood[AiTheatres.S(pid)] = food;
+      _groupFood[s] = food;
     }
 
     // enemy food near the target x 1.5 + enemy structures there x 8 (towers, the CP's defenders), at least FloorFood.

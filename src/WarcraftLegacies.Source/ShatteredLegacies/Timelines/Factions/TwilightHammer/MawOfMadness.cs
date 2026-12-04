@@ -24,6 +24,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
     private static unit _maw;
     private static float _cd;
+    private static AiRepeat _task;
+    private static unit[] _enemyUnits = new unit[64];
+    private static float[] _enemyX = new float[64];
+    private static float[] _enemyY = new float[64];
 
     internal static void Setup(player twilightPlayer)
     {
@@ -33,13 +37,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       }
 
       _maw = CreateUnit(twilightPlayer, MawUnitId, MawX, MawY, 225f);
-      AiApi.Every("maw of madness", 1f, () => Tick(twilightPlayer));
+      _task = AiApi.Every("maw of madness", 1f, () => Tick(twilightPlayer));
     }
 
     private static void Tick(player owner)
     {
       if (_maw == null || GetUnitTypeId(_maw) == 0 || GetUnitState(_maw, UNIT_STATE_LIFE) <= 0.405f)
       {
+        _task?.Stop();
         return;
       }
 
@@ -49,11 +54,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         return;
       }
 
-      // Find an enemy combat unit within approach range (prefer clustered targets)
+      // Single GroupEnumUnitsInRange + arithmetic pairwise cluster check (eliminates O(N^2) nested range enums).
       var g = CreateGroup();
       GroupEnumUnitsInRange(g, MawX, MawY, Range, null);
-      unit best = null;
-      var bestCluster = 0;
+      var n = 0;
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
@@ -64,43 +68,64 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
           continue;
         }
 
-        var c = CountNearbyEnemies(GetUnitX(u), GetUnitY(u), owner);
-        if (c > bestCluster)
+        if (n >= _enemyUnits.Length)
         {
-          bestCluster = c;
-          best = u;
+          var cap = _enemyUnits.Length * 2;
+          var nu = new unit[cap];
+          var nx = new float[cap];
+          var ny = new float[cap];
+          for (var k = 0; k < n; k++)
+          {
+            nu[k] = _enemyUnits[k];
+            nx[k] = _enemyX[k];
+            ny[k] = _enemyY[k];
+          }
+
+          _enemyUnits = nu;
+          _enemyX = nx;
+          _enemyY = ny;
         }
+
+        _enemyUnits[n] = u;
+        _enemyX[n] = GetUnitX(u);
+        _enemyY[n] = GetUnitY(u);
+        n++;
       }
 
       DestroyGroup(g);
-      if (best == null)
+      if (n == 0)
       {
         return;
       }
 
-      _cd = Cooldown;
-      var tx = GetUnitX(best);
-      var ty = GetUnitY(best);
-      LaunchTentacle(owner, tx, ty);
-    }
-
-    private static int CountNearbyEnemies(float x, float y, player owner)
-    {
-      var count = 0;
-      var g = CreateGroup();
-      GroupEnumUnitsInRange(g, x, y, ImpactRadius, null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
+      var bestIdx = 0;
+      var bestCluster = 0;
+      var r2 = ImpactRadius * ImpactRadius;
+      var maxCheck = n < 24 ? n : 24;
+      for (var i = 0; i < maxCheck; i++)
       {
-        GroupRemoveUnit(g, u);
-        if (GetUnitState(u, UNIT_STATE_LIFE) > 0.405f && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && IsUnitEnemy(u, owner))
+        var xi = _enemyX[i];
+        var yi = _enemyY[i];
+        var c = 0;
+        for (var j = 0; j < n; j++)
         {
-          count++;
+          var dx = _enemyX[j] - xi;
+          var dy = _enemyY[j] - yi;
+          if (dx * dx + dy * dy <= r2)
+          {
+            c++;
+          }
+        }
+
+        if (c > bestCluster)
+        {
+          bestCluster = c;
+          bestIdx = i;
         }
       }
 
-      DestroyGroup(g);
-      return count;
+      _cd = Cooldown;
+      LaunchTentacle(owner, _enemyX[bestIdx], _enemyY[bestIdx]);
     }
 
     private static void LaunchTentacle(player owner, float tx, float ty)

@@ -126,7 +126,10 @@ DEFIAS_HEROES = [
 
 def defias():
     for oid, base, name, _, abil in DEFIAS_UNITS:
-        write(oid, base, merged(base, [s("unam", name), s("unsf", "(Defias)"), s("uabi", abil + ",Asal")]))
+        extra = [s("unam", name), s("unsf", "(Defias)"), s("uabi", abil + ",Asal")]
+        if oid == "nZp1":
+            extra.append(n("ufoo", 1))
+        write(oid, base, merged(base, extra))
     for oid, base, title, proper, skills, model, icon, attr, _, story in DEFIAS_HEROES:
         hero(oid, base, title, proper, skills, model, icon, attr, "(Defias)", story,
              [s("uabi", "AInv,Asal")])

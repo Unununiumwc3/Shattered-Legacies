@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.ControlPoints;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Shared;
@@ -132,11 +133,19 @@ namespace WarcraftLegacies.Source.Ai
       }
       TriggerAddAction(acquired, () =>
       {
-        var owner = GetOwningPlayer(GetTriggerUnit());
+        var u = GetTriggerUnit();
+        var owner = GetOwningPlayer(u);
         var id = GetPlayerId(owner);
-        if (id < States.Length && IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) && States[id] != null)
+        // Ignore Control Point captures (which happen constantly) -- only re-anchor home when a Town Hall is acquired.
+        if (id >= 0 && id < States.Length && States[id] != null
+            && IsUnitType(u, UNIT_TYPE_STRUCTURE)
+            && !ControlPointManager.Instance.UnitIsControlPoint(u))
         {
-          States[id].HomeSet = false;
+          if (IsUnitType(u, UNIT_TYPE_TOWNHALL))
+          {
+            States[id].HomeSet = false;
+          }
+
           Request(owner);
         }
       });
@@ -334,7 +343,13 @@ namespace WarcraftLegacies.Source.Ai
       var id = GetPlayerId(p);
       if (id >= 0 && id < States.Length && States[id] != null && SimpleBot.IsBot(p))
       {
-        States[id].NextPlan = 0f;
+        // Respect a short 3s throttle instead of resetting NextPlan = 0 on every event burst.
+        var earliest = SimpleBot.Clock + 3f;
+        if (States[id].NextPlan > earliest)
+        {
+          States[id].NextPlan = earliest;
+        }
+
         if (!Ready.Contains(p))
         {
           Ready.Add(p);

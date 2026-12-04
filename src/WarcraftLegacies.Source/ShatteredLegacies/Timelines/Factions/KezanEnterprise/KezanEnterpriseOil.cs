@@ -89,7 +89,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
     private static void RegisterRefinery(unit u)
     {
-      if (u == null || GetOwningPlayer(u) != Owner || GetUnitTypeId(u) != KezanEnterpriseConfig.OilRefinery
+      // Check type FIRST so global CHANGE_OWNER events on unrelated / dummy units exit in one native call.
+      if (u == null || GetUnitTypeId(u) != KezanEnterpriseConfig.OilRefinery || GetOwningPlayer(u) != Owner
           || !Alive(u) || Refineries.Contains(u)) return;
       Refineries.Add(u);
       AutoOn.Add(true);

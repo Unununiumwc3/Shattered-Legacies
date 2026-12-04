@@ -13,6 +13,7 @@ public sealed class AvatarOfTheMountain : UnitTrait, IEffectOnSpellEffect, IEffe
   private readonly float _cleaveRadius;
 
   private readonly Dictionary<unit, float> _remaining = new();
+  private readonly List<unit> _toRemove = new(); // [BOT] Reused scratch buffer (eliminates per-tick allocation).
 
   public AvatarOfTheMountain(int avatarAbilityId, float duration, float cleaveFraction, float cleaveRadius)
   {
@@ -26,7 +27,12 @@ public sealed class AvatarOfTheMountain : UnitTrait, IEffectOnSpellEffect, IEffe
 
   public void Tick(float dt)
   {
-    var toRemove = new List<unit>();
+    if (_remaining.Count == 0)
+    {
+      return;
+    }
+
+    _toRemove.Clear();
 
     foreach (var kv in _remaining)
     {
@@ -35,7 +41,7 @@ public sealed class AvatarOfTheMountain : UnitTrait, IEffectOnSpellEffect, IEffe
 
       if (time <= 0 || !u.Alive)
       {
-        toRemove.Add(u);
+        _toRemove.Add(u);
       }
       else
       {
@@ -43,9 +49,9 @@ public sealed class AvatarOfTheMountain : UnitTrait, IEffectOnSpellEffect, IEffe
       }
     }
 
-    foreach (var u in toRemove)
+    for (var i = 0; i < _toRemove.Count; i++)
     {
-      _remaining.Remove(u);
+      _remaining.Remove(_toRemove[i]);
     }
   }
 

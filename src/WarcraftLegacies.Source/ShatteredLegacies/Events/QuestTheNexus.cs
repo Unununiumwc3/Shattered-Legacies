@@ -44,6 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       var k = CreateUnit(p, Objects088.KalecgosHuman, NexusX, NexusY - 300f, 270f);
+      TheramoreJaina.Kalecgos = k;
       SetHeroLevel(k, 5, false);
       for (var i = 0; i < Dragonspawn.Length; i++)
       {
@@ -69,6 +70,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private effect _fx;
     private lightning _beam;
     private texttag _tag;
+    private AiRepeat _repeat;
 
     public rect VisitRect => _rect;
     public Legend VisitLegend => _hero;
@@ -88,7 +90,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SetDescription(hero.Name + " channels at " + place + " for " + I2S(seconds) + " seconds");
       Position = new Point(x, y);
       DisplaysPosition = true;
-      AiApi.Every("channel objective", 1f, Tick);
+      _repeat = AiApi.Every("channel objective", 1f, Tick);
     }
 
     private void ClearVisuals()
@@ -117,6 +119,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       if (Progress == QuestProgress.Complete)
       {
         ClearVisuals();
+        _repeat?.Stop();
         return;
       }
 
@@ -144,19 +147,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         MoveLightningEx(_beam, true, GetUnitX(u), GetUnitY(u), 90f, _x, _y, 180f);
       }
 
-      if (_tag != null)
+      if (_tag == null)
       {
-        DestroyTextTag(_tag);
+        _tag = CreateTextTag();
+        SetTextTagPermanent(_tag, true);
       }
-      _tag = CreateTextTag();
+
       SetTextTagText(_tag, "|cff66ccffChanneling " + _place + ": " + I2S(_seconds - _held) + "s|r", 0.024f);
       SetTextTagPos(_tag, GetUnitX(u) - 80f, GetUnitY(u), 120f);
-      SetTextTagPermanent(_tag, true);
 
       if (_held >= _seconds)
       {
         ClearVisuals();
         Progress = QuestProgress.Complete;
+        _repeat?.Stop();
       }
     }
   }

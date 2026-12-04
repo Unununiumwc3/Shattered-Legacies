@@ -39,6 +39,8 @@ public sealed class FactionMultiboard
 
   private int _extraRow; // [SL] (0.58)
   private int _extraCount; // [SL] (0.58)
+  private readonly List<string> _lastExtraTexts = new(); // [BOT] Diff-cache extra rows
+  private readonly List<string> _extraScratch = new(); // [BOT] Reused scratch list
 
   private readonly Dictionary<Faction, int> _rowsByFaction = new();
   private readonly Dictionary<Team, int> _rowsByTeam = new();
@@ -128,17 +130,27 @@ public sealed class FactionMultiboard
     factionMbi.SetVisibility(true, true);
     cpMbi.SetVisibility(true, false);
     incomeMbi.SetVisibility(true, false);
+    // [BOT] Release multiboarditem handles to prevent handle leak.
+    factionMbi.Dispose();
+    cpMbi.Dispose();
+    incomeMbi.Dispose();
   }
 
   private void UpdateTeamRow(Team team)
   {
     var row = _rowsByTeam[team];
     var mbi = _multiboard.GetItem(row, ColumnTeam);
+    var cpMbi = _multiboard.GetItem(row, ColumnCp);
+    var incMbi = _multiboard.GetItem(row, ColumnIncome);
     mbi.SetText($"---{team.LocalizedName}{SubString("-----------------------------------------", 0, Math.Max(0, 19 - StringLength(team.LocalizedName)))}");
     mbi.SetWidth(WidthTeam);
     mbi.SetVisibility(true, false);
-    _multiboard.GetItem(row, ColumnCp).SetVisibility(false, false);
-    _multiboard.GetItem(row, ColumnIncome).SetVisibility(false, false);
+    cpMbi.SetVisibility(false, false);
+    incMbi.SetVisibility(false, false);
+    // [BOT] Release multiboarditem handles.
+    mbi.Dispose();
+    cpMbi.Dispose();
+    incMbi.Dispose();
   }
 
   private void UpdateHeaderRow()
@@ -154,6 +166,10 @@ public sealed class FactionMultiboard
     factionMbi.SetWidth(WidthFaction);
     cpMbi.SetWidth(WidthCp);
     incomeMbi.SetWidth(WidthIncome);
+    // [BOT] Release multiboarditem handles.
+    factionMbi.Dispose();
+    cpMbi.Dispose();
+    incomeMbi.Dispose();
   }
 
   //Run when the number of Teams or Factions have changed, or a Faction has changed its Team
@@ -161,14 +177,38 @@ public sealed class FactionMultiboard
   {
     _rowsByFaction.Clear();
     _rowsByTeam.Clear();
+    // [BOT] Pre-compute exact row count so >30 rows never crash with a nil multiboarditem.
+    var neededRows = 1;
+    foreach (var team in FactionManager.GetAllTeams())
+    {
+      if (team.UndefeatedPlayerCount <= 0)
+      {
+        continue;
+      }
+
+      neededRows += 1;
+      foreach (var faction in team.GetAllFactions())
+      {
+        if (faction.Player != null && faction.ScoreStatus != ScoreStatus.Defeated)
+        {
+          neededRows += 1;
+        }
+      }
+    }
+
+    neededRows += ExtraLines.Count;
+    if (neededRows < 3)
+    {
+      neededRows = 3;
+    }
+
     var row = 0;
     _multiboard.Dispose();
     _multiboard = multiboard.Create();
     _multiboard.Columns = ColumnCount;
-    _multiboard.Rows = 3;
+    _multiboard.Rows = neededRows;
     _multiboard.Title = Title;
     _multiboard.IsDisplayed = true;
-    _multiboard.Rows = 30;
     UpdateHeaderRow();
     row += 1;
     foreach (var team in FactionManager.GetAllTeams())
@@ -200,6 +240,7 @@ public sealed class FactionMultiboard
   {
     _extraRow = row;
     _extraCount = 0;
+    _lastExtraTexts.Clear();
     foreach (var line in ExtraLines)
     {
       var text = line.Invoke();
@@ -209,6 +250,7 @@ public sealed class FactionMultiboard
       }
 
       SetExtraRow(row + _extraCount, text);
+      _lastExtraTexts.Add(text);
       _extraCount++;
     }
 
@@ -218,25 +260,35 @@ public sealed class FactionMultiboard
   // [SL] (0.58)
   private void UpdateExtraRows()
   {
-    var texts = new List<string>();
+    _extraScratch.Clear();
     foreach (var line in ExtraLines)
     {
       var text = line.Invoke();
       if (!string.IsNullOrEmpty(text))
       {
-        texts.Add(text);
+        _extraScratch.Add(text);
       }
     }
 
-    if (texts.Count != _extraCount)
+    if (_extraScratch.Count != _extraCount)
     {
       Render();
       return;
     }
 
-    for (var i = 0; i < texts.Count; i++)
+    for (var i = 0; i < _extraScratch.Count; i++)
     {
-      SetExtraRow(_extraRow + i, texts[i]);
+      var text = _extraScratch[i];
+      if (i < _lastExtraTexts.Count && _lastExtraTexts[i] == text)
+      {
+        continue; // [BOT] Skip unchanged rows (zero handle churn when text is identical).
+      }
+
+      SetExtraRow(_extraRow + i, text);
+      if (i < _lastExtraTexts.Count)
+      {
+        _lastExtraTexts[i] = text;
+      }
     }
   }
 
@@ -244,11 +296,17 @@ public sealed class FactionMultiboard
   private void SetExtraRow(int row, string text)
   {
     var mbi = _multiboard.GetItem(row, ColumnTeam);
+    var cpMbi = _multiboard.GetItem(row, ColumnCp);
+    var incMbi = _multiboard.GetItem(row, ColumnIncome);
     mbi.SetText(text);
     mbi.SetWidth(WidthTeam);
     mbi.SetVisibility(true, false);
-    _multiboard.GetItem(row, ColumnCp).SetVisibility(false, false);
-    _multiboard.GetItem(row, ColumnIncome).SetVisibility(false, false);
+    cpMbi.SetVisibility(false, false);
+    incMbi.SetVisibility(false, false);
+    // [BOT] Release multiboarditem handles (fixes 16,200 leaked handles/hr).
+    mbi.Dispose();
+    cpMbi.Dispose();
+    incMbi.Dispose();
   }
 
   private static void RegisterFaction(Faction faction)

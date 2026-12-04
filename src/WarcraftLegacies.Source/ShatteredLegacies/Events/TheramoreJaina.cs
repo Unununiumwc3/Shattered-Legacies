@@ -21,6 +21,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   {
     private static CaptureSeat _seat;
     private static bool _dreadlord;
+    internal static unit Kalecgos; // Cached Kalecgos handle (eliminates permanent 2s Dalaran full-unit scan)
+    private static int _kalecScanTicks;
     private static readonly int DreadAntonidas = FourCC("HZq2");
     private static readonly int DreadMedivh = FourCC("HZq3");
     private static readonly int DreadAegwynn = FourCC("HZq4");
@@ -98,63 +100,87 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return;
       }
 
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, owner, null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
+      // Only fall back to a player scan occasionally if Kalecgos handle is unset/removed (e.g. revived under new handle).
+      if (Kalecgos == null || GetUnitTypeId(Kalecgos) == 0)
       {
-        GroupRemoveUnit(g, u);
-        var tid = GetUnitTypeId(u);
-        if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        _kalecScanTicks++;
+        if (_kalecScanTicks < 15)
         {
-          continue;
+          return;
         }
 
-        var isKalecNormal = tid == Objects088.KalecgosHuman || tid == Objects088.KalecgosDragon;
-        var isKalecDread = tid == DreadKalecgos;
-        if ((evil && !isKalecNormal) || (!evil && !isKalecDread))
+        _kalecScanTicks = 0;
+        var g = CreateGroup();
+        GroupEnumUnitsOfPlayer(g, owner, null);
+        unit scan;
+        while ((scan = FirstOfGroup(g)) != null)
         {
-          continue;
-        }
-
-        var targetType = evil ? DreadKalecgos : Objects088.KalecgosHuman;
-        var x = GetUnitX(u);
-        var y = GetUnitY(u);
-        var face = GetUnitFacing(u);
-        var xp = GetHeroXP(u);
-        var hpPct = GetUnitState(u, UNIT_STATE_LIFE) / GetUnitState(u, UNIT_STATE_MAX_LIFE);
-        var mp = GetUnitState(u, UNIT_STATE_MANA);
-        var selected = IsUnitSelected(u, owner);
-        var items = new item[6];
-        for (var s = 0; s < 6; s++)
-        {
-          items[s] = UnitItemInSlot(u, s);
-          if (items[s] != null)
+          GroupRemoveUnit(g, scan);
+          var stid = GetUnitTypeId(scan);
+          if (stid == Objects088.KalecgosHuman || stid == Objects088.KalecgosDragon || stid == DreadKalecgos)
           {
-            UnitRemoveItemFromSlot(u, s);
+            Kalecgos = scan;
+            break;
           }
         }
 
-        RemoveUnit(u);
-        var nu = CreateUnit(owner, targetType, x, y, face);
-        SetHeroXP(nu, xp, false);
-        SetUnitState(nu, UNIT_STATE_LIFE, GetUnitState(nu, UNIT_STATE_MAX_LIFE) * (hpPct > 0.05f ? hpPct : 1f));
-        SetUnitState(nu, UNIT_STATE_MANA, mp);
-        for (var s = 0; s < 6; s++)
+        DestroyGroup(g);
+        if (Kalecgos == null || GetUnitTypeId(Kalecgos) == 0)
         {
-          if (items[s] != null)
-          {
-            UnitAddItem(nu, items[s]);
-          }
-        }
-
-        if (selected && GetLocalPlayer() == owner)
-        {
-          SelectUnit(nu, true);
+          return;
         }
       }
 
-      DestroyGroup(g);
+      var u = Kalecgos;
+      if (GetOwningPlayer(u) != owner || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        return;
+      }
+
+      var tid = GetUnitTypeId(u);
+      var isKalecNormal = tid == Objects088.KalecgosHuman || tid == Objects088.KalecgosDragon;
+      var isKalecDread = tid == DreadKalecgos;
+      if ((evil && !isKalecNormal) || (!evil && !isKalecDread))
+      {
+        return;
+      }
+
+      var targetType = evil ? DreadKalecgos : Objects088.KalecgosHuman;
+      var x = GetUnitX(u);
+      var y = GetUnitY(u);
+      var face = GetUnitFacing(u);
+      var xp = GetHeroXP(u);
+      var hpPct = GetUnitState(u, UNIT_STATE_LIFE) / GetUnitState(u, UNIT_STATE_MAX_LIFE);
+      var mp = GetUnitState(u, UNIT_STATE_MANA);
+      var selected = IsUnitSelected(u, owner);
+      var items = new item[6];
+      for (var s = 0; s < 6; s++)
+      {
+        items[s] = UnitItemInSlot(u, s);
+        if (items[s] != null)
+        {
+          UnitRemoveItemFromSlot(u, s);
+        }
+      }
+
+      RemoveUnit(u);
+      var nu = CreateUnit(owner, targetType, x, y, face);
+      Kalecgos = nu;
+      SetHeroXP(nu, xp, false);
+      SetUnitState(nu, UNIT_STATE_LIFE, GetUnitState(nu, UNIT_STATE_MAX_LIFE) * (hpPct > 0.05f ? hpPct : 1f));
+      SetUnitState(nu, UNIT_STATE_MANA, mp);
+      for (var s = 0; s < 6; s++)
+      {
+        if (items[s] != null)
+        {
+          UnitAddItem(nu, items[s]);
+        }
+      }
+
+      if (selected && GetLocalPlayer() == owner)
+      {
+        SelectUnit(nu, true);
+      }
     }
 
     private static void SyncRoster(bool evil)

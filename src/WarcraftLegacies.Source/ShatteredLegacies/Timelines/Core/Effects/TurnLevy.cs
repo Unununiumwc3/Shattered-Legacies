@@ -54,9 +54,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 
       for (var i = 0; i < _types.Count; i++)
       {
-        if (_maxFood > 0 && GetPlayerState(_player, PLAYER_STATE_RESOURCE_FOOD_USED) + GetFoodUsed(_types[i]) > _maxFood)
+        if (_maxFood > 0)
         {
-          continue;
+          var used = GetPlayerState(_player, PLAYER_STATE_RESOURCE_FOOD_USED);
+          var cost = GetFoodUsed(_types[i]);
+          if (cost < 1)
+          {
+            cost = 1; // prevent 0-food units from bypassing the food cap forever
+          }
+
+          if (used >= _maxFood || used + cost > _maxFood)
+          {
+            continue;
+          }
         }
 
         var u = CreateUnit(_player, _types[i], _x + 64f * (i % 5), _y - 64f * (i / 5), 270f);

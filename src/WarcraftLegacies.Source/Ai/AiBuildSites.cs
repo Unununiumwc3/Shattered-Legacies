@@ -49,10 +49,11 @@ namespace WarcraftLegacies.Source.Ai
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (found == null && GetOwningPlayer(u) == p && (IsUnitType(u, UNIT_TYPE_TOWNHALL) || AiProduction.ListHas(hallTypes, GetUnitTypeId(u)))
+        if (GetOwningPlayer(u) == p && (IsUnitType(u, UNIT_TYPE_TOWNHALL) || AiProduction.ListHas(hallTypes, GetUnitTypeId(u)))
             && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
         {
           found = u;
+          break;
         }
       }
       DestroyGroup(g);
@@ -85,59 +86,119 @@ namespace WarcraftLegacies.Source.Ai
       return dx * dx + dy * dy;
     }
 
-    // Shortest walking-graph cost from a worker, ignoring portals and ferries. This is used
-    // only when its original HQ area is unavailable; Euclidean proximity across a ravine
-    // is not a useful measure of "quickest" recovery. O(nodes * (nodes + edges)).
+    private static float[] _walkDist;
+    private static bool[] _walkDone;
+    private static int[] _walkHeapN;
+    private static float[] _walkHeapK;
+    private static int _walkCacheSource = -1;
+    private static float _walkCacheAt = -1f;
+
+    // Shortest walking-graph cost from a worker, ignoring portals and ferries.
+    // Uses adjacency lists + binary heap (O((V+E) log V) ~1k ops instead of O(V*(V+E)) ~163k ops)
+    // and caches the result for the current tick and source node across workers.
     private static float[] WalkingCosts(float x, float y)
     {
-      var dist = new float[AiRouteData.Nodes];
-      var done = new bool[AiRouteData.Nodes];
-      for (var i = 0; i < dist.Length; i++)
+      AiRoutes.Ready();
+      var n = AiRouteData.Nodes;
+      if (_walkDist == null)
       {
-        dist[i] = -1f;
+        _walkDist = new float[n];
+        _walkDone = new bool[n];
+        _walkHeapN = new int[AiRouteData.Edges * 2 + 128];
+        _walkHeapK = new float[AiRouteData.Edges * 2 + 128];
       }
+
       var source = AiRoutes.NodeAt(x, y);
+      if (source >= 0 && source == _walkCacheSource && _walkCacheAt == SimpleBot.Clock)
+      {
+        return _walkDist;
+      }
+
+      for (var i = 0; i < n; i++)
+      {
+        _walkDist[i] = -1f;
+        _walkDone[i] = false;
+      }
+
       if (source < 0)
       {
-        return dist;
+        return _walkDist;
       }
-      dist[source] = 0f;
-      for (var round = 0; round < dist.Length; round++)
+
+      _walkCacheSource = source;
+      _walkCacheAt = SimpleBot.Clock;
+      _walkDist[source] = 0f;
+      var hn = 0;
+      _walkHeapN[hn] = source;
+      _walkHeapK[hn] = 0f;
+      hn++;
+
+      while (hn > 0)
       {
-        var u = -1;
-        for (var i = 0; i < dist.Length; i++)
+        var u = _walkHeapN[0];
+        hn--;
+        _walkHeapN[0] = _walkHeapN[hn];
+        _walkHeapK[0] = _walkHeapK[hn];
+        var hi = 0;
+        while (true)
         {
-          if (!done[i] && dist[i] >= 0f && (u < 0 || dist[i] < dist[u]))
-          {
-            u = i;
-          }
+          var l = 2 * hi + 1;
+          var r = l + 1;
+          var m = hi;
+          if (l < hn && _walkHeapK[l] < _walkHeapK[m]) m = l;
+          if (r < hn && _walkHeapK[r] < _walkHeapK[m]) m = r;
+          if (m == hi) break;
+          var tn = _walkHeapN[hi]; _walkHeapN[hi] = _walkHeapN[m]; _walkHeapN[m] = tn;
+          var tk = _walkHeapK[hi]; _walkHeapK[hi] = _walkHeapK[m]; _walkHeapK[m] = tk;
+          hi = m;
         }
-        if (u < 0)
+
+        if (_walkDone[u])
         {
-          break;
+          continue;
         }
-        done[u] = true;
-        for (var e = 0; e < AiRouteData.Edges; e++)
+
+        _walkDone[u] = true;
+        var du = _walkDist[u];
+        var adj = AiRoutes._adj[u];
+        for (var k = 0; k < adj.Count; k++)
         {
+          var e = adj[k];
           if (!AiRouteLive.WalkEdgeOpen(e))
           {
             continue;
           }
-          var a = AiRouteData.EdgeA[e];
-          var b = AiRouteData.EdgeB[e];
-          var v = a == u ? b : (b == u ? a : -1);
-          if (v < 0 || done[v])
+
+          var v = AiRouteData.EdgeA[e] == u ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
+          if (_walkDone[v])
           {
             continue;
           }
-          var nd = dist[u] + AiRouteData.EdgeCost[e];
-          if (dist[v] < 0f || nd < dist[v])
+
+          var nd = du + AiRouteData.EdgeCost[e];
+          if (_walkDist[v] < 0f || nd < _walkDist[v])
           {
-            dist[v] = nd;
+            _walkDist[v] = nd;
+            if (hn < _walkHeapN.Length)
+            {
+              var ci = hn++;
+              _walkHeapN[ci] = v;
+              _walkHeapK[ci] = nd;
+              while (ci > 0)
+              {
+                var par = (ci - 1) / 2;
+                if (_walkHeapK[par] <= _walkHeapK[ci]) break;
+                var tn = _walkHeapN[ci]; _walkHeapN[ci] = _walkHeapN[par]; _walkHeapN[par] = tn;
+                var tk = _walkHeapK[ci]; _walkHeapK[ci] = _walkHeapK[par]; _walkHeapK[par] = tk;
+                ci = par;
+              }
+            }
           }
         }
       }
-      return dist;
+
+      SimpleBot.ProdOps += n;
+      return _walkDist;
     }
 
     private static bool FriendlyCp(unit u, player p)
@@ -392,6 +453,12 @@ namespace WarcraftLegacies.Source.Ai
     // actual building mask, race-specific terrain requirements and obstructions.
     internal static void FindSites(player p, AiBuildState state, AiBuildCandidates sites)
     {
+      // Skip expensive ring probes immediately if the anchor base itself is actively overrun.
+      if (!Safe(p, sites.AnchorX, sites.AnchorY))
+      {
+        return;
+      }
+
       CollectSites(p, state, sites, true);
       if (sites.X.Count == 0 && !sites.Shore)
       {
@@ -415,7 +482,8 @@ namespace WarcraftLegacies.Source.Ai
         var radius = 256f + 192f * ring;
         for (var a = 0; a < 16; a++)
         {
-          if (state.ProbesThisVisit >= 384)
+          // Bounded per-tick probe cap (was 384 -> <=20.7k path checks + <=768 range enums in one frame).
+          if (state.ProbesThisVisit >= 48)
           {
             return;
           }

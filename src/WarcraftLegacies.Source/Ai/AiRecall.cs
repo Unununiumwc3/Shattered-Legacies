@@ -51,6 +51,11 @@ namespace WarcraftLegacies.Source.Ai
     private static readonly float[] _helpNext = new float[24];
     private static readonly Dictionary<unit, float> _hold = new();
     private static readonly List<AiRecallCall> _calls = new();
+    private static readonly List<unit>[] _hqCache = new List<unit>[24];
+    private static readonly float[] _hqCacheAt = new float[24];
+    private static int _botCursor;
+    private const float HqCacheTtl = 30f;
+    private const int BotsPerTick = 4;
     internal static int Calls;
     internal static int Moved;
     internal static int Helped;
@@ -58,7 +63,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Setup()
     {
-      AiScheduler.Add("recall", 8, 5, Tick, false); // every 2 s
+      AiScheduler.Add("recall", 4, 5, Tick, false); // every 1 s, staggered 4 bots/tick
     }
 
     internal static bool Holds(unit u)
@@ -96,9 +101,22 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      for (var b = 0; b < SimpleBot.Bots.Count; b++)
+      var count = SimpleBot.Bots.Count;
+      if (count == 0)
       {
-        var p = SimpleBot.Bots[b];
+        return;
+      }
+
+      var checks = count < BotsPerTick ? count : BotsPerTick;
+      for (var step = 0; step < checks; step++)
+      {
+        if (_botCursor >= count)
+        {
+          _botCursor = 0;
+        }
+
+        var p = SimpleBot.Bots[_botCursor];
+        _botCursor++;
         var pid = GetPlayerId(p);
         if (pid < 0 || pid >= 24 || now < _ownNext[pid] || !SimpleBot.HasPerks(p) || p.GetPlayerData().Faction == null)
         {
@@ -111,6 +129,32 @@ namespace WarcraftLegacies.Source.Ai
           Call(p, pid, hq, need);
         }
       }
+    }
+
+    private static List<unit> CachedHqOf(player p, int pid)
+    {
+      var cached = _hqCache[pid];
+      var valid = cached != null && SimpleBot.Clock - _hqCacheAt[pid] < HqCacheTtl;
+      if (valid)
+      {
+        for (var i = 0; i < cached.Count; i++)
+        {
+          if (!Alive(cached[i]) || GetOwningPlayer(cached[i]) != p)
+          {
+            valid = false;
+            break;
+          }
+        }
+      }
+
+      if (!valid)
+      {
+        cached = HqOf(p);
+        _hqCache[pid] = cached;
+        _hqCacheAt[pid] = SimpleBot.Clock;
+      }
+
+      return cached;
     }
 
     // the faction's HQ (see the head comment), or null
@@ -127,6 +171,7 @@ namespace WarcraftLegacies.Source.Ai
         while ((u = FirstOfGroup(g)) != null)
         {
           GroupRemoveUnit(g, u);
+          SimpleBot.OpUnits++;
           var t = GetUnitTypeId(u);
           for (var k = 0; k < ids.Length; k++)
           {
@@ -166,6 +211,7 @@ namespace WarcraftLegacies.Source.Ai
       while ((h = FirstOfGroup(g2)) != null)
       {
         GroupRemoveUnit(g2, h);
+        SimpleBot.OpUnits++;
         if (IsUnitType(h, UNIT_TYPE_TOWNHALL) && Alive(h)
             && (hall == null || GetUnitState(h, UNIT_STATE_MAX_LIFE) > GetUnitState(hall, UNIT_STATE_MAX_LIFE)))
         {
@@ -185,7 +231,7 @@ namespace WarcraftLegacies.Source.Ai
     private static unit HqUnderAttack(player p, out int need)
     {
       need = 0;
-      var hqs = HqOf(p);
+      var hqs = CachedHqOf(p, GetPlayerId(p));
       unit worst = null;
       for (var i = 0; i < hqs.Count; i++)
       {
@@ -341,6 +387,7 @@ namespace WarcraftLegacies.Source.Ai
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
+        SimpleBot.OpUnits++;
         if (!Alive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_PEON) || IsUnitHidden(u)
             || IsUnitLoaded(u) || GetUnitMoveSpeed(u) <= 1f || AiFerries.InTransit(u) || AiFerries.IsBoat(u)
             || AiState.MissionUnits.Contains(u) || u == SimpleBot._ragHero || AiRitual.Owns(u) || _hold.ContainsKey(u)
@@ -528,7 +575,7 @@ namespace WarcraftLegacies.Source.Ai
       _cellX.Add(sx);
       _cellY.Add(sy);
       queue.Add(0);
-      seen.Add(0);
+      seen.Add(500500); // (0 + 500) * 1000 + (0 + 500) matches key formula below
       var head = 0;
       while (head < queue.Count && found.Count < want && _cellX.Count < MaxCells)
       {
