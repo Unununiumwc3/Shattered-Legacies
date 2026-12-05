@@ -27,6 +27,13 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    internal static bool[] AccessFor(player p)
+    {
+      RefreshAccess(p);
+      var pid = p == null ? 28 : GetPlayerId(p);
+      return _accessSnap[pid];
+    }
+
     // Snapshot each player's portal-access flags at most once per SimpleBot.Clock tick (or portal count change)
     // and bump _accessEpoch[pid] only on change -> TreeFor checks access in O(1) with 0 WC3 natives per unit.
     private static int RefreshAccess(player p)
@@ -114,9 +121,10 @@ namespace WarcraftLegacies.Source.Ai
 
       var changed = costs == null;
       if (costs == null) costs = new float[AiRouteData.Nodes];
+      var enemyMask = AiRoutes.EnemyMask(p);
       for (var i = 0; i < costs.Length; i++)
       {
-        var cost = AiRoutes.EnterCost(p, i);
+        var cost = AiRoutes.EnterCostFast(p, enemyMask, i);
         if (costs[i] != cost) changed = true;
         costs[i] = cost;
       }

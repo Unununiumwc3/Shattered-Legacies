@@ -33,6 +33,8 @@ namespace WarcraftLegacies.Source.Ai
     internal List<unit> Passengers = new();
     internal List<float> DestX = new();
     internal List<float> DestY = new();
+    internal bool Landing;
+    internal int LandIndex;
   }
 
   internal static class AiFerries
@@ -47,6 +49,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float Slot = 0.25f;        // scheduler slot
     private const float WalkSpeed = 300f;    // to express sailing time as walking distance (edge cost)
     private const float MaxVoyage = 150f;    // safety: land after this long at sea, whatever happened
+    private const int LandPerSlot = 6;       // disembark in small batches so 20+ passenger landings never hitch a frame
     private const string BoatType = "hbot";  // WC3's transport ship (model only)
     private const string FxBoard = "Objects\\Spawnmodels\\Naga\\NagaDeath\\NagaDeath.mdl";
 
@@ -281,10 +284,13 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        if (Sail(v) || now - v.Started > MaxVoyage)
+        if (v.Landing || Sail(v) || now - v.Started > MaxVoyage)
         {
-          Land(v);
-          _voyages.RemoveAt(i);
+          v.Landing = true;
+          if (LandBatch(v))
+          {
+            _voyages.RemoveAt(i);
+          }
         }
       }
     }
@@ -430,7 +436,8 @@ namespace WarcraftLegacies.Source.Ai
       return false;
     }
 
-    private static void Land(AiVoyage v)
+    // Unload up to LandPerSlot passengers per 0.25s tick; returns true once the boat is empty.
+    private static bool LandBatch(AiVoyage v)
     {
       if (v.Boat != null)
       {
@@ -442,7 +449,13 @@ namespace WarcraftLegacies.Source.Ai
       var far = v.Dir % 2 == 0 ? v.Dir + 1 : v.Dir - 1; // the other pier of the link
       var lx = PierX(far);
       var ly = PierY(far);
-      for (var i = 0; i < v.Passengers.Count; i++)
+      var end = v.LandIndex + LandPerSlot;
+      if (end > v.Passengers.Count)
+      {
+        end = v.Passengers.Count;
+      }
+
+      for (var i = v.LandIndex; i < end; i++)
       {
         var u = v.Passengers[i];
         _transit.Remove(u);
@@ -470,6 +483,9 @@ namespace WarcraftLegacies.Source.Ai
           IssuePointOrder(u, "attack", v.DestX[i], v.DestY[i]);
         }
       }
+
+      v.LandIndex = end;
+      return v.LandIndex >= v.Passengers.Count;
     }
 
     // ---- command and dump ------------------------------------------------------------------------------------------

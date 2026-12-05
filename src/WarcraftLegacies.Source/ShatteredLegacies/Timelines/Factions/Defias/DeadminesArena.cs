@@ -5,31 +5,40 @@ using WarcraftLegacies.Source.Ai;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 {
   /// <summary>
-  /// §4.8 The Deadmines Arena: 1v1 fighting pit located in the NE dead-end chamber of the Deadmines,
-  /// away from all control points and army transit routes, marked by a non-blocking visual fence ring.
+  /// §4.8 The Deadmines Arena: 1v1 fighting pit located in the bottom-left corner of the Deadmines,
+  /// naturally enclosed by dungeon hills on the west, north, and south sides, with a straight-line
+  /// non-blocking visual fence across the east entrance.
   /// Neutral level-10 Pit Champion respawns 60s after death with cumulative +10 dmg and +100 HP.
   /// Surviving challengers earn personal permanent stat growth (+10 dmg, +100 HP).
   /// </summary>
   internal static class DeadminesArena
   {
-    // Relocated to NE dead-end chamber: 100% walkable out to r=850, ~3000+ units from nearest CP and off all routes.
-    internal const float ArenaX = -25450f;
-    internal const float ArenaY = -24100f;
-    private const float FallbackExitX = -26050f;
-    private const float FallbackExitY = -24700f;
-    private const float PitRadius = 350f;
-    private const float LeaveRadius = 460f;
-    private const float BufferRadius = 750f;
-    private const float PushRadius = 850f;
+    // Bottom-left natural hill amphitheatre: hills/rocks enclose West/North/South; flat walkable floor at height 5.8-6.1,
+    // 1700u S of Goblin Foundry, 2700u W of Ironclad Cove, completely off all dungeon transit routes.
+    internal const float ArenaX = -27950f;
+    internal const float ArenaY = -29950f;
+    private const float FenceX = -27500f;
+    private const float FenceStartY = -30350f;
+    private const float FenceSpacing = 170f;
+    private const int FenceSegments = 6;
+    private const float PocketMinX = -28550f;
+    private const float PocketMaxX = -27480f;
+    private const float PocketMinY = -30600f;
+    private const float PocketMaxY = -29320f;
+    private const float ScanRadius = 680f;
+    private const float PushExitX = -27320f;
+    private const float FallbackExitX = -27300f;
+    private const float FallbackExitY = -29900f;
+    private const float PitRadius = 320f;
+    private const float LeaveRadius = 420f;
     private const float PushCooldown = 2f;
     private const float RespawnSeconds = 60f;
-    private const int FenceSegments = 20;
     private const string FenceModel = "Doodads\\Village\\Props\\Village_Fencelong\\Village_Fencelong.mdl";
 
     private static readonly int ChampionType = FourCC("OZp7");
     private static readonly int LocustAbility = FourCC("Aloc");
     private static readonly int[] ChampSkills = { FourCC("AOcr"), FourCC("AEev"), FourCC("AHbh"), FourCC("AOws") };
-    private static readonly float[] SweepAngles = { 0f, 0.5236f, -0.5236f, 1.0472f, -1.0472f, 1.5708f, -1.5708f, 2.0944f, -2.0944f, 2.618f, -2.618f, 3.1416f };
+    private static readonly float[] ExitYOffsets = { 0f, 96f, -96f, 192f, -192f };
 
     private static bool _started;
     private static unit _champion;
@@ -48,28 +57,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 
       _started = true;
       AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", ArenaX, ArenaY);
-      SpawnFenceRing();
+      SpawnEntranceFence();
       SpawnChampion();
 
       AiApi.Every("deadmines arena", 0.5f, Tick);
     }
 
-    // Non-blocking visual boundary around BufferRadius so players can see the pushout perimeter without pathing impact.
-    private static void SpawnFenceRing()
+    // Straight non-blocking visual fence across the east entrance of the bottom-left pocket (yaw pi/2 = north-south).
+    private static void SpawnEntranceFence()
     {
-      const float twoPi = 6.2831853f;
       for (var i = 0; i < FenceSegments; i++)
       {
-        var angle = twoPi * i / FenceSegments;
-        var fx = ArenaX + Cos(angle) * BufferRadius;
-        var fy = ArenaY + Sin(angle) * BufferRadius;
-        if (IsTerrainPathable(fx, fy, PATHING_TYPE_WALKABILITY))
-        {
-          continue;
-        }
-
-        var eff = AddSpecialEffect(FenceModel, fx, fy);
-        BlzSetSpecialEffectYaw(eff, angle + 1.5707963f);
+        var fy = FenceStartY + i * FenceSpacing;
+        var eff = AddSpecialEffect(FenceModel, FenceX, fy);
+        BlzSetSpecialEffectYaw(eff, 1.5707963f);
         BlzSetSpecialEffectScale(eff, 0.9f);
       }
     }
@@ -77,7 +78,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     private static void SpawnChampion()
     {
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
-      _champion = CreateUnit(hostile, ChampionType, ArenaX, ArenaY, 270f);
+      _champion = CreateUnit(hostile, ChampionType, ArenaX, ArenaY, 0f);
       SetHeroLevel(_champion, 10, false);
       for (var i = 0; i < ChampSkills.Length; i++)
       {
@@ -143,19 +144,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
              && GetPlayerId(GetOwningPlayer(u)) < 24;
     }
 
-    private static void FindWalkablePushPoint(float dx, float dy, out float outX, out float outY)
+    private static bool InPocket(float ux, float uy)
     {
-      var baseAngle = (dx * dx + dy * dy > 1f) ? Atan2(dy, dx) : Atan2(FallbackExitY - ArenaY, FallbackExitX - ArenaX);
-      for (var i = 0; i < SweepAngles.Length; i++)
+      return ux >= PocketMinX && ux <= PocketMaxX && uy >= PocketMinY && uy <= PocketMaxY;
+    }
+
+    private static void FindWalkablePushPoint(float uy, out float outX, out float outY)
+    {
+      var baseY = uy < -30180f ? -30180f : (uy > -29620f ? -29620f : uy);
+      for (var step = 0; step < 2; step++)
       {
-        var a = baseAngle + SweepAngles[i];
-        var nx = ArenaX + Cos(a) * PushRadius;
-        var ny = ArenaY + Sin(a) * PushRadius;
-        if (!IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY))
+        var nx = PushExitX + step * 128f;
+        for (var i = 0; i < ExitYOffsets.Length; i++)
         {
-          outX = nx;
-          outY = ny;
-          return;
+          var ny = baseY + ExitYOffsets[i];
+          if (!IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY))
+          {
+            outX = nx;
+            outY = ny;
+            return;
+          }
         }
       }
 
@@ -205,7 +213,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       }
 
       var g = CreateGroup();
-      GroupEnumUnitsInRange(g, ArenaX, ArenaY, BufferRadius, null);
+      GroupEnumUnitsInRange(g, ArenaX, ArenaY, ScanRadius, null);
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
@@ -215,8 +223,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           continue;
         }
 
-        var dx = GetUnitX(u) - ArenaX;
-        var dy = GetUnitY(u) - ArenaY;
+        var ux = GetUnitX(u);
+        var uy = GetUnitY(u);
+        if (!InPocket(ux, uy))
+        {
+          continue;
+        }
+
+        var dx = ux - ArenaX;
+        var dy = uy - ArenaY;
         var distSq = dx * dx + dy * dy;
 
         if (_challenger == null && distSq <= PitRadius * PitRadius)
@@ -225,7 +240,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           continue;
         }
 
-        // Push additional entrants out of the buffer perimeter only while a real duel is in progress
+        // Push additional entrants east outside the entrance fence only while a real duel is in progress
         if (_challenger != null && u != _challenger)
         {
           if (_pushUntil.TryGetValue(u, out var until) && _clock < until)
@@ -234,7 +249,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           }
 
           _pushUntil[u] = _clock + PushCooldown;
-          FindWalkablePushPoint(dx, dy, out var nx, out var ny);
+          FindWalkablePushPoint(uy, out var nx, out var ny);
           AiApi.RecordArenaPush();
           SetUnitPosition(u, nx, ny);
         }

@@ -34,6 +34,7 @@ namespace WarcraftLegacies.Source.Ai
 
     public static void Run()
     {
+      var acted = false; // cap expensive MoveVia/teleport actions to 1 hero per tick (prevents 3k-op spikes)
       var all = LegendaryHeroManager.GetAll();
       for (var i = 0; i < all.Count; i++)
       {
@@ -88,11 +89,12 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        if (SimpleBot.Clock - _stillSince[u] < StillSec)
+        if (SimpleBot.Clock - _stillSince[u] < StillSec || acted)
         {
           continue;
         }
 
+        acted = true;
         if (!_walkSince.ContainsKey(u))
         {
           _walkSince[u] = SimpleBot.Clock;

@@ -31,13 +31,14 @@ namespace WarcraftLegacies.Source.Ai
   {
     internal const float SlotSeconds = 0.25f;
     internal const int CycleSlots = 60;  // 15 s: the old wave tick
-    internal const int Budget = 400;     // ops per slot -- first guess, calibrate from the LOAD numbers
+    internal const int Budget = 500;     // ops per slot -- deferrable tasks slide to the next quiet slot
 
     internal static List<AiTask> Tasks = new();
     private static List<AiTask> _carry = new();
+    private static readonly HashSet<AiTask> _ran = new();
     private static bool _started;
     internal static int SlotNo;
-    internal static bool Enforce;
+    internal static bool Enforce = true;
     internal static int LastSlotOps;
     internal static int MaxSlotOps;
     internal static int SlotsOver;
@@ -110,7 +111,7 @@ namespace WarcraftLegacies.Source.Ai
       SlotNo++;
       var afterOver = LastSlotOps > Budget;
       var slotOps = 0;
-      var ran = new HashSet<AiTask>();
+      _ran.Clear();
       if (Enforce && _carry.Count > 0)
       {
         // Drain only while this slot has room. A single task remains indivisible.
@@ -119,14 +120,14 @@ namespace WarcraftLegacies.Source.Ai
           var task = _carry[0];
           _carry.RemoveAt(0);
           slotOps += RunTask(task);
-          ran.Add(task);
+          _ran.Add(task);
         }
       }
 
       for (var i = 0; i < Tasks.Count; i++)
       {
         var t = Tasks[i];
-        if (t.Stopped || ran.Contains(t) || SlotNo < t.Period || (SlotNo - t.Phase) % t.Period != 0)
+        if (t.Stopped || _ran.Contains(t) || SlotNo < t.Period || (SlotNo - t.Phase) % t.Period != 0)
         {
           continue;
         }

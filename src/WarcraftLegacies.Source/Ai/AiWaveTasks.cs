@@ -41,7 +41,8 @@ namespace WarcraftLegacies.Source.Ai
           () => AiHeroVisits.RunForBot(index), true);
         visit.Wave = true;
       }
-      AiScheduler.AddWave(k++, "quest runner", AiQuestRunner.Run);                    // 0.76.0
+      k++; // quest runner staggered to 2 bots every 2s below (preserves remaining wave task phases)
+      AiScheduler.Add("quest runner", 8, 7, AiQuestRunner.Run, true).Wave = true;    // 0.76.0 (staggered)
       AiScheduler.AddWave(k++, "hero care", AiHeroCare.Run);                          // 0.36
       AiScheduler.AddWave(k++, "hero skills", AiHeroSkills.Run);                      // 0.38
       AiScheduler.AddWave(k++, "standings", AiStandings.Check);                       // 0.36

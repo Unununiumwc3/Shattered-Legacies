@@ -482,8 +482,8 @@ namespace WarcraftLegacies.Source.Ai
         var radius = 256f + 192f * ring;
         for (var a = 0; a < 16; a++)
         {
-          // Bounded per-tick probe cap (was 384 -> <=20.7k path checks + <=768 range enums in one frame).
-          if (state.ProbesThisVisit >= 48)
+          // Bounded per-tick probe cap (reduced 48 -> 20 to stop minute-0 site-probing spikes).
+          if (state.ProbesThisVisit >= 20)
           {
             return;
           }
@@ -494,10 +494,11 @@ namespace WarcraftLegacies.Source.Ai
                       ((ring + state.SearchPhase) % 2) * 0.196350f;
           var x = sites.AnchorX + radius * Cos(angle);
           var y = sites.AnchorY + radius * Sin(angle);
+          // FindSites already checked Safe(p, AnchorX, AnchorY) at r=1500; skip redundant range enum for inner rings <=900.
           if ((SimpleBot.Clock < state.BadUntil && Dist2(x, y, state.BadX, state.BadY) < 192f * 192f)
               || !(sites.Shore ? ShoreOpen(x, y, sites.Component) : FootprintOpen(x, y, standard, sites.HalfWidth)
                   && AiRouteLive.CompAt(x, y) == sites.Component && ExitOpen(x, y, rallyX, rallyY, sites.HalfWidth))
-              || !StructureClear(x, y, sites.HalfWidth) || !Safe(p, x, y))
+              || !StructureClear(x, y, sites.HalfWidth) || (radius > 900f && !Safe(p, x, y)))
           {
             continue;
           }
@@ -577,7 +578,7 @@ namespace WarcraftLegacies.Source.Ai
       return true;
     }
 
-    private static bool StructureClear(float x, float y, int halfWidth)
+    internal static bool StructureClear(float x, float y, int halfWidth)
     {
       var g = CreateGroup();
       GroupEnumUnitsInRange(g, x, y, (halfWidth + 256 + Lane) * 1.42f, null);

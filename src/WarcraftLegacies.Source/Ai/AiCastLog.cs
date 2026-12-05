@@ -7,6 +7,7 @@ namespace WarcraftLegacies.Source.Ai
   // spells at all?" -- the SPELLS section counts the bot's own Channel casts only. One event per cast, no scans.
   internal static class AiCastLog
   {
+    internal static bool Enabled; // default OFF to avoid ~56k global SPELL_EFFECT trigger hits; enabled with -trace
     private static trigger _trig;
     private static readonly Dictionary<int, int> _byAbility = new();
     private static readonly List<int> _abilities = new(); // first-cast order: deterministic listing
@@ -23,6 +24,28 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       TriggerAddAction(_trig, OnCast);
+      if (!Enabled)
+      {
+        DisableTrigger(_trig);
+      }
+    }
+
+    internal static void SetEnabled(bool on)
+    {
+      Enabled = on;
+      if (_trig == null)
+      {
+        return;
+      }
+
+      if (on)
+      {
+        EnableTrigger(_trig);
+      }
+      else
+      {
+        DisableTrigger(_trig);
+      }
     }
 
     private static void OnCast()
@@ -58,6 +81,12 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Lines(List<string> o)
     {
+      if (!Enabled && _heroCasts == 0 && _unitCasts == 0)
+      {
+        o.Add("all casts by bot units (0.73.0): off by default (enable with -trace)");
+        return;
+      }
+
       o.Add("all casts by bot units (engine unit AI + bot + autocast, 0.73.0): heroes " + I2S(_heroCasts) + ", other units "
             + I2S(_unitCasts) + ", different abilities " + I2S(_abilities.Count));
       var s = "all casts per bot:";

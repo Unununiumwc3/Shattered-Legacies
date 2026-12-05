@@ -38,10 +38,14 @@ namespace WarcraftLegacies.Source.Ai
     }
 
     private const int MaxPerBot = 2;
+    private const int BotsPerTick = 2;
     private const int MaxTries = 4;
     private const float LowLife = 0.35f;
     private static readonly Dictionary<Objective, Job> _jobs = new();
     private static readonly List<Objective> _order = new(); // deterministic iteration (dump, cleanup)
+    private static int _cursor;
+    private static int _passWaiting;
+    private static int _passNoUnit;
     internal static int Sent;
     internal static int Done;
     internal static int Failed;
@@ -50,11 +54,33 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Run()
     {
-      Waiting = 0;
-      NoUnit = 0;
-      for (var b = 0; b < SimpleBot.Bots.Count; b++)
+      var count = SimpleBot.Bots.Count;
+      if (count == 0)
       {
-        var p = SimpleBot.Bots[b];
+        return;
+      }
+
+      if (_cursor >= count)
+      {
+        _cursor = 0;
+      }
+
+      if (_cursor == 0)
+      {
+        _passWaiting = 0;
+        _passNoUnit = 0;
+      }
+
+      var steps = count < BotsPerTick ? count : BotsPerTick;
+      for (var step = 0; step < steps; step++)
+      {
+        if (_cursor >= count)
+        {
+          break;
+        }
+
+        var p = SimpleBot.Bots[_cursor];
+        _cursor++;
         var fac = p.GetPlayerData().Faction;
         if (fac == null || !SimpleBot.IsBot(p))
         {
@@ -104,7 +130,7 @@ namespace WarcraftLegacies.Source.Ai
 
           if (others > 0)
           {
-            Waiting++;
+            _passWaiting++;
             continue; // the maintainer's rule: the other requirements first
           }
 
@@ -124,7 +150,7 @@ namespace WarcraftLegacies.Source.Ai
           var u = Pick(p, v, cx, cy);
           if (u == null)
           {
-            NoUnit++;
+            _passNoUnit++;
             continue;
           }
 
@@ -150,7 +176,13 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
-      Cleanup();
+      if (_cursor >= count)
+      {
+        _cursor = 0;
+        Waiting = _passWaiting;
+        NoUnit = _passNoUnit;
+        Cleanup();
+      }
     }
 
     private static void Tend(Job job, Objective visit, int others)

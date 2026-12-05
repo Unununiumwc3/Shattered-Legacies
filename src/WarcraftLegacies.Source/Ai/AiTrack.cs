@@ -57,7 +57,8 @@ namespace WarcraftLegacies.Source.Ai
     private const int DoneCap = 40;
     private const int Phases = 8; // 5-min game phases, the last one open-ended (35m+)
 
-    internal static int TrackPid = 11; // Druids (maintainer, 0.48.2: they do it most at the start)
+    internal static bool Enabled; // default OFF (pure dump telemetry; enable with -track <pid>)
+    internal static int TrackPid = -1;
 
     private static string[] _kn = new string[]
     {
@@ -104,7 +105,7 @@ namespace WarcraftLegacies.Source.Ai
     // SimpleBot.Process, after the army pass (all orderable army units of the bot, before the theatre split)
     internal static void Sample(player p, int pid, List<unit> units)
     {
-      if (pid < 0 || pid >= 24)
+      if (!Enabled || pid < 0 || pid >= 24)
       {
         return;
       }
@@ -129,6 +130,11 @@ namespace WarcraftLegacies.Source.Ai
     // AiArmy.Issue (and the other order sites): a bot order to an army unit
     internal static void Ordered(unit u, float x, float y, int kind)
     {
+      if (!Enabled)
+      {
+        return;
+      }
+
       var s = Get(u);
       var pid = GetPlayerId(GetOwningPlayer(u));
       if (kind == KRest && s.Dropped && pid >= 0 && pid < 24)
@@ -161,7 +167,7 @@ namespace WarcraftLegacies.Source.Ai
     // AiArmy.Attack, new target: u was in the old attack group, is not in the new one, and was still walking
     internal static void Dropped(int pid, unit u)
     {
-      if (pid < 0 || pid >= 24)
+      if (!Enabled || pid < 0 || pid >= 24)
       {
         return;
       }
@@ -179,7 +185,7 @@ namespace WarcraftLegacies.Source.Ai
     // AiStats.OnTrained: a bot unit finished training in building b
     internal static void Trained(unit u, unit b)
     {
-      if (u == null || GetPlayerId(GetOwningPlayer(u)) != TrackPid || IsUnitType(u, UNIT_TYPE_STRUCTURE)
+      if (!Enabled || u == null || GetPlayerId(GetOwningPlayer(u)) != TrackPid || IsUnitType(u, UNIT_TYPE_STRUCTURE)
           || IsUnitType(u, UNIT_TYPE_PEON) || GetUnitMoveSpeed(u) <= 1f)
       {
         return;
@@ -551,6 +557,7 @@ namespace WarcraftLegacies.Source.Ai
       var rest = msg.Length > 7 && msg.Substring(0, 7) == "-track " ? msg.Substring(7) : "";
       if (rest == "off")
       {
+        Enabled = false;
         SetPid(-1);
       }
       else if (rest != "")
@@ -558,6 +565,7 @@ namespace WarcraftLegacies.Source.Ai
         var n = S2I(rest);
         if (n >= 0 && n < 24 && (rest == "0" || n > 0))
         {
+          Enabled = true;
           SetPid(n);
         }
       }

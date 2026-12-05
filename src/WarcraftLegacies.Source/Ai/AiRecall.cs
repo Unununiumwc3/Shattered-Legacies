@@ -53,8 +53,9 @@ namespace WarcraftLegacies.Source.Ai
     private static readonly List<AiRecallCall> _calls = new();
     private static readonly List<unit>[] _hqCache = new List<unit>[24];
     private static readonly float[] _hqCacheAt = new float[24];
+    private static readonly string[] _hqCacheFac = new string[24];
     private static int _botCursor;
-    private const float HqCacheTtl = 30f;
+    private const float EmptyHqRetry = 60f;
     private const int BotsPerTick = 4;
     internal static int Calls;
     internal static int Moved;
@@ -131,18 +132,28 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    // Keep HQ list cached indefinitely while faction is unchanged and cached HQ units remain alive and owned by p.
+    // Eliminates periodic full-army GroupEnumUnitsOfPlayer scans every 30s across all 17 bots (~97% op reduction).
     private static List<unit> CachedHqOf(player p, int pid)
     {
+      var facName = SimpleBot.FacName(p);
       var cached = _hqCache[pid];
-      var valid = cached != null && SimpleBot.Clock - _hqCacheAt[pid] < HqCacheTtl;
+      var valid = cached != null && _hqCacheFac[pid] == facName;
       if (valid)
       {
-        for (var i = 0; i < cached.Count; i++)
+        if (cached.Count == 0)
         {
-          if (!Alive(cached[i]) || GetOwningPlayer(cached[i]) != p)
+          valid = SimpleBot.Clock - _hqCacheAt[pid] < EmptyHqRetry;
+        }
+        else
+        {
+          for (var i = 0; i < cached.Count; i++)
           {
-            valid = false;
-            break;
+            if (!Alive(cached[i]) || GetOwningPlayer(cached[i]) != p)
+            {
+              valid = false;
+              break;
+            }
           }
         }
       }
@@ -152,6 +163,7 @@ namespace WarcraftLegacies.Source.Ai
         cached = HqOf(p);
         _hqCache[pid] = cached;
         _hqCacheAt[pid] = SimpleBot.Clock;
+        _hqCacheFac[pid] = facName;
       }
 
       return cached;

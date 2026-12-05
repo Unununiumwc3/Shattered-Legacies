@@ -32,6 +32,7 @@ namespace WarcraftLegacies.Source.Ai
     internal static List<float> _pExitY = new();
     internal static bool[] _rockOpen;
     internal static unit[] _areaUnit;      // node * 24 + owner -> one alive structure of that owner near an area node
+    internal static int[] _nodeStructMask; // node -> 24-bit player occupancy bitmask (for O(1) EnterCostFast)
     private static float[] _dist;
     private static int[] _prev;
     private static int[] _prevEdge;       // >= 0 walking edge, < 0 portal edge -(i + 1)
@@ -79,6 +80,7 @@ namespace WarcraftLegacies.Source.Ai
 
       _rockOpen = new bool[AiRouteData.RockX.Length + 1]; // false = rocks stand (closed) until the first check
       _areaUnit = new unit[n * 24];
+      _nodeStructMask = new int[n];
       _dist = new float[n];
       _prev = new int[n];
       _prevEdge = new int[n];
@@ -101,10 +103,12 @@ namespace WarcraftLegacies.Source.Ai
       AiScheduler.Add("route structures 2", 60, 38, () => AiRouteLive.CheckStructures(6), true);
       AiScheduler.Add("route structures 3", 60, 42, () => AiRouteLive.CheckStructures(12), true);
       AiScheduler.Add("route structures 4", 60, 46, () => AiRouteLive.CheckStructures(18), true);
-      AiScheduler.Add("route creeps", 60, 50, AiRouteLive.CheckCreeps, true); // 0.44.3: Neutral Hostile per node area
-      // Four consecutive quarter-second slots every 30 seconds. Each invocation advances
-      // the same sweep, even if the optional scheduler budget defers one of its slots.
-      for (var phase = 16; phase <= 19; phase++)
+      // Chunked creep scan every 30 s across 3 slots (<= 400 Neutral Hostile units per slot).
+      AiScheduler.Add("route creeps 1", 120, 50, () => AiRouteLive.CheckCreeps(0), true);
+      AiScheduler.Add("route creeps 2", 120, 51, () => AiRouteLive.CheckCreeps(1), true);
+      AiScheduler.Add("route creeps 3", 120, 52, () => AiRouteLive.CheckCreeps(2), true);
+      // Six consecutive quarter-second slots every 30 seconds so neutral players (P24 & P27) run in separate slots.
+      for (var phase = 16; phase <= 21; phase++)
       {
         AiScheduler.Add("route portals " + I2S(phase - 15), 120, phase, AiRouteLive.CheckPortals, true);
       }
@@ -1045,6 +1049,39 @@ namespace WarcraftLegacies.Source.Ai
       return null;
     }
 
+    // Precompute 24-bit mask of players that are enemies of p (24 native calls once per RefreshEntryCosts).
+    internal static int EnemyMask(player p)
+    {
+      var mask = 0;
+      if (p == null)
+      {
+        return mask;
+      }
+
+      for (var k = 0; k < 24; k++)
+      {
+        if (IsPlayerEnemy(Player(k), p))
+        {
+          mask += 1 << k;
+        }
+      }
+
+      return mask;
+    }
+
+    // O(1) entry cost for RefreshEntryCosts: uses _nodeStructMask for non-CP nodes (0 native calls per waypoint/area node).
+    internal static float EnterCostFast(player p, int enemyMask, int i)
+    {
+      var t = AiRouteData.NodeType[i];
+      if (t == 0)
+      {
+        return _nodeStructMask != null && (_nodeStructMask[i] & enemyMask) != 0 ? EnemyNodePenalty : 0f;
+      }
+
+      var cp = SimpleBot.SafeCp(t);
+      return cp != null && cp.Unit != null && SimpleBot.IsEnemyCp(cp.Unit, p) ? EnemyNodePenalty : 0f;
+    }
+
     // a node held by an enemy of p costs extra to walk through (fights on the way)
     internal static float EnterCost(player p, int i)
     {
@@ -1063,6 +1100,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       Runs++;
       AiRouteChains.RefreshEntryCosts(p);
+      var access = AiRouteChains.AccessFor(p);
       var pid = p == null ? 28 : GetPlayerId(p);
       var entryCosts = _entryCosts[pid];
       var relax = 0;
@@ -1120,9 +1158,9 @@ namespace WarcraftLegacies.Source.Ai
         for (var k = 0; k < padj.Count && !AiTheatres.Secondary; k++) // 0.47: a secondary theatre stays on its land
         {
           var pe = padj[k];
-          if (!AiRouteLive.PortalAllowed(p, pe))
+          if (access == null || pe >= access.Length || !access[pe])
           {
-            continue; // 0.48: another player's waygate
+            continue; // 0.48: another player's waygate (uses per-tick cached portal access snapshot)
           }
 
           relax++;
@@ -1163,7 +1201,7 @@ namespace WarcraftLegacies.Source.Ai
     // the heartbeat. "-chain off" = 0.43 (one order to the target, the engine finds the way).
 
     internal static bool Chains = true;
-    internal const int ChainMax = 8;
+    internal const int ChainMax = 14;
     internal const float GateApproach = 400f;
     internal const int OrderAttack = 851983;
     internal const int OrderSmart = 851971;

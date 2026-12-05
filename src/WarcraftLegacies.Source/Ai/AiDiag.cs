@@ -296,6 +296,7 @@ namespace WarcraftLegacies.Source.Ai
 
       RuntimeTrace.Observer = _traceMode == "off" ? null : OnTrace;
       RuntimeTrace.NativeDetails = _traceMode == "all";
+      AiCastLog.SetEnabled(_traceMode != "off");
       if (_traceMode == "off")
       {
         RuntimeTrace.Stack.Clear();
@@ -353,6 +354,12 @@ namespace WarcraftLegacies.Source.Ai
 
     private static void OnSpellChannel()
     {
+      // Skip all work when neither -autodump nor -trace is active.
+      if (AutoDumpFor == null && _traceMode == "off")
+      {
+        return;
+      }
+
       var u = GetTriggerUnit();
       if (u == null)
       {

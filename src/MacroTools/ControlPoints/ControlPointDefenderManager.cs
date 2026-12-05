@@ -65,7 +65,14 @@ public static class ControlPointDefenderManager
     var flooredLevel = (int)controlPoint.ControlLevel;
 
     var owner = controlPoint.Owner;
-    var defenderUnitTypeId = owner.GetPlayerData().Faction?.ControlPointDefenderUnitTypeId;
+    // [SL] Defeated or mid-swap slots have Faction == null; skip affixing a defender instead of throwing on turn end.
+    var faction = owner.GetPlayerData().Faction;
+    if (faction == null)
+    {
+      return;
+    }
+
+    var defenderUnitTypeId = faction.ControlPointDefenderUnitTypeId;
 
     if (defenderUnitTypeId == null)
     {

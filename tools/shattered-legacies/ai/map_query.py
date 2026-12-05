@@ -51,7 +51,7 @@ def area_walkable(x, y, half):
 def landmass(x, y):
     global _grid
     if _grid is None:
-        src = open(os.path.join(ROOT, "src", "WarcraftLegacies.Source", "Ai", "AiSystem.cs"), encoding="utf-8").read()
+        src = open(os.path.join(ROOT, "src", "WarcraftLegacies.Source", "Ai", "AiGeography.cs"), encoding="utf-8").read()
         _grid = re.search(r'Grid =\s*"([^"]*)"', src).group(1)
     col, row = int((x + 28672) / 128), int((y + 32256) / 128)
     if col < 0 or col >= 416 or row < 0 or row >= 448:

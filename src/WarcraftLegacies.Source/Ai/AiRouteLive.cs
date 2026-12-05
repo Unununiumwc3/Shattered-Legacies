@@ -9,6 +9,13 @@ namespace WarcraftLegacies.Source.Ai
   // camps per node area, portal / waygate edges (owner rule, costs), walking components.
   internal static class AiRouteLive
   {
+    private static group _creepGroup;
+    private static int _portalStep;
+    private static readonly List<int> _prevPFrom = new();
+    private static readonly List<int> _prevPTo = new();
+    private static readonly List<int> _prevPOwner = new();
+    private static readonly List<unit> _prevPUnit = new();
+
     internal static void CheckRocks()
     {
       AiRoutes.Ready();
@@ -48,27 +55,22 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
-    // 0.44.1: for players first .. first+5: one alive structure per node AREA and owner (region map). Before (0.42):
-    // only within 2000 of the 62 area nodes -- buildings elsewhere were never targets (Stratholme's city survived
-    // next to its captured CP).
+    // 0.44.1: for players first .. first+5: one alive structure per node AREA and owner (region map).
+    // Updates _nodeStructMask bitmask and only increments _costVersion when occupancy actually changes.
     internal static void CheckStructures(int first)
     {
       AiRoutes.Ready();
       var anyChanged = false;
+      var n = AiRouteData.Nodes;
       var g = CreateGroup();
       for (var k = first; k < first + 6 && k < 24; k++)
       {
-        var hadAny = false;
-        for (var i = 0; i < AiRouteData.Nodes; i++)
+        var bit = 1 << k;
+        for (var i = 0; i < n; i++)
         {
-          if (AiRoutes._areaUnit[i * 24 + k] != null)
-          {
-            hadAny = true;
-            AiRoutes._areaUnit[i * 24 + k] = null;
-          }
+          AiRoutes._areaUnit[i * 24 + k] = null;
         }
 
-        var foundAny = false;
         GroupEnumUnitsOfPlayer(g, Player(k), null);
         unit u;
         while ((u = FirstOfGroup(g)) != null)
@@ -84,13 +86,19 @@ namespace WarcraftLegacies.Source.Ai
           if (node >= 0 && AiRoutes._areaUnit[node * 24 + k] == null)
           {
             AiRoutes._areaUnit[node * 24 + k] = u;
-            foundAny = true;
           }
         }
 
-        if (hadAny || foundAny)
+        for (var i = 0; i < n; i++)
         {
-          anyChanged = true;
+          var mask = AiRoutes._nodeStructMask[i];
+          var had = (mask & bit) != 0;
+          var has = AiRoutes._areaUnit[i * 24 + k] != null;
+          if (had != has)
+          {
+            AiRoutes._nodeStructMask[i] = has ? mask + bit : mask - bit;
+            anyChanged = true;
+          }
         }
       }
 
@@ -120,7 +128,8 @@ namespace WarcraftLegacies.Source.Ai
       return true;
     }
 
-    internal static void CheckCreeps()
+    // Chunked across 3 slots every 30 s (<= 400 Neutral Hostile units per slot) to eliminate 1.5k-op spikes.
+    internal static void CheckCreeps(int step)
     {
       AiRoutes.Ready();
       var n = AiRouteData.Nodes;
@@ -131,97 +140,126 @@ namespace WarcraftLegacies.Source.Ai
         OwnerCps();
       }
 
-      for (var i = 0; i < n; i++)
+      if (step == 0)
       {
-        AiRoutes._creep[i] = null;
-        AiRoutes._creepLevel[i] = 0;
+        for (var i = 0; i < n; i++)
+        {
+          AiRoutes._creep[i] = null;
+          AiRoutes._creepLevel[i] = 0;
+        }
+
+        if (_creepGroup == null)
+        {
+          _creepGroup = CreateGroup();
+        }
+        else
+        {
+          GroupClear(_creepGroup);
+        }
+
+        GroupEnumUnitsOfPlayer(_creepGroup, Player(24), null);
       }
 
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, Player(24), null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
+      if (_creepGroup != null)
       {
-        GroupRemoveUnit(g, u);
-        SimpleBot.WaveOps++;
-        if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || IsUnitHidden(u)
-            || BlzIsUnitInvulnerable(u) || SimpleBot.SafeCp(GetUnitTypeId(u)) != null)
+        var limit = step >= 2 ? 100000 : 400;
+        var processed = 0;
+        unit u;
+        while (processed < limit && (u = FirstOfGroup(_creepGroup)) != null)
         {
-          continue; // not a CP itself (neutral CPs can belong to Neutral Hostile)
-        }
+          GroupRemoveUnit(_creepGroup, u);
+          processed++;
+          SimpleBot.WaveOps++;
+          if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || IsUnitHidden(u)
+              || BlzIsUnitInvulnerable(u) || SimpleBot.SafeCp(GetUnitTypeId(u)) != null)
+          {
+            continue; // not a CP itself (neutral CPs can belong to Neutral Hostile)
+          }
 
-        var node = AiRoutes.Region(GetUnitX(u), GetUnitY(u));
-        if (node < 0)
-        {
-          continue;
-        }
+          var node = AiRoutes.Region(GetUnitX(u), GetUnitY(u));
+          if (node < 0)
+          {
+            continue;
+          }
 
-        // 0.46: no ternary in a compound assignment to an array element -- CSharp.lua emitted
-        // "a:get(i) + (lv > 0) and lv or 1" (arithmetic on a boolean, TICK ERROR on every run in 0.44.3-0.45.0)
-        var lvl = GetUnitLevel(u);
-        if (lvl < 1)
-        {
-          lvl = 1;
-        }
+          // 0.46: no ternary in a compound assignment to an array element -- CSharp.lua emitted
+          // "a:get(i) + (lv > 0) and lv or 1" (arithmetic on a boolean, TICK ERROR on every run in 0.44.3-0.45.0)
+          var lvl = GetUnitLevel(u);
+          if (lvl < 1)
+          {
+            lvl = 1;
+          }
 
-        AiRoutes._creepLevel[node] = AiRoutes._creepLevel[node] + lvl;
-        if (AiRoutes._creep[node] == null)
-        {
-          AiRoutes._creep[node] = u;
+          AiRoutes._creepLevel[node] = AiRoutes._creepLevel[node] + lvl;
+          if (AiRoutes._creep[node] == null)
+          {
+            AiRoutes._creep[node] = u;
+          }
         }
       }
 
-      DestroyGroup(g);
-      AiRoutes.CreepCamps = 0;
-      for (var i = 0; i < n; i++)
+      if (step >= 2)
       {
-        if (AiRoutes._creep[i] != null)
+        AiRoutes.CreepCamps = 0;
+        for (var i = 0; i < n; i++)
         {
-          AiRoutes.CreepCamps++;
+          if (AiRoutes._creep[i] != null)
+          {
+            AiRoutes.CreepCamps++;
+          }
         }
       }
     }
 
-    // once: every node's CP -- CP nodes themselves, area nodes the nearest CP node on foot (walking edges, O(n^2))
+    // once: every node's CP -- CP nodes themselves, area/waypoint nodes the nearest CP node on foot (multi-source heap Dijkstra)
     private static void OwnerCps()
     {
       var n = AiRouteData.Nodes;
       AiRoutes._ownerCp = new int[n];
       var dist = new float[n];
       var done = new bool[n];
+      AiRoutes._heapN = 0;
       for (var i = 0; i < n; i++)
       {
-        AiRoutes._ownerCp[i] = AiRouteData.NodeType[i] != 0 ? i : -1;
-        dist[i] = AiRouteData.NodeType[i] != 0 ? 0f : -1f;
+        if (AiRouteData.NodeType[i] != 0)
+        {
+          AiRoutes._ownerCp[i] = i;
+          dist[i] = 0f;
+          AiRoutes.Push(i, 0f);
+        }
+        else
+        {
+          AiRoutes._ownerCp[i] = -1;
+          dist[i] = -1f;
+        }
       }
 
-      for (var round = 0; round < n; round++)
+      while (AiRoutes._heapN > 0)
       {
-        var u = -1;
-        for (var i = 0; i < n; i++)
+        var u = AiRoutes.Pop();
+        if (done[u])
         {
-          if (!done[i] && dist[i] >= 0f && (u < 0 || dist[i] < dist[u]))
-          {
-            u = i;
-          }
-        }
-
-        if (u < 0)
-        {
-          break;
+          continue;
         }
 
         done[u] = true;
+        var du = dist[u];
         var adj = AiRoutes._adj[u];
         for (var k = 0; k < adj.Count; k++)
         {
           var e = adj[k];
           var v = AiRouteData.EdgeA[e] == u ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
-          var nd = dist[u] + AiRouteData.EdgeCost[e];
-          if (!done[v] && (dist[v] < 0f || nd < dist[v]))
+          if (done[v])
+          {
+            continue;
+          }
+
+          var nd = du + AiRouteData.EdgeCost[e];
+          if (dist[v] < 0f || nd < dist[v])
           {
             dist[v] = nd;
             AiRoutes._ownerCp[v] = AiRoutes._ownerCp[u];
+            AiRoutes.Push(v, nd);
           }
         }
       }
@@ -246,16 +284,23 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void CheckPortals()
     {
-      if (AiRoutes._nextPortalOwner == 0)
+      if (_portalStep == 0)
       {
         AiRoutes._portalCandidates.Clear();
       }
+
+      // Split into 6 slots so heavy neutral slots P24 (~1000 units) and P27 (~1300 units) never collide in one frame:
+      // 0: [0..7], 1: [8..15], 2: [16..23], 3: [24], 4: [25..26], 5: [27] + publish.
+      int start, end;
+      if (_portalStep == 0) { start = 0; end = 8; }
+      else if (_portalStep == 1) { start = 8; end = 16; }
+      else if (_portalStep == 2) { start = 16; end = 24; }
+      else if (_portalStep == 3) { start = 24; end = 25; }
+      else if (_portalStep == 4) { start = 25; end = 27; }
+      else { start = 27; end = 28; }
+
       var g = CreateGroup();
-      // 0.48: ALL players' waygates, not only the neutral ones. A player-owned waygate (WL's Deeprun Tram for
-      // Ironforge / Stormwind, the Legion Teleporters to Northrend / Alterac) is an edge for its owner and allies only
-      // (PortalAllowed); it closes when the building dies or is deactivated -- found by the unit, not by coordinates.
-      var end = System.Math.Min(AiRoutes._nextPortalOwner + 8, 28);
-      for (var pl = AiRoutes._nextPortalOwner; pl < end; pl++)
+      for (var pl = start; pl < end; pl++)
       {
         GroupEnumUnitsOfPlayer(g, Player(pl), null);
         unit u;
@@ -273,15 +318,15 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       DestroyGroup(g);
-      AiRoutes._nextPortalOwner = end;
-      if (end < 28)
+      _portalStep++;
+      if (_portalStep < 6)
       {
         return;
       }
 
-      // Keep the previous graph available during collection. Read live owner, position and
-      // destination on publication, including gates that changed while the sweep was running.
-      AiRoutes._nextPortalOwner = 0;
+      // Keep the previous graph available during collection. Snapshot previous edges so we only invalidate
+      // cached BackwardTrees when the live portal graph actually changed.
+      _portalStep = 0;
       AiRoutes.Ready();
       if (AiRoutes._padjIn == null)
       {
@@ -292,13 +337,23 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
+      _prevPFrom.Clear();
+      _prevPTo.Clear();
+      _prevPOwner.Clear();
+      _prevPUnit.Clear();
+      for (var i = 0; i < AiRoutes._pFrom.Count; i++)
+      {
+        _prevPFrom.Add(AiRoutes._pFrom[i]);
+        _prevPTo.Add(AiRoutes._pTo[i]);
+        _prevPOwner.Add(AiRoutes._pOwner[i]);
+        _prevPUnit.Add(AiRoutes._pUnit[i]);
+      }
+
       for (var i = 0; i < AiRouteData.Nodes; i++)
       {
         AiRoutes._padj[i].Clear();
         AiRoutes._padjIn[i].Clear();
       }
-
-      AiRouteChains.ClearTrees();
 
       AiRoutes._pFrom.Clear();
       AiRoutes._pTo.Clear();
@@ -316,6 +371,21 @@ namespace WarcraftLegacies.Source.Ai
       }
       AiPortals.AddStatic(); // 0.46: the Dark Portal, if WL opened it but it is no live edge (0.45.0: none at 540 min)
       AiPortals.Clean();     // 0.46: tickets of dead units
+
+      var portalsChanged = _prevPFrom.Count != AiRoutes._pFrom.Count;
+      for (var i = 0; !portalsChanged && i < AiRoutes._pFrom.Count; i++)
+      {
+        if (_prevPFrom[i] != AiRoutes._pFrom[i] || _prevPTo[i] != AiRoutes._pTo[i]
+            || _prevPOwner[i] != AiRoutes._pOwner[i] || _prevPUnit[i] != AiRoutes._pUnit[i])
+        {
+          portalsChanged = true;
+        }
+      }
+
+      if (portalsChanged)
+      {
+        AiRouteChains.ClearTrees();
+      }
     }
 
     // one portal edge: waygate u -> its exit (dx, dy). False = no edge (unknown ground, both ends in one area).

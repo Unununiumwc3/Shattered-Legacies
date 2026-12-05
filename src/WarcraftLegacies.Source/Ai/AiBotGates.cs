@@ -6,17 +6,20 @@ namespace WarcraftLegacies.Source.Ai
   // touched (WL's gate mechanic for them), and an open bot gate lets everybody through (the open gate type's own
   // pathing). Replaces 0.77-0.90's blind open order every 15 s and the old gate removal.
   //
-  // WL's gate: ONE morph ability (Robo-Goblin based, e.g. A0NZ "Close Gate") on both forms -- a switch. The state is
-  // still readable: closed and open gates are different unit types (h00K closed <-> h00L open, AiGraph.ClosedGateTypes).
-  // The closed type is the morph's normal form, so "robogoblin" opens it.
+  // WL's gate: ONE morph ability (Robo-Goblin based, e.g. A0NZ "A Close") on both forms. In AbilityData, Eme1
+  // (normal form) is OPEN (h00L/h01X/h02J/h02M/h02S/h04R/h005) and Emeu (alternate form) is CLOSED
+  // (h00K/h01W/h02H/h02K/h02U/h04S/h00B). Therefore ORDER_UNROBOGOBLIN opens a closed gate, and ORDER_ROBOGOBLIN
+  // closes an open gate.
   //
-  // Once a bot-owned gate is open, its morph ability is disabled via BlzUnitDisableAbility so WC3's native computer AI
-  // cannot close it back onto marching armies (0 re-closes). Whenever ownership passes to a human (or -autopilot is
-  // turned off), the morph ability is re-enabled immediately so humans retain full open/close control.
+  // Once a bot-owned gate is in its open (normal) form, its morph ability is removed via UnitRemoveAbility so WC3's
+  // native computer AI physically cannot close it -- even when Rescue() fires CHANGE_OWNER before unhiding/unpausing.
+  // When ownership passes to a human (or -autopilot is turned off), UnitAddAbility restores full open/close control.
+  // If any closed bot gate still fails to open after 2 retries, KillUnit converts it to a walkable rebuildable dead gate.
   internal static class AiBotGates
   {
     private const float Sweep = 60f;
     private const float RetryEvery = 15f;
+    private const int MaxRetriesBeforeKill = 2;
 
     private static HashSet<int> _gateTypes;
     private static Dictionary<int, int> _gateAbility;
@@ -24,10 +27,13 @@ namespace WarcraftLegacies.Source.Ai
     private static List<unit> _due = new();
     private static List<float> _dueAt = new();
     private static Dictionary<unit, float> _nextTry = new();
+    private static Dictionary<unit, int> _tries = new();
     private static bool _listed;
+    private static bool _rescanned;
     private static float _lastSweep = -1000f;
     internal static int Orders;    // open orders the engine accepted
     internal static int Reclosed;  // bot gates seen closing again after the bot had opened them
+    internal static int FallbackKills;
 
     internal static void Setup()
     {
@@ -44,28 +50,20 @@ namespace WarcraftLegacies.Source.Ai
       RegisterPair("h02M", "h02K", "A0O0");
       RegisterPair("h02S", "h02U", "A0O1");
       RegisterPair("h04R", "h04S", "A03U");
+      RegisterPair("h005", "h00B", "A015");
 
-      var world = CreateRegion();
-      var bounds = GetWorldBounds();
-      RegionAddRect(world, bounds);
-      RemoveRect(bounds);
-      var enters = CreateTrigger();
-      TriggerRegisterEnterRegion(enters, world, null);
-      TriggerAddAction(enters, () => Watch(GetTriggerUnit(), 1f));
-
+      // Only register CHANGE_OWNER and UPGRADE_FINISH (never global EnterRegion or SPELL_FINISH across all 28 players).
       var changed = CreateTrigger();
-      var morphed = CreateTrigger();
       var upgraded = CreateTrigger();
       for (var i = 0; i < 28; i++)
       {
         TriggerRegisterPlayerUnitEvent(changed, Player(i), EVENT_PLAYER_UNIT_CHANGE_OWNER, null);
-        TriggerRegisterPlayerUnitEvent(morphed, Player(i), EVENT_PLAYER_UNIT_SPELL_FINISH, null);
         TriggerRegisterPlayerUnitEvent(upgraded, Player(i), EVENT_PLAYER_UNIT_UPGRADE_FINISH, null);
       }
 
       TriggerAddAction(changed, OnOwnerChanged);
-      TriggerAddAction(upgraded, () => Watch(GetTriggerUnit(), 1f));
-      TriggerAddAction(morphed, OnMorphed);
+      TriggerAddAction(upgraded, OnUpgraded);
+      ScanAll(); // Lock preplaced open bot gates immediately on frame 0 before native WC3 AI ticks.
       AiScheduler.Add("bot gates", 4, 2, Tick, false); // every 1 s: due gates; the sweep every Sweep seconds
     }
 
@@ -93,13 +91,14 @@ namespace WarcraftLegacies.Source.Ai
     }
 
     // Ensures a gate's morph ability matches its current owner:
-    // - human / neutral owner -> enabled (full manual open/close control)
-    // - bot owner + open -> disabled (WC3 native AI cannot re-close it)
-    // - bot owner + closed -> enabled so our open order succeeds (returns true if it needs opening)
+    // - human / neutral owner -> ability present (full manual open/close control)
+    // - bot owner + open (normal form) -> ability removed (WC3 native AI physically cannot close it)
+    // - bot owner + closed (alternate form) -> ability present so ORDER_UNROBOGOBLIN succeeds (returns true to open)
+    // Runs even while hidden/paused so UnitExtensions.Rescue() (SetOwner before IsVisible=true) locks open gates immediately.
     private static bool SyncControl(unit g)
     {
       var t = GetUnitTypeId(g);
-      if (t == 0 || GetUnitState(g, UNIT_STATE_LIFE) <= 0.405f || IsUnitHidden(g))
+      if (t == 0 || GetUnitState(g, UNIT_STATE_LIFE) <= 0.405f)
       {
         return false;
       }
@@ -111,24 +110,37 @@ namespace WarcraftLegacies.Source.Ai
       {
         if (abil != 0)
         {
+          if (GetUnitAbilityLevel(g, abil) == 0)
+          {
+            UnitAddAbility(g, abil);
+          }
+
           BlzUnitDisableAbility(g, abil, false, false);
         }
 
+        _tries.Remove(g);
         return false;
       }
 
       if (!isClosed)
       {
-        if (abil != 0)
+        if (abil != 0 && GetUnitAbilityLevel(g, abil) > 0)
         {
-          BlzUnitDisableAbility(g, abil, true, false);
+          UnitRemoveAbility(g, abil);
         }
 
+        _tries.Remove(g);
         return false;
       }
 
+      // Closed bot gate (alternate form): keep ability present so ORDER_UNROBOGOBLIN can morph it back to open form.
       if (abil != 0)
       {
+        if (GetUnitAbilityLevel(g, abil) == 0)
+        {
+          UnitAddAbility(g, abil);
+        }
+
         BlzUnitDisableAbility(g, abil, false, false);
       }
 
@@ -148,7 +160,7 @@ namespace WarcraftLegacies.Source.Ai
         var g = _gates[i];
         if (GetUnitTypeId(g) == 0)
         {
-          _nextTry.Remove(g);
+          Forget(g);
           _gates.RemoveAt(i);
           continue;
         }
@@ -158,6 +170,12 @@ namespace WarcraftLegacies.Source.Ai
           Watch(g, 0f);
         }
       }
+    }
+
+    private static void Forget(unit g)
+    {
+      _nextTry.Remove(g);
+      _tries.Remove(g);
     }
 
     // a gate to look at in `delay` seconds (listed if new)
@@ -173,10 +191,16 @@ namespace WarcraftLegacies.Source.Ai
         _gates.Add(u);
       }
 
-      if (!_due.Contains(u))
+      var at = SimpleBot.Clock + delay;
+      var idx = _due.IndexOf(u);
+      if (idx < 0)
       {
         _due.Add(u);
-        _dueAt.Add(SimpleBot.Clock + delay);
+        _dueAt.Add(at);
+      }
+      else if (at < _dueAt[idx])
+      {
+        _dueAt[idx] = at;
       }
     }
 
@@ -199,7 +223,7 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
-    private static void OnMorphed()
+    private static void OnUpgraded()
     {
       var u = GetTriggerUnit();
       if (!IsGate(u))
@@ -212,29 +236,38 @@ namespace WarcraftLegacies.Source.Ai
         _gates.Add(u);
       }
 
-      var isBot = SimpleBot.IsBot(GetOwningPlayer(u));
-      var isClosed = AiGraph.ClosedGateTypes.Contains(GetUnitTypeId(u));
-      if (!isBot)
+      if (SyncControl(u))
       {
-        SyncControl(u);
-        return;
+        Watch(u, 0.5f);
+      }
+    }
+
+    private static void ScanAll()
+    {
+      _listed = true;
+      var g = CreateGroup();
+      var bounds = GetWorldBounds();
+      GroupEnumUnitsInRect(g, bounds, null);
+      RemoveRect(bounds);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (IsGate(u))
+        {
+          if (!_gates.Contains(u))
+          {
+            _gates.Add(u);
+          }
+
+          if (SyncControl(u))
+          {
+            Watch(u, 0.5f);
+          }
+        }
       }
 
-      if (!isClosed)
-      {
-        // Gate just finished opening under bot ownership -> lock morph ability immediately so WC3 AI never closes it.
-        SyncControl(u);
-        return;
-      }
-
-      if (_nextTry.ContainsKey(u))
-      {
-        Reclosed++;
-        SimpleBot.Log("gates: " + SimpleBot.FacName(GetOwningPlayer(u)) + "'s gate at " + I2S(R2I(GetUnitX(u))) + ","
-                      + I2S(R2I(GetUnitY(u))) + " closed again");
-      }
-
-      Watch(u, 1f);
+      DestroyGroup(g);
     }
 
     private static void Tick()
@@ -242,30 +275,13 @@ namespace WarcraftLegacies.Source.Ai
       var now = SimpleBot.Clock;
       if (!_listed)
       {
-        _listed = true;
-        var g = CreateGroup();
-        var bounds = GetWorldBounds();
-        GroupEnumUnitsInRect(g, bounds, null);
-        RemoveRect(bounds);
-        unit u;
-        while ((u = FirstOfGroup(g)) != null)
-        {
-          GroupRemoveUnit(g, u);
-          if (IsGate(u))
-          {
-            if (!_gates.Contains(u))
-            {
-              _gates.Add(u);
-            }
-
-            if (SyncControl(u))
-            {
-              Watch(u, 0f);
-            }
-          }
-        }
-
-        DestroyGroup(g);
+        ScanAll();
+      }
+      else if (!_rescanned && now >= 3f)
+      {
+        // Catch any gates created dynamically by t=0..2s map-start scripts (e.g. TwilightStart).
+        _rescanned = true;
+        ScanAll();
       }
 
       if (now - _lastSweep >= Sweep)
@@ -273,14 +289,20 @@ namespace WarcraftLegacies.Source.Ai
         _lastSweep = now;
         for (var i = _gates.Count - 1; i >= 0; i--)
         {
-          if (GetUnitTypeId(_gates[i]) == 0)
+          var gate = _gates[i];
+          if (GetUnitTypeId(gate) == 0)
           {
-            _nextTry.Remove(_gates[i]);
+            Forget(gate);
             _gates.RemoveAt(i); // removed; a dead gate is a new unit of the "dead" type
           }
-          else if (SyncControl(_gates[i]))
+          else if (SyncControl(gate))
           {
-            Watch(_gates[i], 0f);
+            if (_nextTry.ContainsKey(gate))
+            {
+              Reclosed++;
+            }
+
+            Watch(gate, 0f);
           }
         }
       }
@@ -303,6 +325,13 @@ namespace WarcraftLegacies.Source.Ai
     {
       if (!SyncControl(g))
       {
+        return; // already open (and now ability-stripped), dead, or owned by a human/neutral
+      }
+
+      // Rescue() sets owner before unhiding/unpausing; wait briefly without burning a retry.
+      if (IsUnitHidden(g) || IsUnitPaused(g))
+      {
+        Watch(g, 0.5f);
         return;
       }
 
@@ -312,12 +341,33 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
+      var tries = _tries.TryGetValue(g, out var prev) ? prev : 0;
+      if (tries >= MaxRetriesBeforeKill)
+      {
+        FallbackKills++;
+        SimpleBot.Log("gates: " + SimpleBot.FacName(GetOwningPlayer(g)) + " fallback-destroys stuck closed gate "
+                      + GetUnitName(g) + " at " + I2S(R2I(GetUnitX(g))) + "," + I2S(R2I(GetUnitY(g))));
+        Forget(g);
+        KillUnit(g);
+        return;
+      }
+
+      _tries[g] = tries + 1;
       _nextTry[g] = now + RetryEvery;
-      if (IssueImmediateOrderById(g, MacroTools.Shared.OrderIds.ORDER_ROBOGOBLIN))
+      if (IssueImmediateOrderById(g, MacroTools.Shared.OrderIds.ORDER_UNROBOGOBLIN))
       {
         Orders++;
         SimpleBot.Log("gates: " + SimpleBot.FacName(GetOwningPlayer(g)) + " opens " + GetUnitName(g) + " at "
                       + I2S(R2I(GetUnitX(g))) + "," + I2S(R2I(GetUnitY(g))));
+        // If the morph completed synchronously, strip the morph ability immediately; also re-check in 0.5s if async.
+        if (SyncControl(g))
+        {
+          Watch(g, 0.5f);
+        }
+      }
+      else
+      {
+        Watch(g, RetryEvery);
       }
     }
 
@@ -339,7 +389,8 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       return "gates (0.91.0): " + I2S(_gates.Count) + " known, " + I2S(closed) + " closed now (" + I2S(botClosed)
-             + " of bots), open orders " + I2S(Orders) + ", closed again " + I2S(Reclosed);
+             + " of bots), open orders " + I2S(Orders) + ", closed again " + I2S(Reclosed)
+             + (FallbackKills > 0 ? ", fallback kills " + I2S(FallbackKills) : "");
     }
   }
 }

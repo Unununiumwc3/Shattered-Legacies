@@ -65,6 +65,7 @@ namespace WarcraftLegacies.Source.Ai
     internal readonly List<AiBuildProject> Projects = new();
     internal readonly Dictionary<unit, AiBuildCandidates> Anchors = new();
     internal readonly List<AiBuildCandidates> Sites = new();
+    internal float SitesAt = -1000f;
     internal int SearchPhase;
     internal int OrdersThisVisit;
     internal int ProbesThisVisit;
@@ -319,7 +320,11 @@ namespace WarcraftLegacies.Source.Ai
       }
       SimpleBot.Log("builder: " + s.Faction + " completed " + GetObjectName(pr.Type)); // 0.91.0: event log, not pinned (filled PINNED by 4 min)
       s.Projects.Remove(pr);
-      s.NextPlan = 0f;
+      var soon = SimpleBot.Clock + 4f;
+      if (s.NextPlan > soon)
+      {
+        s.NextPlan = soon;
+      }
     }
 
     private static void OnConstructionCancel()
@@ -343,8 +348,8 @@ namespace WarcraftLegacies.Source.Ai
       var id = GetPlayerId(p);
       if (id >= 0 && id < States.Length && States[id] != null && SimpleBot.IsBot(p))
       {
-        // Respect a short 3s throttle instead of resetting NextPlan = 0 on every event burst.
-        var earliest = SimpleBot.Clock + 3f;
+        // Respect a 6s throttle instead of resetting NextPlan = 0 on every event burst.
+        var earliest = SimpleBot.Clock + 6f;
         if (States[id].NextPlan > earliest)
         {
           States[id].NextPlan = earliest;
@@ -455,6 +460,8 @@ namespace WarcraftLegacies.Source.Ai
         s.Forward.Clear();
         s.UnbuildableUntil.Clear();
         s.HomeSet = false;
+        s.Sites.Clear();
+        s.SitesAt = -1000f;
         s.Established = false;
         s.HallType = 0;
         s.BadUntil = 0f;
@@ -473,7 +480,11 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
       s.NextPlan = SimpleBot.Clock + PlanInterval;
-      s.Sites.Clear();
+      if (!s.HomeSet || SimpleBot.Clock - s.SitesAt >= 30f)
+      {
+        s.Sites.Clear();
+        s.SitesAt = SimpleBot.Clock;
+      }
       s.Anchors.Clear();
       s.ProbesThisVisit = 0;
       s.OrdersThisVisit = 0;
@@ -536,7 +547,11 @@ namespace WarcraftLegacies.Source.Ai
       Request(p);
       SimpleBot.Log("builder: " + s.Faction + " retry " + GetObjectName(pr.Type) + " (" + why + ")");
       s.Projects.Remove(pr);
-      s.NextPlan = 0f;
+      var retryAt = SimpleBot.Clock + 6f;
+      if (s.NextPlan > retryAt)
+      {
+        s.NextPlan = retryAt;
+      }
     }
 
     private static void Explain(player p, AiBuildState s, string reason)
@@ -1072,6 +1087,13 @@ namespace WarcraftLegacies.Source.Ai
         {
           var x = sites.X[attempt];
           var y = sites.Y[attempt];
+          if (!AiBuildSites.StructureClear(x, y, halfWidth))
+          {
+            sites.X.RemoveAt(attempt);
+            sites.Y.RemoveAt(attempt);
+            attempt--;
+            continue;
+          }
           sawSite = true;
           // The grant covers the order and any outstanding cost at the site.
           var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD);

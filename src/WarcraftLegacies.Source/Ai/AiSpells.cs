@@ -100,7 +100,7 @@ namespace WarcraftLegacies.Source.Ai
   {
     internal const float Reach = 2000f;
     internal const float Cell = 1000f;
-    internal const float Keep = 3f;
+    internal const float Keep = 4f;
     internal const int NeedEnemy = 3;  // 0.71.0: was 5 / 5 -- a hero (worth 3) and its escort is a fight
     internal const int NeedFriend = 3;
     internal const int SmallEnemy = 1; // 0.71.0: "skirmish" level for self / ally / no-target spells
@@ -267,7 +267,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float HeroEvery = 2f;
     private const float UnitEvery = 5f;
     private const int LookPerSlot = 24;
-    private const int EvalsPerSlot = 3;
+    private const int EvalsPerSlot = 2;
     private const float MaxRange = 1200f;  // cast range cap (the Old Gods' spells reach the whole map)
     private const float Margin = 300f;     // units collected around the caster: MaxRange + Margin
     private const int Candidates = 6;      // point spells: centres tried (pre-extracted arrays, 0 natives in CountAt)
@@ -314,7 +314,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Setup()
     {
-      AiScheduler.Add("spells", 1, 0, Tick, true); // every slot (0.25 s), a few casters per slot
+      AiScheduler.Add("spells", 2, 1, Tick, true); // every 0.5 s on odd slot (never collides with combat on even slot 0)
     }
 
     // army pass (SimpleBot.Process): every living non-worker army unit of the bot

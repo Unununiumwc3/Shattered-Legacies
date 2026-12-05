@@ -674,7 +674,7 @@ public static class AiGraph
   // owns is kept open (AiBotGates, 0.91.0). A strict id set -- the "DEMON_GATE" unit spawners and the Dark Portal
   // Waygate are deliberately NOT here. (0.77-0.90 also had a switched-off gate REMOVAL; deleted in 0.91.0.)
 
-  // closed forms of the gates (the morph's normal form; "robogoblin" opens them -- A0NZ / A0O0 ...)
+  // closed forms of the gates (the morph's alternate form Emeu; "unrobogoblin" opens them to normal form Eme1)
   public static readonly HashSet<int> ClosedGateTypes = new()
   {
     1747988555, // h00K Horizontal Wooden
@@ -683,6 +683,7 @@ public static class AiGraph
     1747989067, // h02K Greymane's
     1747989077, // h02U Ahn'Qiraj
     1747989587, // h04S Diagonal Wooden
+    1747988546, // h00B Vertical Wooden
   };
 
   public static readonly List<int> GateTypes = new()
@@ -701,6 +702,8 @@ public static class AiGraph
     1747989075, // h02S Ahn'Qiraj (open)
     1747989587, // h04S Diagonal Wooden (closed)
     1747989586, // h04R Diagonal Wooden (open)
+    1747988546, // h00B Vertical Wooden (closed)
+    1747988533, // h005 Vertical Wooden (open)
     // uppercase-H stock variants (fallback)
     1211117643, // H00K
     1211117644, // H00L
