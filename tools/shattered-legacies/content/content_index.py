@@ -17,7 +17,7 @@ Status of a row:
          ability's built-in data (e.g. a summon nobody changed) shows "unused".
   24p    24p only (id not in the main map) / changed (same id and name, other data) / different (same id, a
          DIFFERENT object) -- identical copies of main objects are left out. A copy into the main map always gets a
-         new ?Za? id (Z second, lowercase third; ID rule, ShatteredLegacies/README.md).
+         new ?Za? id (Z second, lowercase third; ID rule, docs/WARCRAFT_LEGACIES_UPSTREAM.md).
   stock  used / unused in the main map (same rule as main).
 """
 import glob

@@ -2,7 +2,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
 {
-  // Entry point of the timelines (fallbacks, sub paths, betrayals, picks -- Timelines/TIMELINES.md).
+  // Entry point of the timelines (fallbacks, sub paths, betrayals, picks -- FEATURES.md "Timelines").
   internal static class TimelineSetup
   {
     internal static void Setup()

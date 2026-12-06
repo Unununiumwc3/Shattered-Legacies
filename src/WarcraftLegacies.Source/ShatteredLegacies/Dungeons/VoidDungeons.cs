@@ -5,7 +5,7 @@ using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
 {
-  // 0.83.0, void-area dungeons (Timelines/VOID_DUNGEONS.md): three 24p dungeons copied into the void
+  // 0.83.0, void-area dungeons (FEATURES.md "Void dungeons"): three 24p dungeons copied into the void
   // (tools/shattered-legacies/terrain/copy_area.py), each reached through one waygate pair:
   //   - Nazjatar     (24p Nazjatar)                         circle by WL's Nazjatar CP beside the Maelstrom
   //   - Shadowforge  (24p Blackrock Depths / Molten Core)   WL's Shadowforge City building (Awrp since 0.84)

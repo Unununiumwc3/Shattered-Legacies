@@ -1,0 +1,259 @@
+# Warcraft Legacies -- the original project ("upstream")
+
+Shattered Legacies is a fork of **Warcraft Legacies** by the Azeroth Wars LR team:
+
+- Repository: `https://github.com/AzerothWarsLR/WarcraftLegacies` -- the original map, its code and its map data.
+- Base of this fork: WL **4.8.2** (git tag `4.8.2`, commit `baff9d5c`), the last version with the Old Gods.
+- WL's own development continues on `main` / `dev` (5.x). "Upstream" in this repository always means that original
+  project; nothing of it is maintained here.
+
+This file has two parts: (1) every change the fork made to WL's own files and data -- needed to cherry-pick from WL
+and to tell WL code from fork code; (2) the ledger of WL 5.x changes: ported, wanted, not wanted. The bot's hooks in WL
+files are listed in `src/WarcraftLegacies.Source/Ai/WORKAROUNDS.md` (they belong to the bot's pull request to WL).
+
+## Part 1: changes to Warcraft Legacies' code (marked `[SL]`)
+
+`grep -rn "\[SL\]" src` finds them. The bot's own hooks (`[BOT]`) are listed in `src/WarcraftLegacies.Source/Ai/WORKAROUNDS.md` -- they stay there
+because they travel with the bot's pull request.
+
+| Where | What | Since |
+|---|---|---|
+| `Setup/GameSetup.cs` | `ShatteredLegaciesSetup.Setup()` call | 0.39.10 |
+| `Setup/GameSetup.cs` | no game-mode vote: Closed Alliance forced at 59 s (the bot's strength vote uses the freed slot, W5 in `Ai/WORKAROUNDS.md`) | 0.39.1 |
+| `Warcraft.Cartographer/Deserialization/AdvancedMapBuilder.cs` | map title from `Info.json` + version | 0.39.9 |
+| `WarcraftLegacies.CLI/Settings/MapSettings.cs`, `DefaultOptionsFactory.cs` | optional published file name per map | 0.39.9 (marked 0.52) |
+| `WarcraftLegacies.CLI/appsettings.json` (no comments possible) | version, published file name `ShatteredLegacies-BotifiedRealm` | 0.39.9 |
+| `GameLogic/DisplayIntroText.cs`, `GameLogic/InfoQuests.cs`, `Setup/HintSetup.cs` | fork title and notice | 0.39.9 |
+| `Shared/Spells/HealingWavePlus/HealingWavePlus.cs`, `Shared/Spells/SummonUnits.cs`, `Factions/Draenei/Spells/SummonUnitsTarget.cs` | no special effect for an empty model path ("model creation failed" spam in War3Log) | 0.80.1 |
+| `Setup/GameSetup.cs` (`PlayerElimination.Setup()` removed), `GameLogic/GameEnd/PlayerElimination.cs` (deleted) | no elimination at all: WL's turn-20 rule and the fork's defeat rule (`Rules/EliminationRule`, 0.53) are gone | 0.80.0 |
+| `Setup/FactionChoiceDialogSetup.cs` | no Sunfury pick for the Illidari slot (Sunfury = Quel'thalas' fallback) | 0.53 |
+| `Setup/FactionChoiceDialogSetup.cs`, `Factions/Dalaran/DalaranFaction.cs`, `Factions/Gilneas/GilneasFaction.cs` | no Gilneas pick for the Dalaran slot; Dalaran no longer takes Gilneas (no "The Greymane Wall", no unit replacement in `Regions.Gilneas`); `GilneasFaction(asFallback: true)` without the pick's start quests and Book of Medivh (Gilneas = Stormwind's fallback; Lordaeron's since 0.85) | 0.76.0 |
+| `Objectives/IObjectiveVisit.cs` + `ObjectiveLegendReachRect`, `ObjectiveLegendInRect`, `ObjectiveAnyUnitInRect`, `ObjectiveAnyUnitReachRect`, `ObjectiveHeroWithLevelInRect`, `ObjectiveAnyHeroWithLevelReachRect` | read-only "where / who" properties for the bot's quest runner | 0.76.0 |
+| `MacroTools/Legends/LegendaryHero.cs` | WL 5.0.4's localised tooltip taken, its localised `Name` NOT (desync in mixed-language games: the bots compare legends by name) | 0.77.0 |
+| `Commands/Forfeit.cs` | WL 5.0.4's localised team name, the 6 votes kept (WL 5: 5, for 7v7) | 0.77.0 |
+| `Factions/Ahnqiraj/AhnqirajFaction.cs`, `Quests/QuestRebuildAhnqiraj.cs` (deleted) | no "Rebuilding of Ahn'Qiraj": the gate is Ahn'Qiraj's from the start | 0.78.0 |
+| `Factions/Lordaeron/Quests/QuestScarletCrusade.cs` | `SwapFaction.NameSlot` after the faction change (bot slot name) | 0.78.0 |
+| `WarcraftLegacies.Shared/FactionObjectLimits/DalaranObjectInfo.cs`, `GilneasObjectInfo.cs` | no Gilneas Manor for Dalaran; no Dalaran houses / Violet Tower for Gilneas | 0.80.0 |
+| `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | Dragonmaw / Zandalari / Ebon Blade / Nazjatar / Defias / Centaur / Harpy / Dark Iron (+ its 24p troops) / Furbolg object limits (`[SL]` lines) | 0.80.0, 0.84.0 - 0.87.0 |
+| `Factions/Draenei/Quests/QuestDimensionalShip.cs` | the reward text: the Exodar can fly (`[SL]`) | 0.87.0 |
+| `mapdata/WarcraftLegacies/UnitData/n00E.json` | WL's Dimensional Generator gets Set Course (`AZv0`, `content/void_dungeons.py`) | 0.87.0 |
+| `Setup/FactionChoiceDialogSetup.cs` | no Draenei pick: the Sentinels' slot plays the Sentinels | 0.80.0 |
+| `Factions/Draenei/DraeneiFaction.cs` | fallback mode (`asFallback`: no Darkshore quest, `RepairHull` for the fallback) | 0.80.0 |
+| `Factions/Dalaran/Mechanics/Waygate.cs` | `IsOperational` without a property pattern (CSharp.lua null crash) | 0.81.0 |
+| `Factions/Sentinels/Quests/QuestSentinelsKillCthun.cs`, `QuestSentinelsKillBlackEmpire.cs` | own research (`RZu1` / `RZu0`) + the shared one | 0.81.0 |
+| `MacroTools/Factions/Faction.cs` | `SetPlayerColor` (a successor keeps the player's colour, scoreboard included) | 0.53 |
+| `Objectives/TurnBased/ObjectiveExpire.cs` | `ExpirationOffset`: deadlines of a faction that arrives mid-game count from its arrival | 0.53 |
+| `Objectives/UnitBased/ObjectiveHostilesInAreaAreDead.cs` | only living creeps count (a WL bug: corpses could never die again) -- could go upstream | 0.53 |
+| `Objectives/ControlPointBased/ObjectiveControlPoint.cs` | only living creeps count when a mid-game faction adds a CP quest (corpses of already-dead creeps could never die again) | 0.89 |
+| `Objectives/QuestBased/ObjectiveQuestComplete.cs` | immediately complete or fail on `OnAdd` if the target quest is already `Complete` or `Failed` | 0.89 |
+| `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | registers the fork's factions' object limits (`ShatteredLegacies/FactionObjectLimits/`) | 0.54, 0.58 (Kezan Enterprise) |
+| `MacroTools/UserInterface/FactionMultiboard.cs` | `ExtraLines` / `RefreshExtraLines`: extra lines under the teams (the fork's end goals, `Rules/ScoreboardLines`) | 0.59 |
+| `MacroTools/Utils/RefundSystem.cs` | summoned units have no items to drop (a WL bug) -- could go upstream | 0.57 |
+| `MacroTools/GameTime/GameTimeManager.cs` | `TurnTimeRemaining` (read-only, for the bot's quest timing) -- part of the bot's PR | 0.57.2 |
+| `Objectives/TurnBased/ObjectiveExpire.cs` | `ExpirationTurn` (read-only, for the bot) -- part of the bot's PR | 0.57.2 |
+| `MacroTools/GameTime/TurnCallback.cs`, `GameTimeManager.cs` | `ClampPastTurns`: while a faction arrives mid-game, callbacks for past turns run on the next turn | 0.57.3 |
+| `Objectives/TurnBased/ObjectiveTurn.cs` | the target turn counts from a mid-game arrival (`ExpirationOffset`) | 0.57.3 |
+| `mapdata/WarcraftLegacies/Info.json` | three computer slots "NPC" (P11, P14, P20) and their force -- the free slots for splits | 0.57.1 |
+| `mapdata/WarcraftLegacies/Environment.json`, `PathingMap.json`, `ShadowMap.json`, `Doodads/Dungeon_*.json`, `DoodadData/DZv*.json`, `DestructableData/BZv*.json`, `UnitData/nZv*.json`, `Units/Dungeon_ControlPoints.json` | void-area dungeons copied from the 24p map (`terrain/copy_area.py`, `content/void_dungeons.py`, `docs/FEATURES.md` "Void dungeons"): the Undercity, Nazjatar, Shadowforge, the Deadmines and their CPs | 0.82.0, 0.83.0 |
+| the same files + `Units/Exodar_Interior.json`, `Units/Dungeon_Content.json`, `Regions/ExodarBaseUnlock.json` and the two slipstream origins, `Regions.g.cs`, 18 `Units/` chunk files | 0.87.0: Timbermaw Hold (our Felwood glade copied into the void), the Exodar's base MOVED into the void (`terrain/exodar_move.py`, one-shot; Azuremyst's old spot is void), the dungeon creeps and Shadowforge's props (`content/dungeon_content.py`) | 0.87.0 |
+| `mapdata/WarcraftLegacies/UnitData/h01O.json` | Shadowforge City gets the waygate ability (`Awrp`): the entrance of the Shadowforge dungeon, shut until it opens (`Dungeons/VoidDungeons.cs`) | 0.84.0 |
+| `Objectives/UnitBased/ObjectiveHostilesInAreaAreDead.cs` | `Targets`: the creeps it counts, read by the bot (quest creeps) | 0.71.0 |
+| `Factions/TaurenTribes/Mechanics/LongMarchCaravan.cs` | tells the bot the caravan's next stop (`AiApi.SetEscortGoal`, vanguard) | 0.71.0 |
+| `Factions/Druids/DruidsFaction.cs`, `Factions/Sentinels/SentinelsFaction.cs` | parts of WL 5.0.4 merged by hand into the 4.8.2 files: elite research choices, Master of Nature progression, Horn of Cenarius to Cenarius, Tyrande / Maiev / Naisha dialogue (Part 2 below, bundle 1) | 0.72.0 |
+| `WarcraftLegacies.Shared/FactionObjectLimits/DruidsObjectInfo.cs`, `SentinelsObjectInfo.cs` | WL 5.0.4, but Siege Ancient 6 and Redeemed Highborne 12 (WL ties 4 / 6 to quests not ported yet) | 0.72.0 |
+| `README.md` (repository root) | the fork's README | 0.39.9 |
+
+Every new faction of the fork: one line in `WarcraftLegacies.Shared/ObjectInfoRepository.cs` (first: the Forsaken). (A hook in
+`Faction.Defeat()` is not needed: that function also serves the observer command, cheats and the empty-slot cleanup,
+which must stay real defeats. Since 0.80.0 there is no elimination rule at all.)
+
+**Deleted on purpose** (do not restore when cherry-picking): `.github/workflows/dotnet.yml`,
+`github-beta-releases-to-discord.yml`, `github-releases-to-discord.yml` -- the fork uses no GitHub Actions and no
+Discord release posts; `GameLogic/GameEnd/PlayerElimination.cs` (0.80.0, no elimination rule).
+
+Also in the history, not fork changes: WL commits after 4.8.2 that were cherry-picked as they are (#4099 dummy casters,
+#4100 balance, #4190 import file names), the western 5.0.4 port (0.69) and the hero kits / artifacts of 0.72.0 --
+the ledger of every WL 5.x change (ported, wanted, not wanted) is the second part of this file.
+
+## Part 1: changes to Warcraft Legacies' map data
+
+JSON cannot hold comments, so every change is listed here.
+
+| Ids | What | Since |
+|---|---|---|
+| `Info.json` | map name, author, description, loading screen texts (the lobby slot names are still WL's, `docs/history/TODO-archive.md`) | 0.39.9 |
+| `nZh0` | the Hourglass of Fate (copy of the old `n0FB`, researches instead of an ability) -- GENERATED by `gen_hourglass.py` | 0.53 |
+| `RZd1`-`RZdI`, `RZc1`-`RZcI` | one decision research and one condition tech per turning point -- GENERATED by `gen_hourglass.py` | 0.53 / 0.54 |
+| `UZa1`-`UZa3`, `AZs1`-`AZs5`, `BZs1`, `RZs1` | Sylvanas' three phase heroes, their new hero skills, the Ghostform buff, the condition "Sylvanas reaches level 6" -- GENERATED by `tools/shattered-legacies/content/forsaken_heroes.py` | 0.54-0.57 |
+| `?Zf?` (91 objects) + 27 model files | the Forsaken tree copied from the 24p map -- GENERATED by `tools/shattered-legacies/content/import_24p.py`; every object in `Content/SL_OBJECTS.md` | 0.55 |
+| ~~`n0FB`, `AFB1`~~ | the old "Fallback" building and its ability "Begin the Fallback" -- **removed in 0.53** | 0.39.1-0.53 |
+| `?Zy?` (21 objects) + `oZt0`-`oZta`, `AZt0`, `RZt0-4` | the Ashtongue Deathsworn: 24p draenei copies (`import_24p.py`, set `ASHTONGUE`) and hand-made temples, fel-tainted / purified sites, food supply, Purify, conditions (`ashtongue_objects.py`) | 0.63, 0.64 |
+| `oZq0`-`oZq5`, `?Zr*` (21 units), `RZr*` (21 conditions) | the Refugee Slave Camps, their refugee units and "No refugees from X yet" -- GENERATED by `tools/shattered-legacies/content/kezan_objects.py` | 0.60 |
+| `RZko` Oil Refining, `hZq0` Oil Refinery, `AZq1` Refine Oil, `AZq0` Detonate | the Kezan Enterprise's oil and bombers -- GENERATED by `tools/shattered-legacies/content/kezan_objects.py` | 0.59, 0.61 |
+| `?Zk?` (70 objects since 0.59: + the Trading Center, Trading Zeppelin, Trader) + 8 model / icon files | the Kezan Enterprise's tree copied from the 24p map's goblins -- GENERATED by `tools/shattered-legacies/content/import_24p.py` (set `KEZAN`); every object in `Content/SL_OBJECTS.md` | 0.58 |
+| goblin buildings and units (`o03L`, `o03O`, `o03P`, `o03Q`, `o03S`, `o04M`, `o05T`, `h04Z`, `h08Y`, `h091`, `h09I`, ...) | Kezan Enterprise 0.39.6-0.57: train lists, oil supply, trading center -- since 0.58 / 0.59 WL's creep versions again (the fallback replaces the preplaced ones by the `?Zk?` copies; the creep market of `o04M` is gone) | 0.39.6-0.39.8 |
+| `AGAB`, `I006` | Book of Medivh: third ability "Guardian's Abjuration" | 0.39.9 |
+| `IZh1` | Hammer of Twilight: the Twilight's Hammer's artifact (quest "The Hammer of Twilight", was Thunderfury -- Ironforge's) -- hand-made, copy of `I00Z` with +20 damage (`AItx`), +3 all stats (`AIx5`), +300 life (`AIl2`) | 0.72.0 |
+| `A000`, `A00Y`, `R003`, `RZ02`, `n00K` back to their 4.8.2 data; `AZo0` (Frenzy), `AZo1` (Teleport, Sea Witch), `RZo0` (Improved Frenzy, requires `ofrt`), `RZo1` (Blademasters) = WL 5.0.4's objects under fork ids; references in `orai`, `ogru`, `n03F`, `o00G`, `o079`, `obar`, `ostr`, `ofrt`, `ogre`, `o01B`, `o02D` | ID collisions of the 0.69 port (Part 2 below) | 0.73.0 |
+| `Units/-2560_-8704` (Darkspear Isles CP removed), `-8704_-3072` (3 razormanes removed), `-8704_-2560` (removed: its only creep) | the orc start in Durotar without WL 5's island CP and the razormane camp | 0.73.0 |
+| `A0E0`, `A0E1`, `A0E3`, `B0DS`, `n0DS`, `DoodadData/XOcs` (WL 5.0.4); `Units/9216_4608` (new: the Power Generator at 9216,4736); `h022` builds `n0AO`; `h02D` + `A16B`; `h02N` researches `RDTP` | bundle 2, Dalaran (Shield, Way Gates, caster teleport) | 0.73.0 |
+| `oZt0`-`oZt9` + "upap" / "ucol" (placement and collision of the building each copies; `ashtongue_objects.py`) | the Ashtongue's sites stand on their spot (were pushed away by CreateUnit) | 0.74.0 |
+| `RZn0` (new: Quest Completed: Wrath of the Wild, WL 5.0.4 `R05A`); `e012` upgrades `RZn0` instead of `R05A`; `UpgradeData/YB01` removed; `A0FP` without requirement | bundle 3, Night Elves | 0.74.0 |
+| `Info.json` MapDescription, LoadingScreenText (the maintainer's lobby / loading texts) | new texts | 0.75.0 |
+| 74 objects from WL 5.0.4 (fork never touched them: gates, buildings without `R013`, `U00R`, `e014`, `e01X`, `n0D6`, `o029`, `swSS`, `A12J`, ...); `R013` / `R00J` dropped from 10 more (`audit.py`) | WL 5.0.4 data fixes | 0.77.0 |
+| `*Data.zhCN/` (3,607 files), `zhCN/Info.json`, `zhCN/buildtext.json` | Chinese object text and lobby text -- GENERATED by `localization/build_overlays.py` from WL 5.0.4 (except `zhCN/`) | 0.75.0 |
+| `TP49`, `A14Q`, `A01F`, `A10N`, `A0YX`, `ZBST`, `A10M`, `MD28`, `ZBIM` (0.71.0); `A14K`, `A01D`, `A159`, `A15R`, `A16K` (0.72.0) | `Ncl6` (Channel order string, every level) changed from a stock unit-target / no-target order to a point / no-target one the bot's script orders are not refused for (`docs/history/CHANGELOG-bot-0.34-0.79.md` 0.71.0, 0.72.0; `tools/shattered-legacies/ai/gen_spells.py` checks) | 0.71.0, 0.72.0 |
+| `Units/-10752_-10240`, `-11264_-10752`, `-11776_-10240`, `-12288_-10752`, `-13312_-9728` removed; `-12800_-8704`, `-13312_-8704` added | Long March route creeps as in WL 5.0.4 | 0.70.3, 0.71.0 |
+| ~~`n1A0`-`n1B2`, `A1HG` / `B1HG`~~ | the fork's 13 extra CPs and the four 100-gold CPs -- **removed in 0.46.2** (WL's CPs again) | 0.39.4-0.46.2 |
+
+**ID rule (0.53):** new objects of the fork get an id with **`Z` as the second character and a lowercase letter as
+the third** (`nZh0`, `RZd1`, `AZa1`, heroes `HZa1` / `OZa1` / `UZa1` / `EZa1`). The World Editor never generates
+lowercase letters, and WL's own hand-made `?Z??` ids (`AZ2A`, `AZ3A`, `RZ02`, `RZZL`) use digits and capitals there,
+so a WL object cherry-picked later cannot collide. (0.52 said "`Z` second" only -- `RZ02` showed that is not enough.)
+Objects taken from the 24p map (`mapdata/WarcraftLegacies24p/`, part of WL 4.8.2) always get such an id: ~385 unit ids
+exist in both maps as DIFFERENT objects.
+
+## Part 2: WL 5.x into Shattered Legacies (ledger)
+
+The fork stays on Warcraft Legacies **4.8.2** (`baff9d5c`). Changes from WL 5.x come in **by cherry-pick only**.
+This file is the ledger: what WL changed after 4.8.2, what is ported, what is wanted next, and what the fork does
+**not** want (decided by the maintainer). Update it with every port.
+
+- WL source compared: `main` **5.0.4** (`a0c73082`, 2026-10-07) and `dev` (`ed63e89a`). The 4.8.2..dev range has 94
+  commits; 5.0 came to `main` as one squashed merge (#4196), so compare against `dev` for the single PRs.
+- How to compare: for each file a WL PR touched, compare the blob hashes of WL 4.8.2, WL 5.0.4 and the fork:
+  fork == 5.0.4 -> ported; fork == 4.8.2 -> not ported (safe to take WL's file); fork differs from both -> merged by
+  hand / fork changes, read the diff; missing -> not ported.
+- Compile check without NuGet: `tools/shattered-legacies/compile_check.sh` (0.72.0).
+
+### Decisions (maintainer, 2026-11-24)
+
+| Topic | Decision |
+|---|---|
+| WL 5 removes Black Empire, Ahn'Qiraj, Skywall | **Not wanted.** The fork keeps the Old Gods and Skywall. |
+| Great War 7v7, forfeit at 5 votes (#4188) | **Not wanted** (follows from the above; the fork stays 8v8 / its own teams). |
+| South Kalimdor guard (#4126 `SouthKalimdorGuardSystem`: pushes everyone out of south Kalimdor until turn 15) | **Not wanted** -- the Old Gods live there. |
+| Sulfuron Spire hidden in Ashenvale (#4109) | **Not wanted** -- the fork uses it for Skywall's Fireland Invasion. |
+| `AhnQirajSetup` (5.0.4 hotfix: Gates of Ahn'Qiraj and C'Thun invulnerable) | **Not wanted** -- Ahn'qiraj is a faction here. |
+| Orc island opening (Countdown to Extinction, Sea Witch assault, troll rescue, ship repair peons) | **Not wanted** -- 0.69 chose the Durotar mainland start ("Build Orgrimmar"). |
+| WL 5 Kezan rework | **Not wanted** -- the fork restored its own Kezan (0.69). |
+| Sentinels-only lobby choice (#4178) | **Done differently (0.80)**: Sentinels are the only START; the Draenei keep their terrain and are the **Legion's fallback** (since 0.87.0 the Exodar flies; see below). |
+| Ironforge "Secrets of Uldum" artifact pool (Demon Soul, Gloves of Ahn'Qiraj, Thunderfury, Fandral's Flamescythe) | **Unchanged (WL).** The Twilight's Hammer gets a replacement instead (0.72.0: Hammer of Twilight). |
+
+### Ported
+
+| What (WL PR) | Fork version | Notes |
+|---|---|---|
+| Orcish Horde + Tauren Tribes rosters, quests, art, unit abilities, Thrall (Elemental Convergence), Magatha, Rexxar, Roots of the World, rebuilding Orgrimmar, the Long March (#4119-#4194) | 0.69 western port (`c1293066`) | the orc start is the fork's mainland one |
+| 5.0 balance data (#4100 Vampirika, most of #4189) | 0.69 | ability / unit files identical to 5.0.4 |
+| Choice dialog desync (#4192) | own fix | the fork's `ChoiceDialogPresenter` creates the buttons on every client |
+| Long March creep layout | 0.70.3, 0.71.0 | hill archers removed, Thousand Needles / leg-two camps as in 5.0.4 |
+| **Bundle 1 -- hero kits and artifacts** | **0.72.0** | 0.69 had ported the hero DATA without the code: 13 buttons did nothing |
+| -- Tyrande: Lunar Sanctuary (#4149, crash fix #4182) | 0.72.0 | |
+| -- Naisha: Glaive Trap, Watcher's Focus (#4151) | 0.72.0 | replaces Quick Knives in the hero-trait list |
+| -- Priestess of the Moon elite: Light of the Goddess, Mass Wind Walk, Elune's Protection, Moonlit Arrows (#4191, hotfix 5.0.4) | 0.72.0 | Wind Walk moved from Archers / Huntresses to her (unit data) |
+| -- Warden elite: Spirit of Vengeance trait; Vault of the Wardens rework (#4176) | 0.72.0 | |
+| -- Sentinels elite choice Priestesses (RV01) / Wardens (RV02), hero levels (#4181), Tyrande / Maiev / Naisha dialogue (#4179) | 0.72.0 | bots research RV01 |
+| -- Anasterian: Sunfire Barrage (#4152) | 0.72.0 | old Phoenix data files left in place (unused) |
+| -- Rivendare: Corruption Mine (#4155) | 0.72.0 | replaces Death's Advance in the hero-trait list |
+| -- Cenarius: Tree of Renewal, Lord of the Forest, Master of Nature progression (#4163) | 0.72.0 | |
+| -- Heartwood Ancient: Undying Grove, Spirits of the Forest, Root Tap; Keeper: Living Wall; Druids elite choice Keepers (RK01) / Heartwood (RK02) (#4174, #4158) | 0.72.0 | bots research RK01 |
+| -- Malfurion: Emerald Dream, Seed of Rebirth (#4150, #4165) | 0.72.0 | |
+| -- Antonidas: Arcane Cataclysm (#4156) | 0.72.0 | Dalaran Shield: bundle 2 (0.73.0) |
+| -- Artifacts: Soulseeker (Kel'Thuzad), Gorefiend's Truncheon (Teron), Bow of Elune's Grace (Tyrande), Horn of Cenarius restores mana and goes to Cenarius (#4183) | 0.72.0 | |
+| **Bundle 2 -- Dalaran** | **0.73.0** | |
+| -- Dalaran Shield + Power Generator, tidy-up (#4103, #4129) | 0.73.0 | 5.0.4 versions (dev's later cooldown / cancel changes not taken); the generator stands at WL 5's spot (9216,4736) in the fork's 4.8.2 city |
+| -- Clickable Dalaran Way Gates (#4087) | 0.73.0 | data was already in (0.69); bot support: `AiPortals.AddDalaranGates` (owner + allies use an operational pair; bots do not build gates) |
+| -- Dalaran caster teleport (#4185) | 0.73.0 | `RDTP` at the Hall of the Arcane, Teleport on Geomancers |
+| **Bundle 3 -- Night Elves** | **0.74.0** | |
+| -- Immortality regions, `WorldTreeProtection`, save once (#4184) | 0.74.0 | `YB01` removed as in WL 5; `A0FP` (fork-only Haste, unused) loses its requirement |
+| -- Druid quest Wrath of the Wild, Siege Ancient limit 4 (#4172) | 0.74.0 | research under the fork id `RZn0` (WL 5: `R05A`, a collision) |
+| -- Return to the Fold: Redeemed Highborne 6 (+6), texts (#4189) | 0.74.0 | |
+| -- Druids / Sentinels income 190 / 195, intro texts (#4189) | 0.74.0 | intros: Old Gods and the fork's Feathermoon added |
+| **Bundle 4 -- hotfix sync and Chinese** | **0.75.0** | |
+| -- 5.0.1 (#4198): Boralus quest expires at turn 11 (was 8); scoreboard team names (`Team`) | 0.75.0 | Violet Citadel neutral passive: the fork had it already |
+| -- client language lobby bug (#4199): `FactionManager`, locale merge / string table, tooltip migration | 0.75.0 | data parts (o006, vP53, RT14, the Tauren dream catcher model) were already in |
+| -- 5.0.4 (#4203): Kil'jaeden's Command counts a destroyed Nordrassil; Redeemed Highborne Adept Training in the Sentinels' limits | 0.75.0 | the fork's Kil'jaeden's Command (4.8.2 shape: Scourge / Druids / Ahn'Qiraj) got the same rule for its capital target; Elune's Protection, Stonemaul altar, Orgrimmar Outskirts, Siege Ancient requirement, Arcane Annihilator limit were already in |
+| -- Spell Conduction checks at damage time, no buffs (#4080, Ahn'Qiraj); tentacle attacks skip the primary target (#4097, Old Gods) | 0.75.0 | |
+| -- Chinese: runtime table (#4146), object-text overlays and multilingual build (#4147, #4157), `-language zh` | 0.75.0 | from the maintainer's add-on (made on 0.68); overlays rebuilt for this map by `localization/build_overlays.py` (`docs/LOCALIZATION.md`) |
+| -- credits list of WL 5.0.4 | 0.75.0 | in the fork's credits quest |
+
+Fork deviations inside bundle 1 (deliberate):
+- Bot order strings (Ncl6) changed so the bot's script orders are not refused: Sunfire Barrage `shockwave`,
+  Lunar Sanctuary `blizzard`, Lord of the Forest `earthquake`, Undying Grove `monsoon`, Elune's Protection
+  `thunderclap` (players cast them as before).
+- Siege Ancient limit stays 6 and Redeemed Highborne 12: WL 5.0.4 ties 4 / 6 to "Wrath of the Wild" and the reworked
+  "Return to the Fold" (not ported, bundle 3).
+- Not ported with the kits: WL's `InfoQuests` texts, Druids / Sentinels income (190 / 195) and intro texts, Cenarion
+  Hold given to Neutral Passive (5.0.4 `DruidsFaction`), the Immortality regions (bundle 3).
+
+### Wanted, not ported yet
+
+| Bundle | What (WL PR) | Interacts with | Notes |
+|---|---|---|---|
+| open | Cenarion Hold to Neutral Passive, invulnerable (5.0.4 `DruidsFaction`) | Druids vs Ahn'Qiraj | WL 5 empties southern Kalimdor; here Cenarion Hold is the Druids' outpost in Silithus -- **maintainer to decide** |
+| not wanted | Feathermoon opens at turn 15 (`SouthKalimdorGuardSystem.UnlockTurn`); Feathermoon buildings at full life (5.0.4) | -- | follows from "South Kalimdor guard: not wanted"; the fork's rebuild objectives (and the damaged buildings) stay |
+| not wanted | `AhnQirajSetup` (5.0.4: Gates of Ahn'Qiraj and C'Thun invulnerable) | -- | decision of 2026-11-24 |
+| parked | Earthmother's Cradle (#4168, Tauren reward) | Skywall (Shimmering Flats, Firelands) | design review first |
+
+Not from WL 5 but often named with it (fork roadmap): Dark Trolls / Hakkar (24p), the Quel'Thalas split, Sunfury
+balance.
+
+### Audit 0.77.0 (`tools/shattered-legacies/upstream/audit.py`)
+
+Three-way against WL 4.8.2 (base) and WL 5.0.4, after 0.77.0:
+
+| | object data | C# code |
+|---|---|---|
+| aligned with 5.0.4 | 3,792 | (the rest) |
+| WL 5 changed, fork untouched ("take") | 0 (74 taken in 0.77.0) | 50 -- all left on purpose, below |
+| both changed | 20 -- the fork's Ncl6 order strings (bot casting, 0.70), the orc fork ids (0.73), Grim Batol (Twilight), `e012` (`RZn0`), Warsong's War Camp / Kezan's Scrapyard | 48 -- hand-merged files (fork rules, bundles 1-4) |
+| fork-only change | 16 (Ncl6 orders, Kezan units, Book of Medivh item) | 18 |
+| ID collision | 6 (table below; `A01D` = WL 5's Lunar Sanctuary, taken in 0.69) | -- |
+| gone in WL 5, kept here | 376 (Ahn'Qiraj, Black Empire, Skywall, Frostwolf / Warsong leftovers ...) | 74 |
+| new in WL 5, missing | 9: the Tauren Tribes' WL 5 buildings (`OTBE`, `OTHL`, `OTKO`, `OTNT`, `OTSL`, `OTWC`, `OTWL` -- Earthmother's Cradle, #4168), the vertical wooden gate (`h009` ...), `Augh` | 8: Earthmother's Cradle, South Kalimdor guard, `AhnQirajSetup`, Sulfuron Spire setup, `CheatBenchmark`, the 24p project |
+
+Code left on purpose ("take" but not taken): the dead Frostwolf / Warsong files (the fork plays the Orcish Horde);
+generated War3Api stock classes; WL 5's Spanish table (entries removed); 7v7 (`TeamSetup`, `GameModes`, `Forfeit`'s 5
+votes -- only its localised team name was taken); `FelHordeObjectInfo` (WL 5's renamed constants); Draenei
+(`DraeneiLegends`, kept as they are); Feathermoon and the rocks / turn research of the South Kalimdor guard; the
+Illidari's WL 5 Kil'jaeden's Command; Kezan ambience; the Darkspear Isles shore; WL 5's vertical gate and Old Gods unit
+types; `NeutralLegends` (C'Thun / N'Zoth as neutral legends -- here they belong to factions); `IronforgeSpells` (needs
+WL 5's shared Stormbolt).
+
+### ID collisions of the 0.69 port (repaired in 0.73.0)
+
+WL 5 reused the ids of objects it removed (Ahn'Qiraj, Skywall). This map still has those objects, so a WL 5 object
+under such an id overwrites one of ours. The 0.69 port did that five times; 0.73.0 restored the 4.8.2 data and gave
+WL 5's objects fork ids. **Also check every id a ported quest or unit REFERS to** (`R05A`, 0.74.0). **When porting from WL 5: map these ids, and check every other `M` (modified) object file
+for a changed base / name before copying** (the remaining ones -- `A01D`, `A09Q`, `n049`, `o006`, `ocat`, `owyv` --
+are harmless: same role or a dead faction).
+
+| WL 5 id | WL 5 object | This map's object (4.8.2, restored) | WL 5 object here |
+|---|---|---|---|
+| `A000` | Frenzy (Orcish Horde) | Shifting Sands (Ouro, Ahn'Qiraj) | `AZo0` |
+| `A00Y` | Teleport (Sea Witch) | Frost Bite (Neptulon, Skywall) | `AZo1` |
+| `R003` | Improved Frenzy | Progenesis (C'Thun) | `RZo0` (requires `ofrt`, not WL 5's `o02S`) |
+| `RZ02` | Blademasters | Shadow Weaver Adept Training (Ahn'Qiraj) | `RZo1` |
+| `n00K` | Darkspear Isles (CP of the island start) | Tunnels of Ahn'Qiraj | not used (no island start) |
+| `R05A` | Quest Completed: Wrath of the Wild (Druids) | Quest Completed: The War of the Shifting Sands (Druids' C'Thun quest) | `RZn0` (0.74.0; found with bundle 3 -- the 0.69 port had kept 4.8.2's file) |
+
+### The Draenei (The Exodar) -- from start to fallback
+
+**Done (0.80.0 - 0.87.1).** The Draenei are no lobby start any more: the Sentinels' slot plays the Sentinels only
+(`FactionChoiceDialogSetup`), and the Draenei are the **Legion's fallback** (`Timelines/Factions/Draenei`), conquered
+through the Exodar's bridge. 0.87.0: the Exodar is a ship that flies (`docs/FEATURES.md`, "Void dungeons"); 0.87.1: no second
+fallback for them (the "Draenei of Shattrath" placeholder is gone) and no preplaced shipyards in the Exodar.
+
+Superseded by that (0.87.1): Maiev's Watchers as the fallback "for both" (Maiev is on hold), The Triumvirate (D15) as a
+decision (it is a Draenei quest), and the 0.72.0 candidates for the Draenei's master (the Druids -- replacing the
+"Dream trees" placeholder -- or Gilneas). Still to check: the Exodar's hero types carry Druids suffixes (`E01I`
+Ageless One, `E01J` High Shaman) -- harmless, but confusing in the editor.
+
+### Test plan for a port bundle
+
+One build per playtest: one content bundle + bot changes (bot changes have switches and are read from the dumps).
+A bundle is checked in a short session with the debug command **`-testkit`** (0.72.0; only where the bot's control
+commands work, never in a release build): `-testkit` spawns the bundle's heroes (level 10, full mana) and elite
+units, `-testkit items` the new artifacts, `-testkit foes` eight hostile footmen to cast on. `ShatteredLegacies/Testing/TestKit.cs`
+holds the lists -- update them with each bundle.

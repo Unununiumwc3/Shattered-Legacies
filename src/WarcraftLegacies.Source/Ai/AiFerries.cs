@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace WarcraftLegacies.Source.Ai
 {
-  // 0.50: FERRIES (design: CONCEPTS.md 7) -- replace the 8 visible AI ship waygates. Bot-only: no human sees or uses
+  // 0.50: FERRIES (design: DESIGN.md bot 7) -- replace the 8 visible AI ship waygates. Bot-only: no human sees or uses
   // anything but the boat.
   // - Harbours = the ship links in AiGraph.Portals (phase "ship"): pier A <-> pier B. Each pier is a hidden marker
   //   (AiPortals.Marker) and the gate of a one-way portal edge to the other pier. Cost = walk + sailing time (the

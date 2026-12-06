@@ -812,7 +812,7 @@ def main():
         json.dump(ids, f, indent=1, sort_keys=True)
     lines = ["# Objects of the fork (GENERATED -- `tools/shattered-legacies/content/import_24p.py`, do not edit)", "",
              "Every object the fork copied into the main map. Hand-made objects (`nZh0`, `UZa1`, the Hourglass",
-             "researches ...) are listed in `../README.md` \"Changes to map data\".", "",
+             "researches ...) are listed in `docs/WARCRAFT_LEGACIES_UPSTREAM.md`.", "",
              "| New id | Name | Source | Used by |", "|---|---|---|---|"]
     lines += [f"| `{a}` | {b.replace('|', '/')} | `{c}` | {d} |" for a, b, c, d in sorted(registry)]
     with open(SL_OBJECTS, "w", encoding="utf-8", newline="\n") as f:

@@ -9,7 +9,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
 // 0.72.0: the reward was Thunderfury -- also one of the four artifacts Ironforge's "Secrets of Uldum" can dig up
 // (WL). Ironforge keeps it; the Twilight's Hammer gets its own artifact, the Hammer of Twilight (IZh1, fork item,
-// hand-made: ../README.md "Changes to map data"). Same objectives (playtested in 0.68); class name kept so the faction
+// hand-made: docs/WARCRAFT_LEGACIES_UPSTREAM.md). Same objectives (playtested in 0.68); class name kept so the faction
 // setup and the bot need no change.
 internal sealed class QuestWindseeker : QuestData
 {

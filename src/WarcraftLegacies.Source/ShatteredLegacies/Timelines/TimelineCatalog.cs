@@ -26,7 +26,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
 {
   // One turning point per WL faction (was FallbackConfig.All, 0.39.1-0.39.7). Since 0.87.1 every row is real content or
   // WL's own (Theramore, Scarlet Crusade); the placeholders of the first slice (Marin Noggenfogger at the planned place)
-  // are all gone, the last ones replaced or removed per entry. The overview is TIMELINES.md section 0. HQs: WL's
+  // are all gone, the last ones replaced or removed per entry. The overview is FEATURES.md "Timelines" 0. HQs: WL's
   // essential legends (0.39.4; ALL of them must be lost; a recaptured HQ makes the turning point unavailable again).
   // Skywall is shown on the Hourglass only (NotYet: an info row -- it is itself a fallback and is conquered).
   // 0.53: Decision / Condition = the Hourglass researches (Core/HourglassData.g.cs).

@@ -1,0 +1,195 @@
+# Changelog
+
+One version for the whole map (`0.MINOR.PATCH`, in `Ai/AiSetup.cs` and `src/WarcraftLegacies.CLI/appsettings.json`).
+Each entry has a **Map** part (the fork's features, WL changes, map data) and a **Bot** part (`Ai/`); a part without
+changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
+`docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
+
+## 0.80.2 - Docs restructured (no code change)
+
+- **One context file** for AI agents at the root, `AGENTS.md` (+ `CLAUDE.md` pointing to it): the project, which file
+  answers which question, the folder map, code rules, checks, generators, how we work, releasing. It replaces
+  `Ai/AI_AGENTS_CONTEXT.md` and `ShatteredLegacies/AI_AGENTS_CONTEXT.md`.
+- **One `CHANGELOG.md`** (this file, Map / Bot parts) and **one `docs/TODO.md`** (open work and checks only). The old
+  changelogs and the old TODO sections (playtest lists, phase plans) are in `docs/history/` -- the TODO archive still
+  has open items for the next review.
+- **`docs/LESSONS.md`**: every hard-learned fact of both context files in one place, with "Rules at a glance".
+- **`docs/TESTING.md`**: build, every chat command (also `-trace`, `-recall`, `-testkit`), the test kits, the playtest
+  protocol, what to send after a game, the freeze procedure, the developer checks.
+- **`docs/FEATURES.md`**: the fork's layers, folder map, building blocks, timelines (was `Timelines/TIMELINES.md`) and
+  void dungeons (was `Timelines/VOID_DUNGEONS.md`). **`docs/DESIGN.md`**: the scenario concepts, the map brainstorm, the
+  bot concepts and the construction design (were `SCENARIO_CONCEPTS.md`, `CONCEPTS.md`, `BUILDING_DESIGN.md`).
+- **`docs/WARCRAFT_LEGACIES_UPSTREAM.md`** (was `UPSTREAM.md`): links to the original project, every change to WL's
+  code and map data (moved from the fork's README) and the WL 5.x ledger. `docs/LOCALIZATION.md` moved.
+- The bot keeps its own docs in `Ai/` (`README.md` with the class table and key mechanisms, `WORKAROUNDS.md`), so a pull
+  request to WL carries them. Generated files stay where their generators write them.
+- Deleted: `Timelines/timeline-overview.drawio` and its generator `timelines/timeline_overview_gen.py` (outdated);
+  `PLAYTEST-0.69.md` moved to `docs/history/`. Code comments point to the new files (comments only).
+
+## 0.80.1 - Hero skills without refused learn calls; no effects with an empty model
+
+### Map
+
+- **"model creation failed - " with an empty path** (War3Log, 50-100 a minute in fights): Energy Wave's target mark
+  (Legion and Fel Horde register it as `""`), the Legion's fel hounds and the Draenei's summons (no effect set) created
+  a special effect with no model. WL's `HealingWavePlus.cs`, `SummonUnits.cs` and `SummonUnitsTarget.cs` skip an empty
+  model (`[SL]`, `docs/WARCRAFT_LEGACIES_UPSTREAM.md`).
+
+### Bot
+
+- **`AiHeroSkills.Learnable`**: a learned skill at its last level, or one the hero is too young for (required level +
+  level skip, read from the unit's ability), is no longer picked. Before, an ultimate at its last level was the
+  lowest-level skill, so every later level-up called `SelectHeroSkill` on it first (refused by WC3) and wrote a bogus
+  `op=learn ... to-level=N` checkpoint; the attribute bonus is checked the same way. `NeverLearn` (Wise Council)
+  stays until the `-testkit council` result is in.
+- `FREEZE_DIAGNOSTICS.md`: a quieter Proton log (`DXVK_LOG_LEVEL=none VKD3D_DEBUG=none`; the log grew past 1 GB).
+
+## 0.80.0 - Every slot has its fallback: new factions, void dungeons, events, the freeze found
+
+One release for the development builds 0.80.0 - 0.91.4 (2026-11-26 to 2026-12-06; the git history squashes them into
+one commit, tag `v0.80.0`). Code comments, playtest notes and `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md` still
+name those build numbers (0.84, 0.89.3, 0.90.2, 0.91.3 ...): they all belong to this release. The fallback map as it
+stands: `docs/FEATURES.md`, "Timelines" 0.
+
+### Map
+
+The freeze (single player, 45-55 min)
+- **WC3's engine looped on Wise Council** (`A033`, a 4-level hero skill on the 1-level item ability `AImr`) of The Dark
+  Prophet (`OZxj`, Zandalari) until the main thread's stack overflowed -- read from the dead stack of a frozen game
+  (`tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`). Bots no longer learn Wise Council. `-testkit council` spawns
+  The Dark Prophet and Lady Vashj at level 10 to learn it by hand: if that freezes too, `A033` / `A0OF` need a non-item
+  base. Lessons: `docs/LESSONS.md`, "Engine freezes".
+- **Engine crash and deadlock vectors removed on the way**: `BlzSetUnitSkin` on 8x8 structures replaced by unit
+  replacement (Frozen Throne, Kel'Thuzad's lich quest), Vengeance's skin swap out of the damage event, no
+  `SetUnitPathing` on locust tentacles or on gates (WL's `Gate.cs` is upstream's again), waygate exits outside the
+  teleport zone and waygates switched off before removal, self-destroying triggers and `RemoveUnit` deferred out of
+  death / train / skill / revivable / buff-dispose events (`UnitExtensions.SafeDestroyTrigger`), timers paused before
+  `DestroyTimer`, guards in `UnstableEvolution`, `GlobalDummyCaster`, `ChainManaBurn`, `SiphoningRitualSpell`,
+  `SpellConductionTrait`, `LegendaryHero` (use after dispose).
+- **Map data that broke the engine**: Deathwing's Searing Breath (`AZwf`) with a 0-s interval on levels 2-3, swapped
+  `Amls` buff slots (`AZx8`, `AZn6`), zero cast / duration / impale / mana-flare fields on levels the base does not
+  have, a summon of a nonexistent unit (`ZBRD`), zero attack cooldowns and missile speeds -- about 40 objects.
+  `content/check_ability_levels.py` (run by `check_json.py`) checks every ability against WC3's stock data.
+
+Factions -- every slot has its fallback now (most are conquered, not defeated: they serve whoever holds their seat)
+- **Dragonmaw Clan** (24p import): Twilight's fallback at Dragonmaw Port -- Grim Batol lost and Cho'gall dead.
+- **Zandalari Empire** (24p trolls, King Rastakhan, Zul, The Dark Prophet): the Orcish Horde's fallback at Zuldazar;
+  quests for the Amani, Drakkari, Sandfury and Zul'Gurub, then "The Empire Reborn".
+- **Knights of the Ebon Blade**: the Scourge's, a hero-only faction (Thassarian, Koltira, Nazgrim, Thoras Trollbane)
+  around Acherus, which flies once all four reach level 10 ("The Ebon Hold Rises").
+- **Draenei**: the Legion's, conquerable at the Exodar's bridge; the Exodar is a ship that flies to 16 landing spots
+  ("Set Course"); "The Survivors of Shattrath" -> Maraad.
+- **Naga of Nazjatar** (24p import, Lady Naz'jar, Queen Azshara, Atoph): the Sentinels'.
+- **Defias Brotherhood**: Stormwind's, in the Deadmines; Pillage on every unit, Ratsbon and Clessington, "The
+  Stonemasons' Due" -> Edwin VanCleef; the Deadmines Arena (a pit champion who grows with every death).
+- **Centaur Khans**: the Tauren's; five khans and camps, levy every turn, Gale Winds on the Shaman, the Blood Feast.
+- **Harpies of Stonetalon**: the Black Empire's; the caged Broodmother is the seat, scavengers feed her and she lays
+  eggs (capped at 60 food).
+- **Dark Iron of Shadowforge**: Ironforge's, the 24p's Dark Iron troops, the Throne Room as seat, Gatebreaker,
+  Mercenary Charter, the Shadowforge Black Market.
+- **Furbolgs**: the Druids', in Timbermaw Hold with Nafien, Xavius and the Claw of Ursoc.
+- **Ethereals**: the Fel Horde's, at Aeris Landing near Oshu'gun, with crystal caravans to Halaa and Shattrath.
+- **Gilneas** is Lordaeron's (conquerable at Gilneas City), **Skywall** Ahn'Qiraj's, **Sunfury** conquerable at
+  Netherstorm, **Kezan** joins its conqueror when its CP falls. No second fallbacks.
+- **Twilight's Hammer is a start faction on P20** (the Twilight Citadel in the Southern Highlands, Grim Batol by its CP,
+  "The Old Pact" with the Dragonmaw).
+- Helpers: `Core/Conquest` (seats), `Core/LastConqueror`, `Core/Effects/TurnLevy`, `HeroRevival`, `CaptureSeat`.
+
+Void dungeons (`docs/FEATURES.md`, "Void dungeons")
+- The 24p Undercity, Nazjatar, Shadowforge (Blackrock Depths + Molten Core) and the Deadmines are copied into the map's
+  void (`terrain/copy_area.py`), each a WL instance with its own CPs; their gates stay shut until their fallback
+  arrives. Timbermaw Hold and the Exodar's interior live there too. Creep camps guard the CPs a fallback does not get.
+
+Events and quests
+- Theramore conquerable (Jaina becomes a dreadlord under an evil holder), Kalecgos from "The Nexus", Benediction from
+  Majordomo, mini-bosses with artifacts, the Kalimdor <-> Northrend crossing (70 % of Kalimdor's CPs), the plague goes
+  south (Amnennar, plague boars, zombie plague), "Alexstrasza's Chains", elite choices on the Hourglass (one of two
+  elite units per faction from turn 10), Garithos' campaign, Great Alliance taxation, Amnennar's ascension, Deepholm
+  and the Maw of Madness, Kezan trade and slave camps reworked, food caps for every spawner camp.
+- Rules: the zero-CP defeat rule is gone (`Rules/EliminationRule`, WL's `PlayerElimination.cs` hook); conquest
+  without "undefeatable" flags.
+
+Tools, startup, docs
+- `import_24p.py` (sets DRAGONMAW, ZANDALAR, NAZJATAR, TWILIGHT, Dark Iron; repairs the 24p's broken id lists),
+  `minor_factions.py`, `ebon_blade.py`, `dark_iron.py`, `content_088.py`, `void_dungeons.py`, `dungeon_content.py`,
+  `copy_area.py`, `exodar_move.py`; `check_json.py` fails on unknown ids in ability / training / build lists.
+- Multiplayer dropped to the score screen at the start in one development build; fixed, cause not isolated (lesson in
+  `docs/LESSONS.md`). Map startup: CSharp.lua delegate collisions fixed (`startup_check.lua`).
+- `-testkit council`; logs in `CustomMapData\ShatteredLegacies\`; the docs brought to 0.80.0.
+- Model files (Git LFS): `git lfs pull` after checking out.
+
+### Bot
+
+The freeze (single player, 45-55 min; playtest of the fix still running)
+- **Cause found in the dead main thread** (`tools/shattered-legacies/ai/freeze_stackdump.py`, three runs on the frozen
+  game): WC3's main thread died of a native stack overflow -- 3706 nested rounds of one engine tech check
+  (`DepCheckAlias`) on Wise Council (`A033`, a 4-level hero skill on the 1-level item ability `AImr`) of The Dark
+  Prophet (`OZxj`, Zandalari). Most likely trigger: a bot learning it (`AiHeroSkills` gives each point to the lowest
+  skill; Wise Council goes to level 2 at hero level 5). Why only this skill and hero is still open.
+- **`AiHeroSkills.NeverLearn`**: bots never learn Wise Council (`A033`, and `A0OF` with the same data); they never cast
+  it anyway (`spell_rules.txt`: skip). Every skill choice writes a checkpoint under `-trace freeze`
+  (`op=learn hero=... skill=... to-level=...`).
+- What the hunt ruled out on the way: Lua callback chains (`ReentryGuard.lua` stayed at `armed`), deadlocks and endless
+  loops (Proton: the main thread is a zombie, the others sleep). Read `FREEZE_DIAGNOSTICS.md` before the next hunt.
+
+Behaviour
+- **New factions on bot slots**: heroes, HQs (the emergency teleport's anchor) and production / build data for the Ebon
+  Blade (Acherus), the Dragonmaw Clan, the Zandalari Empire, the naga of Nazjatar (temples), the Defias, the Centaur
+  Khans, the Harpies (Harpy Roost, nests), the Dark Iron (Throne of Thaurissan), the Furbolgs (Shrine of Ursoc) and
+  Twilight's Hammer on P20 (Twilight Citadel). Factions without production (Defias, Centaur, Furbolgs) get units by
+  code (`gen_ai_data.py`, `gen_build_data.py`, `SlBotSetup`).
+- **Routes**: the Undercity, the void dungeons (Nazjatar, Shadowforge, the Deadmines; their 11 CPs are nodes with
+  walking edges inside) and Timbermaw Hold are in the graph; their gates are portal edges once they stand open. A late
+  ferry Kul Tiras <-> Kezan from turn 30 (`PortalLink.FromTurn`), the Exodar's ship as a live waygate wherever it lands,
+  an event-gated ferry Azshara Coast <-> Northrend; more nodes and edges (`gen_routes.py`, `Ai/ROUTES.md` regenerated).
+  `AiApi.Landmass(x, y)` for the fork's Kalimdor crossing.
+- **Ferries, Argus and the Dark Portal work again**: the 30-s portal rebuild died at Dalaran's first Way Gate (WL 5's
+  `Waygate.IsOperational` compiled without its null check) and skipped every ferry, the Legion teleporter and the Dark
+  Portal for the rest of the game (since 0.73.0). Fixed in `Waygate.cs`; `AiPortals.AddStatic` runs each part on its
+  own. The Legion bot must take the Argus CPs and finish its Burning Citadel before its Argus quest opens the
+  teleporters to Northrend and Alterac.
+- **Heroes that are no legends are revived** (`AiAltars` counts every hero the player owns; Sylvanas' three forms are
+  one hero, `AiApi.RegisterHeroFamily`). Before, the fork's heroes were ordered again and again and never revived.
+- **Gates** (`AiBotGates`): every WL gate a bot owns stands open, by events (enters the map, changes owner, closed by a
+  morph, upgrade finished) plus a 60-s sweep; a refused order is retried after 15 s, the morph gets 0.5 s before
+  anything else touches the gate. A player's gates are his. Replaces `AiGates` watching and `KeepBotGatesOpen`.
+- **Recall** (emergency HQ teleport, `AiRecall`): at most 24 own units (heroes first, also while attacking) plus 24 idle
+  units of allied bots, set down by a flood fill on the HQ's cliff level -- never on a hill they cannot leave.
+- Builder: farms first, no food floor, no shipyards for bots. `-botbreak` pauses every bot task (the map runs on
+  without bot logic). Spell rules for the new kits (Nafien's totem and charge cast, Acherus' flight skipped).
+
+Diagnostics
+- **`AiDiag`** holds all freeze / error diagnostics: `Safe`, the first TICK ERROR of every task (dump section ERRORS,
+  heartbeat `tick-errors=`), the heartbeat (every 2 s: turn, last system error, recall, gates, plague, turning point, a
+  16-slot ring of recent tasks, hero and L2+ unit casts), checkpoints, `-trace boundary|turn|freeze|all|off`.
+  `-autodump` switches on the light `-trace freeze` (turns, hero / L2+ casts, recalls, gate opens, hero and structure
+  deaths, skill choices). `AiFreezeWatch` and `AiNativeTrace` are gone.
+- **`ReentryGuard.lua`** (`src/Warcraft.Cartographer/Lua/`, injected into `war3map.lua`; `SL_REENTRY_GUARD=0` omits
+  it): engine <-> Lua callback nesting, `WLAI_reentry.txt` from depth 6 with the C# handlers' callers, a safety cut at
+  depth 24. Checks: `reentry_guard_check.lua`, `reentry_scan.py`.
+- **`freeze_stackdump.py`** (run with sudo while the frozen game is still open): reads the dead main thread's stack
+  under Proton and names the repeating engine functions, the objects (RTTI classes, object ids) and strings.
+  Self-test `freeze_stackdump_check.py`.
+- All files go to `CustomMapData\ShatteredLegacies\` (`AiApi.SetLogFolder`); `dump_summary.py` reads ERRORS, peak task
+  work and the last heartbeats.
+
+Performance and engine safety
+- Portal discovery spread over four scheduler slots (the old graph stays live meanwhile); route trees reused across
+  ticks with live access checks and invalidated only on real changes (ferry-pier CP captures); hero visits spread per
+  bot; scheduler backlog draining bounded; portal regions moved and disposed instead of leaked; refinery and oil
+  lookups cached; route / scheduler spikes of the late game removed.
+- `AiRitual` pauses timers before destroying them; loop guard in `AiRoutes.FirstHop`; `AiArmy.IsInAttackGroup` index
+  fixed (`pid + 24 x theatre`).
+
+Structure (no behaviour change)
+- **The fork's repeating timers run in the scheduler** (`AiApi.Every`, `AiRepeat.Stop()`): 46 of 47; each is named in
+  the heartbeat, the LOAD table and `AiDiag.Safe`.
+- **Deleted**: the hand-written CP graph, invasion waves (`AiWaveRunner`), goals, doctrine steps, the old frontier
+  picker, graph merge, gate removal, `-route`, `-orders`, `-ship`, dump sections WAVES / EDGES.
+  `AiRoutes.Pick` is the only target picker.
+- **Split**: `AiSystem.cs` -> `SimpleBot` + `AiCombat`, `AiProduction`, `AiWaveTasks`, `AiQuestAutoComplete`,
+  `AiGeography`, `AiState`, `AiSetup` (the version: `AiSetup.Build`); `AiRoutes.cs` -> + `AiRouteLive`,
+  `AiRouteChains`; `AiDebug.cs` -> + `AiDump`.
+- Startup: locked elite choices in a named type and the vassal passed to the seat-holder callback (CSharp.lua
+  delegate collisions stopped the map at load); turn countdown and two turn errors (round 1 Eternal Palace, round 10
+  elite choice) fixed. Checks: `startup_check.lua`, `delegate_source_check.py`, `check_ability_levels.py`.

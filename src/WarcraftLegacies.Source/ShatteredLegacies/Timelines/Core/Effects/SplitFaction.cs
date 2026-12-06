@@ -10,7 +10,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
   // (a new faction, registered like any arriving faction). 0.55 (maintainer): the old faction keeps all gold and
   // lumber, the successor starts with a fixed amount (no abuse: a human cannot let himself be killed for a rich
   // start); the old faction's Hourglass of Fate comes along (a new one on the slot -- its turning points stay).
-  // Free slots, in this order: P11, P14, P20 (Timelines/SCENARIO_CONCEPTS.md section 3; P6, P15, P18 hold preplaced
+  // Free slots, in this order: P11, P14, P20 (DESIGN.md "Timelines" section 3; P6, P15, P18 hold preplaced
   // units). 0.57.1 (maintainer): they are computer slots "NPC" in the lobby (Info.json) -- a computer player gets the
   // bot's full treatment (production, its starting quests); they stay without a bot until a split hands them a
   // faction (AiApi.ReserveSlot / TakeOver). A slot is free while it has no faction and no human plays it.

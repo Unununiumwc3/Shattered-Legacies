@@ -20,7 +20,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float MinX = -28672.0f;
     private const float MinY = -32256.0f;
 
-    // 0.82 / 0.83: the void-area dungeons (Timelines/VOID_DUNGEONS.md), reached only through their waygates (route
+    // 0.82 / 0.83: the void-area dungeons (FEATURES.md "Void dungeons"), reached only through their waygates (route
     // portal edges): landmass 20 ('U') = the Undercity, 21 ('V') Nazjatar, 22 ('W') Shadowforge, 23 ('X') the
     // Deadmines, 24 ('Y') Deepholm. 0.83: WL's unused squares in the south-west corner (8, 9, 11-17 = 'I', 'J', 'L'-'R') are void now.
     private const string Grid =

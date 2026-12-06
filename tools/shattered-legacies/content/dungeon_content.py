@@ -1,4 +1,4 @@
-"""0.87.0 (maintainer): what stands in the void dungeons besides their CPs (Timelines/VOID_DUNGEONS.md).
+"""0.87.0 (maintainer): what stands in the void dungeons besides their CPs (FEATURES.md "Void dungeons").
 
   python3 tools/shattered-legacies/content/dungeon_content.py          writes the file below
   python3 tools/shattered-legacies/content/dungeon_content.py --check  reports only

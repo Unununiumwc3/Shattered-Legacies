@@ -400,7 +400,7 @@ namespace WarcraftLegacies.Source.Ai
       return tu;
     }
 
-    // ---- 0.45.0: gather points (waves) -- CONCEPTS.md section 0, step 2 -----------------------------------------
+    // ---- 0.45.0: gather points (waves) -- DESIGN.md bot 0, step 2 -----------------------------------------
     // A route longer than GatherHops nodes ends first at the LAST OWN NODE before the frontier: the attack group
     // waits there until GatherShare of its food has arrived (within GatherRadius) or GatherMax seconds passed, then
     // it gets the chain to the target. Short routes go without waiting. Decided once per target. "-gather off" = 0.44.

@@ -4,7 +4,7 @@ using MacroTools.Quests;
 
 namespace WarcraftLegacies.Source.Ai
 {
-  // 0.46: PSEUDO-PORTALS (design: CONCEPTS.md 7). Bots no longer click waygates. A chain that crosses a portal edge
+  // 0.46: PSEUDO-PORTALS (design: DESIGN.md bot 7). Bots no longer click waygates. A chain that crosses a portal edge
   // ends in front of the waygate and the unit gets a TICKET (waygate, exit, final destination). One enter-region
   // trigger per waygate area fires when a unit actually walks in -- so a unit is never teleported from somewhere else.
   // It teleports only a living unit whose ticket names THIS waygate (passers-by, human units, stale tickets: ignored),

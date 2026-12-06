@@ -1,6 +1,6 @@
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 {
-  // What a turning point is (vocabulary: Timelines/SCENARIO_CONCEPTS.md section 1). Only Fallback is used so far;
+  // What a turning point is (vocabulary: DESIGN.md "Timelines" section 1). Only Fallback is used so far;
   // SubPath, Betrayal and Pick get their engine support in the turning-point core (TODO.md, step 2).
   internal enum TurningPointKind
   {

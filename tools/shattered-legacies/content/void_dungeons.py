@@ -1,4 +1,4 @@
-"""Control points of the void-area dungeons (0.83.0, Timelines/VOID_DUNGEONS.md).
+"""Control points of the void-area dungeons (0.83.0, FEATURES.md "Void dungeons").
 
   python3 tools/shattered-legacies/content/void_dungeons.py          writes the files below
   python3 tools/shattered-legacies/content/void_dungeons.py --check  reports only
@@ -212,7 +212,7 @@ def main(check):
         "// </auto-generated>",
         "namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons",
         "{",
-        "  // the control points of the void-area dungeons (Timelines/VOID_DUNGEONS.md): preplaced, Neutral Hostile",
+        "  // the control points of the void-area dungeons (docs/FEATURES.md, void dungeons): preplaced, Neutral Hostile",
         "  internal static class DungeonObjects",
         "  {",
     ]

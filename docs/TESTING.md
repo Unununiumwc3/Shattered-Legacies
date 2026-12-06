@@ -1,0 +1,216 @@
+# Testing
+
+How to build a test map, every chat command, the test kits, what to check and what to send after a game. What is to
+be checked in the CURRENT build is in `docs/TODO.md`; this file is the how-to. Files of a game:
+`Documents\Warcraft III\CustomMapData\ShatteredLegacies\`.
+
+## Build
+
+The map is compiled in the Windows VM (Winboat; paste into PowerShell). `dotnet build src\WarcraftLegacies.CLI`
+alone does not compile the map's code -- the publish step does:
+```powershell
+$repo  = "C:\Users\leif\Desktop\Shared\WarcraftLegacies"
+$start = Get-Date
+dotnet build "$repo\src\WarcraftLegacies.CLI" -c Debug
+cd "$repo\src\WarcraftLegacies.CLI\bin\Debug\net10.0"
+dotnet WarcraftLegacies.CLI.dll json-to-w3x publish WarcraftLegacies
+Get-ChildItem "$repo\maps\published\*.w3x" | Where-Object { $_.LastWriteTime -ge $start } | Copy-Item -Destination "C:\Users\leif\Desktop\Shared\" -Force -PassThru
+cd $repo
+```
+
+## Release build or test build: the command switch
+
+At the top of `AiDebug.cs`:
+
+```csharp
+public const CommandAccess Access = CommandAccess.Everyone;
+```
+
+| Setting | Effect |
+|---|---|
+| `Off` | **Release.** No AI chat command at all. `-autopilot` still works, but fair (see below). |
+| `HostOnly` | Read-only commands for everyone; game-changing commands only for the host (lowest human slot). |
+| `Everyone` | Every command for every player. **Testing only.** |
+
+Heavy commands (`-debug1..4`, `-edges`, `-ids`, `-autodump`, `-tp`) only work when a single human is in the game.
+
+## Chat commands
+
+Every command of the bot and of the fork's test tools. Warcraft Legacies' own player commands (`-cam`, `-share`,
+`-unally`, ...) are in `src/WarcraftLegacies.Source/Commands/` and work as in WL.
+
+Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-changing** ⚠ (host only in `HostOnly`).
+
+| Command | Level | What it does |
+|---|---|---|
+| `-version` | always | Map name and bot build (works in every build, also with `Access = Off`) |
+| `-help` | read | Version, command access and the most used commands |
+| `-dump` | read | Full snapshot to `Documents\Warcraft III\CustomMapData\ShatteredLegacies\WLAI_dump_<time>.txt` |
+| `-why` / `-why <pid>` | read | One line per bot (state, target, reason) / detailed trace for one bot |
+| `-track` / `-track <pid>` / `-track off` | read | Unit trail (0.48.3): lists and pings the followed units / follows up to 8 units of that bot (default P11 Druids) / off. The dump's TRAIL section has every order, turnaround and death of them |
+| `-portals` | read | Labels and pings every AI portal for 30 s; says whether the graphs are merged |
+| `-heroes` | read | Labels and pings every living bot hero for 30 s (level, owner, mission / stranded state) |
+| `-xy` | read | Position and landmass of your selected unit |
+| `-id` | read | Type id, name, owner, position of your selected unit |
+| `-fac` | read | Each bot's faction and its unit/building types per category |
+| `-autodump` | heavy | Toggle: a dump every 5 minutes |
+| `-edges` | heavy | Toggle: draws the ROUTE graph the bots use (0.46: white walking, grey closed by rocks, purple portals) |
+| `-ids` | heavy | Every control point's id above it for 30 s |
+| `-debug1` … `-debug4` | heavy | Repeating readouts: state / load / decisions / economy |
+| `-tp x y` | heavy | Moves your selected units to x, y (testing) |
+| `-icontest N` | heavy | Minimap icon variant N (1-6) on your selected unit (which one shows?) |
+| `-creeps on\|off` | control | Creep camps in own areas as targets (default, 0.44.3; one-shots off) or the hand-placed one-shots (0.44.2) |
+| `-gather on\|off\|ab\|ab2` | control | Gather points: routes longer than 5 nodes wait at the last own node (80 % of the group or 60 s); default off (0.46.3: no difference in any game phase) |
+| `-spread on\|off\|ab\|ab2` | control | Spread chain points: each unit its own spot around a node (test); default off (0.46.3: more stalled late) |
+| `-ferry on\|off` | control | Bot ferries: board, sail, land (default, 0.50) / instant crossing |
+| `-spells on\|off\|ab\|ab2` | control | Bot spellcasting (0.70) and autocast (0.71): Channel and item-based spells; enemy-targeted ones in big fights (3+ enemy and 3+ friendly within 2000, heroes 3), self / ally / no-target ones in any fight; targets inside cast range; autocast switched on. Default on, slot bit 5. `off` = 0.68 movement exactly, no autocast |
+| `-questcreeps on\|off` | control | 0.71: creeps an open quest wants dead are priority route targets (default on) |
+| `-home on\|off\|ab\|ab2` | control | 0.71: opening home-first -- turns 1-8, targets on the home landmass before others while the army is at home (default on, slot bit 6) |
+| `-pportal on\|off` | control | Portals: pseudo-portals -- bots teleport by trigger at the waygate (default, 0.46) or click the waygate (0.45) |
+| `-guard on\|off\|ab\|ab2` | control | Guard positions removed for bots: all / none / ab / ab2 (slot bit 0); default ON (0.48.4: with them, units out of orders walk back to where they were trained) |
+| `-commit on\|off\|ab\|ab2` | control | Commit on re-plan: keep the valid target when the new best one is farther from the group on foot (slot bit 4); default on (0.48.4) |
+| `-cap on\|off\|<base> <perCp>` | control | Unit budget: bots train units only below base + perCp x held CPs food (default 30 + 5, 0.48.5) |
+| `-wake on\|off` | control | Wake sleeping creeps (night) at the bot's target once 3 of its units stand within 900 -- units never attack sleeping creeps on their own (default on, 0.48.5) |
+| `-regroup on\|off\|ab\|ab2` | control | Regroup: an army that fell below half of 10 / 15 / 40 units (early / mid / late) gathers at the staging point and attacks again as one wave at 10 / 15 / 40; default ab (slot bit 3) |
+| `-chain on\|off` | control | Army movement: chains of queued attack-moves along the graph, waygates clicked (default, 0.44) or one order to the target (0.43) |
+| `-budget on\|off` | control | Load budget: report only (default) or let deferrable tasks slide after a busy slot (test) |
+| `-botbreak` `-prod` `-atk` | ⚠ | Toggle all bot logic (0.91.0: every bot task; the fork's tasks and diagnostics run on) / production / attacking |
+| `-gold0` … `-gold200` | ⚠ | Gold every bot gets per production turn (default 25 ≈ 100 gold/min; Scourge/Legion 150 %) |
+| `-ogrift` | ⚠ | Force the Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) open |
+| `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
+| `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
+| `-testkit [kits\|items\|foes\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
+| `-autopilot` | always | Hands your faction to the bot and back (`src/WarcraftLegacies.Source/Ai/README.md`, "Playing with bots") |
+
+## Test kits (`-testkit`, debug builds only)
+
+`-testkit [option]` spawns beside the typing player's camera what a change needs, so one short session checks it
+instead of a full game (`src/WarcraftLegacies.Source/ShatteredLegacies/Testing/TestKit.cs`; update its lists with
+every port bundle):
+- `kits` (default): the heroes / units whose abilities were ported from WL 5.0.4, level 10, full mana.
+- `items`: the new / changed artifacts.
+- `foes`: 8 Neutral Hostile footmen to cast on.
+- `dalaran`: the Power Generator with Antonidas beside it (Dalaran Shield), two Farmers + 1500 gold / 600 lumber for
+  the two Way Gates, Teleportation researched, three Geomancers (caster teleport).
+- `council`: The Dark Prophet (`OZxj`) and Lady Vashj (`Hvsh`) at level 10 with their skill points free. Type
+  `-autopilot off` first, or the bot spends the points. Learn Wise Council by hand, level 1, then level 2 -- the
+  0.80.0 freeze was the engine stuck on Wise Council of The Dark Prophet (`docs/LESSONS.md`). One hero per session:
+  a freeze ends the session.
+
+## Testing a build
+
+1. `-version` shows the map title and the expected bot build. 2. No `SYSTEM ERROR` text in
+the first turns. 3. `-autodump` at the start; afterwards PINNED has no `TICK ERROR`/`FAILED` and "portals: 0
+pair(s) created (always)" (0.50: no AI waygates any more; LOAD shows "ferries (0.50) on: 8 links"). 4. BOTS: states like `atk`/`cap`/`def`, real army sizes. 5. `-portals` shows all pairs;
+after a summon the Demon Portal stands where the ritual was cast. The checks of the current build are in `docs/TODO.md`.
+
+## Playtest protocol
+
+- Empty `CustomMapData` first; Veteran; `-autodump`; 40 min (longer when possible). Autopilot allowed -- say which
+  faction in the note.
+- **Stopwatch**: write down the real time when the turn counter shows turn 5, 10, 20, 30, 40 (e.g. "t10 = 10:30").
+  It goes into the note (0.46: `dump_summary.py --real`). It shows whether the game falls behind real time.
+- Note which A/B assignment ran (`ab` or `ab2`); the next game uses the other one.
+- If you take control of units: does an order start at once or after 1-2 s? (Compare with the latency probe.)
+
+- Multiplayer: after every change to code that runs in the first minute, one game with two clients up to minute 2.
+
+## After a game: what to send
+
+- The dumps (`WLAI_dump_*.txt`, with `-autodump` every 5 min), `WLAI_heartbeat.txt`, `WLAI_checkpoint.txt`,
+  `WLAI_reentry.txt` from the folder above.
+- `War3Log.txt` when something looked wrong (`Documents\Warcraft III\Logs\`).
+- What you saw: screenshots, `-xy` / `-id` readouts, the stopwatch notes.
+- After a freeze: the post-mortem report first (below).
+
+## The dump file
+
+`call Preload( "…" )` wraps every line — send the file as it is. Sections:
+**ERRORS** (0.91.0: the first `TICK ERROR` of every task, never pushed out — read first), **PINNED** (one-off events, `TICK ERROR`/`FAILED` lines), **UNITS** (units per player, orders), **TEAMS** (CPs per team), **TRAINED** (what each bot trained / never trained), **PORTALS**, **LOAD** (units touched per tick,
+the multiplayer lag indicator; since 0.40 also the scheduler, orders by distance and one line per periodic task; since
+0.41-0.44 the army orders line (change / idle-away / rest / refill / exit, chains, stalled %), switches per bot, bot
+income paid), **ROUTES** (0.42+: per bot target / score / front / next node; waygates, creep camps, gather counters),
+**SPELLS** (0.70: casts per bot / spell, big-fight checks, refusals, re-chains), **BOTS** (target, reason, frontiers, army by landmass, heroes),
+**PERMADEAD**, **EVENT LOG** (last 300 changes), **TURNAROUNDS** / **TRAIL**, **NODES** (0.91.0: WAVES and EDGES are gone).
+
+Reading one dump in full (the lines are wrapped in `call Preload`):
+```
+python3 -c "import re,sys;[print(m.group(1)) for l in open(sys.argv[1],errors='replace') for m in [re.match(r'\s*call Preload\( \"(.*)\" \)',l)] if m]" dump.txt
+```
+The header shows the build -- ignore dumps of another build. The dump wraps lines at ~180 characters (`  ~`
+continuation). Read **ERRORS** and **PINNED** first, then **BOTS**, **TEAMS**, **PORTALS**, **EVENT LOG**.
+
+## Measuring a game
+
+`python3 tools/shattered-legacies/ai/dump_summary.py <the game's WLAI_*.txt files> --append "<note>"` writes a short summary (units,
+orders/min, LOAD, errors at 10/20/30/45 min) to `src/WarcraftLegacies.Source/Ai/MEASUREMENTS.md`, so the numbers stay in the repo. Details there.
+
+## Checking which units the bots build
+
+1. Offline, what is possible: `python3 tools/shattered-legacies/ai/unit_scan.py <faction>` -- every unit/hero of the faction, where it
+   is trained, and why the AI leaves it out. Classification is exact: buildings by WL's category, ships by their WC3
+   naval base type, builders by WL's "Builder" category, researches by `UpgradeData`; "no building of this faction
+   trains it" = quest/summon unit. 0.38: 248 trainable, 161 ships, 21 builders, 9 quest/summon units (439 total).
+2. In the game: `-dump` -> section TRAINED, per bot "trained types x count" and "never (N): ...". A type in "never"
+   that the scan marks OK means: requirement not met yet (often a quest -- the scan names it) or not reached yet.
+
+## If the game freezes
+
+**Do not close the game first.** Under Proton a freeze is usually WC3's main thread dead of a native stack overflow
+(the picture stops, the process lives on); its stack stays in memory while the game is open:
+`sudo python3 tools/shattered-legacies/ai/freeze_stackdump.py` reads it and names the engine functions and objects
+(this found the 0.80.0 freeze: Wise Council, `docs/LESSONS.md` "Engine freezes"). Then close the game and send
+`freeze_postmortem_*/report.txt` with the files below. Everything else:
+`tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`.
+
+With `-autodump` on (it also switches on `-trace freeze`), `CustomMapData\ShatteredLegacies\` holds
+`WLAI_heartbeat.txt` (every 2 s: time, units on the map, orders per minute, errors, recall / gates, last casts and
+tasks), `WLAI_checkpoint.txt` (turns, casts, deaths, skill choices up to the last second), `WLAI_reentry.txt` and the
+dumps.
+
+If a freeze comes back and the dead stack does not name the cause, halve the suspects, one game each:
+1. `-botbreak` at 0:00 (pauses EVERY bot task -- the map runs with the fork's content and WL, without bot logic;
+   heartbeat "botbreak=1"). Freezes too = map / fork / WL, not the bot. No freeze = the bot.
+2. Bot: `-recall off`, then `-spells off` (one switch per game). A freeze that goes away with a switch names the
+   subsystem.
+3. Map: the heartbeat's "task" lines name the last fork task that ran (every fork timer is a scheduler task); a game
+   without the faction of that task.
+
+A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
+interval once; `check_ability_levels.py` finds no other case).
+
+## Developer checks
+
+Python, `pip install tree-sitter tree-sitter-c-sharp lupa --break-system-packages`. The tools are development aids of
+the repository that hosts the bot (here `tools/shattered-legacies/ai/`), not part of the bot:
+
+- `python3 tools/shattered-legacies/ai/check_refs.py` — wrong-class/private references, the two CSharp.lua limits (Lua locals per
+  class, initialized static fields per class) and the layer rule (LAYER: the bot uses fork code; API: fork code
+  bypasses `AiApi`). Checks `Ai/` and the fork's folder. **Run before every build.**
+- `python3 tools/shattered-legacies/ai/lua_check.py artifacts/war3map.lua` — compiles the built script with Lua 5.3; catches what
+  makes Warcraft III call the map "unavailable or corrupted".
+- `python3 tools/shattered-legacies/ai/scope_check.py src/WarcraftLegacies.Source/Ai <other changed .cs files>` — catches C# scope
+  errors a syntax check misses (a local hiding a type name, e.g. `timer timer = ...`; a local re-declared in a nested
+  block). Not a compiler, but it caught the 0.37.1 build break.
+- `python3 tools/shattered-legacies/ai/using_check.py` — extension methods called without their `using` (the publish step's
+  CSharp.lua compile fails on them; `dotnet build` of the CLI does not compile the map code). **Run before every build.**
+- `python3 tools/shattered-legacies/ai/gen_ai_data.py` — regenerates `AiData.g.cs` (train lists, hero skills ...) from WL's data
+  (and the fork's own production data, handed over through `AiApi.AddProductionData`); run after every WL update, then
+  rebuild.
+- `python3 tools/shattered-legacies/ai/render_map.py [--regions]` — draws terrain, CPs and the route graph to `tools/shattered-legacies/ai/out/route_map.png`
+  (for discussing the graph; run after `gen_routes.py`).
+- `python3 tools/shattered-legacies/ai/gen_routes.py` — regenerates the route graph `AiRoutes.g.cs` from map data (CPs, pathing,
+  trees, rocks) and writes the report `Ai/ROUTES.md`; run after map changes. `--without <ids>` shows the graph as if
+  those CPs did not exist.
+- `python3 tools/shattered-legacies/ai/unit_scan.py [faction|--summary]` — which units/heroes each faction has and whether the AI can
+  train them (with the reason / the unlocking quest). Compare with the dump's TRAINED section.
+- `python3 tools/shattered-legacies/ai/map_query.py walk X Y` (also `near`, `area`, `find`, `around`, `rect`) — checks coordinates
+  against the map's source data (terrain pathing, preplaced units, `Regions.X`) before they go into `AiConfig.cs`.
+
+**CSharp.lua limits to remember:** all static members of a class become locals of one Lua function (limit 200),
+and non-private static `readonly` fields are added uncounted; initialized static fields past ~55 per class stay
+`nil`. Keep classes small; shared state as `internal static` without `readonly`.
+
+WL's own tests (`test/`: `MacroTools.Tests`, `WarcraftLegacies.Map.Tests` for map data rules,
+`WarcraftLegacies.Source.Tests`) are xUnit projects: `dotnet test` in the Windows VM (they need NuGet). In game,
+WL's `RuntimeIntegrityChecker` (`src/WarcraftLegacies.Source/Testing/`) reports misconfigured objects at startup.

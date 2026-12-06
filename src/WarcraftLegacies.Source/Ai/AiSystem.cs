@@ -9,8 +9,8 @@ using MacroTools.GameTime;
 using WarcraftLegacies.Source.Factions.Legion.Quests;
 using WarcraftLegacies.Source.Objectives.TurnBased;
 
-// Warcraft Legacies bot AI -- see README.md (overview, commands), AI_AGENTS_CONTEXT.md (for AI assistants),
-// CHANGELOG.md (history) and TODO.md in this folder. Version: AiSetup.Build in AiSetup.cs.
+// Warcraft Legacies bot AI -- see README.md here (overview, classes) and the repository root: AGENTS.md,
+// CHANGELOG.md, docs/TODO.md. Version: AiSetup.Build in AiSetup.cs.
 //
 // This file: SimpleBot -- the bot list, clock, logs, switches and shared helpers. 0.91.0: the core loop's parts are
 // classes of their own: AiCombat (targets, defence, theatres, army orders), AiProduction (training, heroes),

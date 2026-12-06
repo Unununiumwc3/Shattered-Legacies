@@ -20,7 +20,8 @@ public sealed class QuestWrathOfTheWild : QuestData
   {
     AddObjective(new ObjectiveCapitalDead(AllLegends.Orc.Orgrimmar));
     AddObjective(new ObjectiveSelfExists());
-    // [SL] (0.74.0): fork id RZn0 -- WL 5 reused R05A, which is "The War of the Shifting Sands" here (UPSTREAM.md)
+    // [SL] (0.74.0): fork id RZn0 -- WL 5 reused R05A, which is "The War of the Shifting Sands" here
+    // (WARCRAFT_LEGACIES_UPSTREAM.md)
     ResearchId = WarcraftLegacies.Shared.ShatteredLegacies.SlObjects.UPGRADE_RZN0_QUEST_COMPLETED_WRATH_OF_THE_WILD_DRUIDS;
   }
 

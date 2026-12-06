@@ -17,17 +17,16 @@ A more detailed README will follow.
 ## Where things are
 
 Based on Warcraft Legacies **4.8.2** (the last version with the Old Gods); changes from later versions come in by
-cherry-pick only.
+cherry-pick only (`docs/WARCRAFT_LEGACIES_UPSTREAM.md`).
 
-- `src/WarcraftLegacies.Source/Ai/` -- the bot AI (README, TODO, CHANGELOG, measurements, `WORKAROUNDS.md`). It
-  contains no Shattered Legacies content, so it can be offered to the original Warcraft Legacies as it is.
-- `src/WarcraftLegacies.Source/ShatteredLegacies/` -- this fork's own content: timelines (fallbacks, sub paths,
-  betrayals, picks), the Kezan Enterprise. Its README lists every change to the original code and map; its TODO holds
-  the open work and the roadmap; `Timelines/` holds the scenario design.
+- `src/WarcraftLegacies.Source/Ai/` -- the bot AI with its own docs (`README.md`, `WORKAROUNDS.md`). It contains no
+  Shattered Legacies content, so it can be offered to the original Warcraft Legacies as it is.
+- `src/WarcraftLegacies.Source/ShatteredLegacies/` -- this fork's own features: fallbacks and other turning points,
+  new factions, void dungeons, events (`docs/FEATURES.md`).
 - `tools/shattered-legacies/` -- development tools (checks, generators) for both.
-
-Known issues and plans are tracked in the two TODO files (`Ai/TODO.md` for the bots,
-`ShatteredLegacies/TODO.md` for everything else).
+- `CHANGELOG.md` -- every version; `docs/TODO.md` -- open work and what to check; `docs/TESTING.md` -- building a test
+  map, chat commands, what to send after a game; `docs/LESSONS.md` -- what went wrong before.
+- `AGENTS.md` -- the guide for AI assistants (and a map of every document).
 
 ## Restoring models and textures on Windows
 

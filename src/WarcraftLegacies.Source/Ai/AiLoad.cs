@@ -4,7 +4,7 @@ using MacroTools.Factions;
 
 namespace WarcraftLegacies.Source.Ai
 {
-  // 0.46: ENGINE LOAD (design: CONCEPTS.md 8-9) -- per-bot A/B switches, guard positions, the unit budget per CP and
+  // 0.46: ENGINE LOAD (design: DESIGN.md bot 8-9) -- per-bot A/B switches, guard positions, the unit budget per CP and
   // the order-latency probe. All counters are deterministic (game time, synced unit state).
 
   // Per-bot A/B for behaviour switches: one game compares two halves of the bots. Swap the assignment next game.
@@ -250,7 +250,7 @@ namespace WarcraftLegacies.Source.Ai
     }
   }
 
-  // Unit budget per CP (CONCEPTS.md 8): a bot trains units only while its army food (heroes not counted) is below
+  // Unit budget per CP (DESIGN.md bot 8): a bot trains units only while its army food (heroes not counted) is below
   // Base + PerCp x held CPs, never above the faction's food maximum. A production gate in the bot -- WL's food state
   // is not touched. Base per faction can be set by a fork through AiApi.SetBudgetBase.
   internal static class AiBudget
@@ -347,7 +347,7 @@ namespace WarcraftLegacies.Source.Ai
     }
   }
 
-  // Order-latency probe (CONCEPTS.md 9): the delay players feel (orders start 1-2 s late) is WC3's pathfinder queue.
+  // Order-latency probe (DESIGN.md bot 9): the delay players feel (orders start 1-2 s late) is WC3's pathfinder queue.
   // Samples orders the bot gives anyway: a unit that is IDLE when its first chain point is ordered, at most one new
   // sample per 2 s, at most MaxTracked at once. Latency = game time until it has moved 32. Pathing is part of the
   // synced simulation, so this is the same on every client. Buckets: <0.5 s, <1, <2, <5, <10, stuck (>= 10 s).

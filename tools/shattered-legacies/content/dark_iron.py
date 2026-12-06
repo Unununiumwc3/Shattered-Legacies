@@ -20,7 +20,8 @@ successor in every train list; the replaced copies keep their reserved id but ar
 the Mortar Team, the War Golem and the Dreadnaught stay tinted copies. New:
   - the heroes: Argelmach with the Dark Iron caster model and "Forge Golem" (AZi0, summons War Golems) for Storm Bolt,
     Darkvire with the Chieftain-king model; no tint on either
-  - Shadowforge (VOID_DUNGEONS.md): the Throne of Thaurissan (hZiy, their HQ, by the Throne Room CP), the Statue of
+  - Shadowforge (FEATURES.md "Void dungeons"): the Throne of Thaurissan (hZiy, their HQ, by the Throne Room CP), the
+  Statue of
     Thaurissan (hZix, the Siege Foundry holder's aura), the Shadowforge Black Market (nZiy, a neutral shop anyone may
     use) and its Titanforged trinkets (IZi0 .. IZi2) -- expensive
 Shadowforge's own throne / statue doodads are replaced by these units (dungeon_content.py places them).

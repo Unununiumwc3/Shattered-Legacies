@@ -7,7 +7,8 @@ and sorts it:
   take               F == B, W != B -- WL 5 changed it, the fork never touched it: a candidate to port
   fork-only change   F != B, W == B -- the fork's own change
   both changed       F != B, W != B, F != W -- look at it by hand
-  collision?         same id, different object (base or name) in B and W -- never port blindly (UPSTREAM.md)
+  collision?         same id, different object (base or name) in B and W -- never port blindly
+  (WARCRAFT_LEGACIES_UPSTREAM.md)
   wl5-deleted        gone in WL 5, still here (removed factions / features the fork keeps)
   missing            new in WL 5, not here
 Fork ids (?Z??) are skipped. Get the trees with

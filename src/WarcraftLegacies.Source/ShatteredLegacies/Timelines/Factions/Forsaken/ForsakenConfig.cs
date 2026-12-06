@@ -1,6 +1,6 @@
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
 {
-  // Data of the Forsaken (0.54 / 0.55, Quel'thalas' betrayal, Timelines/SCENARIO_CONCEPTS.md P3 / D3 / D4). Their
+  // Data of the Forsaken (0.54 / 0.55, Quel'thalas' betrayal, DESIGN.md "Timelines" P3 / D3 / D4). Their
   // objects are copied from the 24p map (ForsakenObjects.g.cs, tools/shattered-legacies/content/import_24p.py).
   internal static class ForsakenConfig
   {
@@ -26,7 +26,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
     internal const string CullingQuest = "The Culling";
 
     // 0.82: the Undercity is the 24p map's (WL 24p 1.18a), copied into the north-west corner of the void
-    // (tools/shattered-legacies/terrain/copy_area.py, offset 0, +6912 -- Timelines/VOID_DUNGEONS.md). Walkable inside
+    // (tools/shattered-legacies/terrain/copy_area.py, offset 0, +6912 -- FEATURES.md "Void dungeons"). Walkable inside
     // -28672 .. -25856 / 21248 .. 24704; the rectangle also takes in its wall. Its 24p spots: ForsakenUndercity.
     internal const float UndercityMinX = -28672f;
     internal const float UndercityMinY = 21120f;

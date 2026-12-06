@@ -3,7 +3,7 @@
 // </auto-generated>
 namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
 {
-  // the control points of the void-area dungeons (Timelines/VOID_DUNGEONS.md): preplaced, Neutral Hostile
+  // the control points of the void-area dungeons (docs/FEATURES.md, void dungeons): preplaced, Neutral Hostile
   internal static class DungeonObjects
   {
     internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -27139, 22825

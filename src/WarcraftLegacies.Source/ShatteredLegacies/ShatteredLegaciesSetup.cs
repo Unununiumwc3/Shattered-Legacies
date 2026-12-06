@@ -5,15 +5,15 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines;
 namespace WarcraftLegacies.Source.ShatteredLegacies
 {
   // 0.39.10: entry point of the Shattered Legacies code. Called from WL's Setup/GameSetup.cs right after the bot's
-  // AiSetup.Setup() ([SL] line). Layers (README.md): this code may use the bot, but only through Ai/AiApi.cs; the bot
-  // never uses this code (tools/shattered-legacies/ai/check_refs.py, LAYER / API).
+  // AiSetup.Setup() ([SL] line). Layers (docs/FEATURES.md): this code may use the bot, but only through
+  // Ai/AiApi.cs; the bot never uses this code (tools/shattered-legacies/ai/check_refs.py, LAYER / API).
   public static class ShatteredLegaciesSetup
   {
     public static void Setup()
     {
       SlBotSetup.Setup();    // the fork's data for the bot (Bot/)
       TimelineSetup.Setup(); // turning points: fallbacks, sub paths, betrayals, picks (Timelines/)
-      Dungeons.VoidDungeons.Setup(); // 0.83: Nazjatar, Shadowforge, Deadmines in the void (Timelines/VOID_DUNGEONS.md)
+      Dungeons.VoidDungeons.Setup(); // 0.83: Nazjatar, Shadowforge, Deadmines in the void (FEATURES.md "Void dungeons")
       ScoreboardLines.Setup(); // 0.58: the fork's lines on the scoreboard (end goals)
       Testing.TestKit.Setup(); // 0.72.0: "-testkit" -- spawns the heroes / artifacts of a port for a quick check
       Events.EventsSetup.Setup(); // 0.88.0: Theramore / Jaina, Kalecgos, bosses, elite choices, crossing, plague (Events/)

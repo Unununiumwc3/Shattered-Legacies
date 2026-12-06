@@ -6,7 +6,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 {
   // 0.57, building block "instance": a base of its own, reachable only through a waygate.
   // 0.82 (void-area dungeons): the instance is a dungeon copied from the 24p map into a void part of our map
-  // (tools/shattered-legacies/terrain/copy_area.py, the layout in Timelines/VOID_DUNGEONS.md) -- the void around it
+  // (tools/shattered-legacies/terrain/copy_area.py, the layout in FEATURES.md "Void dungeons") -- the void around it
   // is its wall. Prepared at map setup, visible and invulnerable:
   //   - the inner waygate where the 24p map had its entrance (closed)
   //   - its buildings at their 24p spots (Neutral Passive)

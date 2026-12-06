@@ -22,7 +22,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
   //           (tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md); bots no longer learn it (AiHeroSkills.NeverLearn).
   //           If learning it by hand freezes the game too, the ability data has to change for human players as well.
   //           One hero per session: a freeze ends the session.
-  // Update the lists with every port bundle (ShatteredLegacies/UPSTREAM.md names the bundle).
+  // Update the lists with every port bundle (docs/WARCRAFT_LEGACIES_UPSTREAM.md names the bundle).
   public static class TestKit
   {
     private const int HeroLevel = 10;

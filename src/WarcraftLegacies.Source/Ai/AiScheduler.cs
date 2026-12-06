@@ -174,7 +174,7 @@ namespace WarcraftLegacies.Source.Ai
     private static int RunTask(AiTask t)
     {
       // 0.91.0: -botbreak pauses EVERY bot task (was: only the wave cycle), so a game with -botbreak from the start
-      // runs the map without bot logic -- the freeze test of Ai/TODO.md. Event triggers (train finish, level-up ...)
+      // runs the map without bot logic -- a freeze test (docs/TESTING.md). Event triggers (train finish, level-up ...)
       // still run.
       if (SimpleBot.BotBreak && !t.Always)
       {

@@ -9,7 +9,7 @@ using WarcraftLegacies.Source.Shared;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthalas
 {
-  // 0.53, the pilot of a FULL turning point: Quel'thalas -> WL's Sunfury faction (Timelines/SCENARIO_CONCEPTS.md P3).
+  // 0.53, the pilot of a FULL turning point: Quel'thalas -> WL's Sunfury faction (DESIGN.md "Timelines" P3).
   // Reuses what WL does when the Illidari slot picks Sunfury, now in the middle of the game:
   //   1. swap faction: a new SunfuryFaction (its quests come with it; the player keeps his colour)
   //   2. leave behind: Quel'thalas' units are removed, its CPs and capitals turn Neutral Hostile (WL's Scarlet pattern);

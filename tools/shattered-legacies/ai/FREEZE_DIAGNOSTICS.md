@@ -3,7 +3,7 @@
 The build numbers in this file (0.89.6 - 0.91.4) are development builds, all released as 0.80.0. Short version:
 on Proton check whether the main thread is dead ("Proton: is the game thread alive?"), and if it is, run
 `freeze_stackdump.py` before closing the game ("The 0.91.3 game"). What the hunt taught:
-`src/WarcraftLegacies.Source/Ai/AI_AGENTS_CONTEXT.md`, "Engine freezes: hard-learned facts".
+`docs/LESSONS.md`, "Engine freezes"; the procedure in short: `docs/TESTING.md`.
 
 Use `-autodump` in a single-human test game. Normal operation records paired
 callback entry/exit/error breadcrumbs and maximum nesting depth in memory.
@@ -61,7 +61,7 @@ What the files can and cannot say, with the 0.90.2 game as the example (froze in
   timers outside `AiApi.Safe` stay invisible.
 
 What tells the kinds of freeze apart is outside the files: sound / music going on, one CPU core at 100 %, and whether
-the game comes back after a minute (see `src/WarcraftLegacies.Source/Ai/TODO.md`, "Freeze").
+the game comes back after a minute (`docs/TESTING.md`, "If the game freezes").
 
 Known engine freeze: a periodic spell with a 0 interval (`tools/shattered-legacies/content/check_ability_levels.py`).
 

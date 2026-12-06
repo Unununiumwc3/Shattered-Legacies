@@ -6,7 +6,8 @@ A WL 5.0.4 translation is taken for a field only when it still describes THIS ma
   - its base (OldId) is the same as WL 5.0.4's,
   - and WL 5.0.4's ENGLISH value of that field equals this map's English value (both absent counts: the text comes
     from the stock game and so does the translation).
-Everything else stays English. WL 5 objects that live under a fork id here (ID collisions, UPSTREAM.md) take their
+Everything else stays English. WL 5 objects that live under a fork id here (ID collisions,
+WARCRAFT_LEGACIES_UPSTREAM.md) take their
 translation from WL 5's id, and every "<id," tooltip reference to such an id is rewritten to the fork id.
 
   python3 tools/shattered-legacies/localization/build_overlays.py --wl <WL 5.0.4 mapdata/WarcraftLegacies>
@@ -24,7 +25,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 MAP = os.path.join(ROOT, "mapdata", "WarcraftLegacies")
 KINDS = ["AbilityData", "UnitData", "UpgradeData", "BuffData", "ItemData", "DestructableData"]
 
-# WL 5.0.4 id -> this map's id (the same WL 5 object). Keep in step with UPSTREAM.md "ID collisions".
+# WL 5.0.4 id -> this map's id (the same WL 5 object). Keep in step with WARCRAFT_LEGACIES_UPSTREAM.md "ID collisions".
 MOVED = {"A000": "AZo0", "A00Y": "AZo1", "R003": "RZo0", "RZ02": "RZo1", "R05A": "RZn0"}
 # ids whose WL 5 object is NOT this map's object under that id (restored 4.8.2 data): never take WL 5's text
 COLLIDED = set(MOVED) | {"n00K"}

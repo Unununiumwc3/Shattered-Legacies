@@ -8,7 +8,7 @@ Writes
                                                       the trigger fired; the decision requires it -> greyed out until then)
   src/WarcraftLegacies.Source/ShatteredLegacies/Timelines/Core/HourglassData.g.cs   the ids as C# constants
 Edit TURNING_POINTS (and the building below), then re-run. Ids follow the fork's ID rule (second character Z, third
-a lowercase letter -- ShatteredLegacies/README.md).
+a lowercase letter -- docs/WARCRAFT_LEGACIES_UPSTREAM.md).
 """
 import json
 import os

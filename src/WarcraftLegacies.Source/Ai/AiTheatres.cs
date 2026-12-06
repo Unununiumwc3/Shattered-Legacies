@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace WarcraftLegacies.Source.Ai
 {
-  // 0.47: THEATRES (design: CONCEPTS.md 6). A bot's army can stand on several separate fronts -- a theatre is a
+  // 0.47: THEATRES (design: DESIGN.md bot 6). A bot's army can stand on several separate fronts -- a theatre is a
   // walking component of the route graph (with the live rock state, without portals): Kalimdor, the Eastern Kingdoms
   // (+ Northrend once its rocks fall), Outland, island groups. Up to MaxTheatres per bot, each with its own target,
   // route, staging point, attack group and defence decision -- the same planner and army code, with its own STATE

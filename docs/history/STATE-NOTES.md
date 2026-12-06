@@ -1,0 +1,156 @@
+# State notes (up to 0.80.0)
+
+The "state" and "history" sections of the two former context files (`Ai/AI_AGENTS_CONTEXT.md`,
+`ShatteredLegacies/AI_AGENTS_CONTEXT.md`), kept for the history. Not current: the current state is `CHANGELOG.md`
+and `docs/TODO.md`. Paths are the old ones.
+
+# Map (was `ShatteredLegacies/AI_AGENTS_CONTEXT.md`)
+
+### State (0.80.0)
+
+- **0.80.0 is one release for the development builds 0.80.0 - 0.91.4** (2026-11-26 to 2026-12-06; the git history
+  squashes them into one commit, tag `v0.80.0`). Code comments and notes that name a 0.8x / 0.9x build belong to it.
+  The next build is 0.80.1.
+- **The freeze hunt** (dev builds 0.89.3 - 0.91.4; single player froze at 20-55 min, one build dropped multiplayer at
+  the start): the dead stack of a frozen game showed an engine loop on Wise Council (`A033`) of The Dark Prophet;
+  bots no longer learn it. Playtest of the fix: open (`../Ai/TODO.md` "Freeze"). Read "Hard-learned facts" below and
+  `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md` before touching ability data or chasing a freeze.
+- **Development state**: 0.80.0 (patches on top of the pushed branch; the maintainer applies, builds and playtests in
+  bulk). Everything since 0.52 is in `CHANGELOG.md` (fork) and `../Ai/CHANGELOG.md` (bot).
+- **Every slot has its fallback**: `Timelines/TIMELINES.md` section 0 (base, seat, team, code). Most are **conquered,
+  not defeated** (`Core/Conquest`, `Core/LastConqueror`); five live in **void dungeons** (`Dungeons/VoidDungeons.cs`,
+  `Timelines/VOID_DUNGEONS.md`). On hold: Maiev, Twilight's Hammer as a faction. Still open: the Garithos path (D1)
+  and the Great Alliance (`Timelines/SCENARIO_CONCEPTS.md` sections 7 and 8).
+- **Next work**: the playtest lists and the planned items of `TODO.md` ("6. Faction by faction"); bot: `../Ai/TODO.md`.
+- **Reusing the 24p map**: read `tools/shattered-legacies/content/README.md` FIRST -- the steps of an import set and
+  WL's rules a copied faction must follow (object limits or WL refunds the unit, Flight / Navigation, tooltip
+  placeholders, workers, command card, LFS).
+- **How we work**: the maintainer edits nothing by hand. The assistant clones the repo in the sandbox, makes the
+  change, runs every check, and hands over ONE `git apply` patch per version; the maintainer applies, commits, builds
+  on Windows (`dotnet build src\WarcraftLegacies.Source` first, then the CLI and `json-to-w3x publish`), playtests,
+  and sends screenshots / `-dump` files. Version bump in every code patch (`AiSetup.Build` in `Ai/AiSetup.cs`,
+  `appsettings.json`), both changelogs.
+- **Checks before every patch**: `tools/shattered-legacies/compile_check.sh` (a real C# compile without NuGet, 0.72),
+  `tools/shattered-legacies/ai/check_refs.py`, `using_check.py`, `scope_check.py`, `check_build_data.py`,
+  `gen_spells.py --check`; after map data changes `tools/shattered-legacies/content/check_json.py` (also unknown ids
+  in ability / training / build lists, 0.86.1), `void_dungeons.py --check`, `dungeon_content.py --check`; then
+  `git apply --check` on a clean worktree of the base.
+- **Generators** (never edit their output): `gen_hourglass.py` (Hourglass; it does not delete stale files -- remove
+  them by hand), `timeline_overview_gen.py` (the drawio), `import_24p.py` (24p objects, object limits, id constants,
+  main-map equivalents; sets FORSAKEN, KEZAN, DARK_IRON ...), `kezan_objects.py`, `forsaken_heroes.py`,
+  `ashtongue_objects.py`, `ebon_blade.py`, `deathwing.py`, `minor_factions.py` (the conquered fallbacks' objects),
+  `dark_iron.py`, `content_088.py` (0.88's hand-made objects; run after `import_24p.py`), `void_dungeons.py` (dungeon objects), `dungeon_content.py` (creeps and props ->
+  `Units/Dungeon_Content.json`), `terrain/copy_area.py` (24p terrain into the void), `gen_ai_data.py`,
+  `gen_build_data.py`, `gen_routes.py`, `gen_lanes.py`, `gen_spells.py` (rules in `spell_rules.txt`),
+  `content_index.py` (`Content/`). `terrain/exodar_move.py` was a one-shot (0.87.0).
+
+### History of the work (0.52 - 0.58; the state is at the top)
+
+- **0.52.0 (released, map works)**: the structure is in place -- `Timelines/` (`Core/` engine, `TimelineCatalog`,
+  `Factions/<X>/`), `Bot/`, separate docs for bot and fork, tools in `tools/shattered-legacies/`. Behaviour as in
+  0.51.1: one turning point per faction, mostly placeholders (all replaced or removed by 0.87.1); Kul Tiras -> Kezan
+  Enterprise was the only real one.
+- **Content index (after 0.52.0, tools / docs only)**: `Content/` lists what the main map, the 24p map and stock WC3
+  offer, used or unused. Use it for every content question instead of scanning the map data:
+  `grep -i <name> Content/units.tsv`, browse `Content/REUSE.md`. Content is named `<map>:<id>` (`24p:u011`).
+- **0.53.0**: the turning-point core -- turning points are WL quests (`Core/TurningPointQuest`), the Hourglass of
+  Fate has one research per turning point (generated by `tools/shattered-legacies/timelines/gen_hourglass.py`), the
+  effect library (`Core/Effects/`), the fork's defeat rule (`Rules/EliminationRule`: no CP for more than 5 turns; an
+  unused fallback starts instead; removed in 0.80.0 together with WL's elimination), pilot Quel'thalas -> WL's
+  Sunfury (no Sunfury pick any more). Waits for the playtest (`TODO.md`, step 2).
+- **0.54.0**: the betrayal structure -- any objective as trigger, effects on the trigger, several turning points per
+  faction, the split ("one player becomes two", `AiApi.TakeOver`) and spawn effects, the fork's first own faction
+  (`Timelines/Factions/Forsaken/`, object limits in `src/WarcraftLegacies.Shared/ShatteredLegacies/`); pilot:
+  Quel'thalas' betrayal -> Forsaken (placeholder tech).
+- **0.55.0**: the import tool (`tools/shattered-legacies/content/import_24p.py`, import sets per faction) and the
+  Forsaken tree from the 24p map, Sylvanas' phases, the quests "Free Will" and "The Throne of Lordaeron".
+- **0.56.x**: Sylvanas' three phase heroes (`forsaken_heroes.py`), "Plague Research" (`ObjectiveRepeatingKills`),
+  income for new starts. 0.56.1: her new skills had the stock tech requirement (invisible after learning).
+- **0.57.0**: the Forsaken reworked (Domination, Ghostform, level-6 / Free Will / Tier 4 gates, ships), the Undercity
+  as the first instance (`Core/Effects/Instance`), Hourglass models per faction.
+- **0.57.1**: free slots are lobby computer slots "NPC" (P11, P14, P20; reserved for the bot until a split), late
+  factions' starting quests, the Throne via holding the Capital Palace, the Undercity built after WL's corner hiding.
+- **0.57.2**: the free slots are fixed computer slots (the map's "fixed player settings" keep humans out); the bot
+  completes a bot faction's starting / deadline quests in the last 30 s of the turn before (deadline read from WL's
+  `ObjectiveExpire`, no list), arriving factions get the same time from their arrival.
+- **0.58.0**: Kul Tiras -> Kezan Enterprise rebuilt -- the second full faction of the fork, the same template:
+  import set `KEZAN` (`force`: copied although WL keeps creep versions under the 24p ids), `KezanEnterpriseFaction`,
+  `KultirasFallback` (hidden base -> `StartArea.Take` with `MainEquivalents`, `LeaveBehind.ToHeir`), oil
+  (`KezanEnterpriseOil`), five quests. Next: the playtest, then the Forsaken's small issues (step 4). Every new turning
+  point follows `Timelines/TIMELINES.md` sections 3 and 4; new content comes through an import set.
+- **0.59 - 0.87**: one line each in `CHANGELOG.md`; the fallbacks as they are now: `Timelines/TIMELINES.md` section 0.
+- **Bot side**: phase 2 (restructure) is the bot's next step (`../Ai/TODO.md`); fork work does not wait for it --
+  anything the fork needs from the bot is one `AiApi` method.
+- The maintainer plays test games in the Windows VM and reports what he sees; he recycles content, he does not create
+  assets.
+
+# Bot (was `Ai/AI_AGENTS_CONTEXT.md`)
+
+### Development build 0.89.0
+
+What changed since 0.71 (details: `CHANGELOG.md`):
+- 0.72 - 0.74: the WL 5.0.4 hero kits; skills learned round robin; free instant revive; Dalaran Way Gates; heroes
+  revived at the altar again, Cenarius' ghost.
+- 0.76: the **quest runner** (`AiQuestRunner`: "bring a unit to a place" objectives via `IObjectiveVisit`).
+- 0.77 - 0.78: gates stay (`AiGraph.RemoveGates = false`), bots open their own gates (`AiGates.KeepBotGatesOpen`,
+  `ORDER_UNROBOGOBLIN`).
+- 0.79: the **emergency HQ teleport** (`AiRecall`).
+- 0.80, 0.84 - 0.86: bot data for every new fallback (heroes, HQs, production / build data from `gen_ai_data.py`,
+  `gen_build_data.py`).
+- 0.81: the portal rebuild no longer dies on WL 5's `Waygate.IsOperational`; ferries, Argus and the Dark Portal back;
+  non-legend heroes revived (`AiApi.RegisterHeroFamily`).
+- 0.82 - 0.83: the void dungeons in the route graph (their CPs as nodes, gates as live portal edges; the south-west
+  squares are gone from the grid).
+- 0.87: a late sea route (`PortalLink.FromTurn`: Kul Tiras <-> Kezan from turn 30, `AiFerries`); the Exodar's ship as
+  a live waygate read by `AiRoutes.CheckPortals`. 0.87.1: version only. 0.88.0: `AiApi.Landmass` (for the fork's
+  Kalimdor crossing).
+
+### Development build 0.71.0
+
+0.71.0: `AiAutocast.cs` switches autocast on for bot / autopilot units (table `AiAutocast.g.cs`, also written by
+`gen_spells.py`; the base -> "on" order map `AUTOCAST` is in the generator). `AiSpellFight.Level` has two fight levels
+(big 3+/3+ for enemy-targeted unit / point spells, skirmish 1+ enemy for self / ally / no-target ones).
+`spell_rules.txt` may list item-based no-target abilities (order "" = by ability id). `AiQuestCreeps.cs` makes the
+creeps of open `ObjectiveHostilesInAreaAreDead` objectives priority candidates in `AiRoutes.Plan`;
+`AiHomeFirst.cs` filters Plan's candidates to the home landmass in turns 1-8. `AiAb` bits 5+ are XORs of low bits.
+The Long March calls `AiApi.SetEscortGoal` (vanguard).
+
+### Development build 0.70.1
+
+0.70.1 fixes a map-init crash (since 0.69.0) from a `Func<unit>` escort callback -- see "Delegate types" in the
+hard-learned list and `tools/shattered-legacies/ai/delegate_check.py`.
+
+0.70.0 adds bot spellcasting (`AiSpells.cs`, data `AiSpells.g.cs` from `tools/shattered-legacies/ai/gen_spells.py` +
+the reviewed `spell_rules.txt`): WL's Channel-based spells, cast only in big fights, targets inside cast range. Its
+two movement hooks are in `AiArmy` (`Issue` skips a channelling caster, `ExitPass` re-chains after a cast);
+`-spells off` restores 0.68 movement. A new Channel ability on a unit needs a row in `spell_rules.txt` (the
+generator lists unreviewed ones); re-run `gen_spells.py` after map data changes. Playtest plan: `TODO.md` 0.70.0.
+
+### Previous development build (0.68.0)
+
+The 0.67.0 movement and altar results are in `MEASUREMENTS.md`. `check_build_data.py` now checks both edges of all 21 declared hall chains and the Demon Gate branches. Native altar lifecycle counters and expansion route choices are in the dump. Read `BUILDING_DESIGN.md` and the current priorities in `TODO.md` for worker menus, first-copy coverage, duplicate producers, hall upgrades and the native altar queue. Regenerate construction tables with `tools/shattered-legacies/ai/gen_build_data.py` and verify them with `check_build_data.py`. Include the stock 1.36 UnitLoader and enum, the main map UnitData and WarcraftLegacies.Shared in the sparse checkout. A real map build and combined playtest are still required.
+
+### Historical state of the work (0.52.0; the below documents the movement milestone)
+
+- **0.52.0 changed no bot logic**: the fork's content left `Ai/` (map title and pick exclusions now come through
+  `AiApi.SetMapTitle` / `ExcludeFromBotPicks`), the tools moved to `tools/shattered-legacies/ai/`, and the docs here
+  describe the bot only. The last behaviour change is 0.51.1; the state below still holds.
+
+- **Phase 1 (movement "good enough") is DONE** (maintainer, 0.51: "we are ready for the refactor"). Back and forth fixed
+  (0.48.4: guard positions), portals reworked to WL's rules (0.48-0.51), ferries replace the AI ship waygates (0.50),
+  the Legion is summoned only through the Book of Medivh (0.49 / 0.51). Two mechanics wait for a playtest because they
+  happen rarely: a mission hero by ferry (Maiev's "Vault of the Wardens") and Tomb of Sargeras <-> Argus.
+- **Next: phase 2 = restructure** (`TODO.md` "Phase 2"): layout for the upstream PR, state in objects, the old code
+  (old pickers, hand-written graph, doctrine, wave runner) deleted. Do it as pure refactors -- no behaviour change in
+  the same drop -- and compare a game's dump numbers (`tools/shattered-legacies/ai/dump_summary.py`) before / after.
+- **How the bots move today** -- `README.md` "How the bots move" (the pipeline), "Already tried" (every dropped
+  approach and why -- read it before proposing a movement change), and "Movement: hard-learned facts" below.
+- **Measuring**: every game's dumps -> `tools/shattered-legacies/ai/dump_summary.py ... --append`; back and forth -> `tools/shattered-legacies/ai/back_forth.py`
+  (stitches all dumps of a game). **The dump wraps lines at ~180 characters** (`  ~` continuation): put new information
+  on its own line. Read PINNED first (`TICK ERROR` / `FAILED`), then BOTS, EVENT LOG, LOAD, TURNAROUNDS / TRAIL.
+- **Upstream PR method**: not this code base -- clone upstream WL, PR branch, copy `Ai/` in plus its `[BOT]` hooks.
+  The map's CPs are WL's (0.46.2): never add CPs for the bot -- area nodes are bot data.
+- **Phase-2 style is proven**: state in objects works with CSharp.lua (0.46 check; `AiVoyage`, `AiTrackUnit` since).
+  New subsystems: own class, state in an object or in `S(pid)`-indexed arrays.
+- The maintainer plays 20-40 min test games (also multiplayer), often with `-autopilot` on one faction; he reports what
+  he SEES (screenshots, `-xy`) -- map them to route nodes (`-xy` shows the node) and to the dumps.

@@ -8,7 +8,7 @@ using WarcraftLegacies.Source.Shared;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
 {
-  // 0.54, the pilot of a BETRAYAL with a SPLIT (Timelines/SCENARIO_CONCEPTS.md P3, D3; maintainer's design):
+  // 0.54, the pilot of a BETRAYAL with a SPLIT (DESIGN.md "Timelines" P3, D3; maintainer's design):
   //   trigger:   Sylvanas (Quel'thalas' legend) is slain by the Scourge
   //   on trigger (whatever is decided): she is lost to Quel'thalas for good (WL's PermanentlyKill, no retraining)
   //   decision:  "Betrayal: Forsaken" at the Hourglass; bots always take it (one player becomes two)

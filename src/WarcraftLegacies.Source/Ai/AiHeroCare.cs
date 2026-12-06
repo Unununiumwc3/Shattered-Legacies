@@ -18,7 +18,7 @@ namespace WarcraftLegacies.Source.Ai
   //   2. if it still has not moved StillSec after that order, it is put next to its nearest living altar
   //      (bots with perks only -- a fair autopilot keeps its heroes where they are, like a human would).
   // Heroes on a mission (hero visits, Ragnaros) and heroes that can't walk are never touched.
-  // Own class because of the CSharp.lua limits (see AI_AGENTS_CONTEXT.md).
+  // Own class because of the CSharp.lua limits (see docs/LESSONS.md).
   internal static class AiHeroCare
   {
     private const float FarDist = 4000f;

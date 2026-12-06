@@ -658,12 +658,12 @@ public static class AiDebug
   //  v28 AI-DEVELOPMENT TOOLS
   // =========================================================================================================
 
-  // v34.2: -help is short now -- the full command list lives in README.md (AI section).
+  // v34.2: -help is short now -- the full command list lives in docs/TESTING.md.
   private static void OnHelp()
   {
     var p = GetTriggerPlayer();
     DisplayTimedTextToPlayer(p, 0, 0, 20, "|cffffcc00Bot AI|r " + AiSetup.Build + " (commands: " + (Access == CommandAccess.HostOnly ? "host only" : "everyone")
-      + ") -- full list: README.md."
+      + ") -- full list: docs/TESTING.md."
       + " Most used: -dump  -autodump  -trace boundary|turn|all|off  -why  -track  -portals  -heroes  -edges  -xy  -id  -autopilot  -version");
   }
 
