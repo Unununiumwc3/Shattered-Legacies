@@ -1,0 +1,97 @@
+{
+  "OldId": "Ofar",
+  "NewId": "OZjb",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Matriarch of Teldrassil"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Fury Shelda"
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOcl,ANht,AHab,AEsf,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Harpies)"
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHarpyWitch.blp"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\HarpyWitch\\HarpyWitch"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Fury Shelda"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Fury Shelda"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Fury Shelda"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A tempest-calling matriarch whose brood haunted Teldrassil's boughs. Chain Lightning, Howl of Terror, Brilliance Aura; ultimate Starfall."
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "INT"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.85
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": "fly"
+    },
+    {
+      "Id": "umvh",
+      "Type": 2,
+      "Value": 240
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "RZj1"
+    }
+  ]
+}

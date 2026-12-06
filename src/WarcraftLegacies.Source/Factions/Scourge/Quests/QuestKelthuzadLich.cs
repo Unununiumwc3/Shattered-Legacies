@@ -1,4 +1,5 @@
 ﻿using MacroTools.Artifacts;
+using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Legends;
 using MacroTools.Localization;
@@ -55,14 +56,34 @@ public sealed class QuestKelthuzadLich : QuestData
 
   private void CorruptSunwell()
   {
-    if (_sunwell.Unit != null)
+    if (_sunwellVial.OwningUnit == _sunwell.Unit)
     {
-      _sunwell.Unit.RemoveAbility(ABILITY_A0OC_EXTRACT_VIAL_ALL);
-      _sunwell.Unit.RemoveAbility(ABILITY_A0EP_SUMMON_GRANITE_GOLEMS_QUEL_THALAS_SUNWELL);
-      _sunwell.Unit.AddAbility(ABILITY_A00D_DESTROY_THE_CORRUPTED_SUNWELL_QUEL_THALAS_SUNWELL);
-      _sunwell.Unit.MaxMana = 0;
-      _sunwell.Unit.Skin = UNIT_N079_THE_SUNWELL_CORRUPTED_QUELTHALAS_OTHER;
-      _sunwell.Unit.Name = Loc.Get("Corrupted Sunwell");
+      ArtifactManager.Destroy(_sunwellVial);
+    }
+
+    // [SL] Replace the 8x8 structure instead of calling BlzSetUnitSkin (WC3 Reforged deadlock/crash vector).
+    if (_sunwell.Unit != null && GetUnitTypeId(_sunwell.Unit) != 0)
+    {
+      var old = _sunwell.Unit;
+      var owner = old.Owner;
+      var x = old.X;
+      var y = old.Y;
+      var facing = old.Facing;
+      var life = old.Life;
+      var invul = old.IsInvulnerable;
+      var replacement = unit.Create(owner, UNIT_N079_THE_SUNWELL_CORRUPTED_QUELTHALAS_OTHER, x, y, facing);
+      old.TransferItems(replacement);
+      old.Dispose();
+      replacement.SetPosition(x, y);
+      replacement.Life = life;
+      replacement.IsInvulnerable = invul;
+      _sunwell.Unit = replacement;
+
+      replacement.RemoveAbility(ABILITY_A0OC_EXTRACT_VIAL_ALL);
+      replacement.RemoveAbility(ABILITY_A0EP_SUMMON_GRANITE_GOLEMS_QUEL_THALAS_SUNWELL);
+      replacement.AddAbility(ABILITY_A00D_DESTROY_THE_CORRUPTED_SUNWELL_QUEL_THALAS_SUNWELL);
+      replacement.MaxMana = 0;
+      replacement.Name = Loc.Get("Corrupted Sunwell");
     }
 
     _sunwell.Essential = false;
@@ -73,10 +94,5 @@ public sealed class QuestKelthuzadLich : QuestData
     var destroySunwellQuest = new QuestDestroyCorruptedSunwell(_sunwell, corruptedSunwellPower, _quelthalas.GetPowerByType<FontOfPower>()!);
     _quelthalas.AddQuest(destroySunwellQuest);
     _quelthalas.DisplayDiscovered(destroySunwellQuest, false);
-
-    if (_sunwellVial.OwningUnit == _sunwell.Unit)
-    {
-      ArtifactManager.Destroy(_sunwellVial);
-    }
   }
 }

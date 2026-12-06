@@ -38,13 +38,14 @@ public sealed class SlipstreamPortalBuff : PassiveBuff
     }
 
     _state = SlipstreamPortalState.Opening;
+    var safeDelay = delay > 0.05f ? delay : 0.05f; // [SL] Guard against 0-delay +Inf timescale.
     _progressBar = effect.Create(@"war3mapImported\Progressbar10sec.mdx", Target.X, Target.Y);
-    _progressBar.SetTimeScale(10f / delay);
+    _progressBar.SetTimeScale(10f / safeDelay);
     _progressBar.SetColor(Caster.Owner);
     _progressBar.SetHeight(450);
-    Target.SetTimeScale(9.3f * (1 / delay));
+    Target.SetTimeScale(9.3f * (1 / safeDelay));
     Target.SetAnimation("birth");
-    timer.Create().Start(delay, false, () =>
+    timer.Create().Start(safeDelay, false, () =>
     {
       if (_state == SlipstreamPortalState.Opening)
       {
@@ -78,9 +79,10 @@ public sealed class SlipstreamPortalBuff : PassiveBuff
     }
 
     _state = SlipstreamPortalState.Closing;
-    Target.SetTimeScale(0.65f * (1 / delay));
+    var safeDelay = delay > 0.05f ? delay : 0.05f; // [SL] Guard against 0-delay +Inf timescale.
+    Target.SetTimeScale(0.65f * (1 / safeDelay));
     Target.SetAnimation("death");
-    timer.Create().Start(delay, false, () =>
+    timer.Create().Start(safeDelay, false, () =>
     {
       CloseInstantly();
       @event.ExpiredTimer.Dispose();
@@ -105,10 +107,14 @@ public sealed class SlipstreamPortalBuff : PassiveBuff
   private void CloseInstantly()
   {
     _state = SlipstreamPortalState.Closed;
+    // [SL] Capture position and deactivate native waygate before Kill/Dispose (avoids Reforged crash & 0,0 effect).
+    var x = Target.X;
+    var y = Target.Y;
+    Target.WaygateActive = false;
     Target.SetTimeScale(1);
     Target.Kill();
     Target.Dispose();
-    effect effect = effect.Create(@"Abilities\Spells\Human\Feedback\SpellBreakerAttack.mdl", Target.X, Target.Y);
+    effect effect = effect.Create(@"Abilities\Spells\Human\Feedback\SpellBreakerAttack.mdl", x, y);
     effect.Scale = 6;
     EffectSystem.Add(effect);
     Active = false;

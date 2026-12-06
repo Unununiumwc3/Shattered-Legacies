@@ -166,7 +166,9 @@ namespace WarcraftLegacies.Source.Ai
     {
       _enter = CreateTrigger();
       var world = CreateRegion();
-      RegionAddRect(world, GetWorldBounds());
+      var wb = GetWorldBounds();
+      RegionAddRect(world, wb);
+      RemoveRect(wb);
       TriggerRegisterEnterRegion(_enter, world, null);
       TriggerAddAction(_enter, OnEnter);
       ApplyAll();
@@ -253,7 +255,7 @@ namespace WarcraftLegacies.Source.Ai
   // is not touched. Base per faction can be set by a fork through AiApi.SetBudgetBase.
   internal static class AiBudget
   {
-    internal static bool On = true;
+    internal static bool On = true; // 0.90.2: re-enabled (30 + 5/CP) to bound map unit count & WC3 pathfinder latency; toggle via -cap off|on
     internal static int Base = 30; // 0.48.2: was 40 (maintainer: a bit laggy, tune food down)
     internal static int PerCp = 5; // 0.48.5: was 7 (stutter at turn 15, 3852 units at 15 min); 0.48.2: 8 -> 7
     internal static int[] Budget = new int[24];
@@ -369,7 +371,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       _clockT = CreateTimer();
       TimerStart(_clockT, 100000000f, false, () => { });
-      AiScheduler.Add("latency probe", 1, 0, Check, false); // every slot (0.25 s)
+      AiScheduler.Add("latency probe", 1, 0, Check, false).Always = true; // every slot (0.25 s); diagnostics: on during -botbreak
     }
 
     private static float Now() => _clockT != null ? TimerGetElapsed(_clockT) : 0f;

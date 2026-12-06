@@ -53,13 +53,27 @@ def collect(n, src, cls=None, bot=False):
 
 unqualified = []  # 0.39.2: (file, line, class, name) of unqualified calls name(...)
 
+def local_function_in_scope(node, name, src):
+    parent = node.parent
+    while parent is not None and parent.type != "class_declaration":
+        if parent.type == "block":
+            for child in parent.named_children:
+                if child.type == "local_function_statement":
+                    declared = child.child_by_field_name("name")
+                    if declared is not None and txt(declared, src) == name:
+                        return True
+        parent = parent.parent
+    return False
+
+
 def find_refs(n, src, f, cls=None):
     if n.type == "class_declaration":
         cls = txt(n.child_by_field_name("name"), src)
     if n.type == "invocation_expression":
         fn = n.child_by_field_name("function")
         if fn is not None and fn.type == "identifier":
-            unqualified.append((f, n.start_point[0] + 1, cls, txt(fn, src)))
+            if not local_function_in_scope(n, txt(fn, src), src):
+                unqualified.append((f, n.start_point[0] + 1, cls, txt(fn, src)))
     if n.type == "member_access_expression":
         e, nm = n.child_by_field_name("expression"), n.child_by_field_name("name")
         if e is not None and nm is not None and e.type == "identifier":

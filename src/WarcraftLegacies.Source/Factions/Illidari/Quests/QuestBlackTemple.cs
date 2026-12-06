@@ -122,7 +122,10 @@ public sealed class QuestBlackTemple : QuestData
     {
       if (unit.UnitType == UNIT_N0D9_SLIPSTREAM_PORTAL_STORMWIND_KHADGAR)
       {
-        unit.Kill();
+        // [SL] Deactivate native waygate before removing it instead of killing/moving an active waygate.
+        unit.WaygateActive = false;
+        unit.Dispose();
+        continue;
       }
 
       if (Regions.IllidanBlackTempleUnlock.Contains(unit.X, unit.Y))

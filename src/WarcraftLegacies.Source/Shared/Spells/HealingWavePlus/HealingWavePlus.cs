@@ -38,7 +38,7 @@ public sealed class HealingWavePlus : Spell
     if (lastTarget != null)
     {
       var triggerEffect = effect.Create(TargetMarkEffect, lastTarget, "overhead");
-      EffectSystem.Add(triggerEffect, DeathTriggerDuration);
+      // [BOT] Let StartDeathTriggerTimer own triggerEffect disposal (avoids double-dispose with EffectSystem).
       StartDeathTriggerTimer(lastTarget, caster, healedUnits, triggerEffect);
     }
   }
@@ -93,32 +93,46 @@ public sealed class HealingWavePlus : Spell
     BuffSystem.Add(buff);
 
     var hasTriggeredWave = false;
+    var cleanedUp = false; // [BOT] Guard against double-disposing timers and mark effect.
 
     var deathCheckTimer = timer.Create();
+    var timeoutTimer = timer.Create();
+
+    void Cleanup()
+    {
+      if (cleanedUp)
+      {
+        return;
+      }
+
+      cleanedUp = true;
+      if (triggerEffect != null)
+      {
+        triggerEffect.Dispose();
+      }
+
+      // [SL] Pause active timers before DestroyTimer to prevent Reforged timer-queue corruption.
+      deathCheckTimer.Pause();
+      timeoutTimer.Pause();
+      deathCheckTimer.Dispose();
+      timeoutTimer.Dispose();
+    }
+
     deathCheckTimer.Start(0.1f, true, () =>
     {
-      if (trackedTarget != null && trackedTarget.Life <= 0 && !hasTriggeredWave)
+      if (trackedTarget == null || GetUnitTypeId(trackedTarget) == 0)
       {
-        PerformSecondaryWave(caster, trackedTarget, healedUnits);
-        hasTriggeredWave = true;
-        if (triggerEffect != null)
-        {
-          triggerEffect.Dispose();
-        }
-        deathCheckTimer.Dispose();
+        Cleanup();
       }
-      else if (trackedTarget == null)
+      else if (trackedTarget.Life <= 0 && !hasTriggeredWave)
       {
-        deathCheckTimer.Dispose();
+        hasTriggeredWave = true;
+        Cleanup();
+        PerformSecondaryWave(caster, trackedTarget, healedUnits);
       }
     });
 
-    var timeoutTimer = timer.Create();
-    timeoutTimer.Start(DeathTriggerDuration, false, () =>
-    {
-      deathCheckTimer.Dispose();
-      timeoutTimer.Dispose();
-    });
+    timeoutTimer.Start(DeathTriggerDuration, false, Cleanup);
   }
 
   private void PerformSecondaryWave(unit caster, unit triggerPointUnit, HashSet<unit> healedUnits)
@@ -136,6 +150,7 @@ public sealed class HealingWavePlus : Spell
     foreach (var ally in nearbyAllies)
     {
       HealTarget(caster, ally, isSecondaryWave: true);
+      healedUnits.Add(ally); // [SL] Track secondary-wave targets so cascades cannot bounce indefinitely.
       lightning lightning = lightning.Create("DRAL", triggerPoint.X, triggerPoint.Y, ally.X, ally.Y);
       lightning.SetColor(0.0f, 1.0f, 0.0f);
       lightningEffects.Add(lightning);
@@ -152,8 +167,7 @@ public sealed class HealingWavePlus : Spell
 
     if (lastHealedUnit != null)
     {
-      var healingWaveBuff = new HealingWaveBuff(caster, lastHealedUnit, DeathTriggerDuration);
-      BuffSystem.Add(healingWaveBuff);
+      // [BOT] StartDeathTriggerTimer already registers HealingWaveBuff (removed duplicate buff creation).
       StartDeathTriggerTimer(lastHealedUnit, caster, healedUnits);
     }
   }

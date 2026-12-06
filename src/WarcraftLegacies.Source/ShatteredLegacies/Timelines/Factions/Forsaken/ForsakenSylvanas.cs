@@ -1,4 +1,6 @@
 using MacroTools.Legends;
+using MacroTools.Spells;
+using WarcraftLegacies.Source.Shared.Spells;
 using WarcraftLegacies.Source.Ai;
 using WCSharp.Shared.Data;
 
@@ -13,12 +15,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
     internal static LegendaryHero Legend;
     internal static int Phase;
     private static int _pending;
+    private static int _etherealGen;
 
     // map setup: registered like WL's legends (QuelthalasLegends)
     internal static void Setup()
     {
       Legend = new LegendaryHero("Sylvanas the Forsaken") { UnitType = ForsakenConfig.SylvanasBanshee };
       LegendaryHeroManager.Register(Legend);
+      // 0.79.0 (maintainer): the Dark Ranger and the Queen have two ultimates and no Attribute Bonus -- the second is
+      // "Dark Lady's Command" (AZs6, one level): C'Thun's Inspire Madness, WL's own spell code
+      SpellRegistry.Register(new InspireMadness(ForsakenConfig.DarkLadysCommand)
+      {
+        Radius = 300,
+        CountBase = 6,
+        Duration = 30,
+        EffectTarget = @"Abilities\Spells\Other\Charm\CharmTarget.mdl",
+        EffectScaleTarget = 0.5f
+      });
       Legend.Revived += () => AiApi.Safe("sylvanas revived", () =>
       {
         if (_pending > Phase)
@@ -82,15 +95,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
 
     private static void EtherealWalk(unit u)
     {
-      UnitAddAbility(u, ForsakenConfig.Ethereal);
-      BlzUnitHideAbility(u, ForsakenConfig.Ethereal, true); // 0.57: it showed as a button without an icon
-      SetUnitPathing(u, false);
+      if (u == null || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        return;
+      }
+
+      if (GetUnitAbilityLevel(u, ForsakenConfig.Ethereal) == 0)
+      {
+        UnitAddAbility(u, ForsakenConfig.Ethereal);
+        BlzUnitHideAbility(u, ForsakenConfig.Ethereal, true); // 0.57: it showed as a button without an icon
+      }
+
+      // Avoid SetUnitPathing(false/true) on active combat units (WC3 Reforged pathfinder deadlock vector on re-enable).
+      var gen = ++_etherealGen;
       var t = CreateTimer();
       TimerStart(t, ForsakenConfig.EtherealWalkDuration, false, () =>
       {
         DestroyTimer(t);
-        UnitRemoveAbility(u, ForsakenConfig.Ethereal);
-        SetUnitPathing(u, true);
+        AiApi.Safe("ethereal walk end", () =>
+        {
+          if (gen != _etherealGen)
+          {
+            return;
+          }
+
+          if (u != null && GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+          {
+            UnitRemoveAbility(u, ForsakenConfig.Ethereal);
+          }
+        });
       });
     }
   }

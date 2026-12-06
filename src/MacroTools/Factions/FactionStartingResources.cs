@@ -56,7 +56,7 @@ public static class FactionStartingResources
       GameTimeManager.RegisterOnTurn(currentTurn + turns + 1, () =>
       {
         playerData.BonusIncome -= income;
-      });
+      }, diagnosticName: "FactionStartingResources:56");
     };
   }
 }

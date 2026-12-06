@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace MacroTools.GameTime;
 
@@ -12,13 +12,15 @@ internal sealed class TurnCallback
   /// </summary>
   public const int Infinite = -1;
 
+  private static int _nextId;
+  private readonly string _diagnosticName;
   private readonly int _interval;
   private readonly int _endTurn;
   private readonly Action _action;
   private readonly Func<bool>? _condition;
   private int _nextExecutionTurn;
 
-  public TurnCallback(int startTurn, int endTurn, int interval, Action action, Func<bool>? condition = null)
+  public TurnCallback(int startTurn, int endTurn, int interval, Action action, Func<bool>? condition = null, string diagnosticName = "")
   {
     if (interval <= 0)
     {
@@ -38,7 +40,7 @@ internal sealed class TurnCallback
     {
       if (endTurn != Infinite)
       {
-        endTurn = Math.Max(endTurn, currentTurn + 1) + (currentTurn + 1 - startTurn);
+        endTurn = endTurn + (currentTurn + 1 - startTurn);
       }
 
       startTurn = currentTurn + 1;
@@ -54,6 +56,7 @@ internal sealed class TurnCallback
       throw new ArgumentException($"Cannot register callback for end turn {endTurn} when current turn is {currentTurn}", nameof(endTurn));
     }
 
+    _diagnosticName = (++_nextId) + " " + diagnosticName + " start=" + startTurn + " step=" + interval;
     _nextExecutionTurn = startTurn;
     _endTurn = endTurn;
     _interval = interval;
@@ -66,9 +69,25 @@ internal sealed class TurnCallback
   /// <returns><c>true</c> if the callback has completed and should be removed; otherwise, <c>false</c>.</returns>
   public bool Advance(int currentTurn)
   {
-    if (currentTurn >= _nextExecutionTurn && (_condition?.Invoke() ?? true))
+    if (currentTurn >= _nextExecutionTurn)
     {
-      _action();
+      Utils.RuntimeTrace.Enter("turn-callback:" + _diagnosticName);
+      try
+      {
+        if (_condition != null && !_condition())
+        {
+          return false;
+        }
+
+        _action();
+      }
+      catch (Exception error)
+      {
+        Utils.RuntimeTrace.Record("error turn-callback:" + _diagnosticName);
+        Utils.Logger.LogError($"Turn {currentTurn}: {error}");
+      }
+
+      finally { Utils.RuntimeTrace.Exit(); }
 
       if (_endTurn == Infinite || _nextExecutionTurn + _interval <= _endTurn)
       {

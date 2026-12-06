@@ -82,6 +82,74 @@ public static class UnitExtensions
   }
 
   /// <summary>
+  ///   [SL] Finds a walkable landing point outside a reciprocal waygate's Wrp1/Wrp2=500 (+-250) teleport zone.
+  /// </summary>
+  public static Point GetSafeWaygateExit(this unit waygate, float offset = 300f)
+  {
+    var cx = waygate.X;
+    var cy = waygate.Y;
+    for (var r = offset; r <= offset + 150f; r += 150f)
+    {
+      for (var i = 0; i < 8; i++)
+      {
+        var angle = i * 0.785398f;
+        var lx = cx + r * Cos(angle);
+        var ly = cy + r * Sin(angle);
+        if (!IsTerrainPathable(lx, ly, PATHING_TYPE_WALKABILITY))
+        {
+          return new Point(lx, ly);
+        }
+      }
+    }
+
+    return new Point(cx, cy);
+  }
+
+  /// <summary>
+  ///   [SL] Hides, pauses, and defers RemoveUnit to a 0-second timer to avoid WC3 Reforged crashes when removing units inside native event dispatch.
+  /// </summary>
+  public static void SafeDisposeDeferred(this unit whichUnit)
+  {
+    if (whichUnit == null || GetUnitTypeId(whichUnit) == 0)
+    {
+      return;
+    }
+
+    ShowUnit(whichUnit, false);
+    PauseUnit(whichUnit, true);
+    var t = CreateTimer();
+    TimerStart(t, 0f, false, () =>
+    {
+      PauseTimer(t);
+      DestroyTimer(t);
+      if (GetUnitTypeId(whichUnit) != 0)
+      {
+        RemoveUnit(whichUnit);
+      }
+    });
+  }
+
+  /// <summary>
+  ///   [SL] Disables a trigger immediately and destroys it on a 0-second timer so a currently-executing trigger never destroys itself synchronously.
+  /// </summary>
+  public static void SafeDestroyTrigger(trigger? whichTrigger)
+  {
+    if (whichTrigger == null)
+    {
+      return;
+    }
+
+    DisableTrigger(whichTrigger);
+    var t = CreateTimer();
+    TimerStart(t, 0f, false, () =>
+    {
+      PauseTimer(t);
+      DestroyTimer(t);
+      DestroyTrigger(whichTrigger);
+    });
+  }
+
+  /// <summary>
   /// Sets the units hit points to a specified percentage value.
   /// </summary>
   public static void SetLifePercent(this unit whichUnit, float percent)
@@ -105,13 +173,14 @@ public static class UnitExtensions
       throw new ArgumentException("Tried to resurrect a unit that is already alive.");
     }
 
+    var owner = whichUnit.Owner; // [SL] Capture Owner before Dispose().
     var x = whichUnit.X;
     var y = whichUnit.Y;
     var unitType = whichUnit.UnitType;
     var face = whichUnit.Facing;
     effect.Create(@"Abilities\Spells\Human\Resurrect\ResurrectTarget.mdl", x, y).Dispose();
     whichUnit.Dispose();
-    unit.Create(whichUnit.Owner, unitType, x, y, face);
+    unit.Create(owner, unitType, x, y, face);
   }
 
   /// <summary>
@@ -412,7 +481,8 @@ public static class UnitExtensions
     var abilities = new List<ability>();
     var index = 0;
 
-    while (true)
+    // [SL] Safety cap against corrupted handles returning non-null indefinitely.
+    while (index < 128)
     {
       var ability = whichUnit.GetAbilityByIndex(index);
 

@@ -134,7 +134,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Cho\u0027gall, Varimathras)"
+      "Value": "(Cho'gall, Varimathras)"
     },
     {
       "Id": "ahky",
@@ -154,7 +154,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Calls down waves of fire that damage units in an area. Each wave deals initial damage and then burns enemies for \u003CANrf,Dur1\u003E seconds. |n|n|cffffcc00Level 1|r - \u003CANrf,DataB1\u003E wave damage, \u003CANrf,DataA1\u003E waves, \u003CANrf,DataE1\u003E damage per second. |n|cffffcc00Level 2|r - \u003CANrf,DataB2\u003E wave damage, \u003CANrf,DataA2\u003E waves, \u003CANrf,DataE2\u003E damage per second. |n|cffffcc00Level 3|r - \u003CANrf,DataB3\u003E wave damage, \u003CANrf,DataA3\u003E waves, \u003CANrf,DataE3\u003E damage per second. |n|cffffcc00Level 4|r - \u003CANrf,DataB4\u003E wave damage, \u003CANrf,DataA4\u003E waves, \u003CANrf,DataE4\u003E damage per second."
+      "Value": "Calls down waves of fire that damage units in an area. Each wave deals initial damage and then burns enemies for <ANrf,Dur1> seconds. |n|n|cffffcc00Level 1|r - <ANrf,DataB1> wave damage, <ANrf,DataA1> waves, <ANrf,DataE1> damage per second. |n|cffffcc00Level 2|r - <ANrf,DataB2> wave damage, <ANrf,DataA2> waves, <ANrf,DataE2> damage per second. |n|cffffcc00Level 3|r - <ANrf,DataB3> wave damage, <ANrf,DataA3> waves, <ANrf,DataE3> damage per second. |n|cffffcc00Level 4|r - <ANrf,DataB4> wave damage, <ANrf,DataA4> waves, <ANrf,DataE4> damage per second."
     },
     {
       "Level": 4,
@@ -166,7 +166,62 @@
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls down waves of fire that damage units in an area. Each wave deals \u003CANrf,DataB4\u003E initial damage and \u003CANrf,DataE4\u003E damage per second for \u003CANrf,Dur4\u003E seconds. |nLasts for \u003CANrf,DataA4\u003E waves."
+      "Value": "Calls down waves of fire that damage units in an area. Each wave deals <ANrf,DataB4> initial damage and <ANrf,DataE4> damage per second for <ANrf,Dur4> seconds. |nLasts for <ANrf,DataA4> waves."
+    },
+    {
+      "Level": 4,
+      "Pointer": 4,
+      "Id": "Hbz4",
+      "Type": 2,
+      "Value": 0.5
+    },
+    {
+      "Level": 4,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 4,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 3.0
+    },
+    {
+      "Level": 4,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 3.0
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 8.0
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 200.0
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800.0
+    },
+    {
+      "Level": 4,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BNrd,BNrf"
+    },
+    {
+      "Level": 4,
+      "Id": "aeff",
+      "Type": 3,
+      "Value": "XErf"
     }
   ]
 }

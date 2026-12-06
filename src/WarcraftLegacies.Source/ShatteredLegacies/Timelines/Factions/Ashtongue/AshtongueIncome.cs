@@ -23,8 +23,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue
       }
 
       Owner = p;
-      var t = CreateTimer();
-      TimerStart(t, 5f, true, () => AiApi.Safe("ashtongue income", Update));
+      AiApi.Every("ashtongue income", 5f, Update);
       Update();
     }
 

@@ -132,7 +132,7 @@ REFUGEES = [
     ("Stormwind", "h00A", 0), ("Kul'tiras", "h06J", 0), ("Fel Horde", "nchg", 0), ("Illidan", "nmyr", 0),
     ("Sunfury", "h0CF", 0), None,                                   # 5: The Exodar -> row 20 (Sentinels / The Exodar)
     ("Black Empire", "o04V", 2), ("Frostwolf|Warsong", "ogru", 1), None,  # 6: to Gadgetzan (maintainer); 8: Warsong -> 7
-    ("Skywall", "n0CG", 2), ("Ahn'qiraj", "o00L", 2),
+    ("Tauren Tribes", "otau", 2), ("Ahn'qiraj", "o00L", 2),
     ("Lordaeron", "h01C", 3), ("Scourge", "h02G", 3), ("Dalaran|Gilneas", "h032", 3), None,  # 14: Gilneas -> 13
     ("Scarlet Crusade", "h09P", 3),
     ("Ironforge", "hrif", 4), ("Quel'thalas", "nhea", 4), ("Legion", "n04H", 4),

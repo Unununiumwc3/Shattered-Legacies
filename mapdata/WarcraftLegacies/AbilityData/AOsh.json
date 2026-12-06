@@ -99,7 +99,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "A wave of force that ripples out from the Hero, causing damage to land units in a line. |n|n|cffffcc00Level 1|r - \u003CAOsh,DataA1\u003E damage. |n|cffffcc00Level 2|r - \u003CAOsh,DataA2\u003E damage. |n|cffffcc00Level 3|r - \u003CAOsh,DataA3\u003E damage.|n|cffffcc00Level 4|r - \u003CAOsh,DataA4\u003E damage.|n|cffffcc00Level 5|r - \u003CAOsh,DataA5\u003E damage.|n|cffffcc00Level 6|r - \u003CAOsh,DataA6\u003E damage."
+      "Value": "A wave of force that ripples out from the Hero, causing damage to land units in a line. |n|n|cffffcc00Level 1|r - <AOsh,DataA1> damage. |n|cffffcc00Level 2|r - <AOsh,DataA2> damage. |n|cffffcc00Level 3|r - <AOsh,DataA3> damage.|n|cffffcc00Level 4|r - <AOsh,DataA4> damage.|n|cffffcc00Level 5|r - <AOsh,DataA5> damage.|n|cffffcc00Level 6|r - <AOsh,DataA6> damage."
     },
     {
       "Level": 4,
@@ -123,19 +123,90 @@
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "A wave of force that ripples outward, causing \u003CAOsh,DataA4\u003E damage to land units in a line."
+      "Value": "A wave of force that ripples outward, causing <AOsh,DataA4> damage to land units in a line."
     },
     {
       "Level": 5,
       "Id": "aub1",
       "Type": 3,
-      "Value": "A wave of force that ripples outward, causing \u003CAOsh,DataA5\u003E damage to land units in a line."
+      "Value": "A wave of force that ripples outward, causing <AOsh,DataA5> damage to land units in a line."
     },
     {
       "Level": 6,
       "Id": "aub1",
       "Type": 3,
-      "Value": "A wave of force that ripples outward, causing \u003CAOsh,DataA6\u003E damage to land units in a line."
+      "Value": "A wave of force that ripples outward, causing <AOsh,DataA6> damage to land units in a line."
+    },
+    {
+      "Level": 5,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 125
+    },
+    {
+      "Level": 5,
+      "Pointer": 3,
+      "Id": "Osh3",
+      "Type": 2,
+      "Value": 800
+    },
+    {
+      "Level": 5,
+      "Pointer": 4,
+      "Id": "Osh4",
+      "Type": 2,
+      "Value": 125
+    },
+    {
+      "Level": 6,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 125
+    },
+    {
+      "Level": 6,
+      "Pointer": 3,
+      "Id": "Osh3",
+      "Type": 2,
+      "Value": 800
+    },
+    {
+      "Level": 6,
+      "Pointer": 4,
+      "Id": "Osh4",
+      "Type": 2,
+      "Value": 125
+    },
+    {
+      "Level": 5,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 8
+    },
+    {
+      "Level": 5,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 700
+    },
+    {
+      "Level": 6,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 8
+    },
+    {
+      "Level": 6,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 700
+    },
+    {
+      "Level": 6,
+      "Pointer": 2,
+      "Id": "Osh2",
+      "Type": 2,
+      "Value": 2400
     }
   ]
 }

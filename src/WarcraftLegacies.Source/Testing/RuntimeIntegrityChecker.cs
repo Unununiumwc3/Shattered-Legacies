@@ -17,7 +17,7 @@ public static class RuntimeIntegrityChecker
   /// </summary>
   public static void Setup()
   {
-    GameTimeManager.RegisterOnTurn(1, RunGameStartChecks);
+    GameTimeManager.RegisterOnTurn(1, RunGameStartChecks, diagnosticName: "RuntimeIntegrityChecker:20");
     CheckUndefeatedResearchNames();
     CheckQuestResearchNames();
   }

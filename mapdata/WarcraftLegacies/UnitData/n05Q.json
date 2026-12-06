@@ -107,6 +107,10 @@
       "Id": "usca",
       "Type": 1,
       "Value": 0.85
+    },
+    {
+      "Id": "ufma",
+      "Value": 30
     }
   ]
 }

@@ -8,12 +8,12 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "A0ES,A020,A0BG,Aion"
+      "Value": "A0ES,A020,A0BG,Aion,AZo0"
     },
     {
       "Id": "udaa",
       "Type": 3,
-      "Value": "A0XM"
+      "Value": "AZo0"
     },
     {
       "Id": "ucol",
@@ -47,7 +47,7 @@
     {
       "Id": "upgr",
       "Type": 3,
-      "Value": "Rguv,R017,Robs,Rhar,Rhme"
+      "Value": "Rguv,R017,Robs,Rhar,Rhme,RZo0,R09B"
     },
     {
       "Id": "uhpm",

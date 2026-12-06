@@ -124,11 +124,22 @@ public sealed class Team
   /// <param name="whichPlayer"></param>
   internal void AllyPlayer(player whichPlayer)
   {
-    foreach (var player in _members)
+    // [SL] Coalesce SignalAllianceChange() once per affected player after all pairwise flags are applied.
+    var snapshot = new List<player>(_members);
+    foreach (var player in snapshot)
     {
       var allianceState = DetermineAllianceState(whichPlayer, player);
-      whichPlayer.SetAllianceState(player, allianceState);
-      player.SetAllianceState(whichPlayer, allianceState);
+      whichPlayer.SetAllianceState(player, allianceState, false);
+      player.SetAllianceState(whichPlayer, allianceState, false);
+    }
+
+    PlayerData.ByHandle(whichPlayer).SignalAllianceChange();
+    foreach (var player in snapshot)
+    {
+      if (player != whichPlayer)
+      {
+        PlayerData.ByHandle(player).SignalAllianceChange();
+      }
     }
   }
 
@@ -138,10 +149,21 @@ public sealed class Team
   /// <param name="whichPlayer"></param>
   internal void UnallyPlayer(player whichPlayer)
   {
-    foreach (var player in _members)
+    // [SL] Coalesce SignalAllianceChange() once per affected player after all pairwise flags are cleared.
+    var snapshot = new List<player>(_members);
+    foreach (var player in snapshot)
     {
-      whichPlayer.SetAllianceState(player, AllianceState.Unallied);
-      player.SetAllianceState(whichPlayer, AllianceState.Unallied);
+      whichPlayer.SetAllianceState(player, AllianceState.Unallied, false);
+      player.SetAllianceState(whichPlayer, AllianceState.Unallied, false);
+    }
+
+    PlayerData.ByHandle(whichPlayer).SignalAllianceChange();
+    foreach (var player in snapshot)
+    {
+      if (player != whichPlayer)
+      {
+        PlayerData.ByHandle(player).SignalAllianceChange();
+      }
     }
   }
 

@@ -4,6 +4,103 @@ One version number for the whole map (`README.md`, "Map name and versions"). Bot
 `../Ai/CHANGELOG.md`; up to 0.51.1 that file held the fork's changes too (fallbacks 0.39.1-0.39.10, Kezan Enterprise
 0.39.5-0.39.8, map name 0.39.9, the extra CPs 0.39.4-0.46.2).
 
+## 0.80.0 - Every slot has its fallback: new factions, void dungeons, events, the freeze hunt
+
+One release for the development builds 0.80.0 - 0.91.4 (2026-11-26 to 2026-12-06; the git history squashes them into
+one commit, tag `v0.80.0`). Comments and older notes that name those builds (0.84, 0.88, 0.90.2 ...) belong to this
+release. Bot changes: `../Ai/CHANGELOG.md` 0.80.0. The fallback map as it stands: `Timelines/TIMELINES.md` section 0.
+Playtest of the freeze fix still running.
+
+The freeze (single player, 45-55 min)
+- **WC3's engine looped on Wise Council** (`A033`, a 4-level hero skill on the 1-level item ability `AImr`) of The Dark
+  Prophet (`OZxj`, Zandalari) until the main thread's stack overflowed -- read from the dead stack of a frozen game
+  (`tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`). Bots no longer learn Wise Council. `-testkit council` spawns
+  The Dark Prophet and Lady Vashj at level 10 to learn it by hand: if that freezes too, `A033` / `A0OF` need a non-item
+  base. Lessons: `AI_AGENTS_CONTEXT.md` "Hard-learned facts" and `../Ai/AI_AGENTS_CONTEXT.md` "Engine freezes".
+- **Engine crash and deadlock vectors removed on the way**: `BlzSetUnitSkin` on 8x8 structures replaced by unit
+  replacement (Frozen Throne, Kel'Thuzad's lich quest), Vengeance's skin swap out of the damage event, no
+  `SetUnitPathing` on locust tentacles or on gates (WL's `Gate.cs` is upstream's again), waygate exits outside the
+  teleport zone and waygates switched off before removal, self-destroying triggers and `RemoveUnit` deferred out of
+  death / train / skill / revivable / buff-dispose events (`UnitExtensions.SafeDestroyTrigger`), timers paused before
+  `DestroyTimer`, guards in `UnstableEvolution`, `GlobalDummyCaster`, `ChainManaBurn`, `SiphoningRitualSpell`,
+  `SpellConductionTrait`, `LegendaryHero` (use after dispose).
+- **Map data that broke the engine**: Deathwing's Searing Breath (`AZwf`) with a 0-s interval on levels 2-3, swapped
+  `Amls` buff slots (`AZx8`, `AZn6`), zero cast / duration / impale / mana-flare fields on levels the base does not
+  have, a summon of a nonexistent unit (`ZBRD`), zero attack cooldowns and missile speeds -- about 40 objects.
+  `content/check_ability_levels.py` (run by `check_json.py`) checks every ability against WC3's stock data.
+
+Factions -- every slot has its fallback now (most are conquered, not defeated: they serve whoever holds their seat)
+- **Dragonmaw Clan** (24p import): Twilight's fallback at Dragonmaw Port -- Grim Batol lost and Cho'gall dead.
+- **Zandalari Empire** (24p trolls, King Rastakhan, Zul, The Dark Prophet): the Orcish Horde's fallback at Zuldazar;
+  quests for the Amani, Drakkari, Sandfury and Zul'Gurub, then "The Empire Reborn".
+- **Knights of the Ebon Blade**: the Scourge's, a hero-only faction (Thassarian, Koltira, Nazgrim, Thoras Trollbane)
+  around Acherus, which flies once all four reach level 10 ("The Ebon Hold Rises").
+- **Draenei**: the Legion's, conquerable at the Exodar's bridge; the Exodar is a ship that flies to 16 landing spots
+  ("Set Course"); "The Survivors of Shattrath" -> Maraad.
+- **Naga of Nazjatar** (24p import, Lady Naz'jar, Queen Azshara, Atoph): the Sentinels'.
+- **Defias Brotherhood**: Stormwind's, in the Deadmines; Pillage on every unit, Ratsbon and Clessington, "The
+  Stonemasons' Due" -> Edwin VanCleef; the Deadmines Arena (a pit champion who grows with every death).
+- **Centaur Khans**: the Tauren's; five khans and camps, levy every turn, Gale Winds on the Shaman, the Blood Feast.
+- **Harpies of Stonetalon**: the Black Empire's; the caged Broodmother is the seat, scavengers feed her and she lays
+  eggs (capped at 60 food).
+- **Dark Iron of Shadowforge**: Ironforge's, the 24p's Dark Iron troops, the Throne Room as seat, Gatebreaker,
+  Mercenary Charter, the Shadowforge Black Market.
+- **Furbolgs**: the Druids', in Timbermaw Hold with Nafien, Xavius and the Claw of Ursoc.
+- **Ethereals**: the Fel Horde's, at Aeris Landing near Oshu'gun, with crystal caravans to Halaa and Shattrath.
+- **Gilneas** is Lordaeron's (conquerable at Gilneas City), **Skywall** Ahn'Qiraj's, **Sunfury** conquerable at
+  Netherstorm, **Kezan** joins its conqueror when its CP falls. No second fallbacks.
+- **Twilight's Hammer is a start faction on P20** (the Twilight Citadel in the Southern Highlands, Grim Batol by its CP,
+  "The Old Pact" with the Dragonmaw).
+- Helpers: `Core/Conquest` (seats), `Core/LastConqueror`, `Core/Effects/TurnLevy`, `HeroRevival`, `CaptureSeat`.
+
+Void dungeons (`Timelines/VOID_DUNGEONS.md`)
+- The 24p Undercity, Nazjatar, Shadowforge (Blackrock Depths + Molten Core) and the Deadmines are copied into the map's
+  void (`terrain/copy_area.py`), each a WL instance with its own CPs; their gates stay shut until their fallback
+  arrives. Timbermaw Hold and the Exodar's interior live there too. Creep camps guard the CPs a fallback does not get.
+
+Events and quests
+- Theramore conquerable (Jaina becomes a dreadlord under an evil holder), Kalecgos from "The Nexus", Benediction from
+  Majordomo, mini-bosses with artifacts, the Kalimdor <-> Northrend crossing (70 % of Kalimdor's CPs), the plague goes
+  south (Amnennar, plague boars, zombie plague), "Alexstrasza's Chains", elite choices on the Hourglass (one of two
+  elite units per faction from turn 10), Garithos' campaign, Great Alliance taxation, Amnennar's ascension, Deepholm
+  and the Maw of Madness, Kezan trade and slave camps reworked, food caps for every spawner camp.
+- Rules: the zero-CP defeat rule is gone (`Rules/EliminationRule`, WL's `PlayerElimination.cs` hook); conquest
+  without "undefeatable" flags.
+
+Tools, startup, docs
+- `import_24p.py` (sets DRAGONMAW, ZANDALAR, NAZJATAR, TWILIGHT, Dark Iron; repairs the 24p's broken id lists),
+  `minor_factions.py`, `ebon_blade.py`, `dark_iron.py`, `content_088.py`, `void_dungeons.py`, `dungeon_content.py`,
+  `copy_area.py`, `exodar_move.py`; `check_json.py` fails on unknown ids in ability / training / build lists.
+- Multiplayer dropped to the score screen at the start in one development build; fixed, cause not isolated (lesson in
+  `AI_AGENTS_CONTEXT.md`). Map startup: CSharp.lua delegate collisions fixed (`startup_check.lua`).
+- `-testkit council`; logs in `CustomMapData\ShatteredLegacies\`; the docs brought to 0.80.0.
+- Model files (Git LFS): `git lfs pull` after checking out.
+
+## 0.79.0 — HQ teleport, Kezan oil for bots, Twilight's port, Sylvanas' second ultimate
+
+Bot changes: `../Ai/CHANGELOG.md` 0.79.0 (the emergency HQ teleport). Includes 0.78.0 (not applied separately).
+- **Kezan oil for bots** (maintainer: "tech it at the speed of the caster research, free for bots";
+  `KezanEnterpriseBot`): a bot Enterprise gets two oil steps on arrival, one more every 2 minutes and one per CP it
+  captures -- Oil Rig, Oil Tanker, Oil Rig, Oil Tanker, Oil Refining 1, ... up to 8 rigs, 10 tankers and Oil
+  Refining 2. Rigs and tankers are trained for free (one of each under way at a time), Oil Refining is granted; a
+  free rig that finds no oil field refunds nothing.
+- **Twilight keeps Dragonmaw Port** (maintainer): on arrival the CP is theirs whoever holds it (`StartCps.Force`;
+  before, only a neutral one was handed over). Wetlands as before (only if neutral).
+- **Sylvanas: two ultimates** (maintainer): the Dark Ranger and the Queen of the Forsaken lose the Attribute Bonus
+  and get "Dark Lady's Command" (`AZs6`, one level, from level 6): up to 6 non-summoned enemy units (no heroes, no
+  mechanical units) in the target area fight for her for 30 seconds, then die -- C'Thun's Inspire Madness and WL's
+  own spell code. The Banshee (phase 1, until level 6) keeps hers. `forsaken_heroes.py`.
+
+## 0.78.0 — Ahn'Qiraj holds its gate; gates open for bots; slot names
+
+Bot changes: `../Ai/CHANGELOG.md` 0.78.0.
+- **"Rebuilding of Ahn'Qiraj" removed** (maintainer): the Gates of Ahn'Qiraj belong to Ahn'Qiraj from the start
+  (closed, not invulnerable any more; a bot opens them).
+- **Bots open their gates** (the 0.77.0 orders were wrong, `../Ai/CHANGELOG.md`).
+- **The slot's name follows the faction**: after Quel'thalas' split, a bot's Forsaken units still said "Quel'thalas"
+  on hover (the scoreboard was right) -- `SplitFaction` now renames the slot like `SwapFaction` does (human players
+  keep their own name). The same for Lordaeron -> Scarlet Crusade on a bot slot (WL code, `[SL]` line).
+
 ## 0.77.0 — WL 5.0.4: the UI / localisation fixes and an alignment audit; gates stay
 
 Bot changes: `../Ai/CHANGELOG.md` 0.77.0 (gates).

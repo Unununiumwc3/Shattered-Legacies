@@ -178,6 +178,14 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
     // CoreSystem stubs it to "" (Warcraft 3's Lua build has no debug library).
     coreSystemFiles.Add("./Lua/Traceback.lua");
 
+    // [SL] Freeze hunt: the re-entry guard has to run before any other code of war3map.lua, so it wraps the natives
+    // before anything copies them. It logs how deeply engine callbacks nest (WLAI_reentry.txt) and cuts runaway
+    // chains. SL_REENTRY_GUARD=0 builds without it. See tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md.
+    if (Environment.GetEnvironmentVariable("SL_REENTRY_GUARD") != "0")
+    {
+      coreSystemFiles.Insert(0, "./Lua/ReentryGuard.lua");
+    }
+
     const string blizzardJ = "../../../../../build/blizzard.j";
     const string commonJ = "../../../../../build/common.j";
     var mapScriptBuilder = new MapScriptBuilder();

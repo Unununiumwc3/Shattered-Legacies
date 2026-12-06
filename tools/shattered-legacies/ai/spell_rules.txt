@@ -25,6 +25,7 @@
 # id   kind     who    min  radius  flags  note
 A00F   skip     -      -    -       -      Rend Soul (Kel'Thuzad): DeathPact class -- kills an allied unit
 AZo1   skip     -      -    -       -      Teleport (Sea Witch; WL 5 A00Y, fork id since 0.73.0): travel, order "stop", no code
+AZv0   skip     -      -    -       -      Set Course (the Exodar, 0.87.0): flies the ship -- humans only (maintainer)
 A01D   point    ally   3    -       -      Lunar Sanctuary (Tyrande): heals allies, slows enemies in the area (0.72.0: code ported)
 A01F   point    enemy  -    -       -      Solar Judgement (Arthas / Crown Prince): bolts on enemies in the area
 A01N   point    enemy  -    -       -      Mass Ensnare (Skywall Ballista Carrier): MassAnySpell, enemies
@@ -92,6 +93,11 @@ ZB06   point    enemy  -    -       -      Mass Death Coil (Arthas / Teron): dea
 ZBCM   unit     enemy  -    -       mana   Chain Mana Burn (Rommath)
 ZBIB   skip     -      -    -       -      Ice Block (Lich): freezes EVERY unit in the area, friend and foe
 ZBIM   point    enemy  -    -       -      Inspire Madness (C'Thun): enemies in the area
+AZs6   point    enemy  4    -       -      Dark Lady's Command (Sylvanas, 0.79.0): Inspire Madness, enemies in the area
+AZl6   instant  ally   3    600     -      Gale Winds (Centaur Shaman): +30% movement speed for 10s
+AZu0   point    ally   3    -       -      Ancestral Totem (Nafien, 0.91.0): a healing / armour / speed ward among allies (NafienSpells)
+AZu1   point    enemy  -    -       -      Bear's Charge (Nafien, 0.91.0): charge into enemies, damage + stun on impact (NafienSpells)
+AZe3   skip     -      -    -       -      Land / Take Flight (Acherus, 0.91.0): the Ebon Hold's own landing logic (AcherusFlight)
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

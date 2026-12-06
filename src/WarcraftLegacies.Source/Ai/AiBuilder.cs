@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.ControlPoints;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Shared;
@@ -34,6 +35,7 @@ namespace WarcraftLegacies.Source.Ai
   {
     internal float AnchorX;
     internal float AnchorY;
+    internal bool AnchorFailed;
     internal int Component;
     internal int HalfWidth;
     internal bool Shore;
@@ -62,8 +64,9 @@ namespace WarcraftLegacies.Source.Ai
     internal float BadY;
     internal float BadUntil;
     internal readonly List<AiBuildProject> Projects = new();
-    internal readonly Dictionary<unit, AiBuildCandidates> Anchors = new();
+    internal readonly Dictionary<int, AiBuildCandidates> Anchors = new(); // walking component -> cached anchor per visit
     internal readonly List<AiBuildCandidates> Sites = new();
+    internal float SitesAt = -1000f;
     internal int SearchPhase;
     internal int OrdersThisVisit;
     internal int ProbesThisVisit;
@@ -132,11 +135,19 @@ namespace WarcraftLegacies.Source.Ai
       }
       TriggerAddAction(acquired, () =>
       {
-        var owner = GetOwningPlayer(GetTriggerUnit());
+        var u = GetTriggerUnit();
+        var owner = GetOwningPlayer(u);
         var id = GetPlayerId(owner);
-        if (id < States.Length && IsUnitType(GetTriggerUnit(), UNIT_TYPE_STRUCTURE) && States[id] != null)
+        // Ignore Control Point captures (which happen constantly) -- only re-anchor home when a Town Hall is acquired.
+        if (id >= 0 && id < States.Length && States[id] != null
+            && IsUnitType(u, UNIT_TYPE_STRUCTURE)
+            && !ControlPointManager.Instance.UnitIsControlPoint(u))
         {
-          States[id].HomeSet = false;
+          if (IsUnitType(u, UNIT_TYPE_TOWNHALL))
+          {
+            States[id].HomeSet = false;
+          }
+
           Request(owner);
         }
       });
@@ -308,9 +319,13 @@ namespace WarcraftLegacies.Source.Ai
         b.CreatedAt = SimpleBot.Clock;
         s.Forward.Add(b);
       }
-      SimpleBot.LogPin("builder: " + s.Faction + " completed " + GetObjectName(pr.Type));
+      SimpleBot.Log("builder: " + s.Faction + " completed " + GetObjectName(pr.Type)); // 0.91.0: event log, not pinned (filled PINNED by 4 min)
       s.Projects.Remove(pr);
-      s.NextPlan = 0f;
+      var soon = SimpleBot.Clock + 4f;
+      if (s.NextPlan > soon)
+      {
+        s.NextPlan = soon;
+      }
     }
 
     private static void OnConstructionCancel()
@@ -334,7 +349,13 @@ namespace WarcraftLegacies.Source.Ai
       var id = GetPlayerId(p);
       if (id >= 0 && id < States.Length && States[id] != null && SimpleBot.IsBot(p))
       {
-        States[id].NextPlan = 0f;
+        // Respect a 6s throttle instead of resetting NextPlan = 0 on every event burst.
+        var earliest = SimpleBot.Clock + 6f;
+        if (States[id].NextPlan > earliest)
+        {
+          States[id].NextPlan = earliest;
+        }
+
         if (!Ready.Contains(p))
         {
           Ready.Add(p);
@@ -440,6 +461,8 @@ namespace WarcraftLegacies.Source.Ai
         s.Forward.Clear();
         s.UnbuildableUntil.Clear();
         s.HomeSet = false;
+        s.Sites.Clear();
+        s.SitesAt = -1000f;
         s.Established = false;
         s.HallType = 0;
         s.BadUntil = 0f;
@@ -458,7 +481,11 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
       s.NextPlan = SimpleBot.Clock + PlanInterval;
-      s.Sites.Clear();
+      if (!s.HomeSet || SimpleBot.Clock - s.SitesAt >= 30f)
+      {
+        s.Sites.Clear();
+        s.SitesAt = SimpleBot.Clock;
+      }
       s.Anchors.Clear();
       s.ProbesThisVisit = 0;
       s.OrdersThisVisit = 0;
@@ -521,7 +548,11 @@ namespace WarcraftLegacies.Source.Ai
       Request(p);
       SimpleBot.Log("builder: " + s.Faction + " retry " + GetObjectName(pr.Type) + " (" + why + ")");
       s.Projects.Remove(pr);
-      s.NextPlan = 0f;
+      var retryAt = SimpleBot.Clock + 6f;
+      if (s.NextPlan > retryAt)
+      {
+        s.NextPlan = retryAt;
+      }
     }
 
     private static void Explain(player p, AiBuildState s, string reason)
@@ -544,7 +575,7 @@ namespace WarcraftLegacies.Source.Ai
     private static void Evaluate(player p, Faction fac, AiBuildState s)
     {
       var builderTypes = new List<int>();
-      SimpleBot.AddCategory(fac, UnitCategory.Builder, builderTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Builder, builderTypes);
       // Scourge also categorizes lumber ghouls as builders; they cannot construct.
       for (var i = builderTypes.Count - 1; i >= 0; i--)
       {
@@ -559,10 +590,10 @@ namespace WarcraftLegacies.Source.Ai
       var halls = new List<unit>();
       var hallTypes = new List<int>();
       // Faction categories are the fallback if the starting HQ was already destroyed.
-      SimpleBot.AddCategory(fac, UnitCategory.TownHall, hallTypes);
-      SimpleBot.AddCategory(fac, UnitCategory.Keep, hallTypes);
-      SimpleBot.AddCategory(fac, UnitCategory.Castle, hallTypes);
-      if (s.HallType != 0 && !SimpleBot.ListHas(hallTypes, s.HallType))
+      AiProduction.AddCategory(fac, UnitCategory.TownHall, hallTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Keep, hallTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Castle, hallTypes);
+      if (s.HallType != 0 && !AiProduction.ListHas(hallTypes, s.HallType))
       {
         hallTypes.Add(s.HallType);
       }
@@ -575,7 +606,7 @@ namespace WarcraftLegacies.Source.Ai
       if (halls.Count > 0)
       {
         s.HallType = GetUnitTypeId(halls[0]);
-        if (!SimpleBot.ListHas(hallTypes, s.HallType))
+        if (!AiProduction.ListHas(hallTypes, s.HallType))
         {
           hallTypes.Add(s.HallType);
         }
@@ -690,11 +721,32 @@ namespace WarcraftLegacies.Source.Ai
         Explain(p, s, "no town hall; " + s.LastBuildFailure);
         // Other producers may still be recoverable if this faction cannot reconstruct a hall.
       }
+      // Prioritize free farms up to the faction cap (6 standard, 3 for Sunfury/Kael), counting under construction.
+      var farmTypes = new List<int>();
+      var towerTypes = new List<int>();
+      AiProduction.AddCategory(fac, UnitCategory.Farm, farmTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Tower, towerTypes);
+      for (var fi = 0; fi < farmTypes.Count; fi++)
+      {
+        var ftype = farmTypes[fi];
+        if (AiProduction.ListHas(towerTypes, ftype))
+        {
+          continue;
+        }
+
+        var flimit = p.GetPlayerData().GetObjectLimit(ftype);
+        var fcap = flimit > 0 && flimit < 6 ? flimit : 6;
+        if (GetPlayerTechCount(p, ftype, true) < fcap && Build(p, s, workers, hallTypes, ftype, false, false, 0f, 0f))
+        {
+          return;
+        }
+      }
+
       // Restore minimum troop production at the HQ before trying to expand. Includes altars after military sites.
       var all = ProductionTypes(fac);
       var types = AiBuildPlan.WorkerBuildings(p, workers, all, fac);
       var shipyards = new List<int>();
-      SimpleBot.AddCategory(fac, UnitCategory.Shipyard, shipyards);
+      AiProduction.AddCategory(fac, UnitCategory.Shipyard, shipyards);
       var productionHalls = 0;
       for (var h = 0; h < halls.Count; h++)
       {
@@ -711,14 +763,18 @@ namespace WarcraftLegacies.Source.Ai
         for (var i = 0; i < types.Count; i++)
         {
           var type = types[i];
-          var hall = SimpleBot.ListHas(hallTypes, type);
+          if (shipyards.Contains(type) || AiProduction.IsShipyardType(type))
+          {
+            continue; // bots never construct shipyards
+          }
+          var hall = AiProduction.ListHas(hallTypes, type);
           var count = hall && AiBuildData.Products.ContainsKey(type) ? productionHalls : GetPlayerTechCount(p, type, true);
           if (count >= wanted || (wanted == 2 && !AiBuildData.Products.ContainsKey(type))
               || p.GetPlayerData().GetObjectLimit(type) < wanted)
           {
             continue;
           }
-          s.Shore = shipyards.Contains(type);
+          s.Shore = false;
           if (Build(p, s, workers, hallTypes, type, false, false, 0f, 0f))
           {
             return;
@@ -838,11 +894,11 @@ namespace WarcraftLegacies.Source.Ai
           structures.Add(u);
         }
         if (!IsUnitType(u, UNIT_TYPE_STRUCTURE) && AiBuildData.Menus.ContainsKey(GetUnitTypeId(u)) &&
-            (SimpleBot.ListHas(builderTypes, GetUnitTypeId(u)) || IsUnitType(u, UNIT_TYPE_PEON)))
+            (AiProduction.ListHas(builderTypes, GetUnitTypeId(u)) || IsUnitType(u, UNIT_TYPE_PEON)))
         {
           workers.Add(u);
         }
-        else if (IsUnitType(u, UNIT_TYPE_TOWNHALL) || SimpleBot.ListHas(hallTypes, GetUnitTypeId(u)))
+        else if (IsUnitType(u, UNIT_TYPE_TOWNHALL) || AiProduction.ListHas(hallTypes, GetUnitTypeId(u)))
         {
           halls.Add(u);
         }
@@ -902,10 +958,10 @@ namespace WarcraftLegacies.Source.Ai
       for (var c = 0; c < ProducerCats.Length; c++)
       {
         var cat = new List<int>();
-        SimpleBot.AddCategory(f, ProducerCats[c], cat);
+        AiProduction.AddCategory(f, ProducerCats[c], cat);
         for (var i = 0; i < cat.Count; i++)
         {
-          if (AiData.Trains.ContainsKey(cat[i]) && !SimpleBot.ListHas(types, cat[i]))
+          if (AiData.Trains.ContainsKey(cat[i]) && !AiProduction.ListHas(types, cat[i]))
           {
             types.Add(cat[i]);
           }
@@ -951,7 +1007,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < s.Projects.Count; i++)
       {
         if (s.Projects[i].Type == type
-            || (SimpleBot.ListHas(hallTypes, type) && SimpleBot.ListHas(hallTypes, s.Projects[i].Type)))
+            || (AiProduction.ListHas(hallTypes, type) && AiProduction.ListHas(hallTypes, s.Projects[i].Type)))
         {
           s.LastBuildFailure = GetObjectName(type) + " already ordered";
           return false;
@@ -970,32 +1026,38 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
         sawWorker = true;
+        var comp = AiRouteLive.CompAt(GetUnitX(worker), GetUnitY(worker));
         float ax = fixedX, ay = fixedY;
         if (fixedAnchor)
         {
-          if (AiRoutes.CompAt(GetUnitX(worker), GetUnitY(worker)) != AiRoutes.CompAt(ax, ay))
+          if (comp != AiRouteLive.CompAt(ax, ay))
           {
             continue;
           }
         }
         else
         {
-          AiBuildCandidates anchor = null;
-          if (s.Anchors.ContainsKey(worker))
+          AiBuildCandidates anchor;
+          if (s.Anchors.ContainsKey(comp))
           {
-            anchor = s.Anchors[worker];
+            anchor = s.Anchors[comp];
           }
           else
           {
+            anchor = new AiBuildCandidates();
             if (AiBuildSites.HomeAnchor(p, s.Established, hallTypes, s.HomeX, s.HomeY, worker, out ax, out ay))
             {
-              anchor = new AiBuildCandidates();
               anchor.AnchorX = ax;
               anchor.AnchorY = ay;
             }
-            s.Anchors[worker] = anchor;
+            else
+            {
+              // Store a non-null sentinel because CSharp.lua drops dictionary keys assigned null.
+              anchor.AnchorFailed = true;
+            }
+            s.Anchors[comp] = anchor;
           }
-          if (anchor == null)
+          if (anchor.AnchorFailed)
           {
             continue;
           }
@@ -1004,7 +1066,6 @@ namespace WarcraftLegacies.Source.Ai
         }
         sawAnchor = true;
         // Retry distinct sites immediately for a rejected worker order; do not require a second worker.
-        var comp = AiRoutes.CompAt(GetUnitX(worker), GetUnitY(worker));
         var halfWidth = AiBuildSites.HalfWidth(type);
         AiBuildCandidates sites = null;
         for (var k = 0; k < s.Sites.Count; k++)
@@ -1032,6 +1093,13 @@ namespace WarcraftLegacies.Source.Ai
         {
           var x = sites.X[attempt];
           var y = sites.Y[attempt];
+          if (!AiBuildSites.StructureClear(x, y, halfWidth))
+          {
+            sites.X.RemoveAt(attempt);
+            sites.Y.RemoveAt(attempt);
+            attempt--;
+            continue;
+          }
           sawSite = true;
           // The grant covers the order and any outstanding cost at the site.
           var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD);

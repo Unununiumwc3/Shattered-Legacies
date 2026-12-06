@@ -16,6 +16,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
   //      Tempest Reach) included -- waits hidden, paused and invulnerable (Neutral Passive), as it did for Dalaran's
   //      Greymane Wall. Bots never go there: hidden / neutral CPs are no targets, and the route gate "greymane"
   //      (Silverpine <-> Gilneas City, AiGates) opens only once a player holds Gilneas City.
+  //   0.85.0 (maintainer): the trigger is LORDAERON's Capital Palace lost (Stormwind gets the Defias): "the last
+  //   humans of the north seek shelter behind the Greymane Wall".
   //   2. Stormwind Keep lost -> swap faction (GilneasFaction in fallback mode), heroes and the rest of Stormwind are
   //      left behind (Neutral Hostile), the Gilneas region and its CPs are taken over, Liberation of Gilneas is
   //      researched (Genn Greymane and the worgen), Genn leads them, the team becomes the NORTH ALLIANCE.
@@ -44,6 +46,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       return t == UNIT_H02K_GREYMANE_S_GATE_GATE_CLOSED || t == UNIT_H02M_GREYMANE_S_GATE_GATE_OPEN;
     }
 
+    internal const string MercyText =
+      "|cffffcc00Greymane's walls have fallen.|r Gilneas begs for mercy and bends the knee to its conqueror.";
+
     internal static void Run(player p, TurningPointDef def)
     {
       var keep = new List<unit>();
@@ -58,15 +63,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
       var taken = StartArea.Take(p, _units, gilneas);
-      var cps = StartCps.Give(p, UNIT_N046_GILNEAS_CITY, UNIT_N08X_KEEL_HARBOR, UNIT_N031_DUSKHAVEN, UNIT_N06V_BLACKWALD,
-        UNIT_N084_TEMPEST_REACH);
+      var cps = (StartCps.Force(p, UNIT_N046_GILNEAS_CITY) ? 1 : 0)
+                + StartCps.Give(p, UNIT_N08X_KEEL_HARBOR, UNIT_N031_DUSKHAVEN, UNIT_N06V_BLACKWALD,
+                  UNIT_N084_TEMPEST_REACH);
       SetPlayerTechResearched(p, UPGRADE_R02R_QUEST_COMPLETED_LIBERATION_OF_GILNEAS, 1);
       var castle = AllLegends.Gilneas.GilneasCastle.Unit;
       var at = castle != null ? castle.GetPosition() : Regions.Gilneas.Center;
       AllLegends.Gilneas.Genn.ForceCreate(p, at, 270f);
       ChangeTeam.JoinOrAlone(p, TeamSetup.NorthAlliance);
+      // 0.87.0 (maintainer): CONQUERABLE -- in the North Alliance until someone takes Gilneas City; then Gilneas begs
+      // for mercy and serves that player's team (the mercy text, agreed 0.81).
+      Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
       p.RepositionCamera(at);
-      AiApi.LogPin("Stormwind fallback -> Gilneas: " + I2S(taken) + " units, " + I2S(cps) + " more CPs, team "
+      AiApi.LogPin(def.Faction + " fallback -> Gilneas: " + I2S(taken) + " units, " + I2S(cps) + " more CPs, team "
                    + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name : "-"));
     }
   }

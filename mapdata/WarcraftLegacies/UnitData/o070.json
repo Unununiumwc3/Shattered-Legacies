@@ -298,6 +298,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Cunning Hero, adept at quickly killing individual units and creating confusion among enemies. Can learn Mirror Image, Wind Walk, Critical Strike and Bladestorm. "
+    },
+    {
+      "Id": "ua1z",
+      "Value": 900
     }
   ]
 }

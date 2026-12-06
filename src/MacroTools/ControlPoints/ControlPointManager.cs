@@ -31,7 +31,7 @@ public sealed class ControlPointManager
           }
         }
       });
-    });
+    }, diagnosticName: "ControlPointManager:21");
   }
 
   /// <summary>
@@ -262,9 +262,7 @@ public sealed class ControlPointManager
   {
     GameTimeManager.RegisterOnTurnRepeating(1, () =>
     {
-      if (controlPoint.Owner == player.NeutralAggressive ||
-          controlPoint.Owner == player.NeutralPassive ||
-          controlPoint.Owner == player.NeutralVictim ||
+      if (controlPoint.Owner.Id >= GetBJMaxPlayers() ||
           controlPoint.ControlLevel >= ControlPointSettings.ControlLevelMaximum)
       {
         return;
@@ -274,7 +272,7 @@ public sealed class ControlPointManager
       effect effect = effect.Create(@"Abilities\Spells\Items\AIlm\AIlmTarget.mdl", controlPoint.Unit.X, controlPoint.Unit.Y);
       effect.Scale = 1.5f;
       EffectSystem.Add(effect);
-    });
+    }, diagnosticName: "control-point " + GetUnitName(controlPoint.Unit) + " unit=" + GetHandleId(controlPoint.Unit));
   }
 
   private void OnControlPointLevelChanged(ControlPoint controlPoint)

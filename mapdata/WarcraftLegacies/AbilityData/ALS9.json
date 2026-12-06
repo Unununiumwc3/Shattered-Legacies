@@ -71,7 +71,7 @@
       "Level": 1,
       "Id": "adur",
       "Type": 2,
-      "Value": 0
+      "Value": 150
     },
     {
       "Id": "aher",
@@ -333,13 +333,13 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts \u003CALS9,DataD1\u003E seconds (\u003CALS9,HeroDur1,.\u003E for heroes). |n\u003CALS9,DataA1\u003E second activation delay."
+      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts <ALS9,DataD1> seconds (<ALS9,HeroDur1,.> for heroes). |n<ALS9,DataA1> second activation delay."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts \u003CALS9,DataD2\u003E seconds (\u003CALS9,HeroDur1,.\u003E for heroes). |n\u003CALS9,DataA2\u003E second activation delay."
+      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts <ALS9,DataD2> seconds (<ALS9,HeroDur1,.> for heroes). |n<ALS9,DataA2> second activation delay."
     },
     {
       "Id": "anam",
@@ -360,7 +360,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other Ice Traps in its area of effect. |nThe trap lasts forever.|n|n|cffffcc00Level 1|r - Stuns for \u003CALS9,DataD1\u003E seconds (\u003CALS9,HeroDur1,.\u003E for heroes). \u003CALS9,DataA1\u003E seconds activation delay.|n|cffffcc00Level 2|r - Stuns for \u003CALS9,DataD2\u003E seconds (\u003CALS9,HeroDur2,.\u003E for heroes). \u003CALS9,DataA2\u003E seconds activation delay.|n|cffffcc00Level 3|r - Stuns for \u003CALS9,DataD3\u003E seconds (\u003CALS9,HeroDur3,.\u003E for heroes). \u003CALS9,DataA3\u003E seconds activation delay.|n|cffffcc00Level 4|r - Stuns for \u003CALS9,DataD4\u003E seconds (\u003CALS9,HeroDur4,.\u003E for heroes). \u003CALS9,DataA4\u003E seconds activation delay."
+      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other Ice Traps in its area of effect. |nThe trap lasts forever.|n|n|cffffcc00Level 1|r - Stuns for <ALS9,DataD1> seconds (<ALS9,HeroDur1,.> for heroes). <ALS9,DataA1> seconds activation delay.|n|cffffcc00Level 2|r - Stuns for <ALS9,DataD2> seconds (<ALS9,HeroDur2,.> for heroes). <ALS9,DataA2> seconds activation delay.|n|cffffcc00Level 3|r - Stuns for <ALS9,DataD3> seconds (<ALS9,HeroDur3,.> for heroes). <ALS9,DataA3> seconds activation delay.|n|cffffcc00Level 4|r - Stuns for <ALS9,DataD4> seconds (<ALS9,HeroDur4,.> for heroes). <ALS9,DataA4> seconds activation delay."
     },
     {
       "Id": "aret",
@@ -389,13 +389,13 @@
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts \u003CALS9,DataD3\u003E seconds (\u003CALS9,HeroDur1,.\u003E for heroes). |n\u003CALS9,DataA3\u003E second activation delay."
+      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts <ALS9,DataD3> seconds (<ALS9,HeroDur1,.> for heroes). |n<ALS9,DataA3> second activation delay."
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts \u003CALS9,DataD4\u003E seconds (\u003CALS9,HeroDur1,.\u003E for heroes). |n\u003CALS9,DataA4\u003E second activation delay."
+      "Value": "Summons an invisible and immovable ward that stuns enemy land units around it. The trap activates when an enemy land unit approaches and destroys all other stasis wards in its area of effect. |nThe trap lasts forever seconds. |nThe stun lasts <ALS9,DataD4> seconds (<ALS9,HeroDur1,.> for heroes). |n<ALS9,DataA4> second activation delay."
     },
     {
       "Id": "arar",
@@ -406,6 +406,24 @@
       "Id": "aart",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp"
+    },
+    {
+      "Level": 2,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 150
+    },
+    {
+      "Level": 3,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 150
+    },
+    {
+      "Level": 4,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 150
     }
   ]
 }

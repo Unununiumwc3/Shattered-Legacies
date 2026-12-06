@@ -1,4 +1,5 @@
 ﻿using System;
+using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Legends;
 using MacroTools.Localization;
@@ -65,12 +66,27 @@ public static class TheFrozenThrone
       return;
     }
 
-    RemoveAbilities();
-    if (_frozenThrone.Unit != null)
+    // [SL] Replace the 8x8 structure instead of calling BlzSetUnitSkin (WC3 Reforged deadlock/crash vector).
+    if (_frozenThrone.Unit != null && GetUnitTypeId(_frozenThrone.Unit) != 0)
     {
-      _frozenThrone.Unit.Name = Loc.Get("Frozen Throne (Empty)");
-      _frozenThrone.Unit.Skin = UNIT_ZBFT_FROZEN_THRONE_SCOURGE_EMPTY;
+      var old = _frozenThrone.Unit;
+      var owner = old.Owner;
+      var x = old.X;
+      var y = old.Y;
+      var facing = old.Facing;
+      var life = old.Life;
+      var invul = old.IsInvulnerable;
+      var replacement = unit.Create(owner, UNIT_ZBFT_FROZEN_THRONE_SCOURGE_EMPTY, x, y, facing);
+      old.TransferItems(replacement);
+      old.Dispose();
+      replacement.SetPosition(x, y);
+      replacement.Life = life;
+      replacement.IsInvulnerable = invul;
+      replacement.Name = Loc.Get("Frozen Throne (Empty)");
+      _frozenThrone.Unit = replacement;
     }
+
+    RemoveAbilities();
 
     State = FrozenThroneState.Empty;
     _frozenThrone.Capturable = false;

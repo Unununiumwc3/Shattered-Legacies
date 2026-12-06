@@ -242,7 +242,8 @@ public sealed class PlayerData
       }
 
       _dialoguePlaying = false;
-      @event.Trigger.Dispose();
+      // [SL] Defer self-trigger destruction after TriggerSleepAction.
+      UnitExtensions.SafeDestroyTrigger(@event.Trigger);
     });
     dialogueTrigger.Execute();
   }
@@ -379,9 +380,11 @@ public sealed class PlayerData
   /// </summary>
   internal void SignalAllianceChange()
   {
-    foreach (var controlPoint in ControlPoints)
+    // [SL] Snapshot ControlPoints so subscribers that transfer CPs during alliance updates cannot throw InvalidOperationException.
+    var snapshot = new List<ControlPoint>(ControlPoints);
+    for (var i = 0; i < snapshot.Count; i++)
     {
-      controlPoint.SignalOwnerAllianceChange();
+      snapshot[i].SignalOwnerAllianceChange();
     }
   }
 

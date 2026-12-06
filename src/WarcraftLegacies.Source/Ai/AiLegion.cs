@@ -27,13 +27,12 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      SimpleBot.EnsureNodeSets();
       var mine = legion.GetPlayerData().ControlPoints;
       var give = new List<unit>();
       for (var i = 0; i < mine.Count; i++)
       {
         var cu = mine[i].Unit;
-        if (cu != null && SimpleBot._combinedNodes.Contains(GetUnitTypeId(cu)) && !AiGraph.ArgusNodes.Contains(GetUnitTypeId(cu)))
+        if (cu != null && AiGraph.NorthernNodes.Contains(GetUnitTypeId(cu)) && !AiGraph.ArgusNodes.Contains(GetUnitTypeId(cu)))
         {
           give.Add(cu); // collect first: transferring changes the list being read (v34: Argus stays Legion)
         }
@@ -151,24 +150,6 @@ namespace WarcraftLegacies.Source.Ai
           FireEvent(ev);
         }
       }
-    }
-
-    // 0.39: remove every preplaced unit of a type (e.g. the dead Emerald Portals) -- whole map, once
-    private static void RemovePreplacedOfType(int typeId)
-    {
-      var g = CreateGroup();
-      GroupEnumUnitsInRect(g, GetWorldBounds(), null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, u);
-        if (GetUnitTypeId(u) == typeId)
-        {
-          RemoveUnit(u);
-        }
-      }
-
-      DestroyGroup(g);
     }
 
     // 0.39: the Scourge's plague lands and a bot Legion's army is stuck on Argus / in Northrend -> its whole army
@@ -312,12 +293,10 @@ namespace WarcraftLegacies.Source.Ai
         SimpleBot.LogPin("Legion summon handling ERROR: " + e.Message);
       }
 
-      // the graph switches must happen even if a step above failed
-      SimpleBot._factionEdgeSet["Legion"] = "Kalimdor";
+      // the gate flags must switch even if a step above failed
       SimpleBot._gateOpen["legion"] = true;
       SimpleBot._gateOpen["prelegion"] = false;
-      SimpleBot._graphMerged = true;
-      SimpleBot.LogPin("LEGION SUMMONED: Legion home -> Kalimdor, Argus hub open, Northrend link closed, graphs MERGED");
+      SimpleBot.LogPin("LEGION SUMMONED: Argus hub open, Northrend link closed");
     }
 
     private static void OnLegionSummonedSteps()
@@ -325,8 +304,8 @@ namespace WarcraftLegacies.Source.Ai
       // 1) 0.49: WL's own portal pair as WL makes it -- the exterior Demon Portal (n037) stands where the ritual's
       //    caster stood, the interior one (n03C, Antoran) points at it. The bot only checks and logs it (both active).
       //    Before: summons without a caster left it at (0,0); the bot moved it beside Quel'Danas (FixDemonPortal).
-      SimpleBot.Safe("summon: demon portal", CheckDemonPortal);
-      SimpleBot.Safe("summon: portals", SwitchPortalsToLegionPhase);
+      AiDiag.Safe("summon: demon portal", CheckDemonPortal);
+      AiDiag.Safe("summon: portals", SwitchPortalsToLegionPhase);
 
       var legion = SimpleBot.PlayerOfFaction("Legion");
 
@@ -340,7 +319,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       // v32: the north stays with the Scourge -- the Legion stops defending a continent it has left.
-      SimpleBot.Safe("summon: north handover", () => LegionNorthHandover(legion));
+      AiDiag.Safe("summon: north handover", () => LegionNorthHandover(legion));
 
       // 2) 0.49: no teleport of the Legion's host to Felwood any more -- it walks through WL's Demon Portal (or the
       //    Tomb of Sargeras portal, AiPortals).
@@ -460,12 +439,6 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       CreatePortals("legion");
-    }
-
-    // 0.37: create a later portal phase (e.g. "oldgods") -- AiGates.OpenOldGodsRift
-    internal static void OpenPortalPhase(string phase)
-    {
-      CreatePortals(phase);
     }
 
     private static void CreatePortals(string phase)

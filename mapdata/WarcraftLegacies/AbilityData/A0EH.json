@@ -126,13 +126,13 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Increases the unit\u0027s attack rate by \u003CA0EH,DataA1,%\u003E% and movement speed by \u003CA0EH,DataB1,%\u003E% for \u003CA0EH,Dur1\u003E seconds."
+      "Value": "Increases the unit's attack rate by <A0EH,DataA1,%>% and movement speed by <A0EH,DataB1,%>% for <A0EH,Dur1> seconds."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Increases the unit\u0027s attack rate by \u003CA0EH,DataA2,%\u003E% and movement speed by \u003CA0EH,DataB2,%\u003E% for \u003CA0EH,Dur2\u003E seconds."
+      "Value": "Increases the unit's attack rate by <A0EH,DataA2,%>% and movement speed by <A0EH,DataB2,%>% for <A0EH,Dur2> seconds."
     },
     {
       "Id": "aubx",
@@ -156,6 +156,12 @@
       "Id": "auar",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\ATCOrcFrenzy.blp"
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800
     }
   ]
 }

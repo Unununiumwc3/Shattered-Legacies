@@ -33,6 +33,8 @@ namespace WarcraftLegacies.Source.Ai
     internal List<unit> Passengers = new();
     internal List<float> DestX = new();
     internal List<float> DestY = new();
+    internal bool Landing;
+    internal int LandIndex;
   }
 
   internal static class AiFerries
@@ -47,6 +49,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float Slot = 0.25f;        // scheduler slot
     private const float WalkSpeed = 300f;    // to express sailing time as walking distance (edge cost)
     private const float MaxVoyage = 150f;    // safety: land after this long at sea, whatever happened
+    private const int LandPerSlot = 6;       // disembark in small batches so 20+ passenger landings never hitch a frame
     private const string BoatType = "hbot";  // WC3's transport ship (model only)
     private const string FxBoard = "Objects\\Spawnmodels\\Naga\\NagaDeath\\NagaDeath.mdl";
 
@@ -57,7 +60,18 @@ namespace WarcraftLegacies.Source.Ai
     private static HashSet<unit> _transit = new();
     private static HashSet<unit> _boats = new();
     private static List<AiVoyage> _voyages = new();
+    private static HashSet<int> _announced = new(); // 0.87.0: late ferries announced once
+    private static HashSet<string> _eventOpen = new(); // event-gated ferries (FromTurn < 0)
+    private static HashSet<int> _pierCpTypes = new(); // CP unit types guarding ferry piers
     private static bool _ready;
+
+    internal static void OpenEventFerry(string nameA)
+    {
+      if (!string.IsNullOrEmpty(nameA))
+      {
+        _eventOpen.Add(nameA);
+      }
+    }
     internal static int Boarded;
     internal static int Landed;
     internal static int Voyages;
@@ -106,6 +120,8 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static bool IsPier(unit gate) => gate != null && _dirOf.ContainsKey(gate);
 
+    internal static bool IsPierCp(int unitType) => _pierCpTypes.Contains(unitType);
+
     private static float PierX(int pier)
     {
       var pl = AiGraph.Portals[_link[pier / 2]];
@@ -129,6 +145,27 @@ namespace WarcraftLegacies.Source.Ai
 
       for (var k = 0; k < _link.Count; k++)
       {
+        var pl = AiGraph.Portals[_link[k]];
+        var from = pl.FromTurn; // 0.87.0: a late ferry has no edges before its turn; < 0 = event-gated
+        if (from < 0 && !_eventOpen.Contains(pl.NameA))
+        {
+          continue;
+        }
+        if (from > 0 && MacroTools.GameTime.GameTimeManager.Turn < from)
+        {
+          continue;
+        }
+
+        if (from > 0 && _announced.Add(k))
+        {
+          for (var i = 0; i < 24; i++)
+          {
+            DisplayTimedTextToPlayer(Player(i), 0, 0, 20, "|cffffcc00Turn " + I2S(from) + ":|r a new sea route over "
+              + "the islands is open (" + pl.NameA + " / " + pl.NameB + ") -- armies now sail between the Eastern "
+              + "Kingdoms and Kalimdor.");
+          }
+        }
+
         var len = LaneLength(k);
         var extra = len * WalkSpeed / ShipSpeed + BoardWait * WalkSpeed * 0.5f;
         for (var side = 0; side < 2; side++)
@@ -140,9 +177,17 @@ namespace WarcraftLegacies.Source.Ai
           if (_pierNode[pier] < 0)
           {
             _pierNode[pier] = AiRoutes.NodeAt(PierX(pier), PierY(pier));
+            if (_pierNode[pier] >= 0)
+            {
+              var cpType = AiRouteData.NodeType[_pierNode[pier]];
+              if (cpType != 0)
+              {
+                _pierCpTypes.Add(cpType);
+              }
+            }
           }
 
-          AiRoutes.AddPortalEdgeCost(_pier[pier], PierX(other), PierY(other), extra);
+          AiRouteLive.AddPortalEdgeCost(_pier[pier], PierX(other), PierY(other), extra);
         }
       }
     }
@@ -237,6 +282,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var now = SimpleBot.Clock;
+      var landBudget = LandPerSlot; // Global per-tick landing cap across all voyages so simultaneous landings never double-spike.
       for (var i = _voyages.Count - 1; i >= 0; i--)
       {
         var v = _voyages[i];
@@ -250,10 +296,18 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        if (Sail(v) || now - v.Started > MaxVoyage)
+        if (v.Landing || Sail(v) || now - v.Started > MaxVoyage)
         {
-          Land(v);
-          _voyages.RemoveAt(i);
+          v.Landing = true;
+          if (landBudget <= 0)
+          {
+            continue;
+          }
+
+          if (LandBatch(v, ref landBudget))
+          {
+            _voyages.RemoveAt(i);
+          }
         }
       }
     }
@@ -283,6 +337,13 @@ namespace WarcraftLegacies.Source.Ai
       v.Y = LaneY(v.Dir, 0);
       v.Point = 1;
       Voyages++;
+      if (Voyages == 1)
+      {
+        // 0.78.0: the maintainer saw no ferry in a game -- the first voyage is pinned (where, who, how many)
+        SimpleBot.LogPin("ferries: first voyage " + I2S(v.Dir) + " for " + SimpleBot.FacName(Player(v.Pid)) + ", "
+                         + I2S(v.Passengers.Count) + " aboard, from " + I2S(R2I(v.X)) + "," + I2S(R2I(v.Y)));
+      }
+
       var tx = LaneX(v.Dir, 1);
       var ty = LaneY(v.Dir, 1);
       v.Boat = CreateUnit(Player(v.Pid), FourCC(BoatType), v.X, v.Y, Atan2(ty - v.Y, tx - v.X) * 57.29578f);
@@ -392,7 +453,8 @@ namespace WarcraftLegacies.Source.Ai
       return false;
     }
 
-    private static void Land(AiVoyage v)
+    // Unload up to `landBudget` passengers in this 0.25s tick; returns true once the boat is empty.
+    private static bool LandBatch(AiVoyage v, ref int landBudget)
     {
       if (v.Boat != null)
       {
@@ -404,7 +466,15 @@ namespace WarcraftLegacies.Source.Ai
       var far = v.Dir % 2 == 0 ? v.Dir + 1 : v.Dir - 1; // the other pier of the link
       var lx = PierX(far);
       var ly = PierY(far);
-      for (var i = 0; i < v.Passengers.Count; i++)
+      var end = v.LandIndex + landBudget;
+      if (end > v.Passengers.Count)
+      {
+        end = v.Passengers.Count;
+      }
+
+      landBudget -= end - v.LandIndex;
+
+      for (var i = v.LandIndex; i < end; i++)
       {
         var u = v.Passengers[i];
         _transit.Remove(u);
@@ -426,12 +496,15 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         AiTrack.Ordered(u, v.DestX[i], v.DestY[i], AiTrack.KPortal);
-        if (!AiRoutes.Chain(GetOwningPlayer(u), u, v.DestX[i], v.DestY[i]))
+        if (!AiRouteChains.Chain(GetOwningPlayer(u), u, v.DestX[i], v.DestY[i]))
         {
           AiScheduler.CountOrder(u, v.DestX[i], v.DestY[i]);
           IssuePointOrder(u, "attack", v.DestX[i], v.DestY[i]);
         }
       }
+
+      v.LandIndex = end;
+      return v.LandIndex >= v.Passengers.Count;
     }
 
     // ---- command and dump ------------------------------------------------------------------------------------------

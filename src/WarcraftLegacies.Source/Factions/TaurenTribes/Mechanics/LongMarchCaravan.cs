@@ -778,8 +778,9 @@ public sealed class LongMarchCaravan
         .First();
       var distance = MathEx.GetDistanceBetweenPoints(nearestKodo.GetPosition(), ambusherUnit.GetPosition());
 
+      var hasProgress = _ambusherProgress.TryGetValue(ambusherUnit, out var progress);
       if (distance <= AmbusherEngagedRange
-          || !_ambusherProgress.TryGetValue(ambusherUnit, out var progress)
+          || !hasProgress
           || distance < progress.BestDistance - AmbusherProgressDistance)
       {
         _ambusherProgress[ambusherUnit] = (distance, 0);

@@ -32,10 +32,25 @@ public sealed class Gate : UnitTrait, IEffectOnUpgrade, IEffectOnDeath, IEffectO
   {
     var dyingGate = @event.Unit;
     var dyingGateFacing = dyingGate.Facing;
-    dyingGate.Dispose();
+    // [BOT] Save coordinates and owner before deferring Dispose() out of EVENT_PLAYER_UNIT_DEATH (prevents Reforged death-dispatch crash and 0,0 dead gate).
+    var x = dyingGate.X;
+    var y = dyingGate.Y;
+    var owner = @event.KillingUnit != null ? @event.KillingUnit.Owner : dyingGate.Owner;
     TurnBasedHitpointsManager.UnRegister(dyingGate);
-    var deadGate = unit.Create(@event.KillingUnit.Owner, _deadId, dyingGate.X, dyingGate.Y, dyingGateFacing);
-    deadGate.SetAnimation("death");
+    ShowUnit(dyingGate, false);
+    var t = CreateTimer();
+    TimerStart(t, 0f, false, () =>
+    {
+      PauseTimer(t);
+      DestroyTimer(t);
+      if (GetUnitTypeId(dyingGate) != 0)
+      {
+        dyingGate.Dispose();
+      }
+
+      var deadGate = unit.Create(owner, _deadId, x, y, dyingGateFacing);
+      deadGate.SetAnimation("death");
+    });
   }
 
   /// <inheritdoc/>

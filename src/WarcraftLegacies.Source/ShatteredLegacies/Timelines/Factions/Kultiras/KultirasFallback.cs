@@ -79,7 +79,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Kultiras
       var heir = LeaveBehind.ToHeir(p, KezanEnterpriseConfig.Heir, keep);
       var taken = StartArea.Take(p, _startUnits, enterprise, KezanEnterpriseObjects.MainEquivalents);
       Indestructible(p); // 0.62: WL's rescue had made the Trading Center and the Oil Supply vulnerable
-      StartCps.Give(p, UNIT_N04Z_KEZAN);
+      StartCps.Force(p, UNIT_N04Z_KEZAN);
 
       var placed = Spawn.Buildings(p, KezanEnterpriseConfig.StartX, KezanEnterpriseConfig.StartY,
         KezanEnterpriseConfig.StartBuildings);
@@ -99,6 +99,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Kultiras
       KezanEnterpriseOil.Start(p);
       KezanEnterpriseBombers.Start(p); // 0.61: Fuel Transports as suicide bombers
       KezanEnterpriseTrade.Start(p);
+      KezanEnterpriseBot.Start(p); // 0.79.0: a bot runs the oil (free, at the caster-research pace)
+      // 0.81.0 (maintainer): Kezan joins whoever conquers it -- not now (it stays in Kul Tiras' team), but when its CP
+      // falls to another team later (Core/Conquest.cs, seat Kezan)
+      Conquest.Register(p, UNIT_N04Z_KEZAN, null, true);
       KezanEnterpriseSlaveCamps.Start(p); // 0.60: the Refugee Slave Camps rise at the goblin towns
       p.RepositionCamera(start);
       AiApi.LogPin("Kul Tiras fallback -> Kezan Enterprise: old holdings to "

@@ -26,8 +26,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     internal bool Armed => _units != null;
 
-    // 0.39.4: one whole-map scan for the HQ units, once (at the Hourglass's creation, after the picks)
-    internal void Arm()
+    // 0.39.4: whole-map scan for HQ units (supports shared map-unit index to avoid 15x full scans + rect leaks at t=62s)
+    internal void Arm(Dictionary<int, List<unit>> byType = null)
     {
       _units = new List<unit>();
       if (_types.Length == 0)
@@ -35,23 +35,42 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         return;
       }
 
-      var g = CreateGroup();
-      GroupEnumUnitsInRect(g, GetWorldBounds(), null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
+      if (byType != null)
       {
-        GroupRemoveUnit(g, u);
-        var t = GetUnitTypeId(u);
         for (var i = 0; i < _types.Length; i++)
         {
-          if (_types[i] == t)
+          if (byType.TryGetValue(_types[i], out var found))
           {
-            _units.Add(u);
+            for (var k = 0; k < found.Count; k++)
+            {
+              _units.Add(found[k]);
+            }
           }
         }
       }
+      else
+      {
+        var g = CreateGroup();
+        var bounds = GetWorldBounds();
+        GroupEnumUnitsInRect(g, bounds, null);
+        RemoveRect(bounds);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          var t = GetUnitTypeId(u);
+          for (var i = 0; i < _types.Length; i++)
+          {
+            if (_types[i] == t)
+            {
+              _units.Add(u);
+            }
+          }
+        }
 
-      DestroyGroup(g);
+        DestroyGroup(g);
+      }
+
       // 0.73.0: hidden preplaced HQs too (GroupEnumUnitsInRect skips hidden units): Orgrimmar stays hidden until
       // the Orcish Horde builds it, so its fallback never armed and never fired when Orgrimmar fell
       for (var i = 0; i < _types.Length; i++)

@@ -3,7 +3,8 @@ using WCSharp.Buffs;
 
 namespace WarcraftLegacies.Source.Factions.Skywall.Spells.WarpedMalediction;
 
-public sealed class WarpedMaledictionBuff : Buff
+// [SL] Inherit PassiveBuff with finite duration so one-shot dummy cast does not leak in BuffSystem's 32 Hz list forever.
+public sealed class WarpedMaledictionBuff : PassiveBuff
 {
   private readonly int _dummyAbilityId;
   private readonly int _dummyAbilityOrderId;
@@ -13,29 +14,13 @@ public sealed class WarpedMaledictionBuff : Buff
     _dummyAbilityId = dummyAbilityId;
     _dummyAbilityOrderId = dummyAbilityOrderId;
     IsBeneficial = false;
+    Duration = 0.1f;
   }
 
   public override void OnApply()
   {
     DummyCasterManager.GetGlobalDummyCaster()
       .CastUnit(Caster, _dummyAbilityId, _dummyAbilityOrderId, 1, Target, DummyCastOriginType.Caster);
-  }
-
-  public override void OnDispose()
-  {
-  }
-
-  public override void Apply()
-  {
-    OnApply();
-  }
-
-  public override void Action()
-  {
-  }
-
-  public override void Dispose()
-  {
-    OnDispose();
+    Active = false;
   }
 }

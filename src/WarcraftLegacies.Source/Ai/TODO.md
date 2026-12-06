@@ -8,6 +8,44 @@ in `README.md` ("How the bots move", "Already tried").
 Everything that exists only in the fork that hosts the bot (its timelines, new factions, map content, win rule, game
 length, balance) is in the fork's own TODO -- in this repository `../ShatteredLegacies/TODO.md`.
 
+## Freeze (development builds 0.89.3 - 0.91.4, released as 0.80.0; first item)
+
+Files of a game: `Documents\Warcraft III\CustomMapData\ShatteredLegacies\`. How to read a freeze:
+`tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`; what it taught: `AI_AGENTS_CONTEXT.md` "Engine freezes".
+- Where it stands: the dev 0.91.1 - 0.91.3 games froze at 46-53 min with a dead main thread (native stack overflow).
+  The dead stack of the 0.91.3 game (`freeze_stackdump.py`, three runs) showed 3706 rounds of an engine tech check
+  (`DepCheckAlias`) on Wise Council (`A033`) of The Dark Prophet (`OZxj`). 0.80.0: bots never learn Wise Council
+  (`AiHeroSkills.NeverLearn`, also `A0OF`); every skill choice is a checkpoint (`op=learn`) under `-trace freeze`.
+- [you] **0.80.0 test**: (1) `-autopilot off`, `-testkit council` (The Dark Prophet + Lady Vashj, level 10): does the
+  spawn freeze? Learn Wise Council by hand on The Dark Prophet, level 1, then level 2; then on Lady Vashj. A freeze
+  here = human players are hit too: `A033` / `A0OF` need a non-item base (e.g. a unit ability + the effect in C#).
+  (2) A normal game with `-autodump` well past 53 min. A freeze anyway: do NOT close the game, run
+  `sudo python3 tools/shattered-legacies/ai/freeze_stackdump.py`, send `freeze_postmortem_*/report.txt` and the last
+  `op=learn` lines of `WLAI_checkpoint.txt`, then close the game.
+- [ai] Once the test is in: if players are hit, rebuild `A033` / `A0OF`; if not, find out why only this skill and hero
+  (other item-based hero skills -- Archmage's Council `TPWC`, Carnage `A03S` -- are learned without trouble).
+- [ ] War3Log side note (0.91.2 game): 50-100 `model creation failed - ` with an EMPTY path per minute in fights --
+  some effect is created with a blank model (traits with `Effect = ""` defaults, e.g. `WarglaivesOfAzzinoth`,
+  `MaelstromWeapon`, `RestoreHealthFromEachTargetDamaged`). Not the freeze; a wasted lookup each time.
+- [you] If it still freezes, halve the suspects, one game each:
+  1. `-botbreak` at 0:00 (0.91.0: pauses EVERY bot task -- the map runs with the fork's content and WL, without bot
+     logic; heartbeat "botbreak=1"). Freezes too = map / fork / WL, not the bot. No freeze = the bot.
+  2. Bot: `-recall off`, then `-spells off` (one switch per game). A freeze that goes away with a switch names the
+     subsystem.
+  3. Map: the heartbeat's "task" lines name the last fork task that ran (all 47 fork timers are scheduler tasks since
+     0.91.0); a game without the faction of that task.
+- [you] **Deathwing's freeze** is a separate problem (AZwf's 0-s interval, fixed in 0.90.2; `check_ability_levels.py`
+  finds no other case). If a freeze comes with a cast of Deathwing in the heartbeat's "cast" lines, say so.
+- [you] Gates (0.91.0 `AiBotGates`): a bot's gates stand open from the start and after a capture, also gates that
+  spawn later in the game; a human player's gates stay as they are and he can switch them. Heartbeat line
+  "gates (0.91.0)": "closed now (N of bots)" should stay at 0 of bots; "closed again" counts players' and bots' switches.
+- [you] Recall (0.91.0): at most 24 own + 24 allied units per call (heroes first), none left on a hill they cannot
+  leave (dump line "recall (0.91.0 ...": "put back on the landing level").
+- [ai] Multiplayer start drop of 0.90.1 (fixed by 0.90.2 + "fix 2", cause not isolated -- `../ShatteredLegacies/
+  AI_AGENTS_CONTEXT.md` pitfalls): a two-client test after every change to code that runs in the first minute.
+- Done in 0.91.0 (discussion 2026-11-30): the fork's periodic timers in the scheduler (`AiApi.Every`), one
+  diagnostics class (`AiDiag`), the old code of phase 2 deleted, `AiSystem.cs` / `AiRoutes.cs` / `AiDebug.cs` split.
+
 Working patch: **0.72.0** (WL 5.0.4 kits: spell rules, elite-choice researches; 0.71.1: Legion Argus exit, home-first by CPs, lighter spell checks; 0.71.0: autocast, quest creeps, home-first, Tauren vanguard). See [BUILDING_DESIGN.md](BUILDING_DESIGN.md) for the combined construction/hero playtest.
 
 ## 0.72.0 playtest
@@ -244,9 +282,10 @@ Method for the upstream PR: clone upstream WL, make a PR branch, copy `Ai/` in, 
 This code base is not the PR.
 - [ai] State in objects (`BotBrain` per player, one object for global state) instead of static `[24]` arrays -- if
   the 0.46 check passes. Removes most of the CSharp.lua limits (hard rules 1, 2, 7) and the class splitting.
-- [ai] Split `AiSystem.cs` (287 KB) by responsibility.
-- [ai] Delete the old frontier picker, edge sets, graph merge, goals, doctrine steps (once the route planner ran a
-  few games without falling back), wave runner, `OpenThandolIfDue`; `-route off` / `-orders idle|all` go with them.
+- [ai] ~~Split `AiSystem.cs` (287 KB) by responsibility.~~ 0.91.0 (SimpleBot 476 lines; AiCombat, AiProduction,
+  AiWaveTasks, AiQuestAutoComplete, AiGeography, AiState, AiSetup).
+- [ai] ~~Delete the old frontier picker, edge sets, graph merge, goals, doctrine steps, wave runner,
+  `OpenThandolIfDue`; `-route off` / `-orders idle|all`.~~ 0.91.0.
 - [ai] Everything fork-specific or a workaround moves out of `Ai/` behind `AiApi` (hand-placed coordinates, ids,
   missions that only exist because of fork content); every hand-coded id skips silently when missing (5.x has no Old
   Gods). 0.52: the map title and the faction-pick exclusions moved (`AiApi.SetMapTitle`, `ExcludeFromBotPicks`).

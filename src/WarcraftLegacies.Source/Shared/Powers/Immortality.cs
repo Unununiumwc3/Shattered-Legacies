@@ -23,6 +23,7 @@ public sealed class Immortality : Power
   private readonly List<WorldTreeProtection> _worldTreeProtections;
   private readonly Dictionary<Objective, WorldTreeProtection> _protectionsByObjective = new();
   private readonly HashSet<unit> _savedUnits = new();
+  private readonly List<unit> _staleScratch = new(); // [BOT] Prune removed unit handles lazily.
 
   public string Effect { get; init; } = "";
 
@@ -79,6 +80,23 @@ public sealed class Immortality : Power
         damagedUnit.IsUnitType(unittype.Mechanical) || !IsProtected(damagedUnit.GetPosition()))
     {
       return;
+    }
+
+    if (_savedUnits.Count > 128)
+    {
+      _staleScratch.Clear();
+      foreach (var u in _savedUnits)
+      {
+        if (GetUnitTypeId(u) == 0 || !u.Alive)
+        {
+          _staleScratch.Add(u);
+        }
+      }
+
+      for (var i = 0; i < _staleScratch.Count; i++)
+      {
+        _savedUnits.Remove(_staleScratch[i]);
+      }
     }
 
     _savedUnits.Add(damagedUnit);

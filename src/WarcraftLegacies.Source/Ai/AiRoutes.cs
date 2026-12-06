@@ -6,7 +6,7 @@ using MacroTools.Quests;
 namespace WarcraftLegacies.Source.Ai
 {
   // 0.42 (refactor phase 3): route planner on ONE generated graph (AiRouteData, tools/shattered-legacies/ai/gen_routes.py -- map data
-  // only). "-route on" (default) / "-route off" (0.41: the hand-written frontier graph) for A/B tests.
+  // only). The only target picker since 0.91.0 (-route off and the hand-written frontier graph of 0.41 are deleted).
   // - Edges: walking edges from the generator; closed while the LTrc rock group on them stands (checked every 15 s).
   //   Portal edges: every ACTIVE waygate of the neutral players (WL's own and the AI's portals), every 30 s.
   // - Targets: CPs not held by the bot or an ally (same rules as before: 10-min lock on enemy CPs, uncapturable,
@@ -18,30 +18,30 @@ namespace WarcraftLegacies.Source.Ai
   // - Waypoint: the next node on the route (the engine walks through a waygate on its own).
   internal static class AiRoutes
   {
-    internal static bool On = true;
     private const float EnemyNodePenalty = 2000f;
-    private const float PortalCost = 300f;
+    internal const float PortalCost = 300f;
 
     private static bool _ready;
-    private static List<int>[] _adj;      // node -> walking edge indices
-    private static List<int>[] _padj;     // node -> portal edge indices (one-way)
-    private static List<int> _pFrom = new();
-    private static List<int> _pTo = new();
-    private static List<float> _pCost = new();
-    private static List<unit> _pUnit = new();  // 0.44: the waygate of each portal edge (chains click it)
-    private static List<float> _pExitX = new();
-    private static List<float> _pExitY = new();
-    private static bool[] _rockOpen;
-    private static unit[] _areaUnit;      // node * 24 + owner -> one alive structure of that owner near an area node
+    internal static List<int>[] _adj;      // node -> walking edge indices
+    internal static List<int>[] _padj;     // node -> portal edge indices (one-way)
+    internal static List<int> _pFrom = new();
+    internal static List<int> _pTo = new();
+    internal static List<float> _pCost = new();
+    internal static List<unit> _pUnit = new();  // 0.44: the waygate of each portal edge (chains click it)
+    internal static List<float> _pExitX = new();
+    internal static List<float> _pExitY = new();
+    internal static bool[] _rockOpen;
+    internal static unit[] _areaUnit;      // node * 24 + owner -> one alive structure of that owner near an area node
+    internal static int[] _nodeStructMask; // node -> 24-bit player occupancy bitmask (for O(1) EnterCostFast)
     private static float[] _dist;
     private static int[] _prev;
     private static int[] _prevEdge;       // >= 0 walking edge, < 0 portal edge -(i + 1)
     private static bool[] _done;
     private static int[] _heapNode;
     private static float[] _heapKey;
-    private static int _heapN;
-    private static rect _rockRect;
-    private static int _rockCount;
+    internal static int _heapN;
+    internal static rect _rockRect;
+    internal static int _rockCount;
 
     // last result per bot (diagnostics + orders)
     internal static float[] WpX = new float[AiTheatres.Agents];
@@ -55,7 +55,7 @@ namespace WarcraftLegacies.Source.Ai
     internal static int Runs;
     internal static int LastRelax;
 
-    private static void Ready()
+    internal static void Ready()
     {
       if (_ready)
       {
@@ -80,6 +80,7 @@ namespace WarcraftLegacies.Source.Ai
 
       _rockOpen = new bool[AiRouteData.RockX.Length + 1]; // false = rocks stand (closed) until the first check
       _areaUnit = new unit[n * 24];
+      _nodeStructMask = new int[n];
       _dist = new float[n];
       _prev = new int[n];
       _prevEdge = new int[n];
@@ -96,92 +97,26 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Setup()
     {
-      AiScheduler.Add("route rocks", 60, 30, CheckRocks, true);   // every 15 s
+      AiScheduler.Add("route rocks", 60, 30, AiRouteLive.CheckRocks, true);   // every 15 s
       // 0.44.1: enemy structures per node AREA (region map), 6 players per task, spread over the cycle
-      AiScheduler.Add("route structures 1", 60, 34, () => CheckStructures(0), true);
-      AiScheduler.Add("route structures 2", 60, 38, () => CheckStructures(6), true);
-      AiScheduler.Add("route structures 3", 60, 42, () => CheckStructures(12), true);
-      AiScheduler.Add("route structures 4", 60, 46, () => CheckStructures(18), true);
-      AiScheduler.Add("route creeps", 60, 50, CheckCreeps, true); // 0.44.3: Neutral Hostile per node area
-      AiScheduler.Add("route portals", 120, 19, CheckPortals, true); // every 30 s
+      AiScheduler.Add("route structures 1", 60, 34, () => AiRouteLive.CheckStructures(0), true);
+      AiScheduler.Add("route structures 2", 60, 38, () => AiRouteLive.CheckStructures(6), true);
+      AiScheduler.Add("route structures 3", 60, 42, () => AiRouteLive.CheckStructures(12), true);
+      AiScheduler.Add("route structures 4", 60, 46, () => AiRouteLive.CheckStructures(18), true);
+      // Chunked creep scan every 30 s across 3 slots (<= 400 Neutral Hostile units per slot).
+      AiScheduler.Add("route creeps 1", 120, 50, () => AiRouteLive.CheckCreeps(0), true);
+      AiScheduler.Add("route creeps 2", 120, 51, () => AiRouteLive.CheckCreeps(1), true);
+      AiScheduler.Add("route creeps 3", 120, 52, () => AiRouteLive.CheckCreeps(2), true);
+      // Six consecutive quarter-second slots every 30 seconds so neutral players (P24 & P27) run in separate slots.
+      for (var phase = 16; phase <= 21; phase++)
+      {
+        AiScheduler.Add("route portals " + I2S(phase - 15), 120, phase, AiRouteLive.CheckPortals, true);
+      }
     }
 
     // ---- live edge state ----------------------------------------------------------------------------------
 
-    private static int _rockType; // 0.46.3: destructable type of the group being counted
-    private static void CheckRocks()
-    {
-      Ready();
-      for (var gidx = 0; gidx < AiRouteData.RockX.Length; gidx++)
-      {
-        float x = AiRouteData.RockX[gidx], y = AiRouteData.RockY[gidx], r = AiRouteData.RockR[gidx];
-        if (_rockRect == null)
-        {
-          _rockRect = Rect(x - r, y - r, x + r, y + r);
-        }
-        else
-        {
-          SetRect(_rockRect, x - r, y - r, x + r, y + r);
-        }
-
-        _rockCount = 0;
-        _rockType = AiRouteData.RockType[gidx]; // 0.46.3: LTrc or a type based on it (B013 Whirlpool Blockers)
-        EnumDestructablesInRect(_rockRect, null, CountRock);
-        var open = _rockCount == 0;
-        if (open != _rockOpen[gidx])
-        {
-          _compDirty = true; // 0.47: theatres follow the rocks
-        }
-
-        _rockOpen[gidx] = open;
-        SimpleBot.WaveOps++;
-      }
-    }
-
-    private static void CountRock()
-    {
-      var d = GetEnumDestructable();
-      if (GetDestructableTypeId(d) == _rockType && GetDestructableLife(d) > 0f)
-      {
-        _rockCount++;
-      }
-    }
-
-    // 0.44.1: for players first .. first+5: one alive structure per node AREA and owner (region map). Before (0.42):
-    // only within 2000 of the 62 area nodes -- buildings elsewhere were never targets (Stratholme's city survived
-    // next to its captured CP).
-    private static void CheckStructures(int first)
-    {
-      Ready();
-      var g = CreateGroup();
-      for (var k = first; k < first + 6 && k < 24; k++)
-      {
-        for (var i = 0; i < AiRouteData.Nodes; i++)
-        {
-          _areaUnit[i * 24 + k] = null;
-        }
-
-        GroupEnumUnitsOfPlayer(g, Player(k), null);
-        unit u;
-        while ((u = FirstOfGroup(g)) != null)
-        {
-          GroupRemoveUnit(g, u);
-          SimpleBot.WaveOps++;
-          if (!IsUnitType(u, UNIT_TYPE_STRUCTURE) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
-          {
-            continue;
-          }
-
-          var node = Region(GetUnitX(u), GetUnitY(u));
-          if (node >= 0 && _areaUnit[node * 24 + k] == null)
-          {
-            _areaUnit[node * 24 + k] = u;
-          }
-        }
-      }
-
-      DestroyGroup(g);
-    }
+    internal static int _rockType; // 0.46.3: destructable type of the group being counted
 
     // ---- 0.44.3: creep targets ---------------------------------------------------------------------------------
     // Neutral Hostile (slot 24) units per node AREA (region map), like the structures: one creep to attack and the
@@ -202,139 +137,14 @@ namespace WarcraftLegacies.Source.Ai
     // FinishBias of its distance -- dynamic, no per-faction lists. 0.46.2 game: Druids, Frostwolf, Exodar, Stormwind
     // kept a few CPs and units for 50+ minutes while the winners fought each other elsewhere.
     private const float FinishBias = 0.5f;
-    private const int FinishCps = 3;
+    internal const int FinishCps = 3;
     internal static int FinishTargets;
 
-    private static bool FinishOff(unit cand)
-    {
-      var owner = GetOwningPlayer(cand);
-      var oid = GetPlayerId(owner);
-      if (oid < 0 || oid >= 24)
-      {
-        return false;
-      }
-
-      var pd = owner.GetPlayerData();
-      if (pd == null || pd.ControlPoints.Count > FinishCps)
-      {
-        return false;
-      }
-
-      FinishTargets++;
-      return true;
-    }
     private const float CreepFoodPerLevel = 1.5f;
-    private static unit[] _creep;
-    private static int[] _creepLevel;
-    private static int[] _ownerCp;    // node -> the CP node its area belongs to (itself for CP nodes), -1 = none
+    internal static unit[] _creep;
+    internal static int[] _creepLevel;
+    internal static int[] _ownerCp;    // node -> the CP node its area belongs to (itself for CP nodes), -1 = none
     internal static int CreepCamps;
-
-    private static void CheckCreeps()
-    {
-      Ready();
-      var n = AiRouteData.Nodes;
-      if (_creep == null)
-      {
-        _creep = new unit[n];
-        _creepLevel = new int[n];
-        OwnerCps();
-      }
-
-      for (var i = 0; i < n; i++)
-      {
-        _creep[i] = null;
-        _creepLevel[i] = 0;
-      }
-
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, Player(24), null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, u);
-        SimpleBot.WaveOps++;
-        if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || IsUnitHidden(u)
-            || BlzIsUnitInvulnerable(u) || SimpleBot.SafeCp(GetUnitTypeId(u)) != null)
-        {
-          continue; // not a CP itself (neutral CPs can belong to Neutral Hostile)
-        }
-
-        var node = Region(GetUnitX(u), GetUnitY(u));
-        if (node < 0)
-        {
-          continue;
-        }
-
-        // 0.46: no ternary in a compound assignment to an array element -- CSharp.lua emitted
-        // "a:get(i) + (lv > 0) and lv or 1" (arithmetic on a boolean, TICK ERROR on every run in 0.44.3-0.45.0)
-        var lvl = GetUnitLevel(u);
-        if (lvl < 1)
-        {
-          lvl = 1;
-        }
-
-        _creepLevel[node] = _creepLevel[node] + lvl;
-        if (_creep[node] == null)
-        {
-          _creep[node] = u;
-        }
-      }
-
-      DestroyGroup(g);
-      CreepCamps = 0;
-      for (var i = 0; i < n; i++)
-      {
-        if (_creep[i] != null)
-        {
-          CreepCamps++;
-        }
-      }
-    }
-
-    // once: every node's CP -- CP nodes themselves, area nodes the nearest CP node on foot (walking edges, O(n^2))
-    private static void OwnerCps()
-    {
-      var n = AiRouteData.Nodes;
-      _ownerCp = new int[n];
-      var dist = new float[n];
-      var done = new bool[n];
-      for (var i = 0; i < n; i++)
-      {
-        _ownerCp[i] = AiRouteData.NodeType[i] != 0 ? i : -1;
-        dist[i] = AiRouteData.NodeType[i] != 0 ? 0f : -1f;
-      }
-
-      for (var round = 0; round < n; round++)
-      {
-        var u = -1;
-        for (var i = 0; i < n; i++)
-        {
-          if (!done[i] && dist[i] >= 0f && (u < 0 || dist[i] < dist[u]))
-          {
-            u = i;
-          }
-        }
-
-        if (u < 0)
-        {
-          break;
-        }
-
-        done[u] = true;
-        var adj = _adj[u];
-        for (var k = 0; k < adj.Count; k++)
-        {
-          var e = adj[k];
-          var v = AiRouteData.EdgeA[e] == u ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
-          var nd = dist[u] + AiRouteData.EdgeCost[e];
-          if (!done[v] && (dist[v] < 0f || nd < dist[v]))
-          {
-            dist[v] = nd;
-            _ownerCp[v] = _ownerCp[u];
-          }
-        }
-      }
-    }
 
     // the creep to attack at node i for bot p, or null
     private static unit CreepAt(player p, int pid, int i, BotDiag d)
@@ -362,7 +172,7 @@ namespace WarcraftLegacies.Source.Ai
         return null; // only in the area of a CP the bot holds
       }
 
-      if (AiArmy.ArmyFood(pid) < _creepLevel[i] * CreepFoodPerLevel || SimpleBot.IsBlacklisted(pid, cu))
+      if (AiArmy.ArmyFood(pid) < _creepLevel[i] * CreepFoodPerLevel || AiCombat.IsBlacklisted(pid, cu))
       {
         return null;
       }
@@ -377,7 +187,7 @@ namespace WarcraftLegacies.Source.Ai
     private static unit QuestCreepAt(int pid, int i, BotDiag d)
     {
       var cu = AiQuestCreeps.At(i);
-      if (cu == null || SimpleBot.IsBlacklisted(pid, cu))
+      if (cu == null || AiCombat.IsBlacklisted(pid, cu))
       {
         return null;
       }
@@ -402,139 +212,11 @@ namespace WarcraftLegacies.Source.Ai
     private static bool IsCreep(unit u) => GetOwningPlayer(u) == Player(24) && !IsUnitType(u, UNIT_TYPE_STRUCTURE)
                                            && SimpleBot.SafeCp(GetUnitTypeId(u)) == null;
 
-    // "-creeps on" / "-creeps off"
-    internal static void OnCreepsCommand()
-    {
-      var msg = GetEventPlayerChatString();
-      if (msg.Length >= 10 && msg.Substring(0, 10) == "-creeps on")
-      {
-        Creeps = true;
-      }
-      else if (msg.Length >= 11 && msg.Substring(0, 11) == "-creeps off")
-      {
-        Creeps = false;
-      }
-
-      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8, "creep camps as targets: "
-        + (Creeps ? "ON (one-shots off)" : "OFF (one-shots on, 0.44.2)") + "  -- -creeps on|off");
-    }
-
-    private static void CheckPortals()
-    {
-      Ready();
-      if (_padjIn == null)
-      {
-        _padjIn = new List<int>[AiRouteData.Nodes];
-        for (var i = 0; i < AiRouteData.Nodes; i++)
-        {
-          _padjIn[i] = new List<int>();
-        }
-      }
-
-      for (var i = 0; i < AiRouteData.Nodes; i++)
-      {
-        _padj[i].Clear();
-        _padjIn[i].Clear();
-      }
-
-      ClearTrees();
-
-      _pFrom.Clear();
-      _pTo.Clear();
-      _pCost.Clear();
-      _pUnit.Clear();
-      _pExitX.Clear();
-      _pExitY.Clear();
-      _pOwner.Clear();
-      var g = CreateGroup();
-      // 0.48: ALL players' waygates, not only the neutral ones. A player-owned waygate (WL's Deeprun Tram for
-      // Ironforge / Stormwind, the Legion Teleporters to Northrend / Alterac) is an edge for its owner and allies only
-      // (PortalAllowed); it closes when the building dies or is deactivated -- found by the unit, not by coordinates.
-      for (var pl = 0; pl < 28; pl++)
-      {
-        GroupEnumUnitsOfPlayer(g, Player(pl), null);
-        unit u;
-        while ((u = FirstOfGroup(g)) != null)
-        {
-          GroupRemoveUnit(g, u);
-          SimpleBot.WaveOps++;
-          if (!WaygateIsActive(u) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
-          {
-            continue;
-          }
-
-          AddPortalEdge(u, WaygateGetDestinationX(u), WaygateGetDestinationY(u));
-        }
-      }
-
-      DestroyGroup(g);
-      AiPortals.AddStatic(); // 0.46: the Dark Portal, if WL opened it but it is no live edge (0.45.0: none at 540 min)
-      AiPortals.Clean();     // 0.46: tickets of dead units
-    }
-
-    // one portal edge: waygate u -> its exit (dx, dy). False = no edge (unknown ground, both ends in one area).
-    internal static bool AddPortalEdge(unit u, float dx, float dy) => AddPortalEdgeCost(u, dx, dy, 0f);
-
-    // 0.50: extra = cost on top of the walk to / from the ends (ferries: sailing + boarding time as walking distance)
-    internal static bool AddPortalEdgeCost(unit u, float dx, float dy, float extra)
-    {
-      if (u == null || _pUnit.Contains(u))
-      {
-        return false;
-      }
-
-      float ux = GetUnitX(u), uy = GetUnitY(u);
-      // 0.46.1: NAVAL waygates are no edge for armies. WL's "Water Passageway" pairs (n03Q / n03S, Neutral Passive) stand
-      // on deep water and exit onto water: ships pass the Thandol Span and sail Highbank <-> western Kalimdor through
-      // them. Since 0.42 they were graph edges (Dun Modr -> Dragonmaw Gates, Highbank <-> Feralas coast); units could
-      // not reach them, and with the 0.46 pseudo-portals they were teleported -- dwarves landed beside the bridge.
-      if (IsTerrainPathable(ux, uy, PATHING_TYPE_WALKABILITY) || IsTerrainPathable(dx, dy, PATHING_TYPE_WALKABILITY))
-      {
-        NavalSkipped++; // IsTerrainPathable is true when the spot is NOT walkable
-        return false;
-      }
-
-      var a = StartNode(ux, uy); // 0.43.2: the AREA of each waygate end (was: nearest node in a straight line --
-      var b = StartNode(dx, dy); // the Emerald Portal at the Thandol bridge got the node across the gorge)
-      if (a < 0 || b < 0 || a == b)
-      {
-        return false;
-      }
-
-      var cost = Dist(AiRouteData.NodeX[a], AiRouteData.NodeY[a], ux, uy) + PortalCost + extra
-                 + Dist(dx, dy, AiRouteData.NodeX[b], AiRouteData.NodeY[b]);
-      _padj[a].Add(_pFrom.Count);
-      _padjIn[b].Add(_pFrom.Count);
-      _pFrom.Add(a);
-      _pTo.Add(b);
-      _pCost.Add(cost);
-      _pUnit.Add(u);
-      _pExitX.Add(dx);
-      _pExitY.Add(dy);
-      var oid = GetPlayerId(GetOwningPlayer(u));
-      var marked = AiPortals.MarkerOwner(u); // 0.73.0: Dalaran's Way Gates (hidden markers, owner + allies)
-      _pOwner.Add(marked >= 0 ? marked : oid < 24 && PrivateGate(u) ? oid : -1);
-      AiPortals.Watch(u); // 0.46: entry area for the pseudo-portal trigger
-      return true;
-    }
-
-    internal static bool IsPortalEdgeGate(unit u) => _pUnit.Contains(u);
+    internal static List<unit> _portalCandidates = new();
+    internal static int _nextPortalOwner;
 
     // 0.48: who may use portal edge pe -- everyone (neutral / bot pseudo-portals) or the owner and its allies
-    private static List<int> _pOwner = new();
-
-    // 0.50: only the waygates WL gives to a player on purpose are owner + allies only: the Deeprun Tram (n03B), the
-    // Legion Teleporters (n0BE) and the Legion's exterior Demon Portal (n037). Every other waygate is open to all bots,
-    // whoever owns it. 0.48.5 game: the six Dark Portal waygates (Neutral Hostile at 5:00) belonged to a player from
-    // ~10:00 on -- neither South Alliance nor Outland -- and both sides lost the Dark Portal (Fel Horde and Illidan held
-    // in Outland for 10 min with 36 reachable EK targets; Stormwind / Ironforge waited at the rocks).
-    private static bool PrivateGate(unit u)
-    {
-      var t = GetUnitTypeId(u);
-      return t == FourCC("n03B") || t == FourCC("n0BE") || t == FourCC("n037");
-    }
-
-    internal static int OwnerOf(int pe) => _pOwner[pe];
+    internal static List<int> _pOwner = new();
 
     // 0.50.1: a unit on a mission (hero visit, Ragnaros, stranded hero) walks to (x, y) the way the army does -- along
     // the route graph, so it takes ferries and portals. A plain move order cannot cross the sea: 0.50.0 removed the AI
@@ -546,151 +228,23 @@ namespace WarcraftLegacies.Source.Ai
         return; // at sea: it continues when it lands
       }
 
-      if (!Chain(GetOwningPlayer(u), u, x, y))
+      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, x, y))
       {
-        IssuePointOrder(u, "move", x, y);
+        AiDiag.Point(u, "move", x, y);
       }
     }
 
     // 0.50: the route node whose area holds (x, y) (or the nearest on the same land)
     internal static int NodeAt(float x, float y) => StartNode(x, y);
 
-    private static bool PortalAllowed(player p, int pe)
-    {
-      if (!AiFerries.EntryAllowed(p, _pUnit[pe]))
-      {
-        return false; // 0.50: a ferry pier held by an enemy is no entry
-      }
-
-      var gate = _pUnit[pe];
-      if (GetUnitTypeId(gate) == 0 || GetUnitState(gate, UNIT_STATE_LIFE) <= 0.405f)
-      {
-        return false;
-      }
-
-      // 0.73.0: a Dalaran Way Gate marker -- only while its pair is operational, for the gates' owner and allies
-      var marked = AiPortals.MarkerOwner(gate);
-      if (marked >= 0)
-      {
-        return p == null || GetPlayerId(p) == marked || IsPlayerAlly(p, Player(marked));
-      }
-      // 0.71.1: the Legion teleporters (n0BE) are dummies, never an active waygate -- only hidden counts for them
-      // (their edges exist only once the Argus quest is complete, AiPortals.AddLegionTeleporters)
-      if ((PrivateGate(gate) || GetUnitTypeId(gate) == FourCC("n06Z"))
-          && ((GetUnitTypeId(gate) != FourCC("n0BE") && !WaygateIsActive(gate)) || IsUnitHidden(gate)))
-      {
-        return false;
-      }
-      var liveOwner = GetPlayerId(GetOwningPlayer(gate));
-      var owner = PrivateGate(gate) && liveOwner < 24 ? liveOwner : -1;
-      if (owner < 0 || p == null)
-      {
-        return true;
-      }
-
-      return GetPlayerId(p) == owner || IsPlayerAlly(p, Player(owner));
-    }
-
     // 0.47: WALKING COMPONENTS (theatres): nodes joined by open walking edges (live rock state), no portals. Rebuilt
     // when a rock group opens (CheckRocks).
-    private static int[] _comp;
-    private static bool _compDirty = true;
+    internal static int[] _comp;
+    internal static bool _compDirty = true;
 
-    private static void Components()
-    {
-      var n = AiRouteData.Nodes;
-      if (_comp == null)
-      {
-        _comp = new int[n];
-      }
-
-      for (var i = 0; i < n; i++)
-      {
-        _comp[i] = i;
-      }
-
-      for (var e = 0; e < AiRouteData.Edges; e++)
-      {
-        if (!WalkEdgeOpen(e))
-        {
-          continue;
-        }
-
-        var a = Root(AiRouteData.EdgeA[e]);
-        var b = Root(AiRouteData.EdgeB[e]);
-        if (a > b)
-        {
-          _comp[a] = b; // the smaller index is the root: the same on every client
-        }
-        else if (b > a)
-        {
-          _comp[b] = a;
-        }
-      }
-
-      for (var i = 0; i < n; i++)
-      {
-        _comp[i] = Root(i);
-      }
-
-      _compDirty = false;
-    }
-
-    private static int Root(int i)
-    {
-      var guard = 0;
-      while (_comp[i] != i && guard < 10000)
-      {
-        i = _comp[i];
-        guard++;
-      }
-
-      return i;
-    }
-
-    internal static int CompOfNode(int i)
-    {
-      if (_comp == null || _compDirty)
-      {
-        Components();
-      }
-
-      return i >= 0 && i < AiRouteData.Nodes ? _comp[i] : -1;
-    }
-
-    internal static int CompAt(float x, float y) => CompOfNode(StartNode(x, y));
-
-    // a readable name: the first CP of the component
-    internal static string CompName(int c)
-    {
-      if (c < 0)
-      {
-        return "-";
-      }
-
-      for (var i = 0; i < AiRouteData.Nodes; i++)
-      {
-        if (CompOfNode(i) == c && AiRouteData.NodeType[i] != 0)
-        {
-          return GetObjectName(AiRouteData.NodeType[i]);
-        }
-      }
-
-      return "area " + I2S(c);
-    }
     internal static int NavalSkipped; // 0.46.1: waygate checks skipped because an end is on water (ships only)
 
-    // 0.46: for "-edges" (draws the generated graph)
-    internal static bool WalkEdgeOpen(int e)
-    {
-      var rock = AiRouteData.EdgeRocks[e];
-      return rock < 0 || _rockOpen == null || _rockOpen[rock];
-    }
-
     internal static int PortalEdges => _pFrom.Count;
-    internal static unit PortalGate(int k) => _pUnit[k];
-    internal static float PortalExitX(int k) => _pExitX[k];
-    internal static float PortalExitY(int k) => _pExitY[k];
 
     // ---- planning -----------------------------------------------------------------------------------------
     // 0.42.1: a bot COMMITS to a route and follows it node by node (never backwards). It plans again only when the
@@ -714,14 +268,14 @@ namespace WarcraftLegacies.Source.Ai
     private const float WaypointReach = 8000f; // 0.43.1: order to the farthest route node within this distance
     private const float DetourFactor = 1.35f;  // 0.43.2: ... reachable without a detour (route cost vs straight line)
     private const float DetourSlack = 2000f;
-    private static List<int>[] _path = new List<int>[AiTheatres.Agents];
+    internal static List<int>[] _path = new List<int>[AiTheatres.Agents];
     private static List<float>[] _pathCost = new List<float>[AiTheatres.Agents]; // 0.43.2: walking cost from the group, per route node
     private static int[] _step = new int[AiTheatres.Agents];
     private static float[] _planAt = new float[AiTheatres.Agents];
     private static HashSet<int> _questNodes = new();
 
-    // Target for bot p; (sx, sy) = where its attack group (or army) stands. Null = nothing reachable (the caller falls
-    // back to the old frontier picker). Sets WpX/WpY[AiTheatres.S(pid)] (-1/-1 = go straight to the target).
+    // Target for bot p; (sx, sy) = where its attack group (or army) stands. Null = nothing reachable (the caller holds
+    // where the army stands; 0.91.0: the old frontier picker is deleted). Sets WpX/WpY[AiTheatres.S(pid)] (-1/-1 = go straight to the target).
     internal static unit Pick(player p, int pid, Faction fac, float sx, float sy, BotDiag d)
     {
       Ready();
@@ -982,20 +536,6 @@ namespace WarcraftLegacies.Source.Ai
       return w != null ? w : "-";
     }
 
-    // 0.46: "-spread on|off|ab|ab2"
-    internal static void OnSpreadCommand()
-    {
-      var m = AiAb.Parse(GetEventPlayerChatString(), "-spread");
-      if (m >= 0)
-      {
-        SpreadMode = m;
-      }
-
-      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8,
-        "spread chain points (each unit its own spot around a node): " + AiAb.Name(SpreadMode) + " [slots"
-        + AiAb.Slots(SpreadMode, AiAb.BitSpread) + "]  -- -spread on|off|ab|ab2");
-    }
-
     // 0.43: the TARGET is chosen by distance from the faction's TERRITORY (Dijkstra from all own and allied nodes at
     // once, plus area nodes where its own buildings stand) -- natural expansion: neutral CPs in the own area first,
     // then the front. 0.42 measured from the attack group: once a group had marched off, the neutral CPs at home were
@@ -1023,7 +563,7 @@ namespace WarcraftLegacies.Source.Ai
       var sources = 0;
       for (var i = 0; i < AiRouteData.Nodes; i++)
       {
-        _source[i] = IsOwnNode(p, pid, i) && (!AiTheatres.Secondary || AiTheatres.Allowed(CompOfNode(i)));
+        _source[i] = IsOwnNode(p, pid, i) && (!AiTheatres.Secondary || AiTheatres.Allowed(AiRouteLive.CompOfNode(i)));
         if (_source[i])
         {
           sources++;
@@ -1046,7 +586,7 @@ namespace WarcraftLegacies.Source.Ai
           continue; // 0.44.1: own nodes too -- leftover enemy buildings in their area (Leftover)
         }
 
-        if (!AiTheatres.Allowed(CompOfNode(i)))
+        if (!AiTheatres.Allowed(AiRouteLive.CompOfNode(i)))
         {
           continue; // 0.47: another theatre's front (main) or outside this theatre (secondary)
         }
@@ -1178,9 +718,11 @@ namespace WarcraftLegacies.Source.Ai
 
     private static int FirstHop(int here, int node)
     {
-      while (_prev[node] >= 0 && _prev[node] != here)
+      var guard = 0;
+      while (_prev[node] >= 0 && _prev[node] != here && guard <= AiRouteData.Nodes)
       {
         node = _prev[node];
+        guard++;
       }
       return node;
     }
@@ -1230,7 +772,7 @@ namespace WarcraftLegacies.Source.Ai
     // own territory: CPs held by p, area nodes where p has a structure. 0.43.1: NOT the allies' -- with them every bot
     // of a team computed the same front (the team's cheapest) and the whole team marched there as one ball (Druids,
     // Ahn'Qiraj and the Sentinels from Kalimdor to Arathi Highlands, 9 hops).
-    private static bool IsOwnNode(player p, int pid, int i)
+    internal static bool IsOwnNode(player p, int pid, int i)
     {
       var t = AiRouteData.NodeType[i];
       if (t != 0)
@@ -1271,11 +813,10 @@ namespace WarcraftLegacies.Source.Ai
       {
         s *= SimpleBot.NeutralBias;
       }
-      else if (FinishOff(cand))
+      else if (AiRouteLive.FinishOff(cand))
       {
         s *= FinishBias; // 0.46.3: finish off a beaten faction (maintainer: crippled factions lived for ever)
       }
-
 
       if (_questNodes.Contains(i) && _front[i])
       {
@@ -1329,7 +870,7 @@ namespace WarcraftLegacies.Source.Ai
 
     // the area (node) the point stands in; the straight-line nearest node on the same landmass where the region map
     // has no walkable ground
-    private static int StartNode(float x, float y)
+    internal static int StartNode(float x, float y)
     {
       var r = Region(x, y);
       return r >= 0 ? r : NearestSameLand(x, y);
@@ -1362,11 +903,6 @@ namespace WarcraftLegacies.Source.Ai
     // across the closed Thandol bridge no longer pull an army to the bank.
     internal static bool Reachable(float x, float y, float ux, float uy)
     {
-      if (!On)
-      {
-        return true;
-      }
-
       Ready();
       var a = Region(x, y);
       var b = Region(ux, uy);
@@ -1407,7 +943,7 @@ namespace WarcraftLegacies.Source.Ai
           return null;
         }
 
-        if (SimpleBot.IsBlacklisted(pid, s))
+        if (AiCombat.IsBlacklisted(pid, s))
         {
           d.Stuck++;
           return null;
@@ -1456,7 +992,7 @@ namespace WarcraftLegacies.Source.Ai
         return null;
       }
 
-      if (SimpleBot.IsBlacklisted(pid, cu))
+      if (AiCombat.IsBlacklisted(pid, cu))
       {
         d.Stuck++;
         return null;
@@ -1483,7 +1019,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var s = EnemyStructure(p, i);
-      if (s == null || SimpleBot.IsBlacklisted(pid, s))
+      if (s == null || AiCombat.IsBlacklisted(pid, s))
       {
         return null;
       }
@@ -1513,8 +1049,41 @@ namespace WarcraftLegacies.Source.Ai
       return null;
     }
 
+    // Precompute 24-bit mask of players that are enemies of p (24 native calls once per RefreshEntryCosts).
+    internal static int EnemyMask(player p)
+    {
+      var mask = 0;
+      if (p == null)
+      {
+        return mask;
+      }
+
+      for (var k = 0; k < 24; k++)
+      {
+        if (IsPlayerEnemy(Player(k), p))
+        {
+          mask += 1 << k;
+        }
+      }
+
+      return mask;
+    }
+
+    // O(1) entry cost for RefreshEntryCosts: uses _nodeStructMask for non-CP nodes (0 native calls per waypoint/area node).
+    internal static float EnterCostFast(player p, int enemyMask, int i)
+    {
+      var t = AiRouteData.NodeType[i];
+      if (t == 0)
+      {
+        return _nodeStructMask != null && (_nodeStructMask[i] & enemyMask) != 0 ? EnemyNodePenalty : 0f;
+      }
+
+      var cp = SimpleBot.SafeCp(t);
+      return cp != null && cp.Unit != null && SimpleBot.IsEnemyCp(cp.Unit, p) ? EnemyNodePenalty : 0f;
+    }
+
     // a node held by an enemy of p costs extra to walk through (fights on the way)
-    private static float EnterCost(player p, int i)
+    internal static float EnterCost(player p, int i)
     {
       var t = AiRouteData.NodeType[i];
       if (t == 0)
@@ -1530,6 +1099,10 @@ namespace WarcraftLegacies.Source.Ai
     private static void Dijkstra(player p, int start)
     {
       Runs++;
+      AiRouteChains.RefreshEntryCosts(p);
+      var access = AiRouteChains.AccessFor(p);
+      var pid = p == null ? 28 : GetPlayerId(p);
+      var entryCosts = _entryCosts[pid];
       var relax = 0;
       for (var i = 0; i < AiRouteData.Nodes; i++)
       {
@@ -1578,20 +1151,20 @@ namespace WarcraftLegacies.Source.Ai
 
           var v = AiRouteData.EdgeA[e] == u ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
           relax++;
-          Relax(p, u, v, du + AiRouteData.EdgeCost[e], e);
+          Relax(entryCosts, u, v, du + AiRouteData.EdgeCost[e], e);
         }
 
         var padj = _padj[u];
         for (var k = 0; k < padj.Count && !AiTheatres.Secondary; k++) // 0.47: a secondary theatre stays on its land
         {
           var pe = padj[k];
-          if (!PortalAllowed(p, pe))
+          if (access == null || pe >= access.Length || !access[pe])
           {
-            continue; // 0.48: another player's waygate
+            continue; // 0.48: another player's waygate (uses per-tick cached portal access snapshot)
           }
 
           relax++;
-          Relax(p, u, _pTo[pe], du + _pCost[pe], -(pe + 1));
+          Relax(entryCosts, u, _pTo[pe], du + _pCost[pe], -(pe + 1));
         }
       }
 
@@ -1599,14 +1172,14 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.WaveOps += relax;
     }
 
-    private static void Relax(player p, int u, int v, float nd, int edge)
+    private static void Relax(float[] entryCosts, int u, int v, float nd, int edge)
     {
       if (_done[v])
       {
         return;
       }
 
-      nd += EnterCost(p, v);
+      nd += entryCosts[v];
       if (_dist[v] < 0f || nd < _dist[v])
       {
         _dist[v] = nd;
@@ -1628,10 +1201,10 @@ namespace WarcraftLegacies.Source.Ai
     // the heartbeat. "-chain off" = 0.43 (one order to the target, the engine finds the way).
 
     internal static bool Chains = true;
-    private const int ChainMax = 8;
-    private const float GateApproach = 400f;
-    private const int OrderAttack = 851983;
-    private const int OrderSmart = 851971;
+    internal const int ChainMax = 14;
+    internal const float GateApproach = 400f;
+    internal const int OrderAttack = 851983;
+    internal const int OrderSmart = 851971;
     internal static int ChainsIssued;
     internal static int ChainPoints;
     internal static int ChainFallback;
@@ -1642,283 +1215,24 @@ namespace WarcraftLegacies.Source.Ai
     // 0.44.2: TreeSlots trees kept at once (flat arrays, slot s at offset s * Nodes). One tree only (0.44.1) was
     // recomputed whenever the loop alternated between destinations -- the attack group's target and the rest's
     // staging CP: up to 78318 ops in one slot in the 9.5-hour game.
-    private const int TreeSlots = 4;
-    private static float[] _rdist;
-    private static int[] _rnext;      // next node toward the destination
-    private static int[] _rnextEdge;  // edge used for that step: >= 0 walking edge, < 0 portal edge -(i + 1)
-    private static bool[] _rdone;
-    private static List<int>[] _padjIn; // node -> portal edges ENDING there (for the backward search)
-    private static int[] _treeTo = new int[TreeSlots];
-    private static player[] _treePlayer = new player[TreeSlots];
-    private static float[] _treeAt = new float[TreeSlots];
-    private static int _treeNext;
-    private static int _tb;           // offset of the slot in use
+    internal const int TreeSlots = 64;
+    internal static int _costVersion = 1;
+    internal static int _cpVersion = 1;
+    internal static int _pierCpVersion = 1;
+    internal static int _portalVersion = 1;
+    internal static float[] _rdist;
+    internal static int[] _rnext;      // next node toward the destination
+    internal static int[] _rnextEdge;  // edge used for that step: >= 0 walking edge, < 0 portal edge -(i + 1)
+    internal static bool[] _rdone;
+    internal static List<int>[] _padjIn; // node -> portal edges ENDING there (for the backward search)
+    internal static int[] _treeTo = new int[TreeSlots];
+    internal static player[] _treePlayer = new player[TreeSlots];
+    internal static bool[][] _treeAccess = new bool[TreeSlots][];
+    internal static float[][] _entryCosts = new float[29][];
+    internal static float[] _costAt = new float[29];
+    internal static int _treeNext;
+    internal static int _tb;           // offset of the slot in use
     internal static int Trees;
-
-    private static void ClearTrees()
-    {
-      for (var k = 0; k < TreeSlots; k++)
-      {
-        _treeTo[k] = -1;
-      }
-    }
-
-    // the slot holding the tree for (p, to) at this moment -- computed if needed (round-robin replacement)
-    private static int TreeFor(player p, int to)
-    {
-      for (var k = 0; k < TreeSlots; k++)
-      {
-        if (_treeTo[k] == to && _treePlayer[k] == p && _treeAt[k] == SimpleBot.Clock)
-        {
-          return k;
-        }
-      }
-
-      var s = _treeNext;
-      _treeNext = (_treeNext + 1) % TreeSlots;
-      BackwardTree(p, to, s);
-      return s;
-    }
-
-    private static void BackwardTree(player p, int to, int slot)
-    {
-      Trees++;
-      _treeTo[slot] = to;
-      _treePlayer[slot] = p;
-      _treeAt[slot] = SimpleBot.Clock;
-      var n = AiRouteData.Nodes;
-      if (_rdist == null)
-      {
-        _rdist = new float[n * TreeSlots];
-        _rnext = new int[n * TreeSlots];
-        _rnextEdge = new int[n * TreeSlots];
-        _rdone = new bool[n * TreeSlots];
-      }
-
-      _tb = slot * n;
-      for (var i = 0; i < n; i++)
-      {
-        _rdist[_tb + i] = -1f;
-        _rnext[_tb + i] = -1;
-        _rnextEdge[_tb + i] = 0;
-        _rdone[_tb + i] = false;
-      }
-
-      var relax = 0;
-      _heapN = 0;
-      _rdist[_tb + to] = 0f;
-      Push(to, 0f);
-      while (_heapN > 0)
-      {
-        var v = Pop();
-        if (_rdone[_tb + v])
-        {
-          continue;
-        }
-
-        _rdone[_tb + v] = true;
-        var dv = _rdist[_tb + v];
-        var adj = _adj[v];
-        for (var k = 0; k < adj.Count; k++)
-        {
-          var e = adj[k];
-          var rock = AiRouteData.EdgeRocks[e];
-          if (rock >= 0 && !_rockOpen[rock])
-          {
-            continue;
-          }
-
-          var u = AiRouteData.EdgeA[e] == v ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
-          relax++;
-          BackRelax(p, u, v, dv + AiRouteData.EdgeCost[e], e);
-        }
-
-        var pin = _padjIn != null ? _padjIn[v] : null;
-        if (pin != null)
-        {
-          for (var k = 0; k < pin.Count; k++)
-          {
-            var pe = pin[k];
-            if (!PortalAllowed(p, pe))
-            {
-              continue; // 0.48: another player's waygate
-            }
-
-            relax++;
-            BackRelax(p, _pFrom[pe], v, dv + _pCost[pe], -(pe + 1));
-          }
-        }
-      }
-
-      LastRelax = relax;
-      SimpleBot.WaveOps += relax;
-    }
-
-    // u -> v is the forward step; walking through v costs extra when v is enemy-held (as in the forward search)
-    private static void BackRelax(player p, int u, int v, float nd, int edge)
-    {
-      if (_rdone[_tb + u])
-      {
-        return;
-      }
-
-      nd += EnterCost(p, v);
-      if (_rdist[_tb + u] < 0f || nd < _rdist[_tb + u])
-      {
-        _rdist[_tb + u] = nd;
-        _rnext[_tb + u] = v;
-        _rnextEdge[_tb + u] = edge;
-        Push(u, nd);
-      }
-    }
-
-    // Orders unit u (owner p) to (x, y) as a chain. False = no chain possible (same area, unknown ground, unreachable):
-    // the caller gives the plain order.
-    internal static bool Chain(player p, unit u, float x, float y)
-    {
-      if (!On || !Chains)
-      {
-        return false;
-      }
-
-      Ready();
-      var from = StartNode(GetUnitX(u), GetUnitY(u));
-      var to = StartNode(x, y);
-      if (from < 0 || to < 0 || from == to)
-      {
-        return false;
-      }
-
-      _tb = TreeFor(p, to) * AiRouteData.Nodes;
-      if (!_rdone[_tb + from])
-      {
-        ChainFallback++;
-        return false;
-      }
-
-      var points = 0;
-      var node = from;
-      var guard = 0;
-      var spread = AiAb.For(SpreadMode, GetPlayerId(p), AiAb.BitSpread); // 0.46
-      while (node != to && node >= 0 && points < ChainMax && guard++ <= AiRouteData.Nodes)
-      {
-        var next = _rnext[_tb + node];
-        var e = _rnextEdge[_tb + node];
-        if (next < 0)
-        {
-          break;
-        }
-
-        if (e < 0)
-        {
-          var pe = -e - 1;
-          var gate = _pUnit[pe];
-          if (gate == null || GetUnitState(gate, UNIT_STATE_LIFE) <= 0.405f)
-          {
-            break; // the waygate is gone: the chain ends here, the heartbeat re-plans
-          }
-
-          // c_01 in front of the waygate, c_02 = the click on it, c_03 = its exit
-          float gx = GetUnitX(gate), gy = GetUnitY(gate);
-          var bx = AiRouteData.NodeX[node] - gx;
-          var by = AiRouteData.NodeY[node] - gy;
-          var bl = SquareRoot(bx * bx + by * by);
-          if (AiPortals.On)
-          {
-            // 0.46: PSEUDO-PORTAL. The chain ends in front of the waygate; the unit gets a ticket, and AiPortals'
-            // enter trigger teleports it when it walks into the waygate's area and gives it the rest of the way from
-            // the exit at once. No click on the waygate: the real teleport dropped the queue (1089 units idle at exits
-            // in 0.45.0) and no bot ever crossed the Old Gods rift.
-            if (points == 0 && AiPortals.Inside(u, gate)
-                && AiPortals.TeleportNow(u, gate, _pExitX[pe], _pExitY[pe], x, y))
-            {
-              return true; // already in the area (no enter event): teleported, the rest of the chain is issued
-            }
-
-            AiPortals.SetTicket(u, gate, _pExitX[pe], _pExitY[pe], x, y);
-            if (bl > 1f)
-            {
-              ChainPoint(u, gx + bx / bl * AiPortals.Approach, gy + by / bl * AiPortals.Approach, points == 0);
-            }
-            else
-            {
-              ChainPoint(u, gx + AiPortals.Approach, gy, points == 0);
-            }
-
-            points++;
-            break;
-          }
-
-          if (bl > 1f)
-          {
-            ChainPoint(u, gx + bx / bl * GateApproach, gy + by / bl * GateApproach, points == 0);
-            points++;
-          }
-
-          if (points == 0)
-          {
-            IssueTargetOrderById(u, OrderSmart, gate);
-          }
-          else
-          {
-            BlzQueueTargetOrderById(u, OrderSmart, gate);
-          }
-
-          points++;
-          ChainPoint(u, _pExitX[pe], _pExitY[pe], false);
-          points++;
-        }
-
-        if (next == to)
-        {
-          ChainPoint(u, x, y, points == 0);
-        }
-        else if (spread)
-        {
-          SpreadPoint(u, AiRouteData.NodeX[next], AiRouteData.NodeY[next], points == 0);
-        }
-        else
-        {
-          ChainPoint(u, AiRouteData.NodeX[next], AiRouteData.NodeY[next], points == 0);
-        }
-
-        points++;
-        node = next;
-      }
-
-      if (points == 0)
-      {
-        return false;
-      }
-
-      ChainsIssued++;
-      ChainPoints += points;
-      SimpleBot.OpOrders++;
-      SimpleBot.OrdersIssued++;
-      return true;
-    }
-
-    // 0.46: can a unit at (ux, uy) walk (or take a portal) to (tx, ty)? Unknown ground counts as reachable.
-    // AiArmy.Select builds attack groups from these units only (0.45.0: the Fel Horde's group for the Maw of Gor'ma
-    // was its Outland army, which had no way out).
-    internal static bool Reachable(player p, float ux, float uy, float tx, float ty)
-    {
-      if (!On)
-      {
-        return true;
-      }
-
-      Ready();
-      var from = StartNode(ux, uy);
-      var to = StartNode(tx, ty);
-      if (from < 0 || to < 0 || from == to)
-      {
-        return true;
-      }
-
-      var tb = TreeFor(p, to) * AiRouteData.Nodes;
-      return _rdone[tb + from];
-    }
 
     // 0.46: SPREAD chain points (test, not a certain gain). Units sent to the same point compete for it -- crowds at
     // nodes and bridges. An intermediate node point gets a per-unit offset: one of 8 directions (from the unit's
@@ -1927,148 +1241,9 @@ namespace WarcraftLegacies.Source.Ai
     // 0.46.2 A/B per phase: MORE stalled from 50 min on (17-24 % vs 3-13 %) -> off
     internal static int SpreadMode = AiAb.Off;
     internal static int SpreadPoints;
-    private const float SpreadRadius = 250f;
+    internal const float SpreadRadius = 250f;
 
-    private static void SpreadPoint(unit u, float x, float y, bool first)
-    {
-      var dir = GetHandleId(u) % 8;
-      var ang = dir * 0.785398f;
-      var cx = Cos(ang);
-      var cy = Sin(ang);
-      var r = SpreadRadius;
-      for (var k = 0; k < 2; k++)
-      {
-        float px = x + cx * r, py = y + cy * r;
-        if (!IsTerrainPathable(px, py, PATHING_TYPE_WALKABILITY)) // true = NOT walkable
-        {
-          SpreadPoints++;
-          ChainPoint(u, px, py, first);
-          return;
-        }
-
-        r = r * 0.5f;
-      }
-
-      ChainPoint(u, x, y, first);
-    }
-
-    // 0.46.2: STAGING on the route. The own node closest to the target ALONG the planned route (where the route leaves
-    // the bot's land) -- the rest of the army waits there. Was: the own CP nearest in a straight line, often a dead end
-    // across a gorge (Terrordale) that jumped with every target change: rest units walked back and forth between the
-    // bot's own CPs (maintainer, 0.46.1 game; 10,416 rest orders in 30 min).
-    internal static bool StagePoint(player p, int pid, out float x, out float y)
-    {
-      x = 0f;
-      y = 0f;
-      if (!On || pid < 0 || pid >= 24 || _path == null || _path[AiTheatres.S(pid)] == null)
-      {
-        return false;
-      }
-
-      var path = _path[AiTheatres.S(pid)];
-      for (var j = path.Count - 2; j >= 0; j--)
-      {
-        if (IsOwnNode(p, pid, path[j]))
-        {
-          x = AiRouteData.NodeX[path[j]];
-          y = AiRouteData.NodeY[path[j]];
-          return true;
-        }
-      }
-
-      return false;
-    }
-
-    // 0.48: where to wait when nothing is reachable: the own-land end of the closed rock edge nearest to (sx, sy),
-    // on the same land (walking component). False = no closed rock edge on this land.
-    internal static bool WaitPoint(player p, int pid, float sx, float sy, out float x, out float y)
-    {
-      x = 0f;
-      y = 0f;
-      if (!On)
-      {
-        return false;
-      }
-
-      Ready();
-      var comp = CompAt(sx, sy);
-      // 0.48.2: keep the wait point while it still waits at closed rocks of this land -- recomputing "nearest" every
-      // service made the North Alliance patrol between two rock edges at Tirisfal (0.48.1)
-      var keep = pid >= 0 && pid < 24 ? _waitNode[AiTheatres.S(pid)] : -1;
-      if (keep >= 0 && CompOfNode(keep) == comp && WaitNodeStillBlocked(keep))
-      {
-        x = AiRouteData.NodeX[keep];
-        y = AiRouteData.NodeY[keep];
-        WaitPoints++;
-        return true;
-      }
-
-      var bestNode = -1;
-      var best = -1f;
-      for (var e = 0; e < AiRouteData.Edges; e++)
-      {
-        if (WalkEdgeOpen(e))
-        {
-          continue;
-        }
-
-        for (var k = 0; k < 2; k++)
-        {
-          var nd = k == 0 ? AiRouteData.EdgeA[e] : AiRouteData.EdgeB[e];
-          var other = k == 0 ? AiRouteData.EdgeB[e] : AiRouteData.EdgeA[e];
-          if ((comp >= 0 && CompOfNode(nd) != comp) || CompOfNode(other) == CompOfNode(nd))
-          {
-            continue; // only rocks that separate this land from another one
-          }
-
-          float nx = AiRouteData.NodeX[nd], ny = AiRouteData.NodeY[nd];
-          var d = (nx - sx) * (nx - sx) + (ny - sy) * (ny - sy);
-          if (best < 0f || d < best)
-          {
-            best = d;
-            x = nx;
-            y = ny;
-            bestNode = nd;
-          }
-        }
-      }
-
-      if (pid >= 0 && pid < 24)
-      {
-        _waitNode[AiTheatres.S(pid)] = bestNode;
-      }
-
-      if (best >= 0f)
-      {
-        WaitPoints++;
-        return true;
-      }
-
-      return false;
-    }
-
-    private static int[] _waitNode = new int[AiTheatres.Agents];
-
-    // a node is still a wait point while one of its rock edges stays closed and leads to another land
-    private static bool WaitNodeStillBlocked(int nd)
-    {
-      for (var e = 0; e < AiRouteData.Edges; e++)
-      {
-        if (WalkEdgeOpen(e))
-        {
-          continue;
-        }
-
-        var a = AiRouteData.EdgeA[e];
-        var b = AiRouteData.EdgeB[e];
-        if ((a == nd || b == nd) && CompOfNode(a) != CompOfNode(b))
-        {
-          return true;
-        }
-      }
-
-      return false;
-    }
+    internal static int[] _waitNode = new int[AiTheatres.Agents];
 
     internal static int WaitPoints;
     internal static int NullNoCandidate; // 0.48.1
@@ -2088,42 +1263,9 @@ namespace WarcraftLegacies.Source.Ai
       return "route node #" + I2S(n) + " " + name + " @" + I2S(AiRouteData.NodeX[n]) + "," + I2S(AiRouteData.NodeY[n]);
     }
 
-    // first point replaces the unit's orders (and old queue), the others are queued (shift-click)
-    private static void ChainPoint(unit u, float x, float y, bool first)
-    {
-      if (first)
-      {
-        AiScheduler.CountOrder(u, x, y);
-        AiProbe.Sample(u, x, y); // 0.46: before the order -- only units that are idle now are sampled
-        IssuePointOrderById(u, OrderAttack, x, y);
-      }
-      else
-      {
-        BlzQueuePointOrderById(u, OrderAttack, x, y);
-      }
-    }
-
-    // "-chain on" / "-chain off"
-    internal static void OnChainCommand()
-    {
-      var msg = GetEventPlayerChatString();
-      if (msg.Length >= 9 && msg.Substring(0, 9) == "-chain on")
-      {
-        Chains = true;
-      }
-      else if (msg.Length >= 10 && msg.Substring(0, 10) == "-chain off")
-      {
-        Chains = false;
-      }
-
-      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8, "army movement: "
-        + (Chains ? "CHAINS (queued attack-moves along the graph, waygates clicked)" : "ONE ORDER to the target (0.43)")
-        + "  -- -chain on|off");
-    }
-
     // ---- helpers ------------------------------------------------------------------------------------------
 
-    private static float Dist(float ax, float ay, float bx, float by)
+    internal static float Dist(float ax, float ay, float bx, float by)
     {
       var dx = ax - bx;
       var dy = ay - by;
@@ -2162,7 +1304,7 @@ namespace WarcraftLegacies.Source.Ai
       return best;
     }
 
-    private static void Push(int node, float key)
+    internal static void Push(int node, float key)
     {
       if (_heapN >= _heapNode.Length)
       {
@@ -2185,7 +1327,7 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
-    private static int Pop()
+    internal static int Pop()
     {
       var top = _heapNode[0];
       _heapN--;
@@ -2276,7 +1418,7 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
-      o.Add("## ROUTES (0.42: generated graph, -route " + (On ? "on" : "off") + ")  nodes " + I2S(AiRouteData.Nodes)
+      o.Add("## ROUTES (0.42: generated graph)  nodes " + I2S(AiRouteData.Nodes)
             + ", edges " + I2S(AiRouteData.Edges) + " + " + I2S(_pFrom.Count) + " waygate edges; rock groups closed "
             + I2S(closed) + "/" + I2S(AiRouteData.RockX.Length) + "; nodes with enemy-able structures " + I2S(areas)
             + "; plans " + I2S(Runs) + ", last relaxations " + I2S(LastRelax));
@@ -2348,21 +1490,5 @@ namespace WarcraftLegacies.Source.Ai
       return false;
     }
 
-    // "-route on" / "-route off"
-    internal static void OnRouteCommand()
-    {
-      var msg = GetEventPlayerChatString();
-      if (msg.Length >= 9 && msg.Substring(0, 9) == "-route on")
-      {
-        On = true;
-      }
-      else if (msg.Length >= 10 && msg.Substring(0, 10) == "-route off")
-      {
-        On = false;
-      }
-
-      DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8, "targeting: "
-        + (On ? "ROUTE PLANNER (generated graph, waypoints)" : "OLD frontier graph (0.41)") + "  -- -route on|off");
-    }
   }
 }

@@ -1,0 +1,62 @@
+{
+  "OldId": "nhrr",
+  "NewId": "nZj1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "uhpm",
+      "Value": 400
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Harpy Rogue"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Harpies)"
+    },
+    {
+      "Id": "ugol",
+      "Value": 160
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ubld",
+      "Value": 24
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A05H,A0EH"
+    },
+    {
+      "Id": "udaa",
+      "Type": 3,
+      "Value": "A0EH"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Swift flying ranged raider that hurls poisoned pin-feathers. Has Slow Poison and Frenzy."
+    }
+  ]
+}

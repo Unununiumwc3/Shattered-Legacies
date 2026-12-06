@@ -406,6 +406,74 @@
       "Id": "aub1",
       "Type": 3,
       "Value": "Archimonde creates a column of darkness that damages ground units for 450 damage over 3 seconds. As the pillar of darkness subsides, units hit will continue to take minor damage."
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.33
+    },
+    {
+      "Level": 1,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.33
+    },
+    {
+      "Level": 2,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.33
+    },
+    {
+      "Level": 3,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 4,
+      "Pointer": 2,
+      "Id": "Hfs2",
+      "Type": 2,
+      "Value": 0.33
+    },
+    {
+      "Level": 4,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 4,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 9.0
+    },
+    {
+      "Level": 4,
+      "Id": "atar",
+      "Type": 3,
+      "Value": "ground,enemy,neutral,friend,structure,self,tree,debris"
     }
   ]
 }

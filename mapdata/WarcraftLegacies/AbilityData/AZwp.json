@@ -167,6 +167,24 @@
       "Id": "arut",
       "Value": "Level 1: Nearby friendly units gain 10% attack damage.|nLevel 2: Nearby friendly units gain 15% attack damage.|nLevel 3: Nearby friendly units gain 20% attack damage.|nLevel 4: Nearby friendly units gain 25% attack damage.",
       "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BOac"
+    },
+    {
+      "Level": 3,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BOac"
+    },
+    {
+      "Level": 4,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BOac"
     }
   ]
 }

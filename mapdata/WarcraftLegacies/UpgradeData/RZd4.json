@@ -19,7 +19,7 @@
     },
     {
       "Id": "gbpx",
-      "Value": 0
+      "Value": 2
     },
     {
       "Id": "gbpy",
@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Fallback: Dwarven Expedition (placeholder)"
+      "Value": "Fallback: Dark Iron of Shadowforge"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Fallback: Dwarven Expedition (placeholder)"
+      "Value": "Fallback: Dark Iron of Shadowforge"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Placeholder: the dwarves dig for hope in the Storm Peaks."
+      "Value": "A Dark Iron force tunnels up to claim the Great Anvil: you play the Dark Iron -- Anvilrage guards, bear riders, magma tanks and golems, Dagran Thaurissan on his throne, Shadowforge opens -- sworn to whoever holds the Throne Room; the Siege Foundry's holder gets the Mercenary Charter. They cannot be defeated."
     }
   ]
 }

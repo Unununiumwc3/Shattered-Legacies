@@ -32,8 +32,8 @@ public sealed class ImmatureEggBuff : PassiveBuff
     var formerPosition = Target.GetPosition();
     var formerOwner = Target.Owner;
 
-    Target.Kill();
-    Target.Dispose();
+    // [SL] Defer RemoveUnit out of Buff.OnExpire instead of synchronous Kill+Dispose during BuffSystem tick.
+    Target.SafeDisposeDeferred();
 
     var matureEgg = unit.Create(formerOwner, MatureEggUnitTypeId, formerPosition.X, formerPosition.Y);
     matureEgg.SetLifePercent(formerLifePercent);

@@ -8,9 +8,23 @@ namespace WarcraftLegacies.Source.Ai
   // below level 6 by itself.
   // Runs on every hero level-up of a bot (event) and every 15 s for heroes with unspent points (heroes given by
   // quests, revived heroes, new forms). No unit scans.
+  // 0.91.4: never Wise Council (see NeverLearn) -- the cause of the 0.91.1-0.91.3 freezes.
   internal static class AiHeroSkills
   {
     private static trigger _trig;
+
+    // 0.91.4: skills bots never learn. Wise Council (A033; A0OF has the same data) is a 4-level hero skill built on
+    // the 1-level ITEM ability AImr. The 0.91.3 freeze post-mortem (tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md,
+    // "The 0.91.3 game") found WC3's main thread dead of an endless engine-internal tech check ("DepCheckAlias") on
+    // Wise Council of The Dark Prophet (OZxj, Zandalari fallback since 0.80.0): 3706 nested rounds with the same
+    // arguments until the 2 MiB stack ran out, in a fight of his. LearnOne gives a new point to his lowest skill and
+    // Wise Council is second in his list, so a bot learning it is the most likely trigger (why only this skill and
+    // hero: still open, see the guide). Bots never cast Wise Council (spell_rules.txt: skip), so their points go to
+    // skills they use.
+    private static bool NeverLearn(int skill)
+    {
+      return skill == ABILITY_A033_WISE_COUNCIL_KEL_THUZAD_LADY_VASHJ || skill == ABILITY_A0OF_WISE_COUNCIL_ANTONIDAS;
+    }
 
     internal static void Setup()
     {
@@ -78,7 +92,7 @@ namespace WarcraftLegacies.Source.Ai
         var bestLevel = 99;
         for (var k = 0; k < order.Length; k++)
         {
-          if (order[k] == Attribute || (tried & (1 << k)) != 0)
+          if (order[k] == Attribute || NeverLearn(order[k]) || (tried & (1 << k)) != 0)
           {
             continue;
           }
@@ -98,6 +112,10 @@ namespace WarcraftLegacies.Source.Ai
 
         tried |= 1 << best;
         var before = GetHeroSkillPoints(u);
+        // 0.91.4: -trace freeze checkpoint -- a freeze right after a skill choice names hero, skill and level
+        AiDiag.FreezeCheckpoint("op=learn hero=" + AiDebug.RawCode(GetUnitTypeId(u)) + " pid=P"
+                                + I2S(GetPlayerId(GetOwningPlayer(u))) + " skill=" + AiDebug.RawCode(order[best])
+                                + " to-level=" + I2S(bestLevel + 1));
         SelectHeroSkill(u, order[best]);
         if (GetHeroSkillPoints(u) < before)
         {

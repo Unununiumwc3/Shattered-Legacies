@@ -1,0 +1,51 @@
+{
+  "OldId": "Rhar",
+  "NewId": "RZq6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "glvl",
+      "Value": 1
+    },
+    {
+      "Id": "gef1",
+      "Type": 3,
+      "Value": "rarm"
+    },
+    {
+      "Id": "gba1",
+      "Type": 2,
+      "Value": 4
+    },
+    {
+      "Id": "gef2",
+      "Type": 3,
+      "Value": "rhpx"
+    },
+    {
+      "Id": "gba2",
+      "Type": 2,
+      "Value": 250
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Reinforced Dark Iron Plating"
+    },
+    {
+      "Level": 1,
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Reinforced Dark Iron Plating"
+    },
+    {
+      "Level": 1,
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants Dark Iron mechanical units +4 armor and +250 maximum health."
+    }
+  ]
+}

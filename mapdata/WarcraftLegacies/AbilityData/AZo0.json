@@ -172,6 +172,12 @@
       "Id": "auu1",
       "Type": 3,
       "Value": "|cffc3dbffRight-click to deactivate auto-casting.|r"
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 20
     }
   ]
 }

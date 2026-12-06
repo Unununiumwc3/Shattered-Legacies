@@ -64,6 +64,14 @@ public sealed class ChainManaBurn : Spell
   private void DoBounce(unit caster, unit origin, unit target, float amount, float damageMultiplier, int bouncesRemaining,
     List<unit> possibleTargets)
   {
+    // [SL] Guard against removed handles before attaching a WCSharp Lightning or burning mana.
+    if (caster == null || origin == null || target == null
+        || GetUnitTypeId(caster) == 0 || GetUnitTypeId(origin) == 0 || GetUnitTypeId(target) == 0
+        || !target.Alive)
+    {
+      return;
+    }
+
     possibleTargets.Remove(target);
     LightningSystem.Add(new Lightning("MBUR", origin, target)
     {

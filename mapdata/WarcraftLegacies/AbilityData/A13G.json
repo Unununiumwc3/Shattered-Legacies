@@ -151,28 +151,28 @@
       "Pointer": 4,
       "Id": "Uim4",
       "Type": 2,
-      "Value": 0
+      "Value": 0.1
     },
     {
       "Level": 2,
       "Pointer": 4,
       "Id": "Uim4",
       "Type": 2,
-      "Value": 0
+      "Value": 0.1
     },
     {
       "Level": 3,
       "Pointer": 4,
       "Id": "Uim4",
       "Type": 2,
-      "Value": 0
+      "Value": 0.1
     },
     {
       "Level": 4,
       "Pointer": 4,
       "Id": "Uim4",
       "Type": 2,
-      "Value": 0
+      "Value": 0.1
     },
     {
       "Level": 1,
@@ -267,7 +267,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line. |n|n|cffffcc00Level 1|r - \u003CAUim,DataC1\u003E damage, 1 second stun. |n|cffffcc00Level 2|r - \u003CAUim,DataC2\u003E damage, 1.5(1.25) second stun. |n|cffffcc00Level 3|r - \u003CAUim,DataC3\u003E damage, 2(1.5) second stun. |n|cffffcc00Level 4|r - \u003CAUim,DataC4\u003E damage, 2.5(1.75) second stun."
+      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line. |n|n|cffffcc00Level 1|r - <AUim,DataC1> damage, 1 second stun. |n|cffffcc00Level 2|r - <AUim,DataC2> damage, 1.5(1.25) second stun. |n|cffffcc00Level 3|r - <AUim,DataC3> damage, 2(1.5) second stun. |n|cffffcc00Level 4|r - <AUim,DataC4> damage, 2.5(1.75) second stun."
     },
     {
       "Level": 4,
@@ -279,25 +279,25 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing \u003CAUim,DataC1\u003E damage and stunning them for 1 second."
+      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing <AUim,DataC1> damage and stunning them for 1 second."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing \u003CAUim,DataC2\u003E damage and stunning them for 1.5 second (1.25 for heroes)."
+      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing <AUim,DataC2> damage and stunning them for 1.5 second (1.25 for heroes)."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing \u003CAUim,DataC3\u003E damage and stunning them for 2 second (1.5 for heroes)."
+      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing <AUim,DataC3> damage and stunning them for 2 second (1.5 for heroes)."
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing \u003CAUim,DataC4\u003E damage and stunning them for 2.5 second (1.75 for heroes)."
+      "Value": "The hero creates a powerful torrent out of the earth, stunning and damaging enemies in a line, dealing <AUim,DataC4> damage and stunning them for 2.5 second (1.75 for heroes)."
     },
     {
       "Level": 1,

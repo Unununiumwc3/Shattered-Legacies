@@ -1,82 +1,156 @@
 using System.Collections.Generic;
+using MacroTools.Instances;
+using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 {
-  // 0.57, building block "instance": a base of its own in one of the unused squares of the south-west corner (about
-  // 1900 x 1900 each, over void, inside Regions.HideUnitBottomLeft). Prepared at map setup, visible and invulnerable:
-  //   - a ring of rocks along the square's edge, each with a line-of-sight blocker -- units in neighbouring squares
-  //     cannot see, and so not shoot, across the void
-  //   - a waygate in the middle (closed)
-  //   - its buildings, symmetric around the middle (Neutral Passive)
-  // Open(): a second waygate where the entrance should be (e.g. a ruined capital), both gates open, the buildings go
-  // to the owner. First user: the Forsaken's Undercity.
+  // 0.57, building block "instance": a base of its own, reachable only through a waygate.
+  // 0.82 (void-area dungeons): the instance is a dungeon copied from the 24p map into a void part of our map
+  // (tools/shattered-legacies/terrain/copy_area.py, the layout in Timelines/VOID_DUNGEONS.md) -- the void around it
+  // is its wall. Prepared at map setup, visible and invulnerable:
+  //   - the inner waygate where the 24p map had its entrance (closed)
+  //   - its buildings at their 24p spots (Neutral Passive)
+  //   - registered as a WL instance (MacroTools.Instances): no world-tree immortality, Summon Legion or slipstream
+  //     across its border -- like Outland and Argus
+  // 0.84 (maintainer): the gates have their own models (Dungeons/DungeonObjects: a circle, a gold mine, the
+  // Undercity's iron gate) and the world entrance stands from the start too, shut -- everyone sees that something
+  // will happen there. The entrance can also be an existing building that has the waygate ability (Shadowforge
+  // City). Open(): both gates open, the buildings go to the owner (they stay invulnerable).
   internal sealed class Instance
   {
-    private const int Waygate = 1853319028;      // nwgt (stock Waygate)
-    private const int Rocks = 1280602723;        // LTrc (stock Rock Chunks)
-    private const int SightBlocker = 1498704994; // YTlb (stock Line of Sight Blocker)
-    private const float RingInset = 70f;         // from the walkable edge
-    private const float RingStep = 160f;
+    internal const int StockWaygate = 1853319028; // nwgt
 
     internal readonly string Name;
-    internal readonly float CenterX;
-    internal readonly float CenterY;
-    private readonly float _half;
+    private readonly Rectangle _area;
+    private readonly float _gateX, _gateY;     // the inner waygate
+    private readonly float _arriveX, _arriveY; // where the entrance puts you (a step from the inner gate)
+    private readonly int _gateType;
     private readonly List<unit> _buildings = new();
     private unit _gate;
     private unit _entrance;
+    private bool _open;
+    private float _exitX, _exitY;
 
-    internal Instance(string name, float minX, float minY, float maxX, float maxY)
+    internal Instance(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,
+      float arriveY)
     {
       Name = name;
-      CenterX = (minX + maxX) / 2f;
-      CenterY = (minY + maxY) / 2f;
-      _half = (maxX - minX) / 2f;
+      _area = area;
+      _gateType = gateType;
+      _gateX = gateX;
+      _gateY = gateY;
+      _arriveX = arriveX;
+      _arriveY = arriveY;
+      _exitX = gateX;
+      _exitY = gateY;
     }
 
-    // buildings: unit types and their offsets from the middle (keep it symmetric)
-    internal void Prepare(int[] types, float[] dx, float[] dy)
-    {
-      var r = _half - RingInset;
-      for (var d = -r; d <= r; d += RingStep)
-      {
-        Edge(CenterX + d, CenterY - r);
-        Edge(CenterX + d, CenterY + r);
-        Edge(CenterX - r, CenterY + d);
-        Edge(CenterX + r, CenterY + d);
-      }
+    internal bool IsOpen => _open;
 
+    // 0.87.0: the world entrance (the Totem Lodge of Timbermaw Hold, the Exodar's ship)
+    internal unit Entrance => _entrance;
+
+    internal float GateX => _gateX;
+
+    internal float GateY => _gateY;
+
+    internal bool Contains(float x, float y) => _area.Contains(x, y);
+
+    // buildings: unit types and their spots (x, y), facing 270
+    internal void Prepare(int[] types, float[] x, float[] y)
+    {
       var passive = Player(PLAYER_NEUTRAL_PASSIVE);
-      _gate = CreateUnit(passive, Waygate, CenterX, CenterY, 270f);
+      _gate = CreateUnit(passive, _gateType, _gateX, _gateY, 270f);
       SetUnitInvulnerable(_gate, true);
       WaygateActivate(_gate, false);
       for (var i = 0; i < types.Length; i++)
       {
-        var u = CreateUnit(passive, types[i], CenterX + dx[i], CenterY + dy[i], 270f);
+        var u = CreateUnit(passive, types[i], x[i], y[i], 270f);
         SetUnitInvulnerable(u, true);
         _buildings.Add(u);
       }
+
+      var wl = new MacroTools.Instances.Instance(_area);
+      wl.AddGate(new Gate(() => new Point(_gateX, _gateY), () => new Point(_exitX, _exitY)));
+      InstanceSystem.Register(wl);
     }
 
-    private static void Edge(float x, float y)
+    // 0.84: the world entrance, shut until Open; (exitX, exitY) = where the inner gate puts you
+    internal void PlaceEntrance(int type, float x, float y, float exitX, float exitY)
     {
-      var rock = CreateDestructable(Rocks, x, y, GetRandomReal(0f, 360f), 1f, GetRandomInt(0, 2));
-      SetDestructableInvulnerable(rock, true);
-      CreateDestructable(SightBlocker, x, y, 0f, 1f, 0);
+      if (_entrance != null)
+      {
+        return;
+      }
+
+      var u = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), type, x, y, 270f);
+      SetUnitInvulnerable(u, true);
+      UseEntrance(u, exitX, exitY);
     }
 
-    // the entrance at (x, y) -- both waygates open; the buildings to the owner (they stay invulnerable)
+    // 0.84: an existing building with the waygate ability is the entrance (its owner and life are left alone)
+    internal void UseEntrance(unit entrance, float exitX, float exitY)
+    {
+      _entrance = entrance;
+      _exitX = exitX;
+      _exitY = exitY;
+      WaygateActivate(_entrance, false);
+    }
+
+    // the entrance at (x, y), a stock waygate (the Undercity: Lordaeron's palace ruins) -- then Open(owner)
     internal void Open(player owner, float x, float y)
+    {
+      PlaceEntrance(StockWaygate, x, y, x, y - 250f);
+      Open(owner);
+    }
+
+    // 0.87.0 (the Exodar, Factions/Draenei/ExodarShip): both gates shut while the ship flies -- nobody gets in or out
+    internal void Close()
+    {
+      if (_entrance != null)
+      {
+        WaygateActivate(_entrance, false);
+      }
+
+      if (_gate != null)
+      {
+        WaygateActivate(_gate, false);
+      }
+    }
+
+    // 0.87.0: the entrance stands at (x, y) now, the inner gate puts you out at (exitX, exitY); both gates open again
+    // (only if the instance was opened before)
+    internal void MoveEntrance(float x, float y, float exitX, float exitY)
     {
       if (_entrance == null)
       {
-        _entrance = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Waygate, x, y, 270f);
-        SetUnitInvulnerable(_entrance, true);
+        return;
       }
 
-      WaygateSetDestination(_entrance, CenterX, CenterY - 250f);
+      SetUnitPosition(_entrance, x, y);
+      _exitX = exitX;
+      _exitY = exitY;
+      if (_open)
+      {
+        WaygateSetDestination(_entrance, _arriveX, _arriveY);
+        WaygateActivate(_entrance, true);
+        WaygateSetDestination(_gate, _exitX, _exitY);
+        WaygateActivate(_gate, true);
+      }
+    }
+
+    // both waygates open; the buildings to the owner (they stay invulnerable)
+    internal void Open(player owner)
+    {
+      if (_entrance == null || _gate == null)
+      {
+        return;
+      }
+
+      _open = true;
+      WaygateSetDestination(_entrance, _arriveX, _arriveY);
       WaygateActivate(_entrance, true);
-      WaygateSetDestination(_gate, x, y - 250f);
+      WaygateSetDestination(_gate, _exitX, _exitY);
       WaygateActivate(_gate, true);
       for (var i = 0; i < _buildings.Count; i++)
       {

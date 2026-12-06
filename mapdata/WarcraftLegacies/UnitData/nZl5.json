@@ -1,0 +1,103 @@
+{
+  "OldId": "ncks",
+  "NewId": "nZl5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Centaur Shaman"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Centaur)"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZl5,AZl6"
+    },
+    {
+      "Id": "udaa",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "magic"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 22
+    },
+    {
+      "Id": "uhpm",
+      "Value": 580
+    },
+    {
+      "Id": "umpm",
+      "Value": 400
+    },
+    {
+      "Id": "umpi",
+      "Value": 250
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 1.25
+    },
+    {
+      "Id": "ufoo",
+      "Value": 3
+    },
+    {
+      "Id": "umvs",
+      "Value": 350
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\CentaurKhan\\CentaurKhan"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.25
+    },
+    {
+      "Id": "uclr",
+      "Value": 145
+    },
+    {
+      "Id": "uclg",
+      "Value": 215
+    },
+    {
+      "Id": "uclb",
+      "Value": 255
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Ethereal centaur spirit-caller that hurls magic bolts. Casts Healing Ward and Gale Winds."
+    }
+  ]
+}

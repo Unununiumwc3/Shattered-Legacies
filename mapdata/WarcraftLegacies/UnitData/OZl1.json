@@ -1,0 +1,120 @@
+{
+  "OldId": "Otch",
+  "NewId": "OZl1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Khan of the Galak"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Khan Ablinh"
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AEfk,AEev,ANba,AZl7,Aamk"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Centaur)"
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCentaurArcher.blp"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\CentaurArcher\\CentaurArcher"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Khan Ablinh"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Khan Ablinh"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Khan Ablinh"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The Galak archers of the southern Barrens and the Needles. Innate Trueshot Aura (+10% ranged attack damage). Fan of Knives, Evasion, Black Arrow; ultimate Stampede."
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "AGI"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.65
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,AZl1"
+    },
+    {
+      "Id": "ussc",
+      "Value": 1.65,
+      "Type": 1
+    },
+    {
+      "Id": "ua1w",
+      "Value": "missile",
+      "Type": 3
+    },
+    {
+      "Id": "ua1r",
+      "Value": 600
+    },
+    {
+      "Id": "ua1m",
+      "Value": "Abilities\\Weapons\\Arrow\\ArrowMissile.mdl",
+      "Type": 3
+    },
+    {
+      "Id": "ua1z",
+      "Value": 1100
+    },
+    {
+      "Id": "ua1t",
+      "Value": "pierce",
+      "Type": 3
+    },
+    {
+      "Id": "ua1g",
+      "Value": "air,ground,structure,ward",
+      "Type": 3
+    }
+  ]
+}

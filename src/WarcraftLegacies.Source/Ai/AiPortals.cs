@@ -24,9 +24,10 @@ namespace WarcraftLegacies.Source.Ai
     private const string FxIn = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl";
     private const string FxOut = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl";
 
-    private static trigger _enter;
     private static Dictionary<region, unit> _gateOf = new();
-    private static HashSet<unit> _watched = new();
+    private static Dictionary<unit, region> _watched = new();
+    private static Dictionary<unit, rect> _watchBounds = new();
+    private static Dictionary<unit, trigger> _watchTriggers = new();
     private static Dictionary<unit, unit> _ticket = new();     // unit -> waygate it should take
     private static Dictionary<unit, float> _exitX = new();
     private static Dictionary<unit, float> _exitY = new();
@@ -44,25 +45,28 @@ namespace WarcraftLegacies.Source.Ai
     // called for the waygate of every portal edge (AiRoutes.AddPortalEdge); once per waygate
     internal static void Watch(unit gate)
     {
-      if (gate == null || _watched.Contains(gate))
+      if (gate == null || GetUnitTypeId(gate) == 0) return;
+      float gx = GetUnitX(gate), gy = GetUnitY(gate);
+      if (_watched.ContainsKey(gate))
       {
+        var old = _watchBounds[gate];
+        if (GetRectCenterX(old) == gx && GetRectCenterY(old) == gy) return;
+        var existing = _watched[gate];
+        RegionClearRect(existing, old);
+        SetRect(old, gx - Area, gy - Area, gx + Area, gy + Area);
+        RegionAddRect(existing, old);
         return;
       }
-
-      if (_enter == null)
-      {
-        _enter = CreateTrigger();
-        TriggerAddAction(_enter, OnEnter);
-      }
-
-      _watched.Add(gate);
-      float gx = GetUnitX(gate), gy = GetUnitY(gate);
       var box = Rect(gx - Area, gy - Area, gx + Area, gy + Area);
       var reg = CreateRegion();
       RegionAddRect(reg, box);
-      RemoveRect(box);
+      var enter = CreateTrigger();
+      TriggerAddAction(enter, OnEnter);
+      TriggerRegisterEnterRegion(enter, reg, null);
+      _watched[gate] = reg;
+      _watchBounds[gate] = box;
+      _watchTriggers[gate] = enter;
       _gateOf[reg] = gate;
-      TriggerRegisterEnterRegion(_enter, reg, null);
     }
 
     // on issue (AiRoutes.Chain): close enough to teleport now -- the enter event will not come
@@ -77,6 +81,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void SetTicket(unit u, unit gate, float ex, float ey, float dx, float dy)
     {
+      Watch(gate); // moved gates must have their entry region updated before issuing a ticket
       _ticket[u] = gate;
       _exitX[u] = ex;
       _exitY[u] = ey;
@@ -97,10 +102,32 @@ namespace WarcraftLegacies.Source.Ai
     // result does not depend on the dictionary's iteration order (desync-safe).
     internal static void Clean()
     {
+      var goneGates = new List<unit>();
+      var liveGates = new List<unit>();
+      foreach (var entry in _watched)
+      {
+        if (GetUnitTypeId(entry.Key) == 0 || GetUnitState(entry.Key, UNIT_STATE_LIFE) <= 0.405f)
+          goneGates.Add(entry.Key);
+        else liveGates.Add(entry.Key);
+      }
+      foreach (var liveGate in liveGates) Watch(liveGate);
+      foreach (var gate in goneGates)
+      {
+        var reg = _watched[gate];
+        DestroyTrigger(_watchTriggers[gate]);
+        RemoveRegion(reg);
+        RemoveRect(_watchBounds[gate]);
+        _gateOf.Remove(reg);
+        _watched.Remove(gate);
+        _watchBounds.Remove(gate);
+        _watchTriggers.Remove(gate);
+        _fxAt.Remove(gate);
+      }
       var dead = new List<unit>();
       foreach (var kv in _ticket)
       {
-        if (GetUnitTypeId(kv.Key) == 0 || GetUnitState(kv.Key, UNIT_STATE_LIFE) <= 0.405f)
+        if (GetUnitTypeId(kv.Key) == 0 || GetUnitState(kv.Key, UNIT_STATE_LIFE) <= 0.405f
+            || GetUnitTypeId(kv.Value) == 0 || GetUnitState(kv.Value, UNIT_STATE_LIFE) <= 0.405f)
         {
           dead.Add(kv.Key);
         }
@@ -182,7 +209,7 @@ namespace WarcraftLegacies.Source.Ai
       Teleports++;
       _depth++;
       AiTrack.Ordered(u, dx, dy, AiTrack.KPortal); // 0.48.3: measurement (rest of the chain after the teleport)
-      if (!AiRoutes.Chain(GetOwningPlayer(u), u, dx, dy))
+      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, dx, dy))
       {
         AiScheduler.CountOrder(u, dx, dy);
         IssuePointOrderById(u, OrderAttack, dx, dy);
@@ -255,12 +282,12 @@ namespace WarcraftLegacies.Source.Ai
       {
         _tombMarker = Marker(_tombMarker, TombX, TombY);
         _argusMarker = Marker(_argusMarker, ArgusX, ArgusY);
-        if (AiRoutes.AddPortalEdge(_tombMarker, ArgusLandX, ArgusLandY))
+        if (AiRouteLive.AddPortalEdge(_tombMarker, ArgusLandX, ArgusLandY))
         {
           BotPortals = BotPortals + " tomb->Argus";
         }
 
-        if (AiRoutes.AddPortalEdge(_argusMarker, TombLandX, TombLandY))
+        if (AiRouteLive.AddPortalEdge(_argusMarker, TombLandX, TombLandY))
         {
           BotPortals = BotPortals + " Argus->tomb";
         }
@@ -270,12 +297,12 @@ namespace WarcraftLegacies.Source.Ai
       {
         _riftMaw = Marker(_riftMaw, AiConfig.RiftMawX, AiConfig.RiftMawY);
         _riftHigh = Marker(_riftHigh, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY);
-        if (AiRoutes.AddPortalEdge(_riftMaw, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY))
+        if (AiRouteLive.AddPortalEdge(_riftMaw, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY))
         {
           BotPortals = BotPortals + " rift->Highlands";
         }
 
-        if (AiRoutes.AddPortalEdge(_riftHigh, AiConfig.RiftMawX, AiConfig.RiftMawY))
+        if (AiRouteLive.AddPortalEdge(_riftHigh, AiConfig.RiftMawX, AiConfig.RiftMawY))
         {
           BotPortals = BotPortals + " rift->Maw";
         }
@@ -339,12 +366,12 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var n = 0;
-      if (AiRoutes.AddPortalEdge(_dmA, GetUnitX(b), GetUnitY(b) - 192f))
+      if (AiRouteLive.AddPortalEdge(_dmA, GetUnitX(b), GetUnitY(b) - 192f))
       {
         n++;
       }
 
-      if (AiRoutes.AddPortalEdge(_dmB, GetUnitX(a), GetUnitY(a) - 192f))
+      if (AiRouteLive.AddPortalEdge(_dmB, GetUnitX(a), GetUnitY(a) - 192f))
       {
         n++;
       }
@@ -354,10 +381,34 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void AddStatic()
     {
-      AddBotPortals();
-      AddDalaranGates();
-      AiFerries.AddEdges(); // 0.50: ferry piers (bot-only, hidden markers)
-      AddLegionTeleporters();
+      // 0.81.0: every part on its own -- one error (0.73.0-0.80.0: Dalaran's Way Gates) skipped all that followed:
+      // no ferry, no Legion teleporter, no Dark Portal edge for the rest of the game. The ferries come first now.
+      Step("ferries", AiFerries.AddEdges); // 0.50: ferry piers (bot-only, hidden markers)
+      Step("bot portals", AddBotPortals);
+      Step("dalaran gates", AddDalaranGates);
+      Step("legion teleporters", AddLegionTeleporters);
+      Step("dark portal", AddDarkPortal);
+    }
+
+    private static readonly HashSet<string> _stepFailed = new();
+
+    private static void Step(string name, System.Action step)
+    {
+      try
+      {
+        step();
+      }
+      catch (System.Exception e)
+      {
+        if (_stepFailed.Add(name))
+        {
+          SimpleBot.LogPin("portal rebuild: " + name + " failed (" + e.Message + ") -- the other parts still run");
+        }
+      }
+    }
+
+    private static void AddDarkPortal()
+    {
       if (!_dpSearched)
       {
         _dpSearched = true;
@@ -377,14 +428,14 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      if (AiRoutes.IsPortalEdgeGate(_dpEk) || AiRoutes.IsPortalEdgeGate(_dpOut))
+      if (AiRouteLive.IsPortalEdgeGate(_dpEk) || AiRouteLive.IsPortalEdgeGate(_dpOut))
       {
         DarkPortalState = "open (live waygate edges)";
         return;
       }
 
-      var a = AiRoutes.AddPortalEdge(_dpEk, DpToOutX, DpToOutY);
-      var b = AiRoutes.AddPortalEdge(_dpOut, DpToEkX, DpToEkY);
+      var a = AiRouteLive.AddPortalEdge(_dpEk, DpToOutX, DpToOutY);
+      var b = AiRouteLive.AddPortalEdge(_dpOut, DpToEkX, DpToEkY);
       DarkPortalState = "open (added by the bot: " + (a ? "EK->Outland " : "") + (b ? "Outland->EK" : "") + ")";
     }
 
@@ -466,7 +517,7 @@ namespace WarcraftLegacies.Source.Ai
         var dx = GetUnitX(u) - 22939f;
         var dy = GetUnitY(u) - (-29345f);
         var north = dx * dx + dy * dy < 300f * 300f;
-        if (AiRoutes.AddPortalEdge(u, north ? 3587f : 11000f, north ? 20680f : 6424f))
+        if (AiRouteLive.AddPortalEdge(u, north ? 3587f : 11000f, north ? 20680f : 6424f))
         {
           n++;
         }
@@ -503,7 +554,7 @@ namespace WarcraftLegacies.Source.Ai
       // 0.48.2: own line -- the dump cuts long lines (these parts were lost in 0.48.1)
       o.Add("portal states: Dark Portal " + DarkPortalState + "; bot portals:" + BotPortals + "; Legion teleporters "
             + LegionTeleporterState + "; Dalaran Way Gates " + DalaranGates);
-      o.Add(AiGates.GateLine());
+      o.Add(AiBotGates.Line());
 
       // WL's own waygates (not the AI pairs of Neutral Extra): where, owner, active, hidden, destination
       var g = CreateGroup();
@@ -527,7 +578,7 @@ namespace WarcraftLegacies.Source.Ai
           o.Add("  WL waygate " + GetUnitName(u) + " @" + I2S(R2I(GetUnitX(u))) + "," + I2S(R2I(GetUnitY(u)))
                 + " P" + I2S(pl) + " active=" + (WaygateIsActive(u) ? "1" : "0") + " hidden="
                 + (IsUnitHidden(u) ? "1" : "0") + " -> " + I2S(R2I(WaygateGetDestinationX(u))) + ","
-                + I2S(R2I(WaygateGetDestinationY(u))) + (AiRoutes.IsPortalEdgeGate(u) ? " edge" : " no-edge"));
+                + I2S(R2I(WaygateGetDestinationY(u))) + (AiRouteLive.IsPortalEdgeGate(u) ? " edge" : " no-edge"));
         }
       }
 

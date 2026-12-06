@@ -10,6 +10,7 @@ namespace WarcraftLegacies.Source.Factions.Ahnqiraj.UnitTraits.SpellConduction;
 public sealed class SpellConductionTrait : UnitTrait, IEffectOnCreated
 {
   private readonly List<unit> _conductors = new();
+  private bool _isRedirecting; // [SL] Prevent re-entrant IsDamaged cascades (e.g. Spirit Link / death damage).
 
   /// <summary>
   /// The research required for this ability to work.
@@ -47,9 +48,18 @@ public sealed class SpellConductionTrait : UnitTrait, IEffectOnCreated
 
   private void OnDamageTaken()
   {
+    if (_isRedirecting)
+    {
+      return;
+    }
+
     var target = @event.Unit;
     var attackType = @event.AttackType;
+    var damageType = @event.DamageType;
+    var eventDamage = @event.Damage;
     if (_conductors.Count == 0 ||
+        eventDamage <= 0f ||
+        damageType == damagetype.SpiritLink ||
         !RedirectableAttackTypes.Contains(attackType) ||
         UnitTypeTraitRegistry.UnitHasTrait(target, typeof(SpellConductionTrait)))
     {
@@ -57,32 +67,39 @@ public sealed class SpellConductionTrait : UnitTrait, IEffectOnCreated
     }
 
     var damageSource = @event.DamageSource;
-    var damageType = @event.DamageType;
     var weaponType = @event.WeaponType;
-    var eventDamage = @event.Damage;
 
-    for (var i = 0; i < _conductors.Count;)
+    _isRedirecting = true;
+    try
     {
-      var conductor = _conductors[i];
-      if (!conductor.Alive)
+      for (var i = 0; i < _conductors.Count;)
       {
-        _conductors.RemoveAt(i);
-        continue;
-      }
+        var conductor = _conductors[i];
+        if (!conductor.Alive)
+        {
+          _conductors.RemoveAt(i);
+          continue;
+        }
 
-      i++;
-      if (conductor.Owner.GetTechResearched(RequiredResearch, false) <= 0 ||
-          !CastFilters.IsTargetAllyAndAlive(conductor, target) ||
-          !IsInRange(conductor, target))
-      {
-        continue;
-      }
+        i++;
+        if (conductor == target ||
+            conductor.Owner.GetTechResearched(RequiredResearch, false) <= 0 ||
+            !CastFilters.IsTargetAllyAndAlive(conductor, target) ||
+            !IsInRange(conductor, target))
+        {
+          continue;
+        }
 
-      var redirectedDamage = eventDamage * RedirectionPercentage;
-      eventDamage *= 1 - RedirectionPercentage;
-      @event.Damage = eventDamage;
-      conductor.TakeDamage(damageSource, redirectedDamage, false, true,
-        attackType, damageType, weaponType);
+        var redirectedDamage = eventDamage * RedirectionPercentage;
+        eventDamage *= 1 - RedirectionPercentage;
+        @event.Damage = eventDamage;
+        conductor.TakeDamage(damageSource, redirectedDamage, false, true,
+          attackType, damageType, weaponType);
+      }
+    }
+    finally
+    {
+      _isRedirecting = false;
     }
   }
 

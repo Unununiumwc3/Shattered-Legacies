@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace MacroTools.GameTime;
@@ -19,9 +19,9 @@ internal sealed class TurnScheduler
   /// <param name="end">The last eligible turn, or <see cref="TurnCallback.Infinite"/> for no limit.</param>
   /// <param name="step">The number of turns between executions.</param>
   /// <param name="condition">An optional predicate that must return <see langword="true"/> for execution.</param>
-  public void Register(int start, Action callback, int end = TurnCallback.Infinite, int step = 1, Func<bool>? condition = null)
+  public void Register(int start, Action callback, int end = TurnCallback.Infinite, int step = 1, Func<bool>? condition = null, string diagnosticName = "")
   {
-    Register(new TurnCallback(start, end, step, callback, condition));
+    Register(new TurnCallback(start, end, step, callback, condition, diagnosticName));
   }
 
   private void Register(TurnCallback callback)

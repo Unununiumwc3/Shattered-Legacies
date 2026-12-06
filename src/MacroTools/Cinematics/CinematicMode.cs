@@ -50,7 +50,7 @@ public static class CinematicMode
   /// </summary>
   public static void EndEarly()
   {
-    _cinematicTimer.Dispose();
+    // [SL] TimerEnd() pauses and disposes _cinematicTimer once (avoid double-dispose).
     TimerEnd();
   }
 
@@ -83,6 +83,9 @@ public static class CinematicMode
     volumegroup.Reset();
     SOUND_VOLUMEGROUP_AMBIENTSOUNDS.SetVolume(0.4f);
 
+    // [SL] Pause active timers before DestroyTimer.
+    _cinematicTimer.Pause();
+    _musicTimer.Pause();
     _cinematicTimer.Dispose();
     _musicTimer.Dispose();
     _state = CinematicState.Finished;

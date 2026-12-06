@@ -17,7 +17,35 @@ namespace WarcraftLegacies.Source.Ai
     // 0.71.0: the escort's next stop (call it whenever it changes); the army walks ahead of the escort towards it
     public static void SetEscortGoal(player p, float x, float y) => AiMissions.SetEscortGoal(p, x, y);
 
+    // Composable movement goal API: fork quests, events and factions can declare strategic goals for bots without
+    // modifying AiRoutes/AiCombat. Goals route cleanly through AiRouteChains, AiPortals and AiFerries.
+    public static void SetPointGoal(player p, string key, int kind, float x, float y,
+      int priority = AiGoalPriority.Normal, float durationSec = 0f, float radius = 600f,
+      bool wholeArmy = true, bool completeOnArrive = false) =>
+      AiGoals.SetPoint(p, key, kind, x, y, priority, durationSec, radius, wholeArmy, completeOnArrive);
+
+    public static void SetUnitGoal(player p, string key, int kind, unit target,
+      int priority = AiGoalPriority.Normal, float durationSec = 0f, bool wholeArmy = true) =>
+      AiGoals.SetUnit(p, key, kind, target, priority, durationSec, wholeArmy);
+
+    public static void SetCpGoal(player p, string key, int cpUnitTypeId,
+      int priority = AiGoalPriority.Normal, float durationSec = 0f, bool wholeArmy = false)
+    {
+      var cp = SimpleBot.SafeCp(cpUnitTypeId);
+      if (cp != null && cp.Unit != null)
+      {
+        AiGoals.SetUnit(p, key, AiGoalKind.CaptureCp, cp.Unit, priority, durationSec, wholeArmy);
+      }
+    }
+
+    public static void ClearGoal(player p, string key) => AiGoals.Clear(p, key);
+    public static void ClearGoals(player p) => AiGoals.ClearAll(p);
+    public static bool HasGoal(player p, string key) => AiGoals.Has(p, key);
+
     public static bool IsBot(player p) => SimpleBot.IsBot(p);
+
+    // 0.88.0: the bot's landmass id of a point (0 = Eastern Kingdoms / Northrend, 1 = Kalimdor; Geography's grid)
+    public static int Landmass(float x, float y) => Geography.Landmass(x, y);
 
     public static void StopBot(player p)
     {
@@ -44,7 +72,23 @@ namespace WarcraftLegacies.Source.Ai
 
     // Runs a periodic task isolated: an error is written once to the pinned log ("TICK ERROR in <name>") and never
     // stops the caller. Also records the task for the freeze heartbeat.
-    public static void Safe(string name, System.Action task) => SimpleBot.Safe(name, task);
+    public static void Safe(string name, System.Action task) => AiDiag.Safe(name, task);
+
+    // 0.90.2: pre-op freeze checkpoint and diagnostic counters for non-Ai code (DeadminesArena, QuilboarPlague,
+    // TimelineSystem). 0.91.0: the gate counter is gone with the gate pathing toggles (WL's Gate.cs is upstream again).
+    public static void Checkpoint(string tag) => AiDiag.Checkpoint(tag);
+
+    // 0.91.0: repeating work of code outside Ai/ -- runs in the bot's scheduler (0.25-s slots; the period is rounded
+    // to whole slots) through Safe, so it is in the heartbeat's task ring and the dump's load table. Use it instead of
+    // a periodic WC3 timer. Stop() ends it (instead of DestroyTimer).
+    public static AiRepeat Every(string name, float seconds, System.Action run) =>
+      new AiRepeat(AiScheduler.Every(name, seconds, run));
+    public static void RecordArenaPush() => AiDiag.RecordArenaPush();
+    public static void SetPlagueActive() => AiDiag.PlagueActive = true;
+    public static void SetLastTurningPoint(string text) => AiDiag.LastTurningPoint = text;
+
+    // 0.91.0: the diagnostic files (dumps, heartbeat, checkpoint) go to CustomMapData\<folder>\ (WC3 creates it)
+    public static void SetLogFolder(string folder) => AiDiag.LogFolder = folder ?? "";
 
     // --- world -----------------------------------------------------------------------------------------------
 
@@ -67,6 +111,9 @@ namespace WarcraftLegacies.Source.Ai
 
     // Hero types a faction's bot trains, best first. Replaces the list for that faction name (e.g. a faction
     // renamed by a fork).
+    // 0.81.0: phases of one hero (the bot never trains another phase while one lives or waits for a revive)
+    public static void RegisterHeroFamily(params int[] types) => AiConfig.HeroFamilies.Add(types);
+
     public static void RegisterHeroes(string factionName, List<int> heroTypes)
     {
       AiConfig.Heroes[factionName] = heroTypes;
@@ -106,6 +153,13 @@ namespace WarcraftLegacies.Source.Ai
     // 0.72.0: a debug chat command of the fork ("-testkit ..."), gated like the bot's control commands (AiDebug.Access:
     // off in a release build). The command text is read with GetEventPlayerChatString inside the action.
     public static void RegisterDebugCommand(string cmd, System.Action act) => AiDebug.RegisterControl(cmd, act);
+
+    // 0.79.0: a bot's caster-research pace (SimpleBot's tech pool: 2 + one step per 2 min + one per CP captured)
+    public static int CpCaptures(player p) =>
+      SimpleBot._cpCaptures.TryGetValue(GetPlayerId(p), out var n) ? n : 0;
+
+    // 0.79.0: train / research for free (gold and lumber topped up for the order, restored right after)
+    public static bool FreeOrder(player p, unit building, int orderId) => AiTech.FreeOrder(p, building, orderId);
 
     public static void RegisterHeadquarters(string faction, int[] types)
     {
@@ -153,6 +207,8 @@ namespace WarcraftLegacies.Source.Ai
 
     // 0.46: the bots' unit budget = base + perCp x held CPs (AiBudget). A different base per faction, e.g. to balance
     // teams; default for all factions: AiBudget.Base (40).
+    public static void OpenFerry(string nameA) => AiFerries.OpenEventFerry(nameA);
+
     public static void SetBudgetBase(string factionName, int baseFood)
     {
       AiBudget.SetBase(factionName, baseFood);
@@ -164,6 +220,22 @@ namespace WarcraftLegacies.Source.Ai
       {
         into[kv.Key] = kv.Value;
       }
+    }
+  }
+
+  // 0.91.0: a running AiApi.Every task
+  public sealed class AiRepeat
+  {
+    private readonly AiTask _task;
+
+    internal AiRepeat(AiTask task)
+    {
+      _task = task;
+    }
+
+    public void Stop()
+    {
+      _task.Stopped = true;
     }
   }
 }

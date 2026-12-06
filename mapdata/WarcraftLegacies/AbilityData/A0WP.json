@@ -124,7 +124,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Sacrifices a friendly Undead unit, giving 35% of its hit points to the caster and 25% of it\u0027s hit points in mana. Prioritises summoned units."
+      "Value": "Sacrifices a friendly Undead unit, giving 35% of its hit points to the caster and 25% of it's hit points in mana. Prioritises summoned units."
     },
     {
       "Id": "abpx",
@@ -133,7 +133,12 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNDarkRitual.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBurningLegionLich.blp"
+    },
+    {
+      "Id": "arar",
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBurningLegionLich.blp",
+      "Type": 3
     }
   ]
 }

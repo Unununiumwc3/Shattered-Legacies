@@ -189,8 +189,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       // 0.63.1 (maintainer: the Illidari had no Hourglass): a faction picked AFTER this moment (a slow pick in its
       // dialog) got none -- every later faction change now gives the player one if his faction has a turning point
       PlayerData.FactionChange += e => AiApi.Safe("hourglass late", () => Late(e.Player));
-      var watch = CreateTimer();
-      TimerStart(watch, 5f, true, () => AiApi.Safe("hourglass watch", Watch));
+      AiApi.Every("hourglass watch", 5f, Watch);
     }
 
     private static void Late(player p)

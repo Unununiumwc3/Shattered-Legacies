@@ -249,6 +249,10 @@
       "Id": "umdl",
       "Type": 3,
       "Value": "war3mapImported\\FoundryIronHordeV1_01.mdl"
+    },
+    {
+      "Id": "ua1z",
+      "Value": 900
     }
   ]
 }

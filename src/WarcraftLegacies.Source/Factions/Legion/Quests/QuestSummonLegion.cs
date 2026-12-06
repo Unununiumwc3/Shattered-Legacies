@@ -54,8 +54,11 @@ public sealed class QuestSummonLegion : QuestData
 
     timer.Create().Start(0.5f, false, () =>
     {
+      // [SL] Deactivate native waygates before RemoveUnit to avoid Reforged pathfinder crashes.
+      _legionTeleporter1.WaygateActive = false;
       _legionTeleporter1.Dispose();
 
+      _legionTeleporter2.WaygateActive = false;
       _legionTeleporter2.Dispose();
 
       @event.ExpiredTimer.Dispose();
@@ -106,7 +109,8 @@ public sealed class QuestSummonLegion : QuestData
       : new Point(0, 0);
     _interiorPortal.SetOwner(player.NeutralAggressive);
     var exteriorPortal = unit.Create(whichPlayer ?? player.NeutralAggressive, UNIT_N037_DEMON_PORTAL, exteriorPortalPosition.X, exteriorPortalPosition.Y, 0);
-    exteriorPortal.SetWaygateDestination(_interiorPortal.GetPosition());
-    _interiorPortal.SetWaygateDestination(exteriorPortal.GetPosition());
+    // [SL] Offset reciprocal waygate exits outside the Wrp1/Wrp2=500 (+-250) teleport zone.
+    exteriorPortal.SetWaygateDestination(_interiorPortal.GetSafeWaygateExit());
+    _interiorPortal.SetWaygateDestination(exteriorPortal.GetSafeWaygateExit());
   }
 }

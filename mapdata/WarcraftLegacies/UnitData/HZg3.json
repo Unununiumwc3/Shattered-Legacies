@@ -1,0 +1,44 @@
+{
+  "OldId": "Hpal",
+  "NewId": "HZg3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Imperial Cavalry Captain"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Captain Marwyn"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\human\\TheCaptain\\TheCaptain.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTheCaptain.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AHhb,AHad,AOae,AHre,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

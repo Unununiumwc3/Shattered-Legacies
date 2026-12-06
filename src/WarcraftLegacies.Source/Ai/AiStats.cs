@@ -155,7 +155,7 @@ namespace WarcraftLegacies.Source.Ai
           for (var i = 0; i < ids.Count; i++)
           {
             var id = ids[i];
-            if (SimpleBot.ListHas(seen, id) || d.ContainsKey(id))
+            if (AiProduction.ListHas(seen, id) || d.ContainsKey(id))
             {
               continue;
             }

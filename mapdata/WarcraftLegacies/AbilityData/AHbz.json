@@ -192,7 +192,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Calls down waves of freezing ice shards that damage units in a target area. |n|n|cffffcc00Level 1|r - \u003CAHbz,DataA1\u003E waves at \u003CAHbz,DataB1\u003E damage each. |n|cffffcc00Level 2|r - \u003CAHbz,DataA2\u003E waves at \u003CAHbz,DataB2\u003E damage each. |n|cffffcc00Level 3|r - \u003CAHbz,DataA3\u003E waves at \u003CAHbz,DataB3\u003E damage each. |n|cffffcc00Level 4|r - \u003CAHbz,DataA4\u003E waves at \u003CAHbz,DataB4\u003E damage each."
+      "Value": "Calls down waves of freezing ice shards that damage units in a target area. |n|n|cffffcc00Level 1|r - <AHbz,DataA1> waves at <AHbz,DataB1> damage each. |n|cffffcc00Level 2|r - <AHbz,DataA2> waves at <AHbz,DataB2> damage each. |n|cffffcc00Level 3|r - <AHbz,DataA3> waves at <AHbz,DataB3> damage each. |n|cffffcc00Level 4|r - <AHbz,DataA4> waves at <AHbz,DataB4> damage each."
     },
     {
       "Level": 4,
@@ -204,7 +204,27 @@
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls down \u003CAHbz,DataA4\u003E freezing ice shard waves; each wave deals \u003CAHbz,DataB4\u003E damage to units in an area."
+      "Value": "Calls down <AHbz,DataA4> freezing ice shard waves; each wave deals <AHbz,DataB4> damage to units in an area."
+    },
+    {
+      "Level": 4,
+      "Pointer": 4,
+      "Id": "Hbz4",
+      "Type": 2,
+      "Value": 0.5
+    },
+    {
+      "Level": 4,
+      "Pointer": 5,
+      "Id": "Hbz5",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 200.0
     }
   ]
 }

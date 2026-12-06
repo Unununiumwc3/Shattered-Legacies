@@ -76,12 +76,18 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Curses a target enemy unit, causing it to have a \u003CAcrs,DataA2,%\u003E% chance to miss on an attack. |nLasts \u003CAcrs,Dur2\u003E seconds."
+      "Value": "Curses a target enemy unit, causing it to have a <Acrs,DataA2,%>% chance to miss on an attack. |nLasts <Acrs,Dur2> seconds."
     },
     {
       "Id": "auhk",
       "Type": 3,
       "Value": "Q"
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 1
     }
   ]
 }

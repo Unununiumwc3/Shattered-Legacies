@@ -21,7 +21,8 @@ public static class RefundZeroLimitUnits
     var refundAmount = whichUnit.IsUnitType(unittype.Hero) ? PlayerDistributor.HeroCost : unit.GoldCostOf(unitType);
     player.Gold += refundAmount;
 
-    whichUnit.Dispose();
+    // [SL] Defer RemoveUnit out of FinishesTraining / FinishesRevive event dispatch.
+    whichUnit.SafeDisposeDeferred();
   }
 
   /// <summary>

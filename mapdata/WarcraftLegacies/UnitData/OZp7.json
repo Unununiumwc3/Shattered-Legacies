@@ -1,0 +1,60 @@
+{
+  "OldId": "Obla",
+  "NewId": "OZp7",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Deadmines Pit Champion"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Brutus Ironfist"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\BanditLord\\BanditLord"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBanditLord.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.35
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1200
+    },
+    {
+      "Id": "ua1b",
+      "Value": 45
+    },
+    {
+      "Id": "udef",
+      "Value": 6
+    },
+    {
+      "Id": "ubba",
+      "Value": 75
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOcr,AEev,AHbh,AOws"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

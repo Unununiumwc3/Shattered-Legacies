@@ -17,6 +17,7 @@ Documents of the fork (the bot has its own set in `../Ai/`):
 | `Timelines/SCENARIO_CONCEPTS.md` | WHAT is planned: vocabulary, rules, decision register D1-D17, every slot |
 | `Timelines/timeline-overview.drawio` | the flow of all timelines (GENERATED, `tools/shattered-legacies/timelines/`) |
 | `Timelines/FACTION_UNITS.md` | units and heroes per WL faction (GENERATED, `unit_scan.py --md`) |
+| `Timelines/VOID_DUNGEONS.md` | the gated dungeons in the map's void: tool, what is placed where, the void that is left |
 | `Content/` | the content index: what the main map, the 24p map and stock WC3 offer, used or not (GENERATED; `Content/README.md`) |
 
 ## Layers
@@ -46,14 +47,21 @@ ShatteredLegacies/
     SlBotSetup.cs               everything handed to the bot (AiApi): production data, heroes, map title, pick rules
     SlAiData.g.cs               GENERATED (tools/shattered-legacies/ai/gen_ai_data.py): the Kezan buildings' bot data
   Content/                      GENERATED content index: REUSE.md + units / abilities / upgrades / items .tsv
+  Dungeons/
+  Events/                       0.88: Theramore / Jaina, Kalecgos (The Nexus), creep bosses, elite choices, the
+                                Kalimdor <-> Northrend crossing, the quilboar plague (objects: content_088.py)
+    VoidDungeons.cs             the void-area dungeons (Nazjatar, Shadowforge, Deadmines, Timbermaw Hold, the Exodar):
+                                gates + instances, shut until their fallback opens them (0.83 - 0.87)
+    DungeonObjects.g.cs         GENERATED (tools/shattered-legacies/content/void_dungeons.py): their CP types
   Testing/
-    TestKit.cs                  "-testkit": spawns a port bundle's heroes / artifacts for a short check (debug only, 0.72.0)
+    TestKit.cs                  "-testkit": spawns a port bundle's heroes / artifacts for a short check (debug only, 0.72.0;
+                                "council": Wise Council heroes, 0.80.0)
   Rules/
-    EliminationRule.cs          the fork's defeat rule (no CP for more than 5 turns), called from PlayerElimination ([SL])
     ScoreboardLines.cs          the fork's lines on WL's scoreboard (end goals, 0.59; [SL] FactionMultiboard.ExtraLines)
   Timelines/
     TimelineSetup.cs            entry point of the timelines
-    TimelineCatalog.cs          one turning-point definition per WL faction (mostly placeholders, see TIMELINES.md)
+    TimelineCatalog.cs          one turning-point definition per WL faction (overview: TIMELINES.md section 0; no
+                                placeholders since 0.87.1)
     Core/                       the engine:
       TurningPointDef / Kind / Source   what a turning point is
       TurningPointQuest.cs      a turning point as a WL quest (objectives: ObjectiveHqLost + the Hourglass decision)
@@ -63,8 +71,9 @@ ShatteredLegacies/
       TimelineSystem.cs         attaches the quests (FactionRegistered), HQ checks, bot decisions, effects
       Hourglass.cs              the Hourglass of Fate buildings and their per-player research limits
       HourglassData.g.cs        GENERATED (tools/shattered-legacies/timelines/gen_hourglass.py): its object ids
-      Effects/                  SwapFaction, LeaveBehind, StartArea, ChangeTeam, SplitFaction, Spawn -- the building
-                                blocks of turning points
+      Conquest.cs, LastConqueror.cs, ExclusivePath.cs  conquered vassals, their first master, one-claim paths
+      Effects/                  SwapFaction, LeaveBehind, StartArea, ChangeTeam, SplitFaction, Spawn, StartCps,
+                                TurnLevy, HeroRevival, Instance -- the building blocks of turning points
     Factions/<Faction>/         content per WL faction or new faction -- the template is in TIMELINES.md
       Quelthalas/               Quel'thalas -> WL's Sunfury (QuelthalasFallback, the full-turning-point pilot)
       Forsaken/                 Quel'thalas' betrayal -> the Forsaken (ForsakenBetrayal, the split pilot), the fork's
@@ -75,6 +84,15 @@ ShatteredLegacies/
       Illidari/                 IllidariFallback (0.63)
       KezanEnterprise/          the Kezan Enterprise (0.58: own faction): config, objects (generated), oil, trade
                                 (0.59), the Refugee Slave Camps (0.60), the end goal on the scoreboard, Quests/
+      Nazjatar/                 the naga of Azshara (0.84, the Sentinels' fallback in the Nazjatar dungeon): faction,
+                                fallback, objects (generated)
+      Defias/, Centaur/, Harpy/ the Defias Brotherhood (Stormwind's), the Centaur Khans (the Tauren's), the Harpies
+                                (the Black Empire's) -- 0.85, objects from content/minor_factions.py
+      DarkIron/, Furbolg/       the Dark Iron of Shadowforge (Ironforge's, content/dark_iron.py), the Furbolgs (the
+                                Druids', content/minor_factions.py) -- 0.86
+      DarkIronForces/           GENERATED ids of the Dark Iron's 24p troops (import_24p.py set DARK_IRON) -- 0.87
+      Draenei/ExodarShip.cs     the Exodar flies: landing spots, Set Course, the flight -- 0.87
+      Defias/StromgardeHandover.cs  Stromgarde's quest passes to Lordaeron when Stormwind falls back -- 0.87
 ```
 
 ## Changes to WL's code (marked `[SL]`)
@@ -89,15 +107,27 @@ ShatteredLegacies/
 | `WarcraftLegacies.CLI/Settings/MapSettings.cs`, `DefaultOptionsFactory.cs` | optional published file name per map | 0.39.9 (marked 0.52) |
 | `WarcraftLegacies.CLI/appsettings.json` (no comments possible) | version, published file name `ShatteredLegacies-BotifiedRealm` | 0.39.9 |
 | `GameLogic/DisplayIntroText.cs`, `GameLogic/InfoQuests.cs`, `Setup/HintSetup.cs` | fork title and notice | 0.39.9 |
-| `GameLogic/GameEnd/PlayerElimination.cs` | the fork's defeat rule replaces WL's (`Rules/EliminationRule`) | 0.53 |
+| `Setup/GameSetup.cs` (`PlayerElimination.Setup()` removed), `GameLogic/GameEnd/PlayerElimination.cs` (deleted) | no elimination at all: WL's turn-20 rule and the fork's defeat rule (`Rules/EliminationRule`, 0.53) are gone | 0.80.0 |
 | `Setup/FactionChoiceDialogSetup.cs` | no Sunfury pick for the Illidari slot (Sunfury = Quel'thalas' fallback) | 0.53 |
-| `Setup/FactionChoiceDialogSetup.cs`, `Factions/Dalaran/DalaranFaction.cs`, `Factions/Gilneas/GilneasFaction.cs` | no Gilneas pick for the Dalaran slot; Dalaran no longer takes Gilneas (no "The Greymane Wall", no unit replacement in `Regions.Gilneas`); `GilneasFaction(asFallback: true)` without the pick's start quests and Book of Medivh (Gilneas = Stormwind's fallback) | 0.76.0 |
+| `Setup/FactionChoiceDialogSetup.cs`, `Factions/Dalaran/DalaranFaction.cs`, `Factions/Gilneas/GilneasFaction.cs` | no Gilneas pick for the Dalaran slot; Dalaran no longer takes Gilneas (no "The Greymane Wall", no unit replacement in `Regions.Gilneas`); `GilneasFaction(asFallback: true)` without the pick's start quests and Book of Medivh (Gilneas = Stormwind's fallback; Lordaeron's since 0.85) | 0.76.0 |
 | `Objectives/IObjectiveVisit.cs` + `ObjectiveLegendReachRect`, `ObjectiveLegendInRect`, `ObjectiveAnyUnitInRect`, `ObjectiveAnyUnitReachRect`, `ObjectiveHeroWithLevelInRect`, `ObjectiveAnyHeroWithLevelReachRect` | read-only "where / who" properties for the bot's quest runner | 0.76.0 |
 | `MacroTools/Legends/LegendaryHero.cs` | WL 5.0.4's localised tooltip taken, its localised `Name` NOT (desync in mixed-language games: the bots compare legends by name) | 0.77.0 |
 | `Commands/Forfeit.cs` | WL 5.0.4's localised team name, the 6 votes kept (WL 5: 5, for 7v7) | 0.77.0 |
+| `Factions/Ahnqiraj/AhnqirajFaction.cs`, `Quests/QuestRebuildAhnqiraj.cs` (deleted) | no "Rebuilding of Ahn'Qiraj": the gate is Ahn'Qiraj's from the start | 0.78.0 |
+| `Factions/Lordaeron/Quests/QuestScarletCrusade.cs` | `SwapFaction.NameSlot` after the faction change (bot slot name) | 0.78.0 |
+| `WarcraftLegacies.Shared/FactionObjectLimits/DalaranObjectInfo.cs`, `GilneasObjectInfo.cs` | no Gilneas Manor for Dalaran; no Dalaran houses / Violet Tower for Gilneas | 0.80.0 |
+| `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | Dragonmaw / Zandalari / Ebon Blade / Nazjatar / Defias / Centaur / Harpy / Dark Iron (+ its 24p troops) / Furbolg object limits (`[SL]` lines) | 0.80.0, 0.84.0 - 0.87.0 |
+| `Factions/Draenei/Quests/QuestDimensionalShip.cs` | the reward text: the Exodar can fly (`[SL]`) | 0.87.0 |
+| `mapdata/WarcraftLegacies/UnitData/n00E.json` | WL's Dimensional Generator gets Set Course (`AZv0`, `content/void_dungeons.py`) | 0.87.0 |
+| `Setup/FactionChoiceDialogSetup.cs` | no Draenei pick: the Sentinels' slot plays the Sentinels | 0.80.0 |
+| `Factions/Draenei/DraeneiFaction.cs` | fallback mode (`asFallback`: no Darkshore quest, `RepairHull` for the fallback) | 0.80.0 |
+| `Factions/Dalaran/Mechanics/Waygate.cs` | `IsOperational` without a property pattern (CSharp.lua null crash) | 0.81.0 |
+| `Factions/Sentinels/Quests/QuestSentinelsKillCthun.cs`, `QuestSentinelsKillBlackEmpire.cs` | own research (`RZu1` / `RZu0`) + the shared one | 0.81.0 |
 | `MacroTools/Factions/Faction.cs` | `SetPlayerColor` (a successor keeps the player's colour, scoreboard included) | 0.53 |
 | `Objectives/TurnBased/ObjectiveExpire.cs` | `ExpirationOffset`: deadlines of a faction that arrives mid-game count from its arrival | 0.53 |
 | `Objectives/UnitBased/ObjectiveHostilesInAreaAreDead.cs` | only living creeps count (a WL bug: corpses could never die again) -- could go upstream | 0.53 |
+| `Objectives/ControlPointBased/ObjectiveControlPoint.cs` | only living creeps count when a mid-game faction adds a CP quest (corpses of already-dead creeps could never die again) | 0.89 |
+| `Objectives/QuestBased/ObjectiveQuestComplete.cs` | immediately complete or fail on `OnAdd` if the target quest is already `Complete` or `Failed` | 0.89 |
 | `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | registers the fork's factions' object limits (`ShatteredLegacies/FactionObjectLimits/`) | 0.54, 0.58 (Kezan Enterprise) |
 | `MacroTools/UserInterface/FactionMultiboard.cs` | `ExtraLines` / `RefreshExtraLines`: extra lines under the teams (the fork's end goals, `Rules/ScoreboardLines`) | 0.59 |
 | `MacroTools/Utils/RefundSystem.cs` | summoned units have no items to drop (a WL bug) -- could go upstream | 0.57 |
@@ -106,6 +136,9 @@ ShatteredLegacies/
 | `MacroTools/GameTime/TurnCallback.cs`, `GameTimeManager.cs` | `ClampPastTurns`: while a faction arrives mid-game, callbacks for past turns run on the next turn | 0.57.3 |
 | `Objectives/TurnBased/ObjectiveTurn.cs` | the target turn counts from a mid-game arrival (`ExpirationOffset`) | 0.57.3 |
 | `mapdata/WarcraftLegacies/Info.json` | three computer slots "NPC" (P11, P14, P20) and their force -- the free slots for splits | 0.57.1 |
+| `mapdata/WarcraftLegacies/Environment.json`, `PathingMap.json`, `ShadowMap.json`, `Doodads/Dungeon_*.json`, `DoodadData/DZv*.json`, `DestructableData/BZv*.json`, `UnitData/nZv*.json`, `Units/Dungeon_ControlPoints.json` | void-area dungeons copied from the 24p map (`terrain/copy_area.py`, `content/void_dungeons.py`, `Timelines/VOID_DUNGEONS.md`): the Undercity, Nazjatar, Shadowforge, the Deadmines and their CPs | 0.82.0, 0.83.0 |
+| the same files + `Units/Exodar_Interior.json`, `Units/Dungeon_Content.json`, `Regions/ExodarBaseUnlock.json` and the two slipstream origins, `Regions.g.cs`, 18 `Units/` chunk files | 0.87.0: Timbermaw Hold (our Felwood glade copied into the void), the Exodar's base MOVED into the void (`terrain/exodar_move.py`, one-shot; Azuremyst's old spot is void), the dungeon creeps and Shadowforge's props (`content/dungeon_content.py`) | 0.87.0 |
+| `mapdata/WarcraftLegacies/UnitData/h01O.json` | Shadowforge City gets the waygate ability (`Awrp`): the entrance of the Shadowforge dungeon, shut until it opens (`Dungeons/VoidDungeons.cs`) | 0.84.0 |
 | `Objectives/UnitBased/ObjectiveHostilesInAreaAreDead.cs` | `Targets`: the creeps it counts, read by the bot (quest creeps) | 0.71.0 |
 | `Factions/TaurenTribes/Mechanics/LongMarchCaravan.cs` | tells the bot the caravan's next stop (`AiApi.SetEscortGoal`, vanguard) | 0.71.0 |
 | `Factions/Druids/DruidsFaction.cs`, `Factions/Sentinels/SentinelsFaction.cs` | parts of WL 5.0.4 merged by hand into the 4.8.2 files: elite research choices, Master of Nature progression, Horn of Cenarius to Cenarius, Tyrande / Maiev / Naisha dialogue (`UPSTREAM.md`, bundle 1) | 0.72.0 |
@@ -114,11 +147,11 @@ ShatteredLegacies/
 
 Every new faction of the fork: one line in `WarcraftLegacies.Shared/ObjectInfoRepository.cs` (first: the Forsaken). (A hook in
 `Faction.Defeat()` is not needed: that function also serves the observer command, cheats and the empty-slot cleanup,
-which must stay real defeats -- the fork's rule sits in `PlayerElimination` instead.)
+which must stay real defeats. Since 0.80.0 there is no elimination rule at all.)
 
 **Deleted on purpose** (do not restore when cherry-picking): `.github/workflows/dotnet.yml`,
 `github-beta-releases-to-discord.yml`, `github-releases-to-discord.yml` -- the fork uses no GitHub Actions and no
-Discord release posts.
+Discord release posts; `GameLogic/GameEnd/PlayerElimination.cs` (0.80.0, no elimination rule).
 
 Also in the history, not fork changes: WL commits after 4.8.2 that were cherry-picked as they are (#4099 dummy casters,
 #4100 balance, #4190 import file names), the western 5.0.4 port (0.69) and the hero kits / artifacts of 0.72.0 --
@@ -181,7 +214,7 @@ Generated images (`ai/out/`) are never committed.
   Warcraft Legacies. Players never see the map presented as "Warcraft Legacies" or "WL"; attribution and the fork
   notice ("based on Warcraft Legacies", "not the official version") stay -- the original maintainer asked for both.
 - One version for the whole map: `0.MINOR.PATCH` (feature build = MINOR, fix / small build = PATCH; whole numbers,
-  0.39.9 -> 0.39.10). It lives in **both** `AiSetup.Build` (bottom of `../Ai/AiSystem.cs`) and `MapSettings.Version`
+  0.39.9 -> 0.39.10). It lives in **both** `AiSetup.Build` (`../Ai/AiSetup.cs`) and `MapSettings.Version`
   in `src/WarcraftLegacies.CLI/appsettings.json` (with a leading `v`). `-version` in game shows it.
 - Published file: `maps/published/ShatteredLegacies-BotifiedRealm-v<version>.w3x`. Git tags: `v<version>` (builds
   before 0.39.9 were tagged `4.8.2-ai.<build>` in the deleted fork).

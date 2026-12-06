@@ -19,11 +19,18 @@ OUT = os.path.join(us.SRC, "WarcraftLegacies.Source", "Ai", "AiData.g.cs")
 SL_OUT = os.path.join(us.SRC, "WarcraftLegacies.Source", "ShatteredLegacies", "Bot", "SlAiData.g.cs")
 # Shattered Legacies: buildings of timeline factions that belong to no WL faction (The Kezan Enterprise, 0.39.6/0.39.8)
 WORKER_BASES = ("opeo", "hpea", "upeo", "ewsp", "uaco", "nmpe")  # stock workers (base ids)
-SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "oZkc", "hZk1", "oZkj",  # Kezan (0.58, 0.59)
+SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "hZk1", "oZkj",  # Kezan (0.58, 0.59; no dock oZkc)
                 "oZq0", "oZq1", "oZq2", "oZq3", "oZq4", "oZq5",  # Refugee Slave Camps (0.60, kezan_objects.py)
                 "oZt0", "oZt1", "oZt3", "oZt5", "oZt7", "oZt9",  # the Ashtongue's temples / purified sites (0.63-0.64)
-                "h01Z", "oZw0", "oZw1", "oZw2", "oZw3", "oZw4", "oZw6", "oZw7",  # Twilight halls, altar and production
-                "uZf0", "hZf0", "hZf1", "hZf2", "uZf2", "uZf4", "uZf5", "uZf8", "uZf7", "hZf7"]  # 0.55 Forsaken (import_24p.py ids)
+                "h01Z", "oZw0", "oZw1", "oZw2", "oZw3", "oZw4", "oZw6", "oZw7", "hZw1",  # Twilight halls, altar, production, Citadel (0.89)
+                "uZf0", "hZf0", "hZf1", "hZf2", "uZf2", "uZf4", "uZf5", "uZf8", "hZf7",  # 0.55 Forsaken (no harbor uZf7)
+                "oZm0", "oZm1", "oZm2", "oZm3", "oZm4", "oZm5", "oZm6",  # 0.80.0 Dragonmaw Clan (no dock oZm7)
+                "oZx0", "oZx1", "oZx2", "oZx3", "oZx4", "oZx5", "oZx6", "oZx7",  # 0.80.0 Zandalari (no dock oZxc)
+                "nZb0", "nZb1", "nZb2", "nZb3", "nZb4", "nZb6", "hZb0", "nZb7", "nZb8", "nZb9",  # 0.84.0 Nazjatar
+                "nZj4", "nZj5",  # 0.85.0 the Harpies' nests
+                "hZi0", "hZi1", "hZi2", "hZi4", "hZi5", "hZi7", "hZi8", "hZi9",  # 0.86.0 Dark Iron (no shipyard hZid)
+                "hZiy", "oZu2",  # 0.87.0 the Throne of Thaurissan, the Shrine of Ursoc
+                "uZe0"]  # 0.80.0 Acherus (Ebon Blade)
 ABIL = os.path.join(us.ROOT, "mapdata", "WarcraftLegacies", "AbilityData")
 BUILDING_CATS = {"TownHall", "Keep", "Castle", "GilneasManor", "Shipyard", "Lighthouse", "Farm", "Altar", "Specialist",
                  "SiegeWorkshop", "Barracks", "Research", "Magic", "Tower", "Shop", "Teleport", "FlyingBuilding"}
@@ -75,13 +82,23 @@ def build(infos, extra_buildings):
             if heroes:
                 altars.setdefault(b, [])
                 altars[b] += [h for h in heroes if h not in altars[b]]
-    # extra buildings (Shattered Legacies factions): their full train lists (no builders), heroes into AltarHeroes
+    # extra buildings (Shattered Legacies factions): their full train lists (no builders or ships), heroes into AltarHeroes
+    shipyards = set()
+    for fac, items in infos.items():
+        for const, v, cats in items:
+            if cats and "Shipyard" in cats:
+                shipyards.add(us.code(v))
     for b in extra_buildings:
+        if b in shipyards:
+            continue
         for u in (us.trains(b) or []):
             base = us.udata(u).get("_base") or u
             # 0.60: workers by type too ("peon" in utyp) -- the Forsaken's Acolyte (base uaco) was trained as an army
             # unit (autopilot built workers, 0.59 playtest)
             if base in WORKER_BASES or "peon" in str(us.udata(u).get("utyp") or "").split(","):
+                continue
+            # Never train ordinary naval ships in bot production tables
+            if us.udata(u).get("umvt") == "float" or us.udata(base).get("umvt") == "float":
                 continue
             target = altars if (us.is_hero(u) or us.is_hero(base)) else trains
             target.setdefault(b, [])
@@ -90,6 +107,9 @@ def build(infos, extra_buildings):
             owned_units.add(u)
     if extra_buildings:
         owned_units.add("UZwx")  # Deathwing unlocks through the endgame quest, outside an altar.
+        # 0.79.0: Sylvanas of the Forsaken (forsaken_heroes.py) -- placed by code, never trained: her skills for the
+        # bot (she learned nothing before; now two ultimates, no Attribute Bonus in phases 2 and 3)
+        owned_units |= {"UZa1", "UZa2", "UZa3"}
     for c in sorted(owned_units):
         r = us.udata(c).get("ureq")
         if isinstance(r, str) and r.strip():

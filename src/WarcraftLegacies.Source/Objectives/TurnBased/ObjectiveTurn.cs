@@ -10,7 +10,7 @@ public sealed class ObjectiveTurn : Objective
   {
     targetTurn += ObjectiveExpire.ExpirationOffset; // [SL] (0.57.3): counted from a mid-game arrival, like the deadlines
     SetDescription("Turn {turn} has started", ("{turn}", targetTurn.ToString()));
-    GameTimeManager.RegisterOnTurn(targetTurn, OnComplete);
+    GameTimeManager.RegisterOnTurn(targetTurn, OnComplete, diagnosticName: "ObjectiveTurn:13");
   }
 
   private void OnComplete()

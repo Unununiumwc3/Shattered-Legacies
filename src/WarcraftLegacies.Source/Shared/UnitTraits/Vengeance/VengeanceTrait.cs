@@ -57,13 +57,28 @@ public sealed class VengeanceTrait : UnitTrait, IEffectOnDamaged
   {
     var damaged = @event.Unit;
     var abilityLevel = damaged.GetAbilityLevel(_abilityTypeId);
+    // [SL] Guard against re-entry via BuffSystem (skin swap is deferred) and deduct mana cost on proc.
     if (abilityLevel == 0 || damaged.Skin == AlternateFormId ||
-        !(@event.Damage >= damaged.Life) || !(damaged.Mana >=
-                                                                           damaged.GetAbilityManaCost(_abilityTypeId, abilityLevel)))
+        !(@event.Damage >= damaged.Life))
     {
       return;
     }
 
+    foreach (var buff in BuffSystem.GetBuffsOnUnit(damaged))
+    {
+      if (buff is VengeanceBuff)
+      {
+        return;
+      }
+    }
+
+    var manaCost = damaged.GetAbilityManaCost(_abilityTypeId, abilityLevel);
+    if (damaged.Mana < manaCost)
+    {
+      return;
+    }
+
+    damaged.Mana -= manaCost;
     @event.Damage = 0;
     var vengeanceBuff = new VengeanceBuff(damaged, damaged)
     {

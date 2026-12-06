@@ -7,15 +7,21 @@ using WarcraftLegacies.Source.Shared;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
 {
-  // 0.72.0: "-testkit [kits|items|foes]" -- a debug command (AiApi.RegisterDebugCommand: only where the bot's
-  // control commands work, never in a release build). Spawns, beside the typing player's camera, what a content port
-  // changed, so one short session checks it all instead of a full game:
+  // 0.72.0: "-testkit [kits|items|foes|dalaran|council]" -- a debug command (AiApi.RegisterDebugCommand: only where
+  // the bot's control commands work, never in a release build). Spawns, beside the typing player's camera, what a
+  // content port changed, so one short session checks it all instead of a full game:
   //   kits  : the heroes / units whose abilities were ported from WL 5.0.4 (level 10, full mana) -- default
   //   items : the new / changed artifacts
   //   foes  : 8 Neutral Hostile footmen to cast on
   //   dalaran (0.73.0, bundle 2): the Power Generator is handed to the typing player with Antonidas beside it
   //           (Dalaran Shield), two Farmers + 1500 gold / 600 lumber to build the two Way Gates, Teleportation
   //           researched and three Geomancers (caster teleport)
+  //   council (0.91.4): The Dark Prophet (OZxj) and Lady Vashj (Hvsh) at level 10 with their skill points free
+  //           (-autopilot off, or the bot spends them). Learn Wise Council by hand, level 1, then level 2. The 0.91.3
+  //           freeze was the engine stuck in an endless tech check on Wise Council of The Dark Prophet
+  //           (tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md); bots no longer learn it (AiHeroSkills.NeverLearn).
+  //           If learning it by hand freezes the game too, the ability data has to change for human players as well.
+  //           One hero per session: a freeze ends the session.
   // Update the lists with every port bundle (ShatteredLegacies/UPSTREAM.md names the bundle).
   public static class TestKit
   {
@@ -67,6 +73,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       {
         Dalaran(p, x, y);
       }
+      else if (what == "council")
+      {
+        var heroes = new[] { FourCC("OZxj"), FourCC("Hvsh") };
+        for (var i = 0; i < heroes.Length; i++)
+        {
+          var u = CreateUnit(p, heroes[i], x + 200f * i, y, 270f);
+          SetHeroLevel(u, HeroLevel, false);
+          SetUnitState(u, UNIT_STATE_MANA, GetUnitState(u, UNIT_STATE_MAX_MANA));
+        }
+      }
       else if (what == "items")
       {
         for (var i = 0; i < Items.Length; i++)
@@ -108,7 +124,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
         }
       }
 
-      DisplayTimedTextToPlayer(p, 0, 0, 10, "-testkit " + what + ": spawned (kits = WL 5.0.4 hero kits, items = artifacts, foes = 8 hostile footmen, dalaran = shield, Way Gates, caster teleport)");
+      DisplayTimedTextToPlayer(p, 0, 0, 10, "-testkit " + what + ": spawned (kits = WL 5.0.4 hero kits, items = "
+        + "artifacts, foes = 8 hostile footmen, dalaran = shield, Way Gates, caster teleport, council = Wise Council "
+        + "heroes: learn it to level 2 by hand)");
     }
 
     private static void Dalaran(player p, float x, float y)

@@ -1,0 +1,43 @@
+{
+  "OldId": "Obla",
+  "NewId": "OZg3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Highwayman Baron"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Morgan the Collector"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\Bandit\\Bandit"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBanditLord.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.25
+    },
+    {
+      "Id": "uhpm",
+      "Value": 750
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOcr,AEev,AOwk,AOmi"
+    }
+  ]
+}

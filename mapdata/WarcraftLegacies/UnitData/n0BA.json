@@ -80,7 +80,7 @@
     },
     {
       "Id": "uaen",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "ua1r",
@@ -103,7 +103,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Ny\u0027alotha Obelisk"
+      "Value": "Ny'alotha Obelisk"
     },
     {
       "Id": "uani",

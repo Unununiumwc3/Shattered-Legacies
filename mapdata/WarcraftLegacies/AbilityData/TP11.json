@@ -113,14 +113,14 @@
       "Pointer": 2,
       "Id": "Ncs2",
       "Type": 2,
-      "Value": 0.001
+      "Value": 0.1
     },
     {
       "Level": 1,
       "Pointer": 6,
       "Id": "Ncs6",
       "Type": 2,
-      "Value": 0.001
+      "Value": 0.1
     },
     {
       "Level": 1,

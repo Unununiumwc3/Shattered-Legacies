@@ -52,7 +52,8 @@ public sealed class EyeOfSargerasMissile : BasicMissile
     deathTrigger.AddAction(() =>
     {
       eyeEffect.Dispose();
-      @event.Trigger.Dispose();
+      // [SL] Defer self-trigger destruction out of its own death event handler.
+      MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(@event.Trigger);
     });
   }
 

@@ -6,6 +6,7 @@ using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WCSharp.Shared.Data;
+using WarcraftLegacies.Source.Shared;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer;
 
@@ -14,8 +15,35 @@ internal static class TwilightHammerFallback
   internal const float StartX = 22080f;
   internal const float StartY = -3904f;
 
-  internal static readonly ExclusivePath Path = new(TwilightHammerFaction.FactionName, Prepare, Run, StartX, StartY);
-  internal const string OfferDescription = "Join Cho'gall at Dragonmaw Port and rebuild as Twillight.";
+  // 0.80.0 - 0.87.0: one path, two successors (Twilight or the Dragonmaw at Dragonmaw Port) for the Orcish / Fel Horde.
+  // 0.89.0 (maintainer): TWILIGHT IS A START FACTION (P20, TwilightStart) and the Dragonmaw are ITS fallback: Grim Batol
+  // lost while Cho'gall is dead -> the Dragonmaw Clan rises at Dragonmaw Port (their base waits there, invulnerable and
+  // hidden, from the map start -- Twilight cannot use it), sworn to whoever holds the port. The Fel Horde has no
+  // fallback for now (the Consortium comes later).
+  internal static readonly ExclusivePath Path = new("Dragonmaw", Prepare, Run, StartX, StartY);
+  internal const string OfferDescription = "Cho'gall is dead and Grim Batol is lost: the Dragonmaw throw off the cult. "
+                                           + "You play the Dragonmaw Clan at Dragonmaw Port with its red dragons -- "
+                                           + "sworn to whoever holds the port. Everything else of the cult is lost.";
+  internal static List<unit> Port => _port!;
+
+  // 0.81.0 (maintainer): the ORCISH HORDE has its own route -- beaten by an Old God: Twilight (this path); by anyone
+  // else: the Zandalari Empire (Factions/Zandalari, "Rastakhan swears allegiance to the destroyers of the Horde").
+  // No Dragonmaw for the Horde any more (the Fel Horde keeps Twilight / Dragonmaw). Each destination is claimed
+  // (one faction each); when the wanted one is taken the other one is used.
+  // 0.85.0: Ahn'Qiraj has Skywall now -- the Zandalari base waits for the Horde alone (its Prepare runs here)
+  // 0.87.0 (maintainer): TROLLS ONLY -- whoever beat the Horde (an Old God too) gets the Zandalari; no Twilight
+  internal static readonly ExclusivePath HordeRoute = new("Zandalari",
+    () => Zandalari.ZandalariFallback.Path.Prepare(), RunHorde, StartX, StartY);
+  internal const string HordeOfferDescription = "King Rastakhan swears the Zandalari trolls to your conqueror -- you "
+                                                + "play them at Zuldazar.";
+
+  private static void RunHorde(player p, TurningPointDef def)
+  {
+    if (Zandalari.ZandalariFallback.Path.TryClaim())
+    {
+      Zandalari.ZandalariFallback.FromHorde(p, Dragonmaw.Conquerors.Of(def.Faction));
+    }
+  }
 
   // Only these neutral buildings belong to the start. The portal, the capital and player holdings stay in play.
   private static readonly int[] PortBuildings =
@@ -74,8 +102,12 @@ internal static class TwilightHammerFallback
     }
     var hill = mouths.GetClosest(UNIT_N08R_GRIM_BATOL_TUNNELS, 16760, -2484);
     var foot = mouths.GetClosest(UNIT_N08R_GRIM_BATOL_TUNNELS, 16568, -2772);
-    OpenTunnel(hill, 16569, -2836);
-    OpenTunnel(foot, 16761, -2420);
+    // Offset tunnel exits outside the opposite waygate's Wrp1/Wrp2=500 (+-250) teleport box on verified walkable plateaus.
+    OpenTunnel(hill, 16568, -3060);
+    OpenTunnel(foot, 16760, -2200);
+    // who takes Orgrimmar (the Zandalari's master); 0.89.0: who kills Cho'gall (the Dragonmaw's, if Grim Batol is free)
+    Dragonmaw.Conquerors.Watch(AllPreplacedWidgets.Units.Get(UNIT_O01B_ORGRIMMAR_WARSONG), "Orcish Horde");
+    WatchChogall();
   }
 
   private static void OpenTunnel(unit mouth, float exitX, float exitY)
@@ -103,30 +135,68 @@ internal static class TwilightHammerFallback
   internal static void ClaimHighlands(player owner, Faction faction) =>
     StartArea.Take(owner, _highlandBuildings!, faction, PortBuildings);
 
+  // Twilight -> the Dragonmaw: the conqueror is Grim Batol's holder, else Cho'gall's killer
   internal static void Run(player p, TurningPointDef def)
   {
-    var keep = new List<unit>();
-    var hourglass = Hourglass.Get(GetPlayerId(p));
-    if (hourglass != null)
+    var batol = AllPreplacedWidgets.Units.Get(UNIT_H01Z_GRIM_BATOL_CREEP_TWILIGHT);
+    var holder = batol != null && GetUnitTypeId(batol) != 0 && GetUnitState(batol, UNIT_STATE_LIFE) > 0.405f
+      ? GetOwningPlayer(batol)
+      : null;
+    var conqueror = holder != null && GetPlayerId(holder) < 24 && holder != p ? holder : ChogallKiller;
+    Dragonmaw.DragonmawFallback.FromTwilight(p, conqueror);
+  }
+
+  // who killed Cho'gall last (a player)
+  internal static player? ChogallKiller { get; private set; }
+
+  private static player? _lastChogallDeathOwner;
+
+  private static void WatchChogall()
+  {
+    var death = CreateTrigger();
+    for (var i = 0; i < 24; i++)
     {
-      keep.Add(hourglass);
+      TriggerRegisterPlayerUnitEvent(death, Player(i), EVENT_PLAYER_UNIT_DEATH, null);
     }
 
-    var twilight = new TwilightHammerFaction();
-    SwapFaction.Run(p, twilight);
-    LeaveBehind.RemoveHeroes(p, keep);
-    LeaveBehind.ToNeutralHostile(p, keep);
-    ChangeTeam.JoinOrAlone(p, TeamSetup.OldGods);
-    SplitFaction.UnallyOutsideTeam(p);
+    TriggerAddAction(death, () =>
+    {
+      var killer = GetKillingUnit();
+      if (GetUnitTypeId(GetTriggerUnit()) != TwilightHammerObjects.Chogall)
+      {
+        return;
+      }
 
-    StartArea.Take(p, _port!, twilight, PortBuildings);
-    StartCps.Give(p, UNIT_N016_WETLANDS, UNIT_N08T_DRAGONMAW_PORT);
-    CreateUnit(p, TwilightHammerObjects.GreatHall, 22464f, -3264f, 270f);
-    CreateUnit(p, TwilightHammerObjects.AltarOfVisions, 22016f, -3584f, 270f);
-    var worker = TwilightHammerObjects.Cultist;
-    Spawn.Units(p, StartX, StartY, new[] { worker, worker, worker, worker, worker, TwilightHammerObjects.Chogall });
-    Spawn.Units(p, StartX + 176f, StartY - 304f, StartArmy()); // open ground south-east of the start (PathingMap)
-    twilight.AddCampaignQuests();
-    p.RepositionCamera(new Point(StartX, StartY));
+      _lastChogallDeathOwner = GetOwningPlayer(GetTriggerUnit());
+      if (killer != null && GetPlayerId(GetOwningPlayer(killer)) < 24)
+      {
+        ChogallKiller = GetOwningPlayer(killer);
+      }
+    });
+  }
+
+  // the turning point's prerequisite: Cho'gall is dead (Grim Batol lost is its HQ condition)
+  internal static bool ChogallDead(player p)
+  {
+    if (_lastChogallDeathOwner != p)
+    {
+      return false; // An untrained hero has never died.
+    }
+
+    var g = CreateGroup();
+    GroupEnumUnitsOfPlayer(g, p, null);
+    var alive = false;
+    unit u;
+    while ((u = FirstOfGroup(g)) != null)
+    {
+      GroupRemoveUnit(g, u);
+      if (!alive && GetUnitTypeId(u) == TwilightHammerObjects.Chogall && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+      {
+        alive = true;
+      }
+    }
+
+    DestroyGroup(g);
+    return !alive;
   }
 }

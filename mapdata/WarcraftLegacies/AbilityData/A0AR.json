@@ -82,7 +82,7 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Heals a target friendly non-mechanical wounded unit for \u003CA0AR,DataA2\u003E hit points."
+      "Value": "Heals a target friendly non-mechanical wounded unit for <A0AR,DataA2> hit points."
     },
     {
       "Level": 2,
@@ -106,7 +106,13 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Heals a target friendly non-mechanical wounded unit for \u003CA0AR,DataA1\u003E hit points."
+      "Value": "Heals a target friendly non-mechanical wounded unit for <A0AR,DataA1> hit points."
+    },
+    {
+      "Level": 2,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "Bhea"
     }
   ]
 }

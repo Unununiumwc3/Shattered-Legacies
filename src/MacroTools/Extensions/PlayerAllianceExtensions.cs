@@ -8,7 +8,11 @@ public static class PlayerAllianceExtensions
   /// <summary>
   /// Sets a player's alliance state towards another player.
   /// </summary>
-  public static void SetAllianceState(this player sourcePlayer, player otherPlayer, AllianceState allianceState)
+  public static void SetAllianceState(this player sourcePlayer, player otherPlayer, AllianceState allianceState) =>
+    SetAllianceState(sourcePlayer, otherPlayer, allianceState, true);
+
+  // [SL] Overload allowing Team.AllyPlayer/UnallyPlayer to coalesce SignalAllianceChange once per affected player.
+  internal static void SetAllianceState(this player sourcePlayer, player otherPlayer, AllianceState allianceState, bool signal)
   {
     // Prevent players from attempting to ally with themselves.
     if (sourcePlayer == otherPlayer)
@@ -39,7 +43,10 @@ public static class PlayerAllianceExtensions
         throw new ArgumentOutOfRangeException(nameof(allianceState), allianceState, null);
     }
 
-    PlayerData.ByHandle(sourcePlayer).SignalAllianceChange();
+    if (signal)
+    {
+      PlayerData.ByHandle(sourcePlayer).SignalAllianceChange();
+    }
   }
 
   /// <summary>

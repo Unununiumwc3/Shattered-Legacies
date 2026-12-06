@@ -70,10 +70,26 @@ public sealed class DefensiveCocoonTrait : UnitTrait, IEffectOnDamaged
   }
 
 
-  private bool ShouldBecomeEgg(int abilityLevel, unit target) =>
-    target.Owner.GetTechResearched(RequiredResearch, false) > 0 &&
-    abilityLevel != 0 &&
-    target.Skin != EggId &&
-    @event.Damage >= target.Life &&
-    !target.IsIllusion;
+  private bool ShouldBecomeEgg(int abilityLevel, unit target)
+  {
+    if (target.Owner.GetTechResearched(RequiredResearch, false) <= 0 ||
+        abilityLevel == 0 ||
+        target.Skin == EggId ||
+        @event.Damage < target.Life ||
+        target.IsIllusion)
+    {
+      return false;
+    }
+
+    // [SL] Guard via BuffSystem (DefensiveCocoonBuff hides Target instead of changing Skin).
+    foreach (var buff in BuffSystem.GetBuffsOnUnit(target))
+    {
+      if (buff is DefensiveCocoonBuff)
+      {
+        return false;
+      }
+    }
+
+    return true;
+  }
 }

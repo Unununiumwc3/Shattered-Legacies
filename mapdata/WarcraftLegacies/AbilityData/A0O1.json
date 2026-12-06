@@ -54,7 +54,7 @@
     {
       "Id": "aoru",
       "Type": 3,
-      "Value": ""
+      "Value": "unrobogoblin"
     },
     {
       "Id": "aart",
@@ -72,7 +72,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Ahn\u0027Qiraj)"
+      "Value": "(Ahn'Qiraj)"
     },
     {
       "Id": "ahky",
@@ -82,7 +82,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Open the Gates of Ahn\u0027Qiraj"
+      "Value": "Open the Gates of Ahn'Qiraj"
     },
     {
       "Level": 1,

@@ -273,7 +273,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Quel\u0027thalas - Kael\u0027thas) (DUMMY)"
+      "Value": "(Quel'thalas - Kael'thas) (DUMMY)"
     },
     {
       "Id": "ahky",
@@ -325,6 +325,65 @@
       "Id": "aub1",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Level": 1,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 4,
+      "Pointer": 4,
+      "Id": "Hfs4",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 4,
+      "Pointer": 5,
+      "Id": "Hfs5",
+      "Type": 2,
+      "Value": 0.75
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 200.0
+    },
+    {
+      "Level": 4,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BHfs"
+    },
+    {
+      "Level": 4,
+      "Id": "aeff",
+      "Type": 3,
+      "Value": "XHfs"
+    },
+    {
+      "Level": 4,
+      "Id": "atar",
+      "Type": 3,
+      "Value": "ground,enemy,neutral,friend,structure,self,tree,debris"
     }
   ]
 }

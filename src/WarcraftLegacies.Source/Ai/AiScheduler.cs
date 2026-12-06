@@ -11,6 +11,8 @@ namespace WarcraftLegacies.Source.Ai
     public System.Action Run = () => { };
     public bool Deferrable;     // may slide to a later slot when the budget is enforced (never combat / production)
     public bool Wave;           // part of the 15-s wave cycle: skipped while -botbreak is on (as the old wave tick)
+    public bool Stopped;        // 0.91.0: a repeating fork task that ended (AiRepeat.Stop) -- removed after the slot
+    public bool Always;         // 0.91.0: runs during -botbreak too (the fork's work, diagnostics); every other task pauses
     public int Runs;
     public int LastOps;
     public int MaxOps;
@@ -29,13 +31,14 @@ namespace WarcraftLegacies.Source.Ai
   {
     internal const float SlotSeconds = 0.25f;
     internal const int CycleSlots = 60;  // 15 s: the old wave tick
-    internal const int Budget = 400;     // ops per slot -- first guess, calibrate from the LOAD numbers
+    internal const int Budget = 1500;    // ops per slot -- deferrable tasks slide to quiet odd slots
 
     internal static List<AiTask> Tasks = new();
     private static List<AiTask> _carry = new();
+    private static readonly HashSet<AiTask> _ran = new();
     private static bool _started;
     internal static int SlotNo;
-    internal static bool Enforce;
+    internal static bool Enforce = true;
     internal static int LastSlotOps;
     internal static int MaxSlotOps;
     internal static int SlotsOver;
@@ -66,6 +69,24 @@ namespace WarcraftLegacies.Source.Ai
       return t;
     }
 
+    // 0.91.0: the fork's repeating work (AiApi.Every) -- was one WC3 timer each (47). Rounded to whole slots, phases
+    // spread by registration order (deterministic). Never deferred, never paused by -botbreak (Always).
+    private static int _everyPhase;
+
+    internal static AiTask Every(string name, float seconds, System.Action run)
+    {
+      var period = R2I(seconds / SlotSeconds + 0.5f);
+      if (period < 1)
+      {
+        period = 1;
+      }
+
+      _everyPhase++;
+      var t = Add(name, period, _everyPhase % period, run, false);
+      t.Always = true;
+      return t;
+    }
+
     // A subtask of the 15-s wave cycle; index k runs in odd slot 2k+1 of the cycle (k = 0..29), in this order.
     internal static void AddWave(int k, string name, System.Action run)
     {
@@ -90,25 +111,29 @@ namespace WarcraftLegacies.Source.Ai
       SlotNo++;
       var afterOver = LastSlotOps > Budget;
       var slotOps = 0;
-      if (Enforce && !afterOver && _carry.Count > 0)
+      _ran.Clear();
+      // Drain carried deferrable tasks only on odd slots so they never collide with even-slot combat/production.
+      if (Enforce && _carry.Count > 0 && (SlotNo % 2 != 0))
       {
-        var carried = _carry;
-        _carry = new List<AiTask>();
-        for (var i = 0; i < carried.Count; i++)
+        // Drain only while this slot has room. A single task remains indivisible.
+        while (_carry.Count > 0 && slotOps < Budget)
         {
-          slotOps += RunTask(carried[i]);
+          var task = _carry[0];
+          _carry.RemoveAt(0);
+          slotOps += RunTask(task);
+          _ran.Add(task);
         }
       }
 
       for (var i = 0; i < Tasks.Count; i++)
       {
         var t = Tasks[i];
-        if (SlotNo < t.Period || (SlotNo - t.Phase) % t.Period != 0)
+        if (t.Stopped || _ran.Contains(t) || SlotNo < t.Period || (SlotNo - t.Phase) % t.Period != 0)
         {
           continue;
         }
 
-        if (t.Deferrable && afterOver)
+        if (t.Deferrable && (afterOver || slotOps >= Budget))
         {
           WouldDefer++;
           if (Enforce)
@@ -126,6 +151,14 @@ namespace WarcraftLegacies.Source.Ai
         slotOps += RunTask(t);
       }
 
+      for (var i = Tasks.Count - 1; i >= 0; i--)
+      {
+        if (Tasks[i].Stopped)
+        {
+          Tasks.RemoveAt(i); // 0.91.0: ended fork tasks
+        }
+      }
+
       LastSlotOps = slotOps;
       if (slotOps > MaxSlotOps)
       {
@@ -140,7 +173,10 @@ namespace WarcraftLegacies.Source.Ai
 
     private static int RunTask(AiTask t)
     {
-      if (t.Wave && SimpleBot.BotBreak)
+      // 0.91.0: -botbreak pauses EVERY bot task (was: only the wave cycle), so a game with -botbreak from the start
+      // runs the map without bot logic -- the freeze test of Ai/TODO.md. Event triggers (train finish, level-up ...)
+      // still run.
+      if (SimpleBot.BotBreak && !t.Always)
       {
         return 0;
       }
@@ -149,7 +185,7 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.WaveOps = 0;
       SimpleBot.ProdOps = 0;
       var orders0 = SimpleBot.OrdersIssued;
-      SimpleBot.Safe(t.Name, t.Run);
+      AiDiag.Safe(t.Name, t.Run);
       var ops = SimpleBot.OpUnits + SimpleBot.WaveOps + SimpleBot.ProdOps + (SimpleBot.OrdersIssued - orders0);
       t.Runs++;
       t.LastOps = ops;

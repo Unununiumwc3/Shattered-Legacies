@@ -54,7 +54,7 @@
       "Pointer": 6,
       "Id": "Ncs6",
       "Type": 2,
-      "Value": 0
+      "Value": 0.75
     },
     {
       "Level": 1,
@@ -151,7 +151,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Shoots a volley of arrows, dealing \u003CA06G,DataA1\u003E damage to enemies with each successful hit, up to a maximum of \u003CA06G,DataD1\u003E. Stuns non-Hero units for 0.75 seconds. Has a range of \u003CA06G,Rng1\u003E."
+      "Value": "Shoots a volley of arrows, dealing <A06G,DataA1> damage to enemies with each successful hit, up to a maximum of <A06G,DataD1>. Stuns non-Hero units for 0.75 seconds. Has a range of <A06G,Rng1>."
     }
   ]
 }

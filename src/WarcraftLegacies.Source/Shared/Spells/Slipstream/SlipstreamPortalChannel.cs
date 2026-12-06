@@ -74,15 +74,17 @@ public sealed class SlipstreamPortalChannel : Channel
   public override void OnCreate()
   {
     _portalOrigin = unit.Create(Caster.Owner, PortalUnitTypeId, _origin.X, _origin.Y, Caster.Facing - 180);
-    _portalOrigin.SetWaygateDestination(_target);
     _portalOrigin.SetVertexColor(Color.Red, Color.Green, Color.Blue, Color.Alpha);
+    _portalDestination = unit.Create(Caster.Owner, PortalUnitTypeId, _target.X, _target.Y, Caster.Facing);
+    _portalDestination.SetVertexColor(Color.Red, Color.Green, Color.Blue, Color.Alpha);
+    // [SL] Offset reciprocal waygate exits outside the Wrp1/Wrp2=500 (+-250) teleport zone.
+    _portalOrigin.SetWaygateDestination(_portalDestination.GetSafeWaygateExit());
+    _portalDestination.SetWaygateDestination(_portalOrigin.GetSafeWaygateExit());
+
     _portalOriginBuff = new SlipstreamPortalBuff(Caster, _portalOrigin);
     BuffSystem.Add(_portalOriginBuff);
     _portalOriginBuff.Open(OpeningDelay);
 
-    _portalDestination = unit.Create(Caster.Owner, PortalUnitTypeId, _target.X, _target.Y, Caster.Facing);
-    _portalDestination.SetWaygateDestination(new Point(_origin.X, _origin.Y));
-    _portalDestination.SetVertexColor(Color.Red, Color.Green, Color.Blue, Color.Alpha);
     _portalDestinationBuff = new SlipstreamPortalBuff(Caster, _portalDestination)
     {
       RefundFunc = RefundFunc

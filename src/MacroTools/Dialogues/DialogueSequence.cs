@@ -29,7 +29,8 @@ public sealed class DialogueSequence : IHasPlayableDialogue
         dialogue.Play(whichPlayer);
         TriggerSleepAction(dialogue.Length + 0.75f);
       }
-      @event.Trigger.Dispose();
+      // [SL] Defer self-trigger destruction after TriggerSleepAction.
+      MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(@event.Trigger);
     });
     trigger.Execute();
   }

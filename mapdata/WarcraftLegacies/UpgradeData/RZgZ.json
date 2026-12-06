@@ -1,0 +1,15 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZgZ",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "The Frozen Throne Shattered (Garithos)"
+    }
+  ]
+}

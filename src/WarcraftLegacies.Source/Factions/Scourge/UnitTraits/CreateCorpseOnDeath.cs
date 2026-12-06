@@ -37,6 +37,7 @@ public sealed class CreateCorpseOnDeath : UnitTrait, IEffectOnDeath
       unit.CreateCorpse(triggerUnit.Owner, CorpseUnitTypeId, triggerUnit.X, triggerUnit.Y, triggerUnit.Facing);
     }
 
-    triggerUnit.Dispose();
+    // [SL] Defer RemoveUnit out of EVENT_PLAYER_UNIT_DEATH.
+    MacroTools.Extensions.UnitExtensions.SafeDisposeDeferred(triggerUnit);
   }
 }

@@ -135,6 +135,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Horrid risen corpse reshaped from death."
+    },
+    {
+      "Id": "uaen",
+      "Value": 1
     }
   ]
 }

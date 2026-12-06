@@ -89,7 +89,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "The Pit Lord lets loose a terrifying howl that causes nearby enemy units to shiver in fear, reducing their attack damage. |nLasts \u003CANht,Dur1\u003E seconds. |n|n|cffffcc00Level 1|r - \u003CANht,DataA1,%\u003E% attack damage reduction. |n|cffffcc00Level 2|r - \u003CANht,DataA2,%\u003E% attack damage reduction. |n|cffffcc00Level 3|r - \u003CANht,DataA3,%\u003E% attack damage reduction. |n|cffffcc00Level 4|r - \u003CANht,DataA4,%\u003E% attack damage reduction. |n|cffffcc00Level 5|r - \u003CANht,DataA5,%\u003E% attack damage reduction. |n|cffffcc00Level 6|r - \u003CANht,DataA6,%\u003E% attack damage reduction."
+      "Value": "The Pit Lord lets loose a terrifying howl that causes nearby enemy units to shiver in fear, reducing their attack damage. |nLasts <ANht,Dur1> seconds. |n|n|cffffcc00Level 1|r - <ANht,DataA1,%>% attack damage reduction. |n|cffffcc00Level 2|r - <ANht,DataA2,%>% attack damage reduction. |n|cffffcc00Level 3|r - <ANht,DataA3,%>% attack damage reduction. |n|cffffcc00Level 4|r - <ANht,DataA4,%>% attack damage reduction. |n|cffffcc00Level 5|r - <ANht,DataA5,%>% attack damage reduction. |n|cffffcc00Level 6|r - <ANht,DataA6,%>% attack damage reduction."
     },
     {
       "Level": 4,
@@ -113,19 +113,77 @@
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The Pit Lord lets loose a terrifying howl that reduces nearby enemy units\u0027 attack damage by \u003CANht,DataA4,%\u003E% for \u003CANht,Dur4\u003E seconds."
+      "Value": "The Pit Lord lets loose a terrifying howl that reduces nearby enemy units' attack damage by <ANht,DataA4,%>% for <ANht,Dur4> seconds."
     },
     {
       "Level": 5,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The Pit Lord lets loose a terrifying howl that reduces nearby enemy units\u0027 attack damage by \u003CANht,DataA5,%\u003E% for \u003CANht,Dur5\u003E seconds."
+      "Value": "The Pit Lord lets loose a terrifying howl that reduces nearby enemy units' attack damage by <ANht,DataA5,%>% for <ANht,Dur5> seconds."
     },
     {
       "Level": 6,
       "Id": "aub1",
       "Type": 3,
-      "Value": "The Pit Lord lets loose a terrifying howl that reduces nearby enemy units\u0027 attack damage by \u003CANht,DataA6,%\u003E% for \u003CANht,Dur6\u003E seconds."
+      "Value": "The Pit Lord lets loose a terrifying howl that reduces nearby enemy units' attack damage by <ANht,DataA6,%>% for <ANht,Dur6> seconds."
+    },
+    {
+      "Level": 5,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 15
+    },
+    {
+      "Level": 5,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 15
+    },
+    {
+      "Level": 6,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 15
+    },
+    {
+      "Level": 6,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 15
+    },
+    {
+      "Level": 5,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 12
+    },
+    {
+      "Level": 5,
+      "Id": "amcs",
+      "Value": 75
+    },
+    {
+      "Level": 6,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 12
+    },
+    {
+      "Level": 6,
+      "Id": "amcs",
+      "Value": 75
+    },
+    {
+      "Level": 5,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BNht"
+    },
+    {
+      "Level": 6,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BNht"
     }
   ]
 }

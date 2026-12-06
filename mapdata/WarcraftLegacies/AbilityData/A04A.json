@@ -193,7 +193,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Marks a target for the manifestation of a Demon. The afflicted target cannot cast spells and will take damage per second. Upon its death, a Lesser Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.\r\nLasts 8 seconds on heroes and indefinitely on units.\r\n |n|cffffcc00Level 1|r - \u003CA04A,DataA1\u003E damage per second and \u003CA04A,DataB1\u003E Doom Guards summoned.|n|cffffcc00Level 2|r - \u003CA04A,DataA2\u003E damage per second and \u003CA04A,DataB2\u003E Doom Guards summoned. |n|cffffcc00Level 3|r - \u003CA04A,DataA3\u003E damage per second and \u003CA04A,DataB3\u003E Doom Guards summoned."
+      "Value": "Marks a target for the manifestation of a Demon. The afflicted target cannot cast spells and will take damage per second. Upon its death, a Lesser Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.\r\nLasts 8 seconds on heroes and indefinitely on units.\r\n |n|cffffcc00Level 1|r - <A04A,DataA1> damage per second and <A04A,DataB1> Doom Guards summoned.|n|cffffcc00Level 2|r - <A04A,DataA2> damage per second and <A04A,DataB2> Doom Guards summoned. |n|cffffcc00Level 3|r - <A04A,DataA3> damage per second and <A04A,DataB3> Doom Guards summoned."
     },
     {
       "Level": 1,
@@ -217,19 +217,55 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Marks a target unit for the manifestation of a Demon. The afflicted unit cannot cast spells and will take \u003CA04A,DataA1\u003E damage per second. Upon its death, \u003CA04A,DataB1\u003E Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.|nLasts 8 seconds on heroes and indefinitely on units."
+      "Value": "Marks a target unit for the manifestation of a Demon. The afflicted unit cannot cast spells and will take <A04A,DataA1> damage per second. Upon its death, <A04A,DataB1> Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.|nLasts 8 seconds on heroes and indefinitely on units."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Marks a target unit for the manifestation of a Demon. The afflicted unit cannot cast spells and will take \u003CA04A,DataA2\u003E damage per second. Upon its death, \u003CA04A,DataB1\u003E Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.|nLasts 8 seconds on heroes and indefinitely on units."
+      "Value": "Marks a target unit for the manifestation of a Demon. The afflicted unit cannot cast spells and will take <A04A,DataA2> damage per second. Upon its death, <A04A,DataB1> Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.|nLasts 8 seconds on heroes and indefinitely on units."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Marks a target unit for the manifestation of a Demon. The afflicted unit cannot cast spells and will take \u003CA04A,DataA3\u003E damage per second. Upon its death, \u003CA04A,DataB3\u003E Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.|nLasts 8 seconds on heroes and indefinitely on units."
+      "Value": "Marks a target unit for the manifestation of a Demon. The afflicted unit cannot cast spells and will take <A04A,DataA3> damage per second. Upon its death, <A04A,DataB3> Doom Guards will spawn from its corpse. Doom cannot be dispelled or cancelled.|nLasts 8 seconds on heroes and indefinitely on units."
+    },
+    {
+      "Level": 2,
+      "Pointer": 4,
+      "Id": "Ndo4",
+      "Value": 5
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 400
+    },
+    {
+      "Level": 2,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BNdo"
+    },
+    {
+      "Level": 3,
+      "Pointer": 4,
+      "Id": "Ndo4",
+      "Value": 5
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 400
+    },
+    {
+      "Level": 3,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BNdo"
     }
   ]
 }

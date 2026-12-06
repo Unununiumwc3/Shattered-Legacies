@@ -59,7 +59,7 @@ public sealed class HideousAppendagesBuff : PassiveBuff
       tentacle.SetVertexColor(255, 255, 255);
       tentacle.AddAbility(FourCC("Aloc"));
       tentacle.IsInvulnerable = true;
-      tentacle.SetPathing(false);
+      // [SL] Locust (Aloc) units already ignore collision/pathing; avoid SetUnitPathing(false) Reforged deadlock vector.
       _tentacles.Add(tentacle);
     }
   }

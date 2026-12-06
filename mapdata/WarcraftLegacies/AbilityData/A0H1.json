@@ -276,13 +276,13 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Drink a large keg of ale to restore \u003CA0H1,DataB1\u003E hit points."
+      "Value": "Drink a large keg of ale to restore <A0H1,DataB1> hit points."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Drink a large keg of ale to restore \u003CA0H1,DataB2\u003E hit points."
+      "Value": "Drink a large keg of ale to restore <A0H1,DataB2> hit points."
     },
     {
       "Level": 3,
@@ -305,6 +305,28 @@
       "Id": "arhk",
       "Type": 3,
       "Value": "E"
+    },
+    {
+      "Level": 2,
+      "Id": "Idef",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Id": "Imp2",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Id": "abuf",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

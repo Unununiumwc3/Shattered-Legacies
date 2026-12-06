@@ -31,12 +31,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       TriggerAddAction(trained, () => AiApi.Safe("kezan bomber", () => Add(GetTrainedUnit())));
       var ordered = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(ordered, p, EVENT_PLAYER_UNIT_ISSUED_ORDER, null);
-      TriggerAddAction(ordered, () => AiApi.Safe("kezan bomber toggle", OnOrder));
+      TriggerAddAction(ordered, () =>
+      {
+        var order = GetIssuedOrderId();
+        if ((order == 852150 || order == 852151) && Trucks.Contains(GetTriggerUnit()))
+          AiApi.Safe("kezan bomber toggle unit=" + I2S(GetHandleId(GetTriggerUnit())) + " order=" + I2S(order), OnOrder);
+      });
       var cast = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(cast, p, EVENT_PLAYER_UNIT_SPELL_EFFECT, null);
-      TriggerAddAction(cast, () => AiApi.Safe("kezan bomber cast", OnCast));
-      var tick = CreateTimer();
-      TimerStart(tick, 0.5f, true, () => AiApi.Safe("kezan bomber watch", Watch));
+      TriggerAddAction(cast, () =>
+      {
+        if (GetSpellAbilityId() == KezanEnterpriseConfig.DetonateAbility)
+          AiApi.Safe("kezan bomber cast unit=" + I2S(GetHandleId(GetTriggerUnit())) + " ability=" + I2S(GetSpellAbilityId()), OnCast);
+      });
+      AiApi.Every("kezan bomber watch", 0.5f, Watch);
     }
 
     private static void Add(unit u)
@@ -112,6 +120,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
             && GetOwningPlayer(t) != Player(PLAYER_NEUTRAL_PASSIVE) && IsUnitVisible(t, owner))
         {
           found = true;
+          break;
         }
       }
 
@@ -145,7 +154,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         GroupRemoveUnit(g, t);
         if (t != u && GetUnitState(t, UNIT_STATE_LIFE) > 0.405f)
         {
+          if (MacroTools.Utils.RuntimeTrace.NativeDetails)
+            MacroTools.Utils.RuntimeTrace.Record("native begin bomber damage source=" + I2S(GetHandleId(u)) + " target=" + I2S(GetHandleId(t)));
           UnitDamageTarget(u, t, damage, true, false, ATTACK_TYPE_SIEGE, DAMAGE_TYPE_FIRE, WEAPON_TYPE_WHOKNOWS);
+          if (MacroTools.Utils.RuntimeTrace.NativeDetails) MacroTools.Utils.RuntimeTrace.Record("native end bomber damage");
         }
       }
 

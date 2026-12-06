@@ -24,7 +24,17 @@ public sealed class PermanentMetamorphosis : Spell, IEffectOnLearn
   {
     if (learner.UnitType != UnitTypeId)
     {
-      TransformHero(learner);
+      // [SL] Defer hero replacement & recursive SelectHeroSkill out of synchronous EVENT_PLAYER_HERO_SKILL.
+      var t = CreateTimer();
+      TimerStart(t, 0f, false, () =>
+      {
+        PauseTimer(t);
+        DestroyTimer(t);
+        if (learner != null && GetUnitTypeId(learner) != 0 && learner.UnitType != UnitTypeId)
+        {
+          TransformHero(learner);
+        }
+      });
       return;
     }
 

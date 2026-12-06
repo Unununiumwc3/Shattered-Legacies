@@ -19,6 +19,7 @@ public sealed class RemoveOnDeath : UnitTrait, IEffectOnDeath
       EffectSystem.Add(effect.Create(DeathEffectPath, triggerUnit.X, triggerUnit.Y));
     }
 
-    triggerUnit.Dispose();
+    // [SL] Defer RemoveUnit out of EVENT_PLAYER_UNIT_DEATH.
+    MacroTools.Extensions.UnitExtensions.SafeDisposeDeferred(triggerUnit);
   }
 }

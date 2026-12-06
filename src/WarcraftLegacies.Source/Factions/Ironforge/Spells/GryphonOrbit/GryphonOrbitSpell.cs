@@ -22,6 +22,14 @@ public sealed class GryphonOrbitSpell : Spell
   private readonly Dictionary<unit, List<GryphonOrbitMissile>> _activeMissiles = new();
   private readonly Dictionary<unit, List<BorrowedGryphon>> _borrowed = new();
   private readonly Dictionary<unit, float> _durationRemaining = new();
+  // [BOT] Reused scratch buffers and cached map bounds (zero 32 Hz allocations; safe SetUnitX/Y clamping).
+  private readonly List<unit> _toEndScratch = new();
+  private readonly List<unit> _castersScratch = new();
+  private bool _hasBounds;
+  private float _minX;
+  private float _maxX;
+  private float _minY;
+  private float _maxY;
 
   public GryphonOrbitSpell(int id) : base(id)
   {
@@ -30,6 +38,13 @@ public sealed class GryphonOrbitSpell : Spell
 
   public override void OnCast(unit caster, unit target, Point targetPoint)
   {
+    // [BOT] Release any active borrowed gryphons before overwriting dictionaries on recast.
+    if (_durationRemaining.ContainsKey(caster))
+    {
+      EndSpell(caster);
+      _durationRemaining.Remove(caster);
+    }
+
     var level = caster.GetAbilityLevel(Id);
     var duration = Duration.GetValue(level);
     var damage = Damage.GetValue(level);
@@ -80,7 +95,7 @@ public sealed class GryphonOrbitSpell : Spell
         ShowUnit(u, false);
         u.SetPausedEx(true);
         u.IsInvulnerable = true;
-        SetUnitPathing(u, false);
+        // [SL] Air gryphons ignore ground pathing; avoid SetUnitPathing(false/true) Reforged deadlock vector.
         SetUnitVertexColor(u, 255, 255, 255, 0);
         SetUnitScale(u, 0.01f, 0.01f, 0.01f);
 
@@ -123,21 +138,33 @@ public sealed class GryphonOrbitSpell : Spell
 
   private bool OnPeriodic()
   {
-    var toEnd = new List<unit>();
-    var casters = new List<unit>(_durationRemaining.Keys);
-
-    foreach (var caster in casters)
+    // [BOT] Fast exit when no caster is orbiting (eliminates 64 List allocations/sec).
+    if (_durationRemaining.Count == 0)
     {
+      return true;
+    }
+
+    _toEndScratch.Clear();
+    _castersScratch.Clear();
+    foreach (var k in _durationRemaining.Keys)
+    {
+      _castersScratch.Add(k);
+    }
+
+    for (var i = 0; i < _castersScratch.Count; i++)
+    {
+      var caster = _castersScratch[i];
       _durationRemaining[caster] -= PeriodicEvents.SYSTEM_INTERVAL;
 
       if (!caster.Alive || _durationRemaining[caster] <= 0)
       {
-        toEnd.Add(caster);
+        _toEndScratch.Add(caster);
       }
     }
 
-    foreach (var caster in toEnd)
+    for (var i = 0; i < _toEndScratch.Count; i++)
     {
+      var caster = _toEndScratch[i];
       EndSpell(caster);
       _durationRemaining.Remove(caster);
     }
@@ -161,6 +188,17 @@ public sealed class GryphonOrbitSpell : Spell
     {
       if (borrowed.Count > 0)
       {
+        if (!_hasBounds)
+        {
+          _hasBounds = true;
+          var wb = GetWorldBounds();
+          _minX = GetRectMinX(wb) + 64f;
+          _maxX = GetRectMaxX(wb) - 64f;
+          _minY = GetRectMinY(wb) + 64f;
+          _maxY = GetRectMaxY(wb) - 64f;
+          RemoveRect(wb);
+        }
+
         var angleStep = 360f / borrowed.Count;
         float angle = 0;
 
@@ -168,6 +206,10 @@ public sealed class GryphonOrbitSpell : Spell
         {
           var x = caster.X + Cos(angle * 0.0174533f) * 150f;
           var y = caster.Y + Sin(angle * 0.0174533f) * 150f;
+          if (x < _minX) x = _minX;
+          else if (x > _maxX) x = _maxX;
+          if (y < _minY) y = _minY;
+          else if (y > _maxY) y = _maxY;
 
           b.Unit.X = x;
           b.Unit.Y = y;
@@ -176,7 +218,6 @@ public sealed class GryphonOrbitSpell : Spell
           ShowUnit(b.Unit, true);
           b.Unit.SetPausedEx(false);
           b.Unit.IsInvulnerable = false;
-          SetUnitPathing(b.Unit, true);
           SetUnitVertexColor(b.Unit, 255, 255, 255, 255);
           SetUnitScale(b.Unit, 1f, 1f, 1f);
           IssueImmediateOrder(b.Unit, "stop");

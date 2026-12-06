@@ -15,7 +15,18 @@ public sealed class ObjectiveQuestComplete : Objective
   }
 
   /// <inheritdoc />
-  public override void OnAdd(Faction faction) => faction.QuestProgressChanged += OnQuestProgressChanged;
+  public override void OnAdd(Faction faction)
+  {
+    faction.QuestProgressChanged += OnQuestProgressChanged;
+    if (_target.Progress == QuestProgress.Complete) // [SL]: target quest may already be done when added
+    {
+      Progress = QuestProgress.Complete;
+    }
+    else if (_target.Progress == QuestProgress.Failed) // [SL]
+    {
+      Progress = QuestProgress.Failed;
+    }
+  }
 
   private void OnQuestProgressChanged(FactionQuestProgressChangedEventArgs args)
   {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -137,7 +137,7 @@ public sealed class UnitTooltipExtendedMigration : IMapMigration
       suffix = " " + BuildText.Translate("Unit");
     }
 
-    tooltipBuilder.AppendLine($"{RolePrefix}{objectInfo.Categories.ToFriendlyString(BuildText.Translate)}{suffix}|r");
+    tooltipBuilder.AppendLine($"{RolePrefix}{string.Join("/", objectInfo.Categories.Select(category => category.ToFriendlyString()).Where(name => !string.IsNullOrEmpty(name)).Select(BuildText.Translate))}{suffix}|r");
   }
 
   private static void AppendObjectEditorTooltip(StringBuilder tooltipBuilder, Unit unit)

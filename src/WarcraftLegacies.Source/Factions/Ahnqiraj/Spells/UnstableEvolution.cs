@@ -10,6 +10,8 @@ namespace WarcraftLegacies.Source.Factions.Ahnqiraj.Spells;
 
 public sealed class UnstableEvolution : Spell
 {
+  private readonly System.Collections.Generic.HashSet<unit> _empowered = new(); // [SL] Prevent repeated casts from shrinking AttackCooldown toward 0.
+
   public UnstableEvolution(int id) : base(id)
   {
   }
@@ -41,19 +43,24 @@ public sealed class UnstableEvolution : Spell
     }
   }
 
-  private static bool IsValidTarget(unit caster, unit target)
+  private bool IsValidTarget(unit caster, unit target)
   {
     return !target.IsUnitType(unittype.Structure) && !target.IsUnitType(unittype.Ancient) &&
            !target.IsUnitType(unittype.Mechanical) && !target.IsUnitType(unittype.Resistant) &&
            !target.IsUnitType(unittype.Hero) && target.Owner == caster.Owner && target.Alive
            && !target.IsInvulnerable &&
-           !target.IsUnitType(unittype.Summoned) && !target.IsIllusion;
+           !target.IsUnitType(unittype.Summoned) && !target.IsIllusion &&
+           !_empowered.Contains(target);
   }
 
   private void EmpowerUnit(int level, unit target)
   {
+    _empowered.Add(target);
     target.MultiplyBaseDamage(AttackDamageMultiplier.Base + AttackDamageMultiplier.PerLevel * level, 0);
-    target.MultiplyAttackCooldown(1 / (AttackSpeedMultiplier.Base + AttackSpeedMultiplier.PerLevel * level), 0);
+    var cdMult = 1 / (AttackSpeedMultiplier.Base + AttackSpeedMultiplier.PerLevel * level);
+    var nextCd = BlzGetUnitAttackCooldown(target, 0) * cdMult;
+    BlzSetUnitAttackCooldown(target, nextCd < 0.25f ? 0.25f : nextCd, 0);
+
     target.MultiplyMaxHitpoints(MaxHealthMultiplier.Base + MaxHealthMultiplier.PerLevel * level);
     target.SetVertexColor(100, 255, 150);
     target.SetTimedLife(Duration);

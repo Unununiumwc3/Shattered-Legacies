@@ -83,13 +83,19 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Removes all buffs from units in a target area. |n|cffffcc00Deals \u003CA02E,DataB1\u003E damage to summoned units.|r"
+      "Value": "Removes all buffs from units in a target area. |n|cffffcc00Deals <A02E,DataB1> damage to summoned units.|r"
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Removes all buffs from units in a target area. |n|cffffcc00Deals \u003CA02E,DataB2\u003E damage to summoned units.|r"
+      "Value": "Removes all buffs from units in a target area. |n|cffffcc00Deals <A02E,DataB2> damage to summoned units.|r"
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 5
     }
   ]
 }

@@ -132,7 +132,7 @@ public sealed class SeaWitchAssault
         _waveTimer = null;
         SpawnWave(1);
       });
-    });
+    }, diagnosticName: "SeaWitchAssault:118");
   }
 
   private void SpawnWave(int waveNumber)

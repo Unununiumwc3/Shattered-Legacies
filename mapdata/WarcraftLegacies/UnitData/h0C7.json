@@ -16,11 +16,11 @@
     },
     {
       "Id": "ufma",
-      "Value": 100
+      "Value": 20
     },
     {
       "Id": "ugol",
-      "Value": 25
+      "Value": 0
     },
     {
       "Id": "ugor",
@@ -55,7 +55,7 @@
     },
     {
       "Id": "uaen",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "ubpx",

@@ -54,6 +54,12 @@ public sealed class VengeanceBuff : PassiveBuff
 
   private void OnInflictsDamage()
   {
+    // [SL] Filter UnitTypeEvent to this buff's Target only.
+    if (@event.DamageSource != Target)
+    {
+      return;
+    }
+
     var isAttackerAlliedToVictim = @event.DamageSource.Owner.GetAlliance(@event.Unit.Owner, alliancetype.Passive);
     if (!@event.IsAttack || isAttackerAlliedToVictim)
     {
@@ -71,8 +77,22 @@ public sealed class VengeanceBuff : PassiveBuff
   public override void OnApply()
   {
     OriginalFormId = Target.UnitType;
-    Target.Skin = AlternateFormId;
-    effect.Create(ReviveEffect, Target.X, Target.Y).Dispose();
+    // [SL] Defer BlzSetUnitSkin out of synchronous EVENT_PLAYER_UNIT_DAMAGED (WC3 Reforged crash/deadlock vector).
+    var target = Target;
+    var altForm = AlternateFormId;
+    timer.Create().Start(0f, false, () =>
+    {
+      if (Active && target != null && GetUnitTypeId(target) != 0 && target.Alive)
+      {
+        target.Skin = altForm;
+      }
+
+      @event.ExpiredTimer.Dispose();
+    });
+    if (!string.IsNullOrEmpty(ReviveEffect))
+    {
+      effect.Create(ReviveEffect, Target.X, Target.Y).Dispose();
+    }
     Target.Life = Heal;
     Target.AttackBaseDamage1 = Target.AttackBaseDamage1 + BonusDamage;
     PlayerUnitEvents.Register(UnitTypeEvent.Damaging, OnInflictsDamage, OriginalFormId);
@@ -82,15 +102,31 @@ public sealed class VengeanceBuff : PassiveBuff
   public override void OnDispose()
   {
     Target.AttackBaseDamage1 = Target.AttackBaseDamage1 - BonusDamage;
-    Caster.Skin = OriginalFormId;
     PlayerUnitEvents.Unregister(UnitTypeEvent.Damaging, OnInflictsDamage, OriginalFormId);
-    if (HitsDone >= HitsReviveThreshold)
+    var caster = Caster;
+    var origForm = OriginalFormId;
+    var revived = HitsDone >= HitsReviveThreshold;
+    var fx = ReviveEffect;
+    // [SL] Defer skin restore / kill out of Buff.OnDispose and never call BlzSetUnitSkin on dead/removed units.
+    timer.Create().Start(0f, false, () =>
     {
-      effect.Create(ReviveEffect, Caster.X, Caster.Y).Dispose();
-    }
-    else
-    {
-      Caster.Kill();
-    }
+      if (caster != null && GetUnitTypeId(caster) != 0 && caster.Alive)
+      {
+        caster.Skin = origForm;
+        if (revived)
+        {
+          if (!string.IsNullOrEmpty(fx))
+          {
+            effect.Create(fx, caster.X, caster.Y).Dispose();
+          }
+        }
+        else
+        {
+          caster.Kill();
+        }
+      }
+
+      @event.ExpiredTimer.Dispose();
+    });
   }
 }

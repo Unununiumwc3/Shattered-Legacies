@@ -27,11 +27,15 @@ public sealed class SimulacrumBuff : PassiveBuff
 
   public override void OnDispose()
   {
-    var tempEffect = effect.Create(_effectTarget, Target.X, Target.Y);
-    tempEffect.Scale = _effectScaleTarget;
-    tempEffect.Dispose();
-    Target.Kill();
-    Target.Dispose();
+    if (!string.IsNullOrEmpty(_effectTarget))
+    {
+      var tempEffect = effect.Create(_effectTarget, Target.X, Target.Y);
+      tempEffect.Scale = _effectScaleTarget;
+      tempEffect.Dispose();
+    }
+
+    // [SL] Defer RemoveUnit out of Buff.OnDispose (avoids synchronous death/BuffSystem re-entrancy).
+    Target.SafeDisposeDeferred();
     base.OnDispose();
   }
 

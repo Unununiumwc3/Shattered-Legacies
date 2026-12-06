@@ -25,6 +25,7 @@ Known gaps (v1): other doodads (archways, walls) and units (gates) are not in th
   python3 tools/shattered-legacies/ai/gen_routes.py --without n0SA,n0TD,n0RF   report only (nothing written): the graph as if these CPs
                                                             did not exist -- which objective nodes would replace them
 """
+from collections import deque
 import glob
 import heapq
 import json
@@ -271,6 +272,7 @@ def main():
     own_path = custom_paths()
     rocks_of, rock_walls = rock_types()
     gw, gh, walk = grid()
+    terrain_walk = bytearray(walk)  # pure PathingMap terrain (cliffs / water / mountains), before doodads & trees
     print(f"grid {gw}x{gh} ({C}-unit cells), walkable {sum(walk)}; CP buffs {sorted(buffs)}, markers {len(markers)}, "
           f"CP types {len(cps)}")
 
@@ -323,7 +325,31 @@ def main():
           f"({', '.join(sorted(set(c for _, _, c in gate_rocks)))}) in "
           f"{len(groups)} groups")
 
-    # nodes
+    # obstacle clearance field (in 32-unit cells, capped at 12 = 384u) via multi-source BFS from blocked cells
+    clear = [-1] * (gw * gh)
+    cq = deque()
+    for idx in range(gw * gh):
+        if not walk[idx]:
+            clear[idx] = 0
+            cq.append(idx)
+    while cq:
+        cur = cq.popleft()
+        nd = clear[cur] + 1
+        if nd > 12:
+            continue
+        r, c = divmod(cur, gw)
+        for dc, dr in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            nc, nr = c + dc, r + dr
+            if 0 <= nc < gw and 0 <= nr < gh:
+                ni = nr * gw + nc
+                if clear[ni] < 0:
+                    clear[ni] = nd
+                    cq.append(ni)
+    for idx in range(gw * gh):
+        if clear[idx] < 0:
+            clear[idx] = 12
+
+    # nodes (CP nodes are NEVER moved)
     nodes = []  # (kind, code, x, y, name)
     for code, x, y, owner, _ in units:
         if code in cps:
@@ -331,13 +357,21 @@ def main():
             nodes.append((0, code, x, y, name))
     seen = {}
     nodes = [n for n in nodes if not (n[1] in seen or seen.setdefault(n[1], True) is None)]
-    # multi-source Dijkstra from the CPs, then area nodes at the farthest walkable cell until all are within AREA_GAP
+    num_cps = len(nodes)
+
+    # multi-source Dijkstra from the CPs (with mild wall-hugging penalty so paths center in corridors away from
+    # cliffs/trees), then open-clearance area nodes until all walkable ground is within AREA_GAP
     INF = float("inf")
     dist = [INF] * (gw * gh)
     label = [-1] * (gw * gh)
-    rk = [-1] * (gw * gh)  # rock group crossed on the way from the source (first one)
+    rk = [-1] * (gw * gh)       # rock group crossed on the way from the source (first one)
+    parent = [-1] * (gw * gh)   # grid predecessor for tracing shortest walkable polylines along edges
     steps = [(-1, 0, C), (1, 0, C), (0, -1, C), (0, 1, C),
              (-1, -1, C * 1.4142), (1, -1, C * 1.4142), (-1, 1, C * 1.4142), (1, 1, C * 1.4142)]
+
+    def cell_xy(cidx):
+        r, c = divmod(cidx, gw)
+        return round(MINX + (c + 0.5) * C), round(MINY + (r + 0.5) * C)
 
     def grow(seeds):
         pq = []
@@ -346,6 +380,7 @@ def main():
                 dist[cidx] = 0.0
                 label[cidx] = i
                 rk[cidx] = -1
+                parent[cidx] = -1
                 heapq.heappush(pq, (0.0, cidx))
         while pq:
             dcur, cidx = heapq.heappop(pq)
@@ -361,12 +396,40 @@ def main():
                     continue
                 if dc and dr and not (walk[r * gw + nc] and walk[nr * gw + c]):
                     continue  # no corner cutting
-                nd = dcur + w
+                cl = clear[n]
+                pen = (5 - cl) * 8.0 if cl < 5 else 0.0
+                nd = dcur + w + pen
                 if nd < dist[n]:
                     dist[n] = nd
                     label[n] = label[cidx]
+                    parent[n] = cidx
                     rk[n] = rk[cidx] if rk[cidx] >= 0 else rocktag[n]
                     heapq.heappush(pq, (nd, n))
+
+    def snap_open(cidx, min_dist=1200.0, max_walk=1024.0):
+        """Pull a non-CP node inward from cliff/water/tree edges onto high-clearance open walkable ground."""
+        seen_local = {cidx: 0.0}
+        q = deque([cidx])
+        best = (min(clear[cidx], 8), dist[cidx], cidx)
+        while q:
+            cur = q.popleft()
+            dl = seen_local[cur]
+            cl = min(clear[cur], 8)  # target >= 256u clearance (8 cells)
+            if dist[cur] >= min_dist or clear[cidx] < 5:
+                cand = (cl, dist[cur] - dl * 0.35, cur)
+                if cand > best:
+                    best = cand
+            if dl >= max_walk:
+                continue
+            r, c = divmod(cur, gw)
+            for dc, dr in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                nc, nr = c + dc, r + dr
+                if 0 <= nc < gw and 0 <= nr < gh:
+                    ni = nr * gw + nc
+                    if walk[ni] and ni not in seen_local:
+                        seen_local[ni] = dl + C
+                        q.append(ni)
+        return best[2]
 
     seeds = []
     for i, (_, _, x, y, _) in enumerate(nodes):
@@ -382,8 +445,9 @@ def main():
         cidx = nearest_walkable(walk, gw, gh, int(m.group(1)), int(m.group(2)))
         if cidx is None:
             sys.exit(f"route_exceptions.txt: no walkable cell near {ref}")
-        r, c = divmod(cidx, gw)
-        nodes.append((1, "", round(MINX + (c + 0.5) * C), round(MINY + (r + 0.5) * C), f"area {len(nodes)}"))
+        cidx = snap_open(cidx, min_dist=0.0, max_walk=256.0)
+        nx, ny = cell_xy(cidx)
+        nodes.append((1, "", nx, ny, f"area {len(nodes)}"))
         grow([(len(nodes) - 1, cidx)])
     while True:
         far, at = 0.0, -1
@@ -393,12 +457,16 @@ def main():
                 far, at = d, cidx
         if far <= AREA_GAP:
             break
-        r, c = divmod(at, gw)
-        nodes.append((1, "", round(MINX + (c + 0.5) * C), round(MINY + (r + 0.5) * C), f"area {len(nodes)}"))
-        grow([(len(nodes) - 1, at)])
-    print(f"nodes: {sum(1 for n in nodes if n[0] == 0)} CPs, {sum(1 for n in nodes if n[0] == 1)} area nodes")
+        open_at = snap_open(at, min_dist=1400.0, max_walk=1024.0)
+        if dist[open_at] < 400.0:
+            open_at = at
+        nx, ny = cell_xy(open_at)
+        nodes.append((1, "", nx, ny, f"area {len(nodes)}"))
+        grow([(len(nodes) - 1, open_at)])
+    base_area_count = len(nodes) - num_cps
+    print(f"base nodes: {num_cps} CPs, {base_area_count} area nodes")
 
-    # edges where areas touch
+    # edges where areas touch (remember both touching cells so we can trace the exact shortest walkable polyline)
     best = {}
     for cidx in range(gw * gh):
         a = label[cidx]
@@ -417,12 +485,174 @@ def main():
             key = (min(a, b), max(a, b))
             rock = rk[cidx] if rk[cidx] >= 0 else (rk[n] if rk[n] >= 0 else rocktag[n])
             if key not in best or cost < best[key][0]:
-                best[key] = (cost, rock, cidx)
-    edges = sorted((a, b, round(cost), rock) for (a, b), (cost, rock, _) in best.items())
+                ca, cb = (cidx, n) if a < b else (n, cidx)
+                best[key] = (cost, rock, ca, cb)
+    edges = sorted((a, b, round(cost), rock) for (a, b), (cost, rock, _, _) in best.items())
     edges = apply_exceptions(edges, nodes)
-    via = {(a, b): (round(MINX + (v % gw + 0.5) * C), round(MINY + (v // gw + 0.5) * C))
-           for (a, b), (_, _, v) in best.items()}
-    print(f"edges: {len(edges)} ({sum(1 for e in edges if e[3] >= 0)} behind rocks)")
+
+    # Subdivide edges whose straight line crosses terrain/water/cliffs (>=96u) or trees/blockers (>=128u / tot>=224u)
+    # by tracing the shortest walkable grid polyline and greedily inserting minimal high-clearance intermediate nodes.
+    SUBDIV_TERR_RUN = 2   # > 2 cells (64u) of continuous terrain/cliff/water blocks straight line
+    SUBDIV_ALL_RUN = 3    # > 3 cells (96u) of continuous obstacle (trees/rocks/blockers) blocks straight line
+    SUBDIV_ALL_TOT = 6    # > 6 cells (192u) total blocked cells along straight line
+    WAYPOINT_MERGE = 576  # reuse existing non-CP node within 576u when straight-line clear
+
+    def seg_ok(x0, y0, x1, y1):
+        d = math.hypot(x1 - x0, y1 - y0)
+        nsteps = max(1, int(d // C))
+        run_a = run_t = tot_a = 0
+        for s in range(1, nsteps):
+            if s * C < 160 or (nsteps - s) * C < 160:
+                continue  # ignore 160u footprint immediately around CP structures
+            t = s / nsteps
+            cc = int((x0 + (x1 - x0) * t - MINX) // C)
+            rr = int((y0 + (y1 - y0) * t - MINY) // C)
+            if not (0 <= cc < gw and 0 <= rr < gh) or not walk[rr * gw + cc]:
+                run_a += 1
+                tot_a += 1
+                if not (0 <= cc < gw and 0 <= rr < gh) or not terrain_walk[rr * gw + cc]:
+                    run_t += 1
+                else:
+                    run_t = 0
+                if run_t > SUBDIV_TERR_RUN or run_a > SUBDIV_ALL_RUN or tot_a > SUBDIV_ALL_TOT:
+                    return False
+            else:
+                run_a = run_t = 0
+        return True
+
+    rock_centers = [(sum(x for x, _ in g) / len(g), sum(y for _, y in g) / len(g)) for g in groups]
+
+    sub_edges = []
+    wp_added = 0
+    subdivided = 0
+    for a, b, cost, rock in edges:
+        x0, y0 = nodes[a][2], nodes[a][3]
+        x1, y1 = nodes[b][2], nodes[b][3]
+        if seg_ok(x0, y0, x1, y1) or (a, b) not in best:
+            sub_edges.append((a, b, cost, rock))
+            continue
+        _, _, ca, cb = best[(a, b)]
+        pa, cur, guard = [], ca, 0
+        while cur >= 0 and guard < 10000:
+            pa.append(cur)
+            cur = parent[cur]
+            guard += 1
+        pa.reverse()
+        pb, cur, guard = [], cb, 0
+        while cur >= 0 and guard < 10000:
+            pb.append(cur)
+            cur = parent[cur]
+            guard += 1
+        fp = pa + pb
+        if len(fp) < 3:
+            sub_edges.append((a, b, cost, rock))
+            continue
+        pts = [cell_xy(cidx) for cidx in fp]
+        chain = [a]
+        i = 0
+        npts = len(fp)
+        while i < npts - 1:
+            ax, ay = nodes[chain[-1]][2], nodes[chain[-1]][3]
+            if seg_ok(ax, ay, x1, y1):
+                break
+            furthest = i + 1
+            for j in range(npts - 1, i, -2):
+                if seg_ok(ax, ay, pts[j][0], pts[j][1]):
+                    furthest = j
+                    break
+            best_j = furthest
+            best_cl = clear[fp[furthest]]
+            for dj in range(-5, 3):
+                cj = furthest + dj
+                if i < cj < npts - 1 and clear[fp[cj]] > best_cl:
+                    if seg_ok(ax, ay, pts[cj][0], pts[cj][1]):
+                        best_cl = clear[fp[cj]]
+                        best_j = cj
+            wcidx = fp[best_j]
+            if clear[wcidx] < 5:
+                sc = snap_open(wcidx, min_dist=0.0, max_walk=192.0)
+                sx, sy = cell_xy(sc)
+                if clear[sc] > clear[wcidx] and seg_ok(ax, ay, sx, sy):
+                    wcidx = sc
+            wx, wy = cell_xy(wcidx)
+            reused = -1
+            for wi in range(num_cps, len(nodes)):
+                if wi == chain[-1] or wi == b:
+                    continue
+                if (nodes[wi][2] - wx) ** 2 + (nodes[wi][3] - wy) ** 2 <= WAYPOINT_MERGE ** 2:
+                    if seg_ok(ax, ay, nodes[wi][2], nodes[wi][3]):
+                        reused = wi
+                        break
+            if reused >= 0:
+                nid = reused
+            else:
+                nid = len(nodes)
+                nodes.append((1, "", wx, wy, f"area {nid}"))
+                wp_added += 1
+            chain.append(nid)
+            i = best_j
+            if len(chain) > 8:
+                break
+        chain.append(b)
+        subdivided += 1
+        # Split into straight sub-edges; preserve rock group on whichever segment(s) actually cross the rock gate
+        seg_list = []
+        rock_assigned = False
+        for k in range(len(chain) - 1):
+            u, v = chain[k], chain[k + 1]
+            if u == v:
+                continue
+            scost = max(C, round(math.hypot(nodes[u][2] - nodes[v][2], nodes[u][3] - nodes[v][3])))
+            srock = -1
+            if rock >= 0:
+                nsteps = max(1, scost // C)
+                for s in range(nsteps + 1):
+                    t = s / nsteps
+                    cc = int((nodes[u][2] + (nodes[v][2] - nodes[u][2]) * t - MINX) // C)
+                    rr = int((nodes[u][3] + (nodes[v][3] - nodes[u][3]) * t - MINY) // C)
+                    if 0 <= cc < gw and 0 <= rr < gh and rocktag[rr * gw + cc] == rock:
+                        srock = rock
+                        rock_assigned = True
+                        break
+            seg_list.append([min(u, v), max(u, v), scost, srock])
+        if rock >= 0 and not rock_assigned and seg_list:
+            # Safety net: never leak a rock-blocked edge open if stepping missed the rock tag
+            rx, ry = rock_centers[rock]
+            closest_seg = min(
+                seg_list,
+                key=lambda e: ((nodes[e[0]][2] + nodes[e[1]][2]) * 0.5 - rx) ** 2
+                + ((nodes[e[0]][3] + nodes[e[1]][3]) * 0.5 - ry) ** 2,
+            )
+            closest_seg[3] = rock
+        for seg in seg_list:
+            sub_edges.append(tuple(seg))
+
+    dedup = {}
+    for u, v, c, r in sub_edges:
+        key = (min(u, v), max(u, v))
+        if key not in dedup or c < dedup[key][0]:
+            dedup[key] = (c, r)
+        elif r >= 0 and dedup[key][1] < 0:
+            dedup[key] = (dedup[key][0], r)
+    edges = sorted((u, v, c, r) for (u, v), (c, r) in dedup.items())
+
+    # Re-grow final Voronoi regions over all nodes (including corridor waypoints) so StartNode/Regions snap locally
+    if wp_added > 0:
+        dist[:] = [INF] * (gw * gh)
+        label[:] = [-1] * (gw * gh)
+        rk[:] = [-1] * (gw * gh)
+        parent[:] = [-1] * (gw * gh)
+        all_seeds = []
+        for i, (_, _, x, y, _) in enumerate(nodes):
+            cidx = nearest_walkable(walk, gw, gh, x, y)
+            if cidx is not None:
+                all_seeds.append((i, cidx))
+        grow(all_seeds)
+
+    via = {(a, b): (round((nodes[a][2] + nodes[b][2]) / 2), round((nodes[a][3] + nodes[b][3]) / 2))
+           for a, b, _, _ in edges}
+    print(f"final nodes: {num_cps} CPs, {len(nodes) - num_cps} non-CP nodes ({base_area_count} area + {wp_added} waypoints)")
+    print(f"final edges: {len(edges)} (subdivided {subdivided} blocked edges; {sum(1 for e in edges if e[3] >= 0)} behind rocks)")
 
     # compare with the hand-written graph
     hand = hand_edges()

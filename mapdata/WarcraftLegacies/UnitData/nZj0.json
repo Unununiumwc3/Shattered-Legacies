@@ -1,0 +1,66 @@
+{
+  "OldId": "nhar",
+  "NewId": "nZj0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ua1b",
+      "Value": 16
+    },
+    {
+      "Id": "uhpm",
+      "Value": 400
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Harpy Scout"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Harpies)"
+    },
+    {
+      "Id": "ugol",
+      "Value": 120
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ubld",
+      "Value": 20
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A03T,ACev"
+    },
+    {
+      "Id": "umpm",
+      "Value": 150
+    },
+    {
+      "Id": "umpi",
+      "Value": 150
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Light flying ranged scout that hurls pin-feathers. Has Evasion and can cast Wind Walk to turn invisible and move faster."
+    }
+  ]
+}

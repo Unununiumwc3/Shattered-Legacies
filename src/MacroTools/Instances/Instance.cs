@@ -84,7 +84,8 @@ public sealed class Instance
   {
     try
     {
-      _dependencyDiesTrigger.Dispose();
+      // [SL] Disable and defer trigger destruction out of its own death event handler.
+      MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(_dependencyDiesTrigger);
       foreach (var rect in _rectangles)
       {
         var unitsInRect = GlobalGroup

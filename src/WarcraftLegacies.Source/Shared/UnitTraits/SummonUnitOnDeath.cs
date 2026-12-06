@@ -53,7 +53,12 @@ public sealed class SummonUnitOnDeath : UnitTrait, IEffectOnDeath
       summonedUnit.SetTimedLife(Duration);
     }
 
-    EffectSystem.Add(effect.Create(SpecialEffectPath, triggerUnitX, triggerUnitY), 1);
-    triggerUnit.Dispose();
+    // [SL] Skip empty SpecialEffectPath (prevents War3Log spam) and defer RemoveUnit out of EVENT_PLAYER_UNIT_DEATH.
+    if (!string.IsNullOrEmpty(SpecialEffectPath))
+    {
+      EffectSystem.Add(effect.Create(SpecialEffectPath, triggerUnitX, triggerUnitY), 1);
+    }
+
+    triggerUnit.SafeDisposeDeferred();
   }
 }

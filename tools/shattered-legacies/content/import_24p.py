@@ -278,6 +278,7 @@ TWILIGHT = {
         ("o03H", "ImprovedLookout", ["Tower"], 200),
         ("u00Y", "VoodooLounge", ["Shop"], 200),
         ("o03K", "Burrow", ["Farm"], 200),
+        ("h05U", "TwilightCitadel", ["Specialist"], 1),  # 0.89.0: by the Southern Highlands (TwilightStart)
         ("n051", "NetherDragon", ["Flyer"], 4),
         ("o04J", "VoidRider", ["Flyer"], 8),
         ("n07X", "OgreMagi", ["Support"], 200),
@@ -294,6 +295,7 @@ TWILIGHT = {
         ("U01S", "Feludius", ["Support"], 1),
         ("O04H", "Ignacious", ["Tank"], 1),
         ("u01Y", "Deathwing", ["Flyer"], 1),
+        ("A0OK", "CorruptBlood", None, 0),
         ("A0LN", "ThunderFists", None, 0),
         ("A024", "ThunderFistsLightning", None, 0),
         ("R05F", "Whispers", None, 0),
@@ -308,7 +310,7 @@ TWILIGHT = {
     ],
     "zero_lumber": True,
     "exclude": ["o05P", "O01Q", "O00Y", "o05K", "o05L", "odes", "obot", "ojgn", "R006", "R00C",
-                "R08S"],
+                "R08S", "R08R"],  # R08R / R08S: the 24p Citadel's switch to the Dragonmaw (0.89.0: a fallback instead)
     "drop": [],
     "extra": [('obot', 'TransportShip', [], 12), ('h0AS', 'ScoutShip', [], 200), ('h0AP', 'Frigate', [], 12),
               ('h0B2', 'Fireship', [], 200), ('h0AY', 'Galley', [], 200), ('h0B5', 'BoardingVessel', [], 200),
@@ -325,19 +327,272 @@ TWILIGHT = {
         "R07Q": {"gnam": "Quest Completed: Gift of the Firelord"},
         "R07T": {"gnam": "Quest Completed: Rite of Rime"},
         "R05F": {"gnam": "Quest Completed: Voices in the Quarry"},
+        "A0ON": {"ahky": "W", "arhk": "W", "abpx": 1, "arpx": 1},
+        "A0OK": {"ahky": "R", "arhk": "R", "arlv": 10, "alsk": 5, "abpx": 3, "arpx": 3},
         "U01S": {"unam": "Water Ascendant", "upro": "Feludius",
                  "umdl": r"Units\Creeps\RevenantOfTheWaves\RevenantOfTheWaves.mdl",
                  "utip": "Summon Feludius", "uawt": "Revive Feludius", "utpr": "Revive Feludius",
                  "utub": "A water ascendant of the Twilight cult. Learns Blizzard, Frost Bite, Chilling Aura and Living Tornado."},
-        "o039": {"utra": "o04B,o04I"},
-        "o03A": {"utra": "o04B,o04I"},
-        "o03B": {"utra": "o04B,o04I"},
+        # 0.89.0: Battlemasters only at the Twilight Citadel (h05U)
+        "o039": {"utra": "o04B"},
+        "o03A": {"utra": "o04B"},
+        "o03B": {"utra": "o04B"},
         "o03C": {"utra": "O01P,H08Q,O04H,U01S"},
-        "o04B": {"ureq": ""},
+        "o04B": {"ureq": "", "utub": "Glimpse of the Old Gods: Visions draw these followers into the Twilight cult. Cultists construct and repair the clan's buildings."},
+        "h05U": {"uabi": "", "ures": "", "ureq": "", "unsf": "(Twilight)",
+                 "utub": "The seat of the Twilight's Hammer in the Highlands. Trains Cultists and Battlemasters."},
     },
 }
 
-SETS = [FORSAKEN, KEZAN, ASHTONGUE, TWILIGHT]
+# 0.80.0 (maintainer): the Dragonmaw Clan -- the orcs of the 24p's Twilight tree WITHOUT the cult (no Cultists, heralds,
+# death knights, ogres, dragonspawn, void riders, nether dragons, Cho'gall and his ascendants): Twilight's successor once
+# Grim Batol and Cho'gall are lost, and the Orcish Horde's / Fel Horde's fallback when no Old God beat them. Stock orc
+# models for the buildings ("unset": the copies show their stock base), heroes Nek'rosh Skullcrusher and Zuluhed.
+DRAGONMAW = {
+    "name": "Dragonmaw",
+    "third": "m",
+    "force": True,
+    "objects": [
+        ("o039", "GreatHall", ["TownHall"], 200),
+        ("o03A", "Stronghold", ["Keep"], 200),
+        ("o03B", "Fortress", ["Castle"], 200),
+        ("o03C", "AltarOfStorms", ["Altar"], 200),
+        ("o03D", "Barracks", ["Barracks"], 200),
+        ("o03J", "WarMill", ["Research"], 200),
+        ("o05J", "RedDragonHatchery", ["Specialist"], 200),
+        ("o03I", "Dock", ["Shipyard"], 200),
+        ("o03G", "WatchTower", ["Tower"], 200),
+        ("o03H", "ImprovedWatchTower", ["Tower"], 200),
+        ("o03K", "Burrow", ["Farm"], 200),
+        ("u00Y", "VoodooLounge", ["Shop"], 200),
+        ("o05P", "Peon", ["Builder"], 200),
+        ("o05K", "Warrior", ["Fighter"], 200),
+        ("o05L", "Spearthrower", ["Marksman"], 200),
+        ("o04K", "SkullCatapult", ["Siege"], 6),
+        ("o05M", "DragonRider", ["Flyer"], 12),
+        ("n0CQ", "DragonWhelp", ["Flyer"], 200),
+        ("n0CP", "AncientRedDragon", ["Destroyer"], 4),
+        ("O01Q", "Nekrosh", ["Tank"], 1),
+        ("O00Y", "Zuluhed", ["Support"], 1),
+    ],
+    "zero_lumber": True,
+    "exclude": ["o04B", "n087", "u01T", "n09O", "o04J", "n051", "n083", "n07X", "o01H", "O01P", "H08Q", "U01S", "O04H",
+                "u01Y", "o03E", "o03F", "o04I", "odes", "obot", "ojgn", "R006", "R00C", "R08S", "R06Y", "R023"],
+    "drop": [],
+    "extra": [('obot', 'TransportShip', [], 12), ('h0AS', 'ScoutShip', [], 200), ('h0AP', 'Frigate', [], 12),
+              ('h0B2', 'Fireship', [], 200), ('h0AY', 'Galley', [], 200), ('h0B5', 'BoardingVessel', [], 200),
+              ('h0BC', 'Juggernaut', [], 6), ('h0AO', 'Bombard', [], 6)],
+    "set": {
+        "o039": {"utra": "o05P", "unam": "Great Hall"},
+        "o03A": {"utra": "o05P", "unam": "Stronghold"},
+        "o03B": {"utra": "o05P", "unam": "Fortress"},
+        "o03C": {"utra": "O01Q,O00Y", "unam": "Altar of Storms"},
+        "o03D": {"utra": "o05K,o05L,o04K", "unam": "Barracks"},
+        "o03J": {"ures": "Rosp,Rhme,Rhar,=R04R,=R09X", "unam": "War Mill"},
+        "o03G": {"unam": "Watch Tower"},
+        "o03H": {"unam": "Improved Watch Tower"},
+        "o03K": {"unam": "Burrow"},
+        "o03I": {"unam": "Dragonmaw Docks", "utra": "=obot,=h0AS,=h0AP,=h0B2,=h0AY,=h0B5,=h0BC,=h0AO",
+                 "ures": "=R006,=R00C", "ureq": ""},
+        "o05P": {"ubui": "o03J,o03G,o03C,o03K,o03I,o03D,o039,o05J,u00Y", "unam": "Peon"},
+        "n0CP": {"ureq": "o03B"},
+        "O01Q": {"unam": "Warlord of the Dragonmaw"},
+        "O00Y": {"unam": "Shaman of the Dragonmaw"},
+    },
+    # stock orc look: the copies drop the Twilight / Iron Horde models and icons (their bases are WC3's orc buildings)
+    "unset": {o: ["umdl", "uico"] for o in ("o039", "o03A", "o03B", "o03C", "o03D", "o03J", "o03K", "o03G", "o03H")}
+             | {"o05P": ["umdl"]},
+}
+
+# 0.80.0 (maintainer): the Zandalari Empire -- the 24p's Zandalar trolls (Rastakhan, Zul), Ahn'Qiraj's fallback at
+# Zuldazar. "force": WL keeps its creep Zandalari under the 24p ids (the preplaced base at Zuldazar) -- MainEquivalents
+# turns that base into the Empire's. Left out: the Loa Shrine and its Warsong units, Gahz'rilla, the 24p's storm wyrm.
+ZANDALAR = {
+    "name": "Zandalari",
+    "third": "x",
+    "force": True,
+    "objects": [
+        ("o03R", "GreatHall", ["TownHall"], 200),
+        ("o03Y", "Stronghold", ["Keep"], 200),
+        ("o03Z", "Fortress", ["Castle"], 200),
+        ("o040", "AltarOfLoa", ["Altar"], 200),
+        ("o041", "TrainingGround", ["Barracks"], 200),
+        ("o042", "WarMill", ["Research"], 200),
+        ("o043", "SpiritSpire", ["Magic"], 200),
+        ("o044", "DinosaurPen", ["Specialist"], 200),
+        ("o045", "Dwelling", ["Farm"], 200),
+        ("o046", "WatchTower", ["Tower"], 200),
+        ("o048", "ImprovedWatchTower", ["Tower"], 200),
+        ("o047", "Bazaar", ["Shop"], 200),
+        ("o049", "GoldenDock", ["Shipyard"], 200),
+        ("o04A", "Gatherer", ["Builder"], 200),
+        ("h021", "Watcher", ["Fighter"], 200),
+        ("o04D", "Scout", ["Marksman"], 200),
+        ("h05D", "RaptorRider", ["Fighter"], 200),
+        ("o04F", "HexDoctor", ["Support"], 200),
+        ("o04G", "Haruspex", ["Support"], 200),
+        ("o04E", "Boneseer", ["Elite"], 6),
+        ("e00Z", "Direhorn", ["Tank"], 6),
+        ("O026", "Rastakhan", ["Support"], 1),
+        ("O01J", "Zul", ["Support"], 1),
+        ("R04W", "QuestCityOfGold", None, 0),  # "Quest Completed: City of Gold" -> the Direhorns (QuestEmpireReborn)
+    ],
+    "zero_lumber": True,
+    "exclude": ["H06Q", "n09E", "o021", "o02K", "nftk", "o04X", "R02F", "odes", "obot", "ojgn", "R006", "R00C",
+                "R08D", "R023", "o04W"],
+    "drop": [],
+    "extra": [('obot', 'TransportShip', [], 12), ('h0AS', 'ScoutShip', [], 200), ('h0AP', 'Frigate', [], 12),
+              ('h0B2', 'Fireship', [], 200), ('h0AY', 'Galley', [], 200), ('h0B5', 'BoardingVessel', [], 200),
+              ('h0BC', 'Juggernaut', [], 6), ('h0AO', 'Bombard', [], 6)],
+    "set": {
+        "o040": {"utra": "O026,O01J"},
+        "o042": {"ures": "Rhme,Rhar,=R04R,=R09X"},
+        "o049": {"utra": "=obot,=h0AS,=h0AP,=h0B2,=h0AY,=h0B5,=h0BC,=h0AO", "ures": "=R006,=R00C", "ureq": ""},
+        "o04A": {"ubui": "o03R,o040,o041,o042,o046,o045,o044,o043,o049,o047"},
+        "o044": {"utra": "h05D,e00Z"},
+        "O026": {"ureq": ""},
+        "o04E": {"ureq": "o03Z"},
+    },
+}
+
+# 0.84.0 (maintainer): the naga of Azshara -- the 24p's Nazjatar naga (its N'Zoth tree without the Old God), the
+# Sentinels' fallback in the Nazjatar dungeon (Timelines/Factions/Nazjatar). Heroes Queen Azshara, Lady Naz'jar and
+# Atoph the Bloodcursed. Left out: N'Zoth and his Ny'alotha objects, the Illidari buildings the 24p's slave builds.
+NAZJATAR = {
+    "name": "Nazjatar",
+    "third": "b",
+    "objects": [
+        ("n045", "TempleOfAzshara", ["Specialist"], 1),   # the HQ, preplaced (indestructible)
+        ("n0C2", "PillarOfWaves", ["TownHall"], 200),
+        ("n0C8", "MonumentOfCurrents", ["Keep"], 200),
+        ("n0C9", "TempleOfTides", ["Castle"], 200),
+        ("n0C0", "AltarOfTheDepths", ["Altar"], 200),
+        ("n0C1", "CoralBed", ["Farm"], 200),
+        ("n0C4", "SpawningGrounds", ["Barracks"], 200),
+        ("h0A4", "CoralForge", ["Research"], 200),
+        ("n0C3", "ShrineOfAzshara", ["Magic"], 200),
+        ("n0C7", "RoyalPyramid", ["Specialist"], 200),
+        ("n08V", "DepthVoidPortal", ["Specialist"], 200),
+        ("n0C5", "TidalGuardian", ["Tower"], 200),
+        ("n0C6", "ImprovedTidalGuardian", ["Tower"], 200),
+        ("n0BZ", "DeepSeaVault", ["Shop"], 200),
+        ("n0BQ", "FirstGuardian", ["Tower"], 1),         # preplaced
+        ("nmpe", "MurgulSlave", ["Builder"], 200),
+        ("n0CA", "NagaIncursor", ["Fighter"], 200),
+        ("n0CE", "Hatchling", ["Marksman"], 200),
+        ("n0CB", "Deepseer", ["Support"], 200),
+        ("n0CD", "Bloodkin", ["Support"], 200),
+        ("n0CL", "SeaTurtle", ["Tank"], 6),
+        ("nwgs", "Couatl", ["Flyer"], 12),
+        ("u02J", "TidalTerror", ["Flyer"], 6),
+        ("h02P", "NagaSeaWitch", ["Elite"], 6),
+        ("h01Q", "ImmortalGuardian", ["Elite"], 6),
+        ("n0CO", "TrenchHydra", ["Siege"], 6),
+        ("H0A5", "LadyNazjar", ["Support"], 1),
+        ("H08U", "Azshara", ["Support"], 1),
+        ("U02N", "Atoph", ["Tank"], 1),
+        # quest rewards (Timelines/Factions/Nazjatar)
+        ("R08V", "QuestEmpress", None, 0),      # Azshara and the Trench Hydra
+        ("R098", "QuestBloodcursed", None, 0),  # Atoph
+        ("R08X", "QuestGuardians", None, 0),    # the Immortal Guardian
+    ],
+    "zero_lumber": True,
+    "exclude": ["U01Z", "n08H", "n08W", "n0A3", "h06S", "nmrb", "nnad", "nnfm", "nnsa", "nnsg", "nntt", "nntg"],
+    "drop": [],
+    "extra": [],
+    "set": {
+        "nmpe": {"ubui": "n0C2,n0C0,n0C1,n0C4,h0A4,n0C3,n0C7,n08V,n0C5,n0BZ", "unam": "Mur'gul Slave"},
+        "h0A4": {"ures": "R00K,Rhme,Rhar,=R04R,=R09X"},
+        "h02P": {"ureq": "n0C8"},
+        "n0C0": {"utra": "H0A5,H08U,U02N", "unam": "Altar of the Depths"},
+        "n0C1": {"unam": "Coral Bed"},
+        "n0C3": {"unam": "Shrine of Azshara"},
+        "n0C4": {"unam": "Spawning Grounds"},
+        "n0C5": {"unam": "Tidal Guardian"},
+        "n0C9": {"unam": "Temple of Tides"},
+    },
+}
+
+# 0.87.0 (maintainer): the Dark Iron's own troops from the 24p (its Ironforge "Dark Iron" units with their Dark Iron
+# models), replacing the tinted Ironforge copies of dark_iron.py (which keeps the buildings, the Mason, the Rifleman,
+# the Mortar Team and the War Golem). Plus Shadowforge's extras: the charter's Gatebreaker, Majordomo Executus (the
+# Ragnaros loyalists' boss creep), the Statue of Thaurissan's aura and the Shadowforge Black Market's goods.
+DARK_IRON = {
+    "name": "DarkIronForces",
+    "third": "z",
+    "objects": [
+        ("h0A6", "AnvilrageGuardsman", ["Fighter"], 200),
+        ("h0A7", "BearRider", ["Tank", "Fighter"], 12),
+        ("h0A8", "Chieftain", ["Elite"], 6),
+        ("h0AA", "MagmaTank", ["Siege", "Destroyer"], 3),
+        ("h0AB", "Shadowcaster", ["Support"], 200),
+        ("n0CH", "FlameKeeper", ["Support"], 200),
+        ("hgyr", "Gyrocopter", ["Flyer"], 12),
+        ("n0CC", "Gatebreaker", None, 0),          # every 5 turns to the Dark Iron's overlord (DarkIronFallback)
+        ("U00W", "Majordomo", None, 0),            # creep boss at Shadowforge's west throne
+        ("A0KE", "WillOfTheEmperor", None, 0),     # the Statue of Thaurissan's aura (level 4 in the code)
+        ("A0VN", "TitanforgedImmolation", None, 0),  # a black-market trinket's ability (dark_iron.py)
+        ("I00T", "BookOfExperience", None, 0),     # the Shadowforge Black Market's goods (expensive)
+        ("I00V", "MercenaryStaff", None, 0),
+        ("I01B", "StaffOfTeleportation", None, 0),
+        ("fgrg", "GraniteToken", None, 0),
+    ],
+    "zero_lumber": True,
+    # the 24p's Ironforge tech and castle (named by the originals' requirement / upgrade lists, replaced below)
+    "exclude": ["h07G", "Rguv", "R00J", "R033", "R04R", "R013", "R06Q", "R02H", "R03N", "Rhpm", "Rhfc", "Rhgb", "R00K"],
+    "drop": [],
+    "extra": [],
+    "set": {
+        "n0CM": {"upgr": ""},  # Shadowspawn (the Shadowcaster's summon)
+        # WL's own researches (Ironforge's forge, the Dark Iron copies research them); no 24p tech
+        "h0A6": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": ""},
+        "h0A7": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": "",
+                 "utub": "Dark Iron shock cavalry on war bears.|n|cfff5962dAbilities:|R Charge, War Plating|n|n"
+                         "|cffffcc00Attacks land units.|r"},
+        "h0A8": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": "=hZi2",
+                 "utub": "Veteran commander of the Dark Iron legions.|n|cfff5962dAbilities:|R Taunt, Storming Brew, "
+                         "Bash, Avatar|n|n|cffffcc00Requires a Dark Iron Great Hold.|r"},
+        "h0AA": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": ""},
+        "h0AB": {"unsf": "(Dark Iron)", "upgr": "Rhar", "ureq": ""},
+        "n0CH": {"unsf": "(Dark Iron)", "upgr": "Rhar", "ureq": ""},
+        "hgyr": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": ""},
+        # the busted golem (maintainer): about 200 chaos damage, a very slow swing
+        "n0CC": {"unam": "Dark Iron Gatebreaker", "unsf": "(Dark Iron)", "ua1t": "chaos", "ua1b": 199, "ua1d": 1,
+                 "ua1s": 2, "ua1c": 4.5, "ugol": 0, "ureq": "", "upgr": ""},
+        "U00W": {"unam": "Majordomo Executus", "unsf": "(Ragnaros)", "upro": "Majordomo Executus"},
+        "A0KE": {"ansf": "(Statue of Thaurissan)"},
+        "I00T": {"igol": 600, "ureq": ""},
+        "I00V": {"igol": 800},
+        "I01B": {"igol": 1500},
+        "fgrg": {"igol": 400},
+    },
+}
+
+# 0.88.0: single heroes for existing factions (no faction of their own): Kalecgos (Dalaran, the Nexus), Edwin VanCleef
+# (Defias, pillage), Mmmrrrggglll (a creep boss with an artifact) and Xavius' model (content_088.py makes the
+# demi-hero units; the 24p hero itself stays unused)
+HEROES_088 = {
+    "name": "Heroes088",
+    "third": "n",
+    "objects": [
+        ("U027", "Kalecgos", None, 0),
+        ("E01H", "VanCleef", None, 0),
+        ("U02M", "Mmmrrrggglll", None, 0),
+        ("H047", "Xavius24p", None, 0),
+    ],
+    # the 24p mercenary system (guild buildings, their units and pick researches) and Xavius' abyssals stay out
+    "exclude": ["A0A9", "A0YM", "R02C", "R093", "R04H", "R04T", "R03S", "Rguv", "R00K", "R03N", "AUin"],
+    "drop": [],
+    "extra": [],
+    "set": {
+        "U027": {"unsf": "(Dalaran)", "ureq": ""},
+        "E01H": {"unsf": "(Defias)", "ureq": "", "uabi": "AInv"},
+        "U02M": {"unsf": "(Creep)", "ureq": "", "uabi": "AInv"},
+        "H047": {"unsf": "(unused)", "ureq": ""},
+    },
+}
+
+SETS = [FORSAKEN, KEZAN, ASHTONGUE, TWILIGHT, DRAGONMAW, ZANDALAR, NAZJATAR, DARK_IRON, HEROES_088]
 
 
 def load(map_dir):
@@ -367,8 +622,23 @@ def imports(map_dir):
     return out
 
 
+# 0.86.1: errors in the 24p's own data, repaired before anything is read (24p id -> {field: value}). Azshara's hero
+# skills were "A0ZN,A0PD,A0ZOAEsf,AEsf,Aamk" -- two ids run together; one bad token left the whole list un-remapped,
+# her copy named the 24p's A0PD, absent here, and the CLI's publish step stopped ("Could not find object with key
+# 'A0PD'").
+REPAIR_24P = {"H08U": {"uhab": "A0ZN,A0PD,A0ZO,AEsf,Aamk"}}
+
+
+def repair(p24):
+    for oid, fields in REPAIR_24P.items():
+        for m in p24[oid][1].get("Modifications", []):
+            if m["Id"] in fields:
+                m["Value"] = fields[m["Id"]]
+
+
 def main():
     main_data, p24 = load(MAIN), load(P24)
+    repair(p24)
     imp_main, imp_24 = imports(MAIN), imports(P24)
     ids = json.load(open(IDS_FILE)) if os.path.exists(IDS_FILE) else {}
     taken = {k.lower() for k in main_data} | {v.lower() for v in ids.values()}
@@ -451,6 +721,9 @@ def main():
         written = {}
         for oid in closure:
             kind, d = p24[oid]
+            if s is TWILIGHT and oid == "A0OK":
+                # Preserve the live spell balance while giving Cho'gall his own hero skill.
+                kind, d = main_data[oid]
             d = json.loads(json.dumps(d))
             d["NewId"] = mapping[oid]
             if s.get("zero_lumber"):
@@ -461,6 +734,9 @@ def main():
                     d.setdefault("Modifications", []).append({"Id": "ulum", "Value": 0})
                 if kind == "UpgradeData" and not any(m["Id"] == "glmb" for m in d.get("Modifications", [])):
                     d.setdefault("Modifications", []).append({"Id": "glmb", "Value": 0})
+            unset = set(s.get("unset", {}).get(oid, []))  # 0.80.0: fields dropped from the copy (stock value again)
+            if unset:
+                d["Modifications"] = [m for m in d.get("Modifications", []) if m["Id"] not in unset]
             for field, value in s.get("set", {}).get(oid, {}).items():
                 hit = [m for m in d.get("Modifications", []) if m["Id"] == field]
                 for m in hit:
@@ -482,6 +758,9 @@ def main():
                         m["Value"] = ",".join(p.strip()[1:] if p.strip().startswith("=") else mapping.get(p.strip(), p.strip())
                                               for p in parts)
                     else:
+                        if all(p.strip().isalnum() for p in parts) and any(len(p.strip()) == 4 for p in parts) \
+                                and m["Id"] in ID_LIST_FIELDS:
+                            raise SystemExit(f"{oid} {m['Id']}: malformed id list {v!r} -- add it to REPAIR_24P")
                         v = remap_placeholders(v, oid, mapping, main_data, p24)
                         files, new_value = copy_import(v, imp_main, imp_24)
                         copied_files |= files
@@ -540,6 +819,8 @@ def main():
         f.write("\n".join(lines) + "\n")
 
 
+# fields that hold a list of object ids (a malformed one stops the import instead of being copied un-remapped)
+ID_LIST_FIELDS = {"uabi", "uhab", "ubui", "utra", "uupt", "ureq", "ures", "useu", "usei", "uaen", "udaa", "iabi"}
 STOCK_SAFE = set()  # ids never treated as dangling (none yet)
 PLACEHOLDER = re.compile(r"<([A-Za-z0-9]{4})((?::[A-Za-z0-9]{4})?,)")
 
@@ -695,6 +976,8 @@ def write_object_info(s, mapping):
         lines.append(f"      yield return new({fourcc(code)}, {limit}, {cat}); // {code} {name}")
     for code in s.get("researches", []):
         lines.append(f"      yield return new({fourcc(code)}, 200); // {code} research")
+    if not any("yield return" in line for line in lines):
+        lines.append("      yield break; // 0.88.0: a set of single heroes for other factions -- no limits of its own")
     lines += ["    }", "  }", "}", ""]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))

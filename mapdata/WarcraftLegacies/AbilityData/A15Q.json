@@ -173,6 +173,46 @@
       "Id": "aub1",
       "Type": 3,
       "Value": "Causes rains of healing energy to pour down in a large area, healing friendly allied units for 50 hit points per second. |nLasts 20 seconds."
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Etq2",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 2,
+      "Id": "Etq2",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 2,
+      "Id": "Etq2",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 900.0
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 900.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 1,
+      "Id": "Etq1",
+      "Type": 2,
+      "Value": 40.0
     }
   ],
   "NewId": "A15Q"

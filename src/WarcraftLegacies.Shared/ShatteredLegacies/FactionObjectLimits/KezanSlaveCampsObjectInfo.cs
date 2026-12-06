@@ -22,7 +22,7 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1750757940, 12, Marksman); // hZr4 Bowman (refugee)
       yield return new(1868198454, 12, Marksman); // oZr6 Lurker (refugee)
       yield return new(1868198455, 12, Fighter); // oZr7 ogru (refugee)
-      yield return new(1851421241, 12, Fighter); // nZr9 Core Hound (refugee)
+      yield return new(1868198457, 12, Tank); // oZr9 otau (refugee)
       yield return new(1868198497, 12, Marksman); // oZra Crematogaster (refugee)
       yield return new(1750757986, 12, Marksman); // hZrb Huntsman (refugee)
       yield return new(1750757987, 12, Fighter); // hZrc Vrykul Warrior (refugee)

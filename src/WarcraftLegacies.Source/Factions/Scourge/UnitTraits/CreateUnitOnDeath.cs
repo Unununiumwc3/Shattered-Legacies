@@ -52,7 +52,12 @@ public sealed class CreateUnitOnDeath : UnitTrait, IEffectOnDeath
         .SetTimedLife(Duration);
     }
 
-    EffectSystem.Add(effect.Create(SpecialEffectPath, triggerUnitX, triggerUnitY), 1);
-    triggerUnit.Dispose();
+    // [SL] Skip empty SpecialEffectPath and defer RemoveUnit out of EVENT_PLAYER_UNIT_DEATH.
+    if (!string.IsNullOrEmpty(SpecialEffectPath))
+    {
+      EffectSystem.Add(effect.Create(SpecialEffectPath, triggerUnitX, triggerUnitY), 1);
+    }
+
+    triggerUnit.SafeDisposeDeferred();
   }
 }

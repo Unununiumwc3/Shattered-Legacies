@@ -3,7 +3,6 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
-using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 {
@@ -21,7 +20,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static List<System.Action<string>> FactionFell = new();
 
     internal const float CheckEvery = 5f;
-    internal const int GraceTurns = 10; // 0.54: a faction that just arrived cannot be eliminated for this long
     internal const int ArrivalIncome = 150; // 0.56 (maintainer): gold per turn for a new start without CPs ...
     internal const int ArrivalTurns = 10;   // ... for this many turns
 
@@ -45,8 +43,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }
 
       Hourglass.Setup();
-      var check = CreateTimer();
-      TimerStart(check, CheckEvery, true, () => AiApi.Safe("timelines", Check));
+      AiApi.Every("timelines", CheckEvery, Check);
     }
 
     private static void Attach(Faction faction)
@@ -90,11 +87,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static void ArmAll()
     {
       _allArmed = true;
+      // Single whole-map scan shared across all ObjectiveHqLost instances (eliminates 15x full scans + 15 leaked rects at t=62s).
+      var byType = new Dictionary<int, List<unit>>();
+      var g = CreateGroup();
+      var bounds = GetWorldBounds();
+      GroupEnumUnitsInRect(g, bounds, null);
+      RemoveRect(bounds);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        var t = GetUnitTypeId(u);
+        if (!byType.TryGetValue(t, out var list))
+        {
+          list = new List<unit>();
+          byType[t] = list;
+        }
+
+        list.Add(u);
+      }
+
+      DestroyGroup(g);
       for (var i = 0; i < _quests.Count; i++)
       {
         if (_quests[i].HqLost != null)
         {
-          _quests[i].HqLost.Arm();
+          _quests[i].HqLost.Arm(byType);
         }
       }
     }
@@ -106,9 +124,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         var q = _quests[i];
         if (q.HqLost != null && q.HqLost.Armed && q.Progress != QuestProgress.Complete)
         {
-          if (q.Def.HourglassAbility != 0 && PlayerOf(q) is { } owner)
+          if (q.Def.HourglassAbility != 0)
           {
-            Hourglass.RefreshChase(owner);
+            var owner = PlayerOf(q);
+            if (owner != null)
+            {
+              Hourglass.RefreshChase(owner);
+            }
           }
           q.HqLost.Poll(); // sets the objective's progress -> OnTriggerChanged
         }
@@ -198,7 +220,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         {
           SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + ArrivalIncome);
         }
-      });
+      }, diagnosticName: "TimelineSystem:195");
     }
 
     private static void Later(System.Action action)
@@ -209,41 +231,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         DestroyTimer(t);
         AiApi.Safe("turning point", action);
       });
-    }
-
-    // 0.53, defeat rule (Rules/EliminationRule): a faction that would be eliminated but still has an unused fallback of
-    // its own gets the fallback instead -- also when its HQ still stands. Returns false if there is none.
-    internal static bool ForceFallback(player p)
-    {
-      var fac = p.GetPlayerData().Faction;
-      for (var i = 0; i < _quests.Count; i++)
-      {
-        var q = _quests[i];
-        if (q.Def.Kind != TurningPointKind.Fallback || q.Def.Path?.Claimed == true || q.Progress == QuestProgress.Complete
-            || q.Trigger.EligibleFactions.Count == 0 || q.Trigger.EligibleFactions[0] != fac)
-        {
-          continue;
-        }
-
-        if (q.Def.RequireTriggerForForcedFallback)
-        {
-          q.HqLost?.Poll();
-          if (q.Trigger.Progress != QuestProgress.Complete || (q.Def.Prerequisite != null && !q.Def.Prerequisite(p)))
-          {
-            continue;
-          }
-          if (q.Progress == QuestProgress.Complete)
-          {
-            return true; // Poll already committed the bot's decision.
-          }
-        }
-        q.Trigger.Progress = QuestProgress.Complete;
-        q.Decided.Progress = QuestProgress.Complete;
-        AiApi.LogPin("turning point forced for P" + I2S(GetPlayerId(p)) + " " + q.Def.Faction + " (no CP left)");
-        return true;
-      }
-
-      return false;
     }
 
     // TurningPointQuest.OnComplete: the effects of the turning point. 0.53: one frame later, outside the quest / research
@@ -311,6 +298,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         }
       }
 
+      var tpLabel = "P" + I2S(GetPlayerId(p)) + ":" + def.Faction + "->" + def.Name;
+      AiApi.SetLastTurningPoint(tpLabel);
+      AiApi.Checkpoint("op=turning-point-begin " + tpLabel);
       if (def.Run != null)
       {
         if (def.Kind == TurningPointKind.Fallback)
@@ -349,13 +339,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         }
       }
 
-      EliminationRule.GiveGrace(p, GraceTurns); // a new start cannot be eliminated at once
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, def.Announcement);
       }
 
       PingMinimap(def.X, def.Y, 5f);
+      AiApi.Checkpoint("op=turning-point-end " + tpLabel);
       AiApi.LogPin("TURNING POINT P" + I2S(GetPlayerId(p)) + " " + def.Faction + " -> " + def.Title);
     }
   }

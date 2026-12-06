@@ -60,7 +60,7 @@ public sealed class QuestDragonsOfNightmare : QuestData
     AddObjective(new ObjectiveTurn(6));
 
     // TODO: Attach callback to objective instead.
-    GameTimeManager.RegisterOnTurn(6, OnTurnsElapsed);
+    GameTimeManager.RegisterOnTurn(6, OnTurnsElapsed, diagnosticName: "QuestDragonsOfNightmare:63");
 
     IsFactionQuest = false;
   }

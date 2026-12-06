@@ -20,6 +20,15 @@ public sealed class HideousAppendages : UnitTrait, IEffectOnCreated
 
   public void OnCreated(unit createdUnit)
   {
+    // [SL] Guard against duplicate tentacle spawns (e.g. QuestTitanJailors calling ForceOnCreated on preplaced C'Thun).
+    foreach (var existing in BuffSystem.GetBuffsOnUnit(createdUnit))
+    {
+      if (existing is HideousAppendagesBuff)
+      {
+        return;
+      }
+    }
+
     var hideousAppendagesBuff = new HideousAppendagesBuff(createdUnit, createdUnit)
     {
       TentacleUnitTypeId = TentacleUnitTypeId,

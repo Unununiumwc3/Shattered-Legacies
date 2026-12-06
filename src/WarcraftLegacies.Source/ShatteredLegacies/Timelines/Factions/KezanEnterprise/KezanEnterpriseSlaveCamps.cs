@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
@@ -155,17 +156,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         CampY.Add(y);
       }
 
+      // Single shared trigger for all 24 players (replaces 24 separate triggers).
+      var trained = CreateTrigger();
       for (var j = 0; j < 24; j++)
       {
-        var trained = CreateTrigger();
         TriggerRegisterPlayerUnitEvent(trained, Player(j), EVENT_PLAYER_UNIT_TRAIN_FINISH, null);
-        TriggerAddAction(trained, () => AiApi.Safe("slave camps sale", OnTrained));
       }
 
-      var sync = CreateTimer();
-      TimerStart(sync, 5f, true, () => AiApi.Safe("slave camps owners", SyncOwners));
-      var restock = CreateTimer();
-      TimerStart(restock, KezanEnterpriseConfig.CampRestockEvery, true, () => AiApi.Safe("slave camps stock", Restock));
+      TriggerAddAction(trained, () => AiApi.Safe("slave camps sale", OnTrained));
+
+      AiApi.Every("slave camps owners", 5f, SyncOwners);
+      AiApi.Every("slave camps stock", KezanEnterpriseConfig.CampRestockEvery, Restock);
       SyncOwners();
     }
 
@@ -173,12 +174,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     // units in its regions (the Venture Bay camp vanished early in the 0.61 playtest)
     private static player Nobody() => Player(26); // Neutral Extra (as AiLegion uses it)
 
+    private static int _syncTicks;
+
     // each camp belongs to the ruler of its town's CP (neutral -> nobody); a camp that is gone comes back
     private static void SyncOwners()
     {
+      _syncTicks++;
+      var periodicRefresh = (_syncTicks % 6) == 1; // full tech-limit sync every 30s; owner flips sync immediately
       for (var k = 0; k < Camps.Count; k++)
       {
         var camp = Camps[k];
+        var replaced = false;
         if (camp == null || GetUnitTypeId(camp) == 0 || GetUnitState(camp, UNIT_STATE_LIFE) <= 0.405f)
         {
           if (camp == null && CampX[k] == 0f && CampY[k] == 0f)
@@ -188,10 +194,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
           camp = CreateUnit(Nobody(), KezanEnterpriseSlaveCampsData.Camps[k], CampX[k], CampY[k], 270f);
           Camps[k] = camp;
+          replaced = true;
           AiApi.Log("slave camps: the camp of " + KezanEnterpriseSlaveCampsData.CampTowns[k] + " was gone -- placed again");
         }
 
-        SetUnitInvulnerable(camp, true); // whatever touched it (a rescue makes units vulnerable)
+        if (!BlzIsUnitInvulnerable(camp))
+        {
+          SetUnitInvulnerable(camp, true); // whatever touched it (a rescue makes units vulnerable)
+        }
+
         var cp = AiApi.SafeCp(KezanEnterpriseSlaveCampsData.CampCps[k]);
         var ruler = cp != null && cp.Unit != null ? GetOwningPlayer(cp.Unit) : Nobody();
         if (GetPlayerId(ruler) >= 24)
@@ -209,12 +220,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
               + KezanEnterpriseSlaveCampsData.CampTowns[k] + "|r: you rule the town -- you may buy its refugees "
               + "(the Kezan Enterprise takes its cut).");
           }
-        }
 
-        UpdateCamp(k, old);
-        if (old != ruler)
-        {
+          UpdateCamp(k, old);
           UpdateCamp(k, ruler);
+        }
+        else if (replaced || periodicRefresh)
+        {
+          UpdateCamp(k, old);
         }
       }
     }
@@ -287,7 +299,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         // 0.62: out of stock -> refunded (the max-allowed limit alone let the camps be spammed, 0.61 playtest)
         SetPlayerState(buyer, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(buyer, PLAYER_STATE_RESOURCE_GOLD)
                                                           + GetUnitGoldCost(t));
-        RemoveUnit(u);
+        MacroTools.Extensions.UnitExtensions.SafeDisposeDeferred(u);
         DisplayTimedTextToPlayer(buyer, 0, 0, 8, "|cffff6600No refugees left|r at this camp -- one more comes every "
                                                  + I2S(R2I(KezanEnterpriseConfig.CampRestockEvery)) + " seconds (refunded).");
         UpdateCamp(KezanEnterpriseSlaveCampsData.UnitCamp[i], buyer);

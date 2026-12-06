@@ -5,6 +5,116 @@ builds were tagged `4.8.2-ai.<build>` in the deleted fork). The `-version` comma
 same version. Up to 0.51.1 this file also held the changes of the fork that hosts the bot (Shattered Legacies); from
 0.52.0 on those are in `../ShatteredLegacies/CHANGELOG.md`.
 
+## 0.80.0 - Bot data for the new factions, void dungeons in the route graph, bot gates, the freeze hunt
+
+One release for the development builds 0.80.0 - 0.91.4 (2026-11-26 to 2026-12-06; the git history squashes them into
+one commit, tag `v0.80.0`). Code comments, playtest notes and `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md` still
+name those build numbers (0.89.3, 0.90.2, 0.91.3 ...): they all belong to this release. Map / content:
+`../ShatteredLegacies/CHANGELOG.md` 0.80.0. The next build is 0.80.1.
+
+The freeze (single player, 45-55 min; playtest of the fix still running)
+- **Cause found in the dead main thread** (`tools/shattered-legacies/ai/freeze_stackdump.py`, three runs on the frozen
+  game): WC3's main thread died of a native stack overflow -- 3706 nested rounds of one engine tech check
+  (`DepCheckAlias`) on Wise Council (`A033`, a 4-level hero skill on the 1-level item ability `AImr`) of The Dark
+  Prophet (`OZxj`, Zandalari). Most likely trigger: a bot learning it (`AiHeroSkills` gives each point to the lowest
+  skill; Wise Council goes to level 2 at hero level 5). Why only this skill and hero is still open.
+- **`AiHeroSkills.NeverLearn`**: bots never learn Wise Council (`A033`, and `A0OF` with the same data); they never cast
+  it anyway (`spell_rules.txt`: skip). Every skill choice writes a checkpoint under `-trace freeze`
+  (`op=learn hero=... skill=... to-level=...`).
+- What the hunt ruled out on the way: Lua callback chains (`ReentryGuard.lua` stayed at `armed`), deadlocks and endless
+  loops (Proton: the main thread is a zombie, the others sleep). Read `FREEZE_DIAGNOSTICS.md` before the next hunt.
+
+Behaviour
+- **New factions on bot slots**: heroes, HQs (the emergency teleport's anchor) and production / build data for the Ebon
+  Blade (Acherus), the Dragonmaw Clan, the Zandalari Empire, the naga of Nazjatar (temples), the Defias, the Centaur
+  Khans, the Harpies (Harpy Roost, nests), the Dark Iron (Throne of Thaurissan), the Furbolgs (Shrine of Ursoc) and
+  Twilight's Hammer on P20 (Twilight Citadel). Factions without production (Defias, Centaur, Furbolgs) get units by
+  code (`gen_ai_data.py`, `gen_build_data.py`, `SlBotSetup`).
+- **Routes**: the Undercity, the void dungeons (Nazjatar, Shadowforge, the Deadmines; their 11 CPs are nodes with
+  walking edges inside) and Timbermaw Hold are in the graph; their gates are portal edges once they stand open. A late
+  ferry Kul Tiras <-> Kezan from turn 30 (`PortalLink.FromTurn`), the Exodar's ship as a live waygate wherever it lands,
+  an event-gated ferry Azshara Coast <-> Northrend; more nodes and edges (`gen_routes.py`, `ROUTES.md` regenerated).
+  `AiApi.Landmass(x, y)` for the fork's Kalimdor crossing.
+- **Ferries, Argus and the Dark Portal work again**: the 30-s portal rebuild died at Dalaran's first Way Gate (WL 5's
+  `Waygate.IsOperational` compiled without its null check) and skipped every ferry, the Legion teleporter and the Dark
+  Portal for the rest of the game (since 0.73.0). Fixed in `Waygate.cs`; `AiPortals.AddStatic` runs each part on its
+  own. The Legion bot must take the Argus CPs and finish its Burning Citadel before its Argus quest opens the
+  teleporters to Northrend and Alterac.
+- **Heroes that are no legends are revived** (`AiAltars` counts every hero the player owns; Sylvanas' three forms are
+  one hero, `AiApi.RegisterHeroFamily`). Before, the fork's heroes were ordered again and again and never revived.
+- **Gates** (`AiBotGates`): every WL gate a bot owns stands open, by events (enters the map, changes owner, closed by a
+  morph, upgrade finished) plus a 60-s sweep; a refused order is retried after 15 s, the morph gets 0.5 s before
+  anything else touches the gate. A player's gates are his. Replaces `AiGates` watching and `KeepBotGatesOpen`.
+- **Recall** (emergency HQ teleport, `AiRecall`): at most 24 own units (heroes first, also while attacking) plus 24 idle
+  units of allied bots, set down by a flood fill on the HQ's cliff level -- never on a hill they cannot leave.
+- Builder: farms first, no food floor, no shipyards for bots. `-botbreak` pauses every bot task (the map runs on
+  without bot logic). Spell rules for the new kits (Nafien's totem and charge cast, Acherus' flight skipped).
+
+Diagnostics
+- **`AiDiag`** holds all freeze / error diagnostics: `Safe`, the first TICK ERROR of every task (dump section ERRORS,
+  heartbeat `tick-errors=`), the heartbeat (every 2 s: turn, last system error, recall, gates, plague, turning point, a
+  16-slot ring of recent tasks, hero and L2+ unit casts), checkpoints, `-trace boundary|turn|freeze|all|off`.
+  `-autodump` switches on the light `-trace freeze` (turns, hero / L2+ casts, recalls, gate opens, hero and structure
+  deaths, skill choices). `AiFreezeWatch` and `AiNativeTrace` are gone.
+- **`ReentryGuard.lua`** (`src/Warcraft.Cartographer/Lua/`, injected into `war3map.lua`; `SL_REENTRY_GUARD=0` omits
+  it): engine <-> Lua callback nesting, `WLAI_reentry.txt` from depth 6 with the C# handlers' callers, a safety cut at
+  depth 24. Checks: `reentry_guard_check.lua`, `reentry_scan.py`.
+- **`freeze_stackdump.py`** (run with sudo while the frozen game is still open): reads the dead main thread's stack
+  under Proton and names the repeating engine functions, the objects (RTTI classes, object ids) and strings.
+  Self-test `freeze_stackdump_check.py`.
+- All files go to `CustomMapData\ShatteredLegacies\` (`AiApi.SetLogFolder`); `dump_summary.py` reads ERRORS, peak task
+  work and the last heartbeats.
+
+Performance and engine safety
+- Portal discovery spread over four scheduler slots (the old graph stays live meanwhile); route trees reused across
+  ticks with live access checks and invalidated only on real changes (ferry-pier CP captures); hero visits spread per
+  bot; scheduler backlog draining bounded; portal regions moved and disposed instead of leaked; refinery and oil
+  lookups cached; route / scheduler spikes of the late game removed.
+- `AiRitual` pauses timers before destroying them; loop guard in `AiRoutes.FirstHop`; `AiArmy.IsInAttackGroup` index
+  fixed (`pid + 24 x theatre`).
+
+Structure (no behaviour change)
+- **The fork's repeating timers run in the scheduler** (`AiApi.Every`, `AiRepeat.Stop()`): 46 of 47; each is named in
+  the heartbeat, the LOAD table and `AiDiag.Safe`.
+- **Deleted**: the hand-written CP graph, invasion waves (`AiWaveRunner`), goals, doctrine steps, the old frontier
+  picker, graph merge, gate removal, `-route`, `-orders`, `-ship`, dump sections WAVES / EDGES.
+  `AiRoutes.Pick` is the only target picker.
+- **Split**: `AiSystem.cs` -> `SimpleBot` + `AiCombat`, `AiProduction`, `AiWaveTasks`, `AiQuestAutoComplete`,
+  `AiGeography`, `AiState`, `AiSetup` (the version: `AiSetup.Build`); `AiRoutes.cs` -> + `AiRouteLive`,
+  `AiRouteChains`; `AiDebug.cs` -> + `AiDump`.
+- Startup: locked elite choices in a named type and the vassal passed to the seat-holder callback (CSharp.lua
+  delegate collisions stopped the map at load); turn countdown and two turn errors (round 1 Eternal Palace, round 10
+  elite choice) fixed. Checks: `startup_check.lua`, `delegate_source_check.py`, `check_ability_levels.py`.
+
+## 0.79.0 — emergency HQ teleport
+
+Map / content: `../ShatteredLegacies/CHANGELOG.md` 0.79.0. (0.78.0 was not applied by the maintainer: the patch on 0.77.0
+carries both.)
+- **Emergency HQ teleport** (`AiRecall`, maintainer): a bot's HQ (its registered headquarters -- the timelines' Hq
+  types; else its essential capitals; else its biggest town hall) is damaged and more than 5 enemy-player units stand
+  within 1500 of it -> the bot calls troops home: 1.5 x the attackers' food minus the defenders already there. Own
+  units first (farther than 3000, not fighting, not at sea / on a mission; heroes too), then every ALLIED bot gives
+  up to half of what it could send. 5 s warning (teleport effects on the units and the HQ, a minimap ping, a text to
+  every player: "<faction> calls its troops home to defend <HQ> -- <allies> send help"), then they stand beside the HQ,
+  attack-move onto it and stay out of the army logic (and the quest runner) for 45 s. Once per 3 min per bot -- as
+  the defender and, separately, as a helper. Bots with perks only. `-recall on|off`; dump line "recall (0.79.0)";
+  every call is pinned.
+- Twilight's HQ for it: Grim Batol, until then the Great Hall they arrive with (`SlBotSetup`).
+- Bot Sylvanas learns her skills now (`UZa1`-`UZa3` were missing from the hero skill table): `gen_ai_data.py`.
+- Dark Lady's Command (`AZs6`) is cast like the other Inspire Madness spells (`spell_rules.txt`, min worth 4).
+
+## 0.78.0 — gates really open; ferry check
+
+Map / content: `../ShatteredLegacies/CHANGELOG.md` 0.78.0.
+- **Bots open their gates now** (maintainer: "bots don't open gates, they lock themselves in"): 0.77.0 sent the
+  orders 852156 / 852157 -- those are Unraven Form / Recharge, not the gates' Robo-Goblin morph -- so no gate ever
+  opened. Now `OrderIds.ORDER_UNROBOGOBLIN` (852657; the closed gate is the morph's alternate form) and, as a fallback,
+  `ORDER_ROBOGOBLIN` (852656). Checked every wave (15 s) instead of every 30 s.
+- "Rebuilding of Ahn'Qiraj" is gone (see the map changelog), and with it its early-quest entry.
+- **Ferries**: the code has not changed since 0.72.0, and the 0.72.0 dump showed them running (99 voyages in 35 min). The boats
+  are invisible in fog. The first voyage of a game is now pinned ("ferries: first voyage ..."), so a dump shows
+  whether they run. Possible blocker in 0.77.0: the Stormwind Harbour Gate stayed shut (gate orders above).
+
 ## 0.77.0 — gates stay; bots keep their gates open
 
 Map / content: `../ShatteredLegacies/CHANGELOG.md` 0.77.0.

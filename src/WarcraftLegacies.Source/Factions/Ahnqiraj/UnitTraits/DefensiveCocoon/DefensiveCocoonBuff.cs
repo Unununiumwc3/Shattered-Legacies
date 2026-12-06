@@ -52,7 +52,15 @@ public sealed class DefensiveCocoonBuff : PassiveBuff
         killingUnit.SetExperience(killingUnit.Experience + experienceGained, true);
       }
 
-      Target.Kill();
+      // [SL] Disable self-trigger and end buff cleanly; OnDispose handles Target death without double-Kill or synchronous self-DestroyTrigger.
+      if (_deathTrigger != null)
+      {
+        var trig = _deathTrigger;
+        _deathTrigger = null;
+        MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(trig);
+      }
+
+      Active = false;
     });
   }
 
@@ -60,7 +68,9 @@ public sealed class DefensiveCocoonBuff : PassiveBuff
   {
     if (_deathTrigger != null)
     {
-      _deathTrigger.Dispose();
+      var trig = _deathTrigger;
+      _deathTrigger = null;
+      MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(trig);
     }
 
     Target.IsVisible = true;
@@ -72,8 +82,11 @@ public sealed class DefensiveCocoonBuff : PassiveBuff
     }
     else
     {
-      Target.Kill();
-      Target.SetPosition(_egg!.X, _egg!.Y);
+      if (Target.Alive)
+      {
+        Target.SetPosition(_egg!.X, _egg!.Y);
+        Target.Kill();
+      }
     }
   }
 

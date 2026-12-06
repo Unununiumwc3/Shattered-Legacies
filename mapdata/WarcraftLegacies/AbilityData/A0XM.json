@@ -118,7 +118,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Increases the unit\u0027s attack rate by \u003CA0XM,DataA1,%\u003E% and movement speed by \u003CA0XM,DataB1,%\u003E% for \u003CA0EH,Dur1\u003E seconds."
+      "Value": "Increases the unit's attack rate by <A0XM,DataA1,%>% and movement speed by <A0XM,DataB1,%>% for <A0EH,Dur1> seconds."
     },
     {
       "Id": "aubx",
@@ -153,7 +153,7 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Increases the unit\u0027s attack rate by \u003CA0XM,DataA2,%\u003E% and movement speed by \u003CA0XM,DataB2,%\u003E% for \u003CA0EH,Dur1\u003E seconds."
+      "Value": "Increases the unit's attack rate by <A0XM,DataA2,%>% and movement speed by <A0XM,DataB2,%>% for <A0EH,Dur1> seconds."
     },
     {
       "Level": 1,
@@ -172,6 +172,12 @@
       "Id": "auu1",
       "Type": 3,
       "Value": "|cffc3dbffRight-click to deactivate auto-casting.|r"
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 20
     }
   ]
 }

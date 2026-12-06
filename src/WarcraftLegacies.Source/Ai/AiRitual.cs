@@ -86,13 +86,14 @@ namespace WarcraftLegacies.Source.Ai
     // a bot hero that really casts A00J (should a cast ever go through): invulnerable while it channels
     private static void OnSpell(bool start)
     {
+      // Fast filter BEFORE try/catch so unrelated spells allocate zero Lua closures.
+      if (_done || GetSpellAbilityId() != _ritualId)
+      {
+        return;
+      }
+
       try
       {
-        if (GetSpellAbilityId() != _ritualId)
-        {
-          return;
-        }
-
         var u = GetTriggerUnit();
         if (start)
         {
@@ -118,6 +119,22 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    private static void FinishRitual()
+    {
+      _done = true;
+      if (_start != null)
+      {
+        DestroyTrigger(_start);
+        _start = null;
+      }
+
+      if (_end != null)
+      {
+        DestroyTrigger(_end);
+        _end = null;
+      }
+    }
+
     private static bool Eligible(player p)
     {
       if (p == null || !SimpleBot.HasPerks(p))
@@ -139,7 +156,7 @@ namespace WarcraftLegacies.Source.Ai
 
       if (Summoned())
       {
-        _done = true;
+        FinishRitual();
         if (_channel)
         {
           EndChannel("the Legion was summoned (another way)");
@@ -308,9 +325,9 @@ namespace WarcraftLegacies.Source.Ai
         SimpleBot.LogPin("Legion ritual: WL error while completing the summon quest -- " + e.Message);
       }
 
-      SimpleBot.Safe("legion ritual: portal", () => PlacePortal(_chanX, _chanY));
+      AiDiag.Safe("legion ritual: portal", () => PlacePortal(_chanX, _chanY));
       EndChannel("summoned");
-      _done = true;
+      FinishRitual();
       Release();
       State = "done";
     }
@@ -411,6 +428,7 @@ namespace WarcraftLegacies.Source.Ai
 
       if (_timer != null)
       {
+        PauseTimer(_timer);
         DestroyTimer(_timer);
         _timer = null;
       }

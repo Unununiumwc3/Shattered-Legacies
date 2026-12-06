@@ -60,18 +60,28 @@ public sealed class WaygateOpen : Spell
     var interiorWaygatePosition = GetInteriorWaygatePosition();
 
     _exteriorWaygate = unit.Create(player.NeutralPassive, ExteriorWaygateUnitTypeId, exteriorWaygatePosition.X, exteriorWaygatePosition.Y, 0);
-    _exteriorWaygate.SetWaygateDestination(interiorWaygatePosition);
-
     _interiorWaygate = unit.Create(player.NeutralPassive, InteriorWaygateUnitTypeId, interiorWaygatePosition.X, interiorWaygatePosition.Y, 0);
-    _interiorWaygate.SetWaygateDestination(exteriorWaygatePosition);
+    // [SL] Offset reciprocal waygate exits outside the Wrp1/Wrp2=500 (+-250) teleport zone.
+    _exteriorWaygate.SetWaygateDestination(_interiorWaygate.GetSafeWaygateExit());
+    _interiorWaygate.SetWaygateDestination(_exteriorWaygate.GetSafeWaygateExit());
   }
 
   /// <inheritdoc />
   public override void OnStop(unit caster)
   {
-    _exteriorWaygate.Dispose();
-    _interiorWaygate.Dispose();
-    _exteriorWaygate = null;
-    _interiorWaygate = null;
+    // [SL] Null-guard and deactivate native waygates before RemoveUnit.
+    if (_exteriorWaygate != null)
+    {
+      _exteriorWaygate.WaygateActive = false;
+      _exteriorWaygate.Dispose();
+      _exteriorWaygate = null;
+    }
+
+    if (_interiorWaygate != null)
+    {
+      _interiorWaygate.WaygateActive = false;
+      _interiorWaygate.Dispose();
+      _interiorWaygate = null;
+    }
   }
 }

@@ -47,7 +47,7 @@
       "Pointer": 5,
       "Id": "mfl5",
       "Type": 2,
-      "Value": 0
+      "Value": 0.25
     },
     {
       "Level": 1,
@@ -172,7 +172,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Causes the Faerie Dragon to channel negative magical energies that damage nearby enemies when they cast spells. |n|nLasts \u003CAmfl,Dur1\u003E seconds.|nDeals \u003CAmfl,DataA1,.\u003E damage per point of mana."
+      "Value": "Causes the Faerie Dragon to channel negative magical energies that damage nearby enemies when they cast spells. |n|nLasts <Amfl,Dur1> seconds.|nDeals <Amfl,DataA1,.> damage per point of mana."
     },
     {
       "Id": "auhk",
@@ -183,7 +183,7 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Causes the Faerie Dragon to channel negative magical energies that damage nearby enemies when they cast spells. |n|nLasts \u003CAmfl,Dur2\u003E seconds.|nDeals \u003CAmfl,DataA2,.\u003E damage per point of mana."
+      "Value": "Causes the Faerie Dragon to channel negative magical energies that damage nearby enemies when they cast spells. |n|nLasts <Amfl,Dur2> seconds.|nDeals <Amfl,DataA2,.> damage per point of mana."
     },
     {
       "Level": 2,
@@ -208,6 +208,13 @@
       "Id": "atp1",
       "Type": 3,
       "Value": "Mana Flare - [|cffffcc00Level 1|r]"
+    },
+    {
+      "Level": 2,
+      "Pointer": 5,
+      "Id": "mfl5",
+      "Type": 2,
+      "Value": 0.25
     }
   ]
 }

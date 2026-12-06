@@ -117,8 +117,70 @@ namespace WarcraftLegacies.Source.Ai
       return reserved;
     }
 
+    // Per-tick hero scan cache (eliminates 2x full GroupEnumUnitsOfPlayer per altar -> max 1 scan per tick)
+    // and per-(altar, heroType) 30s refusal backoff (eliminates thousands of repeated refused FreeOrders).
+    private static int _scanPid = -1;
+    private static float _scanAt = -1f;
+    private static readonly HashSet<int> _scanOwned = new();
+    private static readonly List<unit> _scanDeadNonLegends = new();
+    private static readonly Dictionary<unit, Dictionary<int, float>> _refuseUntil = new();
+
+    private static void EnsureHeroScan(player p)
+    {
+      var pid = GetPlayerId(p);
+      if (_scanPid == pid && _scanAt == SimpleBot.Clock)
+      {
+        return;
+      }
+
+      _scanPid = pid;
+      _scanAt = SimpleBot.Clock;
+      _scanOwned.Clear();
+      _scanDeadNonLegends.Clear();
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        SimpleBot.ProdOps++;
+        var t = GetUnitTypeId(u);
+        if (t != 0 && IsUnitType(u, UNIT_TYPE_HERO))
+        {
+          _scanOwned.Add(t);
+          if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f && !IsLegend(u))
+          {
+            _scanDeadNonLegends.Add(u);
+          }
+        }
+      }
+
+      DestroyGroup(g);
+    }
+
+    private static bool IsRefused(unit altar, int type)
+    {
+      return _refuseUntil.TryGetValue(altar, out var map) && map.TryGetValue(type, out var until) && SimpleBot.Clock < until;
+    }
+
+    private static void NoteRefused(unit altar, int type)
+    {
+      if (!_refuseUntil.TryGetValue(altar, out var map))
+      {
+        map = new Dictionary<int, float>();
+        _refuseUntil[altar] = map;
+      }
+
+      map[type] = SimpleBot.Clock + 30f;
+    }
+
     private static bool OrderHero(player p, unit altar, int type, unit hero)
     {
+      if (IsRefused(altar, type))
+      {
+        return false;
+      }
+
       var pid = GetPlayerId(p);
       if (HeroJobs[pid] == null)
       {
@@ -133,6 +195,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         HeroJobs[pid].Remove(job);
         HeroRefused[pid]++;
+        NoteRefused(altar, type);
         AltarReason[pid] = "WC3 refused " + GetObjectName(type);
         return false;
       }
@@ -155,10 +218,12 @@ namespace WarcraftLegacies.Source.Ai
       // 0.74.0: dead heroes first, always. The old turn-taking (a recruit after each revive) let a hero the bot was
       // SAVING for block the revive for good: the candidate loop below returns before the revive at its end
       // (autopilot with one altar: the hero never came back).
+      EnsureHeroScan(p);
       if (TryReviveAtAltar(p, altar))
       {
         return false;
       }
+      var owned = _scanOwned; // 0.81.0 (cached per tick)
       var cand = new List<int>();
       if (AiConfig.Heroes.ContainsKey(faction.Name))
       {
@@ -175,7 +240,7 @@ namespace WarcraftLegacies.Source.Ai
         var more = AiData.AltarHeroes[atid];
         for (var i = 0; i < more.Length; i++)
         {
-          if (!SimpleBot.ListHas(cand, more[i]))
+          if (!AiProduction.ListHas(cand, more[i]))
           {
             cand.Add(more[i]);
           }
@@ -195,7 +260,7 @@ namespace WarcraftLegacies.Source.Ai
           continue; // v28: died permanently (e.g. Cenarius) -- WL would adopt a re-trained copy, so never train it
         }
 
-        if (p.GetPlayerData().GetObjectLimit(hid) <= 0 || AltarReserved(p, null, hid) || HaveHero(p, hid) || !SimpleBot.RequirementsMet(p, hid))
+        if (p.GetPlayerData().GetObjectLimit(hid) <= 0 || AltarReserved(p, null, hid) || HaveHero(p, hid, owned) || !AiProduction.RequirementsMet(p, hid))
         {
           continue; // already alive, or still locked (quest not done)
         }
@@ -244,17 +309,75 @@ namespace WarcraftLegacies.Source.Ai
       {
         return;
       }
+      var owned = OwnedHeroTypes(p); // 0.81.0
       foreach (var type in AiConfig.Heroes[faction.Name])
       {
-        if (HaveHero(p, type) || SimpleBot.PermaDead.Contains(type))
+        if (HaveHero(p, type, owned) || SimpleBot.PermaDead.Contains(type))
         {
           continue;
         }
         var why = p.GetPlayerData().GetObjectLimit(type) <= 0 ? "disabled"
-          : !SimpleBot.RequirementsMet(p, type) ? "missing prerequisite"
+          : !AiProduction.RequirementsMet(p, type) ? "missing prerequisite"
           : AltarCount[pid] == 0 ? "no altar" : "unlocked";
         lines.Add("  missing hero " + GetObjectName(type) + " " + why);
       }
+    }
+
+    // 0.81.0: hero types the player owns as UNITS, alive or dead (waiting for a revive) -- the fork's heroes (Twilight,
+    // Kezan, the Forsaken's apothecaries, Dragonmaw, Zandalari, Ebon Blade ...) are no legends: the legend check alone
+    // missed them, so the bot ordered a living or dead hero again and again ("WC3 refused", hundreds of times) and never
+    // revived a dead one.
+    private static HashSet<int> OwnedHeroTypes(player p)
+    {
+      var set = new HashSet<int>();
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (IsUnitType(u, UNIT_TYPE_HERO) && GetUnitTypeId(u) != 0)
+        {
+          set.Add(GetUnitTypeId(u));
+        }
+      }
+
+      DestroyGroup(g);
+      return set;
+    }
+
+    // a phase of the same hero counts (AiConfig.HeroFamilies: Sylvanas' three forms)
+    private static bool OwnsFamily(HashSet<int> owned, int heroType)
+    {
+      if (owned.Contains(heroType))
+      {
+        return true;
+      }
+
+      for (var f = 0; f < AiConfig.HeroFamilies.Count; f++)
+      {
+        var fam = AiConfig.HeroFamilies[f];
+        var member = false;
+        for (var i = 0; i < fam.Length; i++)
+        {
+          member = member || fam[i] == heroType;
+        }
+
+        for (var i = 0; member && i < fam.Length; i++)
+        {
+          if (owned.Contains(fam[i]))
+          {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
+    private static bool HaveHero(player p, int heroType, HashSet<int> owned)
+    {
+      return OwnsFamily(owned, heroType) || HaveHero(p, heroType);
     }
 
     private static bool HaveHero(player p, int heroType)
@@ -303,6 +426,46 @@ namespace WarcraftLegacies.Source.Ai
         }
         ReserveMissingFood(p, GetUnitTypeId(hero));
       }
+
+      // 0.81.0: dead heroes that are no legends (the fork's factions): revived from per-tick cached scan
+      unit dead = null;
+      for (var i = 0; i < _scanDeadNonLegends.Count; i++)
+      {
+        var u = _scanDeadNonLegends[i];
+        var ut = GetUnitTypeId(u);
+        if (ut != 0 && GetOwningPlayer(u) == p && GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f
+            && GetUnitAbilityLevel(u, SimpleBot.PermaDiesMarker) == 0 && !SimpleBot.PermaDead.Contains(ut)
+            && p.GetPlayerData().GetObjectLimit(ut) > 0 && !AltarReserved(p, null, ut))
+        {
+          dead = u;
+          break;
+        }
+      }
+
+      if (dead != null)
+      {
+        if (OrderHero(p, altar, GetUnitTypeId(dead), dead))
+        {
+          return true;
+        }
+
+        ReserveMissingFood(p, GetUnitTypeId(dead));
+      }
+
+      return false;
+    }
+
+    private static bool IsLegend(unit u)
+    {
+      var all = LegendaryHeroManager.GetAll();
+      for (var i = 0; i < all.Count; i++)
+      {
+        if (all[i].Unit == u)
+        {
+          return true;
+        }
+      }
+
       return false;
     }
   }

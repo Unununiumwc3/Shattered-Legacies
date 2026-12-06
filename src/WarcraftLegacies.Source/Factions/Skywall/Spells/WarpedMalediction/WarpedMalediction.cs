@@ -48,8 +48,8 @@ public sealed class WarpedMalediction : Spell
         }
       }
 
-      var randomValue = GetRandomReal(0, 1);
-      var randomIndex = (int)(randomValue * _possibleBuffs.Length);
+      // [SL] Use GetRandomInt to avoid out-of-bounds index when GetRandomReal(0, 1) returns 1.0.
+      var randomIndex = GetRandomInt(0, _possibleBuffs.Length - 1);
       var selectedBuff = _possibleBuffs[randomIndex];
 
       BuffSystem.Add(new WarpedMaledictionBuff(caster, target, selectedBuff.AbilityId, selectedBuff.OrderId)

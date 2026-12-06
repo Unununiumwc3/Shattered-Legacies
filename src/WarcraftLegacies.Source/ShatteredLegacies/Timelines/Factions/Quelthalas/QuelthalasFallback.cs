@@ -32,7 +32,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
       Regions.TempestKeep.PrepareUnitsForRescue(RescuePreparationMode.Invulnerable);
       Regions.Area52Unlock.PrepareUnitsForRescue(RescuePreparationMode.Invulnerable);
       Regions.UpperNetherstorm.PrepareUnitsForRescue(RescuePreparationMode.Invulnerable);
+      // Well of Eternity starts invulnerable until Kael's quest activates it.
+      var well = MacroTools.PreplacedWidgets.AllPreplacedWidgets.Units.Get(UNIT_N0DZ_THE_WELL_OF_ETERNITY_SUNFURY_OTHER);
+      if (well != null)
+      {
+        well.IsInvulnerable = true;
+      }
     }
+
+    internal const string ConquestText =
+      "|cffffcc00Netherstorm has fallen.|r Kael'thas bows to the new masters of Tempest Keep -- the Sunfury fight "
+      + "for whoever holds it now.";
 
     internal static void Run(player p, TurningPointDef def)
     {
@@ -56,8 +66,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
       LeaveBehind.ToNeutralHostile(p, keep);
       var area = Regions.SunfuryStartingPosition;
       var taken = StartArea.Take(p, _startUnits, sunfury);
-      // 0.60 (maintainer): Sunfury starts with Area 52, Farahlon and Netherstorm (if neutral -- StartCps)
-      var cps = StartCps.Give(p, UNIT_N07Q_AREA_52, UNIT_N0CW_FARAHLON, UNIT_N02O_NETHERSTORM);
+      // Starting seat CP (Netherstorm) is always granted on arrival; outer CPs if neutral.
+      var cps = (StartCps.Force(p, UNIT_N02O_NETHERSTORM) ? 1 : 0)
+                + StartCps.Give(p, UNIT_N07Q_AREA_52, UNIT_N0CW_FARAHLON);
       // Kael'thas: ours (alive or dead) or nobody's -> he leads the survivors; another player's living Kael stays his
       if (kaelUnit == null || kaelIsOurs || GetUnitState(kaelUnit, UNIT_STATE_LIFE) <= 0.405f)
       {
@@ -65,6 +76,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
       }
 
       ChangeTeam.JoinOrAlone(p, TeamSetup.Outland);
+      // 0.87.0 (maintainer): CONQUERABLE -- the Sunfury stay in their team until someone takes the Netherstorm CP
+      // (Tempest Keep's ground), then they serve that player's team.
+      Conquest.Register(p, UNIT_N02O_NETHERSTORM, null, true, ConquestText);
       p.RepositionCamera(area.Center);
       AiApi.LogPin("Quel'thalas fallback -> Sunfury: " + I2S(taken) + " start units, " + I2S(cps) + " CPs, team "
                    + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name : "-"));

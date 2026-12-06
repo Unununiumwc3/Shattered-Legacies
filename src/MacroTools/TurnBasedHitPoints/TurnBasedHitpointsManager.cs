@@ -31,7 +31,7 @@ public static class TurnBasedHitpointsManager
       return;
     }
 
-    GameTimeManager.RegisterOnTurnRange(1, TurnLimit, OnTurnEnded);
+    GameTimeManager.RegisterOnTurnRange(1, TurnLimit, OnTurnEnded, diagnosticName: "TurnBasedHitpointsManager:34");
     _intialized = true;
   }
 

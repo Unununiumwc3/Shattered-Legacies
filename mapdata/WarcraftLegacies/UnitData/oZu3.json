@@ -1,0 +1,38 @@
+{
+  "OldId": "ohwd",
+  "NewId": "oZu3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ancestral Totem"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "Doodads\\Ashenvale\\Props\\Totem\\Totem"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 150
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.8
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZu3,AZu4,AZu5"
+    }
+  ]
+}

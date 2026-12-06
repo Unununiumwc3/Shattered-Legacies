@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using MacroTools.ControlPoints;
 using MacroTools.Extensions;
 using MacroTools.Factions;
@@ -24,6 +25,7 @@ public static class ControlPointVictory
 
   private const string VictoryColor = "|cff911499";
   private static bool _gameWon;
+  private static readonly Dictionary<Team, int> _lastWarnedCps = new(); // [SL] Prevent duplicate warning storms on batched alliance events.
 
   /// <summary>
   /// Sets up <see cref="ControlPointVictory"/>.
@@ -63,6 +65,11 @@ public static class ControlPointVictory
     }
 
     var newOwnerTeam = controlPoint.Owner.GetPlayerData().Team;
+    // [SL] Neutral/defeated slots have Team == null; return instead of throwing NRE inside OwnerAllianceChanged.
+    if (newOwnerTeam == null)
+    {
+      return;
+    }
 
     var teamControlPoints = GetTeamControlPoints(newOwnerTeam);
     if (teamControlPoints >= CpsVictory)
@@ -71,12 +78,18 @@ public static class ControlPointVictory
     }
     else if (teamControlPoints > CpsWarning)
     {
-      TeamWarning(newOwnerTeam, teamControlPoints);
+      if (!_lastWarnedCps.TryGetValue(newOwnerTeam, out var lastWarned) || teamControlPoints > lastWarned)
+      {
+        _lastWarnedCps[newOwnerTeam] = teamControlPoints;
+        TeamWarning(newOwnerTeam, teamControlPoints);
+      }
     }
   }
 
   private static void TeamVictory(Team whichTeam)
   {
+    // [SL] Mark won before side effects so no re-entrant CP event can trigger TeamVictory twice.
+    _gameWon = true;
     ClearTextMessages();
     foreach (var player in Util.EnumeratePlayers())
     {
@@ -87,7 +100,10 @@ public static class ControlPointVictory
       player.DisplayTextTo($"{VictoryColor}\n{Loc.Get("TEAM VICTORY!")}|r\n{victoryMessage}");
     }
 
-    PlayThematicMusic(whichTeam.VictoryMusic);
+    if (!string.IsNullOrEmpty(whichTeam.VictoryMusic))
+    {
+      PlayThematicMusic(whichTeam.VictoryMusic);
+    }
 
     foreach (var faction in whichTeam.GetAllFactions())
     {
@@ -98,6 +114,5 @@ public static class ControlPointVictory
     }
 
     Mmd.MmdManager.WriteToMmd();
-    _gameWon = true;
   }
 }

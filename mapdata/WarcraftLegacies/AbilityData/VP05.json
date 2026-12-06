@@ -310,7 +310,7 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals \u003CVP05,DataA2\u003E damage per second for \u003CANpa,Dur2\u003E seconds. If the afflicted unit dies while under the effect of Parasite, a zombie will spawn from its corpse. \u003CVP05,Cool2\u003E second cooldown."
+      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals <VP05,DataA2> damage per second for <ANpa,Dur2> seconds. If the afflicted unit dies while under the effect of Parasite, a zombie will spawn from its corpse. <VP05,Cool2> second cooldown."
     },
     {
       "Id": "aubx",
@@ -354,19 +354,19 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals \u003CVP05,DataA1\u003E damage per second for \u003CANpa,Dur1\u003E seconds. If the afflicted unit dies while under the effect of Parasite, a zombie will rise from its corpse. \u003CVP05,Cool1\u003E second cooldown."
+      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals <VP05,DataA1> damage per second for <ANpa,Dur1> seconds. If the afflicted unit dies while under the effect of Parasite, a zombie will rise from its corpse. <VP05,Cool1> second cooldown."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals \u003CVP05,DataA3\u003E damage per second for \u003CANpa,Dur3\u003E seconds. If the afflicted unit dies while under the effect of Parasite, 2 zombies will spawn from its corpse. \u003CVP05,Cool3\u003E second cooldown."
+      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals <VP05,DataA3> damage per second for <ANpa,Dur3> seconds. If the afflicted unit dies while under the effect of Parasite, 2 zombies will spawn from its corpse. <VP05,Cool3> second cooldown."
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals \u003CVP05,DataA4\u003E damage per second for \u003CANpa,Dur4\u003E seconds. If the afflicted unit dies while under the effect of Parasite, 2 zombie will spawn from its corpse. \u003CVP05,Cool4\u003E second cooldown."
+      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals <VP05,DataA4> damage per second for <ANpa,Dur4> seconds. If the afflicted unit dies while under the effect of Parasite, 2 zombie will spawn from its corpse. <VP05,Cool4> second cooldown."
     },
     {
       "Level": 3,
@@ -405,7 +405,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals damage whilst inside. If the afflicted unit dies while under the effect of Parasite, zombies will rise from its corpse. |n|n|cffffcc00Level 1|r - Deals \u003CVP05,DataA1\u003E per second for \u003CVP05,Dur1\u003E seconds, raises 1 zombie. \u003CVP05,Cool1\u003E second cooldown. |n|cffffcc00Level 2|r - Deals \u003CVP05,DataA2\u003E per second for \u003CVP05,Dur2\u003E seconds, raises 1 zombie. \u003CVP05,Cool2\u003E second cooldown. |n|cffffcc00Level 3|r - Deals \u003CVP05,DataA3\u003E per second for \u003CVP05,Dur3\u003E seconds, raises 2 zombies. \u003CVP05,Cool3\u003E second cooldown. |n|cffffcc00Level 4|r - Deals \u003CVP05,DataA4\u003E per second for \u003CVP05,Dur4\u003E seconds, raises 2 zombies. \u003CVP05,Cool4\u003E second cooldown."
+      "Value": "Afflicts a target enemy unit with a deadly rotting parasite that deals damage whilst inside. If the afflicted unit dies while under the effect of Parasite, zombies will rise from its corpse. |n|n|cffffcc00Level 1|r - Deals <VP05,DataA1> per second for <VP05,Dur1> seconds, raises 1 zombie. <VP05,Cool1> second cooldown. |n|cffffcc00Level 2|r - Deals <VP05,DataA2> per second for <VP05,Dur2> seconds, raises 1 zombie. <VP05,Cool2> second cooldown. |n|cffffcc00Level 3|r - Deals <VP05,DataA3> per second for <VP05,Dur3> seconds, raises 2 zombies. <VP05,Cool3> second cooldown. |n|cffffcc00Level 4|r - Deals <VP05,DataA4> per second for <VP05,Dur4> seconds, raises 2 zombies. <VP05,Cool4> second cooldown."
     },
     {
       "Id": "arhk",
@@ -415,6 +415,30 @@
     {
       "Id": "arpx",
       "Value": 1
+    },
+    {
+      "Level": 1,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 90
+    },
+    {
+      "Level": 2,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 90
+    },
+    {
+      "Level": 3,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 90
+    },
+    {
+      "Level": 4,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 90
     }
   ]
 }

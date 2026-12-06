@@ -139,7 +139,9 @@ public sealed class SiphoningRitualChannel : Channel
   /// <inheritdoc />
   protected override void OnPeriodic()
   {
-    if (MathEx.GetDistanceBetweenPoints(Caster.GetPosition(), _target.GetPosition()) > Range || !_target.Alive)
+    // [SL] Guard removed handles (GetUnitTypeId == 0) before accessing coordinates or dealing damage.
+    if (Caster == null || _target == null || GetUnitTypeId(Caster) == 0 || GetUnitTypeId(_target) == 0
+        || MathEx.GetDistanceBetweenPoints(Caster.GetPosition(), _target.GetPosition()) > Range || !_target.Alive)
     {
       Active = false;
       return;

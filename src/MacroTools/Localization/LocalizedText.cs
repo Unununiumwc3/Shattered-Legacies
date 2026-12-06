@@ -104,6 +104,12 @@ public sealed class LocalizedText
 
     foreach (var candidate in _args)
     {
+      // [SL] Guard against empty tokens causing an infinite loop in ToString().
+      if (candidate.Token.Length == 0)
+      {
+        continue;
+      }
+
       // ReSharper disable once StringIndexOfIsCultureSpecific.2
       // Cannot use (string, int, StringComparison). CSharp.lua transpiles it positionally into a shim whose
       // 4th parameter is count, not comparisonType, so the search gets truncated instead

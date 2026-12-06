@@ -84,7 +84,8 @@ public static class GameSetup
     RefundZeroLimitUnits.Setup();
     HeroGlowFix.Setup();
     CleanupUnoccupiedPlayerSlots.Setup();
-    PlayerElimination.Setup();
+    // [SL] (0.80.0): no PlayerElimination.Setup() -- WL's turn-20 elimination and the fork's defeat rule are both
+    // removed (GameLogic/GameEnd/PlayerElimination.cs deleted; ShatteredLegacies/README.md).
     PlayerLeaves.Setup();
     FloatingTextSetup.Setup(60, 10);
     AmbianceSetup.Setup();
