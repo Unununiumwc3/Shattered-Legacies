@@ -107,6 +107,7 @@ ShatteredLegacies/
 | `WarcraftLegacies.CLI/Settings/MapSettings.cs`, `DefaultOptionsFactory.cs` | optional published file name per map | 0.39.9 (marked 0.52) |
 | `WarcraftLegacies.CLI/appsettings.json` (no comments possible) | version, published file name `ShatteredLegacies-BotifiedRealm` | 0.39.9 |
 | `GameLogic/DisplayIntroText.cs`, `GameLogic/InfoQuests.cs`, `Setup/HintSetup.cs` | fork title and notice | 0.39.9 |
+| `Shared/Spells/HealingWavePlus/HealingWavePlus.cs`, `Shared/Spells/SummonUnits.cs`, `Factions/Draenei/Spells/SummonUnitsTarget.cs` | no special effect for an empty model path ("model creation failed" spam in War3Log) | 0.80.1 |
 | `Setup/GameSetup.cs` (`PlayerElimination.Setup()` removed), `GameLogic/GameEnd/PlayerElimination.cs` (deleted) | no elimination at all: WL's turn-20 rule and the fork's defeat rule (`Rules/EliminationRule`, 0.53) are gone | 0.80.0 |
 | `Setup/FactionChoiceDialogSetup.cs` | no Sunfury pick for the Illidari slot (Sunfury = Quel'thalas' fallback) | 0.53 |
 | `Setup/FactionChoiceDialogSetup.cs`, `Factions/Dalaran/DalaranFaction.cs`, `Factions/Gilneas/GilneasFaction.cs` | no Gilneas pick for the Dalaran slot; Dalaran no longer takes Gilneas (no "The Greymane Wall", no unit replacement in `Regions.Gilneas`); `GilneasFaction(asFallback: true)` without the pick's start quests and Book of Medivh (Gilneas = Stormwind's fallback; Lordaeron's since 0.85) | 0.76.0 |

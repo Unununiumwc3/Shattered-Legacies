@@ -36,7 +36,10 @@ public sealed class SummonUnitsTarget : Spell
         summonedUnit.ApplyTimedLife(0, Duration);
         summonedUnit.SetAnimation("birth");
         summonedUnit.QueueAnimation("stand");
-        effect.Create(Effect, summonX, summonY).Dispose();
+        if (!string.IsNullOrEmpty(Effect)) // [SL] (0.80.1): no effect for an empty model ("model creation failed")
+        {
+          effect.Create(Effect, summonX, summonY).Dispose();
+        }
       }
     }
     catch (Exception ex)

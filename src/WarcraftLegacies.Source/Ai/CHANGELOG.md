@@ -5,6 +5,16 @@ builds were tagged `4.8.2-ai.<build>` in the deleted fork). The `-version` comma
 same version. Up to 0.51.1 this file also held the changes of the fork that hosts the bot (Shattered Legacies); from
 0.52.0 on those are in `../ShatteredLegacies/CHANGELOG.md`.
 
+## 0.80.1 - Hero skills: no more refused learn calls; quieter logs
+
+- **`AiHeroSkills.Learnable`**: a learned skill at its last level, or one the hero is too young for (required level +
+  level skip, read from the unit's ability), is no longer picked. Before, an ultimate at its last level was the
+  lowest-level skill, so every later level-up called `SelectHeroSkill` on it first (refused by WC3) and wrote a bogus
+  `op=learn ... to-level=N` checkpoint; the attribute bonus is checked the same way. `NeverLearn` (Wise Council)
+  stays until the `-testkit council` result is in.
+- `FREEZE_DIAGNOSTICS.md`: a quieter Proton log (`DXVK_LOG_LEVEL=none VKD3D_DEBUG=none`; the log grew past 1 GB).
+- Map side (empty-model effects): `../ShatteredLegacies/CHANGELOG.md` 0.80.1.
+
 ## 0.80.0 - Bot data for the new factions, void dungeons in the route graph, bot gates, the freeze hunt
 
 One release for the development builds 0.80.0 - 0.91.4 (2026-11-26 to 2026-12-06; the git history squashes them into

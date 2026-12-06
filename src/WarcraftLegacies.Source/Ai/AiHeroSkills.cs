@@ -9,6 +9,7 @@ namespace WarcraftLegacies.Source.Ai
   // Runs on every hero level-up of a bot (event) and every 15 s for heroes with unspent points (heroes given by
   // quests, revived heroes, new forms). No unit scans.
   // 0.91.4: never Wise Council (see NeverLearn) -- the cause of the 0.91.1-0.91.3 freezes.
+  // 0.80.1: skills at their last level or above the hero's level are not asked for (see Learnable).
   internal static class AiHeroSkills
   {
     private static trigger _trig;
@@ -24,6 +25,35 @@ namespace WarcraftLegacies.Source.Ai
     private static bool NeverLearn(int skill)
     {
       return skill == ABILITY_A033_WISE_COUNCIL_KEL_THUZAD_LADY_VASHJ || skill == ABILITY_A0OF_WISE_COUNCIL_ANTONIDAS;
+    }
+
+    // 0.80.1: can this LEARNED skill take another level now? WC3 refuses a maxed skill or one the hero is too young
+    // for, but LearnOne asked anyway: an ultimate at its last level is the lowest-level skill, so every later level-up
+    // tried it first (a refused SelectHeroSkill and a bogus op=learn checkpoint each time). A skill not learned yet
+    // has no ability handle -- it is always tried (WC3 refuses an ultimate below its level by itself).
+    private static bool Learnable(unit u, int skill, int lvl)
+    {
+      if (lvl <= 0)
+      {
+        return true;
+      }
+
+      var ab = BlzGetUnitAbility(u, skill);
+      if (ab == null)
+      {
+        return true;
+      }
+
+      if (lvl >= BlzGetAbilityIntegerField(ab, ABILITY_IF_LEVELS))
+      {
+        return false;
+      }
+
+      // level N needs hero level "required level" + (N - 1) x "level skip". A field left at 0 (WC3 then uses its
+      // default) only makes this lower than WC3's rule: the skill is tried and refused as before, never wrongly skipped.
+      var needs = BlzGetAbilityIntegerField(ab, ABILITY_IF_REQUIRED_LEVEL)
+                  + lvl * BlzGetAbilityIntegerField(ab, ABILITY_IF_LEVEL_SKIP_REQUIREMENT);
+      return GetHeroLevel(u) >= needs;
     }
 
     internal static void Setup()
@@ -98,6 +128,11 @@ namespace WarcraftLegacies.Source.Ai
           }
 
           var lvl = GetUnitAbilityLevel(u, order[k]);
+          if (!Learnable(u, order[k], lvl))
+          {
+            continue;
+          }
+
           if (lvl < bestLevel)
           {
             best = k;
@@ -127,6 +162,11 @@ namespace WarcraftLegacies.Source.Ai
       {
         if (order[k] == Attribute)
         {
+          if (!Learnable(u, Attribute, GetUnitAbilityLevel(u, Attribute)))
+          {
+            return false;
+          }
+
           var before = GetHeroSkillPoints(u);
           SelectHeroSkill(u, order[k]);
           return GetHeroSkillPoints(u) < before;

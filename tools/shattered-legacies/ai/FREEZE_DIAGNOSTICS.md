@@ -95,6 +95,8 @@ thread terminating the main thread. To tell them apart:
   `grep -a -n -E 'seh:|stack overflow|c00000|nested exception|client error' ~/steam-*.log | tail -n 80`.
   `err:virtual:virtual_setup_exception stack overflow` = native stack overflow of a thread; `+seh` also records
   `c0000005` / `c0000094` exceptions and which DLL/module faulted.
+  The log can grow past 1 GB in a long game (DXVK / VKD3D lines, the `+seh` assertions of an unrelated thread);
+  quieter: `DXVK_LOG_LEVEL=none VKD3D_DEBUG=none PROTON_LOG=1 WINEDEBUG=fixme-all,+seh %command%` (0.80.1).
 - Nothing in the standard WLAI error log can show it: Lua errors (also "C stack overflow") would be in ERRORS / heartbeat.
 
 What overflows the main thread's native stack in a Lua map: Lua -> Lua calls do not use it; Lua's own recursion

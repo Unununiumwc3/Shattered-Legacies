@@ -24,9 +24,11 @@ Files of a game: `Documents\Warcraft III\CustomMapData\ShatteredLegacies\`. How 
   `op=learn` lines of `WLAI_checkpoint.txt`, then close the game.
 - [ai] Once the test is in: if players are hit, rebuild `A033` / `A0OF`; if not, find out why only this skill and hero
   (other item-based hero skills -- Archmage's Council `TPWC`, Carnage `A03S` -- are learned without trouble).
-- [ ] War3Log side note (0.91.2 game): 50-100 `model creation failed - ` with an EMPTY path per minute in fights --
-  some effect is created with a blank model (traits with `Effect = ""` defaults, e.g. `WarglaivesOfAzzinoth`,
-  `MaelstromWeapon`, `RestoreHealthFromEachTargetDamaged`). Not the freeze; a wasted lookup each time.
+- [you] War3Log side note (dev 0.91.2 game): 50-100 `model creation failed - ` with an EMPTY path per minute in
+  fights. 0.80.1 guards the empty models that are registered: Energy Wave's target mark (Legion / Fel Horde register
+  it as `""`), the Legion's fel hound and the Draenei summons (no effect set). The traits named before
+  (`WarglaivesOfAzzinoth`, `MaelstromWeapon`, `RestoreHealthFromEachTargetDamaged`) all set their effect. Next game:
+  is the line still there, and how often? If yes, the source is elsewhere (fork code).
 - [you] If it still freezes, halve the suspects, one game each:
   1. `-botbreak` at 0:00 (0.91.0: pauses EVERY bot task -- the map runs with the fork's content and WL, without bot
      logic; heartbeat "botbreak=1"). Freezes too = map / fork / WL, not the bot. No freeze = the bot.

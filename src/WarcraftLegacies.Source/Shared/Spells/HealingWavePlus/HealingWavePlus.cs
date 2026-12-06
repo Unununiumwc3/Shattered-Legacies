@@ -37,7 +37,10 @@ public sealed class HealingWavePlus : Spell
 
     if (lastTarget != null)
     {
-      var triggerEffect = effect.Create(TargetMarkEffect, lastTarget, "overhead");
+      // [SL] (0.80.1): no effect for an empty model (Legion / Fel Horde register it empty: "model creation failed").
+      var triggerEffect = string.IsNullOrEmpty(TargetMarkEffect)
+        ? null
+        : effect.Create(TargetMarkEffect, lastTarget, "overhead");
       // [BOT] Let StartDeathTriggerTimer own triggerEffect disposal (avoids double-dispose with EffectSystem).
       StartDeathTriggerTimer(lastTarget, caster, healedUnits, triggerEffect);
     }
