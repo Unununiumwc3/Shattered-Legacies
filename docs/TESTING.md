@@ -180,6 +180,16 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.80.6.1 placement checks
+
+- Select the statue by the Siege Foundry. Capture the CP as another player after the Dark Iron arrive and check
+  the owner and armour aura on a nearby friendly unit.
+- At turn 15 watch the rift open under the Twilight Highlands arch. Send a ground unit through and back.
+  In Deepholm check all four smiths move while their beams are up, a troop sacrifice raises Deathwing's health,
+  and awakening removes smiths and beams.
+- Click the large Maw by the tentacles near Grim Batol. Approach with an enemy ground unit and check the warning,
+  eruption and tentacle. Kill the Maw and check that its model and attacks disappear.
+
 ## Developer checks
 
 Python, `pip install tree-sitter tree-sitter-c-sharp lupa --break-system-packages`. The tools are development aids of

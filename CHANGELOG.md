@@ -5,6 +5,16 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.80.6.1 - Misplaced objects (I5)
+
+### Map
+
+- Shadowforge keeps one clickable Statue of Thaurissan by the Siege Foundry. Removed the duplicate full-size
+  dwarf scenery there. The Deepholm gateway uses the two Twilight Highlands arches' shared center after creation.
+- The four ritual smiths play the Flagellant model's looping work animation beside Deathwing.
+- The living Maw replaces the Maw of Madness scenery near Grim Batol at its position, facing and scale.
+  Its tentacle attacks originate there. Its quest and lore remain open under N8.
+
 ## 0.80.6 - Difficulty = the rhythm of free tech; tax convoy pings
 
 ### Map

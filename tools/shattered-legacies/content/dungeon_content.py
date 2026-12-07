@@ -114,6 +114,9 @@ def main(check):
     for o in doodads:
         hit = next((r for r in REPLACE if o["TypeId"] == le(r[0]) and
                     math.hypot(o["Position"]["X"] - r[1], o["Position"]["Y"] - r[2]) < 64), None)
+        # The second full-size dwarf by the Siege Foundry duplicates the clickable statue.
+        if o["TypeId"] == le("D006") and o["Position"]["X"] == -23564.41 and o["Position"]["Y"] == 23257.355:
+            continue
         if hit:
             found[hit[0]] = o
         else:

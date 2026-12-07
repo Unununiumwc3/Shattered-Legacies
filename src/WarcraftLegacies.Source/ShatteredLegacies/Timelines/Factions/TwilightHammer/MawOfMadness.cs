@@ -9,8 +9,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
   /// </summary>
   internal static class MawOfMadness
   {
-    private const float MawX = 18850f;
-    private const float MawY = -1750f;
+    private const float MawX = 20032f;
+    private const float MawY = -448f;
     private const float Range = 1400f;
     private const float Cooldown = 14f;
     private const float WarnDelay = 2.0f;
@@ -36,7 +36,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         return;
       }
 
-      _maw = CreateUnit(twilightPlayer, MawUnitId, MawX, MawY, 225f);
+      _maw = CreateUnit(twilightPlayer, MawUnitId, MawX, MawY, 294.09f);
+      // The former Maw doodad stands on blocked terrain. Anchor its living replacement there.
+      SetUnitX(_maw, MawX);
+      SetUnitY(_maw, MawY);
       _task = AiApi.Every("maw of madness", 1f, () => Tick(twilightPlayer));
     }
 

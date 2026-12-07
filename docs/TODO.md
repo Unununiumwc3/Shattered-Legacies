@@ -3,14 +3,14 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.6.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.6.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
 *tools and measurement*. Marks: *decided* = the maintainer said so; *default* = proposed, accepted unless changed;
 *open* = still to decide. "Notes" describe the code as of 0.80.2. Items keep their IDs (B1, I3, C4 ...).
 
-**Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I17 (one game
+**Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
 ## Check now (0.80.1)
@@ -112,7 +112,8 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   "no convoy, no bandits"). Keep it, or let bots vote later (e.g. at 20:00, when the span opens, or when a human
   northern kingdom is in it)? *Open*.
 - [you] **Difficulty levels (0.80.6: the rhythm of free tech only), defaults to confirm** (`Ai/AiDifficulty.cs`,
-  hardest first). Every level: -13 gold per production turn (~ -50/min, never below 0), free heroes and revives, the
+  hardest first). Every level: a base deduction of 13 gold per bot production service (rate depends on lobby size, see I4),
+  free heroes and revives, the
   misc researches (Flight, Oil Prospecting) per 2 CPs captured.
 
   | Level | Free combat upgrades | Free researches (start + 1 per N min + 1 per N CPs captured) |
@@ -156,16 +157,19 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   free hero still applies after a hero died for good. 0.80.5: heroes cost no food, the food cap comes from CPs, and
   on Soldier / Recruit bots pay for heroes -- check again with the new difficulty.
 
-### I4 -- Difficulty: is the gold penalty per turn the promised amount?
-- Measure a bot's income over 10 minutes per difficulty (0.80.5 levels: `Ai/AiDifficulty.cs`).
+### I4 -- Recruit economy and free tech
+- CP and bonus income accrue every second. The flat -13 gold runs once per serviced bot; production rotates
+  through one bot per second. Building reserves protect part of the bank. All five levels use the same deduction.
+- [ai] Measure gross income, actual deductions, food used/cap and free tech at 5, 10 and 15 minutes on Recruit and
+  Warlord with the same faction and bot count. Compare a small and a full lobby.
+- Balance proposal for playtest: scale bot CP income on receipt. Compare reduced CP food for bots with lowering Recruit's normal army budget
+  from +5 to +3 food per held CP if armies still hit the budget. Try free weapon/armour levels every 5 minutes on Warlord through 15 on Recruit.
+  Open: ability research cadence (up to three eligible advances per five minutes on Warlord) and capture bonuses.
 
-### I5 -- Misplaced objects
-- Statue of Thaurissan: the clickable unit is right, the intended model stands next to it.
-- Gateway in the Twilight Highlands: not centered under its arch.
-- Deepholm sacrifice: the channel ability sits in the wrong button slot; the workers stand still instead of
-  channeling (animation).
-- The Maw near Grim Batol: the huge Maw model should be the unit; the current unit goes away (its quest / lore part:
-  N8).
+### I5 -- Deepholm channel button
+- [you] Identify the selected unit, ability tooltip and intended command-card slot (a screenshot is enough).
+  The Deathwing sacrifice consumes troops in the circle automatically. The four decorative smiths have no ritual
+  command. Placement and animation checks for this build are in `docs/TESTING.md`.
 
 ### I6 -- The Ebon Blade does nothing when a bot controls it
 - A hero-only faction (four heroes, Acherus): find out what the bot lacks -- no production, so it needs targets for
@@ -215,6 +219,15 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   *Default*: `R01Y` requires `R054` (map data, a WL change for `docs/WARCRAFT_LEGACIES_UPSTREAM.md`). Then Astral Walk
   is quest-gated and `gen_upgrade_reqs.py` asks to drop it from the Legion's free list -- the bot gets it only by
   researching (it does not research pool researches today).
+
+### I18 -- Dark Iron fallback prerequisites
+- The Dark Iron cannot build Dark Iron Pinnacle or Dark Iron Workshop. Keep their fallback roster without a
+  buildable town hall. Audit both buildings and all unit, upgrade and ability requirements for inaccessible
+  prerequisites such as Dwarf Hold, and verify the replacement requirements as a human and as a bot.
+
+### I19 -- Shadowforge dungeon portal can be destroyed
+- Identify which end loses invulnerability. Both entrances must survive attacks and scripted ownership changes
+  before opening, during the Dark Iron transition and after capture.
 
 ## Concepts, mostly complete
 
@@ -278,7 +291,7 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - *Decided*: Deepholm's exit is open from the start, so the Twilight's Hammer cannot hide until Deathwing arrives.
   Deepholm becomes a labyrinth with more CPs and many creeps. A bot that reaches Deathwing summons him within 15
   minutes at most; bots train troops in Deepholm.
-- A quest inside Deepholm (lore: N10). The sacrifice visuals: I5.
+- A quest inside Deepholm (lore: N10). The reported channel button: I5.
 
 ### C10 -- Winner announcement
 - *Decided*: WL's 90-CP victory is removed. A **team with more than 10 members** wins (conquered factions join their
@@ -292,6 +305,18 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - *Decided*: the Jaina fallback is a soft fallback -- the faction mostly stays the same -- and it must work when Dalaran
   has fallen (I13). It needs a price: *open* -- lower unit limits, or units removed from the roster. *Default*: the
   strongest units (golems, the elite choice) lose half their limit, and the roster loses one unit type.
+
+### C12 -- Imperial Tax convoy deliveries and alliance failure
+- First five mules leave Stormwind at minute 5, then five every 5 minutes. The current Thandol Span opens at
+  minute 20. Provide a usable early route or change the crossing schedule before enforcing the delivery quota.
+- Require six arrivals per ten-minute window. Proposed first deadline: minute 15, after the minute-5 and minute-10
+  departures. Count each arrival once and resolve the closing window before dispatching its next convoy.
+- If the southern players miss quota, announce the failed protection in lore text and trigger the Great Alliance
+  break once. Define the fate of surviving mules and settle the outstanding tax ledger through the alliance break.
+- Stormwind Castle may dispatch replacement mules at 100 gold each. Limit human and bot purchases to confirmed
+  losses still needed for quota, accounting for arrivals, surviving mules and replacements already ordered.
+- Remove the incentive to kill your own convoy: no allied payout, and enemy loot must come from actual undelivered
+  tax. A destroyed convoy with less than 250 gold aboard must never create a 250-gold coin.
 
 ## Concepts, need more thought
 
@@ -333,7 +358,7 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   Northrend moves there. Open: the exact place, the CP's owner at the start.
 
 ### N8 -- The Maw near Grim Batol
-- After I5 (the huge model as the unit): a quest and lore that use it. Open.
+- Design a quest and lore for the living Maw. Open.
 
 ### N9 -- The Ebon Blade under a bot
 - After I6: what a hero-only faction should do as a bot (targets, Acherus flight, quests).

@@ -12,8 +12,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
   internal static class DeepholmEvent
   {
     private const int OpenTurn = 15;
-    private const float ArchX = 19066f;
-    private const float ArchY = -7317f;
+    private const float ArchX = 19066.375f;
+    private const float ArchY = -7316.7227f;
     private const float ForgeX = -26944f;
     private const float ForgeY = -16960f;
     private const float RitualX = -26944f;
@@ -96,8 +96,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         var c = CreateUnit(passive, TwilightHammerObjects.Cultist, cx, cy, Atan2(ForgeY - cy, ForgeX - cx) * 57.29578f);
         UnitAddAbility(c, LocustAbil);
         SetUnitInvulnerable(c, true);
-        PauseUnit(c, true);
-        SetUnitAnimation(c, "channel");
+        // The Flagellant model loops Stand Work while the ritual beam is active.
+        SetUnitAnimation(c, "stand work");
         _smiths.Add(c);
         _beams.Add(AddLightningEx("DRAB", true, cx, cy, 70f, ForgeX, ForgeY, 200f));
       }
@@ -155,6 +155,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       if (VoidDungeons.Deepholm != null)
       {
         VoidDungeons.Deepholm.PlaceEntrance(DungeonObjects.GatewayCircle, ArchX, ArchY, ArchX, ArchY + 260f);
+        // Buildings can snap to the placement grid. Both arch doodads share this pivot.
+        var entrance = VoidDungeons.Deepholm.Entrance;
+        SetUnitX(entrance, ArchX);
+        SetUnitY(entrance, ArchY);
         VoidDungeons.Open(VoidDungeons.Deepholm);
       }
 
