@@ -265,6 +265,14 @@ Engine / API
   last heartbeat -- nothing more.
 - `ControlPointManager.Instance.GetFromUnitType()` **throws** for non-CP ids -> always `SimpleBot.SafeCp()`.
 - Player slots 24+ (neutrals) also report `PLAYER_SLOT_STATE_PLAYING`; only 0-23 are real players.
+- **`SetPlayerTechResearched` skips the requirements and fires no "research finished" event.** A free research must
+  check its requirements first (`AiTech.RequirementsMet`, `gen_upgrade_reqs.py`), and a research a quest asks for
+  (`ObjectiveResearch`) is never granted to that quest's faction: the quest never sees it, and the research cannot be
+  started again -- the quest can never finish. The bots got Felsteel Refining without the Great Forge, and the
+  Scourge's free Flight blocked "Sapphiron" (found after 0.80.3).
+- **An item uses only one active ability**: a second one (Guardian's Abjuration beside the Book of Medivh's spell
+  book) is never castable. More spells on one item go into its spell book (`Aspb`: spell list, minimum / maximum
+  spells = their count; the spells as unit abilities, `aite` 0).
 - `LegendaryHero.PermaDies` is set-only; detect death via `LegendaryHero.Died` or ability `LEgo`.
 - Gates are lowercase-h custom units; gate destructables use big-endian FourCC.
 - **A WL gate is ONE morph switch** (Robo-Goblin based, A0NZ / A0O0 on both forms): the same button opens and

@@ -298,9 +298,24 @@ namespace WarcraftLegacies.Source.Ai
             un = steps.Ids.Count;
           }
 
-          for (var uk = 0; uk < un; uk++)
+          // post-0.80.3: a step is granted only when its requirements are met (AiTech.RequirementsMet); a blocked step
+          // does not use up one of the unlocked steps -- it is granted on a later pass, once its requirements are met.
+          var granted = 0;
+          for (var uk = 0; uk < steps.Ids.Count && granted < un; uk++)
           {
-            SetPlayerTechResearched(p, steps.Ids[uk], steps.Levels[uk]); // later steps raise the same id further
+            var techId = steps.Ids[uk];
+            var techLevel = steps.Levels[uk];
+            if (GetPlayerTechCount(p, techId, true) < techLevel)
+            {
+              if (!AiTech.RequirementsMet(p, techId, techLevel))
+              {
+                continue;
+              }
+
+              SetPlayerTechResearched(p, techId, techLevel); // later steps raise the same id further
+            }
+
+            granted++;
           }
         }
 

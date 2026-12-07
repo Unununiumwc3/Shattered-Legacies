@@ -108,7 +108,7 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
   `tools/shattered-legacies/ai/check_refs.py`, `using_check.py`, `scope_check.py` on every changed `.cs` file --
   `dotnet build src/WarcraftLegacies.CLI` does NOT compile WarcraftLegacies.Source; only the publish step does (the
   maintainer builds `src\WarcraftLegacies.Source` first).
-- Bot data: `check_build_data.py`, `gen_spells.py --check`.
+- Bot data: `check_build_data.py`, `gen_spells.py --check`, `gen_upgrade_reqs.py --check`.
 - Map data changes: `tools/shattered-legacies/content/check_json.py` (types, unknown ids, `check_ability_levels.py`),
   `void_dungeons.py --check`, `dungeon_content.py --check`.
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,
@@ -127,8 +127,9 @@ object limits, id constants, main-map equivalents; sets FORSAKEN, KEZAN, DARK_IR
 `forsaken_heroes.py`, `ashtongue_objects.py`, `ebon_blade.py`, `deathwing.py`, `minor_factions.py` (the conquered
 fallbacks' objects), `dark_iron.py`, `content_088.py` (run after `import_24p.py`), `void_dungeons.py` (dungeon
 objects), `dungeon_content.py` (creeps and props -> `Units/Dungeon_Content.json`), `terrain/copy_area.py` (24p terrain
-into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_routes.py`, `gen_lanes.py`, `gen_spells.py` (rules in
-`spell_rules.txt`), `content_index.py` (`Content/`). `terrain/exodar_move.py` was a one-shot (0.87.0).
+into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`,
+`gen_spells.py` (rules in `spell_rules.txt`), `content_index.py` (`Content/`). `terrain/exodar_move.py` was a one-shot
+(0.87.0).
 
 ## How we work
 

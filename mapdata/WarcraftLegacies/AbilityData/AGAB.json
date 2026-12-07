@@ -54,7 +54,17 @@
     {
       "Id": "aite",
       "Type": 0,
-      "Value": 1
+      "Value": 0
+    },
+    {
+      "Id": "abpx",
+      "Type": 0,
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Type": 0,
+      "Value": 0
     },
     {
       "Id": "alev",

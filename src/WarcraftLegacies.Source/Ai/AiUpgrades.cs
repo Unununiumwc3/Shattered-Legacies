@@ -6,6 +6,9 @@ namespace WarcraftLegacies.Source.Ai;
 // v33: ByFaction (+ Extra) is the UNIT/ABILITY tech pool -- see "TECH POOLS" below. Entries that are also in
 // Events or NeverGrant are skipped (handled by their own rules). Ship/naval upgrades are placed LAST. Reorder freely;
 // markers (quest/power/transform) and ambiguous tags were excluded. Re-extract from source after WL updates.
+// post-0.80.3: no research a quest sets, asks for or gates (requirement = a "Quest Completed: ..." marker); a level is
+// granted only when its requirements are met (AiUpgradeReqs.g.cs). tools/shattered-legacies/ai/gen_upgrade_reqs.py
+// writes the requirements and fails on a list entry that breaks this rule.
 public static class AiUpgrades
 {
   public static readonly Dictionary<string, List<int>> ByFaction = new()
@@ -30,7 +33,6 @@ public static class AiUpgrades
     { "Black Empire", new List<int>
       {
         1380074817, // Accelerated Cycle
-        1380075075, // Cursed Flesh
         1380074822, // Fateweaver Adept Training
         1380074824, // Herald Adept Training
         1380074838, // Howl of Terror
@@ -43,9 +45,7 @@ public static class AiUpgrades
       {
         1378890050, // A Treatise on Barriers
         1378890057, // Arcanist Adept Training
-        1378894135, // Escape to Theramore
         1378890070, // Geomancer Adept Training
-        1378890805, // Hard Crystal Constructs
         1378889797, // Hydromancer Adept Training
         1378891313, // Improved Forked Lightning
         1378891343, // Improved Phase Blade
@@ -71,20 +71,16 @@ public static class AiUpgrades
     },
     { "Fel Horde", new List<int>
       {
-        1378892080, // Activate the Blackrock Clan
-        1378890575, // Blood Runes
         1383031398, // Demonic Flux
         1378890548, // Enhanced Breath
         1378890569, // Eredar Occultist Adept Training
         1378892088, // Fel Infused Skeleton
         1378889805, // Fel Warlock Adept Training
-        1378892119, // Felsteel Refining
         1378890549, // Improved Firebolt
         1378889817, // Improved Frenzy
         1378890572, // Improved Heal
         1378890550, // Incinerate
         1378890292, // Necrolyte Adept Training
-        1378890307, // The Dark Portal
       }
     },
     { "Frostwolf", new List<int>
@@ -92,7 +88,6 @@ public static class AiUpgrades
         1383033958, // Airborne Toxins
         1378889810, // Improved Chain Lightning
         1383036787, // Improved Pulverize
-        1378889796, // Mass Bloodlust
         1378889815, // Toughened Hides
       }
     },
@@ -120,9 +115,7 @@ public static class AiUpgrades
       {
         1378889818, // Armor Penetration Rounds
         1414541881, // Artillery
-        1378890036, // Deeprun Tram
         1414541880, // Flamethrower
-        1378890315, // Gryphon Superior Breed
         1414542136, // Improved Chassis
         1378890032, // Improved Spell Resistance
         1378889806, // Improved Swig
@@ -157,10 +150,8 @@ public static class AiUpgrades
     { "Lordaeron", new List<int>
       {
         1378890053, // Aerial Shackles
-        1378890062, // Arathorian Legacy
         1378889801, // Mage Adept Training
         1378890819, // Minister Initiate Training
-        1378891334, // Northrend Expedition
         1378890817, // Rapid Fire
         1378890820, // Seal of Righteousness
         1378889794, // Veteran Footmen
@@ -180,7 +171,6 @@ public static class AiUpgrades
       {
         1378890822, // Inquisitor Initiate Training
         1378891076, // Monk Adept Training
-        1378900058, // The Scarlet Crusade
       }
     },
     { "Scourge", new List<int>
@@ -192,7 +182,6 @@ public static class AiUpgrades
         1378891342, // Improved Orb of Annihilation
         1514288948, // Liches
         1383427685, // Necromancer Grandmaster Training
-        1378891337, // Plague of Undeath
       }
     },
     { "Sentinels", new List<int>
@@ -207,7 +196,6 @@ public static class AiUpgrades
     },
     { "Skywall", new List<int>
       {
-        1381193525, // Fireland Invasion
         1380273217, // Infused Steel
         1380273228, // Lurking Tempest Adept Training
         1380273232, // Shocking Blades
@@ -240,14 +228,9 @@ public static class AiUpgrades
     },
     { "Warsong", new List<int>
       {
-        1378891087, // Build Orgrimmar
-        1378892110, // Flight Path
         1378890058, // Improved Ensnare
         1414541623, // Improved Frenzy
         1378890041, // Improved Shockwave
-        1378891335, // Northrend Expedition
-        1378889802, // Ogre Magi Adept Training
-        1378890577, // Shadowpriest Adept Training
         1378890313, // Warlock Adept Training
       }
     },
@@ -384,7 +367,6 @@ public static class AiUpgrades
     { 1378889781, 2 }, // Clergyman Adept Training
     { 1378889797, 3 }, // Hydromancer Adept Training
     { 1378889801, 2 }, // Mage Adept Training
-    { 1378889802, 2 }, // Ogre Magi Adept Training
     { 1378889805, 2 }, // Fel Warlock Adept Training
     { 1378889811, 2 }, // Priestess Adept Training
     { 1378889814, 2 }, // Rune Priest Adept Training
@@ -399,8 +381,6 @@ public static class AiUpgrades
     { 1378890313, 2 }, // Warlock Adept Training
     { 1378890326, 2 }, // Shadowcaster Adept Training
     { 1378890569, 2 }, // Eredar Occultist Adept Training
-    { 1378890575, 3 }, // Blood Runes
-    { 1378890577, 2 }, // Shadowpriest Adept Training
     { 1378890802, 2 }, // Nathrezim Warlock Adept Training
     { 1378890819, 2 }, // Minister Initiate Training
     { 1378890822, 2 }, // Inquisitor Initiate Training
@@ -563,6 +543,9 @@ public static class AiUpgrades
     new EventResearch(1378891087, UNIT_OSTR_STRONGHOLD_ORCISH_HORDE_T2, 0f),
     new EventResearch(1378891087, 1868984948, 0f),   // Build Orgrimmar          @ ofrt
     new EventResearch(1378891087, 1865429587, 0f),   // Build Orgrimmar          @ o02S
+    // post-0.80.3: Flight (MiscAll) is an objective of the Scourge's quest "Sapphiron" -- researched, not granted
+    // (NeverGrantTo); WC3 waits for its requirement (turn 6).
+    new EventResearch(1378892120, UNIT_UGRV_GRAVEYARD_SCOURGE_RESEARCH, 0f), // Flight @ Graveyard (ugrv)
     new EventResearch(1381193525, 1850035267, 900f), // Fireland Invasion (Sulfuron Spire) @ Vortex Pinnacle -- 15 min
     // 0.46.2: The Scarlet Crusade (Lordaeron's fallback path) @ Tyr's Hand Citadel (h030) -- only after the LOSING
     // condition. 0.46.3 (maintainer): Arthas has joined the Scourge (WL spawns the Scourge's Arthas legend) -- that
@@ -592,6 +575,17 @@ public static class AiUpgrades
   public static readonly HashSet<int> NeverGrant = new()
   {
     1378891337, // Plague of Undeath
+  };
+
+  // MiscAll entries never granted to one faction: a research one of its quests asks for. Granted for free, WC3
+  // fires no "research finished" event, and the research cannot be started again -- the quest could never finish.
+  public static readonly Dictionary<string, HashSet<int>> NeverGrantTo = new()
+  {
+    { "Scourge", new HashSet<int>
+      {
+        1378892120, // R09X Flight -- quest "Sapphiron"; an event research instead (Events)
+      }
+    },
   };
 }
 

@@ -6,8 +6,10 @@ namespace WarcraftLegacies.Source.Ai
 {
   // 0.79.0 (maintainer): EMERGENCY HQ TELEPORT. A bot whose headquarters is under attack while its army is far away (or
   // a human sniping its HQ / HQ CP) calls its troops home -- and its allied bots send help.
-  // - HQ: the faction's registered headquarters (AiBuildSites.Headquarters, the timelines' Hq types) it owns; without
-  //   one its own essential capitals; without those its biggest town hall (Twilight's Great Hall before Grim Batol).
+  // - HQ (post-0.80.3, maintainer): unique, named buildings only -- every capital the bot owns (Stratholme,
+  //   Feathermoon ..., not only the essential ones) and its faction's registered headquarters
+  //   (AiBuildSites.Headquarters, the timelines' Hq types). Never a type a worker builds or a building upgrades into
+  //   (a hall or castle in a headquarters list), no "biggest town hall" fallback: without such a building, no recall.
   // - Under attack: the HQ is damaged and more than SimpleBot.DefendThreshold enemy-player units stand near it.
   // - Need: 1.5 x the attackers' food, minus the defenders' food already there.
   // - 0.91.0 (maintainer): at most MaxOwn of the bot's OWN units (from Radius on, also while attacking) and, counted
@@ -169,75 +171,80 @@ namespace WarcraftLegacies.Source.Ai
       return cached;
     }
 
-    // the faction's HQ (see the head comment), or null
+    // post-0.80.3: the bot's recall destinations (see the head comment) -- unique, named buildings only: every
+    // capital it owns and its faction's registered headquarters, never a type a worker builds or a building upgrades
+    // into. Empty = no recall.
     internal static List<unit> HqOf(player p)
     {
       var list = new List<unit>();
-      var fac = SimpleBot.FacName(p);
-      AiBuildSites.Headquarters.TryGetValue(fac, out var ids);
-      if (ids != null)
-      {
-        var g = CreateGroup();
-        GroupEnumUnitsOfPlayer(g, p, null);
-        unit u;
-        while ((u = FirstOfGroup(g)) != null)
-        {
-          GroupRemoveUnit(g, u);
-          SimpleBot.OpUnits++;
-          var t = GetUnitTypeId(u);
-          for (var k = 0; k < ids.Length; k++)
-          {
-            if (ids[k] == t && Alive(u))
-            {
-              list.Add(u);
-            }
-          }
-        }
-
-        DestroyGroup(g);
-        if (list.Count > 0)
-        {
-          return list;
-        }
-      }
-
       var caps = CapitalManager.GetAll();
       for (var i = 0; i < caps.Count; i++)
       {
         var cu = caps[i].Unit;
-        if (caps[i].Essential && Alive(cu) && GetOwningPlayer(cu) == p)
+        if (Alive(cu) && GetOwningPlayer(cu) == p && !Buildable(GetUnitTypeId(cu)))
         {
           list.Add(cu);
         }
       }
 
-      if (list.Count > 0)
+      AiBuildSites.Headquarters.TryGetValue(SimpleBot.FacName(p), out var ids);
+      if (ids == null)
       {
         return list;
       }
 
-      unit hall = null;
-      var g2 = CreateGroup();
-      GroupEnumUnitsOfPlayer(g2, p, null);
-      unit h;
-      while ((h = FirstOfGroup(g2)) != null)
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
       {
-        GroupRemoveUnit(g2, h);
+        GroupRemoveUnit(g, u);
         SimpleBot.OpUnits++;
-        if (IsUnitType(h, UNIT_TYPE_TOWNHALL) && Alive(h)
-            && (hall == null || GetUnitState(h, UNIT_STATE_MAX_LIFE) > GetUnitState(hall, UNIT_STATE_MAX_LIFE)))
+        var t = GetUnitTypeId(u);
+        if (!Alive(u) || list.Contains(u) || Buildable(t))
         {
-          hall = h;
+          continue;
+        }
+
+        for (var k = 0; k < ids.Length; k++)
+        {
+          if (ids[k] == t)
+          {
+            list.Add(u);
+            break;
+          }
         }
       }
 
-      DestroyGroup(g2);
-      if (hall != null)
+      DestroyGroup(g);
+      return list;
+    }
+
+    // post-0.80.3: types on a worker's build menu or a building's upgrade list (AiBuildData, the fork's data merged in
+    // by AiApi.AddBuildData at setup) -- ordinary halls and castles, never a recall destination. Built on first use.
+    private static HashSet<int> _buildable;
+
+    private static bool Buildable(int type)
+    {
+      if (_buildable == null)
       {
-        list.Add(hall);
+        _buildable = new HashSet<int>();
+        AddValues(AiBuildData.Menus);
+        AddValues(AiBuildData.Upgrades);
       }
 
-      return list;
+      return _buildable.Contains(type);
+    }
+
+    private static void AddValues(Dictionary<int, int[]> source)
+    {
+      foreach (var entry in source)
+      {
+        for (var i = 0; i < entry.Value.Length; i++)
+        {
+          _buildable.Add(entry.Value[i]);
+        }
+      }
     }
 
     private static unit HqUnderAttack(player p, out int need)

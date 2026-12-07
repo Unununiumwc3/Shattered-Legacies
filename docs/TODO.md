@@ -10,7 +10,7 @@ test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plan
 *tools and measurement*. Marks: *decided* = the maintainer said so; *default* = proposed, accepted unless changed;
 *open* = still to decide. "Notes" describe the code as of 0.80.2. Items keep their IDs (B1, I3, C4 ...).
 
-**Order**: "Check now" -> B1-B4 -> I1-I16 (one game with `-autodump`) -> C4 first of the concepts (the measurements
+**Order**: "Check now" -> I1-I17 (one game with `-autodump`) -> C4 first of the concepts (the measurements
 depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 
 ## Check now (0.80.1)
@@ -43,40 +43,25 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
   - Nafien's Bear's Charge no longer ends on a cliff the bear cannot leave.
   - One multiplayer game with two clients up to minute 2 (the 0.90.1 start drop) -- 0.91.0 changes code that
     runs in the first minute (the fork's timers, the log folder, the gates).
+- [you] The B1-B4 fixes (after 0.80.3, `CHANGELOG.md`):
+  - The tax convoy (Arthas's path, every 4 turns from Stormwind) shows as a Pack Horse.
+  - The Book of Medivh: one button (the spell book) holds "Summon the Burning Legion" AND "Guardian's Abjuration";
+    Guardian's Abjuration can be cast by any holder (5 s invulnerable allies around the bearer); a bot Legion /
+    Scourge hero with the book still performs the ritual (`AiRitual`).
+  - Bots' free researches: the dump's tech lines -- a bot no longer has a research before its requirements (e.g. an
+    "Adept Training" before its Keep / Castle); the Fel Horde bot has no Felsteel Refining before the Great Forge
+    falls; the Scourge bot researches Flight at a Graveyard after turn 6 (log "event research ordered (1378892120)")
+    and can complete "Sapphiron" -- other bots still get Flight for free.
+  - Recall: a bot calls its troops only to a capital it owns (also Stratholme, Feathermoon ...) or a registered
+    headquarters that no worker builds -- never to an ordinary castle (dump line "recall": "last: <faction> ->
+    <building>"). Fallbacks with buildable halls only (Dragonmaw, Twilight's Hammer before Grim Batol, the Dark
+    Iron's halls) have no recall unless they own such a building -- the decided default.
 
 ## Next round
 
 - [you] Review the rest of `docs/history/TODO-archive.md` (the items decided on 2026-12-06 are gone from it): move what
   is still open here, drop the rest.
 - [ai] Bring `docs/FEATURES.md` "Timelines" and "Void dungeons" up to the code (their state is 0.87 - 0.89 in parts).
-
-## Bugs, cause found
-
-### B1 -- The tax convoy is invisible
-- The convoy unit (`nZg0`, "Imperial Tax Convoy") uses the model `units\creeps\PackHorse\PackHorse.mdl`. WC3's Pack
-  Horse is `units\critters\PackHorse\PackHorse` (stock unit `hrdh`), so the convoy has no model.
-- Fix: the stock path. The convoy's rework (three horses, owner, bandits) is C1.
-
-### B2 -- Bots get quest researches for free (Fel Horde: "Felsteel Refining")
-- The bots' free researches (`Ai/AiUpgrades.cs`, a list per faction) are granted without checking the research's
-  requirements. The Fel Horde's list contains **Felsteel Refining** (needs the Great Forge destroyed), **The Dark
-  Portal** and **Activate the Blackrock Clan** -- the Dark Portal research can open the portal early.
-- Fix (*default*): never grant a research that a quest unlocks; grant the others only when their requirements are
-  met. A script checks every faction's list against the research requirements in the map data.
-
-### B3 -- Emergency recall: wrong destinations
-- Today (`Ai/AiRecall.cs`): the faction's registered headquarters types, else its **essential** capitals only, else
-  its biggest town hall. Stratholme is not essential, so it is skipped; a buildable castle type in a headquarters list
-  (Stormwind) or the "biggest town hall" fallback sends bots to ordinary castles.
-- Fix (*decided*): destinations are unique, named buildings only -- every WL capital the bot owns (Stratholme,
-  Feathermoon ...) and preplaced headquarters. Never a buildable type. *Default*: no such building = no recall.
-
-### B4 -- Book of Medivh: the third ability can never be cast
-- The item (`I006`) carries three abilities: `A0BT` (a spell book), `A0W0` (a bonus) and `AGAB` ("Guardian's
-  Abjuration", based on Big Bad Voodoo). WC3 lets an item use only ONE active ability -- the spell book takes it, so
-  Guardian's Abjuration is never castable.
-- Fix (*default*): put the spells inside the spell book. Which spells: C5 (*decided*: the new spells are for every
-  faction).
 
 ## Bugs, to investigate
 
@@ -147,6 +132,12 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 - A missing or wrong texture path (or a model that needs a texture from an import that is gone). Check his unit data
   against the content index.
 
+### I17 -- Astral Walk requires a research that does not exist
+- The Legion's Astral Walk (`R01Y`) requires `R09S` (map data `greq`), which is in neither map's upgrade data. Bots
+  no longer get it for free (their free researches now wait for the requirements); human players probably cannot
+  research it either. Check in game whether it can be researched; fix the requirement in the map data (`R096`
+  Rematerialization? WL 4.8.2's data?), then `gen_upgrade_reqs.py`.
+
 ## Concepts, mostly complete
 
 ### C1 -- Thandol Bridge and the Great Alliance
@@ -164,8 +155,9 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
   Legion's summon.
 - **After the truce** (*decided*): war between North and South; the stones go; a lore announcement (text: *open*).
 - **Tax** (while the Great Alliance lasts):
-  - Three Pack Horses (stock model, see B1) instead of one mule; the delivery fails only if all three die. *Default*:
-    each surviving horse delivers its third of the gold.
+  - Three Pack Horses (stock model `units\critters\PackHorse\PackHorse`, the convoy's model since the B1 fix)
+    instead of one; the delivery fails only if all three die. *Default*: each surviving horse delivers its third of
+    the gold.
   - Owner: today the convoy is created for **Lordaeron**, not neutral -- so Stormwind (the sender) can end up attacking
     it. *Default*: the sender owns it (Stormwind), allied to the receiver.
   - Bandits: a ping and an announcement when an ambush spawns; the bandits must be visible (I10).
@@ -211,7 +203,8 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 - Afterwards: check the late game again (too many units?).
 
 ### C5 -- Book of Medivh: new spells for every faction
-- Fix the mechanism first (B4). *Decided*: the new spells are available to every faction (the old plan -- Legion /
+- The mechanism is fixed (B4, after 0.80.3): the book's spells go into its spell book `A0BT` (spell list, minimum /
+  maximum spells = their count), never onto the item. *Decided*: the new spells are available to every faction (the old plan -- Legion /
   Scourge spells plus one for the rest -- is replaced). *Default*: the Legion / Scourge spells stay in the book too.
 - Spell ideas with a lore reason (*open*, pick two or three):
   - **Guardian's Banishment** -- banish demons and undead in an area for a few seconds (Medivh, the last Guardian).

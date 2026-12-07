@@ -177,14 +177,14 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `AiGeography.cs` | Geography | 0.91.0 (from AiSystem.cs): landmass grid |
 | `AiState.cs` | AiState, BotDiag | 0.91.0 (from AiSystem.cs): shared runtime collections, per-bot diagnostics |
 | `AiSetup.cs` | AiSetup | 0.91.0 (from AiSystem.cs): setup + version (`AiSetup.Build`) |
-| `AiTech.cs` | AiTech | tech pools, building credits, free/event/quest upgrades, CP-capture counter |
+| `AiTech.cs` | AiTech | tech pools, building credits, free/event/quest upgrades, CP-capture counter; a free research only when its requirements are met (`RequirementsMet`, `AiUpgradeReqs.g.cs`) |
 | `AiMissions.cs` | AiMissions | Ragnaros, kill targets, area clears, one-shots, CP grants, Kul Tiras repair, palace handover, banned forms (former worker-consuming starter kit removed) |
 | `AiBuilder.cs` | AiBuilder, AiBuildState, AiBuildProject, AiBuildBase | worker training, native construction event lifecycle, missing-production recovery, forward base limits |
 | `AiBuildSites.cs` | AiBuildSites | original HQ / owned-or-allied CP fallback, walking graph checks, construction site and front selection |
 | `AiLegion.cs` | AiLegion | Legion summon/betrayal, Argus start base, node events (Sunwell), demon portal fix, all AI portals |
 | `AiGates.cs` | AiGates | named graph gates (greymane, tomb, thandol, oldgods), Old Gods rift, Emerald Portals (0.91.0: gate removal, sweeps, graph merge deleted) |
 | `AiBotGates.cs` | AiBotGates | 0.91.0: every WL gate a bot owns stands open (events: enters the map, changes owner, closed by a morph, upgrade; 60-s sweep, 15-s retry); players' gates untouched |
-| `AiRecall.cs` | AiRecall, AiRecallCall | 0.79 emergency HQ teleport; 0.91.0: at most 24 own units + 24 allied (allied count separate, idle allies only), heroes first, set down on walkable cells of the HQ's cliff level |
+| `AiRecall.cs` | AiRecall, AiRecallCall | 0.79 emergency HQ teleport; 0.91.0: at most 24 own units + 24 allied (allied count separate, idle allies only), heroes first, set down on walkable cells of the HQ's cliff level; after 0.80.3 only to unique buildings: every owned capital + registered headquarters, never a buildable type (none = no recall) |
 | `AiAutopilot.cs` | AiAutopilot | `-autopilot` |
 | `AiGoldVote.cs` | AiGoldVote | bot strength vote at 49 s (the old game-mode vote slot) (sets `SimpleBot.BotGoldBonus`) |
 | `AiHeroVisits.cs` | AiHeroVisits | quests that need a hero at a place (Yogg-Saron, Tomb, Soul Gem, ...); config `AiConfig.HeroVisits` |
@@ -217,7 +217,8 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `AiStats.cs` | AiStats | what bots train (train-finish event) -> dump section TRAINED (0.38) |
 | `AiHeroCare.cs` | AiHeroCare, AiStandings | stranded bot heroes (walk back / to the altar); team CP standings (dump TEAMS, 80/90 pins) |
 | `AiConfig.cs` | AiConfig, AiGraph, AiWorld, ... | data: portals, quest rules, kill targets, coordinates (0.91.0: the old CP graph edges / waves / doctrine / goals deleted) |
-| `AiUpgrades.cs` | AiUpgrades | data: tech pools per faction, building upgrades, event researches |
+| `AiUpgrades.cs` | AiUpgrades | data: tech pools per faction, building upgrades, event researches, `NeverGrantTo` (no research a quest sets, asks for or gates -- `gen_upgrade_reqs.py --check`) |
+| `AiUpgradeReqs.g.cs` | AiUpgradeReqs | GENERATED (`tools/shattered-legacies/ai/gen_upgrade_reqs.py`): requirements per level of the free researches (map data, else the stock base) |
 | `AiDebug.cs` | AiDebug | chat commands, readouts, **the command switch `Access`** |
 | `AiDump.cs` | AiDump | 0.91.0 (from AiDebug): the `-dump` / `-autodump` file, every section |
 | `AiDiag.cs` | AiDiag | 0.91.0: all freeze / error diagnostics in one class (`Safe`, ERRORS, heartbeat, checkpoints, `-trace`, cast ring, log folder `CustomMapData\ShatteredLegacies`); replaces AiFreezeWatch, AiNativeTrace |
@@ -234,6 +235,7 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `tools/shattered-legacies/ai/scope_check.py` | | C# scope errors tree-sitter misses (local hides a type, CS0841; nested re-declaration, CS0136) |
 | `tools/shattered-legacies/ai/delegate_check.py` | | 0.70.1: run on a built `war3map.lua` -- finds CSharp.lua delegate-type prefix collisions (the 0.69.0 init crash) |
 | `tools/shattered-legacies/ai/gen_spells.py` + `spell_rules.txt` | | 0.70: writes `AiSpells.g.cs` (and the fork's `SlAiSpells.g.cs`) from the Channel abilities units carry and the reviewed rules; `--check` reports unreviewed / clashing spells |
+| `tools/shattered-legacies/ai/gen_upgrade_reqs.py` | | writes `AiUpgradeReqs.g.cs` from the map's upgrade data; fails on a free research that a quest sets, asks for or gates (`--check`: also when the file is stale); run after changing `AiUpgrades.cs` or upgrade data |
 | `tools/shattered-legacies/ai/gen_ai_data.py` | | writes `AiData.g.cs` (WL factions) from WL's ObjectInfo + map data (and the fork's production data in the fork's folder); run after every WL update |
 | `tools/shattered-legacies/ai/unit_scan.py` | | per faction: every unit/hero, can the AI train it, why not, which quest unlocks it |
 | `tools/shattered-legacies/ai/map_query.py` | | offline map checks from `mapdata/` (walkable, nearest walkable, preplaced units, rects) |

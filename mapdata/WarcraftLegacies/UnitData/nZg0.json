@@ -13,7 +13,7 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\creeps\\PackHorse\\PackHorse.mdl"
+      "Value": "units\\critters\\PackHorse\\PackHorse.mdl"
     },
     {
       "Id": "uico",

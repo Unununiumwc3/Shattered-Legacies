@@ -81,19 +81,61 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
     }
-    private static readonly Dictionary<int, int> _miscIdx = new();
-
+    // post-0.80.3: the first MiscAll research the bot lacks, may get (NeverGrantTo) and whose requirements are met; a
+    // blocked one (Flight before turn 6) no longer holds up the ones behind it, and no credit is spent on it.
     internal static void SpendBuildingCredit(player p, int pid)
     {
       var spent = SimpleBot._bSpent.ContainsKey(pid) ? SimpleBot._bSpent[pid] : 0;
-      var mi = _miscIdx.ContainsKey(pid) ? _miscIdx[pid] : 0;
-      if (mi < AiUpgrades.MiscAll.Count)
+      var faction = SimpleBot.FacName(p);
+      var excluded = AiUpgrades.NeverGrantTo.ContainsKey(faction) ? AiUpgrades.NeverGrantTo[faction] : null;
+      for (var mi = 0; mi < AiUpgrades.MiscAll.Count; mi++)
       {
-        SetPlayerTechResearched(p, AiUpgrades.MiscAll[mi], 1);
-        _miscIdx[pid] = mi + 1;
+        var id = AiUpgrades.MiscAll[mi];
+        if (GetPlayerTechCount(p, id, true) > 0 || (excluded != null && excluded.Contains(id))
+            || !RequirementsMet(p, id, 1))
+        {
+          continue;
+        }
+
+        SetPlayerTechResearched(p, id, 1);
         SimpleBot._bSpent[pid] = spent + 1;
-        SimpleBot.Log("P" + I2S(pid) + " " + SimpleBot.FacName(p) + ": misc tech granted (" + I2S(AiUpgrades.MiscAll[mi]) + ")");
+        SimpleBot.Log("P" + I2S(pid) + " " + faction + ": misc tech granted (" + I2S(id) + ")");
+        return;
       }
+    }
+
+    // post-0.80.3: may a free research be granted at this level? Its requirements of every level up to this one
+    // (AiUpgradeReqs.g.cs, from the map data) must be met -- the check WC3 makes before a player researches it.
+    // A requirement repeated N times needs N units of that type or the research at level N.
+    internal static bool RequirementsMet(player p, int id, int level)
+    {
+      for (var lv = 1; lv <= level; lv++)
+      {
+        var levelReqs = lv == 1 ? AiUpgradeReqs.Level1 : lv == 2 ? AiUpgradeReqs.Level2 : AiUpgradeReqs.Level3;
+        if (!levelReqs.ContainsKey(id))
+        {
+          continue;
+        }
+
+        var requirements = levelReqs[id];
+        for (var i = 0; i < requirements.Length; i++)
+        {
+          var required = requirements[i];
+          var count = 1;
+          while (i + 1 < requirements.Length && requirements[i + 1] == required)
+          {
+            i++;
+            count++;
+          }
+
+          if (GetPlayerTechCount(p, required, false) < count)
+          {
+            return false;
+          }
+        }
+      }
+
+      return true;
     }
 
     // Issue an order that costs resources for free: top up, order, restore. Returns WC3's accept/refuse.

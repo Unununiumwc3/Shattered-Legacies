@@ -194,6 +194,9 @@ the repository that hosts the bot (here `tools/shattered-legacies/ai/`), not par
   block). Not a compiler, but it caught the 0.37.1 build break.
 - `python3 tools/shattered-legacies/ai/using_check.py` — extension methods called without their `using` (the publish step's
   CSharp.lua compile fails on them; `dotnet build` of the CLI does not compile the map code). **Run before every build.**
+- `python3 tools/shattered-legacies/ai/gen_upgrade_reqs.py [--check]` — regenerates `AiUpgradeReqs.g.cs` (requirements per
+  level of the bots' free researches) and fails on a list entry in `AiUpgrades.cs` that a quest sets, asks for or
+  gates; `--check` also fails when the file is stale. Run after changing `AiUpgrades.cs` or upgrade data.
 - `python3 tools/shattered-legacies/ai/gen_ai_data.py` — regenerates `AiData.g.cs` (train lists, hero skills ...) from WL's data
   (and the fork's own production data, handed over through `AiApi.AddProductionData`); run after every WL update, then
   rebuild.

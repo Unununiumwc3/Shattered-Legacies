@@ -5,6 +5,43 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## Unreleased (after 0.80.3; no version yet) - TODO B1-B4
+
+### Map
+
+- **B1 -- the tax convoy is visible**: the Imperial Tax Convoy (`nZg0`) used `units\creeps\PackHorse\PackHorse.mdl`,
+  which does not exist; it now uses WC3's Pack Horse, `units\critters\PackHorse\PackHorse.mdl` (stock `hrdh`).
+- **B4 -- Guardian's Abjuration can be cast**: the Book of Medivh (`I006`) carried it as a second active ability beside
+  its spell book, and WC3 lets an item use only one. It is now the second spell inside the spell book `A0BT` (spell
+  list `A00J,AGAB`, 2 spells), off the item; `AGAB` is a unit ability at button 3/0 (hotkey R) -- WL map data,
+  `docs/WARCRAFT_LEGACIES_UPSTREAM.md`.
+
+### Bot
+
+- **B2 -- no free quest researches, no free research before its requirements**: `SetPlayerTechResearched` skips WC3's
+  requirement check, so the tech pools handed out e.g. Felsteel Refining (needs the Great Forge destroyed) and
+  Escape to Theramore.
+  - Removed from `AiUpgrades` (a quest sets, asks for or gates them): Activate the Blackrock Clan, The Dark Portal,
+    Felsteel Refining, Blood Runes (Fel Horde), Mass Bloodlust (Frostwolf), Ogre Magi and Shadowpriest Adept Training
+    (Warsong), Escape to Theramore, Hard Crystal Constructs (Dalaran), Gryphon Superior Breed (Ironforge), Arathorian
+    Legacy (Lordaeron), Cursed Flesh (Black Empire); and the entries the pool skipped anyway because they are event
+    researches or never granted (Deeprun Tram, both Northrend Expeditions, Flight Path, Build Orgrimmar, Fireland
+    Invasion, The Scarlet Crusade, Plague of Undeath). The event researches stay: WC3 checks their requirements.
+  - A pool step / misc tech is granted only when the requirements of its level (and the levels below) are met --
+    `AiTech.RequirementsMet` with the new generated table `AiUpgradeReqs.g.cs`. A blocked step does not use up an
+    unlocked step; it comes on a later pass. Casters' Adept / Master Training now wait for their Keep / Castle.
+  - Flight (`MiscAll`) is an objective of the Scourge's quest "Sapphiron": a free Flight blocked the quest for good (no
+    "research finished" event, and it cannot be researched again). The Scourge bot no longer gets it for free
+    (`AiUpgrades.NeverGrantTo`) but researches it at a Graveyard as an event research (after turn 6, its
+    requirement). Other bots still get Flight free, now after turn 6. A blocked misc tech no longer holds up the next.
+  - New `tools/shattered-legacies/ai/gen_upgrade_reqs.py [--check]`: writes the requirement table and fails on a list
+    entry that a quest sets, asks for or gates.
+- **B3 -- recall destinations**: only unique, named buildings -- every capital the bot owns (Stratholme, Feathermoon
+  ..., no longer only the essential ones) and its faction's registered headquarters, never a type a worker builds or
+  a building upgrades into; the "biggest town hall" fallback is gone. No such building = no recall (Dragonmaw, the
+  Twilight's Hammer before Grim Batol, the Dark Iron without the Throne of Thaurissan, Zandalari without Dazar'alor).
+- `docs/TODO.md`: B1-B4 removed, their check under "Check now"; I17 (Astral Walk requires the missing `R09S`).
+
 ## 0.80.3 - TODO round: bugs, concepts, tools (no code change)
 
 - **`docs/TODO.md` rewritten from the discussion of 2026-12-06**: items with IDs in five categories -- bugs with a
