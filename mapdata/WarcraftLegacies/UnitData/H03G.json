@@ -204,6 +204,10 @@
     {
       "Id": "ubpx",
       "Value": 3
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

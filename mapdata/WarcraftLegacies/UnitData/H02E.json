@@ -265,6 +265,10 @@
       "Id": "ua2g",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

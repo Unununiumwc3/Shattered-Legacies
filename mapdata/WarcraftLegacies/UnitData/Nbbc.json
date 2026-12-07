@@ -160,6 +160,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon Rend"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -178,6 +178,10 @@
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv,Ault,A0GK"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

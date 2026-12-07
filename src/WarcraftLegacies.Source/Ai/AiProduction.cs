@@ -265,15 +265,14 @@ namespace WarcraftLegacies.Source.Ai
           var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + GoldBonusFor(p); // v13: subsidy; v31: per faction
           var reserved = AiBuilder.Reserved(p, true);
           SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold < reserved ? reserved : gold); // 0.43.1: may be negative (easy votes)
-          var techLvl = R2I(SimpleBot._clock / 600f); // v21: 0 before 10 min, then +1 every 10 min
-          if (techLvl > 5)
+          // v21: +1 every 10 min; 0.80.5: the difficulty sets the pace (AiDifficulty.CombatLevel, 0 = none)
+          var techLvl = AiDifficulty.CombatLevel(SimpleBot._clock);
+          for (var ui = 0; ui < AiConfig.CombatUpgrades.Count && techLvl > 0; ui++)
           {
-            techLvl = 5;
-          }
-
-          for (var ui = 0; ui < AiConfig.CombatUpgrades.Count; ui++)
-          {
-            SetPlayerTechResearched(p, AiConfig.CombatUpgrades[ui], techLvl);
+            if (GetPlayerTechCount(p, AiConfig.CombatUpgrades[ui], true) < techLvl)
+            {
+              SetPlayerTechResearched(p, AiConfig.CombatUpgrades[ui], techLvl);
+            }
           }
           // Shared food system (§2.1): bots use the exact same farm + CP food cap as humans (no FoodFloor override).
         }
@@ -292,7 +291,7 @@ namespace WarcraftLegacies.Source.Ai
         var steps = AiTech.TechStepsFor(faction.Name);
         if (perks && steps.Ids.Count > 0)
         {
-          var un = 2 + R2I(SimpleBot._clock / 120f) + caps;
+          var un = AiDifficulty.ResearchSteps(SimpleBot._clock, caps); // 0.80.5: per difficulty (was 2 + 1/2 min + 1/CP)
           if (un > steps.Ids.Count)
           {
             un = steps.Ids.Count;
@@ -320,7 +319,9 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         // v33: BUILDING/MISC pool -- one credit per 2 CPs captured (no timer); spent after the structure scan.
-        var bCredits = perks ? caps / 2 - (SimpleBot._bSpent.ContainsKey(pid0) ? SimpleBot._bSpent[pid0] : 0) : 0;
+        var bCredits = perks && AiDifficulty.FreeResearch // 0.80.5: the misc researches go with the pool
+          ? caps / 2 - (SimpleBot._bSpent.ContainsKey(pid0) ? SimpleBot._bSpent[pid0] : 0)
+          : 0;
         var hallTypes = new List<int>();
         AddCategory(faction, UnitCategory.TownHall, hallTypes);
         AddCategory(faction, UnitCategory.Keep, hallTypes);

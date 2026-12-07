@@ -105,6 +105,10 @@
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNMalfurionhd.blp"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

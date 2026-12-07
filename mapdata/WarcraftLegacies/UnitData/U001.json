@@ -126,6 +126,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon Kel\u0027thuzad"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -25,9 +25,11 @@ The repository that hosts the bot keeps the rest at its root: `AGENTS.md`, `CHAN
 
 ## Playing with bots
 
-- **Bot strength vote** 49 s into the game (0.43.1 scale): Recruit (bots lose ~50 gold/min), Soldier (lose ~25),
-  Veteran (no bonus gold), Commander (+~50), Warlord (+~100, the old Veteran; may lag). Majority wins; ties go toward
-  Veteran; no votes = Veteran. Bots still get free techs, heroes and revives.
+- **Bot difficulty vote** 49 s into the game (0.80.5, `AiDifficulty`), hardest first: Warlord (the old easiest level:
+  bots lose ~50 gold/min, combat upgrades +1 every 10 min, research steps 2 + 1/2 min + 1/CP, free heroes and
+  revives), Commander, Veteran (default), Soldier, Recruit (bots lose ~100 gold/min, nothing free). The level sets the
+  gold, the pace of the free combat upgrades and unit / ability researches, and whether heroes and revives are free;
+  the announcement after the vote lists it. Majority wins; ties go toward the default; no votes = the default.
 - `-autopilot` hands your faction to the AI; type it again to take over. All players are told.
   - **Fair** (release build, `Access = Off`): the AI plays with your own resources — no bot bonuses, 60 s cooldown.
   - **Test** (`HostOnly`/`Everyone`): full bot treatment (gold subsidy, free techs, revives, missions, waves).
@@ -186,7 +188,7 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `AiBotGates.cs` | AiBotGates | 0.91.0: every WL gate a bot owns stands open (events: enters the map, changes owner, closed by a morph, upgrade; 60-s sweep, 15-s retry); players' gates untouched |
 | `AiRecall.cs` | AiRecall, AiRecallCall | 0.79 emergency HQ teleport; 0.91.0: at most 24 own units + 24 allied (allied count separate, idle allies only), heroes first, set down on walkable cells of the HQ's cliff level; 0.80.4: only to unique buildings: every owned capital + registered headquarters, never a buildable type (none = no recall) |
 | `AiAutopilot.cs` | AiAutopilot | `-autopilot` |
-| `AiGoldVote.cs` | AiGoldVote | bot strength vote at 49 s (the old game-mode vote slot) (sets `SimpleBot.BotGoldBonus`) |
+| `AiDifficulty.cs` | AiDifficulty | bot difficulty vote at 49 s (the old game-mode vote slot; 0.80.5, was `AiGoldVote`): gold, combat upgrade and research pace, free heroes / revives |
 | `AiHeroVisits.cs` | AiHeroVisits | quests that need a hero at a place (Yogg-Saron, Tomb, Soul Gem, ...); config `AiConfig.HeroVisits` |
 | `AiChoices.cs` | AiChoices | bot picks in WL's click menus (orc faction random, Scourge always invades); hook `MacroTools/UserInterface/BotChoicePolicy.cs` |
 | `AiData.g.cs` | AiData | GENERATED (tools/shattered-legacies/ai/gen_ai_data.py): train lists, altar heroes, requirements, hero skill order of WL's factions -- re-run after WL updates |
@@ -264,7 +266,8 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 - **Missions**: Ragnaros (`AiMissions`, real level-12 hero), hero visits (`AiHeroVisits`, `AiConfig.HeroVisits`),
   kill targets / area clears (`AiConfig.KillTargets`, `ClearAreas`, `RequireType`). Heroes on a mission are in
   `AiState.MissionUnits`. Stranded heroes: `AiHeroCare`. Bot menu picks: `AiChoices`.
-- **Bot strength vote** (`AiGoldVote`, 49 s) sets `SimpleBot.BotGoldBonus`; free hero revive needs a living altar.
+- **Bot difficulty vote** (`AiDifficulty`, 49 s) sets `SimpleBot.BotGoldBonus` and the perks' pace; a free hero
+  revive needs a living altar.
 
 ## Testing, commands, versions
 

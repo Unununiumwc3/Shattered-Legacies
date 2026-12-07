@@ -238,6 +238,10 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "Wolf"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

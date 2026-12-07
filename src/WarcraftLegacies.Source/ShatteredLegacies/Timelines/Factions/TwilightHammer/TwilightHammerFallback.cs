@@ -149,8 +149,6 @@ internal static class TwilightHammerFallback
   // who killed Cho'gall last (a player)
   internal static player? ChogallKiller { get; private set; }
 
-  private static player? _lastChogallDeathOwner;
-
   private static void WatchChogall()
   {
     var death = CreateTrigger();
@@ -167,7 +165,6 @@ internal static class TwilightHammerFallback
         return;
       }
 
-      _lastChogallDeathOwner = GetOwningPlayer(GetTriggerUnit());
       if (killer != null && GetPlayerId(GetOwningPlayer(killer)) < 24)
       {
         ChogallKiller = GetOwningPlayer(killer);
@@ -175,14 +172,10 @@ internal static class TwilightHammerFallback
     });
   }
 
-  // the turning point's prerequisite: Cho'gall is dead (Grim Batol lost is its HQ condition)
+  // the turning point's prerequisite: no living Cho'gall (dead, or never trained -- 0.80.5: a cult that lost everything
+  // before training him never fell back); its HQ condition is Grim Batol and the first Great Hall lost
   internal static bool ChogallDead(player p)
   {
-    if (_lastChogallDeathOwner != p)
-    {
-      return false; // An untrained hero has never died.
-    }
-
     var g = CreateGroup();
     GroupEnumUnitsOfPlayer(g, p, null);
     var alive = false;

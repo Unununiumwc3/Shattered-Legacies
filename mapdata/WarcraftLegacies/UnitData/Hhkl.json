@@ -138,6 +138,10 @@
       "Id": "uawt",
       "Type": 3,
       "Value": "Revive Genn Greymane"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

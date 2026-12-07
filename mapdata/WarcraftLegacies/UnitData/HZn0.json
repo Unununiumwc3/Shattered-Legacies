@@ -195,6 +195,10 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "Satyr"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -232,6 +232,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Holy warrior Hero, adept at dealing high damage in melee combat."
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

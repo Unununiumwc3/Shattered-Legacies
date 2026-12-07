@@ -115,6 +115,10 @@
     {
       "Id": "uaen",
       "Value": 1
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -151,6 +151,10 @@
       "Id": "umdl",
       "Type": 3,
       "Value": "war3mapImported\\Vindicator Maraad.mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

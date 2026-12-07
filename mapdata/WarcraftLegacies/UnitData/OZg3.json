@@ -38,6 +38,10 @@
       "Id": "uhab",
       "Type": 3,
       "Value": "AOcr,AEev,AOwk,AOmi"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

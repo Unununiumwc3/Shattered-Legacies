@@ -34,6 +34,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Cunning Hero, exceptional at disrupting battles and enduring damage. Can learn Pocket Factory, Cluster Rockets, Engineering Upgrade and Robo-Goblin."
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

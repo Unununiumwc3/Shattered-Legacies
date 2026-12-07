@@ -89,6 +89,10 @@
       "Id": "upra",
       "Type": 3,
       "Value": "STR"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

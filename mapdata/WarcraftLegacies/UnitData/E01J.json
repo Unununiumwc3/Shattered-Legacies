@@ -145,6 +145,10 @@
       "Id": "ua1m",
       "Type": 3,
       "Value": "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

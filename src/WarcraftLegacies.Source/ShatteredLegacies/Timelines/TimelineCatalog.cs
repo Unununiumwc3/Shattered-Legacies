@@ -62,6 +62,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                        + "Wall. Moved by their plight, King Genn Greymane is finally persuaded to open the gates -- "
                        + "|cffffcc00Gilneas joins the war effort|r of the North Alliance.",
       },
+      // 0.80.5 (playtest: a Lordaeron that became the Scarlet Crusade lost Tyr's Hand and never reached Gilneas) -- the
+      // same fallback for the Crusade, the same three HQs (the Crusade holds Tyr's Hand)
+      new TurningPointDef("Scarlet Crusade", "Gilneas", TurningPointKind.Fallback, TurningPointSource.Timeline)
+      {
+        Trigger = "Tyr's Hand, Capital Palace, and Stratholme Castle are all destroyed",
+        Description = "If Tyr's Hand, Capital Palace, and Stratholme Castle all fall, the last humans of the north flee "
+                      + "to Gilneas: you play the Kingdom of Gilneas behind the Greymane Wall, led by Genn Greymane, in "
+                      + "the North Alliance -- until someone takes Gilneas City. Everything left of the Crusade is lost.",
+        Decision = HourglassData.DecisionScarletGilneas, Condition = HourglassData.ConditionScarletGilneas,
+        Hq = new[]
+        {
+          UNIT_H000_CAPITAL_PALACE_LORDAERON,
+          UNIT_H01G_STRATHOLME_CASTLE_LORDAERON_OTHER,
+          UNIT_H030_TYR_S_HAND_CITADEL_LORDAERON_OTHER
+        },
+        X = 7168f, Y = 512f,                   // Gilneas City
+        HeroType = 0,                          // Genn Greymane leads them (GilneasFallback)
+        Prepare = () => GilneasFallback.Prepare(),
+        Run = (p, def) => GilneasFallback.Run(p, def),
+        Announcement = "|cffffcc00The Scarlet Crusade has fallen.|r The last humans of the north seek shelter at the "
+                       + "Greymane Wall -- |cffffcc00Gilneas joins the war effort|r of the North Alliance.",
+      },
       // 0.53: WL's Sunfury faction as Quel'thalas' fallback (no longer an Illidari pick); Forsaken = the betrayal (D3)
       new TurningPointDef("Quel'thalas", "Sunfury", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
@@ -233,12 +255,19 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
       },
       // 0.89.0 (maintainer): Twilight's Hammer is a start faction (P20, Factions/TwilightHammer/TwilightStart) -- its
       // fallback is the Dragonmaw Clan at Dragonmaw Port: Grim Batol lost while Cho'gall is dead
+      // 0.80.5 (playtest: lost everything, never became the Dragonmaw): the HQs are Grim Batol AND the hall they arrive
+      // with -- "lost" needs an HQ held once, and a cult that never took Grim Batol never had one; Cho'gall "not alive"
+      // also counts a Cho'gall never trained
       new TurningPointDef("Twillight", TurningPointKind.Fallback, TwilightHammerFallback.Path)
       {
-        Trigger = "Grim Batol is lost and Cho'gall is dead",
+        Trigger = "Grim Batol and the Great Hall are lost and Cho'gall is not alive",
         Description = TwilightHammerFallback.OfferDescription,
         Decision = HourglassData.DecisionTwilight, Condition = HourglassData.ConditionTwilight,
-        Hq = new[] { UNIT_H01Z_GRIM_BATOL_CREEP_TWILIGHT },
+        Hq = new[]
+        {
+          UNIT_H01Z_GRIM_BATOL_CREEP_TWILIGHT, TwilightHammerObjects.GreatHall, TwilightHammerObjects.Stronghold,
+          TwilightHammerObjects.Fortress
+        },
         Prerequisite = TwilightHammerFallback.ChogallDead,
 Announcement = "|cffffcc00The Twilight's Hammer is broken.|r",
       },

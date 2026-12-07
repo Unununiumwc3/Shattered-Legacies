@@ -131,6 +131,10 @@
       "Id": "utpr",
       "Type": 3,
       "Value": "Revive Azil"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

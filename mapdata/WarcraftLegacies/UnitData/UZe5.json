@@ -180,6 +180,10 @@
     {
       "Id": "uclb",
       "Value": 255
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

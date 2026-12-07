@@ -154,6 +154,10 @@
       "Id": "uabi",
       "Type": 3,
       "Value": "AZs4,AInv,Ault"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

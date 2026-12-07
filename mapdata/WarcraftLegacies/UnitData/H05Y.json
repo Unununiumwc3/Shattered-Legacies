@@ -166,6 +166,10 @@
       "Id": "ussi",
       "Type": 3,
       "Value": "UI\\Glues\\ScoreScreen\\scorescreen-hero-archmage.blp"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

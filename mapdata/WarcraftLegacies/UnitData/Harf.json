@@ -137,6 +137,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon King"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

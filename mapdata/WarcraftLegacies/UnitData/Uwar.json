@@ -169,6 +169,10 @@
       "Id": "umdl",
       "Type": 3,
       "Value": "war3mapImported\\Hero_Archimonde.mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

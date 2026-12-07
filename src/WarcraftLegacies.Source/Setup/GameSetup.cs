@@ -72,7 +72,7 @@ public static class GameSetup
     InfoQuests.Setup();
     DestructibleSetup.Setup();
     // [SL] (0.39.1): no game-mode vote -- Closed Alliance is forced, applied at 59 s, the moment the vote used to end.
-    // The vote's time slot (49 s) is used by the bot strength vote (Ai/AiGoldVote.cs).
+    // The vote's time slot (49 s) is used by the bot difficulty vote (Ai/AiDifficulty.cs).
     timer.Create().Start(59, false, () => new ClosedAlliance().OnChoose());
     RockSetup.Setup();
     TurnResearchSetup.Setup();

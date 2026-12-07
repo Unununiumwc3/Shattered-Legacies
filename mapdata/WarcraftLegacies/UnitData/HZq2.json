@@ -152,6 +152,10 @@
       "Id": "umdl",
       "Value": "units\\undead\\Tichondrius\\Tichondrius",
       "Type": 3
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ],
   "NewId": "HZq2"

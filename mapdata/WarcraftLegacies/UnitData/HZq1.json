@@ -107,6 +107,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Theramore serves a dark master now -- and Jaina Proudmoore was never what she seemed. Garithos always said so.|n|n|cffffcc00Jaina again when Jaina's Sanctum is held by a faction that is not evil.|r"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

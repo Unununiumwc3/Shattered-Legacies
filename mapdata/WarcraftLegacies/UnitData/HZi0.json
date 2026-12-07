@@ -137,6 +137,10 @@
       "Id": "unsf",
       "Type": 3,
       "Value": "(Dark Iron)"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

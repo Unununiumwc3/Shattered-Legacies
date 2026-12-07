@@ -135,6 +135,10 @@
       "Id": "umdl",
       "Type": 3,
       "Value": "war3mapImported\\UtherV2.mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

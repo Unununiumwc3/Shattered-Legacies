@@ -138,6 +138,10 @@
       "Id": "usca",
       "Value": 1.25,
       "Type": 1
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ],
   "NewId": "HZg1"

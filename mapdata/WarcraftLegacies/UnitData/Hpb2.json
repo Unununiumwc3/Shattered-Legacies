@@ -121,6 +121,10 @@
       "Id": "uawt",
       "Type": 3,
       "Value": "Revive Darius Crowley"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

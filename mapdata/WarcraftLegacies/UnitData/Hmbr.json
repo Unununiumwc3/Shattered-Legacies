@@ -111,6 +111,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon Muradin"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

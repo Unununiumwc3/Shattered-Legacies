@@ -230,6 +230,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "The Frozen Throne"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -55,6 +55,10 @@
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

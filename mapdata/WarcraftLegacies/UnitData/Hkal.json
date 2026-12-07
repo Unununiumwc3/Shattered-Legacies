@@ -152,6 +152,10 @@
       "Id": "usca",
       "Type": 1,
       "Value": 1.1
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

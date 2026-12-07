@@ -5,6 +5,39 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.80.5 - Food cap and bot difficulty (TODO C4); Great Alliance and fallback fixes
+
+### Map
+
+- **Food cap from control points, for everyone (C4)** (`Rules/FoodCap.cs`): WC3's food ceiling = 50 + 5 per CP held,
+  at most the faction's food maximum; set every 2 s. Food buildings (and the CPs' +3) still provide the food, up to
+  that cap. The scoreboard gets a food column (farm icon; [SL] `FactionMultiboard.FoodCap`, `RefreshFactionRows`).
+- **Heroes cost no food** (C4): `ufoo` = 0 on every hero in the map data (148 files); every CP's tooltip names the food
+  cap rule (181 files). New `tools/shattered-legacies/content/food_rules.py [--check]` -- re-run it after generators
+  that write heroes or CPs.
+- **Scarlet Crusade -> Gilneas** (playtest: Lordaeron became the Crusade, lost Tyr's Hand too, never fell back): the
+  Crusade gets the Gilneas fallback with Lordaeron's trigger (Tyr's Hand, Capital Palace, Stratholme Castle lost);
+  Hourglass decision `RZdL` / condition `RZcL` (`gen_hourglass.py`).
+- **Twilight's Hammer -> Dragonmaw** (playtest: lost everything, never fell back): "lost" needs an HQ held once, and a
+  cult that never took Grim Batol had none. The HQs are now Grim Batol and the hall it arrives with (Great Hall /
+  Stronghold / Fortress); "Cho'gall dead" is now "no living Cho'gall" (also never trained).
+- **Imperial Tax** (playtest: no convoy seen): the receiver is Lordaeron's player also as the Scarlet Crusade or
+  Gilneas (the Crusade ended the tax before); the chest and the next convoy are on the scoreboard; `-taxconvoy` (debug
+  builds) sends a test convoy at once. Note: with three bot southern kingdoms the alliance breaks at about 1:05 by
+  design -- then there is no tax at all (TODO "Next round").
+
+### Bot
+
+- **Bot difficulty (C4)**: the strength vote is now a difficulty vote (`AiDifficulty`, was `AiGoldVote`). The old
+  easiest level is the hardest (Warlord); Commander, Veteran (default), Soldier and Recruit below it. Each level sets
+  the gold per production turn, when the free weapon / armor upgrades come, the free unit / ability research pace
+  (and the misc researches), and whether heroes and revives are free. The dialog shows the short names; one
+  announcement lists what the bots get. The dump header shows `difficulty=`.
+- Free combat upgrades only raise a level (they no longer set it back every pass).
+- **Recall** (playtest: Dalaran's troops teleported to Ironforge during the truce): allied bots help only within the
+  same team.
+- The unit budget's upper bound is the player's real food ceiling (was the faction's food maximum).
+
 ## 0.80.4 - The Great Alliance (TODO C1); bugs B1-B4
 
 ### Map

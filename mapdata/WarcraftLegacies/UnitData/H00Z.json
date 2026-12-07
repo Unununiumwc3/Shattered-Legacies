@@ -150,6 +150,10 @@
       "Id": "umdl",
       "Type": 3,
       "Value": "GalenTrollbaneCWV2_04.mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

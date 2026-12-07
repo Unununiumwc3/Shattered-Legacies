@@ -91,6 +91,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon Arthas Menethil"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

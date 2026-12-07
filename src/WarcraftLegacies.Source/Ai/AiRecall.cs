@@ -14,8 +14,8 @@ namespace WarcraftLegacies.Source.Ai
   // - Need: 1.5 x the attackers' food, minus the defenders' food already there.
   // - 0.91.0 (maintainer): at most MaxOwn of the bot's OWN units (from Radius on, also while attacking) and, counted
   //   separately, at most MaxAllies units of its allied bots together (each gives at most half of what it could send;
-  //   only units at least FarFrom away and not fighting). Heroes first, then the units with the most food, until the
-  //   need is met. Never units at sea, on a mission, in a transport, or that cannot walk. (0.90.1 sent EVERY own unit:
+  //   only units at least FarFrom away and not fighting; 0.80.5: allied bots of the same team only). Heroes first,
+  //   then the units with the most food, until the need is met. Never units at sea, on a mission, in a transport, or that cannot walk. (0.90.1 sent EVERY own unit:
   //   79 units for a need of 16 food.)
   // - A visible 5-s warning (effects on every unit and at the HQ, a text to EVERY player, a ping). Then the units land
   //   on walkable ground beside the HQ: 0.91.0 picks the landing cells by a walk (flood fill, Cell apart) from a spot
@@ -336,8 +336,11 @@ namespace WarcraftLegacies.Source.Ai
       {
         var q = SimpleBot.Bots[b];
         var qid = GetPlayerId(q);
+        // 0.80.5: only bots of the same TEAM help -- players allied across teams (a truce) do not (playtest: Dalaran's
+        // troops teleported to Ironforge during the truce after the Great Alliance broke)
         if (q == p || qid < 0 || qid >= 24 || SimpleBot.Clock < _helpNext[qid] || !SimpleBot.HasPerks(q)
-            || q.GetPlayerData().Faction == null || !IsPlayerAlly(q, p) || !IsPlayerAlly(p, q))
+            || q.GetPlayerData().Faction == null || !IsPlayerAlly(q, p) || !IsPlayerAlly(p, q)
+            || q.GetPlayerData().Team != p.GetPlayerData().Team)
         {
           continue;
         }

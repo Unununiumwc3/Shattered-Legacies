@@ -270,6 +270,10 @@ Engine / API
   (`ObjectiveResearch`) is never granted to that quest's faction: the quest never sees it, and the research cannot be
   started again -- the quest can never finish. The bots got Felsteel Refining without the Great Forge, and the
   Scourge's free Flight blocked "Sapphiron" (found in 0.80.4).
+- **A turning point's HQ list must hold a building the faction holds from the start.** `ObjectiveHqLost` fires only
+  after an HQ was held once: the Twilight's Hammer, whose only HQ was Grim Batol, never fell back when it lost its
+  start without ever taking Grim Batol (0.80.5). The same for a faction that changes mid-game: a successor (the Scarlet
+  Crusade) needs its own turning point -- Lordaeron's does not follow it.
 - **An item uses only one active ability**: a second one (Guardian's Abjuration beside the Book of Medivh's spell
   book) is never castable. More spells on one item go into its spell book (`Aspb`: spell list, minimum / maximum
   spells = their count; the spells as unit abilities, `aite` 0).

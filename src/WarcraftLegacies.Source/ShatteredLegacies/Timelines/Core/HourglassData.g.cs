@@ -15,6 +15,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionStormwind = 1381655347; // RZc3
     internal const int DecisionLordaeronGilneas = 1381655626; // RZdJ Fallback: Gilneas
     internal const int ConditionLordaeronGilneas = 1381655370; // RZcJ
+    internal const int DecisionScarletGilneas = 1381655628; // RZdL Fallback: Gilneas
+    internal const int ConditionScarletGilneas = 1381655372; // RZcL
     internal const int DecisionIronforge = 1381655604; // RZd4 Fallback: Dark Iron of Shadowforge
     internal const int ConditionIronforge = 1381655348; // RZc4
     internal const int DecisionKultiras = 1381655605; // RZd5 Fallback: Kezan Enterprise
@@ -45,7 +47,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionAhnqiraj = 1381655368; // RZcH
 
     // every research the Hourglass lists (decisions + WL's own), for the per-player limits
-    internal static int[] Decisions = { 1381655601, 1381655625, 1381655603, 1381655626, 1381655604, 1381655605, 1381655606, 1381655607, 1381655609, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655622, 1381655623, 1381655624 };
+    internal static int[] Decisions = { 1381655601, 1381655625, 1381655603, 1381655626, 1381655628, 1381655604, 1381655605, 1381655606, 1381655607, 1381655609, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655622, 1381655623, 1381655624 };
     internal static int[] WlResearches = { 1378900058, 1378894135 }; // R0XZ, R0A7
 
     // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)

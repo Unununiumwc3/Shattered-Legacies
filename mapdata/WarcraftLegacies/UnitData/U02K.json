@@ -213,6 +213,10 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "HeroFireLord"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

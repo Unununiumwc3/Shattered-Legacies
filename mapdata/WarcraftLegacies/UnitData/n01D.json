@@ -89,7 +89,7 @@
     },
     {
       "Id": "utub",
-      "Value": "|cffffcc00Provides +3 food while held.|r",
+      "Value": "|cffffcc00Provides +3 food while held, and raises your food cap by 5.|r|nFood cap: 50 + 5 per control point you hold, at most your faction's food maximum. Farms and other food buildings still provide the food -- up to that cap.",
       "Type": 3
     }
   ]

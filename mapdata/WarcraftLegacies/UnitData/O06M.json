@@ -199,6 +199,10 @@
       "Id": "uma1",
       "Type": 2,
       "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

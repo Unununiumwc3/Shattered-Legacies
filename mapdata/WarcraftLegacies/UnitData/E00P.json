@@ -67,6 +67,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Mystical Hero, adept at using nature spells. Can learn Entangling Roots, Force of Nature, Thorns Aura, and Tranquility. "
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

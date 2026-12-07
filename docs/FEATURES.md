@@ -47,6 +47,8 @@ ShatteredLegacies/
                                 "council": Wise Council heroes, 0.80.0)
   Rules/
     ScoreboardLines.cs          the fork's lines on WL's scoreboard (end goals, 0.59; [SL] FactionMultiboard.ExtraLines)
+    FoodCap.cs                  0.80.5: the food cap from control points, for everyone (50 + 5 per CP, at most the
+                                faction's food maximum; scoreboard food column; map data: content/food_rules.py)
   Timelines/
     TimelineSetup.cs            entry point of the timelines
     TimelineCatalog.cs          one turning-point definition per WL faction (overview: "Timelines" 0 below; no
@@ -135,6 +137,7 @@ its halls cannot be destroyed. There is no defeat rule any more (0.80.0). Fallba
 |---|---|---|---|---|---|---|
 | Lordaeron | Scarlet Crusade (WL) | Tyr's Hand | -- | own | no | WL |
 | Lordaeron | Gilneas | Gilneas | Gilneas City (mercy text) | North Alliance | no | `Factions/Gilneas` |
+| Scarlet Crusade (Lordaeron after WL's turning point, 0.80.5) | Gilneas -- the same trigger (Tyr's Hand, Capital Palace, Stratholme Castle lost) | Gilneas | Gilneas City | North Alliance | no | `Factions/Gilneas` |
 | Dalaran | Theramore (WL) | Theramore | Jaina's Sanctum (0.88: taken at 0 life; Jaina a dreadlord under an evil holder) | the holder's | no | WL + `Events/TheramoreJaina` |
 | Quel'thalas | Sunfury | Netherstorm | Netherstorm CP | Outland / own | no | `Factions/Quelthalas` |
 | Quel'thalas | Forsaken (betrayal, a split) | Northrend, later the Undercity | -- | the Scourge's, free later | no | `Factions/Forsaken` |
@@ -148,7 +151,7 @@ its halls cannot be destroyed. There is no defeat rule any more (0.80.0). Fallba
 | Scourge | Knights of the Ebon Blade | Acherus (0.88: flies once the four are level 10) | Icecrown Citadel | the conqueror's | yes | `Factions/EbonBlade` |
 | Legion | Draenei | the Exodar (a ship that flies) | the Exodar's bridge | the conqueror's | no | `Factions/Draenei` |
 | Fel Horde | Ethereals | Aeris Landing near Oshu'gun (crystal caravans to Halaa and Shattrath) | Oshu'gun | own, until Oshu'gun is taken (`keepTeam`) | no | `Factions/Ethereals` |
-| Twilight's Hammer (P20, a start faction since 0.89) | Dragonmaw Clan | Dragonmaw Port (its base waits there from the start) | Dragonmaw Port | Grim Batol's holder / Cho'gall's killer | yes | `Factions/Dragonmaw` |
+| Twilight's Hammer (P20, a start faction since 0.89; 0.80.5 trigger: Grim Batol AND its first Great Hall lost, Cho'gall not alive) | Dragonmaw Clan | Dragonmaw Port (its base waits there from the start) | Dragonmaw Port | Grim Batol's holder / Cho'gall's killer | yes | `Factions/Dragonmaw` |
 | Illidari | Ashtongue Deathsworn | the Black Temple | Black Temple CP | the destroyer's | no | `Factions/Ashtongue` |
 | Black Empire | Harpies | Stonetalon | the caged Broodmother (0.88) | the slayer's | yes | `Factions/Harpy` |
 | Ahn'qiraj | Skywall | the Lost City, the Vortex Pinnacle | the Vortex Pinnacle | the slayer's | yes | `Factions/Skywall` |
@@ -515,7 +518,7 @@ The concept is TODO C1 as decided on 2026-12-06 (it replaces `docs/DESIGN.md` "T
 | vote | `GreatAllianceVote` | research `RZa1` "Leave the Great Alliance" on every Hourglass (`gen_hourglass.py`, `HourglassData.LeaveGreatAlliance`), allowed only for the southern kingdoms in it on their start faction; it breaks when all of them have voted (none left = it stands). Bots vote at once (`AiApi.FreeOrder`) |
 | truce | `GreatAlliance.Break`, `GreatAllianceTruce` | members back to the North / South Alliance (traditional team; others North); truce 15 min (at least until 20:00) before 30:00, 10 min after; the sides allied without vision, pair by pair (also players who join a side later); "Truce" timer dialog; then war (`War`) |
 | bridge | `ThandolBridge` | open at 20:00 while it stands and when the truce ends (every LTrc on the span dies); sealed for the truce by own invulnerable LTrc at WL's ten rock spots (WL's turn-30 removal does not know them), units on the span put down at their side's end |
-| tax | `GreatAllianceTaxation` | 10% of the southern kingdoms' CP income per turn into a chest (refund ledger per payer); every 4 turns once the span is open three Pack Horses (`nZg0`) of Stormwind carry it to Dalaran for Lordaeron, a third each; a Defias ambush at 1 of 3 sites, pinged and visible while the convoy is out; ends with the break, Stormwind's fall or Lordaeron's |
+| tax | `GreatAllianceTaxation` | 10% of the southern kingdoms' CP income per turn into a chest (refund ledger per payer); every 4 turns once the span is open three Pack Horses (`nZg0`) of Stormwind carry it to Dalaran for Lordaeron's player (0.80.5: also as the Scarlet Crusade or Gilneas), a third each; a Defias ambush at 1 of 3 sites, pinged and visible while the convoy is out; ends with the break, Stormwind's fall or when the receiver leaves the alliance. Chest and next convoy on the scoreboard; `-taxconvoy` sends a test convoy |
 
 The bot needs nothing of its own: allied players are not attacked, its route graph follows the span's rocks
 (`AiRouteLive.CheckRocks`, gate "thandol").

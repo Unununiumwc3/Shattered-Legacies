@@ -129,6 +129,10 @@
     {
       "Id": "udef",
       "Value": 5
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ],
   "NewId": "HZg0"

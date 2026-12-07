@@ -86,6 +86,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Warrior Hero, tough hero that excels at damaging enemy units."
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

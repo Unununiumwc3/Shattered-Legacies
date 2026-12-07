@@ -154,6 +154,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Cunning Hero, adept at maneuvering through battles. Can learn Immolation, Evasion, Mana Burn, and Metamorphosis. "
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

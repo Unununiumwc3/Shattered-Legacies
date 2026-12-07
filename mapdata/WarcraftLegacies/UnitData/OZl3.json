@@ -87,6 +87,10 @@
       "Id": "ussc",
       "Value": 1.65,
       "Type": 1
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

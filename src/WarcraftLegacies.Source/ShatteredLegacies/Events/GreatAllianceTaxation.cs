@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
@@ -13,7 +14,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   /// ambush waits at 1 of 3 fixed sites -- pinged, announced and visible to everyone while the convoy is out; a convoy
   /// that loses all three horses drops a 250-gold Tax Coin. The tax ends when the alliance breaks (undelivered gold goes
   /// back: the chest to its payers, horses on the way to Stormwind), when Stormwind falls (the north waives the tax for
-  /// the others) or when Lordaeron is no longer Lordaeron.
+  /// the others) or when the receiver leaves the alliance -- 0.80.5: the receiver is Lordaeron's player, also as the
+  /// Scarlet Crusade or Gilneas (before, the Crusade ended the tax). The chest and the next convoy are on the
+  /// scoreboard; "-taxconvoy" (debug builds) sends a test convoy at once.
   /// </summary>
   internal static class GreatAllianceTaxation
   {
@@ -93,6 +96,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("great alliance tax", OnTurn),
         1, () => !_stopped, diagnosticName: "GreatAllianceTaxation");
+      ScoreboardLines.Add(ScoreLine);
+      AiApi.RegisterDebugCommand("-taxconvoy", TestConvoy);
+    }
+
+    // 0.80.5: the tax on the scoreboard while it runs
+    private static string ScoreLine()
+    {
+      if (_stopped || !GreatAlliance.Standing)
+      {
+        return "";
+      }
+
+      var next = ThandolBridge.IsOpen
+        ? "next convoy in " + I2S(4 - _turnCounter % 4) + " turn(s)"
+        : "first convoy when the Thandol Span opens (20:00)";
+      return "|cffffcc00Imperial Tax:|r " + I2S(_taxChest) + " gold in the chest, " + next;
+    }
+
+    // 0.80.5: "-taxconvoy" -- a test convoy of 300 gold now (bridge or not: watch it leave and the ambush appear)
+    private static void TestConvoy()
+    {
+      var sender = Sender();
+      if (!GreatAlliance.Standing || sender == null || _lordaeron == null)
+      {
+        GreatAlliance.Tell("-taxconvoy: the Great Alliance is broken, or has no Stormwind or no receiver", 10f);
+        return;
+      }
+
+      Dispatch(sender, 300);
     }
 
     private static bool InAlliance(player p) => p.GetPlayerData().Team == GreatAlliance.Alliance;
@@ -118,10 +150,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return;
       }
 
-      if (_lordaeron.GetPlayerData().Faction?.Name != "Lordaeron" || !InAlliance(_lordaeron))
+      if (!InAlliance(_lordaeron) || _lordaeron.GetPlayerData().Faction == null)
       {
         Stop();
-        AiApi.LogPin("great alliance tax: ended -- Lordaeron is gone");
+        AiApi.LogPin("great alliance tax: ended -- the receiver (Lordaeron's player) left the Great Alliance");
         return;
       }
 
@@ -347,8 +379,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD,
         GetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD) + horse.Gold);
       RemoveUnit(u);
-      DisplayTimedTextToPlayer(_lordaeron, 0, 0, 12f,
-        "|cffffcc00A tax horse reached Dalaran!|r Lordaeron receives " + I2S(horse.Gold) + " gold.");
+      DisplayTimedTextToPlayer(_lordaeron, 0, 0, 12f, "|cffffcc00A tax horse reached Dalaran!|r "
+        + (_lordaeron.GetPlayerData().Faction?.Name ?? "Lordaeron") + " receives " + I2S(horse.Gold) + " gold.");
     }
 
     // a horse died: its third is lost; the whole convoy lost (none delivered, none turned back) = a Tax Coin where the

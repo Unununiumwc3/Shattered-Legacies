@@ -61,6 +61,10 @@
       "Id": "uhab",
       "Value": "A0L1,A0Z4,A00Y,AZqA,Aamk",
       "Type": 3
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

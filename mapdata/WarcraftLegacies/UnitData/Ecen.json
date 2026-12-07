@@ -142,6 +142,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon Cenarius"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

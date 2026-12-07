@@ -115,6 +115,10 @@
       "Id": "ua1g",
       "Value": "air,ground,structure,ward",
       "Type": 3
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

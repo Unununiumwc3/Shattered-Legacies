@@ -251,7 +251,8 @@ namespace WarcraftLegacies.Source.Ai
   }
 
   // Unit budget per CP (DESIGN.md bot 8): a bot trains units only while its army food (heroes not counted) is below
-  // Base + PerCp x held CPs, never above the faction's food maximum. A production gate in the bot -- WL's food state
+  // Base + PerCp x held CPs, never above the player's food ceiling (0.80.5: WC3's ceiling -- a map may lower it below
+  // the faction's food maximum; before: the faction's food maximum). A production gate in the bot -- WL's food state
   // is not touched. Base per faction can be set by a fork through AiApi.SetBudgetBase.
   internal static class AiBudget
   {
@@ -278,9 +279,11 @@ namespace WarcraftLegacies.Source.Ai
 
       var b = _baseOf.ContainsKey(fac.Name) ? _baseOf[fac.Name] : Base;
       b = b + PerCp * p.GetPlayerData().ControlPoints.Count;
-      if (fac.FoodMaximum > 0 && b > fac.FoodMaximum)
+      var ceiling = GetPlayerState(p, PLAYER_STATE_FOOD_CAP_CEILING);
+      var max = ceiling > 0 ? ceiling : fac.FoodMaximum;
+      if (max > 0 && b > max)
       {
-        b = fac.FoodMaximum;
+        b = max;
       }
 
       Budget[pid] = b;

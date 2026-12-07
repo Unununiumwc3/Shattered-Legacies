@@ -82,6 +82,10 @@
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv,Asal"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

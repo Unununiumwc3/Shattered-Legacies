@@ -108,6 +108,13 @@ TURNING_POINTS = [
      "Greymane, in the North Alliance -- whoever takes Gilneas City makes Gilneas bend the knee. Everything left in "
      "Lordaeron is lost.", "Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed",
      "BTNGreymane"),
+    # 0.80.5: the same fallback for the Scarlet Crusade (Lordaeron after WL's own turning point, R0XZ) -- a Lordaeron
+    # that became the Crusade never reached Gilneas
+    ("ScarletGilneas", "Scarlet Crusade", "RZdL", "RZcL", "Fallback: Gilneas",
+     "The last humans of the north flee to Gilneas: you play the Kingdom of Gilneas behind the Greymane Wall, with Genn "
+     "Greymane, in the North Alliance -- whoever takes Gilneas City makes Gilneas bend the knee. Everything left of the "
+     "Crusade is lost.", "Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed",
+     "BTNGreymane"),
     ("Ironforge", "Ironforge", "RZd4", "RZc4", "Fallback: Dark Iron of Shadowforge",
      "A Dark Iron force tunnels up to claim the Great Anvil: you play the Dark Iron -- Anvilrage guards, bear riders, "
      "magma tanks and golems, Dagran Thaurissan on his throne, Shadowforge opens -- sworn to whoever holds the Throne "
@@ -154,7 +161,7 @@ TURNING_POINTS = [
     ("Twilight", "Twillight", "RZdK", "RZcK", "Fallback: Dragonmaw",
      "Cho'gall is dead and Grim Batol is lost: the Dragonmaw throw off the cult. You play the Dragonmaw Clan at "
      "Dragonmaw Port with Nek'rosh Skullcrusher and the red dragons, sworn to whoever holds the port. Everything else "
-     "of the cult is lost.", "Grim Batol lost and Cho'gall dead", "BTNRedDragon"),
+     "of the cult is lost.", "Grim Batol and the first Great Hall lost, Cho'gall not alive", "BTNRedDragon"),
     ("Illidari", "Illidan", "RZdE", "RZcE", "Fallback: Ashtongue Deathsworn",
      "The Black Temple has fallen and Illidan is gone. Akama and the Ashtongue Deathsworn rise from its ruins, sworn "
      "to whoever holds the Black Temple's CP: purify Telredor, Halaar, Shattrath and Oshu'gun and restore Karabor to "

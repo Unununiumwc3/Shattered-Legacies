@@ -92,6 +92,10 @@
       "Id": "ureq",
       "Type": 3,
       "Value": "RZj1"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

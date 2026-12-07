@@ -163,6 +163,10 @@
       "Id": "ulpz",
       "Type": 2,
       "Value": 250
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

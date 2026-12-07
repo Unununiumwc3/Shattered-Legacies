@@ -150,6 +150,10 @@
       "Id": "ussc",
       "Type": 1,
       "Value": 2
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

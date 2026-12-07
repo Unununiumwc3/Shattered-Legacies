@@ -184,6 +184,10 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Summon Kargath"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -191,6 +191,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Caster hero, exceptional at area of effect damage."
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

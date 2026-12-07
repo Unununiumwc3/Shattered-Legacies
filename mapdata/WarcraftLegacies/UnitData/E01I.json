@@ -213,6 +213,10 @@
       "Id": "ua1m",
       "Type": 3,
       "Value": "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissile.mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

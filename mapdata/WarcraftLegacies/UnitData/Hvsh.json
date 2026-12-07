@@ -111,6 +111,10 @@
       "Id": "unsf",
       "Type": 3,
       "Value": " (Illidari)"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -62,6 +62,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Deadly Hero, adept at wading into the fray and cutting down key targets. "
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

@@ -134,6 +134,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

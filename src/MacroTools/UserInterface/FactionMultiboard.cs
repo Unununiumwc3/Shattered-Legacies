@@ -15,18 +15,20 @@ namespace MacroTools.UserInterface;
 /// </summary>
 public sealed class FactionMultiboard
 {
-  private const int ColumnCount = 3;
+  private const int ColumnCount = 4; // [SL] (0.80.5): + the food cap column
   private static string Title => Loc.Get("Scoreboard");
 
   private const int ColumnFaction = 0;
   private const int ColumnCp = 1;
   private const int ColumnIncome = 2;
+  private const int ColumnFood = 3; // [SL] (0.80.5)
   private const int ColumnTeam = 0;
 
   private const float WidthFaction = 0.09f;
   private const float WidthCp = 0.02f;
   private const float WidthIncome = 0.022f;
-  private const float WidthTeam = WidthFaction + WidthCp + WidthIncome;
+  private const float WidthFood = 0.022f; // [SL] (0.80.5)
+  private const float WidthTeam = WidthFaction + WidthCp + WidthIncome + WidthFood; // [SL] (0.80.5): + food
 
   private static bool _initialized;
 
@@ -36,6 +38,23 @@ public sealed class FactionMultiboard
 
   /// <summary>[SL] (0.58): updates the extra lines (a line that appears or vanishes re-renders the board).</summary>
   public static void RefreshExtraLines() => Instance?.UpdateExtraRows();
+
+  /// <summary>[SL] (0.80.5): a player's food cap for the food column (a fork's food rule sets it; null = empty).</summary>
+  public static Func<player, int>? FoodCap { get; set; }
+
+  /// <summary>[SL] (0.80.5): rewrites every faction row (the food column follows the control points).</summary>
+  public static void RefreshFactionRows()
+  {
+    if (Instance == null)
+    {
+      return;
+    }
+
+    foreach (var faction in new List<Faction>(Instance._rowsByFaction.Keys))
+    {
+      Instance.UpdateFactionRow(faction);
+    }
+  }
 
   private int _extraRow; // [SL] (0.58)
   private int _extraCount; // [SL] (0.58)
@@ -100,6 +119,7 @@ public sealed class FactionMultiboard
     var factionMbi = _multiboard.GetItem(row, ColumnFaction);
     var cpMbi = _multiboard.GetItem(row, ColumnCp);
     var incomeMbi = _multiboard.GetItem(row, ColumnIncome);
+    var foodMbi = _multiboard.GetItem(row, ColumnFood); // [SL] (0.80.5)
     factionMbi.SetText(faction.ColoredName);
     factionMbi.SetIcon(faction.Icon);
 
@@ -117,23 +137,28 @@ public sealed class FactionMultiboard
       var incomeText = income <= 999 ? $"{incomePrefix}{income}" : incomePrefix + Loc.Get("BIG");
 
       incomeMbi.SetText(incomeText);
+      foodMbi.SetText(FoodCap != null ? FoodCap(player).ToString() : ""); // [SL] (0.80.5)
     }
     else
     {
       cpMbi.SetText("");
       incomeMbi.SetText("");
+      foodMbi.SetText(""); // [SL] (0.80.5)
     }
 
     factionMbi.SetWidth(WidthFaction);
     cpMbi.SetWidth(WidthCp);
     incomeMbi.SetWidth(WidthIncome);
+    foodMbi.SetWidth(WidthFood); // [SL] (0.80.5)
     factionMbi.SetVisibility(true, true);
     cpMbi.SetVisibility(true, false);
     incomeMbi.SetVisibility(true, false);
+    foodMbi.SetVisibility(true, false); // [SL] (0.80.5)
     // [BOT] Release multiboarditem handles to prevent handle leak.
     factionMbi.Dispose();
     cpMbi.Dispose();
     incomeMbi.Dispose();
+    foodMbi.Dispose(); // [SL] (0.80.5)
   }
 
   private void UpdateTeamRow(Team team)
@@ -142,15 +167,18 @@ public sealed class FactionMultiboard
     var mbi = _multiboard.GetItem(row, ColumnTeam);
     var cpMbi = _multiboard.GetItem(row, ColumnCp);
     var incMbi = _multiboard.GetItem(row, ColumnIncome);
+    var foodMbi = _multiboard.GetItem(row, ColumnFood); // [SL] (0.80.5)
     mbi.SetText($"---{team.LocalizedName}{SubString("-----------------------------------------", 0, Math.Max(0, 19 - StringLength(team.LocalizedName)))}");
     mbi.SetWidth(WidthTeam);
     mbi.SetVisibility(true, false);
     cpMbi.SetVisibility(false, false);
     incMbi.SetVisibility(false, false);
+    foodMbi.SetVisibility(false, false); // [SL] (0.80.5)
     // [BOT] Release multiboarditem handles.
     mbi.Dispose();
     cpMbi.Dispose();
     incMbi.Dispose();
+    foodMbi.Dispose(); // [SL] (0.80.5)
   }
 
   private void UpdateHeaderRow()
@@ -158,18 +186,23 @@ public sealed class FactionMultiboard
     var factionMbi = _multiboard.GetItem(0, ColumnFaction);
     var cpMbi = _multiboard.GetItem(0, ColumnCp);
     var incomeMbi = _multiboard.GetItem(0, ColumnIncome);
+    var foodMbi = _multiboard.GetItem(0, ColumnFood); // [SL] (0.80.5)
     factionMbi.SetVisibility(false, false);
     cpMbi.SetVisibility(false, true);
     incomeMbi.SetVisibility(false, true);
+    foodMbi.SetVisibility(false, true); // [SL] (0.80.5)
     cpMbi.SetIcon("ReplaceableTextures\\CommandButtons\\BTNCOP.blp");
     incomeMbi.SetIcon("ReplaceableTextures\\CommandButtons\\BTNMGexchange.blp");
+    foodMbi.SetIcon("ReplaceableTextures\\CommandButtons\\BTNFarm.blp"); // [SL] (0.80.5)
     factionMbi.SetWidth(WidthFaction);
     cpMbi.SetWidth(WidthCp);
     incomeMbi.SetWidth(WidthIncome);
+    foodMbi.SetWidth(WidthFood); // [SL] (0.80.5)
     // [BOT] Release multiboarditem handles.
     factionMbi.Dispose();
     cpMbi.Dispose();
     incomeMbi.Dispose();
+    foodMbi.Dispose(); // [SL] (0.80.5)
   }
 
   //Run when the number of Teams or Factions have changed, or a Faction has changed its Team
@@ -298,15 +331,18 @@ public sealed class FactionMultiboard
     var mbi = _multiboard.GetItem(row, ColumnTeam);
     var cpMbi = _multiboard.GetItem(row, ColumnCp);
     var incMbi = _multiboard.GetItem(row, ColumnIncome);
+    var foodMbi = _multiboard.GetItem(row, ColumnFood); // [SL] (0.80.5)
     mbi.SetText(text);
     mbi.SetWidth(WidthTeam);
     mbi.SetVisibility(true, false);
     cpMbi.SetVisibility(false, false);
     incMbi.SetVisibility(false, false);
+    foodMbi.SetVisibility(false, false); // [SL] (0.80.5)
     // [BOT] Release multiboarditem handles (fixes 16,200 leaked handles/hr).
     mbi.Dispose();
     cpMbi.Dispose();
     incMbi.Dispose();
+    foodMbi.Dispose(); // [SL] (0.80.5)
   }
 
   private static void RegisterFaction(Faction faction)

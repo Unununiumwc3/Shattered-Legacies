@@ -168,6 +168,10 @@
       "Id": "uaap",
       "Type": 3,
       "Value": "large"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

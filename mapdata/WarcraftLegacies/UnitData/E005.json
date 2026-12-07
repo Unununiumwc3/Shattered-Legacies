@@ -314,6 +314,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Disruptive Hero, strong at disorienting enemies."
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

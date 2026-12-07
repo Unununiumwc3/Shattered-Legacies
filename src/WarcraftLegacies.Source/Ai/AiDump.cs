@@ -91,7 +91,7 @@ internal static class AiDump
   private static void BuildDump(List<string> o, string tag)
   {
     o.Add("=== WLAI DUMP build=" + AiSetup.Build + " t=" + SimpleBot.TimeTag(SimpleBot.Clock) + " tag=" + tag
-          + " turn=" + I2S(GameTimeManager.Turn) + " bots=" + I2S(SimpleBot.BotCount) + " goldBonus=" + I2S(SimpleBot.BotGoldBonus)
+          + " turn=" + I2S(GameTimeManager.Turn) + " bots=" + I2S(SimpleBot.BotCount) + " difficulty=" + AiDifficulty.Name + " goldBonus=" + I2S(SimpleBot.BotGoldBonus)
           + " botbreak=" + B(SimpleBot.BotBreak) + " prod=" + B(SimpleBot.ProdOn) + " atk=" + B(SimpleBot.AtkOn) + " ===");
 
     if (Logger.LastError is { } error)

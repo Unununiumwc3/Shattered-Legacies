@@ -80,6 +80,7 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
 | `-testkit [kits\|items\|foes\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
+| `-taxconvoy` | control | Debug builds only (0.80.5): sends an Imperial Tax convoy of 300 gold now (Great Alliance standing, Stormwind in it) -- three Pack Horses and the Defias ambush |
 | `-autopilot` | always | Hands your faction to the bot and back (`src/WarcraftLegacies.Source/Ai/README.md`, "Playing with bots") |
 
 ## Test kits (`-testkit`, debug builds only)
@@ -194,6 +195,8 @@ the repository that hosts the bot (here `tools/shattered-legacies/ai/`), not par
   block). Not a compiler, but it caught the 0.37.1 build break.
 - `python3 tools/shattered-legacies/ai/using_check.py` — extension methods called without their `using` (the publish step's
   CSharp.lua compile fails on them; `dotnet build` of the CLI does not compile the map code). **Run before every build.**
+- `python3 tools/shattered-legacies/content/food_rules.py [--check]` — heroes cost no food (`ufoo` 0) and every CP's
+  tooltip names the food cap rule (0.80.5, `Rules/FoodCap.cs`); run after any generator that writes heroes or CPs.
 - `python3 tools/shattered-legacies/ai/gen_upgrade_reqs.py [--check]` — regenerates `AiUpgradeReqs.g.cs` (requirements per
   level of the bots' free researches) and fails on a list entry in `AiUpgrades.cs` that a quest sets, asks for or
   gates; `--check` also fails when the file is stale. Run after changing `AiUpgrades.cs` or upgrade data.

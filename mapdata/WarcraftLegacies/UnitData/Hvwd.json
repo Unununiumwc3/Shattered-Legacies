@@ -138,6 +138,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Cuning Hero, adept at supporting armies and assasinating heroes."
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

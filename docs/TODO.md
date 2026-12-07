@@ -3,15 +3,15 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.4.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.5.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
 *tools and measurement*. Marks: *decided* = the maintainer said so; *default* = proposed, accepted unless changed;
 *open* = still to decide. "Notes" describe the code as of 0.80.2. Items keep their IDs (B1, I3, C4 ...).
 
-**Order**: "Check now" (the 0.80.4 Great Alliance playtest first) -> I1-I17 (one game with `-autodump`) -> C4 first of the concepts (the measurements
-depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
+**Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I17 (one game
+with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
 ## Check now (0.80.1)
 
@@ -43,6 +43,26 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
   - Nafien's Bear's Charge no longer ends on a cliff the bear cannot leave.
   - One multiplayer game with two clients up to minute 2 (the 0.90.1 start drop) -- 0.91.0 changes code that
     runs in the first minute (the fork's timers, the log folder, the gates).
+- [you] **0.80.5 -- the fixes** (`CHANGELOG.md`):
+  - The tax: the scoreboard line "Imperial Tax: N gold in the chest, ..." while the Great Alliance stands; the first
+    convoy (three Pack Horses) leaves at the 4-turn mark after 20:00 with an ambush pinged red. Without waiting:
+    `-taxconvoy` (debug build) sends one at once. A Lordaeron that becomes the Scarlet Crusade keeps receiving it.
+    NOTE: with all three southern kingdoms as bots the alliance breaks at about 1:05 -- then there is no tax at all
+    (see "Next round").
+  - Recall: during the truce no bot of the other side sends help (Dalaran's troops no longer go to Ironforge).
+  - Scarlet Crusade: Tyr's Hand, Capital Palace and Stratholme Castle lost -> its Hourglass offers "Fallback:
+    Gilneas" (a bot takes it).
+  - Twilight's Hammer: Grim Batol never taken, the Great Hall lost, Cho'gall dead or never trained -> "Fallback:
+    Dragonmaw" (also when Cho'gall was never trained).
+- [you] **0.80.5 -- food cap and difficulty (C4)**:
+  - Scoreboard: a food column (farm icon) -- 50 + 5 per CP held, at most the faction's maximum (200; 250 Legion /
+    Scourge / Fel Horde / Illidari / Sunfury; 60 Centaur / Harpies). The food counter in the top bar stops there
+    however many farms you build; a CP's tooltip names the rule.
+  - Heroes cost no food (training and revive, all factions, also the fork's).
+  - The vote at 0:49: "Bot difficulty (hardest first)": Warlord, Commander, Veteran (default), Soldier, Recruit; after
+    it one line lists what the bots get. Dump header: `difficulty=<name>`. Warlord should feel like the old Recruit.
+  - Afterwards (C4): is the late game still too crowded (units on the map in the heartbeat)? Compare Warlord with
+    Veteran and Recruit.
 - [you] **0.80.4 -- the Great Alliance (C1)**, one game as a southern kingdom (Stormwind is best: it sends the tax):
   - At the start the scoreboard shows "Great Alliance" with Lordaeron, Dalaran, Quel'thalas, Stormwind, Ironforge,
     Kul Tiras (no North / South Alliance rows); they share vision; the announcement comes at about 1:04.
@@ -78,6 +98,23 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 
 ## Next round
 
+- [you] **Great Alliance: bots vote at once** (*decided* in C1) -- so in a game without a human southern kingdom the
+  alliance breaks at about 1:05, the truce runs to 20:00, and there is never a tax or a convoy (the 0.80.4 playtest:
+  "no convoy, no bandits"). Keep it, or let bots vote later (e.g. at 20:00, when the span opens, or when a human
+  northern kingdom is in it)? *Open*.
+- [you] **0.80.5 difficulty levels, defaults to confirm** (`Ai/AiDifficulty.cs`, one row per level, hardest first):
+
+  | Level | Gold / production turn (~ per min) | Free combat upgrades | Free researches (start + 1 per N min + 1 per N CPs) | Heroes / revives |
+  |---|---|---|---|---|
+  | Warlord (= the old Recruit) | -13 (-50) | +1 every 10 min | 2 + 1/2 min + 1/CP | free / free |
+  | Commander | -13 (-50) | every 15 min | 1 + 1/4 min + 1 per 2 CPs | free / paid |
+  | Veteran (default) | -19 (-75) | every 20 min | 1 + 1/5 min + 1 per 3 CPs | free / paid |
+  | Soldier | -25 (-100) | every 30 min | 1/10 min | paid / paid |
+  | Recruit | -25 (-100) | none | none (no misc researches either) | paid / paid |
+
+  The food cap: 50 + 5 per CP (*default* from C4), the faction's food maximum still on top; the CPs keep their +3
+  food; the bot's own unit budget (30 + 5 per CP army food, `-cap`) stays below it.
+
 - [you] **Great Alliance (0.80.4), defaults to confirm** -- built this way, say if one is wrong:
   - The truce-end announcement (lore text was *open*): "The truce is over. Old grievances boil over -- the levy for
     the internment camps, Lordaeron's debts from the Second War, the fate of Alterac ..." (`GreatAlliance.EndTruce`).
@@ -105,10 +142,11 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 
 ### I3 -- Few heroes late in the game; bots stop training with a small army
 - Check with dumps: which heroes are available but not bought, whether the unit budget blocks training, whether the
-  free hero still applies after a hero died for good. Related to the food cap (C4: heroes without food cost).
+  free hero still applies after a hero died for good. 0.80.5: heroes cost no food, the food cap comes from CPs, and
+  on Soldier / Recruit bots pay for heroes -- check again with the new difficulty.
 
 ### I4 -- Difficulty: is the gold penalty per turn the promised amount?
-- Measure a bot's income over 10 minutes per difficulty. Before C4.
+- Measure a bot's income over 10 minutes per difficulty (0.80.5 levels: `Ai/AiDifficulty.cs`).
 
 ### I5 -- Misplaced objects
 - Statue of Thaurissan: the clickable unit is right, the intended model stands next to it.
@@ -193,18 +231,6 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 - **Deadmines content** (*decided*): buildings where the Defias troops spawn; a cheap shop with common items (Claws of
   Attack +3 and similar, nothing special); more bandit types, each with at least two active abilities (one a snare).
   *Default*: four bandit types -- melee, ranged, caster, saboteur. The building list: N12.
-
-### C4 -- Food cap and difficulty (FIRST of the concepts: the measurements depend on it)
-- **Food cap from control points, for everyone** (*decided*): cap = max(50, base + N x held CPs) (*default*: 50 + 5
-  per CP); food buildings are still needed, but only up to that cap. The scoreboard shows each player's CP food cap.
-  Every CP's tooltip explains the formula ("this control point raises your food cap by N").
-- **Heroes** (*default*, maintainer's suggestion): heroes cost no food -- simpler than exempting them from the cap.
-- **Difficulty**:
-  - Today's easiest level becomes the hardest; new easier levels below it (*decided*).
-  - The vote shows short names ("Veteran"); after the vote, a longer announcement explains what bots get (free
-    techs, free heroes, free revives) (*decided*).
-  - The difficulty decides when bots get the free damage / armor upgrades and the free ability researches (*decided*).
-- Afterwards: check the late game again (too many units?).
 
 ### C5 -- Book of Medivh: new spells for every faction
 - The mechanism is fixed (B4, 0.80.4): the book's spells go into its spell book `A0BT` (spell list, minimum /
@@ -345,6 +371,12 @@ Pitch -- correct what does not fit:
 - *Decided*: the quest reward becomes a real 20,000 gold, plus something awesome that does not win the game.
   Ideas: a unique hero (a Trade Prince), a goblin zeppelin fleet, a one-time "Kezan Bank" that pays interest, a
   mercenary army bought at once. Open: which.
+
+### N17 -- The Scourge breaks with the Legion too soon
+- The maintainer (0.80.4 playtest): the Scourge / Legion break "feels weird and too soon". Today the bot does it the
+  moment the Legion is summoned (`Ai/AiLegion.cs`, `OnLegionSummonedSteps`: the Scourge gets its own team, "Scourge
+  Pact", and turns on its masters) -- for every Legion summon a bot handles. Needs a better condition; no concept
+  yet (*open*: what should trigger it -- the Lich King's Ascension, Archimonde's death, a quest?).
 
 ### N16 -- Garithos' path: Arthas as a storyteller, a reward and a new hero
 - Arthas on Garithos' path is not playable: a unit that cannot move, playing a fight animation against Murdock (name

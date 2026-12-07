@@ -44,6 +44,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Warrior Hero, exceptional at absorbing damage and melee combat. Can learn Shockwave, War Stomp, Endurance Aura and Reincarnation. "
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

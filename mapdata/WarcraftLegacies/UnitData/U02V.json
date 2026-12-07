@@ -178,6 +178,10 @@
       "Id": "ussi",
       "Type": 3,
       "Value": "ReplaceableTextures/CommandButtons/BTNBloodElfSorceress.blp"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

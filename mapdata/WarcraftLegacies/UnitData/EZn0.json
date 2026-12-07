@@ -189,6 +189,10 @@
       "Id": "upor",
       "Type": 3,
       "Value": ".mdl"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ]
 }

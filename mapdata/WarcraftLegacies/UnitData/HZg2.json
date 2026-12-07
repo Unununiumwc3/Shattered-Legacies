@@ -148,6 +148,10 @@
       "Id": "uico",
       "Value": "ReplaceableTextures\\CommandButtons\\BTNArthas.blp",
       "Type": 3
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
     }
   ],
   "NewId": "HZg2"
