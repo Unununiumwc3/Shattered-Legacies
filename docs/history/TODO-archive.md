@@ -3,7 +3,8 @@
 The two TODO files as they stood before the docs restructure of 0.80.2, minus what moved: the freeze, the 0.80.0
 playtest items, the Ethereal design and the win rule went to `docs/TODO.md`, the brainstorm to `docs/DESIGN.md`.
 Many items here are done or stale, some are still open. Review them (`docs/TODO.md`, "Next round"), move the open ones
-to `docs/TODO.md`, then delete this file. Paths in it are the old ones (`../Ai/`, `Timelines/...`).
+to `docs/TODO.md`, then delete this file. 0.80.3 removed the items decided on 2026-12-06 (now in `docs/TODO.md` or
+dropped). Paths in it are the old ones (`../Ai/`, `Timelines/...`).
 
 # Bot (was `src/WarcraftLegacies.Source/Ai/TODO.md`)
 
@@ -207,7 +208,6 @@ observations from those games are void. Movement observations stay valid.
 
 - [ai] Step 2b, extend or re-order: when the target changes during a chain, continue from the chain's end if that
   costs <= ~1.2 x the direct route, else a new chain.
-- [you/ai] Hop cost of portals / ferries (300 + sail time today) -- decide with ROUTES data.
 - [ai] Defence leftovers: longer hold, defence only for CPs worth more than the current target, or "defend" = the rest
   at staging; `CloseThreat` ping-pong (Open problems 2).
 - [ai] Old Gods rift: 0.46.2 only one Old Gods faction used it; Fel Horde / Illidan barely -- check why (route cost,
@@ -227,8 +227,6 @@ observations from those games are void. Movement observations stay valid.
 - [ai] **Pass nodes**: generate nodes at narrow passages (mountain passes) and on long edges.
 - [you] **Gnomeregan / Ironforge / Blackrock Depths** sit inside "no walk, no fly" rings (black on the map image) with
   one gap: dwarves walked into Gnomeregan repeatedly (0.43.1). Check in game whether the gap is real.
-- [you] The 7 detours in `ROUTES.md` ("detour Nx"): blocked in game or a real way around? (Probably part of the
-  maintainer's edge list.)
 - Phase 3: **graph independent of CPs** (nodes from terrain only, CPs as targets inside node areas) and remove the
   workaround CPs W1-W4 (`WORKAROUNDS.md`), replacing them with non-CP nodes at the same spots.
 
@@ -283,8 +281,6 @@ This code base is not the PR.
 - [ai] Orcs never take the Warsong path (0.39.9): check the orc choice in `AiChoices`.
 - [ai] Legion summoned while the plague support had moved its army to Alterac (0.38); Argus not taken in 520 min;
   Eye of Sargeras never picked up. Re-check after the movement work.
-- [you] The rift's east end for HUMANS (bots use pseudo-portals from 0.46): does it work after the 0.45.0 move?
-- [you] Free heroes for a human? (0.38: the human Lordaeron got heroes for free.)
 
 ### Production follow-ups
 
@@ -315,7 +311,6 @@ This code base is not the PR.
   heroes, free tech, gold -- and how quickly / how much is given. Better descriptions in the vote, and a text
   announcement after the vote that tells the humans what the bots get (e.g. free heroes).
 
-- [you] **Strength scale**: re-decide with bots that have income (0.44.2+) and the unit budget (0.46).
 - [you/ai] Bonus gold in bursts / gold depot: the unit budget (0.46) already makes bots save gold while capped and
   rebuild fast after losses (waves) -- decide after seeing it.
 - [you] Where bots produce (starting region vs near the front).
@@ -335,8 +330,6 @@ This code base is not the PR.
 - [you] Ferries: boat invulnerable or not; warning ping; do humans keep the AI ship waygates (`CONCEPTS.md` 7).
 - [ai] Guardian summons (decided, not built): a channelling quest hero that gets attacked pulls the 24 nearest army
   units (once per minute); HQ last stand the same (once per 5 min, HQ invulnerable during the teleport).
-- [you] Kul Tiras Highbank last stand?
-- [you] Argus with mixed owners: the pre-summon portal stays open for everyone without a summon. Keep it?
 
 ### Smaller work
 
@@ -471,7 +464,6 @@ This code base is not the PR.
   caster's name. Chinese client: books, commands, quest rewards translated.
 - **Decide**: Earthmother's Cradle as the Tauren's reward for beating the Old Gods (discussed 2026-11-25: needs WL 5's
   Tauren buildings and the Un'Goro camp placed into this map's terrain).
-- [ai] Gates, next: a player's closed gate on a bot's route (ask an ally? attack an enemy's?).
 - [ai] Quest runner, next: objectives "hostiles in an area dead" as army targets, so quests like Illidan's Broken
   Isles get cleared too; bots using closable gates (discussed 2026-11-25).
 - [ai] Bots and Dalaran: they neither build Way Gates nor use the Dalaran Shield on purpose (the engine may cast it
@@ -484,7 +476,6 @@ are history: the Horde falls to the Zandalari, the Fel Horde to the Dragonmaw, S
 Left from them:
 - [you] The Tauren Earthmother's Cradle reward and Skywall's overlapping Shimmering Flats / joint Firelands invasion
   quests -- parked for design review (see "Decide" above).
-- [you] The Orcish Horde's upstream Kezan reward vs the Kezan Enterprise (does it still clash?).
 - Dark Trolls / Hakkar (the Zandalari's endgame), Sunfury balance, Ironforge artifact rewards -- separate follow-ups.
 
 ### Order of the work
@@ -573,8 +564,6 @@ Small issues (maintainer, 0.57 playtest), in the order I would take them:
   split did not move all units.
 - [ai] Hourglass of Fate: they show the CP defenders (0.57.1 playtest); the maintainer wants the CP tower upgrades'
   models (e.g. `n02R`'s) -- find the per-faction tower upgrade unit types, map faction -> model.
-- [ai] The Undercity's buildings: invulnerable for good, or normal once the Forsaken own them?
-- [ai] "Arthas must also exist, so the Forsaken can even die" -- unclear yet (betrayal or Free Will condition).
 - [ai] Campaign sounds by game path (no files in the repository): needs the Reforged paths.
 - [ai] The Haunted Harbor: check that the Transport Ship (main `ubot`), Corsair and Dreadnought need Navigation
   and that the Graveyard offers it (0.57.1).
@@ -602,8 +591,6 @@ Small issues (maintainer, 0.57 playtest), in the order I would take them:
   Laboratory / Forbidden Archive / Haunted Harbor; Free Will needs level 10 + "The Culling" + the Scourge below 10
   CPs; Tier 4 only after it; Navigation and Flight at the Graveyard; the Capital Palace's quest marker; the Undercity
   square (visible from the start), its gate opens with "The Throne of Lordaeron"; each faction's Hourglass model.
-- [you] Your note "Arthas must also exist, so the Forsaken can even die": which condition did you mean -- for the
-  betrayal (Sylvanas slain by the Scourge while Arthas leads it?) or for Free Will? Not built yet.
 - [ai] **More instances** (the building block exists: `Core/Effects/Instance`): the dwarves inside a mountain,
   tunnels between squares. The Undercity's buildings stay invulnerable for now -- decide after the playtest.
 - [ai] **Campaign sounds without files**: WC3's own sounds can be played by their game path (`CreateSound` with
@@ -667,9 +654,6 @@ Small issues (maintainer, 0.57 playtest), in the order I would take them:
   My default: (b) -- it ties the three mechanics (trade, camps, goal) together and needs no new unit.
 - [you] **Master of the Slave Trade** reward: today the title on Gallywix and the Intercontinental Artillery. Ideas:
   the camps' stock refills twice as fast, or the Enterprise gets a share of every refugee's upkeep.
-- [you] **The end goal reached** -- what does it do? Today: announced to everyone, the scoreboard says "reached". Win
-  for the Enterprise, a big reward, or a point in the fork's win rule (below)? Also: "hold 20,000 at once" (my
-  default) or "earned 20,000 in total"?
 - [you] Balance: refugee prices (the source unit's), limit 12 each, stock 3 / 2 min, which unit per faction and
   which town (`tools/shattered-legacies/content/kezan_objects.py`, tables `CAMPS` / `REFUGEES`); trade pay
   (`KezanEnterpriseConfig.ZeppelinGoldPer1000` / `TraderGoldPer1000`, a full fleet ~+400 gold per minute) and costs
@@ -828,9 +812,6 @@ From the 0.60 playtest (maintainer):
   building of the planned Twilight sub path (Black Empire, "6. Faction by faction").
 - [ai] **Detect invisible** is possible with the Forsaken's towers: needs a rework -- a research for it, and / or the
   same for other factions.
-- [ai] (polish) **Kezan's trade ships** sometimes sail through islands -- why do they ignore land at times? (an order
-  to a point on land? the "counts as arrived" fallback after 240 s? their pathing type?)
-- [you] An item was cut off in the 0.60 playtest notes ("Need mechanic that ...") -- what was it?
 
 - [ai] **Fallback messages are wrong**: when Kul Tiras loses its HQ, the game says the HQ was regained, although it
   was destroyed for good (v0.39.9 playtest; check in the 0.58 playtest -- `TimelineSystem.OnTriggerChanged`).
@@ -846,5 +827,3 @@ From the 0.60 playtest (maintainer):
   leavers (0.39.2).
 - [ai] Lobby slot names in `Info.json` are still WL's old 24p layout -> the Shattered Legacies layout
   (`SCENARIO_CONCEPTS.md` section 3).
-- [you] Remove the preplaced units of the unused slots P15, P18 at start? (WL only defeats empty slots that have a
-  faction.)

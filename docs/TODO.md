@@ -2,8 +2,16 @@
 
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
-test: `docs/TESTING.md`. The lists before 0.80.2 (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- not reviewed yet, see the first item.
+test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round".
+
+**Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
+(direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
+*tools and measurement*. Marks: *decided* = the maintainer said so; *default* = proposed, accepted unless changed;
+*open* = still to decide. "Notes" describe the code as of 0.80.2. Items keep their IDs (B1, I3, C4 ...).
+
+**Order**: "Check now" -> B1-B4 -> I1-I16 (one game with `-autodump`) -> C4 first of the concepts (the measurements
+depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 
 ## Check now (0.80.1)
 
@@ -38,22 +46,337 @@ test: `docs/TESTING.md`. The lists before 0.80.2 (playtest lists 0.46 - 0.72, ph
 
 ## Next round
 
-- [you] Review `docs/history/TODO-archive.md` (bot and map lists up to 0.80.1): move what is still open back here,
-  drop the rest.
+- [you] Review the rest of `docs/history/TODO-archive.md` (the items decided on 2026-12-06 are gone from it): move what
+  is still open here, drop the rest.
 - [ai] Bring `docs/FEATURES.md` "Timelines" and "Void dungeons" up to the code (their state is 0.87 - 0.89 in parts).
 
-## Map: open design
+## Bugs, cause found
 
-- `[you]` **Ethereal path quests (§4.3)**: Choose the two competing quest objectives for the Ethereals (Fel Horde's fallback).
-  - **Confirmed sequence**: The faction arrives as the **Ethereals** and receives two competing quests. Completing one immediately fails the other and unlocks the matching elite research. Researching that elite choice grants the faction its final name (**Consortium** or **Protectorate**) and its path rewards; until the research finishes, the faction keeps the **Ethereals** name. Bots must be able to pursue either quest and research the unlocked path, and simultaneous completions must resolve as a single choice.
-  - **Open question (objectives to choose)**: Candidate ideas include a deliberate trade contract to Halaa and Shattrath for the Consortium and a prisoner rescue for the Protectorate, or centering both quests on a single captive (ransom delivery vs breakout). Gameplay implementation is deferred until the objectives are settled.
+### B1 -- The tax convoy is invisible
+- The convoy unit (`nZg0`, "Imperial Tax Convoy") uses the model `units\creeps\PackHorse\PackHorse.mdl`. WC3's Pack
+  Horse is `units\critters\PackHorse\PackHorse` (stock unit `hrdh`), so the convoy has no model.
+- Fix: the stock path. The convoy's rework (three horses, owner, bandits) is C1.
 
-## Map: win rule and game length
+### B2 -- Bots get quest researches for free (Fel Horde: "Felsteel Refining")
+- The bots' free researches (`Ai/AiUpgrades.cs`, a list per faction) are granted without checking the research's
+  requirements. The Fel Horde's list contains **Felsteel Refining** (needs the Great Forge destroyed), **The Dark
+  Portal** and **Activate the Blackrock Clan** -- the Dark Portal research can open the portal early.
+- Fix (*default*): never grant a research that a quest unlocks; grant the others only when their requirements are
+  met. A script checks every faction's list against the research requirements in the map data.
 
-- `[you]` Goal: a game ends with ONE winner after **100-140 min**, and the winner has to capture everything. WL's rule
-  today: a TEAM wins at 90 CPs (`ControlPointVictory.CpsVictory`). Needs the fork's own rule (an `[SL]` change).
-- Caution: "everything" must mean every CAPTURABLE CP -- some CPs are invulnerable / quest-locked and can never fall.
-  The last few CPs (islands) make long tails; a share (e.g. 95 %) or "all capitals + N %" ends cleaner. Bots must be
-  able to reach them all (ferries).
-- Measurement: the dump pins when a team first reaches 80 / 90 CPs; the actual winner / victory is not recorded yet
-  (bot debug item "winner record", `docs/history/TODO-archive.md`, bot part "Smaller work").
+### B3 -- Emergency recall: wrong destinations
+- Today (`Ai/AiRecall.cs`): the faction's registered headquarters types, else its **essential** capitals only, else
+  its biggest town hall. Stratholme is not essential, so it is skipped; a buildable castle type in a headquarters list
+  (Stormwind) or the "biggest town hall" fallback sends bots to ordinary castles.
+- Fix (*decided*): destinations are unique, named buildings only -- every WL capital the bot owns (Stratholme,
+  Feathermoon ...) and preplaced headquarters. Never a buildable type. *Default*: no such building = no recall.
+
+### B4 -- Book of Medivh: the third ability can never be cast
+- The item (`I006`) carries three abilities: `A0BT` (a spell book), `A0W0` (a bonus) and `AGAB` ("Guardian's
+  Abjuration", based on Big Bad Voodoo). WC3 lets an item use only ONE active ability -- the spell book takes it, so
+  Guardian's Abjuration is never castable.
+- Fix (*default*): put the spells inside the spell book. Which spells: C5 (*decided*: the new spells are for every
+  faction).
+
+## Bugs, to investigate
+
+### I1 -- Units walk through closed gates
+- Example (*decided*): Stormwind's gate. Find out whether the gate is open while it looks closed (state / model) or
+  closed with broken pathing. Check whose units walk through (bot, human, allied).
+
+### I2 -- `-edges` shows no colors
+- The colors (white = walkable, grey = blocked by rocks, purple = portal) are missing. Fix before judging the graph
+  (N2): an edge is drawn as a straight line but may be walked along a curve.
+
+### I3 -- Few heroes late in the game; bots stop training with a small army
+- Check with dumps: which heroes are available but not bought, whether the unit budget blocks training, whether the
+  free hero still applies after a hero died for good. Related to the food cap (C4: heroes without food cost).
+
+### I4 -- Difficulty: is the gold penalty per turn the promised amount?
+- Measure a bot's income over 10 minutes per difficulty. Before C4.
+
+### I5 -- Misplaced objects
+- Statue of Thaurissan: the clickable unit is right, the intended model stands next to it.
+- Gateway in the Twilight Highlands: not centered under its arch.
+- Deepholm sacrifice: the channel ability sits in the wrong button slot; the workers stand still instead of
+  channeling (animation).
+- The Maw near Grim Batol: the huge Maw model should be the unit; the current unit goes away (its quest / lore part:
+  N8).
+
+### I6 -- The Ebon Blade does nothing when a bot controls it
+- A hero-only faction (four heroes, Acherus): find out what the bot lacks -- no production, so it needs targets for
+  heroes alone and the Acherus flight.
+
+### I7 -- Defias: Pillage works, but nobody knows why
+- Find out how the pillage quest counts today. Then C3 (every Defias unit gets the fork's own plunder ability).
+
+### I8 -- Brutus Ironfist: do his abilities work and level up?
+- Check every ability of the arena champion, at every level he reaches. (New ability: C3.)
+
+### I9 -- Bot building order: some factions never build their barracks
+- The builder already uses WL's building categories (`UnitCategory`: Barracks, Magic, Specialist, TownHall ...), not
+  per-faction lists. The 24p imports write categories too (the Zandalari's list has them). A script checks that every
+  fork faction's buildings have a category; a dump shows why a faction skips its barracks. The new order is C7.
+
+### I10 -- The tax ambush: bandits cannot be seen
+- The ambush (a Defias hero + bandits, Neutral Hostile at one of three fixed sites) spawns without vision or ping.
+  Part of C1.
+
+### I11 -- The Fel Horde never trains Kazzak
+- Kazzak (`n05T`, "Kazzak the Supreme", a demi-hero: a unit with limit 1, not a hero) is trained at the Fel Horde's
+  altar (`o02V`); the bot's data knows it (`AiData.Trains`). Likely cause: the bot trains heroes at altars
+  (`AiAltars`) and units only at producer buildings (barracks, magic, specialist ...), so a unit sold at an altar
+  falls between both. Check, then let the altar's units count as production. Same check for other demi-heroes.
+
+### I12 -- Outland elves (Sunfury) and their troops
+- Your note: "Outland elves are building troops and I k ow why" -- I read it as "are NOT building troops and I don't
+  know why". Correct me if it was the other way round. Check with a dump: production buildings, budget, categories (I9).
+
+### I13 -- Dalaran's fallback (Jaina) does not come
+- The fallback cannot be picked when Dalaran has fallen: its research was built as an emergency teleport, not for a
+  fallen Dalaran. In games, Dalaran dies and no fallback starts. Find out why; the new design is C11.
+
+### I14 -- Garithos' path: more than one Garithos
+- Several Garithos can exist; the first one seems to vanish when killed and cannot be revived. Find out how he is
+  created on this path (quest reward, legend registration) and why a second one appears.
+
+### I15 -- The three newest artifacts are slightly bugged
+- Which three, and what is wrong with each: to note in the next game (name, owner, what happens).
+
+### I16 -- Majordomo's model is completely white
+- A missing or wrong texture path (or a model that needs a texture from an import that is gone). Check his unit data
+  against the content index.
+
+## Concepts, mostly complete
+
+### C1 -- Thandol Bridge and the Great Alliance
+- **Great Alliance from the start** (*decided*), not only on Arthas's path. North (*decided*): Lordaeron, Dalaran,
+  Quel'thalas -- as today. South: Stormwind, Ironforge, Kul Tiras.
+- **Breaking away** (*decided*): every South faction gets a research at its Hourglass, "Leave the Great Alliance". The
+  break happens only when all three have researched it. Bots research it at once; one human South player can keep the
+  alliance together.
+- **Timing** (*decided*): the Thandol Bridge opens no earlier than 20:00 game time.
+  - Break before 30:00: the truce lasts 15 min, but at least until 20:00.
+  - Break at 30:00 or later: the truce lasts 10 min.
+- **During the truce** (*decided*): the Great Alliance leaves the scoreboard; the Northern Alliance and the Southern
+  Alliance appear instead. They stay allied but lose shared vision (vision stays within North and within South). The
+  Thandol Bridge is closed by stones that cannot be attacked. A timer bar at the top named **"Truce"**, like the
+  Legion's summon.
+- **After the truce** (*decided*): war between North and South; the stones go; a lore announcement (text: *open*).
+- **Tax** (while the Great Alliance lasts):
+  - Three Pack Horses (stock model, see B1) instead of one mule; the delivery fails only if all three die. *Default*:
+    each surviving horse delivers its third of the gold.
+  - Owner: today the convoy is created for **Lordaeron**, not neutral -- so Stormwind (the sender) can end up attacking
+    it. *Default*: the sender owns it (Stormwind), allied to the receiver.
+  - Bandits: a ping and an announcement when an ambush spawns; the bandits must be visible (I10).
+  - The tax stops when Stormwind falls (Defias). South factions still on their start faction (Ironforge, Kul Tiras
+    without their fallback) stay in the Great Alliance **without tax**, with an announcement that the northern
+    kingdoms cut them some slack.
+
+### C2 -- The Forsaken split always happens
+- A human Quel'thalas player gets **3 minutes** to choose the betrayal, with a timer bar at the top (*decided*).
+- He chooses it: the split works as today. He does not: the split happens anyway -- a bot plays the Forsaken on a free
+  slot, Quel'thalas stays Quel'thalas and can later take the Sunfury (Outland elves) path. A bot Quel'thalas always
+  chooses it.
+- *Default*: the Forsaken get what they get today (Sylvanas); Quel'thalas loses nothing beyond what the split takes
+  today. Where they start and their HQ: N14.
+- **Condition** (*decided*): on Arthas's path the Forsaken spawn only once Arthas has joined the Scourge and left
+  Lordaeron. On Garithos' path no Arthas condition -- stays as it is.
+
+### C3 -- Defias and the Deadmines
+- **Arena layout** (*decided*): the fences stand upright with a small gap as the entrance; Brutus moves further left,
+  close to the hill; the fences move to the right and the zone grows on the right side, so ranged attacks from outside
+  are harder. The zone ends at the fences and is the push-out radius.
+- **One against one** (*decided*): only one unit fights Brutus. *Default*: a push-out (a check every 0.25 s pushes every
+  other unit out of the zone; damage from outside the zone does not reach him) -- cheap. The alternative, a gate that
+  closes while a unit is inside, risks what `docs/LESSONS.md` warns about (switching pathing under units standing in
+  a gate); only if it closes when nobody stands in the gateway.
+- **Brutus** (*decided*): one more active ability (a frenzy); I8 checks the existing ones.
+- **Plunder** (*decided*): every Defias unit gets the fork's own plunder ability with an icon and its own name (not
+  "Pillage": it also counts damage against units, vanilla Pillage only against buildings). I7 first.
+- **Deadmines content** (*decided*): buildings where the Defias troops spawn; a cheap shop with common items (Claws of
+  Attack +3 and similar, nothing special); more bandit types, each with at least two active abilities (one a snare).
+  *Default*: four bandit types -- melee, ranged, caster, saboteur. The building list: N12.
+
+### C4 -- Food cap and difficulty (FIRST of the concepts: the measurements depend on it)
+- **Food cap from control points, for everyone** (*decided*): cap = max(50, base + N x held CPs) (*default*: 50 + 5
+  per CP); food buildings are still needed, but only up to that cap. The scoreboard shows each player's CP food cap.
+  Every CP's tooltip explains the formula ("this control point raises your food cap by N").
+- **Heroes** (*default*, maintainer's suggestion): heroes cost no food -- simpler than exempting them from the cap.
+- **Difficulty**:
+  - Today's easiest level becomes the hardest; new easier levels below it (*decided*).
+  - The vote shows short names ("Veteran"); after the vote, a longer announcement explains what bots get (free
+    techs, free heroes, free revives) (*decided*).
+  - The difficulty decides when bots get the free damage / armor upgrades and the free ability researches (*decided*).
+- Afterwards: check the late game again (too many units?).
+
+### C5 -- Book of Medivh: new spells for every faction
+- Fix the mechanism first (B4). *Decided*: the new spells are available to every faction (the old plan -- Legion /
+  Scourge spells plus one for the rest -- is replaced). *Default*: the Legion / Scourge spells stay in the book too.
+- Spell ideas with a lore reason (*open*, pick two or three):
+  - **Guardian's Banishment** -- banish demons and undead in an area for a few seconds (Medivh, the last Guardian).
+  - **Scrying of Karazhan** -- reveal a chosen spot of the map for 15 s (Medivh's tower watched all of Azeroth).
+  - **Path of the Magus** -- teleport the bearer and nearby units to Karazhan (long cooldown).
+  - **Echo of the Last Guardian** -- summon a short-lived image of Medivh that casts arcane spells.
+
+### C6 -- Flying units: hover instead of fly
+- *Decided*: they keep counting as **air** for anti-air units.
+- *Default*: movement type "hover" (ground pathing: they follow edges and cannot cut over hills), their flying height
+  kept (they still look like flyers), and **"Targeted as: air"** in their unit data (`utar`) so anti-air can attack
+  them and ground melee cannot. Test with one unit type first: does WC3 combine hover movement with air targeting as
+  expected? If not: another approach (open).
+- No terrain changes across the map (*decided*).
+
+### C7 -- Bot building order
+- *Decided*: every unit-producing building twice (barracks first, casters and specialists once available), every other
+  building once, never a shipyard; then expand with town halls. Built on WL's building categories (I9).
+
+### C8 -- Argus
+- *Decided*: Sargeras' portal becomes usable for human players. It appears when the Eye of Sargeras is taken, at that
+  spot (not in front of the tomb), with a visible portal model like the Dragonmaw portal.
+- *Decided*: the Legion's fallback works without a summon: the CP inside Argus (today invulnerable) can be attacked and
+  counts for the fallback when the Legion was never summoned.
+- The ferry to the Tomb islands: N11.
+
+### C9 -- Twilight's Hammer starts in Deepholm
+- *Decided*: the Twilight's Hammer starts at Deathwing in Deepholm -- that forces the sacrifice. The sacrifice must not
+  work on heroes. The Twilight Citadel becomes a quest reward with a unique ability (which: N10).
+- *Decided*: Deepholm's exit is open from the start, so the Twilight's Hammer cannot hide until Deathwing arrives.
+  Deepholm becomes a labyrinth with more CPs and many creeps. A bot that reaches Deathwing summons him within 15
+  minutes at most; bots train troops in Deepholm.
+- A quest inside Deepholm (lore: N10). The sacrifice visuals: I5.
+
+### C10 -- Winner announcement
+- *Decided*: WL's 90-CP victory is removed. A **team with more than 10 members** wins (conquered factions join their
+  conqueror, so a winning team grows). The win is soft: announced once, the game goes on. A permanent box near the
+  scoreboard (like the Legion summon's) shows the winning team's name.
+- *Default*: the first team that reaches 11 members wins (24 slots: two teams of 11 are possible -- the first counts).
+  The dump records the winner and the time. This replaces the old "win rule and game length" item.
+
+### C11 -- Dalaran: limits and a soft fallback
+- *Decided*: Crystal Golems limited to 6.
+- *Decided*: the Jaina fallback is a soft fallback -- the faction mostly stays the same -- and it must work when Dalaran
+  has fallen (I13). It needs a price: *open* -- lower unit limits, or units removed from the roster. *Default*: the
+  strongest units (golems, the elite choice) lose half their limit, and the roster loses one unit type.
+
+## Concepts, need more thought
+
+### N1 -- Ships
+- A sea route from the western to the eastern big continent; why bots rarely use the routes to islands. Likely the
+  ferry cost in the route planner (300 + sailing time), not where the piers stand -- measure first (T2), then decide.
+  Whether ship nodes should line up with land nodes: answer after the measurement.
+
+### N2 -- Route graph quality
+- No edge over ground that cannot be walked: more nodes where a straight line crosses cliffs or water (after I2).
+- Missing or wrong nodes: west Tirisfal (a Scourge base spawns there later), Teldrassil, Dun Morogh <-> Loch Modan,
+  Deepholm and the other dungeons.
+
+### N3 -- Portals only bots can use
+- List them (WL's waygates are fair; the Old Gods' rift, Argus?). *Default*: what bots can use, players get too, or it
+  goes.
+
+### N4 -- Nerubian dungeon for the Scourge
+- An area from the map "Azeroth Reinvented 2.0": more CPs and creeps for the Scourge; moves C'Thun's place.
+- Open: permission and credit from that map's authors (it is someone else's work); the source file; our import tools
+  only read the 24p map (`copy_area.py`), so another map needs its own import.
+
+### N5 -- Forsaken corpse looters (mostly decided; the asset and the name are open)
+- *Decided*: a special Forsaken worker that turns corpses into gold: at most **3** units, **35 gold** each, available
+  only through a quest; its ability has a **5-s cooldown**; all looters together make at most **150 gold per minute**,
+  however many corpses there are.
+- Name (the German "Leichenfledderer" = corpse looter / grave robber). Lore name ideas: **Forsaken Undertaker** (the
+  Forsaken have undertakers in Lordaeron's lore), **Gravepicker**, **Bone Collector**. *Default*: Forsaken Undertaker.
+- Asset: *open* -- a hooded figure with a shovel or sack; candidates from stock WC3 or the 24p map via the content
+  index (`Content/`).
+- Open: which quest unlocks them; *default* gold per corpse: 10 (the cap decides the rest).
+
+### N6 -- Mercenary hero tavern
+- Late game, hard: a shared quest every faction can complete -- also after another faction did. Open: where (lore),
+  which heroes, the quest.
+
+### N7 -- Onslaught Harbor
+- A new area on Northrend's coast with shallow water to Northrend, its own CP; the Scarlet Crusade's church quest on
+  Northrend moves there. Open: the exact place, the CP's owner at the start.
+
+### N8 -- The Maw near Grim Batol
+- After I5 (the huge model as the unit): a quest and lore that use it. Open.
+
+### N9 -- The Ebon Blade under a bot
+- After I6: what a hero-only faction should do as a bot (targets, Acherus flight, quests).
+
+### N10 -- Twilight's Hammer: Deepholm quest and the Citadel's ability
+- Lore for a quest inside Deepholm; a unique ability that makes the Twilight Citadel feel like a reward.
+
+### N11 -- The Tomb islands: a ferry for bots from the eastern continent
+- Probably only with requirements. Open: which (the Eye of Sargeras taken? a quest?).
+
+### N12 -- Deadmines buildings
+- Which buildings, which unit spawns at which one, spawn rate and food.
+
+### N13 -- Ethereals (Fel Horde's fallback): base, economy, roster, two paths
+Pitch -- correct what does not fit:
+- **Base** (*decided*): an HQ that cannot be destroyed, with a connected HQ CP that can be conquered (so the
+  Ethereals change teams like the other conquered fallbacks). *Default*: at Aeris Landing near Oshu'gun, as today's
+  seat.
+- **Economy** (*decided*: crystals from Oshu'gun, delivered to the cities): workers harvest crystals at Oshu'gun -- a
+  gold mine with a crystal model (the gold mine mechanic, reused), returned at the Ethereals' HQ. *Default*: the
+  existing crystal caravans carry a share on to Shattrath and Halaa for a bonus (trade), so the cities matter and the
+  caravans can be raided.
+- **Roster** (*decided*: units that LOOK ethereal -- translucent tint -- without WC3's "ethereal" game effect). Unit
+  ideas, each with a model from stock WC3 / the 24p map tinted translucent-violet:
+  - *Nexus Stalker* -- fast melee assassin (base: a Blood Elf Swordsman / Spell Breaker model);
+  - *Arcane Warder* -- caster with a mana shield on allies;
+  - *Mana Wraith* -- ranged spirit, drains mana (Banshee / Wraith model);
+  - *Consortium Smuggler* -- light unit that steals gold on hit;
+  - *Warp Engine* -- siege (a tinted Arcane Vault / mechanical model).
+- **Two paths: Consortium or Protectorate** (*decided*: the main difference is the hero choice). Ideas:
+  - *Consortium* (traders): hero **Nexus-Prince Haramad**; quest: deliver N crystal caravans to Shattrath and Halaa
+    (the trade contract from the old open item).
+  - *Protectorate* (fighters against Nexus-King Salhadaar): hero **Commander Ameer**; quest: destroy Salhadaar's
+    Manaforge / defeat his champion in Netherstorm.
+  - Completing one quest fails the other (as planned); each unlocks its elite research.
+
+### N14 -- Forsaken without the Undercity
+- *Decided*: while the Forsaken do not own the Undercity, they have an HQ that cannot be destroyed, so that when the
+  Scourge / Icecrown falls they join the conqueror like the Scourge does and can rebuild.
+- *Decided*: when the Undercity is taken, it becomes their HQ, the previous HQ becomes attackable, and the Undercity
+  gets a CP that acts as the conquerable HQ CP (team change). Only the Undercity building stays indestructible.
+- Open: where they start. A base near Icecrown is hard to justify by lore. Ideas with a lore anchor: **Vengeance
+  Landing** (Howling Fjord) or **Venomspite** (Dragonblight) -- the Forsaken's own Northrend outposts.
+
+### N15 -- Kezan: a real reward
+- *Decided*: the quest reward becomes a real 20,000 gold, plus something awesome that does not win the game.
+  Ideas: a unique hero (a Trade Prince), a goblin zeppelin fleet, a one-time "Kezan Bank" that pays interest, a
+  mercenary army bought at once. Open: which.
+
+### N16 -- Garithos' path: Arthas as a storyteller, a reward and a new hero
+- Arthas on Garithos' path is not playable: a unit that cannot move, playing a fight animation against Murdock (name
+  to confirm) without doing damage -- like Rexxar's start fighting the ogres.
+- When something big happens to Lordaeron, Arthas moves to another spot and tells his part of the story.
+- Arthas gives Garithos a quest reward: an item that summons two murlocs.
+- Garithos' path gets a new hero from a quest in Northrend. Open: which hero, which quest.
+
+## Tools and measurement
+
+### T1 -- Hero skill scan
+- **In game**: a dump section with every hero -- type, level, each skill's level, unspent points, casts per skill.
+  Shows skills nobody learns or uses.
+- **Offline**: a check of the button positions -- learnable hero skills on the bottom row (QWER), bonus abilities
+  above.
+
+### T2 -- Game statistics over time (after C4: only games of the same difficulty are compared)
+- **Goal**: numbers per game that can be compared across versions, to see whether something got better or worse --
+  including the movement system. They replace `Ai/MEASUREMENTS.md` (which stays as history).
+- **In game**: every 60 s a statistics snapshot per faction, written like the dumps (`WLAI_stats_<time>.txt`, a new
+  file every N minutes -- WC3's file writing is limited in size).
+- **Per faction**: food used / CP food cap; units per type; heroes (type, level, skill levels); CPs held (count and
+  names); gold / lumber income and bank; buildings standing per category, buildings finished; researches done;
+  abilities learned and casts per ability; the current target (node / CP) and how it is reached (walk / ferry /
+  portal); kills and losses (units, heroes, buildings); recalls, ferry trips, gates opened, quests completed.
+- **Per game**: version, difficulty, players (human / bot per slot), game length, units on the map, orders per
+  minute, scheduler load.
+- **Python** (`tools/shattered-legacies/ai/game_stats.py`): reads the snapshots -> one CSV per game (time series) and
+  appends one summary row per game to a `measurements.csv` (version, difficulty, date, key numbers), so versions can be
+  compared and charted.
+- Open: the final list of key numbers for the summary row; where `measurements.csv` lives (repository, so every chat
+  sees it?).

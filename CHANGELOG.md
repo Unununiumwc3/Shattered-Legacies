@@ -5,6 +5,17 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.80.3 - TODO round: bugs, concepts, tools (no code change)
+
+- **`docs/TODO.md` rewritten from the discussion of 2026-12-06**: items with IDs in five categories -- bugs with a
+  cause found (B1-B4: the invisible tax convoy, free quest researches for bots, the recall's destinations, the Book of
+  Medivh's third ability), bugs to investigate (I1-I16), concepts mostly complete (C1-C11: Thandol Bridge and the
+  Great Alliance, the Forsaken split, the Deadmines, food cap and difficulty, the Book of Medivh, hovering flyers, the
+  bots' building order, Argus, Twilight's Hammer in Deepholm, the winner announcement, Dalaran), concepts that need
+  more thought (N1-N16) and tools (T1 hero skill scan, T2 game statistics over time).
+- The win rule and the Ethereal quests of the old TODO are replaced by C10 and N13.
+- `docs/history/TODO-archive.md`: the 16 items decided in the discussion are removed.
+
 ## 0.80.2 - Docs restructured (no code change)
 
 - **One context file** for AI agents at the root, `AGENTS.md` (+ `CLAUDE.md` pointing to it): the project, which file
