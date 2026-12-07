@@ -298,7 +298,7 @@ namespace WarcraftLegacies.Source.Ai
             un = steps.Ids.Count;
           }
 
-          // post-0.80.3: a step is granted only when its requirements are met (AiTech.RequirementsMet); a blocked step
+          // 0.80.4: a step is granted only when its requirements are met (AiTech.RequirementsMet); a blocked step
           // does not use up one of the unlocked steps -- it is granted on a later pass, once its requirements are met.
           var granted = 0;
           for (var uk = 0; uk < steps.Ids.Count && granted < un; uk++)

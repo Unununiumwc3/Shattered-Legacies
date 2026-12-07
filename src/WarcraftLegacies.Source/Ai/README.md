@@ -95,7 +95,7 @@ scheduler with 0.25-s slots (`AiScheduler`). Per service, in this order:
 | Passage | Opens | Made by |
 |---|---|---|
 | Dark Portal (Blasted Lands <-> Outland, 3 waygate pairs) | Fel Horde quest "The Dark Portal": turn 10, or earlier by research R02C at Hellfire Citadel, never before turn 8 | WL (preplaced n036, Neutral Hostile, hidden until then) |
-| Thandol Span rocks (Arathi <-> Dun Modr) | turn 30 (WL removes the rocks) | WL |
+| Thandol Span rocks (Arathi <-> Dun Modr) | turn 30 (WL removes the rocks); a map may open it earlier or put rocks back -- edges and gate "thandol" follow the rocks both ways | WL |
 | Other WL rocks (`LTrc`, 9 groups) | quests / events; the edges are closed while the rocks stand | WL |
 | Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) | an Old Gods faction takes Nordrassil, or the Maw is taken from outside the Old Gods (details: `AiGates`); `-ogrift` | bot-only pseudo-portal (hidden markers, 0.48; WL's portal at the Highlands stays) |
 | Emerald Portals (Shrine of Malorne <-> Feralas) | as soon as WL's preplaced pair is visible | bot activates WL's pair |
@@ -184,7 +184,7 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `AiLegion.cs` | AiLegion | Legion summon/betrayal, Argus start base, node events (Sunwell), demon portal fix, all AI portals |
 | `AiGates.cs` | AiGates | named graph gates (greymane, tomb, thandol, oldgods), Old Gods rift, Emerald Portals (0.91.0: gate removal, sweeps, graph merge deleted) |
 | `AiBotGates.cs` | AiBotGates | 0.91.0: every WL gate a bot owns stands open (events: enters the map, changes owner, closed by a morph, upgrade; 60-s sweep, 15-s retry); players' gates untouched |
-| `AiRecall.cs` | AiRecall, AiRecallCall | 0.79 emergency HQ teleport; 0.91.0: at most 24 own units + 24 allied (allied count separate, idle allies only), heroes first, set down on walkable cells of the HQ's cliff level; after 0.80.3 only to unique buildings: every owned capital + registered headquarters, never a buildable type (none = no recall) |
+| `AiRecall.cs` | AiRecall, AiRecallCall | 0.79 emergency HQ teleport; 0.91.0: at most 24 own units + 24 allied (allied count separate, idle allies only), heroes first, set down on walkable cells of the HQ's cliff level; 0.80.4: only to unique buildings: every owned capital + registered headquarters, never a buildable type (none = no recall) |
 | `AiAutopilot.cs` | AiAutopilot | `-autopilot` |
 | `AiGoldVote.cs` | AiGoldVote | bot strength vote at 49 s (the old game-mode vote slot) (sets `SimpleBot.BotGoldBonus`) |
 | `AiHeroVisits.cs` | AiHeroVisits | quests that need a hero at a place (Yogg-Saron, Tomb, Soul Gem, ...); config `AiConfig.HeroVisits` |

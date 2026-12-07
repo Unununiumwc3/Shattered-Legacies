@@ -104,17 +104,13 @@ namespace WarcraftLegacies.Source.Ai
 
     // 0.37.2: gate "thandol" (Arathi Highlands <-> Dun Modr) follows the real bridge: WL blocks Thandol Span with
     // invulnerable rocks (LTrc, "Bridge Rocks" in Regions.BridgeAmbient) and removes them at turn 30. The old fixed
-    // 20:00 opening sent dwarves to the rocks for ten minutes. Checked every wave tick until the rocks are gone.
+    // 20:00 opening sent dwarves to the rocks for ten minutes. 0.80.4: checked every wave tick both ways -- a map may
+    // put rocks back (the route graph's rock edges follow them too, AiRouteLive.CheckRocks).
     private static rect _bridgeRect;
     private static int _bridgeRocks;
 
     private static void OpenThandolIfClear()
     {
-      if (SimpleBot.GateOpen("thandol"))
-      {
-        return;
-      }
-
       if (_bridgeRect == null)
       {
         _bridgeRect = Rect(15232f, -512f, 17856f, 896f); // Regions.BridgeAmbient
@@ -122,10 +118,12 @@ namespace WarcraftLegacies.Source.Ai
 
       _bridgeRocks = 0;
       EnumDestructablesInRect(_bridgeRect, null, CountBridgeRock);
-      if (_bridgeRocks == 0)
+      var open = _bridgeRocks == 0;
+      if (open != SimpleBot.GateOpen("thandol"))
       {
-        SimpleBot._gateOpen["thandol"] = true;
-        SimpleBot.LogPin("gate 'thandol' open: the Thandol Span rocks are gone");
+        SimpleBot._gateOpen["thandol"] = open;
+        SimpleBot.LogPin(open ? "gate 'thandol' open: the Thandol Span rocks are gone"
+          : "gate 'thandol' closed: rocks on the Thandol Span again");
       }
     }
 

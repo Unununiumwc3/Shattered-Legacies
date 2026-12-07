@@ -5,10 +5,36 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
-## Unreleased (after 0.80.3; no version yet) - TODO B1-B4
+## 0.80.4 - The Great Alliance (TODO C1); bugs B1-B4
 
 ### Map
 
+- **The Great Alliance from the start (C1)**, on both of Lordaeron's paths (`Events/GreatAlliance.cs`,
+  `GreatAllianceVote.cs`, `GreatAllianceTruce.cs`, `ThandolBridge.cs`):
+  - At 1 s the North (Lordaeron, Dalaran, Quel'thalas) and the South (Stormwind, Ironforge, Kul Tiras) become one team,
+    "Great Alliance", with shared vision. A faction that would join the North / South Alliance while it stands
+    (Gilneas) joins it (`ChangeTeam.JoinOrAlone`).
+  - **Leaving**: a new research on the Hourglass of Fate, "Leave the Great Alliance" (`RZa1`, button 3/0, 5 s, free;
+    `gen_hourglass.py`), shown only to the southern kingdoms still in it on their start faction. Every vote is
+    announced; the alliance breaks once all of them have voted (none left = it stands). Bots vote at once, so one
+    human southern player keeps it together.
+  - **Thandol Span**: closed until 20:00, then open while the alliance stands (WL's rocks would go at turn 30).
+  - **The break**: the members go back to the North / South Alliance (their faction's traditional team; anyone else
+    to the North -- a conquered vassal follows its master on the conquest's next check). Truce: 15 min, at least
+    until 20:00, for a break before 30:00; 10 min from 30:00 on. The sides stay allied without shared vision (also
+    for a player who joins a side during the truce), the span is sealed by invulnerable stones at WL's rock spots
+    (units on it are put down at their side's end), a "Truce" timer bar runs at the top.
+  - **After the truce**: North and South are at war, the stones go, a lore announcement (default text; final: open).
+  - The Arthas / Garithos dialog no longer starts the tax ("Prince Arthas Menethil (Standard)").
+- **The Imperial Tax reworked (C1)** (`GreatAllianceTaxation.cs`): runs while the Great Alliance stands, on both paths.
+  - Three Pack Horses owned by Stormwind (the sender, allied to Lordaeron) instead of one convoy unit owned by
+    Lordaeron; each surviving horse delivers its third, a convoy that loses all three drops the 250-gold Tax Coin.
+    Horses are kept on their way even if given other orders.
+  - The first convoy leaves once the Thandol Span is open (the chest fills from the start), then every 4 turns.
+  - The Defias ambush (I10): pinged in red, announced, and visible to every player while its convoy is out.
+  - The tax ends when the alliance breaks (the chest goes back to its payers, horses on the way to Stormwind), when
+    Stormwind falls (announcement: the north waives the tax for Ironforge and Kul Tiras, who stay in the alliance) or
+    when Lordaeron is no longer Lordaeron.
 - **B1 -- the tax convoy is visible**: the Imperial Tax Convoy (`nZg0`) used `units\creeps\PackHorse\PackHorse.mdl`,
   which does not exist; it now uses WC3's Pack Horse, `units\critters\PackHorse\PackHorse.mdl` (stock `hrdh`).
 - **B4 -- Guardian's Abjuration can be cast**: the Book of Medivh (`I006`) carried it as a second active ability beside
@@ -18,6 +44,9 @@ changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.7
 
 ### Bot
 
+- Bots in the South vote to leave the Great Alliance at once (free order at their Hourglass).
+- Gate "thandol" follows the Thandol Span rocks both ways (the truce puts rocks back; the route graph's rock edges
+  already did, `AiRouteLive.CheckRocks`).
 - **B2 -- no free quest researches, no free research before its requirements**: `SetPlayerTechResearched` skips WC3's
   requirement check, so the tech pools handed out e.g. Felsteel Refining (needs the Great Forge destroyed) and
   Escape to Theramore.
@@ -40,7 +69,8 @@ changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.7
   ..., no longer only the essential ones) and its faction's registered headquarters, never a type a worker builds or
   a building upgrades into; the "biggest town hall" fallback is gone. No such building = no recall (Dragonmaw, the
   Twilight's Hammer before Grim Batol, the Dark Iron without the Throne of Thaurissan, Zandalari without Dazar'alor).
-- `docs/TODO.md`: B1-B4 removed, their check under "Check now"; I17 (Astral Walk requires the missing `R09S`).
+- Docs: `docs/TODO.md` (B1-B4, C1 and I10 removed, their checks under "Check now"; I17 Astral Walk's missing `R09S`),
+  `docs/FEATURES.md` "The Great Alliance", `docs/DESIGN.md` 7 marked as replaced by it.
 
 ## 0.80.3 - TODO round: bugs, concepts, tools (no code change)
 

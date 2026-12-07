@@ -1,0 +1,234 @@
+using MacroTools.Extensions;
+using MacroTools.Factions;
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Setup;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Events
+{
+  // 0.80.4 (TODO C1, maintainer): THE GREAT ALLIANCE, on both of Lordaeron's paths.
+  // - From the start the North (Lordaeron, Dalaran, Quel'thalas) and the South (Stormwind, Ironforge, Kul Tiras) are
+  //   one team, "Great Alliance", with shared vision. ChangeTeam.JoinOrAlone sends a faction that would join the North
+  //   or South Alliance (Gilneas) to it while it stands.
+  // - Breaking away: the southern kingdoms still in it on their start faction vote at their Hourglass ("Leave the
+  //   Great Alliance", RZa1). It breaks once ALL of them have voted; bots vote at once, so one human southern player
+  //   keeps it together. No southern kingdom left in it = it stands.
+  // - The Thandol Span opens at 20:00 while it stands (ThandolBridge; WL's rocks would go at turn 30).
+  // - The break: the members go back to the North / South Alliance (their faction's traditional team; anyone else to
+  //   the North -- a conquered vassal follows its master on the conquest's next check). A truce follows: 15 min, but
+  //   at least until 20:00, for a break before 30:00; 10 min from 30:00 on. North and South stay allied without
+  //   shared vision, the Thandol Span is sealed by stones that cannot be attacked, a "Truce" timer bar runs at the top.
+  // - When the truce ends: war between North and South, the stones go, a lore announcement.
+  // The tax (GreatAllianceTaxation) runs while it stands.
+  internal static class GreatAlliance
+  {
+    internal const float BridgeOpensAt = 1200f;  // 20:00
+    internal const float LongTruceUntil = 1800f; // a break before 30:00 gets the long truce
+    internal const float LongTruce = 900f;
+    internal const float ShortTruce = 600f;
+    internal const string TeamName = "Great Alliance";
+
+    internal static Team Alliance; // the team
+    internal static bool Standing;  // the Great Alliance exists
+    internal static bool InTruce;   // broken, truce running
+    internal static bool AtWar;     // broken, truce over
+
+    private static timer _clock;    // game time (started at map init)
+    private static timer _truceTimer;
+    private static timerdialog _truceDialog;
+    private static readonly int[] _limit = new int[24]; // the Leave research's max allowed as last set (-1 = never)
+
+    internal static float Now => _clock == null ? 0f : TimerGetElapsed(_clock);
+
+    internal static void Setup()
+    {
+      _clock = CreateTimer();
+      TimerStart(_clock, 1000000f, false, null);
+      for (var i = 0; i < 24; i++)
+      {
+        _limit[i] = -1;
+      }
+
+      // after WL's teams and the faction picks (PlayerSetup, FactionChoiceDialogSetup run at map init)
+      var form = CreateTimer();
+      TimerStart(form, 1f, false, () =>
+      {
+        DestroyTimer(form);
+        AiApi.Safe("great alliance", Form);
+      });
+    }
+
+    // the Great Alliance's side of a team change (ChangeTeam.JoinOrAlone): North / South joins go to it while it stands
+    internal static Team Redirect(Team team) =>
+      Standing && Alliance != null && (team == TeamSetup.NorthAlliance || team == TeamSetup.SouthAlliance) ? Alliance : team;
+
+    internal static bool IsSouth(string factionName) =>
+      factionName == "Stormwind" || factionName == "Ironforge" || factionName == "Kul'tiras";
+
+    // a southern kingdom on its start faction, still in the Great Alliance: it votes
+    internal static bool IsVoter(player p) =>
+      Standing && p.GetPlayerData().Team == Alliance && IsSouth(p.GetPlayerData().Faction?.Name);
+
+    private static void Form()
+    {
+      Alliance = new Team(TeamName);
+      FactionManager.Register(Alliance);
+      var moved = 0;
+      for (var i = 0; i < 24; i++)
+      {
+        var data = Player(i).GetPlayerData();
+        if (data.Faction != null && (data.Team == TeamSetup.NorthAlliance || data.Team == TeamSetup.SouthAlliance))
+        {
+          data.SetTeam(Alliance);
+          moved++;
+        }
+      }
+
+      Standing = true;
+      RefreshLimits();
+      GreatAllianceTaxation.Activate();
+      GreatAllianceVote.Setup();
+      var open = CreateTimer();
+      TimerStart(open, BridgeOpensAt - Now, false, () =>
+      {
+        DestroyTimer(open);
+        AiApi.Safe("thandol opens", OnBridgeTime);
+      });
+      AiApi.Every("great alliance", 5f, Watch);
+      var news = CreateTimer();
+      TimerStart(news, 64f - Now, false, () =>
+      {
+        DestroyTimer(news);
+        AiApi.Safe("great alliance news", AnnounceStart);
+      });
+      AiApi.LogPin("great alliance: formed with " + I2S(moved) + " factions");
+    }
+
+    private static void AnnounceStart()
+    {
+      if (!Standing)
+      {
+        return;
+      }
+
+      Tell("|cffffcc00The Great Alliance stands.|r Lordaeron, Dalaran and Quel'thalas in the north, Stormwind, Ironforge "
+           + "and Kul Tiras in the south fight as one -- the south pays the Imperial Tax. The Thandol Span opens at "
+           + "minute 20. The southern kingdoms can vote to leave at their Hourglass of Fate; the alliance breaks only "
+           + "when all of them have voted.", 25f);
+    }
+
+    private static void OnBridgeTime()
+    {
+      if (Standing)
+      {
+        ThandolBridge.Open();
+        Tell("|cffffcc00The Thandol Span is open.|r The armies of the Great Alliance can cross between north and south.",
+          15f);
+      }
+    }
+
+    // every 5 s: the vote's limits, bots' votes, the break
+    private static void Watch()
+    {
+      RefreshLimits();
+      if (!Standing)
+      {
+        return;
+      }
+
+      GreatAllianceVote.BotsVote();
+      if (GreatAllianceVote.AllVoted())
+      {
+        Break();
+      }
+    }
+
+    // only voters see "Leave the Great Alliance" on their Hourglass (it is in every Hourglass' list)
+    internal static void RefreshLimits()
+    {
+      for (var i = 0; i < 24; i++)
+      {
+        var p = Player(i);
+        var want = IsVoter(p) || (Standing && GetPlayerTechCount(p, HourglassData.LeaveGreatAlliance, true) > 0) ? 1 : 0;
+        if (_limit[i] != want)
+        {
+          _limit[i] = want;
+          SetPlayerTechMaxAllowed(p, HourglassData.LeaveGreatAlliance, want);
+        }
+      }
+    }
+
+    private static void Break()
+    {
+      if (!Standing)
+      {
+        return;
+      }
+
+      var now = Now;
+      var end = now < LongTruceUntil ? now + LongTruce : now + ShortTruce;
+      if (end < BridgeOpensAt)
+      {
+        end = BridgeOpensAt;
+      }
+
+      Standing = false;
+      InTruce = true;
+      for (var i = 0; i < 24; i++)
+      {
+        var data = Player(i).GetPlayerData();
+        if (data.Team == Alliance)
+        {
+          data.SetTeam(data.Faction?.TraditionalTeam == TeamSetup.SouthAlliance
+            ? TeamSetup.SouthAlliance
+            : TeamSetup.NorthAlliance);
+        }
+      }
+
+      for (var i = 0; i < 24; i++)
+      {
+        GreatAllianceTruce.Apply(Player(i)); // members of the North / South Alliance only
+      }
+
+      RefreshLimits();
+      ThandolBridge.Seal();
+      GreatAllianceTaxation.OnBreak();
+      _truceTimer = CreateTimer();
+      TimerStart(_truceTimer, end - now, false, () => AiApi.Safe("truce over", EndTruce));
+      _truceDialog = CreateTimerDialog(_truceTimer);
+      TimerDialogSetTitle(_truceDialog, "Truce");
+      TimerDialogDisplay(_truceDialog, true);
+      var minutes = R2I((end - now + 30f) / 60f);
+      Tell("|cffff6666The Great Alliance is broken!|r The southern kingdoms go their own way. The North and the South "
+           + "Alliance keep a truce for " + I2S(minutes) + " minutes: still allied, but without shared vision, and the "
+           + "Thandol Span is sealed. When the truce ends, North and South are at war.", 25f);
+      AiApi.LogPin("great alliance: broken at " + I2S(R2I(now)) + " s, truce until " + I2S(R2I(end)) + " s");
+    }
+
+    private static void EndTruce()
+    {
+      InTruce = false;
+      AtWar = true;
+      TimerDialogDisplay(_truceDialog, false);
+      DestroyTimerDialog(_truceDialog);
+      PauseTimer(_truceTimer);
+      DestroyTimer(_truceTimer);
+      GreatAllianceTruce.War();
+      ThandolBridge.Open();
+      // lore text: open (TODO C1) -- a default
+      Tell("|cffff6666The truce is over.|r Old grievances boil over -- the levy for the internment camps, Lordaeron's "
+           + "debts from the Second War, the fate of Alterac. The stones on the Thandol Span are cleared, and the "
+           + "kingdoms of the north and the south march against each other. |cffff6666North and South are at war.|r",
+        25f);
+      AiApi.LogPin("great alliance: truce over at " + I2S(R2I(Now)) + " s -- North and South at war");
+    }
+
+    internal static void Tell(string text, float seconds)
+    {
+      for (var i = 0; i < 24; i++)
+      {
+        DisplayTimedTextToPlayer(Player(i), 0, 0, seconds, text);
+      }
+    }
+  }
+}

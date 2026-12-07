@@ -1,5 +1,6 @@
 using MacroTools.Extensions;
 using MacroTools.Factions;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 {
@@ -9,6 +10,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
   {
     internal static void JoinOrAlone(player p, Team team)
     {
+      team = GreatAlliance.Redirect(team); // 0.80.4: North / South Alliance = the Great Alliance while it stands
       var data = p.GetPlayerData();
       if (team != null && team.UndefeatedPlayerCount > 0)
       {

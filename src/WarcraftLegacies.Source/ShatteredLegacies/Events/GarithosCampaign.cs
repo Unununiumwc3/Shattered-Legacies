@@ -17,7 +17,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
   /// <summary>
   /// §4.4 Garithos and the Empire of Mankind — alternate Lordaeron campaign for human Lordaeron players.
-  /// Bots always choose Arthas. Includes 4-stage progression, World Tree race vs Archimonde (fails if Archimonde
+  /// Bots always choose Arthas. 0.80.4: the Great Alliance and its tax run on both paths (GreatAlliance). Includes 4-stage progression, World Tree race vs Archimonde (fails if Archimonde
   /// finishes first), Empire proclamation (Dalaran rejoins, Stormwind/Defias, Kul Tiras, Ironforge join), Treason!,
   /// Arthas at court, and Frozen Throne Hourglass choices (Destroy vs Become Lich King).
   /// </summary>
@@ -73,9 +73,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           _lordaeron = p;
           if (AiApi.IsBot(p))
           {
-            // Bots always choose Arthas -> Great Alliance taxation path
-            _choiceMade = true;
-            GreatAllianceTaxation.Activate(p);
+            _choiceMade = true; // bots always choose Arthas
             return;
           }
 
@@ -88,7 +86,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       var dlg = DialogCreate();
       DialogSetMessage(dlg, "Lordaeron Campaign — Choose Your Leader (Permanent)");
-      var btnArthas = DialogAddButton(dlg, "Prince Arthas Menethil (Standard / Great Alliance)", 0);
+      var btnArthas = DialogAddButton(dlg, "Prince Arthas Menethil (Standard)", 0);
       var btnGarithos = DialogAddButton(dlg, "Grand Marshal Garithos (Empire of Mankind — No Fallback)", 0);
 
       var trig = CreateTrigger();
@@ -108,10 +106,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         if (clicked == btnGarithos)
         {
           StartGarithosPath(p);
-        }
-        else
-        {
-          GreatAllianceTaxation.Activate(p);
         }
       }));
 

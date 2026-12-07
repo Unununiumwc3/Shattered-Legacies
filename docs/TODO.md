@@ -3,14 +3,14 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round".
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.4.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
 *tools and measurement*. Marks: *decided* = the maintainer said so; *default* = proposed, accepted unless changed;
 *open* = still to decide. "Notes" describe the code as of 0.80.2. Items keep their IDs (B1, I3, C4 ...).
 
-**Order**: "Check now" -> I1-I17 (one game with `-autodump`) -> C4 first of the concepts (the measurements
+**Order**: "Check now" (the 0.80.4 Great Alliance playtest first) -> I1-I17 (one game with `-autodump`) -> C4 first of the concepts (the measurements
 depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 
 ## Check now (0.80.1)
@@ -43,8 +43,27 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
   - Nafien's Bear's Charge no longer ends on a cliff the bear cannot leave.
   - One multiplayer game with two clients up to minute 2 (the 0.90.1 start drop) -- 0.91.0 changes code that
     runs in the first minute (the fork's timers, the log folder, the gates).
-- [you] The B1-B4 fixes (after 0.80.3, `CHANGELOG.md`):
-  - The tax convoy (Arthas's path, every 4 turns from Stormwind) shows as a Pack Horse.
+- [you] **0.80.4 -- the Great Alliance (C1)**, one game as a southern kingdom (Stormwind is best: it sends the tax):
+  - At the start the scoreboard shows "Great Alliance" with Lordaeron, Dalaran, Quel'thalas, Stormwind, Ironforge,
+    Kul Tiras (no North / South Alliance rows); they share vision; the announcement comes at about 1:04.
+  - Your Hourglass shows "Leave the Great Alliance" (button top right); the northern kingdoms' Hourglasses do not.
+    The bots' votes are announced ("votes to leave ... (n of m)") within seconds of the Hourglass appearing.
+  - Do not vote: the alliance holds. The Thandol Span stays closed until 20:00, then the rocks go
+    ("The Thandol Span is open"). The tax: the first convoy -- three Pack Horses of Stormwind -- leaves at the next
+    4-turn mark after 20:00; the ambush site is pinged red and visible; each horse that reaches Dalaran pays Lordaeron
+    its third; killing all three drops the Tax Coin.
+  - Vote: the alliance breaks -- North / South Alliance on the scoreboard, a "Truce" bar at the top (15 min before
+    30:00, 10 min after), still allied but no shared vision, stones on the Thandol Span (units on it put down at their
+    end), horses on the way turn back (gold to Stormwind), the chest goes back to its payers. When the bar runs out:
+    war, the stones go, the lore announcement.
+  - With all three southern kingdoms as bots (any other slot): the alliance breaks at about 1:05 and the truce runs
+    until 20:00 -- then war, the span open.
+  - Bot log / dump: "great alliance: formed with 6 factions", "voted to leave", "broken at ... truce until ...",
+    "truce over"; "thandol: the span is open / sealed"; "gate 'thandol' open / closed".
+  - Garithos path (Lordaeron human, "Grand Marshal Garithos"): the Great Alliance and the tax run there too; Treason
+    puts Quel'thalas out of it.
+- [you] The B1-B4 fixes (0.80.4, `CHANGELOG.md`):
+  - The tax convoy shows Pack Horses.
   - The Book of Medivh: one button (the spell book) holds "Summon the Burning Legion" AND "Guardian's Abjuration";
     Guardian's Abjuration can be cast by any holder (5 s invulnerable allies around the bearer); a bot Legion /
     Scourge hero with the book still performs the ritual (`AiRitual`).
@@ -58,6 +77,17 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
     Iron's halls) have no recall unless they own such a building -- the decided default.
 
 ## Next round
+
+- [you] **Great Alliance (0.80.4), defaults to confirm** -- built this way, say if one is wrong:
+  - The truce-end announcement (lore text was *open*): "The truce is over. Old grievances boil over -- the levy for
+    the internment camps, Lordaeron's debts from the Second War, the fate of Alterac ..." (`GreatAlliance.EndTruce`).
+  - The two sides are WL's teams "North Alliance" / "South Alliance" (the concept said "Northern / Southern
+    Alliance"; renaming WL's teams touches WL code and the Chinese texts).
+  - The tax runs on Garithos' path too (the alliance does, *decided*). The chest fills from the start; the first
+    convoy leaves once the Thandol Span opens (20:00), as no road leads north before.
+  - At the break, a member that is neither North nor South by its faction goes to the North; a conquered vassal
+    follows its master on the conquest's next check.
+  - Undelivered tax at the break: the chest back to its payers, horses on the way back to Stormwind.
 
 - [you] Review the rest of `docs/history/TODO-archive.md` (the items decided on 2026-12-06 are gone from it): move what
   is still open here, drop the rest.
@@ -103,10 +133,6 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
   per-faction lists. The 24p imports write categories too (the Zandalari's list has them). A script checks that every
   fork faction's buildings have a category; a dump shows why a faction skips its barracks. The new order is C7.
 
-### I10 -- The tax ambush: bandits cannot be seen
-- The ambush (a Defias hero + bandits, Neutral Hostile at one of three fixed sites) spawns without vision or ping.
-  Part of C1.
-
 ### I11 -- The Fel Horde never trains Kazzak
 - Kazzak (`n05T`, "Kazzak the Supreme", a demi-hero: a unit with limit 1, not a hero) is trained at the Fel Horde's
   altar (`o02V`); the bot's data knows it (`AiData.Trains`). Likely cause: the bot trains heroes at altars
@@ -133,37 +159,15 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
   against the content index.
 
 ### I17 -- Astral Walk requires a research that does not exist
-- The Legion's Astral Walk (`R01Y`) requires `R09S` (map data `greq`), which is in neither map's upgrade data. Bots
-  no longer get it for free (their free researches now wait for the requirements); human players probably cannot
-  research it either. Check in game whether it can be researched; fix the requirement in the map data (`R096`
-  Rematerialization? WL 4.8.2's data?), then `gen_upgrade_reqs.py`.
+- The Legion's Astral Walk (`R01Y`) requires `R09S` (map data `greq`). `R09S` is in neither map's upgrade data and
+  no code sets it -- WC3 can never see it researched, so nobody can research Astral Walk, and bots no longer get it
+  for free. The maintainer remembers it as a Sunwell quest's unlock: the Legion's quest "Fall of Silvermoon"
+  (`QuestLegionCaptureSunwell`, take the Sunwell) sets `R054` "Quest Completed: Fall of Silvermoon".
+  *Default*: `R01Y` requires `R054` (map data, a WL change for `docs/WARCRAFT_LEGACIES_UPSTREAM.md`). Then Astral Walk
+  is quest-gated and `gen_upgrade_reqs.py` asks to drop it from the Legion's free list -- the bot gets it only by
+  researching (it does not research pool researches today).
 
 ## Concepts, mostly complete
-
-### C1 -- Thandol Bridge and the Great Alliance
-- **Great Alliance from the start** (*decided*), not only on Arthas's path. North (*decided*): Lordaeron, Dalaran,
-  Quel'thalas -- as today. South: Stormwind, Ironforge, Kul Tiras.
-- **Breaking away** (*decided*): every South faction gets a research at its Hourglass, "Leave the Great Alliance". The
-  break happens only when all three have researched it. Bots research it at once; one human South player can keep the
-  alliance together.
-- **Timing** (*decided*): the Thandol Bridge opens no earlier than 20:00 game time.
-  - Break before 30:00: the truce lasts 15 min, but at least until 20:00.
-  - Break at 30:00 or later: the truce lasts 10 min.
-- **During the truce** (*decided*): the Great Alliance leaves the scoreboard; the Northern Alliance and the Southern
-  Alliance appear instead. They stay allied but lose shared vision (vision stays within North and within South). The
-  Thandol Bridge is closed by stones that cannot be attacked. A timer bar at the top named **"Truce"**, like the
-  Legion's summon.
-- **After the truce** (*decided*): war between North and South; the stones go; a lore announcement (text: *open*).
-- **Tax** (while the Great Alliance lasts):
-  - Three Pack Horses (stock model `units\critters\PackHorse\PackHorse`, the convoy's model since the B1 fix)
-    instead of one; the delivery fails only if all three die. *Default*: each surviving horse delivers its third of
-    the gold.
-  - Owner: today the convoy is created for **Lordaeron**, not neutral -- so Stormwind (the sender) can end up attacking
-    it. *Default*: the sender owns it (Stormwind), allied to the receiver.
-  - Bandits: a ping and an announcement when an ambush spawns; the bandits must be visible (I10).
-  - The tax stops when Stormwind falls (Defias). South factions still on their start faction (Ironforge, Kul Tiras
-    without their fallback) stay in the Great Alliance **without tax**, with an announcement that the northern
-    kingdoms cut them some slack.
 
 ### C2 -- The Forsaken split always happens
 - A human Quel'thalas player gets **3 minutes** to choose the betrayal, with a timer bar at the top (*decided*).
@@ -203,7 +207,7 @@ depend on the difficulty) -> T1 / T2 -> the other concepts -> N items.
 - Afterwards: check the late game again (too many units?).
 
 ### C5 -- Book of Medivh: new spells for every faction
-- The mechanism is fixed (B4, after 0.80.3): the book's spells go into its spell book `A0BT` (spell list, minimum /
+- The mechanism is fixed (B4, 0.80.4): the book's spells go into its spell book `A0BT` (spell list, minimum /
   maximum spells = their count), never onto the item. *Decided*: the new spells are available to every faction (the old plan -- Legion /
   Scourge spells plus one for the rest -- is replaced). *Default*: the Legion / Scourge spells stay in the book too.
 - Spell ideas with a lore reason (*open*, pick two or three):

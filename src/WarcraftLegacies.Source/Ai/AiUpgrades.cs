@@ -6,7 +6,7 @@ namespace WarcraftLegacies.Source.Ai;
 // v33: ByFaction (+ Extra) is the UNIT/ABILITY tech pool -- see "TECH POOLS" below. Entries that are also in
 // Events or NeverGrant are skipped (handled by their own rules). Ship/naval upgrades are placed LAST. Reorder freely;
 // markers (quest/power/transform) and ambiguous tags were excluded. Re-extract from source after WL updates.
-// post-0.80.3: no research a quest sets, asks for or gates (requirement = a "Quest Completed: ..." marker); a level is
+// 0.80.4: no research a quest sets, asks for or gates (requirement = a "Quest Completed: ..." marker); a level is
 // granted only when its requirements are met (AiUpgradeReqs.g.cs). tools/shattered-legacies/ai/gen_upgrade_reqs.py
 // writes the requirements and fails on a list entry that breaks this rule.
 public static class AiUpgrades
@@ -543,7 +543,7 @@ public static class AiUpgrades
     new EventResearch(1378891087, UNIT_OSTR_STRONGHOLD_ORCISH_HORDE_T2, 0f),
     new EventResearch(1378891087, 1868984948, 0f),   // Build Orgrimmar          @ ofrt
     new EventResearch(1378891087, 1865429587, 0f),   // Build Orgrimmar          @ o02S
-    // post-0.80.3: Flight (MiscAll) is an objective of the Scourge's quest "Sapphiron" -- researched, not granted
+    // 0.80.4: Flight (MiscAll) is an objective of the Scourge's quest "Sapphiron" -- researched, not granted
     // (NeverGrantTo); WC3 waits for its requirement (turn 6).
     new EventResearch(1378892120, UNIT_UGRV_GRAVEYARD_SCOURGE_RESEARCH, 0f), // Flight @ Graveyard (ugrv)
     new EventResearch(1381193525, 1850035267, 900f), // Fireland Invasion (Sulfuron Spire) @ Vortex Pinnacle -- 15 min

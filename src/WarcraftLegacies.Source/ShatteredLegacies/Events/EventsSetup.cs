@@ -17,6 +17,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       KalimdorCrossing.Setup();
       QuilboarPlague.Setup();
       GarithosCampaign.Setup();
+      GreatAlliance.Setup(); // 0.80.4 (TODO C1): the Great Alliance from the start, on both of Lordaeron's paths
       Timelines.Factions.Furbolg.NafienSpells.Setup();
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, Objects088.KalecgosDragon); // one hero in two forms
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, FourCC("HZq5"));

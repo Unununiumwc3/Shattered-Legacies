@@ -6,10 +6,14 @@ using WarcraftLegacies.Source.Ai;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
   /// <summary>
-  /// §4.5 The Great Alliance, Imperial Taxation, and Defias Convoy Raids (Arthas's path).
-  /// Opens Thandol Bridge; Stormwind, Kul Tiras, and Ironforge contribute 10% CP income per turn while on their
-  /// starting faction; every 4 turns a mule convoy carries the chest from Stormwind to Dalaran with a random Defias
-  /// ambush at 1 of 3 fixed hero sites (dropping a fixed 250g coin if intercepted).
+  /// §4.5 The Imperial Tax of the Great Alliance (0.80.4: both of Lordaeron's paths, while the alliance stands --
+  /// GreatAlliance). Stormwind, Kul Tiras and Ironforge, in the alliance on their start faction, pay 10% of their CP
+  /// income per turn into a chest. Every 4 turns, once the Thandol Span is open (20:00), a convoy of three Pack Horses
+  /// owned by Stormwind carries it from Stormwind to Dalaran; Lordaeron receives each surviving horse's third. A Defias
+  /// ambush waits at 1 of 3 fixed sites -- pinged, announced and visible to everyone while the convoy is out; a convoy
+  /// that loses all three horses drops a 250-gold Tax Coin. The tax ends when the alliance breaks (undelivered gold goes
+  /// back: the chest to its payers, horses on the way to Stormwind), when Stormwind falls (the north waives the tax for
+  /// the others) or when Lordaeron is no longer Lordaeron.
   /// </summary>
   internal static class GreatAllianceTaxation
   {
@@ -19,10 +23,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private const float BridgeY = 457f;
     private const float DalaranX = 8544f;
     private const float DalaranY = 5536f;
+    private const int Horses = 3;
+    private const float AmbushVision = 900f;
+    private const int MoveOrder = 851986; // "move"
 
     private static readonly int ConvoyType = FourCC("nZg0");
     private static readonly int TaxCoinItem = FourCC("IZg0");
-    private static readonly int RockChunkId = FourCC("LTrc");
     private static readonly int BanditKnight = FourCC("nbld");
     private static readonly int Bandit = FourCC("nban");
 
@@ -34,24 +40,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private const int MaxAmbushPerSite = 6;
 
     private static bool _active;
+    private static bool _stopped;
     private static player _lordaeron;
     private static int _taxChest;
+    private static readonly int[] _paid = new int[24]; // the chest by payer (refunds)
     private static int _turnCounter;
     private static AiRepeat _convoyTask;
     private static readonly List<unit>[] _siteUnits = { new(), new(), new() };
 
-    private sealed class ActiveConvoy
+    private sealed class Convoy
     {
+      internal readonly List<TaxHorse> Horses = new();
+      internal readonly List<fogmodifier> Vision = new();
+      internal int Delivered;
+      internal int Returned;
+    }
+
+    private sealed class TaxHorse
+    {
+      internal Convoy Convoy;
       internal unit Unit;
       internal int Gold;
       internal bool PassedBridge;
-      internal bool Resolved;
-      internal trigger DeathTrig;
+      internal bool Done;
+      internal float X;
+      internal float Y;
     }
 
-    private static readonly List<ActiveConvoy> _convoys = new();
+    private static readonly List<Convoy> _convoys = new();
 
-    internal static void Activate(player lordaeronPlayer)
+    internal static void Activate()
     {
       if (_active)
       {
@@ -59,109 +77,145 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       _active = true;
-      _lordaeron = lordaeronPlayer;
-      OpenThandolBridge();
+      for (var i = 0; i < 24 && _lordaeron == null; i++)
+      {
+        if (Player(i).GetPlayerData().Faction?.Name == "Lordaeron")
+        {
+          _lordaeron = Player(i);
+        }
+      }
+
+      if (_lordaeron == null)
+      {
+        _stopped = true;
+        return;
+      }
 
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("great alliance tax", OnTurn),
-        1, () => _lordaeron != null && _lordaeron.GetPlayerData().Faction?.Name == "Lordaeron",
-        diagnosticName: "GreatAllianceTaxation:61");
-
-      _convoyTask = AiApi.Every("tax convoy tick", 1.5f, TickConvoys);
+        1, () => !_stopped, diagnosticName: "GreatAllianceTaxation");
     }
 
-    private static void OpenThandolBridge()
+    private static bool InAlliance(player p) => p.GetPlayerData().Team == GreatAlliance.Alliance;
+
+    private static player Sender()
     {
-      var r = Rect(15232f, -512f, 17856f, 896f);
-      EnumDestructablesInRect(r, null, () =>
+      for (var i = 0; i < 24; i++)
       {
-        var d = GetEnumDestructable();
-        if (GetDestructableTypeId(d) == RockChunkId)
+        var p = Player(i);
+        if (p.GetPlayerData().Faction?.Name == "Stormwind" && InAlliance(p))
         {
-          SetDestructableInvulnerable(d, false);
-          KillDestructable(d);
+          return p;
         }
-      });
-      RemoveRect(r);
+      }
+
+      return null;
     }
 
     private static void OnTurn()
     {
-      if (_lordaeron == null || _lordaeron.GetPlayerData().Faction?.Name != "Lordaeron")
+      if (_stopped || !GreatAlliance.Standing)
       {
         return;
       }
 
-      // Eligible South Alliance payers: Stormwind, Kul'tiras, Ironforge (stop contributing upon fallback)
+      if (_lordaeron.GetPlayerData().Faction?.Name != "Lordaeron" || !InAlliance(_lordaeron))
+      {
+        Stop();
+        AiApi.LogPin("great alliance tax: ended -- Lordaeron is gone");
+        return;
+      }
+
+      if (Sender() == null)
+      {
+        Stop();
+        GreatAlliance.Tell("|cffffcc00Stormwind has fallen -- the Imperial Tax ends.|r The northern kingdoms cut Ironforge "
+                           + "and Kul Tiras some slack: they stay in the Great Alliance without paying.", 20f);
+        AiApi.LogPin("great alliance tax: ended -- Stormwind fell");
+        return;
+      }
+
       for (var i = 0; i < 24; i++)
       {
         var p = Player(i);
-        var data = p.GetPlayerData();
-        var fn = data.Faction?.Name;
-        if (fn != "Stormwind" && fn != "Kul'tiras" && fn != "Ironforge")
+        if (!InAlliance(p) || !GreatAlliance.IsSouth(p.GetPlayerData().Faction?.Name))
         {
           continue;
         }
 
         var cpIncome = 0;
-        var cps = data.ControlPoints;
+        var cps = p.GetPlayerData().ControlPoints;
         for (var c = 0; c < cps.Count; c++)
         {
           cpIncome += cps[c].Value;
         }
 
         var tax = R2I(cpIncome * 0.10f);
-        if (tax <= 0)
-        {
-          continue;
-        }
-
         var curGold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD);
         var paid = curGold >= tax ? tax : curGold;
         if (paid > 0)
         {
           SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, curGold - paid);
           _taxChest += paid;
+          _paid[i] = _paid[i] + paid;
         }
       }
 
       _turnCounter++;
-      if (_turnCounter % 4 == 0 && _taxChest > 0)
+      if (_turnCounter % 4 == 0 && _taxChest > 0 && ThandolBridge.IsOpen)
       {
-        DispatchConvoy(_taxChest);
+        Dispatch(Sender(), _taxChest);
         _taxChest = 0;
+        for (var i = 0; i < 24; i++)
+        {
+          _paid[i] = 0;
+        }
       }
     }
 
-    private static void DispatchConvoy(int gold)
+    // the chest goes back to its payers; no more tax
+    private static void Stop()
     {
-      var u = CreateUnit(_lordaeron, ConvoyType, SwX, SwY, 45f);
-      IssuePointOrder(u, "move", BridgeX, BridgeY);
-      var convoy = new ActiveConvoy { Unit = u, Gold = gold };
-      _convoys.Add(convoy);
-
-      // Single death trigger -> drops fixed 250g Tax Coin (cleaned up on both death and delivery)
-      var death = CreateTrigger();
-      convoy.DeathTrig = death;
-      TriggerRegisterUnitEvent(death, u, EVENT_UNIT_DEATH);
-      TriggerAddAction(death, () => AiApi.Safe("convoy destroyed", () =>
+      _stopped = true;
+      for (var i = 0; i < 24; i++)
       {
-        MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(death);
-        convoy.DeathTrig = null;
-        if (convoy.Resolved)
+        if (_paid[i] > 0)
         {
-          return;
+          var p = Player(i);
+          SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + _paid[i]);
+          _paid[i] = 0;
         }
+      }
 
-        convoy.Resolved = true;
-        CreateItem(TaxCoinItem, GetUnitX(u), GetUnitY(u));
-        for (var i = 0; i < 24; i++)
-        {
-          DisplayTimedTextToPlayer(Player(i), 0, 0, 12f,
-            "|cffff6666The Imperial Tax Convoy has been intercepted!|r A 250-gold Tax Coin drops from the wreckage.");
-        }
-      }));
+      _taxChest = 0;
+    }
 
-      // Spawn Defias ambush at 1 of 3 random sites ahead of the convoy (capped at MaxAmbushPerSite living units/site)
+    // the Great Alliance broke: the chest back to its payers; the horses on the way are called back (TickConvoys)
+    internal static void OnBreak()
+    {
+      if (_active && !_stopped)
+      {
+        Stop();
+      }
+    }
+
+    private static void Dispatch(player sender, int gold)
+    {
+      if (sender == null)
+      {
+        return;
+      }
+
+      var convoy = new Convoy();
+      _convoys.Add(convoy);
+      for (var h = 0; h < Horses; h++)
+      {
+        var share = h == 0 ? gold - (gold / Horses) * (Horses - 1) : gold / Horses;
+        var u = CreateUnit(sender, ConvoyType, SwX - 80f + 80f * h, SwY, 45f);
+        IssuePointOrder(u, "move", BridgeX, BridgeY);
+        convoy.Horses.Add(new TaxHorse { Convoy = convoy, Unit = u, Gold = share, X = GetUnitX(u), Y = GetUnitY(u) });
+      }
+
+      // Defias ambush at 1 of 3 random sites ahead of the convoy (capped at MaxAmbushPerSite living units / site)
       var site = GetRandomInt(0, 2);
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       var ax = AmbushX[site];
@@ -191,83 +245,136 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       }
 
+      // 0.80.4 (I10): the ambush is visible to everyone while the convoy is out
       for (var i = 0; i < 24; i++)
       {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 14f,
-          "|cffffcc00Imperial Tax Convoy dispatched!|r Carrying " + I2S(gold)
-          + " gold from Stormwind to Dalaran — scouts report Defias raiders gathering near " + AmbushName[site] + "!");
+        var fog = CreateFogModifierRadius(Player(i), FOG_OF_WAR_VISIBLE, ax, ay, AmbushVision, true, false);
+        FogModifierStart(fog);
+        convoy.Vision.Add(fog);
       }
 
-      PingMinimap(ax, ay, 4f);
+      GreatAlliance.Tell("|cffffcc00Imperial Tax Convoy dispatched!|r Three pack horses carry " + I2S(gold)
+                         + " gold from Stormwind to Dalaran -- scouts report Defias raiders gathering near "
+                         + AmbushName[site] + "!", 14f);
+      PingMinimapEx(ax, ay, 5f, 255, 64, 64, true);
+      if (_convoyTask == null)
+      {
+        _convoyTask = AiApi.Every("tax convoy tick", 1.5f, TickConvoys);
+      }
     }
 
     private static void TickConvoys()
     {
-      if (_convoys.Count == 0 && (_lordaeron == null || _lordaeron.GetPlayerData().Faction?.Name != "Lordaeron"))
+      for (var ci = _convoys.Count - 1; ci >= 0; ci--)
       {
-        _convoyTask?.Stop();
+        var convoy = _convoys[ci];
+        var open = 0;
+        for (var hi = 0; hi < convoy.Horses.Count; hi++)
+        {
+          var horse = convoy.Horses[hi];
+          if (!horse.Done)
+          {
+            TickHorse(horse);
+          }
+
+          if (!horse.Done)
+          {
+            open++;
+          }
+        }
+
+        if (open == 0)
+        {
+          for (var f = 0; f < convoy.Vision.Count; f++)
+          {
+            FogModifierStop(convoy.Vision[f]);
+            DestroyFogModifier(convoy.Vision[f]);
+          }
+
+          _convoys.RemoveAt(ci);
+        }
+      }
+    }
+
+    private static void TickHorse(TaxHorse horse)
+    {
+      var u = horse.Unit;
+      if (GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        horse.Done = true;
+        Lost(horse);
         return;
       }
 
-      for (var i = _convoys.Count - 1; i >= 0; i--)
+      horse.X = GetUnitX(u);
+      horse.Y = GetUnitY(u);
+      if (!GreatAlliance.Standing)
       {
-        var c = _convoys[i];
-        var u = c.Unit;
-        if (c.Resolved || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
-        {
-          if (c.DeathTrig != null)
-          {
-            DestroyTrigger(c.DeathTrig);
-            c.DeathTrig = null;
-          }
+        // the alliance broke: the horse turns back, its gold goes back to Stormwind (the sender)
+        horse.Done = true;
+        horse.Convoy.Returned++;
+        var owner = GetOwningPlayer(u);
+        SetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD) + horse.Gold);
+        RemoveUnit(u);
+        DisplayTimedTextToPlayer(owner, 0, 0, 12f, "|cffffcc00A tax horse turns back:|r " + I2S(horse.Gold)
+                                                 + " gold return to Stormwind's treasury.");
+        return;
+      }
 
-          _convoys.RemoveAt(i);
-          continue;
+      var tx = horse.PassedBridge ? DalaranX : BridgeX;
+      var ty = horse.PassedBridge ? DalaranY : BridgeY;
+      var dx = horse.X - tx;
+      var dy = horse.Y - ty;
+      if (dx * dx + dy * dy >= 500f * 500f)
+      {
+        if (GetUnitCurrentOrder(u) != MoveOrder) // idle, or ordered elsewhere (Stormwind owns the horses)
+        {
+          IssuePointOrder(u, "move", tx, ty);
         }
 
-        var ux = GetUnitX(u);
-        var uy = GetUnitY(u);
+        return;
+      }
 
-        if (!c.PassedBridge)
-        {
-          var dx = ux - BridgeX;
-          var dy = uy - BridgeY;
-          if (dx * dx + dy * dy < 500f * 500f)
-          {
-            c.PassedBridge = true;
-            IssuePointOrder(u, "move", DalaranX, DalaranY);
-          }
-          else if (GetUnitCurrentOrder(u) == 0)
-          {
-            IssuePointOrder(u, "move", BridgeX, BridgeY);
-          }
-        }
-        else
-        {
-          var dx = ux - DalaranX;
-          var dy = uy - DalaranY;
-          if (dx * dx + dy * dy < 500f * 500f)
-          {
-            c.Resolved = true;
-            if (c.DeathTrig != null)
-            {
-              DestroyTrigger(c.DeathTrig);
-              c.DeathTrig = null;
-            }
+      if (!horse.PassedBridge)
+      {
+        horse.PassedBridge = true;
+        IssuePointOrder(u, "move", DalaranX, DalaranY);
+        return;
+      }
 
-            SetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD,
-              GetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD) + c.Gold);
-            RemoveUnit(u);
-            _convoys.RemoveAt(i);
-            DisplayTimedTextToPlayer(_lordaeron, 0, 0, 12f,
-              "|cffffcc00Tax Convoy delivered to Dalaran!|r Lordaeron receives " + I2S(c.Gold) + " gold.");
-          }
-          else if (GetUnitCurrentOrder(u) == 0)
-          {
-            IssuePointOrder(u, "move", DalaranX, DalaranY);
-          }
+      horse.Done = true;
+      horse.Convoy.Delivered++;
+      SetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD,
+        GetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD) + horse.Gold);
+      RemoveUnit(u);
+      DisplayTimedTextToPlayer(_lordaeron, 0, 0, 12f,
+        "|cffffcc00A tax horse reached Dalaran!|r Lordaeron receives " + I2S(horse.Gold) + " gold.");
+    }
+
+    // a horse died: its third is lost; the whole convoy lost (none delivered, none turned back) = a Tax Coin where the
+    // last one fell
+    private static void Lost(TaxHorse horse)
+    {
+      var convoy = horse.Convoy;
+      var remaining = 0;
+      for (var i = 0; i < convoy.Horses.Count; i++)
+      {
+        if (!convoy.Horses[i].Done)
+        {
+          remaining++;
         }
       }
+
+      if (remaining > 0 || convoy.Delivered > 0 || convoy.Returned > 0)
+      {
+        GreatAlliance.Tell("|cffff6666A horse of the Imperial Tax Convoy has fallen!|r Its "
+                           + I2S(horse.Gold) + " gold are lost.", 10f);
+        return;
+      }
+
+      CreateItem(TaxCoinItem, horse.X, horse.Y);
+      GreatAlliance.Tell("|cffff6666The Imperial Tax Convoy has been intercepted!|r A 250-gold Tax Coin drops from the "
+                         + "wreckage.", 12f);
     }
   }
 }

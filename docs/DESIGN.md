@@ -176,6 +176,9 @@ Heroes listed by the concept go along; others follow the chain. Timing: at the t
 
 ### 7. Great Alliance (Arthas games only)
 
+*Replaced in 0.80.4* by TODO C1 as decided on 2026-12-06 and built (`docs/FEATURES.md`, "The Great Alliance"): from
+the start on both paths, a vote of the southern kingdoms at the Hourglass, a truce, then war. Kept as history.
+
 - **Start**: North (Lordaeron, Quel'thalas, Dalaran / Gilneas) and South (Stormwind, Ironforge, Kul Tiras) are one team (`TeamSetup.Alliance`), the Thandol rocks are gone, the **Imperial Tax** (South -> North) runs. Garithos games use WL's default North / South teams instead -- no tax, no Defias, no dissolution. The Thandol vote is retired.
 - **Lore anchor**: the first Alliance of Lordaeron broke apart over Terenas' levy for the internment camps -- Gilneas, Stromgarde and Quel'thalas refused to pay.
 - **Dissolution -- first trigger wins**: D2 tax vote passes · Lordaeron's HQ falls · the Lich King's Ascension · Archimonde consumes the World Tree. Then the Great Alliance becomes the North Alliance, the payers form the South Alliance; every coin paid north bought nothing.

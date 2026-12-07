@@ -269,7 +269,7 @@ Engine / API
   check its requirements first (`AiTech.RequirementsMet`, `gen_upgrade_reqs.py`), and a research a quest asks for
   (`ObjectiveResearch`) is never granted to that quest's faction: the quest never sees it, and the research cannot be
   started again -- the quest can never finish. The bots got Felsteel Refining without the Great Forge, and the
-  Scourge's free Flight blocked "Sapphiron" (found after 0.80.3).
+  Scourge's free Flight blocked "Sapphiron" (found in 0.80.4).
 - **An item uses only one active ability**: a second one (Guardian's Abjuration beside the Book of Medivh's spell
   book) is never castable. More spells on one item go into its spell book (`Aspb`: spell list, minimum / maximum
   spells = their count; the spells as unit abilities, `aite` 0).

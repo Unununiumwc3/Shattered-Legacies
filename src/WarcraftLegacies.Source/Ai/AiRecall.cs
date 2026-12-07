@@ -6,7 +6,7 @@ namespace WarcraftLegacies.Source.Ai
 {
   // 0.79.0 (maintainer): EMERGENCY HQ TELEPORT. A bot whose headquarters is under attack while its army is far away (or
   // a human sniping its HQ / HQ CP) calls its troops home -- and its allied bots send help.
-  // - HQ (post-0.80.3, maintainer): unique, named buildings only -- every capital the bot owns (Stratholme,
+  // - HQ (0.80.4, maintainer): unique, named buildings only -- every capital the bot owns (Stratholme,
   //   Feathermoon ..., not only the essential ones) and its faction's registered headquarters
   //   (AiBuildSites.Headquarters, the timelines' Hq types). Never a type a worker builds or a building upgrades into
   //   (a hall or castle in a headquarters list), no "biggest town hall" fallback: without such a building, no recall.
@@ -171,7 +171,7 @@ namespace WarcraftLegacies.Source.Ai
       return cached;
     }
 
-    // post-0.80.3: the bot's recall destinations (see the head comment) -- unique, named buildings only: every
+    // 0.80.4: the bot's recall destinations (see the head comment) -- unique, named buildings only: every
     // capital it owns and its faction's registered headquarters, never a type a worker builds or a building upgrades
     // into. Empty = no recall.
     internal static List<unit> HqOf(player p)
@@ -220,7 +220,7 @@ namespace WarcraftLegacies.Source.Ai
       return list;
     }
 
-    // post-0.80.3: types on a worker's build menu or a building's upgrade list (AiBuildData, the fork's data merged in
+    // 0.80.4: types on a worker's build menu or a building's upgrade list (AiBuildData, the fork's data merged in
     // by AiApi.AddBuildData at setup) -- ordinary halls and castles, never a recall destination. Built on first use.
     private static HashSet<int> _buildable;
 

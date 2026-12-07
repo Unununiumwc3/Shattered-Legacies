@@ -38,6 +38,13 @@ WL_ELITE = ["RV01", "RV02", "RK01", "RK02", "RT01", "RT02", "RZ03", "RZo1", "ZB2
 ELITE_CONDITION = "RZe0"
 # 0.88.0: other researches on the Hourglass (content_088.py + Garithos Frozen Throne choices)
 EXTRA = ["RZq2", "RZgX", "RZgY"]
+# 0.80.4 (TODO C1): the southern kingdoms' vote to leave the Great Alliance (Events/GreatAlliance.cs limits it to
+# Stormwind, Ironforge and Kul Tiras while the alliance stands). Button (3, 0): free on their Hourglasses.
+LEAVE_ALLIANCE = "RZa1"
+LEAVE_ALLIANCE_TEXT = ("Your kingdom votes to leave the Great Alliance. It breaks only when every southern kingdom still "
+                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes, but at least "
+                       "until minute 20; 10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
+                       "When it ends, North and South are at war. The vote cannot be taken back.")
 ELITE = [
     ("Stormwind", ("Stormwind Champions", "BTNTheCaptain"), ("Conjurers", "BTNSorceress")),
     ("Lordaeron", ("Paladins", "BTNHeroPaladin"), ("Pegasus Knights", "BTNGryphonRider")),
@@ -187,7 +194,7 @@ def write(path, data):
 
 
 def building():
-    ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
+    ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA + [LEAVE_ALLIANCE]
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
             mod("uhrt", "always", typ=3), mod("utyp", "ancient,sapper", typ=3), mod("ua1b", -1), mod("ua1d", 1),
@@ -205,6 +212,14 @@ def decision(t):
             mod("greq", cid, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
             mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", text, 1, 3)]
     return {"OldId": "Roch", "NewId": rid, "Unk": [0], "Modifications": mods}
+
+
+def leave_alliance():
+    title = "Leave the Great Alliance"
+    mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", 3), mod("gbpy", 0),
+            mod("gar1", ICONS + "BTNHumanCaptureFlag.blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
+            mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", LEAVE_ALLIANCE_TEXT, 1, 3)]
+    return {"OldId": "Roch", "NewId": LEAVE_ALLIANCE, "Unk": [0], "Modifications": mods}
 
 
 def condition(t):
@@ -235,6 +250,7 @@ def constants():
     lines.append("")
     lines.append("    // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)")
     lines.append(f"    internal const int EliteCondition = {be(ELITE_CONDITION)}; // {ELITE_CONDITION}")
+    lines.append(f"    internal const int LeaveGreatAlliance = {be(LEAVE_ALLIANCE)}; // {LEAVE_ALLIANCE} (0.80.4)")
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
@@ -251,6 +267,7 @@ def main():
     for i in range(len(ELITE)):
         for b in (0, 1):
             write(os.path.join(MAP, "UpgradeData", elite_id(i, b) + ".json"), elite_research(i, b))
+    write(os.path.join(MAP, "UpgradeData", LEAVE_ALLIANCE + ".json"), leave_alliance())
     write(os.path.join(MAP, "UpgradeData", ELITE_CONDITION + ".json"),
           {"OldId": "Roch", "NewId": ELITE_CONDITION, "Unk": [0],
            "Modifications": [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", "Turn 10", 1, 3)]})

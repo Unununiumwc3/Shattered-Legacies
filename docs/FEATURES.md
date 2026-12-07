@@ -37,6 +37,8 @@ ShatteredLegacies/
   Dungeons/
   Events/                       0.88: Theramore / Jaina, Kalecgos (The Nexus), creep bosses, elite choices, the
                                 Kalimdor <-> Northrend crossing, the quilboar plague (objects: content_088.py)
+    GreatAlliance.cs            0.80.4: the Great Alliance -- team, vote, break, truce timer ("The Great Alliance" below);
+                                GreatAllianceVote.cs, GreatAllianceTruce.cs, ThandolBridge.cs, GreatAllianceTaxation.cs
     VoidDungeons.cs             the void-area dungeons (Nazjatar, Shadowforge, Deadmines, Timbermaw Hold, the Exodar):
                                 gates + instances, shut until their fallback opens them (0.83 - 0.87)
     DungeonObjects.g.cs         GENERATED (tools/shattered-legacies/content/void_dungeons.py): their CP types
@@ -502,6 +504,21 @@ Searched like the placements above:
 | Small pockets (2048) | x -16400 .. -12300, y 20500 .. 24500 (east of Shadowforge); along the west edge |
 
 No 6144 x 4096 box is left. A bigger dungeon needs a smaller gap or something moved.
+
+## The Great Alliance (0.80.4)
+
+The concept is TODO C1 as decided on 2026-12-06 (it replaces `docs/DESIGN.md` "Timelines" 7). Code in `Events/`:
+
+| Part | Class | What |
+|---|---|---|
+| team | `GreatAlliance` | at 1 s the members of WL's North and South Alliance (Lordaeron, Dalaran, Quel'thalas; Stormwind, Ironforge, Kul Tiras) join the team "Great Alliance" (shared vision), on both of Lordaeron's paths. `Redirect` (used by `ChangeTeam.JoinOrAlone`) sends North / South joins to it while it stands. A 5-s watch sets the vote's limits, lets bots vote, breaks the alliance |
+| vote | `GreatAllianceVote` | research `RZa1` "Leave the Great Alliance" on every Hourglass (`gen_hourglass.py`, `HourglassData.LeaveGreatAlliance`), allowed only for the southern kingdoms in it on their start faction; it breaks when all of them have voted (none left = it stands). Bots vote at once (`AiApi.FreeOrder`) |
+| truce | `GreatAlliance.Break`, `GreatAllianceTruce` | members back to the North / South Alliance (traditional team; others North); truce 15 min (at least until 20:00) before 30:00, 10 min after; the sides allied without vision, pair by pair (also players who join a side later); "Truce" timer dialog; then war (`War`) |
+| bridge | `ThandolBridge` | open at 20:00 while it stands and when the truce ends (every LTrc on the span dies); sealed for the truce by own invulnerable LTrc at WL's ten rock spots (WL's turn-30 removal does not know them), units on the span put down at their side's end |
+| tax | `GreatAllianceTaxation` | 10% of the southern kingdoms' CP income per turn into a chest (refund ledger per payer); every 4 turns once the span is open three Pack Horses (`nZg0`) of Stormwind carry it to Dalaran for Lordaeron, a third each; a Defias ambush at 1 of 3 sites, pinged and visible while the convoy is out; ends with the break, Stormwind's fall or Lordaeron's |
+
+The bot needs nothing of its own: allied players are not attacked, its route graph follows the span's rocks
+(`AiRouteLive.CheckRocks`, gate "thandol").
 
 ## Tools (`tools/shattered-legacies/`)
 

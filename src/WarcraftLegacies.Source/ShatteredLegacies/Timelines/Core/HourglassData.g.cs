@@ -50,6 +50,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)
     internal const int EliteCondition = 1381655856; // RZe0
+    internal const int LeaveGreatAlliance = 1381654833; // RZa1 (0.80.4)
     internal const int EliteStormwindA = 1381655857; // RZe1 Stormwind Champions
     internal const int EliteStormwindB = 1381656369; // RZg1 Conjurers
     internal const int EliteLordaeronA = 1381655858; // RZe2 Paladins

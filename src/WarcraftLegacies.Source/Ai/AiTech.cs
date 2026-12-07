@@ -81,7 +81,7 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
     }
-    // post-0.80.3: the first MiscAll research the bot lacks, may get (NeverGrantTo) and whose requirements are met; a
+    // 0.80.4: the first MiscAll research the bot lacks, may get (NeverGrantTo) and whose requirements are met; a
     // blocked one (Flight before turn 6) no longer holds up the ones behind it, and no credit is spent on it.
     internal static void SpendBuildingCredit(player p, int pid)
     {
@@ -104,7 +104,7 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
-    // post-0.80.3: may a free research be granted at this level? Its requirements of every level up to this one
+    // 0.80.4: may a free research be granted at this level? Its requirements of every level up to this one
     // (AiUpgradeReqs.g.cs, from the map data) must be met -- the check WC3 makes before a player researches it.
     // A requirement repeated N times needs N units of that type or the research at level N.
     internal static bool RequirementsMet(player p, int id, int level)
