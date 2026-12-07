@@ -189,9 +189,7 @@ namespace WarcraftLegacies.Source.Ai
       var job = new AltarJob { Altar = altar, Type = type, Issued = SimpleBot.Clock };
       HeroJobs[pid].Add(job); // register before the native, which may emit START synchronously
       var order = hero == null ? type : 852039;
-      // 0.80.5: free heroes / revives per difficulty (AiDifficulty); paid ones need the gold (WC3 refuses otherwise)
-      var free = SimpleBot.HasPerks(p) && (hero == null ? AiDifficulty.FreeHeroes : AiDifficulty.FreeRevives);
-      var accepted = free ? AiTech.FreeOrder(p, altar, order, hero)
+      var accepted = SimpleBot.HasPerks(p) ? AiTech.FreeOrder(p, altar, order, hero)
         : hero == null ? IssueImmediateOrderById(altar, order) : IssueTargetOrderById(altar, order, hero);
       if (!accepted)
       {
@@ -285,7 +283,7 @@ namespace WarcraftLegacies.Source.Ai
             }
           }
         }
-        if ((!perks || !AiDifficulty.FreeHeroes) && GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) < GetUnitGoldCost(hid))
+        if (!perks && GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) < GetUnitGoldCost(hid))
         {
           return true; // available but too expensive right now -> save
         }

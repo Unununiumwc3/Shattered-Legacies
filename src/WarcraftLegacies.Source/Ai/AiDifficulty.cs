@@ -3,13 +3,12 @@ namespace WarcraftLegacies.Source.Ai
   // 0.35.1: bot strength vote. 49 s into the game every human player gets a dialog (majority wins; a tie goes to the
   // option closest to the default; no vote = the default). Shown only if there are bots.
   // 0.80.5 (TODO C4, maintainer): BOT DIFFICULTY instead of bonus gold alone. The old easiest level (Recruit: bots lose
-  // about 50 gold per minute, everything else free) is now the HARDEST; four easier levels below it. The difficulty
-  // decides, for bots with perks (not a fair autopilot):
-  //   * the gold per production turn (SimpleBot.BotGoldBonus; the -gold* debug commands still override it),
+  // about 50 gold per minute, everything else free) is now the HARDEST; four easier levels below it.
+  // 0.80.6 (maintainer): the levels change only the RHYTHM of the free tech -- every level keeps the gold (Gold) and
+  // free heroes and revives. The difficulty decides, for bots with perks (not a fair autopilot):
   //   * when the free weapon / armor upgrades come (AiConfig.CombatUpgrades, +1 level every UpgradeEvery s, max 5),
   //   * the free unit / ability researches (AiUpgrades' tech pool: steps = ResearchStart + one per ResearchEvery s
-  //     + one per ResearchPerCps CPs captured; the misc researches with the pool),
-  //   * free heroes and free revives at the altar (else the bot pays, and saves for a hero).
+  //     + one per ResearchPerCps CPs captured).
   // The dialog shows the short names; after the vote one announcement lists what the bots get.
   internal static class AiDifficulty
   {
@@ -19,13 +18,11 @@ namespace WarcraftLegacies.Source.Ai
 
     //                                          hardest ............................. easiest
     internal static readonly string[] Names = { "Warlord", "Commander", "Veteran", "Soldier", "Recruit" };
-    private static readonly int[] Gold = { -13, -13, -19, -25, -25 };                // per production turn (~x4 per min)
-    private static readonly int[] UpgradeEvery = { 600, 900, 1200, 1800, 0 };        // s per free combat level; 0 = none
+    private const int Gold = -13;                                                    // per production turn, every level
+    private static readonly int[] UpgradeEvery = { 600, 900, 1200, 1500, 1800 };     // s per free combat level
     private static readonly int[] ResearchStart = { 2, 1, 1, 0, 0 };                 // pool steps at once
-    private static readonly int[] ResearchEvery = { 120, 240, 300, 600, 0 };         // s per pool step; 0 = no pool
-    private static readonly int[] ResearchPerCps = { 1, 2, 3, 0, 0 };                // CPs captured per step; 0 = none
-    private static readonly bool[] HeroesFree = { true, true, true, false, false };
-    private static readonly bool[] RevivesFree = { true, false, false, false, false };
+    private static readonly int[] ResearchEvery = { 120, 180, 240, 360, 480 };       // s per pool step
+    private static readonly int[] ResearchPerCps = { 1, 2, 3, 4, 0 };                // CPs captured per step; 0 = none
 
     internal static int Level = DefaultLevel;
 
@@ -37,9 +34,6 @@ namespace WarcraftLegacies.Source.Ai
     private static bool _closed;
 
     internal static string Name => Names[Level];
-    internal static bool FreeHeroes => HeroesFree[Level];
-    internal static bool FreeRevives => RevivesFree[Level];
-    internal static bool FreeResearch => ResearchEvery[Level] > 0;
 
     // free combat upgrade level at this game time (0 = none yet / never)
     internal static int CombatLevel(float clock)
@@ -69,7 +63,7 @@ namespace WarcraftLegacies.Source.Ai
 
     public static void Setup()
     {
-      SimpleBot.BotGoldBonus = Gold[Level];
+      SimpleBot.BotGoldBonus = Gold;
       var t = CreateTimer();
       TimerStart(t, ShowAt, false, Show);
     }
@@ -156,7 +150,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       Level = best;
-      SimpleBot.BotGoldBonus = Gold[best];
+      SimpleBot.BotGoldBonus = Gold;
       var text = "|cff00ffffBot difficulty: " + Names[best] + "|r (" + I2S(Votes[best]) + " of " + I2S(_voters)
                  + " votes). " + Describe();
       for (var i = 0; i < 24; i++)
@@ -170,33 +164,19 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       SimpleBot.LogPin("bot difficulty vote: " + Names[best] + " (" + I2S(Votes[best]) + "/" + I2S(_voters)
-                       + " votes) -> bonus gold " + I2S(Gold[best]));
+                       + " votes)");
     }
 
     // what the bots get at the current level, for the announcement
     internal static string Describe()
     {
-      var gold = Gold[Level];
-      var s = "Bots get " + I2S(gold) + " gold per production turn (about " + I2S(gold * 4) + " per minute)";
-      var every = UpgradeEvery[Level];
-      s = s + (every > 0
-        ? "; free weapon and armor upgrades: +1 level every " + I2S(every / 60) + " minutes (up to 5)"
-        : "; no free weapon or armor upgrades");
-      var res = ResearchEvery[Level];
-      if (res > 0)
-      {
-        var perCps = ResearchPerCps[Level];
-        s = s + "; free unit and ability researches: " + (ResearchStart[Level] > 0 ? I2S(ResearchStart[Level])
-          + " at once, " : "") + "one every " + I2S(res / 60) + " minutes"
-          + (perCps > 0 ? " and one per " + I2S(perCps) + " control point(s) captured" : "");
-      }
-      else
-      {
-        s = s + "; no free researches";
-      }
-
-      return s + "; heroes " + (HeroesFree[Level] ? "free" : "paid") + ", revives "
-             + (RevivesFree[Level] ? "free" : "paid") + ".";
+      var s = "Bots get free heroes and revives; free weapon and armor upgrades: +1 level every "
+              + I2S(UpgradeEvery[Level] / 60) + " minutes (up to 5)";
+      var perCps = ResearchPerCps[Level];
+      s = s + "; free unit and ability researches: " + (ResearchStart[Level] > 0 ? I2S(ResearchStart[Level])
+        + " at once, " : "") + "one every " + I2S(ResearchEvery[Level] / 60) + " minutes"
+        + (perCps > 0 ? " and one per " + I2S(perCps) + " control point(s) captured" : "");
+      return s + ". Bots lose about " + I2S(-Gold * 4) + " gold per minute.";
     }
   }
 }

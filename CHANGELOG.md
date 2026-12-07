@@ -5,6 +5,24 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.80.6 - Difficulty = the rhythm of free tech; tax convoy pings
+
+### Map
+
+- **Imperial Tax** (0.80.4 playtest as Stormwind, alliance kept: no convoy seen): the first convoy leaves the moment
+  the Thandol Span opens at 20:00 (it waited for the next 4-turn mark -- 24:00 when the turn came first), the next
+  ones every 4 turns. The convoy is pinged in gold at Stormwind when it leaves and on its first horse every 20 s while
+  it is out; the ambush stays pinged in red.
+
+### Bot
+
+- **Difficulty (maintainer)**: the levels change only the rhythm of the free tech. Every level keeps the gold (about
+  -50 per minute, the old Recruit) and free heroes and revives (0.80.5 made heroes / revives paid on the easy levels);
+  combat upgrades +1 every 10 / 15 / 20 / 25 / 30 min, researches from 2 + 1/2 min + 1/CP (Warlord) down to one per
+  8 min (Recruit). The announcement after the vote says so.
+- A bot's gold no longer goes below 0 through the penalty (0.43.1 let it; a suspect in the 0.80.5 crash on the
+  easiest level -- the cause is not confirmed).
+
 ## 0.80.5 - Food cap and bot difficulty (TODO C4); Great Alliance and fallback fixes
 
 ### Map

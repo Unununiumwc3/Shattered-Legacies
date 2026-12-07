@@ -124,6 +124,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         ThandolBridge.Open();
         Tell("|cffffcc00The Thandol Span is open.|r The armies of the Great Alliance can cross between north and south.",
           15f);
+        GreatAllianceTaxation.OnBridgeOpen(); // 0.80.6: the first tax convoy leaves at once
       }
     }
 

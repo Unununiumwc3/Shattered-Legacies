@@ -29,6 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private const int Horses = 3;
     private const float AmbushVision = 900f;
     private const int MoveOrder = 851986; // "move"
+    private const float PingEvery = 20f;  // 0.80.6: the convoy's ping while it is out
 
     private static readonly int ConvoyType = FourCC("nZg0");
     private static readonly int TaxCoinItem = FourCC("IZg0");
@@ -57,6 +58,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       internal readonly List<fogmodifier> Vision = new();
       internal int Delivered;
       internal int Returned;
+      internal float NextPing;
     }
 
     private sealed class TaxHorse
@@ -193,15 +195,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       _turnCounter++;
-      if (_turnCounter % 4 == 0 && _taxChest > 0 && ThandolBridge.IsOpen)
+      if (_turnCounter % 4 == 0 && ThandolBridge.IsOpen)
       {
-        Dispatch(Sender(), _taxChest);
-        _taxChest = 0;
-        for (var i = 0; i < 24; i++)
-        {
-          _paid[i] = 0;
-        }
+        SendChest();
       }
+    }
+
+    private static void SendChest()
+    {
+      var sender = Sender();
+      if (_taxChest <= 0 || sender == null)
+      {
+        return;
+      }
+
+      Dispatch(sender, _taxChest);
+      _taxChest = 0;
+      for (var i = 0; i < 24; i++)
+      {
+        _paid[i] = 0;
+      }
+    }
+
+    // 0.80.6 (playtest: no convoy seen): the first convoy leaves the moment the Thandol Span opens (it waited for the
+    // next 4-turn mark -- 24:00 if the turn came before the opening), the next one 4 turns later
+    internal static void OnBridgeOpen()
+    {
+      if (!_active || _stopped || !GreatAlliance.Standing)
+      {
+        return;
+      }
+
+      _turnCounter = 0;
+      SendChest();
     }
 
     // the chest goes back to its payers; no more tax
@@ -288,7 +314,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       GreatAlliance.Tell("|cffffcc00Imperial Tax Convoy dispatched!|r Three pack horses carry " + I2S(gold)
                          + " gold from Stormwind to Dalaran -- scouts report Defias raiders gathering near "
                          + AmbushName[site] + "!", 14f);
-      PingMinimapEx(ax, ay, 5f, 255, 64, 64, true);
+      PingMinimapEx(ax, ay, 5f, 255, 64, 64, true);       // the ambush: red
+      PingMinimapEx(SwX, SwY, 5f, 255, 220, 0, false);    // 0.80.6: the convoy: gold, again every PingEvery s
+      convoy.NextPing = GreatAlliance.Now + PingEvery;
       if (_convoyTask == null)
       {
         _convoyTask = AiApi.Every("tax convoy tick", 1.5f, TickConvoys);
@@ -315,6 +343,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           }
         }
 
+        if (open > 0 && GreatAlliance.Now >= convoy.NextPing)
+        {
+          convoy.NextPing = GreatAlliance.Now + PingEvery;
+          PingConvoy(convoy);
+        }
+
         if (open == 0)
         {
           for (var f = 0; f < convoy.Vision.Count; f++)
@@ -324,6 +358,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           }
 
           _convoys.RemoveAt(ci);
+        }
+      }
+    }
+
+    // 0.80.6: a gold ping on the first horse still on its way
+    private static void PingConvoy(Convoy convoy)
+    {
+      for (var i = 0; i < convoy.Horses.Count; i++)
+      {
+        var horse = convoy.Horses[i];
+        if (!horse.Done)
+        {
+          PingMinimapEx(horse.X, horse.Y, 3f, 255, 220, 0, false);
+          return;
         }
       }
     }

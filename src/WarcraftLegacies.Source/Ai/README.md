@@ -26,10 +26,11 @@ The repository that hosts the bot keeps the rest at its root: `AGENTS.md`, `CHAN
 ## Playing with bots
 
 - **Bot difficulty vote** 49 s into the game (0.80.5, `AiDifficulty`), hardest first: Warlord (the old easiest level:
-  bots lose ~50 gold/min, combat upgrades +1 every 10 min, research steps 2 + 1/2 min + 1/CP, free heroes and
-  revives), Commander, Veteran (default), Soldier, Recruit (bots lose ~100 gold/min, nothing free). The level sets the
-  gold, the pace of the free combat upgrades and unit / ability researches, and whether heroes and revives are free;
-  the announcement after the vote lists it. Majority wins; ties go toward the default; no votes = the default.
+  combat upgrades +1 every 10 min, research steps 2 + 1/2 min + 1/CP), Commander, Veteran (default), Soldier,
+  Recruit (upgrades every 30 min, one research per 8 min). 0.80.6: the level sets only the pace of the free combat
+  upgrades and unit / ability researches; every level keeps the gold (~ -50/min, never below 0) and free heroes and
+  revives. The announcement after the vote lists it. Majority wins; ties go toward the default; no votes = the
+  default.
 - `-autopilot` hands your faction to the AI; type it again to take over. All players are told.
   - **Fair** (release build, `Access = Off`): the AI plays with your own resources — no bot bonuses, 60 s cooldown.
   - **Test** (`HostOnly`/`Everyone`): full bot treatment (gold subsidy, free techs, revives, missions, waves).

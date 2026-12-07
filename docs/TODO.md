@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.5.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.6.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -43,6 +43,14 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   - Nafien's Bear's Charge no longer ends on a cliff the bear cannot leave.
   - One multiplayer game with two clients up to minute 2 (the 0.90.1 start drop) -- 0.91.0 changes code that
     runs in the first minute (the fork's timers, the log folder, the gates).
+- [you] **0.80.6 -- the crash on the easiest level (0.80.5)**: not reproduced here (no build in the sandbox). If a
+  game still crashes: say whether WC3 closes (an error window?) or freezes, the minute, the difficulty, and send
+  `War3Log.txt` + `WLAI_checkpoint.txt` / `WLAI_heartbeat.txt` (a freeze: the post-mortem first, `docs/TESTING.md`).
+  0.80.6 removed the two suspects (paid heroes / revives, negative bot gold). Try Recruit and Veteran once each.
+- [you] **0.80.6 -- tax convoy**: as Stormwind, keep the alliance: at 20:00 "The Thandol Span is open" and at once a
+  gold ping at Stormwind (the convoy: three Pack Horses) and a red ping (the Defias ambush, visible); the gold ping
+  follows the convoy every 20 s. `-taxconvoy` works in debug builds only (a release build answers that access is
+  off).
 - [you] **0.80.5 -- the fixes** (`CHANGELOG.md`):
   - The tax: the scoreboard line "Imperial Tax: N gold in the chest, ..." while the Great Alliance stands; the first
     convoy (three Pack Horses) leaves at the 4-turn mark after 20:00 with an ambush pinged red. Without waiting:
@@ -60,7 +68,8 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
     however many farms you build; a CP's tooltip names the rule.
   - Heroes cost no food (training and revive, all factions, also the fork's).
   - The vote at 0:49: "Bot difficulty (hardest first)": Warlord, Commander, Veteran (default), Soldier, Recruit; after
-    it one line lists what the bots get. Dump header: `difficulty=<name>`. Warlord should feel like the old Recruit.
+    it one line lists what the bots get. Dump header: `difficulty=<name>`. Warlord should feel like the old Recruit;
+    0.80.6: every level keeps free heroes and revives, only the tech comes slower.
   - Afterwards (C4): is the late game still too crowded (units on the map in the heartbeat)? Compare Warlord with
     Veteran and Recruit.
 - [you] **0.80.4 -- the Great Alliance (C1)**, one game as a southern kingdom (Stormwind is best: it sends the tax):
@@ -102,15 +111,17 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   alliance breaks at about 1:05, the truce runs to 20:00, and there is never a tax or a convoy (the 0.80.4 playtest:
   "no convoy, no bandits"). Keep it, or let bots vote later (e.g. at 20:00, when the span opens, or when a human
   northern kingdom is in it)? *Open*.
-- [you] **0.80.5 difficulty levels, defaults to confirm** (`Ai/AiDifficulty.cs`, one row per level, hardest first):
+- [you] **Difficulty levels (0.80.6: the rhythm of free tech only), defaults to confirm** (`Ai/AiDifficulty.cs`,
+  hardest first). Every level: -13 gold per production turn (~ -50/min, never below 0), free heroes and revives, the
+  misc researches (Flight, Oil Prospecting) per 2 CPs captured.
 
-  | Level | Gold / production turn (~ per min) | Free combat upgrades | Free researches (start + 1 per N min + 1 per N CPs) | Heroes / revives |
-  |---|---|---|---|---|
-  | Warlord (= the old Recruit) | -13 (-50) | +1 every 10 min | 2 + 1/2 min + 1/CP | free / free |
-  | Commander | -13 (-50) | every 15 min | 1 + 1/4 min + 1 per 2 CPs | free / paid |
-  | Veteran (default) | -19 (-75) | every 20 min | 1 + 1/5 min + 1 per 3 CPs | free / paid |
-  | Soldier | -25 (-100) | every 30 min | 1/10 min | paid / paid |
-  | Recruit | -25 (-100) | none | none (no misc researches either) | paid / paid |
+  | Level | Free combat upgrades | Free researches (start + 1 per N min + 1 per N CPs captured) |
+  |---|---|---|
+  | Warlord (= the old Recruit) | +1 every 10 min | 2 + 1 per 2 min + 1 per CP |
+  | Commander | every 15 min | 1 + 1 per 3 min + 1 per 2 CPs |
+  | Veteran (default) | every 20 min | 1 + 1 per 4 min + 1 per 3 CPs |
+  | Soldier | every 25 min | 1 per 6 min + 1 per 4 CPs |
+  | Recruit | every 30 min | 1 per 8 min |
 
   The food cap: 50 + 5 per CP (*default* from C4), the faction's food maximum still on top; the CPs keep their +3
   food; the bot's own unit budget (30 + 5 per CP army food, `-cap`) stays below it.
