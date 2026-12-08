@@ -20,11 +20,15 @@ import struct
 import sys
 import glob
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from food_rules import CP_TEXT  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 MAP = os.path.join(ROOT, "mapdata", "WarcraftLegacies")
 OUT_CS = os.path.join(ROOT, "src", "WarcraftLegacies.Source", "ShatteredLegacies", "Dungeons", "DungeonObjects.g.cs")
 UNITS = os.path.join(MAP, "Units", "Dungeon_ControlPoints.json")
 
+AZJOL_SEAT = (-19950, -26916)  # 0.81.2: in front of the Spider Kingdom's HQ (AzjolNerub.cs)
 MARKER = {10: "A0LO", 15: "A0MW", 20: "A0NR", 25: "A0NU", 30: "A0NS", 50: "A0NT"}  # income -> marker ability
 
 # 0.84: the dungeons' waygates (stock Waygate with another model; the code places them, Core/Effects/Instance.cs):
@@ -40,7 +44,7 @@ GATES = [
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)
 CPS = [
-    ("nZv0", "Undercity", "Undercity", "幽暗城", 20, -16003, -30167),            # maintainer's spot
+    ("nZv0", "Undercity", "Undercity", "幽暗城", 20, -13571, -30167),            # maintainer's spot (0.81.2: 2432 east)
     ("nZv1", "EternalPalace", "Eternal Palace", "永恒王宫", 25, 10432, -31040),  # 24p n05Q "Nazjatar"
     ("nZv2", "HeartOfAzeroth", "Heart of Azeroth", "艾泽拉斯之心", 30, 13632, -28928),  # 24p n0A0
     ("nZv3", "LightlessCavern", "Lightless Cavern", "无光洞穴", 15, 16448, -29376),  # 24p n05W
@@ -51,11 +55,27 @@ CPS = [
     ("nZv6", "SiegeFoundry", "Siege Foundry", "攻城铸造厂", 15, -19328, 23936),      # 24p n00P "Molten Core"
     # 0.87 (maintainer): the throne by it is the Dark Iron HQ -- the Throne Room is their seat (was Tavern District)
     ("nZv7", "ThroneRoom", "Throne Room", "王座厅", 10, -15232, 23360),             # 24p n00O "Blackrock Spire"
-    ("nZv8", "Deadmines", "The Deadmines", "死亡矿井", 20, -20544, -27008),       # 24p n078 "Temple of Ahn'Qiraj"
-    ("nZv9", "GoblinFoundry", "Goblin Foundry", "地精铸造厂", 10, -22448, -28384),
-    ("nZva", "IroncladCove", "Ironclad Cove", "铁甲湾", 15, -19728, -30304),
+    # 0.81.2: the Deadmines moved to the north-west corner (terrain/void_layout_0812.py)
+    ("nZv8", "Deadmines", "The Deadmines", "死亡矿井", 20, -26176, 21120),       # 24p n078 "Temple of Ahn'Qiraj"
+    ("nZv9", "GoblinFoundry", "Goblin Foundry", "地精铸造厂", 10, -28080, 19744),
+    ("nZva", "IroncladCove", "Ironclad Cove", "铁甲湾", 15, -25360, 17824),
     # 0.87 (maintainer): the Furbolgs' den behind the Totem Lodge (a Felwood glade copied into the void)
     ("nZve", "TimbermawHold", "Timbermaw Hold", "木喉要塞", 10, -22316, 13560),
+    # 0.81.0 Deepholm (by hand until 0.81.2); 0.81.2 (maintainer): the Twilight's Hammer's start CP, Deepholm rebuilt
+    ("nZvg", "DeepholmCore", "Deepholm Core", "深岩之洲核心", 20, -27132, 1497),
+    ("nZvh", "TherazanesThrone", "Therazane's Throne", "塞拉赞恩王座", 15, -25816, 4580),
+    ("nZvi", "MastersGate", "Masters' Gate", "大师之门", 15, -27466, 6530),
+    ("nZvj", "LorthunasGate", "Lorthuna's Gate", "洛苏纳之门", 15, -26216, 9380),  # the rift opens from it
+    # 0.81.2: the Nerubian Tunnels (Ahn'Qiraj -> Azjol-Nerub)
+    ("nZvk", "KithixsDelve", "Kith'ix's Delve", "基希克斯洞穴", 10, -26620, -17916),
+    ("nZvl", "RuinsOfAzjAqir", "Ruins of Azj'Aqir", "阿兹阿基尔废墟", 15, -27050, -25500),
+    ("nZvm", "GildedGate", "The Gilded Gate", "镀金之门", 10, -25150, -31250),
+    # 0.81.2: Azjol-Nerub (the Spider Kingdom's seat in front of its HQ)
+    ("nZvn", "AzjolNerub", "Azjol-Nerub", "艾卓-尼鲁布", 30, AZJOL_SEAT[0], AZJOL_SEAT[1]),
+    ("nZvo", "BroodPit", "The Brood Pit", "育雏深坑", 15, -21916, -29716),
+    ("nZvp", "HadronoxsLair", "Hadronox's Lair", "哈多诺克斯之巢", 15, -17520, -30252),
+    # 0.81.2: the Scarlet island off Northrend
+    ("nZvq", "ScarletHarbour", "Scarlet Harbour", "血色港口", 15, -10116, 21912),
 ]
 
 
@@ -78,14 +98,13 @@ def set_course():
         {"Id": "aran", "Level": 1, "Type": 2, "Value": 99999},
         {"Id": "acdn", "Level": 1, "Type": 2, "Value": 300},
         {"Id": "Ncl1", "Level": 1, "Type": 2, "Value": 0},
-        {"Id": "Ncl2", "Level": 1, "Value": 2},
+        {"Id": "Ncl2", "Level": 1, "Value": 0},
         {"Id": "Ncl3", "Level": 1, "Value": 1},
         {"Id": "Ncl5", "Level": 1, "Value": 0},
         {"Id": "Ncl6", "Level": 1, "Type": 3, "Value": "blizzard"},
         {"Id": "atp1", "Level": 1, "Type": 3, "Value": "Set Course"},
         {"Id": "aub1", "Level": 1, "Type": 3,
-         "Value": "The Exodar flies to the landing spot nearest the target point. 90 seconds in flight -- nobody "
-                  "gets in or out meanwhile. Only while the Exodar's bridge is held by the draenei or their master."},
+         "Value": "Opens the dimensional navigation chart to set course for one of 9 named regions across Azeroth and Outland. Requires holding the Exodar bridge."},
     ]
     return {"OldId": "ANcl", "NewId": SET_COURSE, "Unk": [0], "Modifications": mods}
 
@@ -101,6 +120,17 @@ def add_to_generator():
                 m["Value"] = ",".join(parts + [SET_COURSE])
     with open(path, "w", encoding="utf-8") as f:
         f.write(json.dumps(d, indent=2, ensure_ascii=False))
+
+
+def merged_save(path, data):
+    """0.81.2: an object file the script owns keeps the fields other scripts or hands added (the script's own win)"""
+    if os.path.exists(path):
+        old = json.load(open(path, encoding="utf-8-sig"))
+        key = lambda m: (m["Id"], m.get("Level"), m.get("Variation"))
+        own = {key(m) for m in data["Modifications"]}
+        data = dict(data)
+        data["Modifications"] = data["Modifications"] + [m for m in old.get("Modifications", []) if key(m) not in own]
+    save(path, data)
 
 
 def save(path, data):
@@ -139,6 +169,8 @@ def unit_type(code, name, income):
             {"Id": "urac", "Type": 3, "Value": "creeps"},
             {"Id": "unam", "Type": 3, "Value": name},
             {"Id": "ussc", "Type": 1, "Value": 1.5},
+            {"Id": "ufma", "Value": 3},
+            {"Id": "utub", "Value": CP_TEXT, "Type": 3},
         ],
     }
 
@@ -192,19 +224,26 @@ def main(check):
     if problems or check:
         return 1 if problems else 0
 
-    start = max(u["CreationNumber"] for u in ours) + 1
+    # 0.81.2: a CP keeps its creation number (new ones get the next free numbers)
+    earlier = {u["TypeId"]: u["CreationNumber"] for u in json.load(open(UNITS, encoding="utf-8"))} \
+        if os.path.exists(UNITS) else {}
+    start = max([u["CreationNumber"] for u in ours] + list(earlier.values())) + 1
     units = []
-    for i, (code, const, name, cn, income, x, y) in enumerate(CPS):
-        save(os.path.join(MAP, "UnitData", code + ".json"), unit_type(code, name, income))
-        save(os.path.join(MAP, "UnitData.zhCN", code + ".json"), zh(code, cn))
-        units.append(placed(code, x, y, start + i))
+    for code, const, name, cn, income, x, y in CPS:
+        merged_save(os.path.join(MAP, "UnitData", code + ".json"), unit_type(code, name, income))
+        merged_save(os.path.join(MAP, "UnitData.zhCN", code + ".json"), zh(code, cn))
+        number = earlier.get(le(code))
+        if number is None:
+            number = start
+            start += 1
+        units.append(placed(code, x, y, number))
     save(UNITS, units)
     for code, _, name, cn, model, scale in GATES:
-        save(os.path.join(MAP, "UnitData", code + ".json"), gate_type(code, name, model, scale))
+        merged_save(os.path.join(MAP, "UnitData", code + ".json"), gate_type(code, name, model, scale))
         zg = zh(code, cn)
         zg["OldId"] = "nwgt"
-        save(os.path.join(MAP, "UnitData.zhCN", code + ".json"), zg)
-    save(os.path.join(MAP, "AbilityData", SET_COURSE + ".json"), set_course())
+        merged_save(os.path.join(MAP, "UnitData.zhCN", code + ".json"), zg)
+    merged_save(os.path.join(MAP, "AbilityData", SET_COURSE + ".json"), set_course())
     add_to_generator()
     lines = [
         "// <auto-generated>",

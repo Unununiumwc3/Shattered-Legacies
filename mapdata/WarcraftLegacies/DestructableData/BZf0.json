@@ -1,0 +1,19 @@
+{
+  "OldId": "ATtr",
+  "NewId": "BZf0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "bnam",
+      "Type": 3,
+      "Value": "Ashenvale Tree (logging)"
+    },
+    {
+      "Id": "bsuf",
+      "Type": 3,
+      "Value": "(the forest line)"
+    }
+  ]
+}

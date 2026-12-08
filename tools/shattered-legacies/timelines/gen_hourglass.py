@@ -37,7 +37,7 @@ WL_ELITE = ["RV01", "RV02", "RK01", "RK02", "RT01", "RT02", "RZ03", "RZo1", "ZB2
 # (3, 2); open from turn 10 (the condition RZe0, granted by code).
 ELITE_CONDITION = "RZe0"
 # 0.88.0: other researches on the Hourglass (content_088.py + Garithos Frozen Throne choices)
-EXTRA = ["RZq2", "RZgX", "RZgY"]
+EXTRA = ["RZq2", "RZgX", "RZgY", "RZx8"]  # 0.81.2: RZx8 Fell the Ashenvale Line (content_0812.py)
 # 0.80.4 (TODO C1): the southern kingdoms' vote to leave the Great Alliance (Events/GreatAlliance.cs limits it to
 # Stormwind, Ironforge and Kul Tiras while the alliance stands). Button (3, 0): free on their Hourglasses.
 LEAVE_ALLIANCE = "RZa1"

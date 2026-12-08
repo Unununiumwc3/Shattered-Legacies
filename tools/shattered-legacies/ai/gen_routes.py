@@ -116,7 +116,7 @@ def rock_types():
     picked up. WALLS = other custom destructables based on LTrc (never removed, e.g. B008 Ashenvale tree blockade,
     B01L outside-Kalimdor blockade): {code: half size}, from their pathing texture; none = no pathing (B000).
     Before 0.46.3 all LTrc-based customs counted as trees (OldId 'LTrc' has 'T' as second letter)."""
-    removable = {"LTrc"}
+    removable = {"LTrc", "BZf0"}  # 0.81.2: BZf0 = the forest line's logging trees (Terrain/ForestLine.cs fells them)
     files = []
     for base, dirs, names in os.walk(os.path.join(ROOT, "src", "WarcraftLegacies.Source")):
         dirs[:] = [d for d in dirs if d not in ("bin", "obj")]

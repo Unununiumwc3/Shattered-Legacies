@@ -89,7 +89,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       if (_statue != null)
       {
         // CreateUnit may displace a building from the unwalkable hill. Restore the editor anchor.
-        SetUnitX(_statue, -22380.629f);
+        SetUnitX(_statue, -18668.629f); // 0.81.2: Shadowforge moved 3712 east in 0.81.1
         SetUnitY(_statue, 23577.186f);
       }
       Protect(DarkIronObjects.ShadowforgeBlackMarket);

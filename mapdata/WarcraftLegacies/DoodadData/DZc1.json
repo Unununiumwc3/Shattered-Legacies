@@ -1,0 +1,114 @@
+{
+  "OldId": "IRcy",
+  "NewId": "DZc1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "dnam",
+      "Type": 3,
+      "Value": "Crystal (Red)"
+    },
+    {
+      "Id": "dptx",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "dtil",
+      "Type": 3,
+      "Value": "*"
+    },
+    {
+      "Variation": 1,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 1,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 2,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 2,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 3,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 3,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 4,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 4,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 5,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 5,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 6,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 6,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 7,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 7,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 8,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 8,
+      "Id": "dvb1",
+      "Value": 40
+    },
+    {
+      "Variation": 9,
+      "Id": "dvg1",
+      "Value": 40
+    },
+    {
+      "Variation": 9,
+      "Id": "dvb1",
+      "Value": 40
+    }
+  ]
+}

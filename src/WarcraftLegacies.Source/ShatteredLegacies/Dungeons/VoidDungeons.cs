@@ -29,6 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal static Instance Timbermaw;
     internal static Instance Exodar;
     internal static Instance Deepholm;
+    internal static Instance AzjolNerub;
 
     internal static void Setup()
     {
@@ -58,8 +59,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         Shadowforge.UseEntrance(cities[0], 11400f, -9336f);
       }
 
-      Deadmines = Make("Deadmines", new Rectangle(-23168f, -31616f, -18944f, -23040f), circle, -22304f, -24032f,
-        -22304f, -24288f); // 0.81.1: east of the Nerubian Tunnels
+      Deadmines = Make("Deadmines", new Rectangle(-28672f, 16512f, -24576f, 25088f), circle, -27936f, 24096f,
+        -27936f, 23840f); // 0.81.2: the north-west corner (void_layout_0812.py)
       Deadmines.PlaceEntrance(DungeonObjects.DeadminesEntrance, 7721f, -17503f, 7721f, -17253f);
 
       Timbermaw = new Instance("Timbermaw Hold", new Rectangle(-23808f, 13056f, -21760f, 14976f), circle, -22116f,
@@ -70,16 +71,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         FurbolgFallback.LodgeX, FurbolgFallback.LodgeY - 260f);
       SetUnitOwner(Timbermaw.Entrance, Player(26), true); // Neutral Extra like before (README): visible, a building
 
-      // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25718, 15181) (0.81.1: 384 west)
-      Exodar = new Instance("The Exodar", new Rectangle(-28672f, 12800f, -25472f, 16128f), circle, -25718f, 15181f,
-        -25974f, 15181f);
+      // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25718, 14029) (0.81.1: 384 west;
+      // 0.81.2: 1152 south)
+      Exodar = new Instance("The Exodar", new Rectangle(-28672f, 11648f, -25472f, 14976f), circle, -25718f, 14029f,
+        -25974f, 14029f);
       Exodar.Prepare(new int[0], new float[0], new float[0]);
 
-      // Deepholm: entrance opens on Turn 15. 0.81.0: moved into the void west of Kalimdor; 0.81.1 rebuilt longer after
-      // the maintainer's blueprint (tools/shattered-legacies/terrain/void_layout_0811.py): the gate stands in the exit
-      // chamber in the north-west, Deathwing's forge in the Stonecore in the south-west; the way winds between them
-      Deepholm = Make("Deepholm", new Rectangle(-28416f, -1920f, -23552f, 11392f), circle, -27656f, 10800f,
-        -27656f, 10544f);
+      // Deepholm: 0.81.0 moved into the void west of Kalimdor; 0.81.1 rebuilt longer after the maintainer's blueprint;
+      // 0.81.2 (tools/shattered-legacies/terrain/void_layout_0812.py): the Twilight's Hammer start in the Stonecore
+      // (south), Deathwing's forge on the Crimson Expanse above it, the gate in the exit chamber in the north-west. The
+      // rift opens when the Twilight's Hammer holds Lorthuna's Gate and has the Ritual of the Rift (DeepholmEvent).
+      Deepholm = Make("Deepholm", new Rectangle(-28416f, -1920f, -23552f, 10368f), circle, -27616f, 9730f,
+        -27616f, 9474f);
+
+      // 0.81.2 (maintainer): Azjol-Nerub at the bottom of the void, walkable from the Nerubian Tunnels (the Gilded Gate);
+      // its door to Northrend: the inner gate at the arch on its east side, the world entrance by the Icecrown gate
+      // beside Sapphiron's lair. Open from the start (the Spider Kingdom is contested: AzjolNerub.cs).
+      AzjolNerub = Make("Azjol-Nerub", new Rectangle(-23168f, -31744f, -16640f, -24704f), circle, -17780f, -29847f,
+        -18036f, -29847f);
+      AzjolNerub.PlaceEntrance(circle, -2728f, 18824f, -2760f, 18470f);
+      Open(AzjolNerub);
+      AzjolNerubSeat.Setup();
     }
 
     private static Instance Make(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,

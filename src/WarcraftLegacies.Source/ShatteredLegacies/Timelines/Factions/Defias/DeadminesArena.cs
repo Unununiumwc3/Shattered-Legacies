@@ -15,20 +15,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   {
     // Bottom-left natural hill amphitheatre: hills/rocks enclose West/North/South; flat walkable floor at height 5.8-6.1,
     // 1700u S of Goblin Foundry, 2700u W of Ironclad Cove, completely off all dungeon transit routes.
-    internal const float ArenaX = -22446f;
-    internal const float ArenaY = -30078f;
-    private const float FenceX = -21996f;
-    private const float FenceStartY = -30478f;
+    // 0.81.2: the Deadmines moved to the north-west corner (-5632, +48128: void_layout_0812.py)
+    internal const float ArenaX = -28078f;
+    internal const float ArenaY = 18050f;
+    private const float FenceX = -27628f;
+    private const float FenceStartY = 17650f;
     private const float FenceSpacing = 170f;
     private const int FenceSegments = 6;
-    private const float PocketMinX = -23046f;
-    private const float PocketMaxX = -21976f;
-    private const float PocketMinY = -30728f;
-    private const float PocketMaxY = -29448f;
+    private const float PocketMinX = -28678f;
+    private const float PocketMaxX = -27608f;
+    private const float PocketMinY = 17400f;
+    private const float PocketMaxY = 18680f;
     private const float ScanRadius = 680f;
-    private const float PushExitX = -21816f;
-    private const float FallbackExitX = -21796f;
-    private const float FallbackExitY = -30028f;
+    private const float PushExitX = -27448f;
+    private const float FallbackExitX = -27428f;
+    private const float FallbackExitY = 18100f;
     private const float PitRadius = 320f;
     private const float LeaveRadius = 420f;
     private const float PushCooldown = 2f;
@@ -151,7 +152,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 
     private static void FindWalkablePushPoint(float uy, out float outX, out float outY)
     {
-      var baseY = uy < -30308f ? -30308f : (uy > -29748f ? -29748f : uy); // 0.81.1: -128
+      var baseY = uy < 17820f ? 17820f : (uy > 18380f ? 18380f : uy); // 0.81.1: -128; 0.81.2: +48128
       for (var step = 0; step < 2; step++)
       {
         var nx = PushExitX + step * 128f;

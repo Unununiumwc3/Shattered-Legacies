@@ -6,9 +6,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
   // tools/shattered-legacies/terrain/void_layout_0811.py places:
   //   Deepholm -> Ny'alotha: the passage south of Deepholm's west wall (Doodads/Dungeon_Deepholm.json);
   //   Ahn'Qiraj -> the Nerubian Tunnels: the tunnel mouth in Ahn'Qiraj's west wall (Doodads/Dungeon_NerubianTunnels.json).
-  // The rocks are invulnerable from the start; Open(seal) kills them (for the events that open the passages; not wired
-  // yet). The bot's route graph keeps a route across rocks (gen_routes.py: a rock group) closed while they stand.
-  // Deepholm's rocks on the blocked ramp to Deathwing's hill are NOT a seal: players may break those.
+  // The rocks are invulnerable from the start; Open(seal) kills them. 0.81.2: Ahn'Qiraj's quest "The Sundered Tunnels"
+  // opens the tunnels (Dungeons/AzjolNerub.cs); the Ny'alotha seal has no event yet. The bot's route graph keeps a
+  // route across rocks (gen_routes.py: a rock group) closed while they stand.
   internal static class Seals
   {
     internal const int Nyalotha = 0;

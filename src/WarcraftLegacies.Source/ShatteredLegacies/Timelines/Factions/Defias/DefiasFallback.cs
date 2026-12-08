@@ -17,8 +17,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   //   Keep), never defeated.
   internal static class DefiasFallback
   {
-    internal const float StartX = -22304f; // the Deadmines, by the inner gate (0.81.1: + 5504, -128)
-    internal const float StartY = -24528f;
+    internal const float StartX = -27936f; // the Deadmines, by the inner gate (0.81.1: + 5504, -128; 0.81.2: -5632, +48128)
+    internal const float StartY = 23600f;
     private const float CampX = 7787f;     // Westfall's bandit camp (WL's creeps)
     private const float CampY = -17311f;
     internal static readonly ExclusivePath Path = new("Defias Brotherhood", Prepare, Run, StartX, StartY);

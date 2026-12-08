@@ -26,8 +26,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
   // takes the Exodar's bridge (its CP) gains the draenei's service. They can still be defeated.
   internal static class DraeneiFallback
   {
-    private const float StartX = -26816f; // inside the ship (0.86: -22592, 7008 on Azuremyst; 0.81.1: 384 west)
-    private const float StartY = 14176f;
+    private const float StartX = -26816f; // inside the ship (0.86: -22592, 7008 on Azuremyst; 0.81.1: 384 west; 0.81.2: 1152 south)
+    private const float StartY = 13024f;
 
     internal const string ConquestText =
       "|cffffcc00The Exodar's bridge has fallen.|r Velen bows to the ship's new masters -- the draenei serve them now.";

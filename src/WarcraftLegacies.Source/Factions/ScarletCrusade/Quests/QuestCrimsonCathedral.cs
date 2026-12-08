@@ -21,7 +21,8 @@ public sealed class QuestCrimsonCathedral : QuestData
   {
     _crimsonCathedral = crimsonCathedral;
     AddObjective(new ObjectiveQuestComplete(newhearthglen));
-    AddObjective(new ObjectiveControlPoint(UNIT_N00F_SHOLAZAR_BASIN));
+    // [SL] 0.81.2 (maintainer): the cathedral stands on the Scarlet island off Northrend now, by Scarlet Harbour
+    AddObjective(new ObjectiveControlPoint(ShatteredLegacies.Dungeons.DungeonObjects.ScarletHarbour));
     ResearchId = UPGRADE_R04H_QUEST_COMPLETED_THE_CRIMSON_CATHEDRAL;
     if (crimsonCathedral.Unit != null)
     {
@@ -45,5 +46,5 @@ public sealed class QuestCrimsonCathedral : QuestData
 
   /// <inheritdoc/>
   protected override string RewardDescription =>
-    "Brigitte Abbendis gains the Divine Intervention ability, and you gain control of the Crimson Cathedral in Sholazar Bassin";
+    "Brigitte Abbendis gains the Divine Intervention ability, and you gain control of the Crimson Cathedral on the Scarlet island";
 }

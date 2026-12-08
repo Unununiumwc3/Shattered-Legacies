@@ -2,34 +2,43 @@ using System.Collections.Generic;
 using MacroTools.Cinematics;
 using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer
 {
-  // Place the Highlands camp once faction assignment has finished. The fortress and
+  // Place the camp once faction assignment has finished. The fortress and
   // its workshops are awarded by The Cursed Fortress when the team captures its CP.
+  // 0.81.2 (maintainer): the cult starts IN DEEPHOLM -- its camp in the Stonecore, the Deepholm Core its start CP. It
+  // has to walk out (the rift opens with Lorthuna's Gate and the Ritual of the Rift: DeepholmEvent) -- that slows it
+  // down, Ironforge is not rushed any more. The Twilight Citadel stays in the Southern Highlands, Neutral Passive and
+  // invulnerable, until "Return to the Highlands" (hold the Southern Highlands CP) hands it back with the pass's gate.
   internal static class TwilightStart
   {
     internal const int Slot = 19; // P20
-    private const float CitadelX = 19015f;
-    private const float CitadelY = -6411f;
+    internal const float CitadelX = 19015f;
+    internal const float CitadelY = -6411f;
     private const float GateX = 18048f; // the wooden gate of the pass (h00L)
     private const float GateY = -2176f;
     private static readonly int Watchtower = FourCC("B01W"); // the 24p's big watchtowers (scale 1.94 there)
 
+    // the camp in the Stonecore (tools/shattered-legacies/terrain/void_layout_0812.py: open, buildable ground)
+    internal const float BaseX = -27008f;
+    internal const float BaseY = -448f;
     private static readonly (int Type, float X, float Y)[] Camp =
     {
-      (TwilightHammerObjects.TwilightCitadel, CitadelX, CitadelY),
-      (TwilightHammerObjects.GreatHall, 19136f, -6912f),
-      (TwilightHammerObjects.AltarOfVisions, 19072f, -5952f),
-      (TwilightHammerObjects.Burrow, 18688f, -6016f),
-      (TwilightHammerObjects.Burrow, 18816f, -6784f),
-      (TwilightHammerObjects.Burrow, 19456f, -6784f),
-      (TwilightHammerObjects.Burrow, 19456f, -6144f),
-      (TwilightHammerObjects.Lookout, 18688f, -5824f),
-      (TwilightHammerObjects.Lookout, 19584f, -7040f),
-      (TwilightHammerObjects.Lookout, 19392f, -5952f),
+      (TwilightHammerObjects.GreatHall, BaseX, BaseY),
+      (TwilightHammerObjects.AltarOfVisions, -27712f, 256f),
+      (TwilightHammerObjects.Burrow, -26304f, -1152f),
+      (TwilightHammerObjects.Burrow, -26304f, -768f),
+      (TwilightHammerObjects.Burrow, -26688f, -1344f),
+      (TwilightHammerObjects.Burrow, -27200f, -1280f),
+      (TwilightHammerObjects.Lookout, -27008f, 448f),
+      (TwilightHammerObjects.Lookout, -27968f, -448f),
+      (TwilightHammerObjects.Lookout, -26048f, -384f),
     };
+
+    private static unit _citadel;
 
     internal static void Setup()
     {
@@ -51,8 +60,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       }
 
       TwilightHammerFallback.Prepare(); // the port and the Highlands buildings (also the turning point's preparation)
-      ClearCreeps(CitadelX, CitadelY, 900f);
-      StartCps.Give(p, UNIT_N09F_SOUTHERN_HIGHLANDS);
+      StartCps.Give(p, DungeonObjects.DeepholmCore);
       for (var i = 0; i < Camp.Length; i++)
       {
         Place(p, Camp[i].Type, Camp[i].X, Camp[i].Y);
@@ -60,12 +68,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
       for (var i = 0; i < 5; i++)
       {
-        Place(p, TwilightHammerObjects.Cultist, 19648f + 64f * (i % 2), -6784f - 64f * (i / 2));
+        Place(p, TwilightHammerObjects.Cultist, -26624f + 64f * (i % 2), -448f - 64f * (i / 2));
       }
-      Gate(p);
+
+      // the citadel waits in the Highlands for "Return to the Highlands"
+      _citadel = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), TwilightHammerObjects.TwilightCitadel, CitadelX, CitadelY,
+        270f);
+      SetUnitInvulnerable(_citadel, true);
+      if (GetLocalPlayer() == p)
+      {
+        SetCameraPosition(BaseX, BaseY);
+      }
+
       DeepholmEvent.Setup(p);
       MawOfMadness.Setup(p);
       AiApi.LogPin("Twilight's Hammer starts (P20)");
+    }
+
+    // "Return to the Highlands": the citadel and the pass's gate go to the cult
+    internal static void ReturnToHighlands(player p)
+    {
+      if (_citadel != null && GetUnitTypeId(_citadel) != 0 && GetUnitState(_citadel, UNIT_STATE_LIFE) > 0.405f)
+      {
+        ClearCreeps(CitadelX, CitadelY, 900f);
+        SetUnitOwner(_citadel, p, true);
+        SetUnitInvulnerable(_citadel, false);
+      }
+
+      Gate(p);
     }
 
     private static void Place(player p, int type, float x, float y)

@@ -5,6 +5,51 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.81.2 - The Twilight's Hammer starts in Deepholm; Azjol-Nerub joins the Nerubian Tunnels
+
+### Map
+
+Agreed with the maintainer on 2026-12-08 (sketches v3). One-shot terrain tool `tools/shattered-legacies/terrain/
+void_layout_0812.py`; the CPs and creeps come from `content/void_dungeons.py` / `content/dungeon_content.py`, the new
+objects from `content/content_0812.py`.
+
+- **The swap**: Azjol-Nerub moves to the bottom of the void (where the Deadmines were) -- the far end of the Nerubian
+  Tunnels walks straight into its lower halls through **the Gilded Gate**, no portal. The Deadmines go to the
+  north-west corner, the Undercity 2,432 east, the Exodar 1,152 south (Deepholm gave 1,024 in the north). Every gap
+  stays at least 1,536 (Timbermaw's coast about 1,300 as before).
+- **Azjol-Nerub**: a wall all round (the 24p halls ran to the map's edges), the stray walls in the void east of it gone,
+  more eggs and webs. Its door to Northrend: the arch on its east side <-> the Icecrown gate by Sapphiron's lair (open
+  from the start). **The Spider Throne** (HQ, trains nerubians, 10 food) stands in the throne hall, Neutral Passive and
+  invulnerable until won: by the Scourge through WL's **War of the Spider** (it now also asks for the Azjol-Nerub CP),
+  or by Ahn'Qiraj through **The Sundered Tunnels** (turn 16: the tunnel seal opens) and **Reclaim Azjol-Nerub**. CPs
+  Azjol-Nerub (30 gold, in front of the throne), the Brood Pit and Hadronox's Lair (15).
+- **The Nerubian Tunnels**: CPs Kith'ix's Delve, the Ruins of Azj'Aqir and the Gilded Gate.
+- **Deepholm, reworked**: every plateau is walkable with ramps (6 corners wide), corridors at least 640 wide, walkable
+  pockets nobody could reach are rock. South to north: the Stonecore (the cult's base), the Crimson Expanse above it
+  (the Deepholm Core and Deathwing's forge), the Temple of Earth, Therazane's Throne, Masters' Gate, the way north to
+  Lorthuna's Gate and the exit chamber. Red, white and purple crystals, mushrooms, rubble. New CPs Therazane's Throne,
+  Masters' Gate and Lorthuna's Gate (15 gold) with creeps. The passage's end in Ny'alotha is an entrance now: the
+  tomb stays (a little west), the mountains and walls that blocked it are gone, two obelisks flank the seal.
+- **The Twilight's Hammer starts in Deepholm**: the camp in the Stonecore, the Deepholm Core its start CP (no more
+  guards there). The rift opens when the cult holds **Lorthuna's Gate** and has researched **Ritual of the Rift** (at a
+  hall; bots order it) -- no turn any more; about 13,000 walking from the base to the gate. The Twilight Citadel waits in
+  the Southern Highlands, invulnerable, until **Return to the Highlands** (hold the Southern Highlands CP) hands it back
+  with the pass's gate.
+- **The forest line**: no trees around Mannoroth's spot; once Mannoroth is slain, the Orcish Horde can research **Fell
+  the Ashenvale Line** at the Hourglass of Fate -- a gap in the middle of the line (the bot's routes open with it).
+- **Scarlet Harbour**: the island's own CP (murlocs); the Crimson Cathedral stands on the island and its quest asks for
+  Scarlet Harbour instead of Sholazar Basin.
+- More creeps in Deepholm, the tunnels and Azjol-Nerub -- around the CPs and in open halls and dead ends.
+- Fixed: the War Camp and the Dragon Hatchery of the Deepholm event stood in the Nerubian Tunnels (Deepholm's pre-0.81
+  spot); the Dark Iron fallback put Thaurissan's statue back at Shadowforge's pre-0.81.1 spot (in the void).
+
+### Tools
+
+- `void_dungeons.py` is the CPs' source again (the Deepholm Core in it, food fields; object files keep fields others
+  added; CPs keep their creation numbers).
+- `gen_routes.py`: the logging trees (BZf0) are a removable group; routes regenerated (668 non-CP nodes, 24 edges behind
+  rock groups).
+
 ## 0.81.1 - The void rearranged: Deepholm with hills, the Nerubian Tunnels, a north-south forest line
 
 ### Map

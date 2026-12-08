@@ -10,6 +10,8 @@
 - SHADOWFORGE (Dark Iron): the Throne of Thaurissan (their HQ) replaces the throne doodad by the Throne Room, the
   Statue of Thaurissan replaces the big dwarf statue by the Siege Foundry, the Shadowforge Black Market stands by the
   Treasury -- Neutral Passive (the code makes them invulnerable and hands the throne to the Dark Iron).
+- 0.81.2 (maintainer): Deepholm's three CPs, the Nerubian Tunnels' and Azjol-Nerub's three each and Scarlet Harbour are
+  guarded (FREE: camps without a CP in the open spaces and dead ends of those three).
 Camp spots: rings around the CP (300 .. 650), open ground (map_query), 110 apart.
 Writes
   mapdata/WarcraftLegacies/Units/Dungeon_Content.json
@@ -36,8 +38,36 @@ CAMPS = [
     ("Gishan Cavern", 12352, -27392, [("nmrv", 2), ("nmbg", 2), ("nhyh", 2)]),
     ("Dark Iron Treasury", -18432, 22784, [("n0CG", 3), ("n0CF", 1)]),
     ("Siege Foundry", -19328, 23936, [("n0CG", 2), ("n0CF", 1), ("n0CC", 1)]),
-    ("Goblin Foundry", -22448, -28384, [("ngir", 2), ("nkol", 1), ("nkob", 3)]),
-    ("Ironclad Cove", -19728, -30304, [("ngir", 1), ("nkot", 2), ("nkog", 2), ("nkol", 1), ("nkob", 2)]),
+    ("Goblin Foundry", -28080, 19744, [("ngir", 2), ("nkol", 1), ("nkob", 3)]),       # 0.81.2: Deadmines moved
+    ("Ironclad Cove", -25360, 17824, [("ngir", 1), ("nkot", 2), ("nkog", 2), ("nkol", 1), ("nkob", 2)]),
+    # 0.81.2 (maintainer): Deepholm (the Deepholm Core is the Twilight's Hammer's start CP: unguarded)
+    ("Therazane's Throne", -25816, 4580, [("n02G", 1), ("n02H", 2), ("ngst", 1)]),
+    ("Masters' Gate", -27466, 6530, [("nggr", 1), ("ngst", 2), ("ngrk", 1)]),
+    ("Lorthuna's Gate", -26216, 9380, [("nele", 2), ("n02H", 2), ("nggr", 1)]),
+    # 0.81.2: the Nerubian Tunnels
+    ("Kith'ix's Delve", -26620, -17916, [("nnwa", 2), ("nnwl", 1), ("nspr", 2)]),
+    ("Ruins of Azj'Aqir", -27050, -25500, [("nnwa", 2), ("nnwr", 1), ("nnws", 1), ("nspb", 2)]),
+    ("The Gilded Gate", -25150, -31250, [("nnws", 1), ("nnwa", 2), ("nnwl", 1)]),
+    # 0.81.2: Azjol-Nerub
+    ("Azjol-Nerub", -19950, -26916, [("nnwq", 1), ("nnws", 2), ("nnwa", 2), ("nnwr", 1)]),
+    ("The Brood Pit", -21916, -29716, [("nspd", 4), ("nspb", 2), ("nnwl", 1)]),
+    ("Hadronox's Lair", -17520, -30252, [("nnws", 1), ("nanc", 2), ("nnwa", 1)]),
+    # 0.81.2: the Scarlet island
+    ("Scarlet Harbour", -10116, 21912, [("nmrl", 2), ("nmrr", 1), ("nmrm", 1), ("ntrt", 1)]),
+]
+# 0.81.2 (maintainer): creeps in the open spaces and dead ends too (no CP): spot, camp, ring
+FREE = [
+    ("Deepholm: the Temple of Earth", -27166, 4230, [("ngrk", 2), ("n02H", 1)]),
+    ("Deepholm: Needlerock Chasm", -26066, 6730, [("ngst", 2)]),
+    ("Deepholm: the Crumbling Depths", -25116, 1500, [("n02H", 2), ("ngrk", 1)]),
+    ("Tunnels: the north turn", -27380, -13950, [("nspr", 2), ("nspd", 3)]),
+    ("Tunnels: the dead end", -26700, -21100, [("nanc", 1), ("nspb", 2)]),
+    ("Tunnels: the west hall", -28050, -18600, [("nnwa", 2)]),
+    ("Tunnels: the deep hall", -26200, -27800, [("nspb", 2), ("nnwl", 1)]),
+    ("Azjol-Nerub: the north-west hall", -22300, -25400, [("nnwa", 2), ("nspb", 1)]),
+    ("Azjol-Nerub: the east halls", -17700, -26300, [("nspb", 2), ("nnwl", 1)]),
+    ("Azjol-Nerub: the middle", -20500, -28400, [("nanw", 1), ("nanb", 2)]),
+    ("Azjol-Nerub: the south", -19300, -31100, [("nnwa", 2), ("nspr", 1)]),
 ]
 # doodads replaced by units: (type, x, y) within 64
 REPLACE = [("BOth", -14923, 24065), ("D006", -18669, 23577)]
@@ -89,7 +119,7 @@ def main(check):
         taken.append((x, y))
         number += 1
 
-    for name, cx, cy, camp in CAMPS:
+    for name, cx, cy, camp in CAMPS + FREE:
         for code, count in camp:
             for _ in range(count):
                 p = spot(cx, cy, 300, 650)

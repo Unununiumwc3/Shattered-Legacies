@@ -29,11 +29,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
 
     private static readonly float[] X =
     {
-      -16000f, -14880f, -16800f,
-      -17120f, -14880f, -15648f,
-      -15040f, -14912f, -17152f, -17280f,
-      -16448f, -15552f, -16448f,
-      -15552f, -16640f,
+      -13568f, -12448f, -14368f,
+      -14688f, -12448f, -13216f,
+      -12608f, -12480f, -14720f, -14848f,
+      -14016f, -13120f, -14016f,
+      -13120f, -14208f,
     };
 
     private static readonly float[] Y =
@@ -47,9 +47,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
 
     // 0.84 (maintainer): the inner gate is the 24p's iron gate at the southern entrance (its doodad is left out of the
     // copy, the waygate carries its model: DungeonObjects.UndercityGate)
-    private const float GateX = -15401f;  // 0.81.1: + 11136, -52992 (void_layout_0811.py)
+    private const float GateX = -12969f;  // 0.81.1: + 11136, -52992 (void_layout_0811.py); 0.81.2: + 2432
     private const float GateY = -31669f;
-    private const float ArriveX = -15408f; // the middle of 24p "Undercity Interior 1"
+    private const float ArriveX = -12976f; // the middle of 24p "Undercity Interior 1"
     private const float ArriveY = 14656f + Shift;
 
     internal static Instance Square;

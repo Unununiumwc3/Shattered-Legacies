@@ -23,6 +23,8 @@ public sealed class QuestSpiderWar : QuestData
     AddObjective(new ObjectiveControlPoint(UNIT_N08D_ICECROWN_GLACIER));
     AddObjective(new ObjectiveControlPoint(UNIT_N00G_BOREAN_TUNDRA));
     AddObjective(new ObjectiveControlPoint(UNIT_N09H_EN_KILAH));
+    // [SL] 0.81.2 (maintainer): the Spider Kingdom's seat (Azjol-Nerub at the bottom of the void, ShatteredLegacies)
+    AddObjective(new ObjectiveControlPoint(ShatteredLegacies.Dungeons.DungeonObjects.AzjolNerub));
     AddObjective(new ObjectiveUpgrade(UNIT_UNP2_BLACK_CITADEL_SCOURGE_T3, UNIT_UNP1_HALLS_OF_THE_DEAD_SCOURGE_T2));
     AddObjective(new ObjectiveExpire(11, Title));
     AddObjective(new ObjectiveSelfExists());
@@ -36,7 +38,7 @@ public sealed class QuestSpiderWar : QuestData
 
   /// <inheritdoc/>
   protected override string RewardDescription =>
-    "Gain control of a base in Icecrown";
+    "Gain control of a base in Icecrown and the Spider Throne of Azjol-Nerub"; // [SL] 0.81.2: the throne
 
   /// <inheritdoc/>
   protected override void OnFail(Faction completingFaction)
@@ -52,6 +54,7 @@ public sealed class QuestSpiderWar : QuestData
   protected override void OnComplete(Faction completingFaction)
   {
     completingFaction.Player.RescueGroupWithUnburrow(_rescueUnits);
+    ShatteredLegacies.Dungeons.AzjolNerubSeat.Award(completingFaction); // [SL] 0.81.2
     completingFaction.Player?.PlayMusicThematic("war3mapImported\\ScourgeTheme.mp3");
   }
 

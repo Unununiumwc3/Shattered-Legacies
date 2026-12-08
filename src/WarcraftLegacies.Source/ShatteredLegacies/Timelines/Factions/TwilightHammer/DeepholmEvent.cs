@@ -7,18 +7,21 @@ using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer
 {
   /// <summary>
-  /// §4.1 Twilight's Hammer — Deepholm Rift (Turn 15) &amp; Reforge the Destroyer (5-minute troop sacrifice ritual).
+  /// §4.1 Twilight's Hammer — Deepholm Rift &amp; Reforge the Destroyer (5-minute troop sacrifice ritual).
+  /// 0.81.2 (maintainer): the cult starts in Deepholm (TwilightStart). The rift opens when it holds Lorthuna's Gate
+  /// (the CP by Deepholm's exit: grants the condition) and has researched the Ritual of the Rift at a hall
+  /// (content_0812.py) -- no turn any more. A bot orders the research as soon as it may.
   /// </summary>
   internal static class DeepholmEvent
   {
-    private const int OpenTurn = 15;
     private const float ArchX = 19066.375f;
     private const float ArchY = -7316.7227f;
-    // 0.81.1: Deepholm rebuilt (tools/shattered-legacies/terrain/void_layout_0811.py) -- the Stonecore
-    private const float ForgeX = -27266f;
-    private const float ForgeY = -320f;
-    private const float RitualX = -27266f;
-    private const float RitualY = -620f;
+    // 0.81.2: Deepholm rebuilt (tools/shattered-legacies/terrain/void_layout_0812.py) -- on the Crimson Expanse
+    // above the Stonecore, north of the Deepholm Core
+    private const float ForgeX = -27132f;
+    private const float ForgeY = 2480f;
+    private const float RitualX = -27132f;
+    private const float RitualY = 2180f;
     private const float RitualRadius = 360f;
     private const float SacrificeCooldown = 12.0f; // 25 intervals x 12s = 300s (~5 min) for fastest legal mix (6 Battlemasters + 20 Dragonspawn)
     private const float TargetHealth = 12000f;
@@ -52,8 +55,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
       PrepareChamber();
       WatchDeepholmCp();
+      WatchRitual();
 
-      // Phase 1: flicker staggered Purge animations at the arch until Turn 15, then open Deepholm
+      // Phase 1: flicker staggered Purge animations at the arch until the rift opens
       var step = 0;
       AiRepeat flicker = null;
       flicker = AiApi.Every("deepholm rift", 1.2f, () =>
@@ -61,13 +65,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         if (_riftOpen)
         {
           flicker.Stop();
-          return;
-        }
-
-        if (GameTimeManager.Turn >= OpenTurn)
-        {
-          flicker.Stop();
-          OpenRift();
           return;
         }
 
@@ -106,9 +103,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       // Visibly marked ritual sacrifice area
       _ritualRing = AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", RitualX, RitualY);
 
-      // Chamber production buildings handed over when Twilight captures Deepholm Core CP
-      var b1 = CreateUnit(waiting, FourCC("oZw4"), -27500f, -17200f, 270f);
-      var b2 = CreateUnit(waiting, FourCC("oZw7"), -26380f, -17200f, 270f);
+      // Chamber production buildings handed over while Twilight holds the Deepholm Core CP (0.81.2: its start CP --
+      // they stand in the Stonecore camp)
+      var b1 = CreateUnit(waiting, FourCC("oZw4"), -26240f, 256f, 270f);
+      var b2 = CreateUnit(waiting, FourCC("oZw7"), -27712f, -1088f, 270f);
       SetUnitInvulnerable(b1, true);
       SetUnitInvulnerable(b2, true);
       _chamberProducers.Add(b1);
@@ -145,9 +143,69 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
           }
 
           DisplayTimedTextToPlayer(_twilight, 0, 0, 15f,
-            "|cffff6600Deepholm Core secured!|r Rally Twilight combat troops into the glowing ritual circle before Deathwing to reforge the Destroyer.");
+            "|cffff6600Deepholm Core held!|r The War Camp and the Dragon Hatchery serve the cult. Once the rift is open, rally combat troops into the glowing ritual circle before Deathwing to reforge the Destroyer.");
         }
       });
+    }
+
+    // 0.81.2: Lorthuna's Gate held -> the Ritual of the Rift may be researched; its end opens the rift
+    private static void WatchRitual()
+    {
+      var done = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(done, _twilight, EVENT_PLAYER_UNIT_RESEARCH_FINISH, null);
+      TriggerAddAction(done, () =>
+      {
+        if (GetResearched() == Events.Objects0812.RitualOfTheRift && !_riftOpen)
+        {
+          AiApi.Safe("deepholm rift", OpenRift);
+        }
+      });
+
+      var granted = false;
+      AiRepeat watch = null;
+      watch = AiApi.Every("lorthuna's gate", 3f, () =>
+      {
+        if (_riftOpen)
+        {
+          watch.Stop();
+          return;
+        }
+
+        var cp = AiApi.SafeCp(DungeonObjects.LorthunasGate);
+        if (!granted && cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) == _twilight)
+        {
+          granted = true;
+          SetPlayerTechResearched(_twilight, Events.Objects0812.RitualOfTheRiftCondition, 1);
+          DisplayTimedTextToPlayer(_twilight, 0, 0, 15f,
+            "|cffff6600Lorthuna's Gate is ours!|r Research the Ritual of the Rift at your hall to open the way to the Twilight Highlands.");
+        }
+
+        if (granted && AiApi.IsBot(_twilight) && GetPlayerTechCount(_twilight, Events.Objects0812.RitualOfTheRift, true) == 0)
+        {
+          OrderRitual();
+        }
+      });
+    }
+
+    // a bot: the first hall that takes the order researches the ritual (free, like the other event researches)
+    private static void OrderRitual()
+    {
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, _twilight, null);
+      unit u;
+      var ordered = false;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        var t = GetUnitTypeId(u);
+        if (!ordered && (t == TwilightHammerObjects.GreatHall || t == TwilightHammerObjects.Stronghold
+                         || t == TwilightHammerObjects.Fortress) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+        {
+          ordered = AiApi.FreeOrder(_twilight, u, Events.Objects0812.RitualOfTheRift);
+        }
+      }
+
+      DestroyGroup(g);
     }
 
     private static void OpenRift()
@@ -166,11 +224,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20f,
-          "|cffff6600The rift to Deepholm tears open!|r South of the Twilight Citadel, the elemental realm awaits — and within it sleeps Deathwing.");
+          "|cffff6600The rift to Deepholm tears open!|r The Twilight's Hammer marches out of the elemental realm, south of the Twilight Citadel -- and within it sleeps Deathwing.");
       }
 
       PingMinimap(ArchX, ArchY, 6f);
-      AiApi.LogPin("Deepholm rift opened on Turn " + I2S(GameTimeManager.Turn));
+      AiApi.LogPin("Deepholm rift opened on Turn " + I2S(GameTimeManager.Turn) + " (Ritual of the Rift)");
 
       // Start the 1s sacrifice ritual tick
       AiRepeat rit = null;

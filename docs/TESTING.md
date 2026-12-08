@@ -180,6 +180,26 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.81.2 checks
+
+- **Twilight's Hammer start** (P20): the camp stands in Deepholm's Stonecore, the camera there, the Deepholm Core is
+  theirs, the War Camp and Dragon Hatchery come to them. The rift is shut until they hold Lorthuna's Gate AND researched
+  Ritual of the Rift at a hall (greyed out before). Then the gate opens both ways, the ritual circle works. Bot: does it
+  walk to Lorthuna's Gate and get out?
+- **Return to the Highlands**: the citadel in the Southern Highlands cannot be hurt; holding the Southern Highlands CP
+  gives it (and the pass's gate) to the cult.
+- **Deepholm terrain**: every plateau has a ramp, no narrow corners, nothing stands in the corridors' middle. The
+  Ny'alotha end of the passage looks like an entrance; the seal rocks cannot be damaged.
+- **Azjol-Nerub**: walk from the tunnels' end hall into it (the Gilded Gate). Its door: the circle by the east arch <->
+  the Icecrown gate beside Sapphiron -- both ways from the start. Walls all round, no gap to the void. The Spider Throne
+  cannot be hurt until War of the Spider (Scourge, now with the Azjol-Nerub CP) or Reclaim Azjol-Nerub (Ahn'Qiraj, after
+  The Sundered Tunnels on turn 16) gives it; it trains nerubians (limits 12/6/4/4).
+- **Moved dungeons**: the Deadmines (north-west corner: gate, arena event, the Defias start), the Undercity (gate,
+  buildings), the Exodar (inside, airlock, slipstreams) -- nothing in walls or void.
+- **Forest line**: Mannoroth's spot is free of trees; after his death the Orcish Horde sees Fell the Ashenvale Line at
+  the Hourglass; it opens a gap in the middle; bots path through it afterwards.
+- **Scarlet Harbour**: the CP and its murlocs on the island; the Crimson Cathedral there (hidden until its quest).
+
 ## 0.81.1 void checks
 
 - **Every moved dungeon** (Undercity, Nazjatar, Shadowforge, the Deadmines, the Timbermaw Hold, the Exodar): play or

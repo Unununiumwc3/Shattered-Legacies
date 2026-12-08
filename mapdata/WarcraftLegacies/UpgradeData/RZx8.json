@@ -1,0 +1,65 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZx8",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "gglb",
+      "Value": 0
+    },
+    {
+      "Id": "glmb",
+      "Value": 0
+    },
+    {
+      "Id": "gtib",
+      "Value": 30
+    },
+    {
+      "Id": "gbpx",
+      "Value": 3
+    },
+    {
+      "Id": "gbpy",
+      "Value": 1
+    },
+    {
+      "Level": 1,
+      "Id": "greq",
+      "Type": 3,
+      "Value": "RZx9"
+    },
+    {
+      "Level": 1,
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHumanLumberUpgrade2.blp"
+    },
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Hourglass of Fate)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Fell the Ashenvale Line"
+    },
+    {
+      "Level": 1,
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Fell the Ashenvale Line"
+    },
+    {
+      "Level": 1,
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Freed from the blood curse, the Warsong take their axes to the ancient trees: a gap opens in the middle of the forest line south of Astranaar, wide enough for an army.|n|n|cffffcc00Requires Mannoroth to be slain.|r"
+    }
+  ]
+}

@@ -387,17 +387,22 @@ slipstreams across its border do not work.
 
 ### Done
 
-| Dungeon | 24p source (copied with its wall) | Offset | Our rectangle (0.81.1) | Landmass | Since |
+| Dungeon | 24p source (copied with its wall) | Offset | Our rectangle (0.81.2) | Landmass | Since |
 |---|---|---|---|---|---|
-| Undercity | -28672,14208 .. -25728,17920 | +11136, -46080 | -17536,-31872 .. -14592,-28160 (the bottom band) | 20 `U` | 0.82 |
+| Undercity | -28672,14208 .. -25728,17920 | +13568, -46080 | -15104,-31872 .. -12160,-28160 (the bottom band) | 20 `U` | 0.82 |
 | Nazjatar | 7936,-31488 .. 15744,-26112 | +1536, -512 | 9472,-32000 .. 17280,-26624 (between Outland and Argus) | 21 `V` | 0.83 |
 | Shadowforge (24p Blackrock Depths + Molten Core) | 16256,-32000 .. 22784,-28288 | -36992, +53120 | -20736,21120 .. -14208,24832 | 22 `W` | 0.83 |
-| Deadmines (24p Temple of Ahn'Qiraj) | -28416,-16640 .. -24192,-8064 | +5248, -14976 | -23168,-31616 .. -18944,-23040 (east of the tunnels' corner) | 23 `X` | 0.83 |
+| Deadmines (24p Temple of Ahn'Qiraj) | -28416,-16640 .. -24192,-8064 | -384, +33152 | -28672,16512 .. -24576,25088 (the north-west corner) | 23 `X` | 0.83 |
 | Timbermaw Hold (OUR Felwood glade by the furbolg camp, `--src mapdata/WarcraftLegacies`) | -12416,7680 .. -10368,9600 | -11392, +5376 | -23808,13056 .. -21760,14976 (east of the Exodar) | `.` | 0.87 |
-| The Exodar (OUR Azuremyst base, MOVED: `terrain/exodar_move.py` -- the old place is void now) | -24704,5632 .. -21248,8960 | -4224, +7168 | -28672,12800 .. -25472,16128 | `.` | 0.87 |
-| Azjol-Nerub (24p Azjol-Nerub = the lower halls; the upper part built by `terrain/terrain_081.py`, no gates yet) | -14592,-31360 .. -7808,-26496 | -14208, +49024 | -28672,17920 .. -22144,24960 (the north-west corner) | 25 `Z` | 0.81.0 (new numbering) |
-| Deepholm (built by `terrain/void_layout_0811.py`; a sealed passage south to Ny'alotha) | -- | -- | -28416,-1920 .. -23552,11392 | 24 `Y` | 0.81.1 |
-| The Nerubian Tunnels (built by `terrain/void_layout_0811.py`; from Ahn'Qiraj's west wall, sealed; no exit yet) | -- | -- | -28672,-22784 .. -26112,-13440 + -28672,-32000 .. -24576,-22784 | 26 `[` | 0.81.1 |
+| The Exodar (OUR Azuremyst base, MOVED: `terrain/exodar_move.py` -- the old place is void now) | -24704,5632 .. -21248,8960 | -4224, +6016 | -28672,11648 .. -25472,14976 | `.` | 0.87 |
+| Azjol-Nerub (24p Azjol-Nerub = the lower halls; the upper part built by `terrain/terrain_081.py`; 0.81.2: door to Northrend by Sapphiron, the Spider Throne) | -14592,-31360 .. -7808,-26496 | -8704, -640 | -23168,-31744 .. -16640,-24704 (the bottom, joined to the tunnels) | 25 `Z` | 0.81.0 (new numbering) |
+| Deepholm (`terrain/void_layout_0812.py`; the Twilight's Hammer's start; a sealed passage south to Ny'alotha) | -- | -- | -28416,-1920 .. -23552,10368 | 24 `Y` | 0.81.1 |
+| The Nerubian Tunnels (`terrain/void_layout_0811.py`; from Ahn'Qiraj's west wall, sealed until "The Sundered Tunnels"; the Gilded Gate into Azjol-Nerub) | -- | -- | -28672,-22784 .. -26112,-13440 + -28672,-32000 .. -24576,-22784 | 25 `Z` | 0.81.1 |
+
+0.81.2 (maintainer, `terrain/void_layout_0812.py`, one-shot): Azjol-Nerub swapped with the Deadmines + Undercity --
+Azjol-Nerub at the bottom (the tunnels walk into it), the Deadmines in the north-west corner, the Undercity 2432 east,
+the Exodar 1152 south (Deepholm 1024 shorter in the north). CPs and creeps of the new places: `content/void_dungeons.py`,
+`content/dungeon_content.py`; the throne, the techs: `content/content_0812.py`.
 
 0.81.1 (maintainer's rearrangement, `terrain/void_layout_0811.py`, one-shot): each dungeon moved as a whole (terrain,
 pathing, doodads, units, regions, the code's spots); the Kul Tiras flagship's interior is gone (the old design). The

@@ -6,7 +6,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
   // the control points of the void-area dungeons (docs/FEATURES.md, void dungeons): preplaced, Neutral Hostile
   internal static class DungeonObjects
   {
-    internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -16003, -30167
+    internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -13571, -30167
     internal const int EternalPalace = 1851422257; // nZv1 "Eternal Palace", 25 gold, 10432, -31040
     internal const int HeartOfAzeroth = 1851422258; // nZv2 "Heart of Azeroth", 30 gold, 13632, -28928
     internal const int LightlessCavern = 1851422259; // nZv3 "Lightless Cavern", 15 gold, 16448, -29376
@@ -14,11 +14,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int DarkIronTreasury = 1851422261; // nZv5 "Dark Iron Treasury", 20 gold, -18432, 22784
     internal const int SiegeFoundry = 1851422262; // nZv6 "Siege Foundry", 15 gold, -19328, 23936
     internal const int ThroneRoom = 1851422263; // nZv7 "Throne Room", 10 gold, -15232, 23360
-    internal const int Deadmines = 1851422264; // nZv8 "The Deadmines", 20 gold, -20544, -27008
-    internal const int GoblinFoundry = 1851422265; // nZv9 "Goblin Foundry", 10 gold, -22448, -28384
-    internal const int IroncladCove = 1851422305; // nZva "Ironclad Cove", 15 gold, -19728, -30304
+    internal const int Deadmines = 1851422264; // nZv8 "The Deadmines", 20 gold, -26176, 21120
+    internal const int GoblinFoundry = 1851422265; // nZv9 "Goblin Foundry", 10 gold, -28080, 19744
+    internal const int IroncladCove = 1851422305; // nZva "Ironclad Cove", 15 gold, -25360, 17824
     internal const int TimbermawHold = 1851422309; // nZve "Timbermaw Hold", 10 gold, -22316, 13560
-    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -27266, -1220 (0.81.1: Deepholm rebuilt)
+    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -27132, 1497
+    internal const int TherazanesThrone = 1851422312; // nZvh "Therazane's Throne", 15 gold, -25816, 4580
+    internal const int MastersGate = 1851422313; // nZvi "Masters' Gate", 15 gold, -27466, 6530
+    internal const int LorthunasGate = 1851422314; // nZvj "Lorthuna's Gate", 15 gold, -26216, 9380
+    internal const int KithixsDelve = 1851422315; // nZvk "Kith'ix's Delve", 10 gold, -26620, -17916
+    internal const int RuinsOfAzjAqir = 1851422316; // nZvl "Ruins of Azj'Aqir", 15 gold, -27050, -25500
+    internal const int GildedGate = 1851422317; // nZvm "The Gilded Gate", 10 gold, -25150, -31250
+    internal const int AzjolNerub = 1851422318; // nZvn "Azjol-Nerub", 30 gold, -19950, -26916
+    internal const int BroodPit = 1851422319; // nZvo "The Brood Pit", 15 gold, -21916, -29716
+    internal const int HadronoxsLair = 1851422320; // nZvp "Hadronox's Lair", 15 gold, -17520, -30252
+    internal const int ScarletHarbour = 1851422321; // nZvq "Scarlet Harbour", 15 gold, -10116, 21912
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

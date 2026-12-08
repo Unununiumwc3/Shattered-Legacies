@@ -42,6 +42,11 @@ because they travel with the bot's pull request.
 | `mapdata/WarcraftLegacies/Regions/ExodarBaseUnlock.json`, `SlipstreamArgusOrigin.json`, `SlipstreamTempestOrigin.json`, `Regions.g.cs` | moved 384 west with the Exodar (`ExodarBaseUnlock` cut at the map's left edge) | 0.81.1 |
 | `Setup/AmbianceSetup.cs` | no city sound in `ShipAmbient` (the flagship is gone; `[SL]`) | 0.81.1 |
 | `Factions/Kultiras/KultirasSpells.cs` | a note only: Open Ship (`A0LM`, no unit has it) still points at `ShipInside`, which is inside Nazjatar now (`[SL]`) | 0.81.1 |
+| `Factions/Scourge/Quests/QuestSpiderWar.cs` | War of the Spider also asks for the Azjol-Nerub CP and hands over the Spider Throne (`[SL]`) | 0.81.2 |
+| `Factions/ScarletCrusade/Quests/QuestCrimsonCathedral.cs` | the cathedral's quest asks for Scarlet Harbour instead of Sholazar Basin (`[SL]`) | 0.81.2 |
+| `mapdata/WarcraftLegacies/Units/-7168_22016.json` -> `-11264_22016.json` | the Crimson Cathedral (h09L) moved onto the Scarlet island | 0.81.2 |
+| `mapdata/WarcraftLegacies/Doodads/-23552_-4608.json`, `-24064_-4096.json`, `-24064_-4608.json` | Ny'alotha's north edge: the doodads blocking the Deepholm passage's end removed, the tomb moved west | 0.81.2 |
+| `mapdata/WarcraftLegacies/Environment.json`, `PathingMap.json`, `Regions/ExodarBaseUnlock.json`, `SlipstreamArgusOrigin.json`, `SlipstreamTempestOrigin.json`, `Regions.g.cs` | the void swap (void_layout_0812.py); the Exodar's regions moved with it | 0.81.2 |
 | `mapdata/WarcraftLegacies/UnitData/n00E.json` | WL's Dimensional Generator gets Set Course (`AZv0`, `content/void_dungeons.py`) | 0.87.0 |
 | `Setup/FactionChoiceDialogSetup.cs` | no Draenei pick: the Sentinels' slot plays the Sentinels | 0.80.0 |
 | `Factions/Draenei/DraeneiFaction.cs` | fallback mode (`asFallback`: no Darkshore quest, `RepairHull` for the fallback) | 0.80.0 |
