@@ -43,7 +43,7 @@ public static class AmbianceSetup
     Regions.Stromgarde.AddSound(CityScapeDay);
     Regions.StormwindAmbient2.AddSound(CityScapeDay);
     Regions.Stromwind_antiship.AddSound(CityScapeDay);
-    Regions.ShipAmbient.AddSound(CityScapeDay);
+    // [SL] 0.81.1: no city sound in Regions.ShipAmbient -- the Kul Tiras flagship's interior is gone, Nazjatar lies there
     Regions.Gilneas.AddSound(DalaranRuinsDay);
     Regions.ShadowfangAmbient.AddSound(LordaeronSummerNight);
     Regions.LordamereLakeAmbient.AddSound(IceCrownDay);

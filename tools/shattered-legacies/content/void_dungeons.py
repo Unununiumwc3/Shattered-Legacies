@@ -40,22 +40,22 @@ GATES = [
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)
 CPS = [
-    ("nZv0", "Undercity", "Undercity", "幽暗城", 20, -27139, 22825),            # maintainer's spot
-    ("nZv1", "EternalPalace", "Eternal Palace", "永恒王宫", 25, -22208, -30016),  # 24p n05Q "Nazjatar"
-    ("nZv2", "HeartOfAzeroth", "Heart of Azeroth", "艾泽拉斯之心", 30, -19008, -27904),  # 24p n0A0
-    ("nZv3", "LightlessCavern", "Lightless Cavern", "无光洞穴", 15, -16192, -28352),  # 24p n05W
-    ("nZv4", "GishanCavern", "Gishan Cavern", "吉山洞穴", 10, -20288, -26368),     # 24p n04E
+    ("nZv0", "Undercity", "Undercity", "幽暗城", 20, -16003, -30167),            # maintainer's spot
+    ("nZv1", "EternalPalace", "Eternal Palace", "永恒王宫", 25, 10432, -31040),  # 24p n05Q "Nazjatar"
+    ("nZv2", "HeartOfAzeroth", "Heart of Azeroth", "艾泽拉斯之心", 30, 13632, -28928),  # 24p n0A0
+    ("nZv3", "LightlessCavern", "Lightless Cavern", "无光洞穴", 15, 16448, -29376),  # 24p n05W
+    ("nZv4", "GishanCavern", "Gishan Cavern", "吉山洞穴", 10, 12352, -27392),     # 24p n04E
     # 0.84 (maintainer): the dungeon IS Shadowforge City (its surface building is the entrance) -- its districts
     # 0.86 (maintainer): the Dark Iron's Mercenary Charter -- their Treasury and Siege Foundry (the seat)
-    ("nZv5", "DarkIronTreasury", "Dark Iron Treasury", "黑铁宝库", 20, -22144, 22784),  # 24p n0AA "Blackrock Depths"
-    ("nZv6", "SiegeFoundry", "Siege Foundry", "攻城铸造厂", 15, -23040, 23936),      # 24p n00P "Molten Core"
+    ("nZv5", "DarkIronTreasury", "Dark Iron Treasury", "黑铁宝库", 20, -18432, 22784),  # 24p n0AA "Blackrock Depths"
+    ("nZv6", "SiegeFoundry", "Siege Foundry", "攻城铸造厂", 15, -19328, 23936),      # 24p n00P "Molten Core"
     # 0.87 (maintainer): the throne by it is the Dark Iron HQ -- the Throne Room is their seat (was Tavern District)
-    ("nZv7", "ThroneRoom", "Throne Room", "王座厅", 10, -18944, 23360),             # 24p n00O "Blackrock Spire"
-    ("nZv8", "Deadmines", "The Deadmines", "死亡矿井", 20, -26048, -26880),       # 24p n078 "Temple of Ahn'Qiraj"
-    ("nZv9", "GoblinFoundry", "Goblin Foundry", "地精铸造厂", 10, -27952, -28256),
-    ("nZva", "IroncladCove", "Ironclad Cove", "铁甲湾", 15, -25232, -30176),
+    ("nZv7", "ThroneRoom", "Throne Room", "王座厅", 10, -15232, 23360),             # 24p n00O "Blackrock Spire"
+    ("nZv8", "Deadmines", "The Deadmines", "死亡矿井", 20, -20544, -27008),       # 24p n078 "Temple of Ahn'Qiraj"
+    ("nZv9", "GoblinFoundry", "Goblin Foundry", "地精铸造厂", 10, -22448, -28384),
+    ("nZva", "IroncladCove", "Ironclad Cove", "铁甲湾", 15, -19728, -30304),
     # 0.87 (maintainer): the Furbolgs' den behind the Totem Lodge (a Felwood glade copied into the void)
-    ("nZve", "TimbermawHold", "Timbermaw Hold", "木喉要塞", 10, -14892, 22008),
+    ("nZve", "TimbermawHold", "Timbermaw Hold", "木喉要塞", 10, -22316, 13560),
 ]
 
 

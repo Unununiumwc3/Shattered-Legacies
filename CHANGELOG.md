@@ -5,6 +5,45 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.81.1 - The void rearranged: Deepholm with hills, the Nerubian Tunnels, a north-south forest line
+
+### Map
+
+Terrain and placement (maintainer's sketch, 2026-12-08). One-shot tool: `tools/shattered-legacies/terrain/void_layout_0811.py`
+(refuses a second run). Every dungeon moves as a whole -- terrain, pathing, doodads, preplaced units, regions and the
+code's spots (gates, fallback starts, arenas, spawn points); the dungeons themselves are unchanged.
+
+- **The void rearranged** (closer to where each place lies in the world):
+  - Azjol-Nerub -> the north-west corner (beside Northrend); Shadowforge -> the top band, 3,712 east.
+  - The Exodar stays in the left column (384 west); the Timbermaw Hold east of it, by the Azuremyst coast.
+  - The Undercity -> the bottom band; the Deadmines -> east of the Nerubian Tunnels' corner.
+  - Nazjatar -> between Outland and Argus. The Kul Tiras flagship's interior (the old design) is gone.
+  - The bottom band between the Undercity and Nazjatar is left free for later.
+- **Deepholm, rebuilt longer** after the maintainer's sketch (x -28416 .. -23552, y -1920 .. 11392, about 30 M
+  walkable, was 19.6): the Stonecore with Deathwing's forge in the south, the Temple of Earth as the hub, four hills
+  (the Crimson Expanse, Therazane's Throne, the Masters' Glade, Deathwing's Rise -- its short ramp is blocked by
+  rocks players can break), the gate in the exit chamber in the far north (gate -> forge about 17,700 walking).
+  Corridors are unbuildable. A **sealed passage** leads south to Ny'alotha (indirect: a walk along Deepholm's east
+  side, then down the passage).
+- **The Nerubian Tunnels** (N4, a "what if": Kalimdor -> the tunnels -> Azjol-Nerub -> Northrend): a long L of
+  tunnels in the void's lower-left column and corner (about 29 M walkable; about 39,000 walking from the mouth to the
+  far end), halls and a dead end, Nerubian ruins and webs. The mouth is in Ahn'Qiraj's west wall, **sealed**. No exit
+  to Azjol-Nerub yet.
+- **The seals** (`ShatteredLegacies/Terrain/Seals.cs`): seven invulnerable rocks each (Deepholm -> Ny'alotha, Ahn'Qiraj
+  -> the tunnels); `Seals.Open(seal)` breaks them -- for the events, not wired yet.
+- **The forest line runs north-south** now (93 invulnerable trees, from the ridge south-west of the Fountain of Blood
+  to the rocks by Mannoroth; `ForestLine.cs` follows it).
+- **Straight water edges** in the Scarlet sea and along Kalimdor's west coast (Azuremyst / Silvermyst); the sea west of
+  the Exodar's old place is smaller.
+- `AmbianceSetup`: no city sound in the flagship's old region (Nazjatar lies there).
+
+### Bot
+
+- The route graph is regenerated (`gen_routes.py`; 658 non-CP nodes, 19 edges behind rock groups -- the two seals
+  among them, closed while their rocks stand).
+- `Geography.Grid`: the dungeons' landmasses moved with them, Deepholm `Y` with its passage, the Nerubian Tunnels are
+  landmass 26 (`[`).
+
 ## 0.81.0 - Terrain: Azjol-Nerub, the Deepholm labyrinth, Scarlet Harbour, the forest line
 
 ### Map

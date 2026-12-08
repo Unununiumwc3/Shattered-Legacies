@@ -180,6 +180,24 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.81.1 void checks
+
+- **Every moved dungeon** (Undercity, Nazjatar, Shadowforge, the Deadmines, the Timbermaw Hold, the Exodar): play or
+  `-testkit` its fallback (or open its gate) -- you arrive inside, at the gate; its CPs, creeps and buildings are in
+  place, nothing stands in the void or in a wall. The Deadmines arena event and the Undercity's gate work. Nazjatar's
+  naga spawn inside. The Exodar's base unlock and its slipstreams to Argus / Tempest Keep work.
+- **Deepholm**: arrive in the exit chamber (north); walk to Deathwing (south) through the hub -- all four hills can be
+  climbed; the rocks on Deathwing's Rise's short ramp can be broken. The sacrifice ritual and the Deepholm Core work.
+  The passage's end at Ny'alotha is closed: the rocks cannot be damaged (also not by siege).
+- **The Nerubian Tunnels**: from Ahn'Qiraj's west side, the rock row cannot be damaged. Camera into the tunnels
+  (`-cam`): the long L, nothing floats or sinks.
+- **The forest line** (north-south now): no ground unit gets from Astranaar's side to Mannoroth's side through it;
+  siege / splash do not hurt the trees. Bots go around it.
+- **The water**: straight void edges around the Scarlet island and along Kalimdor's west coast; ships do not get stuck
+  at the new edges.
+- **The void gaps**: from Argus look at Nazjatar (768 apart), from the Azuremyst coast at the Timbermaw Hold -- units
+  must not see or hit across.
+
 ## 0.81.0 terrain checks
 
 - **Deepholm** (turn 15, or `-testkit` / a Twilight's Hammer game): go through the rift -- you arrive in the exit

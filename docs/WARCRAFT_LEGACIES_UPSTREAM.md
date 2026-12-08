@@ -38,6 +38,10 @@ because they travel with the bot's pull request.
 | `Factions/Draenei/Quests/QuestDimensionalShip.cs` | the reward text: the Exodar can fly (`[SL]`) | 0.87.0 |
 | `mapdata/WarcraftLegacies/Doodads/19968_0.json` | the living Maw replaces the eastern Maw of Madness doodad | 0.80.6.1 |
 | `mapdata/WarcraftLegacies/Environment.json`, `PathingMap.json`, `ShadowMap.json`, WL doodad chunk files on Northrend's west coast | Scarlet Harbour: the sea grows into the void west of Northrend, the island and the ford; six rocks and a tree of WL's on the landing removed (`terrain/terrain_081.py`) | 0.81.0 |
+| `mapdata/WarcraftLegacies/Environment.json`, `PathingMap.json` | the void rearranged (`terrain/void_layout_0811.py`): straight coasts in the Scarlet sea and along Kalimdor's west coast (Azuremyst / Silvermyst), the Kul Tiras flagship's interior made void (Nazjatar lies there now), the Nerubian Tunnels' mouth cut into Ahn'Qiraj's west wall, Deepholm's passage reaching Ny'alotha's west edge (both sealed by rocks of ours) | 0.81.1 |
+| `mapdata/WarcraftLegacies/Regions/ExodarBaseUnlock.json`, `SlipstreamArgusOrigin.json`, `SlipstreamTempestOrigin.json`, `Regions.g.cs` | moved 384 west with the Exodar (`ExodarBaseUnlock` cut at the map's left edge) | 0.81.1 |
+| `Setup/AmbianceSetup.cs` | no city sound in `ShipAmbient` (the flagship is gone; `[SL]`) | 0.81.1 |
+| `Factions/Kultiras/KultirasSpells.cs` | a note only: Open Ship (`A0LM`, no unit has it) still points at `ShipInside`, which is inside Nazjatar now (`[SL]`) | 0.81.1 |
 | `mapdata/WarcraftLegacies/UnitData/n00E.json` | WL's Dimensional Generator gets Set Course (`AZv0`, `content/void_dungeons.py`) | 0.87.0 |
 | `Setup/FactionChoiceDialogSetup.cs` | no Draenei pick: the Sentinels' slot plays the Sentinels | 0.80.0 |
 | `Factions/Draenei/DraeneiFaction.cs` | fallback mode (`asFallback`: no Darkshore quest, `RepairHull` for the fallback) | 0.80.0 |

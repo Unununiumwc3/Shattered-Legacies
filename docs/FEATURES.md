@@ -387,115 +387,23 @@ slipstreams across its border do not work.
 
 ### Done
 
-| Dungeon | 24p source (copied with its wall) | Offset | Our rectangle | Landmass | Since |
+| Dungeon | 24p source (copied with its wall) | Offset | Our rectangle (0.81.1) | Landmass | Since |
 |---|---|---|---|---|---|
-| Undercity | -28672,14208 .. -25728,17920 | 0, +6912 | -28672,21120 .. -25728,24832 | 20 `U` | 0.82 |
-| Nazjatar | 7936,-31488 .. 15744,-26112 | -31104, +512 | -23168,-30976 .. -15360,-25600 | 21 `V` | 0.83 |
-| Shadowforge (24p Blackrock Depths + Molten Core) | 16256,-32000 .. 22784,-28288 | -40704, +53120 | -24448,21120 .. -17920,24832 | 22 `W` | 0.83 |
-| Deadmines (24p Temple of Ahn'Qiraj) | -28416,-16640 .. -24192,-8064 | -256, -14848 | -28672,-31488 .. -24448,-22912 | 23 `X` | 0.83 |
-| Timbermaw Hold (OUR Felwood glade by the furbolg camp, `--src mapdata/WarcraftLegacies`) | -12416,7680 .. -10368,9600 | -3968, +13824 | -16384,21504 .. -14336,23424 | `.` | 0.87 |
-| The Exodar (OUR Azuremyst base, MOVED: `terrain/exodar_move.py` -- the old place is void now) | -24704,5632 .. -21248,8960 | -3840, +7168 | -28544,12800 .. -25088,16128 | `.` | 0.87 |
-| Azjol-Nerub (24p Azjol-Nerub = the lower halls; the upper part built by `terrain/terrain_081.py`, no gates yet) | -14592,-31360 .. -7808,-26496 | -128, -512 | -14720,-32000 .. -8064,-24448 | 25 `Z` | 0.81.0 (new numbering) |
-| Deepholm (built by `terrain/terrain_081.py`, MOVED from -28416,-20608 .. -25472,-16384 -- void now) | -- | -- | -28416,-2048 .. -24192,7552 | 24 `Y` | 0.81.0 (new numbering) |
+| Undercity | -28672,14208 .. -25728,17920 | +11136, -46080 | -17536,-31872 .. -14592,-28160 (the bottom band) | 20 `U` | 0.82 |
+| Nazjatar | 7936,-31488 .. 15744,-26112 | +1536, -512 | 9472,-32000 .. 17280,-26624 (between Outland and Argus) | 21 `V` | 0.83 |
+| Shadowforge (24p Blackrock Depths + Molten Core) | 16256,-32000 .. 22784,-28288 | -36992, +53120 | -20736,21120 .. -14208,24832 | 22 `W` | 0.83 |
+| Deadmines (24p Temple of Ahn'Qiraj) | -28416,-16640 .. -24192,-8064 | +5248, -14976 | -23168,-31616 .. -18944,-23040 (east of the tunnels' corner) | 23 `X` | 0.83 |
+| Timbermaw Hold (OUR Felwood glade by the furbolg camp, `--src mapdata/WarcraftLegacies`) | -12416,7680 .. -10368,9600 | -11392, +5376 | -23808,13056 .. -21760,14976 (east of the Exodar) | `.` | 0.87 |
+| The Exodar (OUR Azuremyst base, MOVED: `terrain/exodar_move.py` -- the old place is void now) | -24704,5632 .. -21248,8960 | -4224, +7168 | -28672,12800 .. -25472,16128 | `.` | 0.87 |
+| Azjol-Nerub (24p Azjol-Nerub = the lower halls; the upper part built by `terrain/terrain_081.py`, no gates yet) | -14592,-31360 .. -7808,-26496 | -14208, +49024 | -28672,17920 .. -22144,24960 (the north-west corner) | 25 `Z` | 0.81.0 (new numbering) |
+| Deepholm (built by `terrain/void_layout_0811.py`; a sealed passage south to Ny'alotha) | -- | -- | -28416,-1920 .. -23552,11392 | 24 `Y` | 0.81.1 |
+| The Nerubian Tunnels (built by `terrain/void_layout_0811.py`; from Ahn'Qiraj's west wall, sealed; no exit yet) | -- | -- | -28672,-22784 .. -26112,-13440 + -28672,-32000 .. -24576,-22784 | 26 `[` | 0.81.1 |
 
-**0.81.0 (new numbering) terrain round** (`terrain/terrain_081.py`, one-shot): Azjol-Nerub (above), Deepholm moved
-and rebuilt as a labyrinth (above), Scarlet Harbour (a crescent island off Northrend's west coast, a shallow ford to
-the Crimson Cathedral) and the forest line across Kalimdor south of Astranaar (invulnerable trees,
-`ShatteredLegacies/Terrain/ForestLine.cs`). The tool sculpts with real cliffs (rock = cliff level 3, floor = 2) and
-computes the pathing cells itself (boundary 206, cliff 202, deep 10 / shallow 8 by depth, land 64 / unbuildable 72,
-new doodads' footprints baked). Gaps: Deepholm 1408 to Kalimdor, Azjol-Nerub about 900 to Nazjatar / Outland.
-
-**What counts as void**: unflyable cells only (pathing flag 0x04, the map boundary). Deep sea is unwalkable too, but
-ships and flyers cross it. The 0.82 measurement mixed the two: much of the "northern band" and "western column" is
-sea. Each placement leaves at least 1536 (12 tiles) of void between its ground and any other flyable ground (land or
-sea), so no attack reaches across and nothing flies over. The places were found by search: walkable bounding box + 12
-tiles, all void, no doodads or units. Measured after the copies: 1568 for all four.
-
-**Room made**: WL's seven unused squares in the south-west corner (walkable boxes in the void, x -23040 .. -9984,
-y -30208 .. -24960; the 0.57 Undercity used one; landmasses 8, 9, 11-17) are void now (`copy_area.py --clear
--23296 -30464 -9728 -24704`); Nazjatar stands there. `Regions.HideUnitBottomLeft` still covers it. That region only
-hides Neutral Passive units at setup, so the CPs (Neutral Hostile) and the gate (created 1 s later) are not
-affected.
-
-The commands (rerunnable; after a copy, run the generators again):
-
-```
-T=tools/shattered-legacies/terrain/copy_area.py
-python3 $T Undercity -28672 14208 -25728 17920 0 6912 --types D00O=DZv0,D00K=DZv1 --drop DZv1@-26537,21323
-python3 $T --clear -23296 -30464 -9728 -24704
-python3 $T Nazjatar 7936 -31488 15744 -26112 -31104 512 --types D03U=DZv2,D020=DZv3,D03V=DZv4,D03Q=DZv5
-python3 $T Shadowforge 16256 -32000 22784 -28288 -40704 53120 --types D06C=DZv6,D00F=DZv7,D030=D030 \
-  --drop DZv7@-20640,23230
-python3 $T Deadmines -28416 -16640 -24192 -8064 -256 -14848 \
-  --retype D05I=NOfl,D05K=LOlp,D05M=DSar,D05D=DOmc,D05J=LOth,D05O=DRst,D05F=DRrk,D05H=LOwb,D05L=DOjp,D05N=DOtp,\
-D05G=DOjp,D05U=DRrk,B01R=LTcr,B00U=DTsh,JOgr=LOtz,ZPms=GPsh,BRgs=GRrk,OOal=DOtp \
-  --drop LPcw,LOfl,OPop --tex Zsan=Adrd,Gsqd=Ndrt
-python3 tools/shattered-legacies/content/void_dungeons.py
-python3 tools/shattered-legacies/ai/gen_routes.py
-```
-
-**Gates** (0.84, maintainer). Each gate is a stock Waygate with another model (`void_dungeons.py`: `nZvb`
-"Gateway", the circle effect of the 24p's teleporter indicator; `nZvc` a gold mine; `nZvd` the Undercity's iron
-gate). They are invulnerable and Neutral Passive. They stand from the start, visible and SHUT, so everyone sees
-that something will happen there. A dungeon opens when the fallback that lives there arrives (the extra CPs' gold
-would upset the balance otherwise). Code: `Dungeons/VoidDungeons.cs`; the Undercity is in
-`Factions/Forsaken/ForsakenUndercity.cs`.
-
-| Dungeon | Inner gate | World entrance | Opens with |
-|---|---|---|---|
-| Undercity | the 24p iron gate at -26537,21323 (its doodad is dropped) | stock waygate in Lordaeron's palace ruins | "The Throne of Lordaeron" (Forsaken) |
-| Nazjatar | circle at -18496,-29056 (24p "NazjatarExit2") | circle at -3744,-3552, by WL's Nazjatar CP beside the Maelstrom | the naga of Azshara (Sentinels' fallback, 0.84) |
-| Shadowforge | circle at -20640,23230 (the 24p's teleporter circle; its doodad is dropped) | WL's Shadowforge City building (h01O, Awrp added) | the Dark Iron (Ironforge's fallback, 0.86) |
-| Deadmines | circle at -27808,-23904 (24p north portal) | gold mine at 7721,-17503, Westfall | the Defias (Stormwind's fallback, 0.85) |
-| Timbermaw Hold | circle at -14692,22708 | the Totem Lodge of Ursoc at -11154,10970 by Nordrassil (Awrp) | the Furbolgs (the Druids' fallback, 0.87) |
-| The Exodar | circle at -26200,13400 | the ship itself (`nZvf`), at one of 16 landing spots; it flies (`Factions/Draenei/ExodarShip.cs`) | the Draenei (the Legion's fallback, 0.87; 0.87.1: its two preplaced shipyards removed -- the Draenei can still build them) |
-
-**Control points** (`tools/shattered-legacies/content/void_dungeons.py`: types `nZv*`, preplaced Neutral Hostile,
-with Chinese names). The 24p names are kept except where our map already has the name or the dungeon changed.
-Shadowforge is Shadowforge City itself (0.84: districts; 0.86: the Dark Iron's Treasury and Siege Foundry; 0.87: the
-Throne Room is their seat):
-
-| CP | Gold | Spot | 24p |
-|---|---|---|---|
-| Undercity | 20 | -27139,22825 | n0BC "Undercity"; goes to the Forsaken with the buildings |
-| Eternal Palace | 25 | -22208,-30016 | n05Q "Nazjatar" (WL has a Nazjatar CP at the Maelstrom); the naga's seat |
-| Heart of Azeroth | 30 | -19008,-27904 | n0A0 |
-| Lightless Cavern | 15 | -16192,-28352 | n05W |
-| Gishan Cavern | 10 | -20288,-26368 | n04E |
-| Dark Iron Treasury | 20 | -22144,22784 | n0AA "Blackrock Depths" (0.84: Imperial District) |
-| Siege Foundry | 15 | -23040,23936 | n00P "Molten Core" (0.84: Forge District); their Mercenary Charter, the Statue of Thaurissan |
-| Throne Room | 10 | -18944,23360 | n00O "Blackrock Spire" (0.84 - 0.86: Tavern District); the Dark Iron's seat (0.87), the Throne of Thaurissan beside it |
-| The Deadmines | 20 | -26048,-26880 | n078 "Temple of Ahn'Qiraj" |
-| Goblin Foundry | 10 | -27952,-28256 | new |
-| Ironclad Cove | 15 | -25232,-30176 | new |
-| Timbermaw Hold | 10 | -14892,22008 | new (0.87); the Furbolgs' |
-
-**The Deadmines look like a mine** (0.84). The copy swaps the temple's look:
-- Ground: sand becomes rough dirt, tiles become dirt (`--tex`).
-- Silithid walls become wooden fences, wall ends become lantern posts, arches become dungeon archways.
-- Obelisks become mine carts, pillars become torches, columns become stalagmites or rocks, stakes become wheelbarrows.
-- Trash becomes piles of junk; the circle and the altar become piles of treasure.
-- Egg sacks become crates, Outland trees become the dungeon's cave walls, magic orbs become glowing torches.
-- Plants are removed (`--retype` / `--drop`).
-
-The baked pathing keeps the old doodads' footprints. Fine-tune in the editor if something looks off.
-
-The 24p creeps are not copied. A CP is Neutral Hostile, with WL's 5000 life, and it defends itself.
-
-**Creeps (0.87, maintainer)**: a fallback starts with its dungeon's SEAT only; every other CP of a dungeon is guarded
-by a Neutral Hostile camp (`tools/shattered-legacies/content/dungeon_content.py`, `Units/Dungeon_Content.json`):
-
-| Dungeon | Guarded CPs | Camp |
-|---|---|---|
-| Nazjatar | Heart of Azeroth, Lightless Cavern, Gishan Cavern | mur'gul, hydras, a giant sea turtle |
-| Shadowforge | Dark Iron Treasury, Siege Foundry | Ragnaros' loyalists: Core Hounds, Fire Wyrms, a Shadowforge Titan; Majordomo Executus (24p, level 8) and two Core Hounds at the west throne (-24313,21273) |
-| Deadmines | Goblin Foundry, Ironclad Cove | kobolds, goblin shredders |
-
-**Shadowforge's props (0.87)**: the throne doodad by the Throne Room is the Throne of Thaurissan (`hZiy`, the Dark Iron
-HQ), the big dwarf statue by the Siege Foundry the Statue of Thaurissan (`hZix`: the Foundry's holder owns it, the
-24p's Will of the Emperor at level 4, +4 armour), and the Shadowforge Black Market (`nZiy`, neutral, a Goblin Merchant
-copy) stands by the Treasury: expensive Titanforged trinkets and the 24p's Book of Experience, staves and Granite
-Token. All Neutral Passive and invulnerable until the Dark Iron arrive (the market stays neutral).
+0.81.1 (maintainer's rearrangement, `terrain/void_layout_0811.py`, one-shot): each dungeon moved as a whole (terrain,
+pathing, doodads, units, regions, the code's spots); the Kul Tiras flagship's interior is gone (the old design). The
+Exodar could not go into the bottom band: WL's `HideUnitBottomLeft` hides Neutral Passive units there at setup.
+Gaps below 1536: Nazjatar -- Argus 768, the Timbermaw Hold -- the Azuremyst coast about 1,280. Free: the bottom band
+between the Undercity and Nazjatar (x about -14000 .. 9000).
 
 New doodad types (stock models or imports we already have): `DZv0` Gargoyle Hub, `DZv1` Iron Gate (Undercity),
 `DZv2`-`DZv5` naga tower / desolace plant / naga walls (Nazjatar), `DZv6` Shadowforge Barricades, `DZv7` Teleporter
@@ -503,7 +411,7 @@ Circle Indicator (Shadowforge). `BZv0` (0.83) is gone: the Deadmines' Outland tr
 "Dark Iron City" (dwarven barracks import) is used instead of the 24p's human barracks. When the 24p map only
 changes a stock type (scale limits, tints), the copy keeps the stock type.
 
-### The void that is left (measured 0.83, true void)
+### The void that is left (measured 0.83, true void; outdated since 0.81.1, see above)
 
 Searched like the placements above:
 

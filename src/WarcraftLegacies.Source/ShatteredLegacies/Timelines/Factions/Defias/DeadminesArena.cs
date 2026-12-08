@@ -15,20 +15,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   {
     // Bottom-left natural hill amphitheatre: hills/rocks enclose West/North/South; flat walkable floor at height 5.8-6.1,
     // 1700u S of Goblin Foundry, 2700u W of Ironclad Cove, completely off all dungeon transit routes.
-    internal const float ArenaX = -27950f;
-    internal const float ArenaY = -29950f;
-    private const float FenceX = -27500f;
-    private const float FenceStartY = -30350f;
+    internal const float ArenaX = -22446f;
+    internal const float ArenaY = -30078f;
+    private const float FenceX = -21996f;
+    private const float FenceStartY = -30478f;
     private const float FenceSpacing = 170f;
     private const int FenceSegments = 6;
-    private const float PocketMinX = -28550f;
-    private const float PocketMaxX = -27480f;
-    private const float PocketMinY = -30600f;
-    private const float PocketMaxY = -29320f;
+    private const float PocketMinX = -23046f;
+    private const float PocketMaxX = -21976f;
+    private const float PocketMinY = -30728f;
+    private const float PocketMaxY = -29448f;
     private const float ScanRadius = 680f;
-    private const float PushExitX = -27320f;
-    private const float FallbackExitX = -27300f;
-    private const float FallbackExitY = -29900f;
+    private const float PushExitX = -21816f;
+    private const float FallbackExitX = -21796f;
+    private const float FallbackExitY = -30028f;
     private const float PitRadius = 320f;
     private const float LeaveRadius = 420f;
     private const float PushCooldown = 2f;
@@ -151,7 +151,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 
     private static void FindWalkablePushPoint(float uy, out float outX, out float outY)
     {
-      var baseY = uy < -30180f ? -30180f : (uy > -29620f ? -29620f : uy);
+      var baseY = uy < -30308f ? -30308f : (uy > -29748f ? -29748f : uy); // 0.81.1: -128
       for (var step = 0; step < 2; step++)
       {
         var nx = PushExitX + step * 128f;

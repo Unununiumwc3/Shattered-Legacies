@@ -2,19 +2,20 @@ using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
 {
-  // 0.81.0 (maintainer, the Orcs / Tauren between two fronts): a forest line across Kalimdor south of Astranaar and
-  // the Fountain of Blood (tools/shattered-legacies/terrain/terrain_081.py places it: Doodads/Terrain_ForestLine.json).
+  // 0.81.0 (maintainer, the Orcs / Tauren between two fronts): a forest line in Kalimdor; 0.81.1 it runs roughly
+  // north-south, from the ridge south-west of the Fountain of Blood to the rocks by Mannoroth
+  // (tools/shattered-legacies/terrain/void_layout_0811.py places it: Doodads/Terrain_ForestLine.json).
   // Nobody harvests lumber in this map, but siege and splash kill trees -- so the trees are invulnerable. The night
-  // elves meet the Horde in the east corridor (Ashenvale <-> Orgrimmar) and the west corridor (Stonetalon / Desolace).
+  // ground west of the line (Astranaar's side) and east of it (Mannoroth's side) do not meet there.
   // Clear() cuts the whole line down (for the event that opens it -- lore: the Warsong logging Ashenvale; not wired
   // yet). The bot's route graph treats the trees as walls (gen_routes.py); after Clear() it needs the rock-like live
   // check (open).
   internal static class ForestLine
   {
-    // the line's centre (same as terrain_081.FOREST) and its half width + a margin for the jitter
-    private static readonly float[] LineX = { -18176f, -17280f, -16384f, -15488f, -14592f, -13696f, -12800f, -11904f, -11008f };
-    private static readonly float[] LineY = { 64f, 160f, 224f, 192f, 192f, 224f, 256f, 320f, 352f };
-    private const float Reach = 352f + 96f;
+    // the line's centre (same as void_layout_0811.FOREST2) and its half width + a margin for the jitter
+    private static readonly float[] LineX = { -14336f, -14016f, -13568f, -13120f, -12736f, -12544f };
+    private static readonly float[] LineY = { -128f, 384f, 1024f, 1664f, 2240f, 2432f };
+    private const float Reach = 320f + 96f;
     private static readonly int TreeWall = FourCC("ATtr");
     private static readonly int Canopy = FourCC("ATtc");
 
@@ -38,7 +39,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     private static int Each(bool kill)
     {
       var count = 0;
-      var r = Rect(-18176f - Reach, -400f, -11008f + Reach, 800f);
+      var r = Rect(-14336f - Reach, -128f - Reach, -12544f + Reach, 2432f + Reach);
       EnumDestructablesInRect(r, null, () =>
       {
         var d = GetEnumDestructable();

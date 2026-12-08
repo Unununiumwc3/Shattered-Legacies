@@ -31,16 +31,16 @@ HOSTILE, PASSIVE = 24, 27
 
 # guarded CP (its spot) -> camp: (unit type, count)
 CAMPS = [
-    ("Heart of Azeroth", -19008, -27904, [("nmtw", 2), ("nmsn", 2), ("nhyd", 2), ("ntrt", 1)]),
-    ("Lightless Cavern", -16192, -28352, [("nmrv", 3), ("nmsn", 1), ("nlsn", 2)]),
-    ("Gishan Cavern", -20288, -26368, [("nmrv", 2), ("nmbg", 2), ("nhyh", 2)]),
-    ("Dark Iron Treasury", -22144, 22784, [("n0CG", 3), ("n0CF", 1)]),
-    ("Siege Foundry", -23040, 23936, [("n0CG", 2), ("n0CF", 1), ("n0CC", 1)]),
-    ("Goblin Foundry", -27952, -28256, [("ngir", 2), ("nkol", 1), ("nkob", 3)]),
-    ("Ironclad Cove", -25232, -30176, [("ngir", 1), ("nkot", 2), ("nkog", 2), ("nkol", 1), ("nkob", 2)]),
+    ("Heart of Azeroth", 13632, -28928, [("nmtw", 2), ("nmsn", 2), ("nhyd", 2), ("ntrt", 1)]),
+    ("Lightless Cavern", 16448, -29376, [("nmrv", 3), ("nmsn", 1), ("nlsn", 2)]),
+    ("Gishan Cavern", 12352, -27392, [("nmrv", 2), ("nmbg", 2), ("nhyh", 2)]),
+    ("Dark Iron Treasury", -18432, 22784, [("n0CG", 3), ("n0CF", 1)]),
+    ("Siege Foundry", -19328, 23936, [("n0CG", 2), ("n0CF", 1), ("n0CC", 1)]),
+    ("Goblin Foundry", -22448, -28384, [("ngir", 2), ("nkol", 1), ("nkob", 3)]),
+    ("Ironclad Cove", -19728, -30304, [("ngir", 1), ("nkot", 2), ("nkog", 2), ("nkol", 1), ("nkob", 2)]),
 ]
 # doodads replaced by units: (type, x, y) within 64
-REPLACE = [("BOth", -18635, 24065), ("D006", -22381, 23577)]
+REPLACE = [("BOth", -14923, 24065), ("D006", -18669, 23577)]
 
 
 def le(code):
@@ -99,8 +99,8 @@ def main(check):
                 add(code, p[0], p[1], HOSTILE, facing=math.atan2(cy - p[1], cx - p[0]))
 
     # Majordomo by the Siege Foundry; the hounds guard the west throne.
-    tx, ty = -24313, 21273
-    add(forces["U00W"], -23468, 24062, HOSTILE, level=8)
+    tx, ty = -20601, 21273
+    add(forces["U00W"], -19756, 24062, HOSTILE, level=8)
     for _ in range(2):
         q = spot(tx, ty, 250, 550)
         if q:
@@ -115,7 +115,7 @@ def main(check):
         hit = next((r for r in REPLACE if o["TypeId"] == le(r[0]) and
                     math.hypot(o["Position"]["X"] - r[1], o["Position"]["Y"] - r[2]) < 64), None)
         # The second full-size dwarf by the Siege Foundry duplicates the clickable statue.
-        if o["TypeId"] == le("D006") and o["Position"]["X"] == -23564.41 and o["Position"]["Y"] == 23257.355:
+        if o["TypeId"] == le("D006") and o["Position"]["X"] == -19852.41 and o["Position"]["Y"] == 23257.355:
             continue
         if hit:
             found[hit[0]] = o
@@ -133,9 +133,9 @@ def main(check):
         add("hZiy", round(throne["Position"]["X"]), round(throne["Position"]["Y"]), PASSIVE,
             facing=throne.get("Rotation", 4.712389))
     if statue:
-        add("hZix", -22380.629, 23577.186, PASSIVE,
+        add("hZix", -18668.629, 23577.186, PASSIVE,
             facing=statue.get("Rotation", 4.712389))
-    m = spot(-22144, 22784, 400, 700, 64)
+    m = spot(-18432, 22784, 400, 700, 64)
     if m:
         add("nZiy", m[0], m[1], PASSIVE)
     else:

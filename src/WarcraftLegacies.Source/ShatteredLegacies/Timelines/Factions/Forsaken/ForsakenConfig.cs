@@ -27,12 +27,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
 
     // 0.82: the Undercity is the 24p map's (WL 24p 1.18a), copied into the north-west corner of the void
     // (tools/shattered-legacies/terrain/copy_area.py, offset 0, +6912 -- FEATURES.md "Void dungeons"). Walkable inside
-    // -28672 .. -25856 / 21248 .. 24704; the rectangle also takes in its wall. Its 24p spots: ForsakenUndercity.
-    internal const float UndercityMinX = -28672f;
-    internal const float UndercityMinY = 21120f;
-    internal const float UndercityMaxX = -25728f;
-    internal const float UndercityMaxY = 24832f;
-    internal const float UndercityShiftY = 6912f; // 24p y + this = our y
+    // -28672 .. -25856 / 21248 .. 24704 (0.81.1: -17536 .. -14720 / -31744 .. -28288); the rectangle also takes in its
+    // wall. Its 24p spots: ForsakenUndercity.
+    // 0.81.1: moved to the bottom of the void, east of the Deadmines (+11136, -52992: void_layout_0811.py)
+    internal const float UndercityMinX = -17536f;
+    internal const float UndercityMinY = -31872f;
+    internal const float UndercityMaxX = -14592f;
+    internal const float UndercityMaxY = -28160f;
+    internal const float UndercityShiftY = -46080f; // 24p y + this = our y
     internal const int SylvanasRanger = UNIT_HVWD_RANGER_GENERAL_OF_SILVERMOON_QUELTHALAS; // Quel'thalas' Sylvanas
 
     // 0.55 (maintainer): the old faction keeps its gold and lumber; the Forsaken start with this (no abuse by dying)

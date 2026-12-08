@@ -26,8 +26,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
   {
     internal const float LodgeX = -11154f; // by Nordrassil (maintainer)
     internal const float LodgeY = 10970f;
-    internal const float ShrineX = -15492f; // inside Timbermaw Hold
-    internal const float ShrineY = 22308f;
+    internal const float ShrineX = -22916f; // inside Timbermaw Hold (0.81.1: - 7424, - 8448)
+    internal const float ShrineY = 13860f;
     internal static readonly ExclusivePath Path = new("Furbolg Tribes", Prepare, Run, LodgeX, LodgeY);
     private static readonly Dictionary<unit, int> _applied = new();
 

@@ -34,7 +34,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
   // - the Shadowforge Black Market (neutral, expensive) sells to anyone who reaches it
   internal static class DarkIronFallback
   {
-    internal const float StartX = -19200f; // Shadowforge, by the Throne Room
+    internal const float StartX = -15488f; // Shadowforge, by the Throne Room (0.81.1: + 3712)
     internal const float StartY = 22900f;
     private const float SurfaceX = 11400f;  // Shadowforge City on the surface (the dungeon's world entrance)
     private const float SurfaceY = -9336f;
@@ -42,7 +42,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
     private static player _controller;
     private static unit _throne;
     private static unit _statue;
-    private const float FoundryX = -23040f; // the Siege Foundry CP (DungeonObjects.SiegeFoundry)
+    private const float FoundryX = -19328f; // the Siege Foundry CP (DungeonObjects.SiegeFoundry; 0.81.1: + 3712)
     private const float FoundryY = 23700f;
     private const int Tribute = 50;
     internal static readonly ExclusivePath Path = new("Dark Iron", Prepare, Run, StartX, StartY);

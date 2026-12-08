@@ -20,8 +20,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
   //   Eternal Palace (at the start: the Sentinels' conqueror), never defeated, its temples indestructible.
   internal static class NazjatarFallback
   {
-    internal const float StartX = -21500f;
-    internal const float StartY = -29200f;
+    internal const float StartX = 11140f; // 0.81.1: + 32640, - 1024 (between Outland and Argus)
+    internal const float StartY = -30224f;
     internal static readonly ExclusivePath Path = new("Naga of Azshara", Prepare, Run, StartX, StartY);
 
     private static readonly int[] HallTypes =
@@ -47,20 +47,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
 
     private static readonly float[] BaseX =
     {
-      -22528f, -19008f, -20320f, -21088f, -22752f, -21856f, -21888f, -21812f,
-      -22688f, -21344f,
-      -22912f, -22720f, -22592f, -22336f, -22080f, -21120f, -21056f, -20288f,
-      -22848f, -22656f, -22208f, -22080f, -21696f, -21696f,
-      -21440f, -21440f, -20992f, -20736f, -20672f, -22784f,
+      10112f, 13632f, 12320f, 11552f, 9888f, 10784f, 10752f, 10828f,
+      9952f, 11296f,
+      9728f, 9920f, 10048f, 10304f, 10560f, 11520f, 11584f, 12352f,
+      9792f, 9984f, 10432f, 10560f, 10944f, 10944f,
+      11200f, 11200f, 11648f, 11904f, 11968f, 9856f,
     };
 
     private static readonly float[] BaseY =
     {
-      -30272f, -30528f, -29600f, -29600f, -28064f, -28064f, -28928f, -29537f,
-      -27040f, -27168f,
-      -28800f, -27584f, -27776f, -27456f, -27008f, -30720f, -27200f, -30720f,
-      -30080f, -29504f, -30528f, -29504f, -30464f, -29888f,
-      -30592f, -27584f, -28544f, -28800f, -27712f, -29184f,
+      -31296f, -31552f, -30624f, -30624f, -29088f, -29088f, -29952f, -30561f,
+      -28064f, -28192f,
+      -29824f, -28608f, -28800f, -28480f, -28032f, -31744f, -28224f, -31744f,
+      -31104f, -30528f, -31552f, -30528f, -31488f, -30912f,
+      -31616f, -28608f, -29568f, -29824f, -28736f, -30208f,
     };
 
     private static readonly int[] ArmyTypes =
@@ -225,7 +225,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       VoidDungeons.Open(VoidDungeons.Nazjatar);
       StartCps.Force(p, DungeonObjects.EternalPalace); // 0.87.0: the seat only -- the other three are guarded by creeps
       var s = NazjatarObjects.MurgulSlave;
-      Spawn.Units(p, -21800f, -29600f, new[] { s, s, s, s, s, NazjatarObjects.LadyNazjar });
+      Spawn.Units(p, 10840f, -30624f, new[] { s, s, s, s, s, NazjatarObjects.LadyNazjar });
       var army = new List<int>();
       for (var k = 0; k < ArmyTypes.Length; k++)
       {
@@ -235,7 +235,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         }
       }
 
-      Spawn.Units(p, -21600f, -29800f, army.ToArray());
+      Spawn.Units(p, 11040f, -30824f, army.ToArray());
       var overlord = _conqueror != null && _conqueror != p ? _conqueror : null;
       Conquest.Register(p, DungeonObjects.EternalPalace, overlord);
       ProtectHalls(p);
@@ -244,7 +244,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
       }
 
-      p.RepositionCamera(new Point(-21800f, -29600f));
+      p.RepositionCamera(new Point(10840f, -30624f));
       AiApi.LogPin("Sentinels fallback -> Nazjatar" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))
         : ", no conqueror"));
     }
@@ -300,8 +300,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
           var spawned = 0;
           for (var attempt = 0; attempt < 40 && spawned < count; attempt++)
           {
-            var ix = GetRandomReal(-22400f, -18800f);
-            var iy = GetRandomReal(-30400f, -26800f);
+            var ix = GetRandomReal(10240f, 13840f);
+            var iy = GetRandomReal(-31424f, -27824f);
             if (IsTerrainPathable(ix, iy, PATHING_TYPE_WALKABILITY))
             {
               continue;

@@ -21,6 +21,7 @@ public static class KultirasSpells
       InteriorWaygateUnitTypeId = UNIT_H03V_ENTRANCE_PORTAL,
       ExteriorWaygateUnitTypeId = UNIT_H05T_INSTANCE_ENTRANCE_PORTAL,
       GetExteriorWaygatePosition = () => new Point(@event.SpellTargetX, @event.SpellTargetY),
+      // [SL] 0.81.1: no unit has Open Ship (A0LM) here; the flagship's interior is gone and Nazjatar lies in ShipInside
       GetInteriorWaygatePosition = () => Regions.ShipInside.Center
     });
 

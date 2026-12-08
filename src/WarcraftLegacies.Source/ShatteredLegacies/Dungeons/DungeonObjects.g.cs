@@ -6,19 +6,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
   // the control points of the void-area dungeons (docs/FEATURES.md, void dungeons): preplaced, Neutral Hostile
   internal static class DungeonObjects
   {
-    internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -27139, 22825
-    internal const int EternalPalace = 1851422257; // nZv1 "Eternal Palace", 25 gold, -22208, -30016
-    internal const int HeartOfAzeroth = 1851422258; // nZv2 "Heart of Azeroth", 30 gold, -19008, -27904
-    internal const int LightlessCavern = 1851422259; // nZv3 "Lightless Cavern", 15 gold, -16192, -28352
-    internal const int GishanCavern = 1851422260; // nZv4 "Gishan Cavern", 10 gold, -20288, -26368
-    internal const int DarkIronTreasury = 1851422261; // nZv5 "Dark Iron Treasury", 20 gold, -22144, 22784
-    internal const int SiegeFoundry = 1851422262; // nZv6 "Siege Foundry", 15 gold, -23040, 23936
-    internal const int ThroneRoom = 1851422263; // nZv7 "Throne Room", 10 gold, -18944, 23360
-    internal const int Deadmines = 1851422264; // nZv8 "The Deadmines", 20 gold, -26048, -26880
-    internal const int GoblinFoundry = 1851422265; // nZv9 "Goblin Foundry", 10 gold, -27952, -28256
-    internal const int IroncladCove = 1851422305; // nZva "Ironclad Cove", 15 gold, -25232, -30176
-    internal const int TimbermawHold = 1851422309; // nZve "Timbermaw Hold", 10 gold, -14892, 22008
-    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -26304, -1344 (0.81.0: moved with Deepholm)
+    internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -16003, -30167
+    internal const int EternalPalace = 1851422257; // nZv1 "Eternal Palace", 25 gold, 10432, -31040
+    internal const int HeartOfAzeroth = 1851422258; // nZv2 "Heart of Azeroth", 30 gold, 13632, -28928
+    internal const int LightlessCavern = 1851422259; // nZv3 "Lightless Cavern", 15 gold, 16448, -29376
+    internal const int GishanCavern = 1851422260; // nZv4 "Gishan Cavern", 10 gold, 12352, -27392
+    internal const int DarkIronTreasury = 1851422261; // nZv5 "Dark Iron Treasury", 20 gold, -18432, 22784
+    internal const int SiegeFoundry = 1851422262; // nZv6 "Siege Foundry", 15 gold, -19328, 23936
+    internal const int ThroneRoom = 1851422263; // nZv7 "Throne Room", 10 gold, -15232, 23360
+    internal const int Deadmines = 1851422264; // nZv8 "The Deadmines", 20 gold, -20544, -27008
+    internal const int GoblinFoundry = 1851422265; // nZv9 "Goblin Foundry", 10 gold, -22448, -28384
+    internal const int IroncladCove = 1851422305; // nZva "Ironclad Cove", 15 gold, -19728, -30304
+    internal const int TimbermawHold = 1851422309; // nZve "Timbermaw Hold", 10 gold, -22316, 13560
+    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -27266, -1220 (0.81.1: Deepholm rebuilt)
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.81.0.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.81.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -141,6 +141,18 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - [you] Review the rest of `docs/history/TODO-archive.md` (the items decided on 2026-12-06 are gone from it): move what
   is still open here, drop the rest.
 - [ai] Bring `docs/FEATURES.md` "Timelines" and "Void dungeons" up to the code (their state is 0.87 - 0.89 in parts).
+- [you] **The void after 0.81.1** (the rearrangement): check in game
+  - Nazjatar (now between Outland and Argus) is 768 from Argus, the Timbermaw Hold about 1,280 from the Azuremyst
+    coast, the Deepholm passage about 1,150 from Kalimdor's west coast (the 1536 rule of "Void dungeons"): whether
+    units see or hit across.
+  - The Exodar stays in the left column (384 west): WL's `HideUnitBottomLeft` (x -24128 .. -9024, y -30848 ..
+    -22816) hides Neutral Passive units at setup, so no dungeon with preplaced Neutral Passive units may go into the
+    bottom band (the Exodar's 20 would vanish). The Undercity and the Deadmines are there now (Neutral Hostile only).
+  - The forest line (now north-south) and `ForestLine.Clear()`: the event is not wired.
+  - The free grey area at the bottom (x about -14000 .. 9000, y -32000 .. -26000 without the Undercity) is for later.
+  - The minimap image (Git LFS) still shows the old layout; the Kul Tiras flagship's regions are unused.
+  - `void_dungeons.py` (write mode) is behind the map data: it drops nZvg (Deepholm Core), the CPs' food fields and
+    the Exodar's AZv0 texts. 0.81.1 edited its outputs by hand; fix the tool before its next write run.
 
 ## Bugs, to investigate
 
@@ -294,6 +306,12 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - 0.81.0: the labyrinth stands (west of Kalimdor, `terrain_081.py`; the gate in the exit chamber in the far north,
   Deathwing in the Stonecore in the far south). Open: the start there, the CPs and creeps of its chambers (Therazane's
   Throne, the Crumbling Depths, the Temple of Earth, the Crimson Expanse, the North Hall, three dead ends).
+- 0.81.1: rebuilt longer after the maintainer's sketch (x -28416 .. -23552, y -1920 .. 11392, about 30 M walkable):
+  the Stonecore in the south, the Temple of Earth (hub) in the middle, four hills (the Crimson Expanse, Therazane's
+  Throne, the Masters' Glade, Deathwing's Rise -- its short ramp blocked by breakable rocks), the exit chamber with the
+  gate in the far north (gate -> forge about 17,700 walking). A sealed passage leads south to Ny'alotha
+  (`Terrain/Seals.cs`, `Seals.Nyalotha`). Open: the event that opens it (lore: N'Zoth's tunnels under Deepholm), the
+  hills' CPs and creeps.
 - A quest inside Deepholm (lore: N10). The reported channel button: I5.
 
 ### C10 -- Winner announcement
@@ -344,8 +362,11 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   Exit"), CPs and Nerubian creeps for the Scourge ("War of the Spider"), a closed deep road to Silithus (*open*).
   C'Thun stays in Ahn'Qiraj (Skywall's fallback depends on it); Yogg-Saron in the Old Kingdom (the deepest 24p hall)
   instead of Ulduar is *open* -- his Storm Peaks quest for Ahn'Qiraj ("Fiend of a Thousand Faces") would move too.
-- The void between it and Nazjatar / Outland is about 900 (the 1536 rule of "Void dungeons" cannot hold for a
-  24p-sized dungeon there): check in game whether units see or hit across.
+- 0.81.1: Azjol-Nerub moved to the north-west corner of the void (near Northrend, x -28672 .. -22144, y 17920 ..
+  24960). The Nerubian Tunnels ("what if": Kalimdor -> tunnels -> Azjol-Nerub -> Northrend) stand in the void's
+  lower-left column and corner: entered from Ahn'Qiraj's west wall behind a seal (`Seals.NerubianTunnels`), about
+  39,000 walking to their far end. Open: the portal from the tunnels' end to Azjol-Nerub and from Azjol-Nerub to
+  Northrend, the event that opens the seal, creeps and CPs in the halls.
 
 ### N5 -- Forsaken corpse looters (mostly decided; the asset and the name are open)
 - *Decided*: a special Forsaken worker that turns corpses into gold: at most **3** units, **35 gold** each, available
@@ -363,6 +384,7 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ### N7 -- Onslaught Harbor (Scarlet Harbour)
 - 0.81.0: the island stands (a crescent off Northrend's west coast, the ford at the Crimson Cathedral's height).
+  0.81.1: the sea around it has straight edges to the void.
 - Open: the Scarlet Crusade's cathedral (quest reward) moves onto the island, its own CP, the CP's owner at the start,
   a route node / harbour for the bot ferries.
 

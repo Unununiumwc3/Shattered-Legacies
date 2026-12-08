@@ -99,11 +99,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       {
         for (var i = 0; i < 4; i++)
         {
-          CreateUnit(p, NazjatarObjects.NagaIncursor, -21700f + 96f * i, -29600f, 270f);
+          CreateUnit(p, NazjatarObjects.NagaIncursor, 10940f + 96f * i, -30624f, 270f);
         }
         for (var i = 0; i < 2; i++)
         {
-          CreateUnit(p, NazjatarObjects.ImmortalGuardian, -21650f + 128f * i, -29450f, 270f);
+          CreateUnit(p, NazjatarObjects.ImmortalGuardian, 10990f + 128f * i, -30474f, 270f);
         }
       }
     }

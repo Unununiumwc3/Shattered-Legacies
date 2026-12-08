@@ -14,10 +14,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
     private const int OpenTurn = 15;
     private const float ArchX = 19066.375f;
     private const float ArchY = -7316.7227f;
-    // 0.81.0: Deepholm moved west of Kalimdor (tools/shattered-legacies/terrain/terrain_081.py) -- the Stonecore
-    private const float ForgeX = -26304f;
+    // 0.81.1: Deepholm rebuilt (tools/shattered-legacies/terrain/void_layout_0811.py) -- the Stonecore
+    private const float ForgeX = -27266f;
     private const float ForgeY = -320f;
-    private const float RitualX = -26304f;
+    private const float RitualX = -27266f;
     private const float RitualY = -620f;
     private const float RitualRadius = 360f;
     private const float SacrificeCooldown = 12.0f; // 25 intervals x 12s = 300s (~5 min) for fastest legal mix (6 Battlemasters + 20 Dragonspawn)

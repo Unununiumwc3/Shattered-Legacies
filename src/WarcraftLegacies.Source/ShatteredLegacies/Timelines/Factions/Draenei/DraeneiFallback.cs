@@ -26,7 +26,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
   // takes the Exodar's bridge (its CP) gains the draenei's service. They can still be defeated.
   internal static class DraeneiFallback
   {
-    private const float StartX = -26432f; // inside the ship (0.86: -22592, 7008 on Azuremyst)
+    private const float StartX = -26816f; // inside the ship (0.86: -22592, 7008 on Azuremyst; 0.81.1: 384 west)
     private const float StartY = 14176f;
 
     internal const string ConquestText =

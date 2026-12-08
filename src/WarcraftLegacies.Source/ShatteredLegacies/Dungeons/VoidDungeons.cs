@@ -45,40 +45,41 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     {
       var circle = DungeonObjects.GatewayCircle;
       // copy rectangle (with its wall); inner gate, arrival
-      Nazjatar = Make("Nazjatar", new Rectangle(-23168f, -30976f, -15360f, -25600f), circle, -18496f, -29056f,
-        -18496f, -29312f);
+      // 0.81.1 (the void rearranged, tools/shattered-legacies/terrain/void_layout_0811.py): between Outland and Argus
+      Nazjatar = Make("Nazjatar", new Rectangle(9472f, -32000f, 17280f, -26624f), circle, 14144f, -30080f,
+        14144f, -30336f);
       Nazjatar.PlaceEntrance(circle, -3744f, -3552f, -3744f, -3808f);
 
-      Shadowforge = Make("Shadowforge", new Rectangle(-24448f, 21120f, -17920f, 24832f), circle, -20640f, 23230f,
-        -20640f, 22980f);
+      Shadowforge = Make("Shadowforge", new Rectangle(-20736f, 21120f, -14208f, 24832f), circle, -16928f, 23230f,
+        -16928f, 22980f); // 0.81.1: 3712 east
       if (AllPreplacedWidgets.Units.TryGetAll(UNIT_H01O_SHADOWFORGE_CITY_IRONFORGE_OTHER, out var cities)
           && cities.Count > 0)
       {
         Shadowforge.UseEntrance(cities[0], 11400f, -9336f);
       }
 
-      Deadmines = Make("Deadmines", new Rectangle(-28672f, -31488f, -24448f, -22912f), circle, -27808f, -23904f,
-        -27808f, -24160f);
+      Deadmines = Make("Deadmines", new Rectangle(-23168f, -31616f, -18944f, -23040f), circle, -22304f, -24032f,
+        -22304f, -24288f); // 0.81.1: east of the Nerubian Tunnels
       Deadmines.PlaceEntrance(DungeonObjects.DeadminesEntrance, 7721f, -17503f, 7721f, -17253f);
 
-      Timbermaw = new Instance("Timbermaw Hold", new Rectangle(-16384f, 21504f, -14336f, 23424f), circle, -14692f,
-        22708f, -14692f, 22458f);
+      Timbermaw = new Instance("Timbermaw Hold", new Rectangle(-23808f, 13056f, -21760f, 14976f), circle, -22116f,
+        14260f, -22116f, 14010f); // 0.81.1: east of the Exodar
       Timbermaw.Prepare(new[] { FurbolgObjects.Shrine }, new[] { FurbolgFallback.ShrineX },
         new[] { FurbolgFallback.ShrineY });
       Timbermaw.PlaceEntrance(FurbolgObjects.Lodge, FurbolgFallback.LodgeX, FurbolgFallback.LodgeY,
         FurbolgFallback.LodgeX, FurbolgFallback.LodgeY - 260f);
       SetUnitOwner(Timbermaw.Entrance, Player(26), true); // Neutral Extra like before (README): visible, a building
 
-      // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25334, 15181)
-      Exodar = new Instance("The Exodar", new Rectangle(-28544f, 12800f, -25088f, 16128f), circle, -25334f, 15181f,
-        -25590f, 15181f);
+      // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25718, 15181) (0.81.1: 384 west)
+      Exodar = new Instance("The Exodar", new Rectangle(-28672f, 12800f, -25472f, 16128f), circle, -25718f, 15181f,
+        -25974f, 15181f);
       Exodar.Prepare(new int[0], new float[0], new float[0]);
 
-      // Deepholm: entrance opens on Turn 15. 0.81.0: moved into the void west of Kalimdor and a labyrinth
-      // (tools/shattered-legacies/terrain/terrain_081.py): the gate stands in the exit chamber in the far north,
-      // Deathwing's forge in the Stonecore in the far south
-      Deepholm = Make("Deepholm", new Rectangle(-28416f, -2048f, -24192f, 7552f), circle, -26304f, 6912f,
-        -26304f, 6656f);
+      // Deepholm: entrance opens on Turn 15. 0.81.0: moved into the void west of Kalimdor; 0.81.1 rebuilt longer after
+      // the maintainer's blueprint (tools/shattered-legacies/terrain/void_layout_0811.py): the gate stands in the exit
+      // chamber in the north-west, Deathwing's forge in the Stonecore in the south-west; the way winds between them
+      Deepholm = Make("Deepholm", new Rectangle(-28416f, -1920f, -23552f, 11392f), circle, -27656f, 10800f,
+        -27656f, 10544f);
     }
 
     private static Instance Make(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,
