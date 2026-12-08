@@ -18,7 +18,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int GoblinFoundry = 1851422265; // nZv9 "Goblin Foundry", 10 gold, -27952, -28256
     internal const int IroncladCove = 1851422305; // nZva "Ironclad Cove", 15 gold, -25232, -30176
     internal const int TimbermawHold = 1851422309; // nZve "Timbermaw Hold", 10 gold, -14892, 22008
-    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -26944, -18432
+    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -26304, -1344 (0.81.0: moved with Deepholm)
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

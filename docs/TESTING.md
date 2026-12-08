@@ -180,6 +180,20 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.81.0 terrain checks
+
+- **Deepholm** (turn 15, or `-testkit` / a Twilight's Hammer game): go through the rift -- you arrive in the exit
+  chamber in the far north. Walk to Deathwing in the Stonecore (south): the way winds through the Temple of Earth;
+  no straight run. The sacrifice ritual and the Deepholm Core work as before (both moved). Try to build in a corridor
+  (refused) and in a chamber (allowed).
+- **Scarlet Harbour**: walk from the Crimson Cathedral west over the ford onto the island; the basin is buildable, the
+  ring of hills is not; ships land only in the bay / the ford. Look at it from the sea side (cliffs, no gaps).
+- **The forest line**: south of Astranaar no ground unit gets through; siege / splash do not hurt the trees; the west
+  corridor (Stonetalon) and the east corridor (the Orgrimmar road) are open. Bots: Horde and Sentinels armies use the
+  corridors and do not stick at the trees.
+- **Azjol-Nerub** (not reachable yet): camera there (`-cam` or a debug teleport) -- the Upper City, the caverns and
+  the three ways down into the 24p halls; nothing floats or sinks.
+
 ## 0.80.6.1 placement checks
 
 - Select the statue by the Siege Foundry. Capture the CP as another player after the Dark Iron arrive and check

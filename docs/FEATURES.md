@@ -395,6 +395,15 @@ slipstreams across its border do not work.
 | Deadmines (24p Temple of Ahn'Qiraj) | -28416,-16640 .. -24192,-8064 | -256, -14848 | -28672,-31488 .. -24448,-22912 | 23 `X` | 0.83 |
 | Timbermaw Hold (OUR Felwood glade by the furbolg camp, `--src mapdata/WarcraftLegacies`) | -12416,7680 .. -10368,9600 | -3968, +13824 | -16384,21504 .. -14336,23424 | `.` | 0.87 |
 | The Exodar (OUR Azuremyst base, MOVED: `terrain/exodar_move.py` -- the old place is void now) | -24704,5632 .. -21248,8960 | -3840, +7168 | -28544,12800 .. -25088,16128 | `.` | 0.87 |
+| Azjol-Nerub (24p Azjol-Nerub = the lower halls; the upper part built by `terrain/terrain_081.py`, no gates yet) | -14592,-31360 .. -7808,-26496 | -128, -512 | -14720,-32000 .. -8064,-24448 | 25 `Z` | 0.81.0 (new numbering) |
+| Deepholm (built by `terrain/terrain_081.py`, MOVED from -28416,-20608 .. -25472,-16384 -- void now) | -- | -- | -28416,-2048 .. -24192,7552 | 24 `Y` | 0.81.0 (new numbering) |
+
+**0.81.0 (new numbering) terrain round** (`terrain/terrain_081.py`, one-shot): Azjol-Nerub (above), Deepholm moved
+and rebuilt as a labyrinth (above), Scarlet Harbour (a crescent island off Northrend's west coast, a shallow ford to
+the Crimson Cathedral) and the forest line across Kalimdor south of Astranaar (invulnerable trees,
+`ShatteredLegacies/Terrain/ForestLine.cs`). The tool sculpts with real cliffs (rock = cliff level 3, floor = 2) and
+computes the pathing cells itself (boundary 206, cliff 202, deep 10 / shallow 8 by depth, land 64 / unbuildable 72,
+new doodads' footprints baked). Gaps: Deepholm 1408 to Kalimdor, Azjol-Nerub about 900 to Nazjatar / Outland.
 
 **What counts as void**: unflyable cells only (pathing flag 0x04, the map boundary). Deep sea is unwalkable too, but
 ships and flyers cross it. The 0.82 measurement mixed the two: much of the "northern band" and "western column" is

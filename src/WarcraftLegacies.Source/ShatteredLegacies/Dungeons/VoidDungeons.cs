@@ -74,9 +74,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         -25590f, 15181f);
       Exodar.Prepare(new int[0], new float[0], new float[0]);
 
-      // Deepholm: completely separate dungeon north of Deadmines (2304-unit void barrier); entrance opens on Turn 15
-      Deepholm = Make("Deepholm", new Rectangle(-28416f, -20608f, -25472f, -16384f), circle, -26944f, -20096f,
-        -26944f, -19840f);
+      // Deepholm: entrance opens on Turn 15. 0.81.0: moved into the void west of Kalimdor and a labyrinth
+      // (tools/shattered-legacies/terrain/terrain_081.py): the gate stands in the exit chamber in the far north,
+      // Deathwing's forge in the Stonecore in the far south
+      Deepholm = Make("Deepholm", new Rectangle(-28416f, -2048f, -24192f, 7552f), circle, -26304f, 6912f,
+        -26304f, 6656f);
     }
 
     private static Instance Make(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,

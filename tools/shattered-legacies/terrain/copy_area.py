@@ -59,9 +59,14 @@ def load(path):
 
 
 def save(path, data):
-    # the exact layout of the map-data files (round trip checked: indent 2, no trailing newline)
+    # the exact layout of the map-data files (round trip checked, no trailing newline): indent 2 -- except the files
+    # that are kept on one line (Environment.json, PathingMap.json: 0.81.0, keep the layout a file already has)
+    one_line = False
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            one_line = f.read(2) not in ("{\n", "[\n", "[]")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(json.dumps(data, indent=2, ensure_ascii=False))
+        f.write(json.dumps(data, ensure_ascii=False) if one_line else json.dumps(data, indent=2, ensure_ascii=False))
 
 
 def code(v):

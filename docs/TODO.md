@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.80.6.1.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.81.0.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -291,6 +291,9 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - *Decided*: Deepholm's exit is open from the start, so the Twilight's Hammer cannot hide until Deathwing arrives.
   Deepholm becomes a labyrinth with more CPs and many creeps. A bot that reaches Deathwing summons him within 15
   minutes at most; bots train troops in Deepholm.
+- 0.81.0: the labyrinth stands (west of Kalimdor, `terrain_081.py`; the gate in the exit chamber in the far north,
+  Deathwing in the Stonecore in the far south). Open: the start there, the CPs and creeps of its chambers (Therazane's
+  Throne, the Crumbling Depths, the Temple of Earth, the Crimson Expanse, the North Hall, three dead ends).
 - A quest inside Deepholm (lore: N10). The reported channel button: I5.
 
 ### C10 -- Winner announcement
@@ -335,9 +338,14 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   goes.
 
 ### N4 -- Nerubian dungeon for the Scourge
-- An area from the map "Azeroth Reinvented 2.0": more CPs and creeps for the Scourge; moves C'Thun's place.
-- Open: permission and credit from that map's authors (it is someone else's work); the source file; our import tools
-  only read the 24p map (`copy_area.py`), so another map needs its own import.
+- 0.81.0: the terrain stands (Azjol-Nerub in the void south of Skywall: the 24p halls below, the Upper City, the Brood
+  Warrens and the Frozen Web Caverns above -- the layout inspired by "Azeroth Reinvented 2.0", none of its assets).
+- Open: the gates to Northrend (spots: Dragonblight north-west, Icecrown north-east, Storm Peaks at the 24p "North
+  Exit"), CPs and Nerubian creeps for the Scourge ("War of the Spider"), a closed deep road to Silithus (*open*).
+  C'Thun stays in Ahn'Qiraj (Skywall's fallback depends on it); Yogg-Saron in the Old Kingdom (the deepest 24p hall)
+  instead of Ulduar is *open* -- his Storm Peaks quest for Ahn'Qiraj ("Fiend of a Thousand Faces") would move too.
+- The void between it and Nazjatar / Outland is about 900 (the 1536 rule of "Void dungeons" cannot hold for a
+  24p-sized dungeon there): check in game whether units see or hit across.
 
 ### N5 -- Forsaken corpse looters (mostly decided; the asset and the name are open)
 - *Decided*: a special Forsaken worker that turns corpses into gold: at most **3** units, **35 gold** each, available
@@ -353,9 +361,10 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - Late game, hard: a shared quest every faction can complete -- also after another faction did. Open: where (lore),
   which heroes, the quest.
 
-### N7 -- Onslaught Harbor
-- A new area on Northrend's coast with shallow water to Northrend, its own CP; the Scarlet Crusade's church quest on
-  Northrend moves there. Open: the exact place, the CP's owner at the start.
+### N7 -- Onslaught Harbor (Scarlet Harbour)
+- 0.81.0: the island stands (a crescent off Northrend's west coast, the ford at the Crimson Cathedral's height).
+- Open: the Scarlet Crusade's cathedral (quest reward) moves onto the island, its own CP, the CP's owner at the start,
+  a route node / harbour for the bot ferries.
 
 ### N8 -- The Maw near Grim Batol
 - Design a quest and lore for the living Maw. Open.

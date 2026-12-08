@@ -5,6 +5,45 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.81.0 - Terrain: Azjol-Nerub, the Deepholm labyrinth, Scarlet Harbour, the forest line
+
+### Map
+
+Terrain only (maintainer, 2026-12-08): no portals, no route nodes by hand, no new units. One-shot tool:
+`tools/shattered-legacies/terrain/terrain_081.py` (refuses a second run).
+
+- **Azjol-Nerub** (TODO N4, the Nerubian empire; the void south of Skywall, about 29 M units² walkable): the lower
+  halls are the 24p map's Azjol-Nerub (`copy_area.py`, offset -128, -512, without its teleporter circle doodad). New
+  above them, its layout inspired by "Azeroth Reinvented 2.0" (the shape only, none of its assets): the walled Upper
+  City (a square plaza, three gates, Anub'arak's dais, obelisks and ice spiders), the Brood Warrens west (mushroom
+  trees, webbed rocks) and the Frozen Web Caverns east (crystals, a frozen pool), the cavern around the city and three
+  ways down into the lower halls. Not reachable yet (no gates); the void to Nazjatar and Outland is about 900. Spots for exits: north-west of the Brood Warrens
+  (Dragonblight), north-east of the Web Caverns (Icecrown), the 24p "North Exit" (Storm Peaks).
+- **Deepholm moves and becomes a labyrinth** (C9): it was a plain box north of the Deadmines (10.7 M walkable); now
+  it lies in the void west of Kalimdor (x -28416 .. -24192, y -2048 .. 7552, about 19.6 M walkable): the Stonecore in
+  the south (Deathwing's forge and the ritual circle, the Deepholm Core and its six guards -- moved with it), two ways
+  north (Therazane's Throne east, the Crumbling Depths west), the Temple of Earth around the shattered World Pillar in
+  the middle, two ways on (the Crimson Expanse west, the North Hall east), three dead ends, the exit chamber in the far
+  north. The gate stands there now (`VoidDungeons.cs`; the rift under the Twilight Highlands arch is unchanged): the
+  way from the gate to Deathwing is about 8,000 long, never straight. Corridors are unbuildable, the chambers are not.
+  `DeepholmEvent` uses the new forge and ritual spots. The old place is void.
+- **Scarlet Harbour** (N7): a crescent island off Northrend's west coast (the sea grows into the void there): a ring
+  of snowy hills around a grass basin, one opening to the east, a shallow ford from it to Northrend at the Crimson
+  Cathedral's height (the landing is at y about 21760; six rocks / a tree of WL's on the landing are gone). The
+  cathedral stays where it is for now (it moves to the island later).
+- **The forest line** (the Orcs / Tauren between two fronts): 221 invulnerable Ashenvale trees across Kalimdor south
+  of Astranaar and the Fountain of Blood, from the Stonetalon foothills (x -18500) to the Orgrimmar road (x -10700)
+  -- the night elves meet the Horde in the east corridor and the Old Gods in the west corridor
+  (`ShatteredLegacies/Terrain/ForestLine.cs`: invulnerable at setup; `Clear()` cuts the whole line down -- for the
+  event that opens it, not wired yet).
+
+### Bot
+
+- The route graph is regenerated (`gen_routes.py`): the forest line is a wall for it; the new Deepholm (19 area
+  nodes) and the island (1) have nodes, Azjol-Nerub gets its own with its gates (`route_exceptions.txt`).
+- `Geography.Grid` (`Ai/AiGeography.cs`): Deepholm's landmass `Y` moved with it, Azjol-Nerub is landmass 25 (`Z`),
+  the island is Northrend's (`A`).
+
 ## 0.80.6.1 - Misplaced objects (I5)
 
 ### Map

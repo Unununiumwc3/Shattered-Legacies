@@ -37,6 +37,7 @@ because they travel with the bot's pull request.
 | `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | Dragonmaw / Zandalari / Ebon Blade / Nazjatar / Defias / Centaur / Harpy / Dark Iron (+ its 24p troops) / Furbolg object limits (`[SL]` lines) | 0.80.0, 0.84.0 - 0.87.0 |
 | `Factions/Draenei/Quests/QuestDimensionalShip.cs` | the reward text: the Exodar can fly (`[SL]`) | 0.87.0 |
 | `mapdata/WarcraftLegacies/Doodads/19968_0.json` | the living Maw replaces the eastern Maw of Madness doodad | 0.80.6.1 |
+| `mapdata/WarcraftLegacies/Environment.json`, `PathingMap.json`, `ShadowMap.json`, WL doodad chunk files on Northrend's west coast | Scarlet Harbour: the sea grows into the void west of Northrend, the island and the ford; six rocks and a tree of WL's on the landing removed (`terrain/terrain_081.py`) | 0.81.0 |
 | `mapdata/WarcraftLegacies/UnitData/n00E.json` | WL's Dimensional Generator gets Set Course (`AZv0`, `content/void_dungeons.py`) | 0.87.0 |
 | `Setup/FactionChoiceDialogSetup.cs` | no Draenei pick: the Sentinels' slot plays the Sentinels | 0.80.0 |
 | `Factions/Draenei/DraeneiFaction.cs` | fallback mode (`asFallback`: no Darkshore quest, `RepairHull` for the fallback) | 0.80.0 |
