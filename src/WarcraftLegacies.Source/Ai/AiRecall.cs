@@ -534,7 +534,8 @@ namespace WarcraftLegacies.Source.Ai
         var x = c >= 0 ? _cellX[c] : hx;
         var y = c >= 0 ? _cellY[c] : hy;
         SetUnitPosition(u, x, y); // the engine still avoids units / buildings, at most a step away
-        if (c >= 0 && !IsUnitType(u, UNIT_TYPE_FLYING) && GetTerrainCliffLevel(GetUnitX(u), GetUnitY(u)) != cliff)
+        // 0.82.0 (C6): check MoveType (not UNIT_TYPE_FLYING) so walking flyers (umvt=foot, utar=air) are cliff-checked too.
+        if (c >= 0 && u.MoveType != WCSharp.Api.Enums.MoveTypes.Fly && GetTerrainCliffLevel(GetUnitX(u), GetUnitY(u)) != cliff)
         {
           SetUnitPosition(u, _cellX[cells[0]], _cellY[cells[0]]); // pushed onto another level: the first cell
           Relanded++;

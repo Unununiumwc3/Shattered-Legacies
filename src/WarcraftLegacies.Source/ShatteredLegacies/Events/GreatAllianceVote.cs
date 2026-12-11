@@ -75,8 +75,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       return voters > 0 && voted == voters;
     }
 
+    private const float BotVoteAfterSec = 125f; // 0.82.0: wait ~1 min after the 1:04 Great Alliance announcement
+
     internal static void BotsVote()
     {
+      if (GreatAlliance.Now < BotVoteAfterSec)
+      {
+        return;
+      }
+
       for (var i = 0; i < 24; i++)
       {
         var p = Player(i);

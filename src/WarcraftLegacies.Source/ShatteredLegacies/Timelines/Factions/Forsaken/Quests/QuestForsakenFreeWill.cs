@@ -33,7 +33,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.
     protected override void OnComplete(Faction whichFaction)
     {
       ForsakenSylvanas.SetPhase(2);
-      ForsakenBetrayal.AltarVulnerable(); // since 0.60 already at the arrival (kept: harmless)
+      if (whichFaction.Player != null)
+      {
+        Conquest.Release(whichFaction.Player); // 0.82.0 (N14): broke free from Icecrown's hold
+      }
+
       whichFaction.Unally(); // own team ("<faction> Pact"): no longer the Lich King's
     }
   }

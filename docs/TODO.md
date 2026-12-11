@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.81.4.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.82.0.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -108,38 +108,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ## Next round
 
-- **READY -- Great Alliance: the bots' vote waits a minute** (maintainer, 0.81.4 discussion). The old note ("bots vote
-  at once, so a game without a human southern kingdom breaks the alliance at about 1:05") is outdated as a question:
-  a south of bots alone is not meant to keep the alliance -- but their vote comes too early: their "left the Great
-  Alliance" announcement lands on top of the opening announcements. *Decided*: bots vote 1 minute after the Great
-  Alliance's own announcement (1:04 -> about 2:05). [ai] `GreatAllianceVote.BotsVote`: no vote before
-  `GreatAlliance.Now >= 125`.
-- **READY -- Difficulty rework** (maintainer, 0.81.4 discussion; replaces the 0.80.6 table).
-  - Why the gold penalty is broken (checked in the code): bots get their CP income from WL's 1-second income timer
-    (`ControlPointManager`), but the penalty is a flat -13 gold whenever production services a bot
-    (`AiProduction`, `SimpleBot.BotGoldBonus`), and production serves ONE bot per tick in turn. So the penalty per bot
-    shrinks with the number of bots (15 bots: about 52 gold a minute, 24 bots: 32.5), it does not scale with income
-    (a rich bot pays as little as a poor one), it is skipped whenever the bot's gold is below its protected building
-    reserve (the penalty sets the gold to the reserve), it never goes below 0, and every level pays the same.
-  - The fix: a SHARE of the CP income, taken where the income is paid -- `ControlPointManager`'s tick adds
-    `TotalIncome x share` for a bot with perks (an `[SL]` hook, a delegate the bot code sets), and `AddFractionalGold`
-    already carries the fractions. Independent of the lobby size, the production rotation and the reserves; quest
-    gold, bounties and the fork's own incomes stay whole. The flat -13 goes (and `AiConfig.FactionGoldPct` becomes a
-    share per faction on top, *default*: kept as is).
-  - The levels (*decided*: Recruit and Warlord, the three between as proposed; heroes and revives **free on every
-    level**; ability researches -- caster trainings, unit spells -- come early even on low levels, bots that cast are
-    fun; damage / armour carry the difficulty; unit unlocks stay at the bot's normal pace):
-
-  | Level | Gold: share of the CP income | Free damage and armour | Free ability researches |
-  |---|---|---|---|
-  | Warlord | 100% | +1 every 5 min | 4 at the start, +1 every 1.5 min |
-  | Commander | 92.5% | +1 every 7.5 min | 3 at the start, +1 every 2 min |
-  | Veteran (the default level) | 85% | +1 every 10 min | 3 at the start, +1 every 2.5 min |
-  | Soldier | 77.5% | +1 every 12.5 min | 2 at the start, +1 every 3 min |
-  | Recruit | 70% | +1 every 15 min | 2 at the start, +1 every 4 min |
-
-  - [ai] Spells the bot actually casts (`SlAiSpells` / WL's casters) first in the research queue, passive unit
-    upgrades after them. `Ai/AiDifficulty.cs`, `AiUpgrades`, the dump line "difficulty" (show the share).
 - [you] **Great Alliance (0.80.4), defaults to confirm** -- built this way, say if one is wrong:
   - The truce-end announcement (lore text was *open*): "The truce is over. Old grievances boil over -- the levy for
     the internment camps, Lordaeron's debts from the Second War, the fate of Alterac ..." (`GreatAlliance.EndTruce`).
@@ -176,19 +144,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ## Bugs, to investigate
 
-### I1 -- Units walk through closed gates
-- Example (*decided*): Stormwind's gate. Find out whether the gate is open while it looks closed (state / model) or
-  closed with broken pathing. Check whose units walk through (bot, human, allied).
-
-### I2 -- `-edges` shows no colors
-- The colors (white = walkable, grey = blocked by rocks, purple = portal) are missing. Fix before judging the graph
-  (N2): an edge is drawn as a straight line but may be walked along a curve.
-
-### I3 -- Few heroes late in the game; bots stop training with a small army
-- Check with dumps: which heroes are available but not bought, whether the unit budget blocks training, whether the
-  free hero still applies after a hero died for good. 0.80.5: heroes cost no food, the food cap comes from CPs, and
-  on Soldier / Recruit bots pay for heroes -- check again with the new difficulty.
-
 ### I4 -- Recruit economy and free tech
 - 0.81.4: superseded by the difficulty rework ("Next round", READY) -- measure again after it is built.
 - CP and bonus income accrue every second. The flat -13 gold runs once per serviced bot; production rotates
@@ -212,11 +167,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 - 0.81.4: he also has a frenzy (Bloodlust, cast below half his life) and fights in a fenced arena (C3, built).
 - Check every ability of the arena champion, at every level he reaches. (New ability: C3.)
 
-### I9 -- Bot building order: some factions never build their barracks
-- The builder already uses WL's building categories (`UnitCategory`: Barracks, Magic, Specialist, TownHall ...), not
-  per-faction lists. The 24p imports write categories too (the Zandalari's list has them). A script checks that every
-  fork faction's buildings have a category; a dump shows why a faction skips its barracks. The new order is C7.
-
 ### I11 -- The Fel Horde never trains Kazzak
 - Kazzak (`n05T`, "Kazzak the Supreme", a demi-hero: a unit with limit 1, not a hero) is trained at the Fel Horde's
   altar (`o02V`); the bot's data knows it (`AiData.Trains`). Likely cause: the bot trains heroes at altars
@@ -226,10 +176,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 ### I12 -- Outland elves (Sunfury) and their troops
 - Your note: "Outland elves are building troops and I k ow why" -- I read it as "are NOT building troops and I don't
   know why". Correct me if it was the other way round. Check with a dump: production buildings, budget, categories (I9).
-
-### I13 -- Dalaran's fallback (Jaina) does not come
-- The fallback cannot be picked when Dalaran has fallen: its research was built as an emergency teleport, not for a
-  fallen Dalaran. In games, Dalaran dies and no fallback starts. Find out why; the new design is C11.
 
 ### I14 -- Garithos' path: more than one Garithos
 - Several Garithos can exist; the first one seems to vanish when killed and cannot be revived. Find out how he is
@@ -262,92 +208,40 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ## Concepts, mostly complete
 
-### C2 -- The Forsaken split always happens (READY: N14 decided the start)
-- A human Quel'thalas player gets **3 minutes** to choose the betrayal, with a timer bar at the top (*decided*).
-- He chooses it: the split works as today. He does not: the split happens anyway -- a bot plays the Forsaken on a free
-  slot, Quel'thalas stays Quel'thalas and can later take the Sunfury (Outland elves) path. A bot Quel'thalas always
-  chooses it.
-- *Default*: the Forsaken get what they get today (Sylvanas); Quel'thalas loses nothing beyond what the split takes
-  today. Where they start and their HQ: N14.
-- **Condition** (*decided*): on Arthas's path the Forsaken spawn only once Arthas has joined the Scourge and left
-  Lordaeron. On Garithos' path no Arthas condition -- stays as it is.
-
 ### C5 -- Book of Medivh: new spells for every faction
 - Status (maintainer, 0.81.4): the book has **two spells** now -- a pseudo "Voodoo" and the portal (B4, 0.80.4: in its
   spell book `A0BT`). [you] Check whether the Voodoo spell works (one cast, a screenshot of the effect). The old idea
   list (Guardian's Banishment, Scrying of Karazhan, Path of the Magus, Echo of the Last Guardian) stays a pool *if* a
   third spell is wanted -- *open*.
 
-### C6 -- Flying units: "walking flyers" (READY after a one-unit test -- important: it removes many problems on its own)
+### C6 -- Flying units: "walking flyers" (0.82.0: one-unit test `hgry` built; full list awaits playtest)
 - *Decided* (maintainer, 0.81.4 discussion): flyers must **NOT** fly over hills and water -- they follow the ground's
   paths (chokepoints, Deepholm's lanes, the defence lines on the hills) -- but **combat stays exactly as today**: they
   are air units with their flying height; ground melee cannot hit them, anti-air can; a net or a web (Ensnare, Web)
   pulls them down so that melee can hit them, as now.
-- How: the factions' flyers get a ground movement type ("foot"; NOT hover, which crosses water) and keep "Targeted as:
-  air" and their flying height. Creeps stay true flyers (N8 needs that). The bots route them like ground units -- one
-  graph for everyone.
-- [you] / [ai] **Test with one unit first** (`-testkit`): does a foot-moving unit with "Targeted as: air" stay
-  untouchable for ground melee, hittable for anti-air, and does Ensnare still bring it down? Do ground units and
-  walking flyers body-block each other in narrow passes (*default*: smaller collision sizes for the flyers if so)? Do
-  the dragons' and gryphons' animations look right on the ground paths? Ships and transports unchanged.
-- Then: every faction flyer in one content tool (a list of the unit ids), the route graph unchanged.
+- 0.82.0: built `tools/shattered-legacies/content/walking_flyers.py` and applied `--single hgry` (`umvt=foot`,
+  `utar=air`, stock `umvh=240`, `umvf=90`, collision `ucol` unchanged) + `-testkit flyers` + `AiRecall` `MoveType` check.
+- [you] **Playtest `hgry` via `-testkit flyers`** (`docs/TESTING.md` "0.82.0 checks"): verify ground pathing, melee
+  immunity, anti-air targeting, Ensnare/Web grounding, animations, and whether narrow passes show body-blocking (only
+  shrink `ucol` if body-blocking occurs).
+- [you] **Decide before the full flyer sweep**: should hero/boss flyers (`UZwx` Deathwing, `EZn1` Kalecgos Dragon Form,
+  `OZj6`/`OZj7`/`OZja`/`OZjb` Harpy heroes -- note Harpy heroes inherit `utar=ground`) and morph forms (`edtm` Storm
+  Crow Form, `ugrm` Gargoyle) be included or left as true flyers? (Not included by default.)
 
-### C7 -- Bot building order
-- *Decided*: every unit-producing building twice (barracks first, casters and specialists once available), every other
-  building once, never a shipyard; then expand with town halls. Built on WL's building categories (I9).
+### C9 -- Twilight's Hammer starts in Deepholm (open: Ny'alotha passage event & hills' bosses)
+- Built through 0.82.0: Deepholm snake start, ritual circle (no heroes), Turn 30 Deathwing, `QuestRitualOfTheRift`,
+  `QuestReturnToHighlands`, `HourOfMadness` (N10 + 3 Whispering Obelisks), Twilight altar hero registration.
+- *Open*:
+  - Event/condition that opens the sealed Deepholm -> Ny'alotha passage (`Terrain/Seals.cs`, `Seals.Nyalotha`; lore:
+    N'Zoth's tunnels under Deepholm).
+  - Deepholm hills' bosses (concrete specs per boss: name, place, model, stats, 2 abilities, drop).
+  - Reported channel button: I5.
 
-### C9 -- Twilight's Hammer starts in Deepholm
-- *Decided*: the Twilight's Hammer starts at Deathwing in Deepholm -- that forces the sacrifice. The sacrifice must not
-  work on heroes. The Twilight Citadel becomes a quest reward with a unique ability (which: N10).
-- *Decided*: Deepholm's exit is open from the start, so the Twilight's Hammer cannot hide until Deathwing arrives.
-  Deepholm becomes a labyrinth with more CPs and many creeps. A bot that reaches Deathwing summons him within 15
-  minutes at most; bots train troops in Deepholm.
-- 0.81.0: the labyrinth stands (west of Kalimdor, `terrain_081.py`; the gate in the exit chamber in the far north,
-  Deathwing in the Stonecore in the far south). Open: the start there, the CPs and creeps of its chambers (Therazane's
-  Throne, the Crumbling Depths, the Temple of Earth, the Crimson Expanse, the North Hall, three dead ends).
-- 0.81.3: a snake of three lanes (base south-west, the ritual circle before Deathwing on the way out; Deathwing from
-  turn 30, his strength = the sacrifice); "Ritual of the Rift" is a quest. Open: the passage's event, the hills'
-  bosses, N10.
-- 0.81.2: **the cult starts there** (TwilightStart: the camp in the Stonecore, the Deepholm Core its start CP; the
-  Twilight Citadel waits in the Highlands for "Return to the Highlands"). Deepholm 1,024 shorter in the north (room
-  for the Exodar); every plateau walkable with ramps; Deathwing on the Crimson Expanse above the base; CPs Therazane's
-  Throne, Masters' Gate, Lorthuna's Gate (by the exit) with creeps. The rift opens with Lorthuna's Gate + the Ritual
-  of the Rift (no turn); base -> gate about 13,000 walking. The Ny'alotha end of the passage is an entrance (obelisks).
-  Open: the passage's event, the hills' bosses, N10's quest.
-- 0.81.1: rebuilt longer after the maintainer's sketch (x -28416 .. -23552, y -1920 .. 11392, about 30 M walkable):
-  the Stonecore in the south, the Temple of Earth (hub) in the middle, four hills (the Crimson Expanse, Therazane's
-  Throne, the Masters' Glade, Deathwing's Rise -- its short ramp blocked by breakable rocks), the exit chamber with the
-  gate in the far north (gate -> forge about 17,700 walking). A sealed passage leads south to Ny'alotha
-  (`Terrain/Seals.cs`, `Seals.Nyalotha`). Open: the event that opens it (lore: N'Zoth's tunnels under Deepholm), the
-  hills' CPs and creeps.
-- A quest inside Deepholm (lore: N10). The reported channel button: I5.
-
-### C11 -- Dalaran: limits and a soft fallback
-- 0.81.4: the golem limit holds -- "Crystalsong Forest" now turns the Earth Golems already trained into Crystal Golems
-  (before: 6 old Earth Golems + 6 new Crystal Golems).
-- *Decided*: the Jaina fallback is a soft fallback -- the faction mostly stays the same -- and it must work when Dalaran
-  has fallen (I13). Its price (*decided*: later): lower unit limits or units removed from the roster.
-
-### C12 -- Imperial Tax convoy deliveries and alliance failure (READY)
-- **The Thandol Span** (*decided*, 0.81.4 discussion): no stones at the start. Found while checking: WL's two rows of
-  five rocks (`RockSetup`, removed at turn 30) leave gaps of 1-2 pathing cells at both ends of each row -- units walk
-  around them, so the span was open in practice from the start although the code thought it closed until 20:00 (and
-  the truce's own stones, on the same spots, leak the same way). New: WL's bridge rocks are not placed at all (`[SL]`
-  in `RockSetup`); the stones come only with the VOTE (the break's truce, `ThandolBridge.Seal`) and then close the
-  whole width (the gaps included -- more stones or a pathing blocker at each end); `ThandolBridge.IsOpen` is true from
-  the start while the Great Alliance stands.
-- *Decided* (maintainer, 0.81.4 discussion):
-  - **5 mules** per convoy, one convoy **every 5 minutes from minute 5**;
-  - **at least 6 mules must arrive in every 10 minutes** (first window: minutes 5-15, counting the convoys of minutes 5
-    and 10); every arrival counts once, a window closes before its next convoy leaves;
-  - the south fails to protect them -> the Great Alliance **breaks**, with a lore announcement (once);
-  - **Stormwind Castle** can send replacement mules, **100 gold** each -- only as many as are still missing for the
-    window (arrivals, mules still on the way and replacements already ordered count); a bot uses it only to replace
-    mules that died;
-  - no money hack: no 250-gold Tax Coin any more -- killing a convoy pays (to an enemy only) what the dead mules
-    actually carried, nothing to an ally or the payer; a convoy with less than 250 gold aboard never makes a 250 coin.
-- *Default*: surviving mules at the break walk home, their gold back to the payers (as today); the failure's lore text
-  is written when it is built.
+### C11 -- Dalaran: limits and a soft fallback (open: fallback roster price)
+- 0.81.4: the golem limit holds -- "Crystalsong Forest" turns existing Earth Golems into Crystal Golems (never > 6).
+- 0.82.0: built the soft fallback to Theramore when the Violet Citadel falls (`DalaranFallback.cs`, works when Jaina is
+  dead and for bots, keeps Dalaran faction intact).
+- *Open* (*decided*: later): the fallback's roster price (lower unit limits or units removed from the roster).
 
 ## Concepts, need more thought
 
@@ -393,19 +287,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 ### N9 -- The Ebon Blade under a bot
 - After I6: what a hero-only faction should do as a bot (targets, Acherus flight, quests).
 
-### N10 -- Twilight's Hammer: "The Hour of Madness" (READY, the condition is *default*)
-- *Decided* (maintainer, 0.81.4): no Citadel portal. A **one-time** event: **10% of ALL units** -- every side, the
-  Twilight's Hammer's own too -- within range of the **Twilight Citadel** become **Neutral Hostile for good**. The
-  range reaches as far as the Dark Portal / Dalaran (*default*: the larger of the two distances from the Citadel).
-  The 10% is random over all units, not per faction. A text announcement for everyone.
-- Engine-friendly (*default*): one enumeration at the moment (one rect / range scan, no periodic work), every unit
-  goes mad on its own 1-in-10 roll -- no sorting, no lists per faction; the owner changes spread over a few frames
-  (e.g. 40 units per 0.1 s) so the game does not hitch. Not affected (*default*): heroes, buildings, summons, dummy /
-  locust units, the cargo of transports.
-- Condition (*default*, the big preparation): Deathwing awake, Grim Batol held, and three "Whispering Obelisks"
-  charged (built once each; charged by sacrifice at Deepholm's circle or by holding a CP for 5 turns). Then an
-  Hourglass decision for a human cult, at once for a bot.
-
 ### N11 -- The Tomb islands: a ferry for bots from the eastern continent
 - Probably only with requirements. Open: which (the Eye of Sargeras taken? a quest?).
 
@@ -420,14 +301,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   (capture three Netherstorm chambers: each frees an elite unit), "Dimensius the All-Devouring" (a boss in
   Netherstorm: the faction's big reward). *Decided* (maintainer, 0.81.4: "sounds good"); the numbers come with the
   build.
-
-### N14 -- Forsaken without the Undercity (READY together with C2)
-- *Decided*: while the Forsaken do not own the Undercity, they have an HQ that cannot be destroyed, so that when the
-  Scourge / Icecrown falls they join the conqueror like the Scourge does and can rebuild.
-- *Decided*: when the Undercity is taken, it becomes their HQ, the previous HQ becomes attackable, and the Undercity
-  gets a CP that acts as the conquerable HQ CP (team change). Only the Undercity building stays indestructible.
-- *Decided* (0.81.4): they start at **Vengeance Landing** (Howling Fjord) -- a unique starting building that trains
-  workers, so they need no altar at the start.
 
 ### N15 -- Kezan: Bribe (READY)
 - *Decided*: 20,000 gold, and **Bribe** for **every Kezan hero** (maintainer, 0.81.4): an autocast spell that takes

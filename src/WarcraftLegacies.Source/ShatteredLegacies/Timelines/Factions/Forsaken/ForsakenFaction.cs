@@ -21,7 +21,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       Nicknames = new List<string> { "forsaken", "fs" };
       ProcessObjectInfo(ForsakenObjectInfo.GetAllObjectLimits());
       // 0.81.4 (N5): the Undertakers -- none until "Plague Research" first pays (ForsakenUndertaker.Unlock)
-      ProcessObjectInfo(new List<ObjectInfo> { new(Events.Objects0814.ForsakenUndertaker, 0, UnitCategory.Builder) });
+      // 0.82.0 (N14): Vengeance Landing unique starting HQ (limit 0: preplaced, not buildable)
+      ProcessObjectInfo(new List<ObjectInfo>
+      {
+        new(Events.Objects0814.ForsakenUndertaker, 0, UnitCategory.Builder),
+        new(Events.Objects0820.VengeanceLanding, 0, UnitCategory.TownHall),
+      });
     }
 
     public override void OnRegistered()

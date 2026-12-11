@@ -416,6 +416,90 @@ public static class AiUpgrades
     { 1414542386, 2 }, // Rune Smith Adept Training
   };
 
+  // 0.82.0 (Difficulty rework): caster trainings and active/castable unit spells come FIRST in the research queue,
+  // passive unit upgrades after them. Any multi-level caster training in MaxLevel (except passive boosts) plus these
+  // active/castable unit spell unlocks are prioritized ahead of passives in AiTech.TechStepsFor.
+  public static readonly HashSet<int> CastableFirst = new()
+  {
+    // Active/castable unit spells
+    1380469817, // RHL9 Web (Ahn'qiraj)
+    1383429986, // Ruwb Web (Scourge)
+    1381582158, // Ensnare (Illidan)
+    1378890064, // R01P Ensnare (Lordaeron)
+    1380074838, // Howl of Terror (Black Empire)
+    1378890052, // Howl of Terror (Scourge)
+    1380074832, // Paralysing Fear (Black Empire)
+    1380205124, // Deep Burrow (Ahn'qiraj)
+    1378892118, // Storm Crow Form (Druids)
+    1378890039, // Siphon Mana (Illidan)
+    1378890068, // Cluster Rockets (Kul'tiras)
+    1378890063, // Crushing Wave (Kul'tiras)
+    1378890053, // Aerial Shackles (Lordaeron)
+    1382577011, // Rhss Control Magic (Quel'thalas)
+    1382572900, // Rhcd Cloud (Quel'thalas)
+    1382573676, // Rhfl Flare (Ironforge)
+    1378889812, // Overclock (Ironforge)
+    1378889799, // Feint (Quel'thalas)
+    1378890570, // Wind Walk (Sentinels)
+    1380200504, // Restore Mana (Exodar)
+    1378890580, // R03T Electric Strike Ritual (Stormwind)
+    1378890581, // R03U Solar Flare Ritual (Stormwind)
+    // Caster trainings (also includes all caster Adept/Master trainings from MaxLevel)
+    1378889776, // Tidesage Adept Training
+    1378889781, // Clergyman Adept Training
+    1378889797, // Hydromancer Adept Training
+    1378889801, // Mage Adept Training
+    1378889805, // Fel Warlock Adept Training
+    1378889811, // Priestess Adept Training
+    1378889814, // Rune Priest Adept Training
+    1378890057, // Arcanist Adept Training
+    1378890070, // Geomancer Adept Training
+    1378890071, // Moonhunter Adept Training
+    1378890292, // Necrolyte Adept Training
+    1378890295, // Eredar Summoner Adept Training
+    1378890296, // Succubis Adept Training
+    1378890297, // Magus Adept Training
+    1378890309, // Light's Praise Adept Training
+    1378890313, // Warlock Adept Training
+    1378890326, // Shadowcaster Adept Training
+    1378890569, // Eredar Occultist Adept Training
+    1378890802, // Nathrezim Warlock Adept Training
+    1378890819, // Minister Initiate Training
+    1378890822, // Inquisitor Initiate Training
+    1378890831, // Cleric Adept Training
+    1378890832, // Druid of the Scythe Adept Training
+    1378891076, // Monk Adept Training
+    1378891079, // Thornspeaker Adept Training
+    1378891576, // Elementalist Adept Training
+    1378891587, // Luminarch Adept Training
+    1378892103, // Flamekeeper Adept Training
+    1378892104, // Astromancer Adept Training
+    1378892109, // Harvest-Witch Adept Training
+    1380074822, // Fateweaver Adept Training
+    1380074824, // Herald Adept Training
+    1380074829, // Mindlasher Adept Training
+    1380273228, // Lurking Tempest Adept Training
+    1380273231, // Tidal Lord Adept Training
+    1380273239, // Whipping Wind Adept Training
+    1380725041, // Tol'vir Statue Adept Training
+    1381183537, // Tunneler Adept Training
+    1381642290, // Shadow Weaver Adept Training
+    1382376547, // Druid of the Claw Training
+    1382376564, // Druid of the Talon Advanced Training
+    1382576244, // Priest Training
+    1382577012, // Sorceress Training
+    1382970231, // Siren Master Training
+    1383035764, // Shaman Training
+    1383036788, // Spirit Walker Training
+    1383424609, // Banshee Grandmaster Training
+    1383427685, // Necromancer Grandmaster Training
+    1414542386, // Rune Smith Adept Training
+    1514289484, // Coilfang Summoners
+    1514296137, // Sea Witches
+    1514287668, // Death Knights
+    1514288948, // Liches
+  };
+
   // Building upgrade paths (map field "upgrades to"). Excluded: gates (open/close states), Control Point
   // Defenders (WL levels them), Construction Sites (Stormwind quest) and monuments (wave conditions).
   public static readonly Dictionary<int, List<int>> BuildingUpgrades = new()

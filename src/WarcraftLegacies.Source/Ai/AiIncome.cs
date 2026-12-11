@@ -50,7 +50,7 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        _partial[pid] += pd.TotalIncome / 60f;
+        _partial[pid] += (pd.TotalIncome / 60f) * AiDifficulty.GoldShareFor(p);
         var whole = (int)_partial[pid];
         if (whole > 0)
         {

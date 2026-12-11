@@ -19,6 +19,7 @@ public sealed class QuestTheramore : QuestData
 {
   private readonly List<unit> _rescueUnits;
   private readonly Capital _violetCitadel;
+  private bool _rescued; // [SL] (0.82.0, C11/I13): prevents double rescue between WL quest and DalaranFallback
   private const int RequiredResearchId = UPGRADE_R0A7_ESCAPE_TO_THERAMORE_DALARAN;
 
   /// <summary>
@@ -54,9 +55,28 @@ public sealed class QuestTheramore : QuestData
   protected override string PenaltyDescription =>
     "Gain control of all units at Theramore";
 
+  // [SL] (0.82.0, C11/I13): rescues Theramore's prepared units when DalaranFallback runs after the Violet Citadel falls.
+  internal void RescueForFallback(player rescuer)
+  {
+    if (_rescued)
+    {
+      return;
+    }
+
+    _rescued = true;
+    rescuer.RescueGroup(_rescueUnits);
+    Progress = QuestProgress.Complete;
+  }
+
   /// <inheritdoc />
   protected override void OnComplete(Faction completingFaction)
   {
+    if (_rescued)
+    {
+      return;
+    }
+
+    _rescued = true;
     if (completingFaction.Player != null)
     {
       completingFaction.Player.RescueGroup(_rescueUnits);
@@ -95,6 +115,12 @@ public sealed class QuestTheramore : QuestData
   /// <inheritdoc />
   protected override void OnFail(Faction completingFaction)
   {
+    if (_rescued)
+    {
+      return;
+    }
+
+    _rescued = true;
     var rescuer = completingFaction.ScoreStatus == ScoreStatus.Defeated
       ? player.NeutralAggressive
       : completingFaction.Player;

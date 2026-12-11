@@ -54,4 +54,59 @@ assert "h06F" not in tables["Products"] and "h06A" in tables["Products"]
 assert "n04Q" in menus["u00D"] and "u00F" in menus["u00D"]
 assert "ugho" not in menus and "uaco" in menus
 assert "oZk3" in menus["oZke"] and "uZf3" in menus["uZf1"]
-print(f"{tested} faction worker menus cover hall, barracks, research and altar. Unlock, producer and fork checks passed.")
+
+# I9 (0.82.0): every buildable structure on a worker's menu (WL AND ShatteredLegacies fork factions) must carry
+# at least one valid building UnitCategory (not empty, not a combat-unit category like Flyer/Fighter).
+BUILDING_CATS = {
+    "TownHall", "Keep", "Castle", "GilneasManor", "Farm", "Altar", "Barracks", "Magic", "SiegeWorkshop",
+    "Specialist", "FlyingBuilding", "Research", "Shop", "Tower", "Shipyard", "Waygate", "Lighthouse",
+    "Teleport", "Unique",
+}
+CAT_RE = re.compile(
+    r"\b(TownHall|Keep|Castle|GilneasManor|Shipyard|Lighthouse|Farm|Altar|Specialist|SiegeWorkshop|"
+    r"Barracks|Research|Magic|Tower|Shop|Teleport|Waygate|FlyingBuilding|Builder|Elite|Support|Marksman|"
+    r"Fighter|Flyer|Siege|Destroyer|Tank|Assassin|Summoner|AntiMage|AntiAir|Unique|Scout)\b"
+)
+consts = us.load_consts()
+
+
+def audit_object_info_dir(folder):
+    checked = 0
+    bad = []
+    for path in sorted(Path(folder).glob("*ObjectInfo.cs")):
+        text = path.read_text(encoding="utf-8-sig")
+        fac = path.stem.replace("ObjectInfo", "")
+        by_code = {}
+        for args in re.findall(r"yield return new\((.*?)\);", text, re.S):
+            parts = [x.strip() for x in re.split(r",(?![^<]*>)(?![^{]*})", args, maxsplit=2)]
+            raw = parts[0]
+            if raw in consts:
+                c = us.code(consts[raw])
+            elif re.fullmatch(r"\d+", raw):
+                c = us.code(int(raw))
+            else:
+                fm = re.search(r'FourCC\("([A-Za-z0-9]{4})"\)', raw)
+                c = fm.group(1) if fm else None
+            if not c:
+                continue
+            cats = set(CAT_RE.findall(parts[2] if len(parts) > 2 else ""))
+            by_code.setdefault(c, set()).update(cats)
+        workers = [c for c, cats in by_code.items() if "Builder" in cats]
+        if not workers:
+            continue
+        checked += 1
+        for w in workers:
+            for b in menus.get(w, []):
+                if b not in by_code:
+                    continue
+                cats = by_code[b]
+                if not (cats & BUILDING_CATS):
+                    bad.append((fac, w, b, sorted(cats)))
+    return checked, bad
+
+
+wl_checked, wl_bad = audit_object_info_dir(Path(us.SRC) / "WarcraftLegacies.Shared/FactionObjectLimits")
+sl_checked, sl_bad = audit_object_info_dir(Path(us.SRC) / "WarcraftLegacies.Shared/ShatteredLegacies/FactionObjectLimits")
+assert not wl_bad and not sl_bad, f"Missing/non-building categories: WL={wl_bad} SL={sl_bad}"
+print(f"{tested} faction worker menus cover hall, barracks, research and altar. "
+      f"Category audit passed ({wl_checked} WL + {sl_checked} fork factions).")

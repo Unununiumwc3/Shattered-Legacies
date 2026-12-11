@@ -113,6 +113,26 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Powerful flying creature, mounted by a Wildhammer thrower. "
+    },
+    {
+      "Id": "umvt",
+      "Value": "foot",
+      "Type": 3
+    },
+    {
+      "Id": "utar",
+      "Value": "air",
+      "Type": 3
+    },
+    {
+      "Id": "umvh",
+      "Value": 240,
+      "Type": 2
+    },
+    {
+      "Id": "umvf",
+      "Value": 90,
+      "Type": 2
     }
   ]
 }

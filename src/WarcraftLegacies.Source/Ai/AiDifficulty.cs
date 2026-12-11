@@ -1,30 +1,30 @@
+using MacroTools.Extensions;
+
 namespace WarcraftLegacies.Source.Ai
 {
   // 0.35.1: bot strength vote. 49 s into the game every human player gets a dialog (majority wins; a tie goes to the
   // option closest to the default; no vote = the default). Shown only if there are bots.
-  // 0.80.5 (TODO C4, maintainer): BOT DIFFICULTY instead of bonus gold alone. The old easiest level (Recruit: bots lose
-  // about 50 gold per minute, everything else free) is now the HARDEST; four easier levels below it.
-  // 0.80.6 (maintainer): the levels change only the RHYTHM of the free tech -- every level keeps the gold (Gold) and
-  // free heroes and revives. The difficulty decides, for bots with perks (not a fair autopilot):
-  //   * when the free weapon / armor upgrades come (AiConfig.CombatUpgrades, +1 level every UpgradeEvery s, max 5),
-  //   * the free unit / ability researches (AiUpgrades' tech pool: steps = ResearchStart + one per ResearchEvery s
-  //     + one per ResearchPerCps CPs captured).
-  // The dialog shows the short names; after the vote one announcement lists what the bots get.
+  // 0.80.5 (TODO C4, maintainer): BOT DIFFICULTY instead of bonus gold alone.
+  // 0.82.0 (Difficulty rework): replaces the broken flat -13 gold deduction with a share of CP income paid in
+  // AiIncome (bot slots only; human players on autopilot keep 100%). Heroes and revives stay free on every level;
+  // ability researches (caster trainings + castable spells first) arrive early even on low levels while combat
+  // weapon/armor upgrades and CP income share carry the difficulty curve.
   internal static class AiDifficulty
   {
     private const float ShowAt = 49f; // 0.39.1: the slot of WL's game-mode vote, which is gone (Closed Alliance forced)
     private const float VoteTime = 20f;
     internal const int DefaultLevel = 2;
+    private const int MaxCombatLevel = 5;
 
-    //                                          hardest ............................. easiest
+    //                                          hardest .................................... easiest
     internal static readonly string[] Names = { "Warlord", "Commander", "Veteran", "Soldier", "Recruit" };
-    private const int Gold = -13;                                                    // per production turn, every level
-    private static readonly int[] UpgradeEvery = { 600, 900, 1200, 1500, 1800 };     // s per free combat level
-    private static readonly int[] ResearchStart = { 2, 1, 1, 0, 0 };                 // pool steps at once
-    private static readonly int[] ResearchEvery = { 120, 180, 240, 360, 480 };       // s per pool step
-    private static readonly int[] ResearchPerCps = { 1, 2, 3, 4, 0 };                // CPs captured per step; 0 = none
+    internal static readonly float[] GoldSharePct = { 100.0f, 92.5f, 85.0f, 77.5f, 70.0f };
+    internal static readonly int[] CombatIntervalSec = { 300, 450, 600, 750, 900 };
+    internal static readonly int[] AbilityStartCount = { 4, 3, 3, 2, 2 };
+    internal static readonly int[] AbilityIntervalSec = { 90, 120, 150, 180, 240 };
 
     internal static int Level = DefaultLevel;
+    internal static float GoldShareOverridePct = -1f; // -goldN debug command override (-1 = use GoldSharePct[Level])
 
     private static readonly int[] Votes = new int[5];
     private static readonly button[] Buttons = new button[5];
@@ -35,35 +35,94 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static string Name => Names[Level];
 
+    internal static float BaseSharePct()
+    {
+      return GoldShareOverridePct >= 0f ? GoldShareOverridePct : GoldSharePct[Level];
+    }
+
+    internal static string FmtPct(float pct)
+    {
+      var tenths = R2I(pct * 10f + 0.5f);
+      var whole = tenths / 10;
+      var frac = tenths - whole * 10;
+      return frac == 0 ? I2S(whole) + "%" : I2S(whole) + "." + I2S(frac) + "%";
+    }
+
+    internal static string ShareText()
+    {
+      return FmtPct(BaseSharePct());
+    }
+
+    internal static int FactionPct(player p)
+    {
+      var f = p.GetPlayerData().Faction;
+      if (f != null && AiConfig.FactionGoldPct.ContainsKey(f.Name))
+      {
+        return AiConfig.FactionGoldPct[f.Name];
+      }
+
+      return 100;
+    }
+
+    // 0.82.0: returns 1.0 for any human player (including a human on autopilot); bot slots receive difficulty x FactionGoldPct.
+    internal static float GoldShareFor(player p)
+    {
+      if (GetPlayerController(p) == MAP_CONTROL_USER && GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING)
+      {
+        return 1.0f;
+      }
+
+      if (!SimpleBot.HasPerks(p))
+      {
+        return 1.0f;
+      }
+
+      return (BaseSharePct() / 100f) * (FactionPct(p) / 100f);
+    }
+
+    internal static string GoldShareTag(player p)
+    {
+      if (GetPlayerController(p) == MAP_CONTROL_USER && GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING)
+      {
+        return "100%";
+      }
+
+      if (!SimpleBot.HasPerks(p))
+      {
+        return "100%";
+      }
+
+      return FmtPct(BaseSharePct()) + "x" + I2S(FactionPct(p)) + "%";
+    }
+
     // free combat upgrade level at this game time (0 = none yet / never)
     internal static int CombatLevel(float clock)
     {
-      var every = UpgradeEvery[Level];
+      var every = CombatIntervalSec[Level];
       if (every <= 0)
       {
         return 0;
       }
 
       var lv = R2I(clock / every);
-      return lv > 5 ? 5 : lv;
+      return lv > MaxCombatLevel ? MaxCombatLevel : lv;
     }
 
-    // free pool steps unlocked at this game time with this many CPs captured
-    internal static int ResearchSteps(float clock, int captures)
+    // free ability/unit research steps unlocked at this game time
+    internal static int ResearchSteps(float clock)
     {
-      var every = ResearchEvery[Level];
+      var every = AbilityIntervalSec[Level];
       if (every <= 0)
       {
         return 0;
       }
 
-      var perCps = ResearchPerCps[Level];
-      return ResearchStart[Level] + R2I(clock / every) + (perCps > 0 ? captures / perCps : 0);
+      return AbilityStartCount[Level] + R2I(clock / every);
     }
 
     public static void Setup()
     {
-      SimpleBot.BotGoldBonus = Gold;
+      SimpleBot.BotGoldBonus = 0;
       var t = CreateTimer();
       TimerStart(t, ShowAt, false, Show);
     }
@@ -150,7 +209,6 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       Level = best;
-      SimpleBot.BotGoldBonus = Gold;
       var text = "|cff00ffffBot difficulty: " + Names[best] + "|r (" + I2S(Votes[best]) + " of " + I2S(_voters)
                  + " votes). " + Describe();
       for (var i = 0; i < 24; i++)
@@ -163,20 +221,24 @@ namespace WarcraftLegacies.Source.Ai
         DisplayTimedTextToPlayer(Player(i), 0, 0, 30, text);
       }
 
-      SimpleBot.LogPin("bot difficulty vote: " + Names[best] + " (" + I2S(Votes[best]) + "/" + I2S(_voters)
-                       + " votes)");
+      SimpleBot.LogPin("bot difficulty vote: " + Names[best] + " (" + ShareText() + ", "
+                       + I2S(Votes[best]) + "/" + I2S(_voters) + " votes)");
+    }
+
+    private static string FmtMinutes(int sec)
+    {
+      var half = (sec * 2) / 60;
+      var whole = half / 2;
+      return (half - whole * 2) == 1 ? I2S(whole) + ".5" : I2S(whole);
     }
 
     // what the bots get at the current level, for the announcement
     internal static string Describe()
     {
-      var s = "Bots get free heroes and revives; free weapon and armor upgrades: +1 level every "
-              + I2S(UpgradeEvery[Level] / 60) + " minutes (up to 5)";
-      var perCps = ResearchPerCps[Level];
-      s = s + "; free unit and ability researches: " + (ResearchStart[Level] > 0 ? I2S(ResearchStart[Level])
-        + " at once, " : "") + "one every " + I2S(ResearchEvery[Level] / 60) + " minutes"
-        + (perCps > 0 ? " and one per " + I2S(perCps) + " control point(s) captured" : "");
-      return s + ". Bots lose about " + I2S(-Gold * 4) + " gold per minute.";
+      return "Bots receive " + ShareText() + " of CP income, free heroes and revives; weapon/armor upgrades: +1 every "
+             + FmtMinutes(CombatIntervalSec[Level]) + " min (up to " + I2S(MaxCombatLevel)
+             + "); ability researches: " + I2S(AbilityStartCount[Level]) + " at start, +1 every "
+             + FmtMinutes(AbilityIntervalSec[Level]) + " min.";
     }
   }
 }

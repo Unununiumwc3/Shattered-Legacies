@@ -255,11 +255,6 @@
       "Value": "debris,ground,item,structure,wall,ward"
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "h05F,hpea"
-    },
-    {
       "Id": "upgr",
       "Type": 3,
       "Value": "R03A,R02H,Rhac,Rgfo"
@@ -341,6 +336,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Primary structure. "
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "h05F,hpea,nZu0"
     }
   ]
 }

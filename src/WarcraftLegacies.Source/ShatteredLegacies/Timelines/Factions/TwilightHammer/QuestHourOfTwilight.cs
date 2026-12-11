@@ -9,6 +9,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
 internal sealed class QuestHourOfTwilight : QuestData
 {
+  internal static bool DeathwingSummoned;
+
   internal QuestHourOfTwilight(params QuestData[] prerequisites) : base("The Hour of Twilight",
     "Unite the ascendants, claim the Hammer of Twilight, and hold Grim Batol with a Twilight Fortress to awaken Deathwing.",
     @"ReplaceableTextures\CommandButtons\BTNDeathwing.blp")
@@ -47,6 +49,7 @@ internal sealed class QuestHourOfTwilight : QuestData
     }
 
     DeepholmEvent.Cancel();
+    DeathwingSummoned = true;
     whichFaction.ModObjectLimit(TwilightHammerObjects.NetherDragon, 4);
     var dw = CreateUnit(whichFaction.Player, TwilightHammerObjects.Deathwing,
       17344f, -3456f, 270f);

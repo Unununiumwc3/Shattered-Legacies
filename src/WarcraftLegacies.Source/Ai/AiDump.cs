@@ -91,7 +91,8 @@ internal static class AiDump
   private static void BuildDump(List<string> o, string tag)
   {
     o.Add("=== WLAI DUMP build=" + AiSetup.Build + " t=" + SimpleBot.TimeTag(SimpleBot.Clock) + " tag=" + tag
-          + " turn=" + I2S(GameTimeManager.Turn) + " bots=" + I2S(SimpleBot.BotCount) + " difficulty=" + AiDifficulty.Name + " goldBonus=" + I2S(SimpleBot.BotGoldBonus)
+          + " turn=" + I2S(GameTimeManager.Turn) + " bots=" + I2S(SimpleBot.BotCount)
+          + " difficulty=" + AiDifficulty.Name + "(" + AiDifficulty.ShareText() + ")"
           + " botbreak=" + B(SimpleBot.BotBreak) + " prod=" + B(SimpleBot.ProdOn) + " atk=" + B(SimpleBot.AtkOn) + " ===");
 
     if (Logger.LastError is { } error)
@@ -223,13 +224,19 @@ internal static class AiDump
   {
     var pl = Player(pid);
     var d = SimpleBot.GetDiag(pid);
+    var buildInfo = AiBuilder.DumpSummary(pl);
     o.Add("P" + I2S(pid) + " " + FacOf(pl)
           + " st=" + AiDebug.GetS(SimpleBot.BotState, pid)
           + " set=" + d.EdgeSet
           + " army=" + I2S(AiDebug.GetI(SimpleBot.BotArmy, pid))
-          + " gold=" + I2S(GetPlayerState(pl, PLAYER_STATE_RESOURCE_GOLD))
+          + " bank=" + I2S(GetPlayerState(pl, PLAYER_STATE_RESOURCE_GOLD))
+          + " gold=" + AiDifficulty.GoldShareTag(pl)
           + " food=" + I2S(GetPlayerState(pl, PLAYER_STATE_RESOURCE_FOOD_USED))
           + "/" + I2S(GetPlayerState(pl, PLAYER_STATE_RESOURCE_FOOD_CAP))
+          + "(ceil=" + I2S(GetPlayerState(pl, PLAYER_STATE_FOOD_CAP_CEILING))
+          + ",bgt=" + I2S(AiBudget.Budget[pid]) + ")"
+          + " altars=" + I2S(AiAltars.AltarCount[pid])
+          + (buildInfo != "" ? " " + buildInfo : "")
           + " anchor=" + (d.AnchorIsBase ? "base" : "army") + "@" + I2S(R2I(d.AnchorX)) + "," + I2S(R2I(d.AnchorY))
           + "(" + I2S(d.AnchorUnits) + "u)"
           + " lm=" + I2S(AiDebug.GetI(SimpleBot.BotLm, pid)) + " homeLm=" + I2S(d.HomeLm));

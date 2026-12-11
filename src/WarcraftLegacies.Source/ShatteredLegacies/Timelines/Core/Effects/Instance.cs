@@ -157,5 +157,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
         SetUnitOwner(_buildings[i], owner, true);
       }
     }
+
+    // 0.82.0 (TODO N14): make every instance building attackable except the specified indestructible HQ type.
+    internal void SetVulnerableExcept(int indestructibleType)
+    {
+      for (var i = 0; i < _buildings.Count; i++)
+      {
+        var b = _buildings[i];
+        if (b != null && GetUnitTypeId(b) != 0 && GetUnitTypeId(b) != indestructibleType)
+        {
+          SetUnitInvulnerable(b, false);
+        }
+      }
+    }
   }
 }

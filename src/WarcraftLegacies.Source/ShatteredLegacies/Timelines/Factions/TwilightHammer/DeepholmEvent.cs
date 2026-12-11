@@ -326,6 +326,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       KillUnit(best);
 
       _sacrificed += bestHp * 0.25f;
+      HourOfMadness.OnDeepholmSacrifice();
       SetUnitState(_dormant, UNIT_STATE_LIFE, StartHealth + (GetUnitState(_dormant, UNIT_STATE_MAX_LIFE) - StartHealth) * Share());
       _cooldown = SacrificeCooldown;
       Tint();

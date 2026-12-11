@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken;
@@ -43,6 +44,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       // Great Hall they arrive with (maintainer: they die before they reach Grim Batol)
       AiApi.RegisterHeadquarters(TwilightHammerFaction.FactionName,
         new[] { UNIT_H01Z_GRIM_BATOL_CREEP_TWILIGHT, TwilightHammerObjects.GreatHall });
+      // 0.82.0 (I3): register Twilight's altar heroes only (not Deathwing, who comes from the sacrifice ritual / quest)
+      AiApi.RegisterHeroes(TwilightHammerFaction.FactionName, new List<int>
+        { TwilightHammerObjects.Chogall, TwilightHammerObjects.Azil, TwilightHammerObjects.Ignacious, TwilightHammerObjects.Feludius });
       // 0.80.0: the Dragonmaw Clan's halls (indestructible; the HQ teleport's anchor) and its heroes
       AiApi.RegisterHeadquarters(DragonmawFaction.FactionName,
         new[] { DragonmawObjects.GreatHall, DragonmawObjects.Stronghold, DragonmawObjects.Fortress });
@@ -85,6 +89,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       }
 
       // 0.54 / 0.55: the Forsaken (Quel'thalas' betrayal) -- Sylvanas first, then the 24p tree's apothecaries
+      // 0.82.0 (N14): Vengeance Landing & Undercity are their HQs
+      AiApi.RegisterHeadquarters(ForsakenConfig.Name, new[] { Objects0820.VengeanceLanding, ForsakenObjects.Undercity });
       AiApi.RegisterHeroFamily(ForsakenConfig.SylvanasBanshee, ForsakenConfig.SylvanasDarkRanger, ForsakenConfig.SylvanasQueen);
       AiApi.RegisterHeroes(ForsakenConfig.Name, new List<int>
         { ForsakenConfig.SylvanasBanshee, ForsakenConfig.SylvanasDarkRanger, ForsakenConfig.SylvanasQueen,

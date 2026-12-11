@@ -10,6 +10,12 @@ namespace WarcraftLegacies.Source.Ai
     internal static Dictionary<string, int[]> Headquarters = new();
     private const float Safety = 1500f;
     private const int Lane = 64;
+    private const int MaxProbesPerVisit = 64;
+    private const float MinStartRadius = 256f;
+    private const float RingStep = 192f;
+    private const int RingClearancePad = 64;
+    private const int GridStep = 64;
+    private const int DefaultAnchorHalfWidth = 128;
 
     internal static int HalfWidth(int type)
     {
@@ -469,6 +475,28 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    private static int AnchorHalfWidth(float ax, float ay)
+    {
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, ax, ay, 160f, null);
+      var maxHalf = DefaultAnchorHalfWidth;
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (IsUnitType(u, UNIT_TYPE_STRUCTURE) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+        {
+          var hw = HalfWidth(GetUnitTypeId(u));
+          if (hw > maxHalf)
+          {
+            maxHalf = hw;
+          }
+        }
+      }
+      DestroyGroup(g);
+      return maxHalf;
+    }
+
     private static void CollectSites(player p, AiBuildState state, AiBuildCandidates sites, bool standard)
     {
       if (!AiRouteChains.StagePoint(p, GetPlayerId(p), out var rallyX, out var rallyY))
@@ -476,15 +504,21 @@ namespace WarcraftLegacies.Source.Ai
         rallyX = sites.AnchorX;
         rallyY = sites.AnchorY;
       }
+      var anchorHalf = AnchorHalfWidth(sites.AnchorX, sites.AnchorY);
+      var minClear = anchorHalf + sites.HalfWidth + Lane + RingClearancePad;
+      var startRadius = (float)(((minClear + GridStep - 1) / GridStep) * GridStep);
+      if (startRadius < MinStartRadius)
+      {
+        startRadius = MinStartRadius;
+      }
       for (var sample = 0; sample < 4; sample++)
       {
-        // Always check the closest ring; rotate the remaining rings over visits.
+        // Always check the closest ring outside anchor clearance; rotate outer rings over visits.
         var ring = sample == 0 ? 0 : 1 + ((state.SearchPhase * 3 + sample - 1) % 11);
-        var radius = 256f + 192f * ring;
+        var radius = startRadius + RingStep * ring;
         for (var a = 0; a < 16; a++)
         {
-          // Bounded per-tick probe cap (reduced 48 -> 20 to stop minute-0 site-probing spikes).
-          if (state.ProbesThisVisit >= 20)
+          if (state.ProbesThisVisit >= MaxProbesPerVisit)
           {
             return;
           }

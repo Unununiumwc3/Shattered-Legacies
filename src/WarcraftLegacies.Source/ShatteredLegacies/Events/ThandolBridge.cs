@@ -5,46 +5,41 @@ using WarcraftLegacies.Source.Setup;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
-  // 0.80.4 (TODO C1): the Thandol Span for the Great Alliance. WL blocks it with invulnerable rocks (LTrc, two rows at
-  // y -384 and 768, x 15488 - 16000; Regions.BridgeAmbient) and removes them at turn 30 (RockSetup).
-  // - Open (20:00 while the Great Alliance stands, and when the truce ends): every rock on it dies.
-  // - Seal (the truce): our own invulnerable LTrc at WL's rock spots -- WL's turn-30 removal does not know them. Units
-  //   between or on the rows are put down at their side's end first (South Alliance south, everyone else north).
-  // The bot's route graph follows the rocks both ways (AiRouteLive.CheckRocks, every 15 s).
+  // 0.80.4 (TODO C1): the Thandol Span for the Great Alliance.
+  // 0.82.0 (TODO C12): WL's preplaced bridge rocks are removed from map data and RockSetup ([SL]), so the span is
+  // open from the start while the Great Alliance stands (no rocks, no death animation at minute 0). Seal() places two
+  // gapless rows of 7 invulnerable LTrc rocks across the full bridge deck (x 15328..16096 at y 0 and 640, covering
+  // 15264..16160 over the 15360..16032 walkable width) ONLY during the truce; Open() removes them via RemoveDestructable.
+  // gen_routes.py registers those exact truce rock coordinates so AiRouteLive.CheckRocks tracks the span both ways.
   internal static class ThandolBridge
   {
     private static readonly int RockId = FourCC("LTrc");
-    // WL's rocks (mapdata/WarcraftLegacies/Doodads): position and variation, all facing 270, scale 1
-    private static readonly float[] RockX = { 15488f, 15616f, 15744f, 15872f, 16000f, 15488f, 15616f, 15744f, 15872f, 16000f };
-    private static readonly float[] RockY = { -384f, -384f, -384f, -384f, -384f, 768f, 768f, 768f, 768f, 768f };
-    private static readonly int[] RockVariation = { 3, 3, 4, 5, 4, 0, 2, 0, 2, 5 };
+    private const float SealStartX = 15328f;
+    private const float SealStepX = 128f;
+    private const int SealCountPerRow = 7;
+    private static readonly float[] SealRowY = { 0f, 640f };
+    private static readonly int[] SealVariation = { 0, 2, 3, 4, 5, 1, 3 };
+
+    private const float EvacMinX = 15264f;
+    private const float EvacMinY = -160f;
+    private const float EvacMaxX = 16160f;
+    private const float EvacMaxY = 800f;
     private const float SouthX = 15744f;
     private const float SouthY = -800f; // walkable (map_query.py area +-150)
     private const float NorthX = 15744f;
     private const float NorthY = 1200f;
 
     private static readonly List<destructable> _stones = new();
-    internal static bool IsOpen;
+    internal static bool IsOpen = true;
 
     internal static void Open()
     {
-      if (IsOpen)
+      if (IsOpen && _stones.Count == 0)
       {
         return;
       }
 
       IsOpen = true;
-      var r = Rect(15232f, -512f, 17856f, 896f); // Regions.BridgeAmbient
-      EnumDestructablesInRect(r, null, () =>
-      {
-        var d = GetEnumDestructable();
-        if (GetDestructableTypeId(d) == RockId && GetDestructableLife(d) > 0f)
-        {
-          SetDestructableInvulnerable(d, false);
-          KillDestructable(d);
-        }
-      });
-      RemoveRect(r);
       for (var i = 0; i < _stones.Count; i++)
       {
         RemoveDestructable(_stones[i]);
@@ -63,21 +58,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       Evacuate();
-      for (var i = 0; i < RockX.Length; i++)
+      for (var r = 0; r < SealRowY.Length; r++)
       {
-        var d = CreateDestructable(RockId, RockX[i], RockY[i], 270f, 1f, RockVariation[i]);
-        SetDestructableInvulnerable(d, true);
-        _stones.Add(d);
+        var y = SealRowY[r];
+        for (var i = 0; i < SealCountPerRow; i++)
+        {
+          var x = SealStartX + SealStepX * i;
+          var d = CreateDestructable(RockId, x, y, 270f, 1f, SealVariation[(i + r * 3) % SealVariation.Length]);
+          SetDestructableInvulnerable(d, true);
+          _stones.Add(d);
+        }
       }
 
-      AiApi.LogPin("thandol: the span is sealed for the truce");
+      AiApi.LogPin("thandol: the span is sealed for the truce (" + I2S(_stones.Count) + " rocks)");
     }
 
     // units of players between or on the two rows: to their side's end of the span
     private static void Evacuate()
     {
       var g = CreateGroup();
-      var r = Rect(15360f, -480f, 16128f, 864f);
+      var r = Rect(EvacMinX, EvacMinY, EvacMaxX, EvacMaxY);
       GroupEnumUnitsInRect(g, r, null);
       RemoveRect(r);
       var list = new List<unit>();

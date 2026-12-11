@@ -53,7 +53,7 @@
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Your kingdom votes to leave the Great Alliance. It breaks only when every southern kingdom still in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes, but at least until minute 20; 10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. When it ends, North and South are at war. The vote cannot be taken back."
+      "Value": "Your kingdom votes to leave the Great Alliance. It breaks only when every southern kingdom still in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes before minute 30; 10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. When it ends, North and South are at war. The vote cannot be taken back."
     }
   ]
 }

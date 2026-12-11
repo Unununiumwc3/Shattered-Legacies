@@ -537,8 +537,8 @@ public static class AiDebug
 
   private static void SetGold(int amount)
   {
-    SimpleBot.BotGoldBonus = amount;
-    DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 6, "bot gold bonus = " + I2S(amount));
+    AiDifficulty.GoldShareOverridePct = amount;
+    DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 6, "bot CP gold share = " + I2S(amount) + "%");
   }
 
 
@@ -559,11 +559,17 @@ public static class AiDebug
 
     var tid = GetUnitTypeId(u);
     var owner = GetOwningPlayer(u);
+    var ux = GetUnitX(u);
+    var uy = GetUnitY(u);
+    var gateTag = AiGraph.GateTypes.Contains(tid)
+      ? "  gate=" + (AiGraph.ClosedGateTypes.Contains(tid) ? "CLOSED" : "OPEN")
+        + " walkable=" + (!IsTerrainPathable(ux, uy, PATHING_TYPE_WALKABILITY) ? "1" : "0")
+      : "";
     DisplayTimedTextToPlayer(p, 0, 0, 30,
       "|cffffcc00-id|r " + RawCode(tid) + " = " + I2S(tid)
       + "  '" + GetUnitName(u) + "'"
       + "  owner=P" + I2S(GetPlayerId(owner))
-      + "  @ " + I2S(R2I(GetUnitX(u))) + "," + I2S(R2I(GetUnitY(u))));
+      + "  @ " + I2S(R2I(ux)) + "," + I2S(R2I(uy)) + gateTag);
   }
 
   // Decode a big-endian FourCC int back to its 4 characters (non-printable bytes shown as '?').
@@ -713,6 +719,7 @@ public static class AiDebug
   // ---- -edges (lightning overlay) ---------------------------------------------------------------------
   private static readonly List<lightning> Bolts = new();
   private static readonly List<int> BoltFixed = new(); // 0.46: the colour of each bolt
+  private static readonly List<int> BoltEdge = new();  // 0.82.0 (I2): walk edge index (>= 0) or -1 for portals
   private static player _edgesViewer;
   private static location _zLoc;
 
@@ -728,6 +735,7 @@ public static class AiDebug
 
       Bolts.Clear();
       BoltFixed.Clear();
+      BoltEdge.Clear();
       _edgesViewer = null;
       DisplayTimedTextToPlayer(p, 0, 0, 6, "edges OFF");
       return;
@@ -737,18 +745,35 @@ public static class AiDebug
     DrawRouteGraph();
     RecolorBolts();
     DisplayTimedTextToPlayer(p, 0, 0, 20, "ROUTE graph ON (" + I2S(Bolts.Count) + " edges, generated -- the one the "
-      + "bots use). white=walking grey=closed by rocks purple=portal");
+      + "bots use). blue/white=walking red=closed by rocks purple=portal");
+  }
+
+  private static string LightningCode(int colour)
+  {
+    if (colour == 0)
+    {
+      return "AFOD"; // red: blocked by rocks
+    }
+
+    if (colour == 8)
+    {
+      return "MBUR"; // purple: portal
+    }
+
+    return "CLSB";   // blue/white: walkable
   }
 
   // 0.46: the generated route graph (AiRouteData) and the live portal edges
   private static void DrawRouteGraph()
   {
+    AiRoutes.Ready();
+    AiRouteLive.CheckRocks();
     for (var e = 0; e < AiRouteData.Edges; e++)
     {
       var a = AiRouteData.EdgeA[e];
       var b = AiRouteData.EdgeB[e];
       Bolt(AiRouteData.NodeX[a], AiRouteData.NodeY[a], AiRouteData.NodeX[b], AiRouteData.NodeY[b],
-        AiRouteLive.WalkEdgeOpen(e) ? 7 : 0);
+        AiRouteLive.WalkEdgeOpen(e) ? 7 : 0, e);
     }
 
     for (var k = 0; k < AiRoutes.PortalEdges; k++)
@@ -756,12 +781,12 @@ public static class AiDebug
       var gate = AiRouteLive.PortalGate(k);
       if (gate != null)
       {
-        Bolt(GetUnitX(gate), GetUnitY(gate), AiRouteLive.PortalExitX(k), AiRouteLive.PortalExitY(k), 8);
+        Bolt(GetUnitX(gate), GetUnitY(gate), AiRouteLive.PortalExitX(k), AiRouteLive.PortalExitY(k), 8, -1);
       }
     }
   }
 
-  private static void Bolt(float x1, float y1, float x2, float y2, int colour)
+  private static lightning CreateBolt(float x1, float y1, float x2, float y2, int colour)
   {
     if (_zLoc == null)
     {
@@ -773,26 +798,47 @@ public static class AiDebug
     var z1 = GetLocationZ(_zLoc) + 90f;
     MoveLocation(_zLoc, x2, y2);
     var z2 = GetLocationZ(_zLoc) + 90f;
-    Bolts.Add(AddLightningEx("CLSB", false, x1, y1, z1, x2, y2, z2));
+    return AddLightningEx(LightningCode(colour), false, x1, y1, z1, x2, y2, z2);
+  }
+
+  private static void Bolt(float x1, float y1, float x2, float y2, int colour, int edgeIdx)
+  {
+    Bolts.Add(CreateBolt(x1, y1, x2, y2, colour));
     BoltFixed.Add(colour);
+    BoltEdge.Add(edgeIdx);
   }
 
   private static void RecolorBolts()
   {
+    AiRouteLive.CheckRocks();
     // Only the player who toggled -edges sees them (alpha computed locally; no handle work inside).
     var a = GetLocalPlayer() == _edgesViewer ? 1f : 0f;
     for (var i = 0; i < Bolts.Count; i++)
     {
+      var e = BoltEdge[i];
+      if (e >= 0)
+      {
+        var want = AiRouteLive.WalkEdgeOpen(e) ? 7 : 0;
+        if (want != BoltFixed[i])
+        {
+          DestroyLightning(Bolts[i]);
+          var na = AiRouteData.EdgeA[e];
+          var nb = AiRouteData.EdgeB[e];
+          Bolts[i] = CreateBolt(AiRouteData.NodeX[na], AiRouteData.NodeY[na], AiRouteData.NodeX[nb], AiRouteData.NodeY[nb], want);
+          BoltFixed[i] = want;
+        }
+      }
+
       var c = BoltFixed[i];
-      float r = 0.5f, gr = 0.5f, b = 0.5f;               // 0 grey: closed
+      float r = 1f, gr = 0.2f, b = 0.2f;                 // 0 red: closed by rocks (AFOD)
       if (c == 1) { r = 1f; gr = 0f; b = 1f; }           // magenta: crosses landmass
       else if (c == 2) { r = 0.2f; gr = 1f; b = 0.2f; }  // green: held (same owner / allies)
       else if (c == 3) { r = 1f; gr = 0.15f; b = 0.15f; } // red: contested between players
       else if (c == 4) { r = 1f; gr = 1f; b = 0.1f; }    // yellow: player -> capturable neutral
       else if (c == 5) { r = 1f; gr = 0.55f; b = 0f; }   // orange: player -> uncapturable neutral
       else if (c == 6) { r = 0.3f; gr = 0.45f; b = 1f; } // blue: neutral <-> neutral (faded: background)
-      else if (c == 7) { r = 0.95f; gr = 0.95f; b = 0.95f; } // 0.46 white: route graph, walking edge
-      else if (c == 8) { r = 0.75f; gr = 0.2f; b = 1f; }  // 0.46 purple: route graph, portal edge
+      else if (c == 7) { r = 0.95f; gr = 0.95f; b = 0.95f; } // 0.46 white: route graph, walking edge (CLSB)
+      else if (c == 8) { r = 0.75f; gr = 0.2f; b = 1f; }  // 0.46 purple: route graph, portal edge (MBUR)
       SetLightningColor(Bolts[i], r, gr, b, c == 6 ? a * 0.35f : a);
     }
   }

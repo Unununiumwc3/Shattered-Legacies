@@ -15,17 +15,7 @@ namespace WarcraftLegacies.Source.Ai
   // shipyard rule, altars and the hero gold reserve, heroes picking up items.
   internal static class AiProduction
   {
-    // v31: flat subsidy scaled by AiConfig.FactionGoldPct (balance knob; 100% when the faction isn't listed).
-    private static int GoldBonusFor(player p)
-    {
-      var f = p.GetPlayerData().Faction;
-      if (f != null && AiConfig.FactionGoldPct.ContainsKey(f.Name))
-      {
-        return SimpleBot.BotGoldBonus * AiConfig.FactionGoldPct[f.Name] / 100;
-      }
-
-      return SimpleBot.BotGoldBonus;
-    }
+    // 0.82.0: flat BotGoldBonus removed; bot CP income share is applied directly in AiIncome via AiDifficulty.GoldShareFor.
 
     internal static bool IsShipyardType(int typeId)
     {
@@ -262,16 +252,7 @@ namespace WarcraftLegacies.Source.Ai
         var perks = SimpleBot.HasPerks(p); // 0.35: false for a FAIR autopilot player -- no subsidy, no free techs/upgrades
         if (perks)
         {
-          var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + GoldBonusFor(p); // v13: subsidy; v31: per faction
-          var reserved = AiBuilder.Reserved(p, true);
-          if (gold < reserved)
-          {
-            gold = reserved;
-          }
-
-          // 0.43.1 the penalty could push a bot's gold below 0; 0.80.6: never below 0 (a suspect in the 0.80.5 crash)
-          SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold < 0 ? 0 : gold);
-          // v21: +1 every 10 min; 0.80.5: the difficulty sets the pace (AiDifficulty.CombatLevel, 0 = none)
+          // 0.82.0: CP income share is applied in AiIncome (no flat per-service gold penalty).
           var techLvl = AiDifficulty.CombatLevel(SimpleBot._clock);
           for (var ui = 0; ui < AiConfig.CombatUpgrades.Count && techLvl > 0; ui++)
           {
@@ -297,7 +278,7 @@ namespace WarcraftLegacies.Source.Ai
         var steps = AiTech.TechStepsFor(faction.Name);
         if (perks && steps.Ids.Count > 0)
         {
-          var un = AiDifficulty.ResearchSteps(SimpleBot._clock, caps); // 0.80.5: per difficulty (was 2 + 1/2 min + 1/CP)
+          var un = AiDifficulty.ResearchSteps(SimpleBot._clock);
           if (un > steps.Ids.Count)
           {
             un = steps.Ids.Count;
@@ -374,11 +355,14 @@ namespace WarcraftLegacies.Source.Ai
             {
               var type = GetUnitTypeId(u);
               counts[type] = (counts.ContainsKey(type) ? counts[type] : 0) + 1;
-              armyFood = armyFood + GetUnitFoodUsed(u);
-              armyUnits++;
-              if (AiCaster.Learn(u))
+              if (!IsUnitType(u, UNIT_TYPE_PEON) && !IsUnitType(u, UNIT_TYPE_SUMMONED))
               {
-                casterUnits++;
+                armyFood = armyFood + GetUnitFoodUsed(u);
+                armyUnits++;
+                if (AiCaster.Learn(u))
+                {
+                  casterUnits++;
+                }
               }
             }
 

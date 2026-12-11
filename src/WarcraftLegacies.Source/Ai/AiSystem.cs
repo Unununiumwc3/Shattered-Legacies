@@ -311,6 +311,12 @@ namespace WarcraftLegacies.Source.Ai
         LogPin("PERMA-DEATH " + lh.Name + " (" + I2S(orig) + ") -> excluded from train/revive");
       }
 
+      if (lh.UnitType != 0 && lh.UnitType != orig && !PermaDead.Contains(lh.UnitType))
+      {
+        PermaDead.Add(lh.UnitType);
+        LogPin("PERMA-DEATH " + lh.Name + " form (" + I2S(lh.UnitType) + ") -> excluded from train/revive");
+      }
+
       AiMissions.RemoveBannedForm(lh); // the new form may already exist if WL's handler ran first
     }
 

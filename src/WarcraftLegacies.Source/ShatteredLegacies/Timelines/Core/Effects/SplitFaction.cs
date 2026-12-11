@@ -90,6 +90,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
       }
     }
 
+    // 0.82.0 (TODO C2): reverse split when a human declines a guaranteed split -- the human keeps his original slot
+    // and faction untouched (units, gold, quests, Hourglass), while a bot takes the successor faction on a free slot.
+    internal static bool SpawnBotSuccessor(player slot, Faction successor, int startGold, int startLumber)
+    {
+      if (slot == null || successor == null)
+      {
+        return false;
+      }
+
+      slot.GetPlayerData().Faction = successor;
+      SwapFaction.NameSlot(slot, successor);
+      UnallyOutsideTeam(slot);
+      SetPlayerState(slot, PLAYER_STATE_RESOURCE_GOLD, startGold);
+      SetPlayerState(slot, PLAYER_STATE_RESOURCE_LUMBER, startLumber);
+      Hourglass.Give(slot);
+      SwapFaction.RegisterArriving(successor);
+      if (!AiApi.TakeOver(slot))
+      {
+        AiApi.Log("timelines: the bot could not take over P" + I2S(GetPlayerId(slot) + 1));
+      }
+
+      return true;
+    }
+
     // 0.57.4: WL's teams only ally a player with his team; they never take alliances away. A free slot started with the
     // alliances of its lobby force -- until 0.57.4 the Scourge / Legion force (Info.json), so Quel'thalas on P11 and the
     // Scourge / Legion were allies (Legion units healed it, it only fought the Forsaken). Everyone outside the slot's

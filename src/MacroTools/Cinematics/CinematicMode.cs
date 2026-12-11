@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Utils;
 using WCSharp.Shared;
@@ -18,6 +19,9 @@ public static class CinematicMode
   private static List<unit>? _pausedUnits = new();
 
   public static CinematicState State => _state;
+
+  // [SL] (0.82.0, I1): fired once after _pausedUnits are unpaused so open preplaced gates re-sync their animation.
+  public static event Action? Ended;
 
   /// <summary>
   /// Initiates cinematic mode.
@@ -99,6 +103,8 @@ public static class CinematicMode
 
       _pausedUnits.Clear();
     }
+
+    Ended?.Invoke(); // [SL] (0.82.0, I1)
   }
 
   private static void PlayFactionMusic()

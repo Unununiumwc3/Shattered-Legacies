@@ -3,6 +3,8 @@ using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Objectives.LegendBased;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.Shared;
 using WarcraftLegacies.Source.Objectives.QuestBased;
 
@@ -61,6 +63,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.
       }
 
       ForsakenUndercity.Open(p, x, y);
+      // 0.82.0 (N14): Undercity is now their indestructible HQ; Vengeance Landing becomes attackable; Undercity CP is
+      // their conquerable HQ seat.
+      ForsakenBetrayal.LandingVulnerable();
+      Conquest.Release(p);
+      Conquest.Register(p, DungeonObjects.Undercity, null, keepTeam: true,
+        conquestText: "|cffffcc00The Undercity has fallen.|r The Forsaken bend the knee to its new masters.");
     }
   }
 }

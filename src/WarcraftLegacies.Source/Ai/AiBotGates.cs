@@ -20,6 +20,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float Sweep = 60f;
     private const float RetryEvery = 15f;
     private const int MaxRetriesBeforeKill = 2;
+    private const float PostControlAnimDelaySec = 0.10f;
 
     private static HashSet<int> _gateTypes;
     private static Dictionary<int, int> _gateAbility;
@@ -108,14 +109,21 @@ namespace WarcraftLegacies.Source.Ai
       var isClosed = AiGraph.ClosedGateTypes.Contains(t);
       if (!isBot)
       {
+        var touched = false;
         if (abil != 0)
         {
           if (GetUnitAbilityLevel(g, abil) == 0)
           {
             UnitAddAbility(g, abil);
+            touched = true;
           }
 
           BlzUnitDisableAbility(g, abil, false, false);
+        }
+
+        if (touched && !isClosed)
+        {
+          SyncOpenAnimation(g);
         }
 
         _tries.Remove(g);
@@ -127,6 +135,7 @@ namespace WarcraftLegacies.Source.Ai
         if (abil != 0 && GetUnitAbilityLevel(g, abil) > 0)
         {
           UnitRemoveAbility(g, abil);
+          SyncOpenAnimation(g);
         }
 
         _tries.Remove(g);
@@ -145,6 +154,23 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       return true;
+    }
+
+    // 0.82.0 (I1): re-apply the open gate animation right after stripping/restoring the morph ability.
+    private static void SyncOpenAnimation(unit g)
+    {
+      SetUnitAnimation(g, "death alternate");
+      var syncTimer = CreateTimer();
+      TimerStart(syncTimer, PostControlAnimDelaySec, false, () =>
+      {
+        PauseTimer(syncTimer);
+        DestroyTimer(syncTimer);
+        var cur = GetUnitTypeId(g);
+        if (cur != 0 && GetUnitState(g, UNIT_STATE_LIFE) > 0.405f && !AiGraph.ClosedGateTypes.Contains(cur))
+        {
+          SetUnitAnimation(g, "death alternate");
+        }
+      });
     }
 
     // Called when a player switches between human and bot (-autopilot, leaver takeover, StopBot).

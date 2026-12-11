@@ -30,6 +30,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     public System.Func<MacroTools.Quests.Objective> MakeTrigger;
     // 0.54: effects that happen when the trigger fires, whatever is decided (e.g. Sylvanas is lost); null = none
     public System.Action<player, TurningPointDef> OnTrigger;
+    // 0.82.0 (N10): true for one-time Hourglass events that are not a new faction start (skip ArrivalIncome / starter buildings)
+    public bool NoArrivalBonus;
 
     public TurningPointDef(string faction, string name, TurningPointKind kind, TurningPointSource source)
     {

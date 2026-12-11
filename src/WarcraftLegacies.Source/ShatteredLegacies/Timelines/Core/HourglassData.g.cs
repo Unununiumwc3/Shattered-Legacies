@@ -11,6 +11,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionQuelthalas = 1381655345; // RZc1
     internal const int DecisionForsaken = 1381655625; // RZdI Betrayal: Forsaken
     internal const int ConditionForsaken = 1381655369; // RZcI
+    internal const int DecisionDalaran = 1381655602; // RZd2 Fallback: Theramore
+    internal const int ConditionDalaran = 1381655346; // RZc2
     internal const int DecisionStormwind = 1381655603; // RZd3 Fallback: Defias Brotherhood
     internal const int ConditionStormwind = 1381655347; // RZc3
     internal const int DecisionLordaeronGilneas = 1381655626; // RZdJ Fallback: Gilneas
@@ -25,6 +27,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionDruids = 1381655350; // RZc6
     internal const int DecisionSentinels = 1381655607; // RZd7 Fallback: Naga of Nazjatar
     internal const int ConditionSentinels = 1381655351; // RZc7
+    internal const int DecisionHourOfMadness = 1381655608; // RZd8 The Hour of Madness
+    internal const int ConditionHourOfMadness = 1381655352; // RZc8
     internal const int DecisionOrcishHorde = 1381655609; // RZd9 Fallback: Zandalari
     internal const int ConditionOrcishHorde = 1381655353; // RZc9
     internal const int DecisionTauren = 1381655617; // RZdA Fallback: Centaur Khans
@@ -47,8 +51,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionAhnqiraj = 1381655368; // RZcH
 
     // every research the Hourglass lists (decisions + WL's own), for the per-player limits
-    internal static int[] Decisions = { 1381655601, 1381655625, 1381655603, 1381655626, 1381655628, 1381655604, 1381655605, 1381655606, 1381655607, 1381655609, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655622, 1381655623, 1381655624 };
-    internal static int[] WlResearches = { 1378900058, 1378894135 }; // R0XZ, R0A7
+    internal static int[] Decisions = { 1381655601, 1381655625, 1381655602, 1381655603, 1381655626, 1381655628, 1381655604, 1381655605, 1381655606, 1381655607, 1381655608, 1381655609, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655622, 1381655623, 1381655624 };
+    internal static int[] WlResearches = { 1378900058 }; // R0XZ
 
     // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)
     internal const int EliteCondition = 1381655856; // RZe0

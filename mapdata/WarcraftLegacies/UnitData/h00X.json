@@ -129,11 +129,6 @@
       "Value": 1
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "h05F,hpea,h019"
-    },
-    {
       "Id": "utyp",
       "Type": 3,
       "Value": "ancient,mechanical,townhall"
@@ -186,6 +181,11 @@
       "Id": "uubs",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "h05F,hpea,h019,nZu0"
     }
   ]
 }

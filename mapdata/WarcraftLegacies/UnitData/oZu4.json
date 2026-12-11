@@ -1,0 +1,101 @@
+{
+  "OldId": "owtw",
+  "NewId": "oZu4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Whispering Obelisk"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Twilight's Hammer)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Building_NyAlothaObeliskFix.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNIceCrownObelisk.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.1
+    },
+    {
+      "Id": "ugol",
+      "Value": 150
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 35
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1200
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": "PathTextures\\4x4SimpleSolid.tga"
+    },
+    {
+      "Id": "upap",
+      "Type": 3,
+      "Value": "unwalkable"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 3
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "O"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Build Whispering |cffffcc00O|rbelisk"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A dark monolith of the Old Gods (at most 3). Each obelisk charges by sacrifice at Deepholm's ritual circle or by holding a control point for 5 turns. Three charged obelisks, Grim Batol, and an awakened Deathwing unlock The Hour of Madness at the Hourglass of Fate."
+    }
+  ]
+}

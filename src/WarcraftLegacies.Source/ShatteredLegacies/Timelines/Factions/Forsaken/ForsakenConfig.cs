@@ -6,9 +6,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
   {
     internal const string Name = "Forsaken";
 
-    // 0.55 (maintainer): the Altar of the Queen waits preplaced and invulnerable in Northrend; the Forsaken start there
-    internal const float StartX = -1340f;
-    internal const float StartY = 20171f;
+    // 0.82.0 (TODO N14): Vengeance Landing in Howling Fjord (verified open +-256 flat buildable clearing 576 u north
+    // of Howling Fjord CP n02J, clear of wolf creeps). Replaces the old Northrend Altar start (-1340, 20171).
+    internal const float StartX = 6784f;
+    internal const float StartY = 15360f;
+    internal const float BetrayalDecisionSec = 180f; // 0.82.0 (TODO C2): 3-minute timer bar for human Quel'thalas
 
     internal const int SylvanasBanshee = 1431986481; // UZa1 The Banshee (tools/shattered-legacies/content/forsaken_heroes.py)
     internal const int SylvanasDarkRanger = 1431986482; // UZa2 The Dark Ranger

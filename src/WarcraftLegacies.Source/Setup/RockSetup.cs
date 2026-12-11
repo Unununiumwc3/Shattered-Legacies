@@ -24,7 +24,6 @@ public static class RockSetup
     //AQ Rocks
     RockSystem.Register(new RockGroup(Regions.AQ_Blockers, _rockChunkId));
 
-    //Bridge Rocks
-    RockSystem.Register(new RockGroup(Regions.BridgeAmbient, _rockChunkId, 30));
+    // [SL] (0.82.0, C12): Thandol Span has no rocks at start; ThandolBridge.Seal places gapless rocks only on truce.
   }
 }

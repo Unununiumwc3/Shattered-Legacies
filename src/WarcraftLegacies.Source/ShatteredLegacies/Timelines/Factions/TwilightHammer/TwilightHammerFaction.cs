@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MacroTools.Factions;
 using MacroTools.Localization;
 using MacroTools.Quests;
+using MacroTools.Shared;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Objectives.LegendBased;
 using WarcraftLegacies.Source.Shared;
@@ -39,10 +40,16 @@ public sealed class TwilightHammerFaction : Faction
       + "ascendants -- and wake Deathwing.",
       ("{faction}", $"{PrefixCol}{Loc.Get("the Twilight's Hammer")}|r"));
     ProcessObjectInfo(TwilightHammerObjectInfo.GetAllObjectLimits());
+    // 0.82.0 (N10): Whispering Obelisk (at most 3) for The Hour of Madness
+    ProcessObjectInfo(new List<ObjectInfo>
+    {
+      new(Events.Objects0820.WhisperingObelisk, HourOfMadness.ObeliskCount, UnitCategory.Tower),
+    });
   }
 
   public override void OnRegistered()
   {
+    HourOfMadness.Setup();
     SharedFactionConfigSetup.AddSharedFactionConfig(this);
     // Nether Dragons unlock as a quest reward when Deathwing arrives (QuestHourOfTwilight).
     SetObjectLimit(TwilightHammerObjects.NetherDragon, 0);

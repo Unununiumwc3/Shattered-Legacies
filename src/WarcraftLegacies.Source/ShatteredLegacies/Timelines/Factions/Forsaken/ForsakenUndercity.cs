@@ -84,6 +84,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
     internal static void Open(player p, float x, float y)
     {
       Square?.Open(p, x, y);
+      // 0.82.0 (N14): only the Undercity building itself stays indestructible; surrounding Undercity structures are attackable.
+      Square?.SetVulnerableExcept(ForsakenObjects.Undercity);
       var cp = AiApi.SafeCp(DungeonObjects.Undercity);
       if (cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) != p)
       {

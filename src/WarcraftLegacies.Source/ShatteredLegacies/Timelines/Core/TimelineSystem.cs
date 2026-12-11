@@ -210,7 +210,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     // 0.56: a new start lives from CPs it does not have yet -- 150 gold per turn for 10 turns, while the player keeps
     // the faction he got
-    private static void GrantArrivalIncome(player p)
+    internal static void GrantArrivalIncome(player p)
     {
       var fac = p.GetPlayerData().Faction;
       var now = MacroTools.GameTime.GameTimeManager.Turn;
@@ -322,7 +322,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }
 
       Hourglass.Refresh(p);                     // the new faction's turning points (none of the old one's)
-      if (def.Run != null)
+      if (def.Run != null && !def.NoArrivalBonus)
       {
         GrantArrivalIncome(p);                  // real new starts (not the placeholders)
         if (AiApi.IsBot(p))
@@ -347,6 +347,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       PingMinimap(def.X, def.Y, 5f);
       AiApi.Checkpoint("op=turning-point-end " + tpLabel);
       AiApi.LogPin("TURNING POINT P" + I2S(GetPlayerId(p)) + " " + def.Faction + " -> " + def.Title);
+    }
+
+    // 0.82.0 (TODO C2): close a pending turning-point decision for a player who declined within the timeout window.
+    internal static void CloseDecision(TurningPointDef def, player p)
+    {
+      if (def == null || p == null)
+      {
+        return;
+      }
+
+      for (var i = 0; i < _quests.Count; i++)
+      {
+        var q = _quests[i];
+        if (q.Def == def && PlayerOf(q) == p && q.Progress != QuestProgress.Complete && q.Progress != QuestProgress.Failed)
+        {
+          q.Progress = QuestProgress.Failed;
+        }
+      }
+
+      if (def.Decision != 0)
+      {
+        p.GetPlayerData().SetObjectLimit(def.Decision, 0);
+      }
+
+      Hourglass.Refresh(p);
     }
   }
 }

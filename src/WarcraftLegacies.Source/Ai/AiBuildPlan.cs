@@ -23,6 +23,55 @@ namespace WarcraftLegacies.Source.Ai
       return false;
     }
 
+    internal static bool OnAnyMenu(List<unit> workers, int type)
+    {
+      for (var w = 0; w < workers.Count; w++)
+      {
+        if (OnMenu(workers[w], type))
+        {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Count a structure type together with all of its upgraded forms so upgrading farms/towers/halls never loops.
+    internal static int FamilyCount(player p, int type)
+    {
+      var seen = new List<int>();
+      seen.Add(type);
+      var total = 0;
+      for (var i = 0; i < seen.Count; i++)
+      {
+        var cur = seen[i];
+        total += GetPlayerTechCount(p, cur, true);
+        if (AiBuildData.Upgrades.ContainsKey(cur))
+        {
+          var next = AiBuildData.Upgrades[cur];
+          for (var k = 0; k < next.Length; k++)
+          {
+            if (!seen.Contains(next[k]))
+            {
+              seen.Add(next[k]);
+            }
+          }
+        }
+        if (AiUpgrades.BuildingUpgrades.ContainsKey(cur))
+        {
+          var more = AiUpgrades.BuildingUpgrades[cur];
+          for (var k = 0; k < more.Count; k++)
+          {
+            if (!seen.Contains(more[k]))
+            {
+              seen.Add(more[k]);
+            }
+          }
+        }
+      }
+      var loose = GetPlayerTechCount(p, type, false);
+      return loose > total ? loose : total;
+    }
+
     // Specific-only=false includes WC3's dependency equivalents and upgraded halls.
     internal static int Missing(player p, int type)
     {
@@ -47,48 +96,81 @@ namespace WarcraftLegacies.Source.Ai
       return 0;
     }
 
-    internal static List<int> WorkerBuildings(player p, List<unit> workers, List<int> military, Faction faction)
+    // C7: buildable non-shipyard military producers on worker menus, preserving category priority (Barracks first).
+    internal static List<int> MilitaryBuildings(player p, List<unit> workers, List<int> military, List<int> hallTypes,
+      List<int> altarTypes, List<int> shipyards)
     {
-      // Establish the first fighting producer and an altar early. The remaining
-      // menu entries include prerequisite, supply, shop and tower buildings (never shipyards).
       var types = new List<int>();
-      var shipyards = new List<int>();
-      AiProduction.AddCategory(faction, UnitCategory.Shipyard, shipyards);
-      AiProduction.AddCategory(faction, UnitCategory.Altar, types);
       for (var i = 0; i < military.Count; i++)
       {
-        if (!AiProduction.ListHas(shipyards, military[i]))
+        var t = military[i];
+        if (!types.Contains(t) && !AiProduction.ListHas(shipyards, t) && !AiProduction.IsShipyardType(t)
+            && OnAnyMenu(workers, t) && p.GetPlayerData().GetObjectLimit(t) > 0)
         {
-          types.Add(military[i]);
+          types.Add(t);
         }
       }
-      AiProduction.AddCategory(faction, UnitCategory.Research, types);
+      // Safety net: any other non-hall/non-altar/non-shipyard menu building that trains combat units.
       for (var w = 0; w < workers.Count; w++)
       {
-        if (!AiBuildData.Menus.ContainsKey(GetUnitTypeId(workers[w])))
+        var wt = GetUnitTypeId(workers[w]);
+        if (!AiBuildData.Menus.ContainsKey(wt))
         {
           continue;
         }
-        var menu = AiBuildData.Menus[GetUnitTypeId(workers[w])];
+        var menu = AiBuildData.Menus[wt];
         for (var i = 0; i < menu.Length; i++)
         {
-          if (p.GetPlayerData().GetObjectLimit(menu[i]) > 0 && !types.Contains(menu[i])
-              && !AiProduction.ListHas(shipyards, menu[i]) && !AiProduction.IsShipyardType(menu[i]))
+          var t = menu[i];
+          if (types.Contains(t) || AiProduction.ListHas(hallTypes, t) || AiProduction.ListHas(altarTypes, t)
+              || AiProduction.ListHas(shipyards, t) || AiProduction.IsShipyardType(t)
+              || p.GetPlayerData().GetObjectLimit(t) <= 0 || !AiData.Trains.ContainsKey(t))
           {
-            types.Add(menu[i]);
+            continue;
           }
+          types.Add(t);
         }
       }
-      for (var i = types.Count - 1; i >= 0; i--)
+      return types;
+    }
+
+    // C7: every other buildable non-shipyard structure (Research, Shop, Tower, Waygate, etc.) built once each.
+    internal static List<int> OtherBuildings(player p, List<unit> workers, List<int> military, List<int> hallTypes,
+      List<int> farmTypes, List<int> altarTypes, List<int> shipyards, Faction faction)
+    {
+      var types = new List<int>();
+      var research = new List<int>();
+      AiProduction.AddCategory(faction, UnitCategory.Research, research);
+      for (var i = 0; i < research.Count; i++)
       {
-        var available = false;
-        for (var w = 0; w < workers.Count && !available; w++)
+        var t = research[i];
+        if (!types.Contains(t) && !AiProduction.ListHas(shipyards, t) && !AiProduction.IsShipyardType(t)
+            && !AiProduction.ListHas(military, t) && !AiProduction.ListHas(hallTypes, t)
+            && !AiProduction.ListHas(farmTypes, t) && !AiProduction.ListHas(altarTypes, t)
+            && OnAnyMenu(workers, t) && p.GetPlayerData().GetObjectLimit(t) > 0)
         {
-          available = OnMenu(workers[w], types[i]);
+          types.Add(t);
         }
-        if (!available || p.GetPlayerData().GetObjectLimit(types[i]) <= 0)
+      }
+      for (var w = 0; w < workers.Count; w++)
+      {
+        var wt = GetUnitTypeId(workers[w]);
+        if (!AiBuildData.Menus.ContainsKey(wt))
         {
-          types.RemoveAt(i);
+          continue;
+        }
+        var menu = AiBuildData.Menus[wt];
+        for (var i = 0; i < menu.Length; i++)
+        {
+          var t = menu[i];
+          if (types.Contains(t) || AiProduction.ListHas(military, t) || AiProduction.ListHas(hallTypes, t)
+              || AiProduction.ListHas(farmTypes, t) || AiProduction.ListHas(altarTypes, t)
+              || AiProduction.ListHas(shipyards, t) || AiProduction.IsShipyardType(t)
+              || p.GetPlayerData().GetObjectLimit(t) <= 0)
+          {
+            continue;
+          }
+          types.Add(t);
         }
       }
       return types;

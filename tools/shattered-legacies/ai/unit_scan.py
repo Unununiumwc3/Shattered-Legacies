@@ -61,7 +61,7 @@ def object_infos(consts):
             if const not in consts:
                 continue
             cats = re.findall(r"\b(TownHall|Keep|Castle|GilneasManor|Shipyard|Lighthouse|Farm|Altar|Specialist|"
-                              r"SiegeWorkshop|Barracks|Research|Magic|Tower|Shop|Teleport|FlyingBuilding|Builder|"
+                              r"SiegeWorkshop|Barracks|Research|Magic|Tower|Shop|Teleport|Waygate|FlyingBuilding|Builder|"
                               r"Elite|Support|Marksman|Fighter|Flyer|Siege|Destroyer|Tank|Assassin|Summoner|AntiMage|"
                               r"AntiAir|Unique|Scout)\b", parts[2] if len(parts) > 2 else "")
             items.append((const, consts[const], cats))

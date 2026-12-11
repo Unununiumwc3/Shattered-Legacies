@@ -44,9 +44,25 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
+      var raw = new List<int>();
+      AddPoolIds(raw, AiUpgrades.ByFaction, facName);
+      AddPoolIds(raw, AiUpgrades.Extra, facName);
+      // 0.82.0: castable unit spells & caster trainings first, passive unit upgrades second.
       var ids = new List<int>();
-      AddPoolIds(ids, AiUpgrades.ByFaction, facName);
-      AddPoolIds(ids, AiUpgrades.Extra, facName);
+      for (var i = 0; i < raw.Count; i++)
+      {
+        if (AiUpgrades.CastableFirst.Contains(raw[i]))
+        {
+          ids.Add(raw[i]);
+        }
+      }
+      for (var i = 0; i < raw.Count; i++)
+      {
+        if (!AiUpgrades.CastableFirst.Contains(raw[i]))
+        {
+          ids.Add(raw[i]);
+        }
+      }
       var st = new TechSteps();
       for (var lv = 1; lv <= 3; lv++)
       {

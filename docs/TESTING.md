@@ -54,7 +54,7 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-id` | read | Type id, name, owner, position of your selected unit |
 | `-fac` | read | Each bot's faction and its unit/building types per category |
 | `-autodump` | heavy | Toggle: a dump every 5 minutes |
-| `-edges` | heavy | Toggle: draws the ROUTE graph the bots use (0.46: white walking, grey closed by rocks, purple portals) |
+| `-edges` | heavy | Toggle: draws the ROUTE graph the bots use (0.82.0: blue/white `CLSB` walking, red `AFOD` closed by rocks, purple `MBUR` portals) |
 | `-ids` | heavy | Every control point's id above it for 30 s |
 | `-debug1` … `-debug4` | heavy | Repeating readouts: state / load / decisions / economy |
 | `-tp x y` | heavy | Moves your selected units to x, y (testing) |
@@ -75,11 +75,11 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-chain on\|off` | control | Army movement: chains of queued attack-moves along the graph, waygates clicked (default, 0.44) or one order to the target (0.43) |
 | `-budget on\|off` | control | Load budget: report only (default) or let deferrable tasks slide after a busy slot (test) |
 | `-botbreak` `-prod` `-atk` | ⚠ | Toggle all bot logic (0.91.0: every bot task; the fork's tasks and diagnostics run on) / production / attacking |
-| `-gold0` … `-gold200` | ⚠ | Gold every bot gets per production turn (default 25 ≈ 100 gold/min; Scourge/Legion 150 %) |
+| `-gold0` … `-gold200` | ⚠ | Override bot CP income share in percent (0.82.0; default follows voted difficulty: 100/92.5/85/77.5/70 %; Scourge/Legion x 150 %) |
 | `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
-| `-testkit [kits\|items\|foes\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
-| `-taxconvoy` | control | Debug builds only (0.80.5): sends an Imperial Tax convoy of 300 gold now (Great Alliance standing, Stormwind in it) -- three Pack Horses and the Defias ambush |
+| `-testkit [kits\|items\|foes\|flyers\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
+| `-taxconvoy` | control | Debug builds only (0.82.0): sends a 5-mule Imperial Tax convoy of 500 gold now (Great Alliance standing, Stormwind in it) and starts the delivery window |
 | `-autopilot` | always | Hands your faction to the bot and back (`src/WarcraftLegacies.Source/Ai/README.md`, "Playing with bots") |
 
 ## Test kits (`-testkit`, debug builds only)
@@ -90,6 +90,8 @@ every port bundle):
 - `kits` (default): the heroes / units whose abilities were ported from WL 5.0.4, level 10, full mana.
 - `items`: the new / changed artifacts.
 - `foes`: 8 Neutral Hostile footmen to cast on.
+- `flyers` (0.82.0, C6): spawns a friendly Gryphon Rider (`hgry`, `umvt=foot`, `utar=air`) alongside a hostile Footman,
+  Rifleman, Raider (Ensnare researched), and Crypt Fiend (Web researched), printing `UNIT_TYPE_FLYING` and `MoveType`.
 - `dalaran`: the Power Generator with Antonidas beside it (Dalaran Shield), two Farmers + 1500 gold / 600 lumber for
   the two Way Gates, Teleportation researched, three Geomancers (caster teleport).
 - `council`: The Dark Prophet (`OZxj`) and Lady Vashj (`Hvsh`) at level 10 with their skill points free. Type
@@ -178,6 +180,54 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
+
+## 0.82.0 checks
+
+- **Bot build order & economy (I9 / C7 / I3 / Difficulty)**:
+  - Run a 20+ min `-autodump` game on **Recruit (70%)** and **Warlord (100%)**.
+  - Check dump header `difficulty=Recruit(70%)` / `Warlord(100%)` and per-bot `gold=70%x100%` / `gold=85%x150%` (a human
+    on `-autopilot` must show `gold=100%`).
+  - Verify every bot (especially Scourge, Druids, Twilight's Hammer, Sunfury) builds its first Barracks early, does not
+    loop on Ziggurats/farms, builds 2x military producers (Barracks -> casters/specialists) + Altar + 1x utility
+    buildings, scales farms on demand up to `FoodCapCeiling`, and revives/trains heroes late game (Twilight bot trains
+    Cho'gall/Azil/Ignacious/Feludius, never Deathwing at the altar).
+  - Verify caster trainings and castable unit spells unlock ahead of passive upgrades even on Recruit.
+- **Gates (I1)**:
+  - Before and after unlocking Stormwind City, select Stormwind's main gate (`h00L`) and run `-id`: verify it prints
+    `gate=OPEN walkable=1` AND visually displays open (`death alternate`) rather than closed. Close a player-owned gate
+    by hand and verify `-id` reports `gate=CLOSED walkable=0` and units cannot walk through it.
+- **`-edges` (I2)**:
+  - Run `-edges`: verify walking edges are blue/white (`CLSB`), rock-blocked edges are red (`AFOD`), and portal edges
+    are purple (`MBUR`). Break or seal a rock group (e.g. Thandol Span truce) and confirm edge color updates live.
+- **Imperial Tax & Thandol Span (C12 + bot vote delay)**:
+  - Confirm ZERO rocks stand on the Thandol Span at minute 0 (no death animation on start) and armies walk across freely.
+  - With all-bot southern kingdoms, confirm bot Great Alliance votes wait until ~2:05 (after the 1:04 announcement).
+  - As human Stormwind (holding the alliance): confirm first 5-mule convoy departs at minute 5, scoreboard shows `0/6`
+    delivery window, Stormwind Keep (`h00X`) and Castle (`h06N`) offer 100g Replacement Tax Mules (`nZu0`) capped to the
+    missing count, killing a mule as an enemy awards only its carried gold (no 250g Tax Coin; allies/payers get 0), and
+    delivering `< 6` mules by minute 15 breaks the Great Alliance and seals the Thandol Span with 14 gapless rocks (try
+    walking units around both sides of the bridge deck).
+- **Dalaran soft fallback (C11 / I13)**:
+  - Let Jaina die and destroy the Violet Citadel: verify Dalaran's Hourglass unlocks `"Fallback: Theramore"` (auto-runs
+    for bot Dalaran), rescues Theramore + Jaina's Sanctum (conquest seat active), revives Jaina at Theramore (unless
+    permanently dead), and leaves Dalaran's faction & roster intact.
+- **Forsaken split & Vengeance Landing (C2 / N14)**:
+  - On Arthas's path as human Quel'thalas: kill Sylvanas before `"The Culling"` -> she dies permanently at once, split
+    waits until `"The Culling"` completes (or fails via `"Line of Succession"`), then a 3-minute `"Forsaken Betrayal"`
+    timer bar appears. Let it expire -> human stays Quel'thalas (Sunfury fallback still available) while a bot Forsaken
+    spawns at **Vengeance Landing** (`6784, 15360`, Howling Fjord) with an indestructible worker-training HQ.
+  - Complete `"The Throne of Lordaeron"` -> only the Undercity building (`hZf7`) stays indestructible, Vengeance Landing
+    becomes attackable, and the Undercity CP becomes the Forsaken's conquerable seat.
+- **The Hour of Madness (N10)**:
+  - As Twilight's Hammer: build 3 Whispering Obelisks (`oZu4`), charge them (3 Deepholm sacrifices or 5 turns holding a
+    CP), awaken Deathwing, hold Grim Batol -> `"The Hour of Madness"` unlocks at the Hourglass (auto for bot) and
+    converts ~10% of non-hero/non-building/non-summon/non-cargo player units within range (including Twilight's) to
+    Neutral Hostile smoothly in batches without hitching.
+- **Walking flyers 1-unit test (C6)**:
+  - Run `-testkit flyers`: verify `hgry` follows ground paths (cannot cross cliffs/water), Footman cannot hit it until
+    netted, Rifleman hits it, Raider Ensnare and Crypt Fiend Web pull it down so Footman hits it, and check animation &
+    body-blocking in narrow passes.
+- **Multiplayer start check**: two clients up to minute 2 (verify zero desync from first-minute changes).
 
 ## 0.81.4 checks
 

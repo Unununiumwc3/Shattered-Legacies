@@ -16,6 +16,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dalaran;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Illidari;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall;
@@ -34,9 +35,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
   {
     internal static List<TurningPointDef> All = new()
     {
-      // WL runs it (player choice at Violet Citadel or Hourglass of Fate)
-      new TurningPointDef("Dalaran", "Theramore", TurningPointKind.Fallback, TurningPointSource.Wl)
-        { WlResearch = UPGRADE_R0A7_ESCAPE_TO_THERAMORE_DALARAN },
+      // 0.82.0 (C11 / I13): Dalaran soft fallback to Theramore when the Violet Citadel falls (also works when Jaina is
+      // dead and for bots; WL's voluntary R0A7 at the Violet Citadel stays for early evacuation while the Citadel lives)
+      new TurningPointDef("Dalaran", "Theramore", TurningPointKind.Fallback, TurningPointSource.Timeline)
+      {
+        Hq = new[] { UNIT_H002_THE_VIOLET_CITADEL_DALARAN_OTHER },
+        Prerequisite = p => !DalaranFallback.AlreadyEvacuated(p),
+        Trigger = "The Violet Citadel is lost",
+        Description = "If the Violet Citadel falls, Dalaran's survivors regroup at Theramore in Kalimdor under Jaina "
+                      + "Proudmoore. You keep your Dalaran faction and gain control of Theramore.",
+        Decision = HourglassData.DecisionDalaran, Condition = HourglassData.ConditionDalaran,
+        X = -7248f, Y = -9040f, // Regions.Theramore centre (verified via map_query.py)
+        HeroType = 0,
+        Prepare = () => DalaranFallback.Prepare(),
+        Run = (p, def) => DalaranFallback.Run(p, def),
+        Announcement = "|cffffcc00Dalaran has fallen.|r Its survivors regroup across the sea at |cffffcc00Theramore|r.",
+      },
       // WL runs it (research at Tyr's Hand); the Hourglass lists WL's research too
       new TurningPointDef("Lordaeron", "Scarlet Crusade", TurningPointKind.Fallback, TurningPointSource.Wl)
         { WlResearch = 1378900058 },          // R0XZ The Scarlet Crusade
@@ -99,23 +113,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Announcement = "|cffffcc00Quel'thalas is lost.|r Prince Kael'thas gathers the last of his people in Outland -- "
                        + "the Sunfury rise in Netherstorm.",
       },
-      // 0.54, the pilot of a BETRAYAL with a split (concepts D3): Sylvanas slain by the Scourge -> the player may become the
-      // Forsaken; Quel'thalas goes on in a free slot, played by a bot. Bots always choose it.
+      // 0.54 / 0.82.0 (C2 + N14): Forsaken betrayal with guaranteed split (3-min human timer bar; Vengeance Landing HQ;
+      // Arthas-path gate on Scourge's "The Culling" completing or failing via Line of Succession).
       new TurningPointDef("Quel'thalas", "Forsaken", TurningPointKind.Betrayal, TurningPointSource.Timeline)
       {
-        MakeTrigger = () => new ObjectiveLegendKilledBy(AllLegends.Quel.Sylvanas, "Scourge",
-          "Sylvanas Windrunner is slain by the Scourge") { ResearchId = HourglassData.ConditionForsaken },
-        Description = "If the Scourge slays Sylvanas, she is lost to Quel'thalas for good. Her spirit may rise as a "
-                      + "banshee and break away: you play the Forsaken, enslaved to the Scourge, while Quel'thalas fights "
-                      + "on under another commander.",
+        MakeTrigger = () => new ObjectiveForsakenSplit(AllLegends.Quel.Sylvanas, "Scourge",
+          "Sylvanas Windrunner is slain by the Scourge (on Arthas's path, also after The Culling resolves)")
+        { ResearchId = HourglassData.ConditionForsaken },
+        Description = "If the Scourge slays Sylvanas, she is lost to Quel'thalas for good. Her spirit rises as a "
+                      + "banshee at Vengeance Landing in the Howling Fjord. Humans get 3 minutes to play the Forsaken; "
+                      + "otherwise the Forsaken break away under AI control while you remain Quel'thalas.",
         Decision = HourglassData.DecisionForsaken, Condition = HourglassData.ConditionForsaken,
         X = ForsakenConfig.StartX, Y = ForsakenConfig.StartY,
         HeroType = 0,                          // Sylvanas the banshee leads them (ForsakenBetrayal)
-        OnTrigger = (p, def) => ForsakenBetrayal.OnSylvanasSlain(p),
+        OnTrigger = (p, def) => ForsakenBetrayal.OnTriggerReady(p, def),
         Prepare = () => ForsakenBetrayal.Prepare(),
         Run = (p, def) => ForsakenBetrayal.Run(p, def),
-        Announcement = "|cffffcc00Sylvanas has risen as a banshee.|r In the frozen north the Forsaken gather -- slaves of "
-                       + "the Lich King, for now.",
+        Announcement = "|cffffcc00Sylvanas has risen as a banshee.|r At Vengeance Landing in the Howling Fjord the "
+                       + "Forsaken gather -- slaves of the Lich King, for now.",
       },
       // 0.87.1 (maintainer): no second fallback for Gilneas -- it is itself Lordaeron's fallback and is conquered (the
       // "Gilneans on Darkshore" placeholder is gone)
@@ -254,6 +269,21 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
         Y = Factions.Ethereals.EtherealFallback.CampY,
         Run = (p, def) => Factions.Ethereals.EtherealFallback.Run(p, def),
         Announcement = "|cffaa88ffThe Fel Horde has fallen.|r Rogue Ethereals establish Aeris Landing beside Oshu'gun!",
+      },
+      // 0.82.0 (N10): Twilight's Hammer one-time Hour of Madness decision at the Hourglass of Fate
+      new TurningPointDef(TwilightHammerFaction.FactionName, "The Hour of Madness", TurningPointKind.SubPath, TurningPointSource.Timeline)
+      {
+        MakeTrigger = () => new HourOfMadness.ObjectiveReady(),
+        Description = "With Deathwing awake, Grim Batol held, and three Whispering Obelisks charged, unleash a one-time "
+                      + "wave of madness from the Twilight Citadel: 10% of all non-hero units within range (out to "
+                      + "Dalaran / the Dark Portal) turn Neutral Hostile for good, including your own.",
+        Decision = HourglassData.DecisionHourOfMadness, Condition = HourglassData.ConditionHourOfMadness,
+        X = TwilightStart.CitadelX, Y = TwilightStart.CitadelY,
+        HeroType = 0,
+        NoArrivalBonus = true,
+        Prepare = () => HourOfMadness.Setup(),
+        Run = (p, def) => HourOfMadness.Run(p, def),
+        Announcement = "|cffff33ccThe Hour of Madness has begun!|r The Twilight Citadel radiates the whispers of the Old Gods.",
       },
       // 0.89.0 (maintainer): Twilight's Hammer is a start faction (P20, Factions/TwilightHammer/TwilightStart) -- its
       // fallback is the Dragonmaw Clan at Dragonmaw Port: Grim Batol lost while Cho'gall is dead

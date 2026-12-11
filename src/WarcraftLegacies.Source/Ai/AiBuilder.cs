@@ -88,13 +88,18 @@ namespace WarcraftLegacies.Source.Ai
     private const float ConstructionTimeout = 600f; // or to finish after start
     private const float RejectedCooldown = 30f;
     private const int WantedWorkers = 2;
+    private const int TargetProducers = 2;
+    private const int FarmHeadroom = 12;
+    private const int ExpandCps1 = 10;
+    private const int ExpandCps2 = 20;
+    private const int ForwardProducers = 2;
     private const float ExpansionInterval = 180f;
     private const int MaxBases = 3;             // including the original HQ, NOT three extra bases
     private static readonly AiBuildState[] States = new AiBuildState[24];
     private static readonly UnitCategory[] ProducerCats =
     {
-      UnitCategory.Barracks, UnitCategory.SiegeWorkshop, UnitCategory.Magic,
-      UnitCategory.FlyingBuilding, UnitCategory.Specialist,
+      UnitCategory.Barracks, UnitCategory.Magic, UnitCategory.SiegeWorkshop,
+      UnitCategory.Specialist, UnitCategory.FlyingBuilding,
     };
     internal static int SiteProbes;
     internal static int BuildOrders;
@@ -721,61 +726,57 @@ namespace WarcraftLegacies.Source.Ai
         Explain(p, s, "no town hall; " + s.LastBuildFailure);
         // Other producers may still be recoverable if this faction cannot reconstruct a hall.
       }
-      // Prioritize free farms up to the faction cap (6 standard, 3 for Sunfury/Kael), counting under construction.
+      // C7 build order:
+      // 1) 1st Barracks (never starved by farms/utility)
+      // 2) On-demand Farms up to FoodCapCeiling (removes hard 6-farm cap and upgraded-farm loops)
+      // 3) Altar (1x) so heroes stay trainable/revivable
+      // 4) Unit-producing military buildings x2 each (Barracks first, then Magic/Siege/Specialist/Flying),
+      //    building missing buildable prerequisites immediately
+      // 5) Every other buildable non-shipyard building x1 (Research, Shop, Tower, etc.)
+      // 6) Expand with forward Town Halls
+      var shipyards = new List<int>();
       var farmTypes = new List<int>();
       var towerTypes = new List<int>();
+      var altarTypes = new List<int>();
+      var barracksTypes = new List<int>();
+      AiProduction.AddCategory(fac, UnitCategory.Shipyard, shipyards);
       AiProduction.AddCategory(fac, UnitCategory.Farm, farmTypes);
       AiProduction.AddCategory(fac, UnitCategory.Tower, towerTypes);
-      for (var fi = 0; fi < farmTypes.Count; fi++)
-      {
-        var ftype = farmTypes[fi];
-        if (AiProduction.ListHas(towerTypes, ftype))
-        {
-          continue;
-        }
-
-        var flimit = p.GetPlayerData().GetObjectLimit(ftype);
-        var fcap = flimit > 0 && flimit < 6 ? flimit : 6;
-        if (GetPlayerTechCount(p, ftype, true) < fcap && Build(p, s, workers, hallTypes, ftype, false, false, 0f, 0f))
-        {
-          return;
-        }
-      }
-
-      // Restore minimum troop production at the HQ before trying to expand. Includes altars after military sites.
+      AiProduction.AddCategory(fac, UnitCategory.Altar, altarTypes);
+      AiProduction.AddCategory(fac, UnitCategory.Barracks, barracksTypes);
       var all = ProductionTypes(fac);
-      var types = AiBuildPlan.WorkerBuildings(p, workers, all, fac);
-      var shipyards = new List<int>();
-      AiProduction.AddCategory(fac, UnitCategory.Shipyard, shipyards);
-      var productionHalls = 0;
-      for (var h = 0; h < halls.Count; h++)
+      var military = AiBuildPlan.MilitaryBuildings(p, workers, all, hallTypes, altarTypes, shipyards);
+
+      // Step 1: 1st Barracks before farms or utility buildings
+      if (TryBuildFirstBarracks(p, s, workers, hallTypes, barracksTypes))
       {
-        if (AiBuildData.Products.ContainsKey(GetUnitTypeId(halls[h])))
-        {
-          productionHalls++;
-        }
+        return;
       }
-      var missing = 0;
-      for (var wanted = 1; wanted <= 2; wanted++)
+
+      // Step 2: On-demand farm when food headroom drops below FarmHeadroom and still under ceiling
+      if (TryBuildFarmIfNeeded(p, s, workers, hallTypes, farmTypes, towerTypes))
       {
-        // First-copy and prerequisite orders have already had their turn. Build() reserves
-        // each type, so another free worker can start a different producer's second copy.
-        for (var i = 0; i < types.Count; i++)
+        return;
+      }
+
+      // Step 3: Altar (1x) early so heroes train/revive and destroyed altars are rebuilt
+      if (altars.Count == 0 && TryBuildCategoryOnce(p, s, workers, hallTypes, altarTypes))
+      {
+        return;
+      }
+
+      // Step 4: Every unit-producing military building up to TargetProducers (2), Barracks first
+      var missing = 0;
+      for (var wanted = 1; wanted <= TargetProducers; wanted++)
+      {
+        for (var i = 0; i < military.Count; i++)
         {
-          var type = types[i];
-          if (shipyards.Contains(type) || AiProduction.IsShipyardType(type))
-          {
-            continue; // bots never construct shipyards
-          }
-          var hall = AiProduction.ListHas(hallTypes, type);
-          var count = hall && AiBuildData.Products.ContainsKey(type) ? productionHalls : GetPlayerTechCount(p, type, true);
-          if (count >= wanted || (wanted == 2 && !AiBuildData.Products.ContainsKey(type))
-              || p.GetPlayerData().GetObjectLimit(type) < wanted)
+          var type = military[i];
+          if (AiBuildPlan.FamilyCount(p, type) >= wanted || p.GetPlayerData().GetObjectLimit(type) < wanted)
           {
             continue;
           }
-          s.Shore = false;
-          if (Build(p, s, workers, hallTypes, type, false, false, 0f, 0f))
+          if (TryBuildOrUnblock(p, s, workers, hallTypes, type))
           {
             return;
           }
@@ -789,6 +790,26 @@ namespace WarcraftLegacies.Source.Ai
           }
         }
         if (SimpleBot.HasPerks(p) && AiBuildPlan.UpgradeForCoverage(p, s, structures, hallTypes, wanted))
+        {
+          return;
+        }
+      }
+
+      // Step 5: Every other buildable non-shipyard building once (Research, Shop, Tower, Waygate, etc.)
+      var others = AiBuildPlan.OtherBuildings(p, workers, military, hallTypes, farmTypes, altarTypes, shipyards, fac);
+      for (var i = 0; i < others.Count; i++)
+      {
+        var type = others[i];
+        if (AiBuildPlan.FamilyCount(p, type) >= 1)
+        {
+          continue;
+        }
+        if (TryBuildOrUnblock(p, s, workers, hallTypes, type))
+        {
+          return;
+        }
+        missing++;
+        if (s.OrdersThisVisit >= 8)
         {
           return;
         }
@@ -829,7 +850,7 @@ namespace WarcraftLegacies.Source.Ai
           continue; // let the town hall begin construction first
         }
         var amount = AiBuildSites.ProducerCountNear(p, all, b.X, b.Y, 2600f);
-        if (amount < 2)
+        if (amount < ForwardProducers)
         {
           // Try all types, not just one which this faction's workers may be unable to construct.
           for (var k = 0; k < all.Count; k++)
@@ -843,7 +864,7 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
       var ownedCps = p.GetPlayerData().ControlPoints.Count;
-      var wantedBases = ownedCps >= 20 ? 3 : (ownedCps >= 10 ? 2 : 1);
+      var wantedBases = ownedCps >= ExpandCps2 ? 3 : (ownedCps >= ExpandCps1 ? 2 : 1);
       if (wantedBases > MaxBases)
       {
         wantedBases = MaxBases;
@@ -970,6 +991,112 @@ namespace WarcraftLegacies.Source.Ai
       return types;
     }
 
+    private static bool TryBuildOrUnblock(player p, AiBuildState s, List<unit> workers, List<int> hallTypes, int type)
+    {
+      s.Shore = false;
+      var req = AiBuildPlan.Missing(p, type);
+      if (req != 0 && !AiProduction.ListHas(hallTypes, req) && AiBuildPlan.OnAnyMenu(workers, req)
+          && p.GetPlayerData().GetObjectLimit(req) > 0 && AiBuildPlan.FamilyCount(p, req) == 0)
+      {
+        if (Build(p, s, workers, hallTypes, req, false, false, 0f, 0f))
+        {
+          return true;
+        }
+      }
+      return Build(p, s, workers, hallTypes, type, false, false, 0f, 0f);
+    }
+
+    private static bool TryBuildFirstBarracks(player p, AiBuildState s, List<unit> workers, List<int> hallTypes,
+      List<int> barracksTypes)
+    {
+      for (var i = 0; i < barracksTypes.Count; i++)
+      {
+        var bt = barracksTypes[i];
+        if (!AiBuildPlan.OnAnyMenu(workers, bt) || p.GetPlayerData().GetObjectLimit(bt) <= 0)
+        {
+          continue;
+        }
+        if (AiBuildPlan.FamilyCount(p, bt) >= 1)
+        {
+          return false;
+        }
+        return TryBuildOrUnblock(p, s, workers, hallTypes, bt);
+      }
+      return false;
+    }
+
+    private static bool TryBuildFarmIfNeeded(player p, AiBuildState s, List<unit> workers, List<int> hallTypes,
+      List<int> farmTypes, List<int> towerTypes)
+    {
+      var foodCap = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP);
+      var foodCeiling = GetPlayerState(p, PLAYER_STATE_FOOD_CAP_CEILING);
+      var foodUsed = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_USED);
+      if (foodCeiling <= 0 || foodCap >= foodCeiling || foodCap - foodUsed >= FarmHeadroom)
+      {
+        return false;
+      }
+      for (var k = 0; k < s.Projects.Count; k++)
+      {
+        if (AiProduction.ListHas(farmTypes, s.Projects[k].Type))
+        {
+          return false; // one farm project at a time
+        }
+      }
+      for (var fi = 0; fi < farmTypes.Count; fi++)
+      {
+        var ftype = farmTypes[fi];
+        if (AiProduction.ListHas(towerTypes, ftype) || !AiBuildPlan.OnAnyMenu(workers, ftype))
+        {
+          continue;
+        }
+        var flimit = p.GetPlayerData().GetObjectLimit(ftype);
+        if (flimit <= 0 || AiBuildPlan.FamilyCount(p, ftype) >= flimit)
+        {
+          continue;
+        }
+        if (Build(p, s, workers, hallTypes, ftype, false, false, 0f, 0f))
+        {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    private static bool TryBuildCategoryOnce(player p, AiBuildState s, List<unit> workers, List<int> hallTypes,
+      List<int> catTypes)
+    {
+      for (var i = 0; i < catTypes.Count; i++)
+      {
+        var t = catTypes[i];
+        if (!AiBuildPlan.OnAnyMenu(workers, t) || p.GetPlayerData().GetObjectLimit(t) <= 0
+            || AiBuildPlan.FamilyCount(p, t) >= 1)
+        {
+          continue;
+        }
+        if (TryBuildOrUnblock(p, s, workers, hallTypes, t))
+        {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    internal static string DumpSummary(player p)
+    {
+      var id = GetPlayerId(p);
+      var s = id >= 0 && id < States.Length ? States[id] : null;
+      if (s == null)
+      {
+        return "";
+      }
+      var info = "buildProj=" + I2S(s.Projects.Count);
+      if (s.LastBuildFailure != "")
+      {
+        info = info + " buildFail=(" + s.LastBuildFailure + ")";
+      }
+      return info;
+    }
+
     private static int Cheapest(List<int> types)
     {
       var best = 0;
@@ -1087,7 +1214,10 @@ namespace WarcraftLegacies.Source.Ai
           sites.Shore = s.Shore;
           sites.HalfWidth = halfWidth;
           AiBuildSites.FindSites(p, s, sites);
-          s.Sites.Add(sites);
+          if (sites.X.Count > 0)
+          {
+            s.Sites.Add(sites);
+          }
         }
         for (var attempt = 0; attempt < sites.X.Count && s.OrdersThisVisit < 8; attempt++)
         {

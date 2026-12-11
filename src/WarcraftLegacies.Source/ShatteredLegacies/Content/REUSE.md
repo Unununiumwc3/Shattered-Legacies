@@ -10,10 +10,10 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2032 | 25 | 491 | 1045 | 391 | 61 | 282 |
-| abilities | 1798 | 46 | 709 | 490 | 243 | 241 | 270 |
-| upgrades | 571 | 0 | 147 | 133 | 72 | 31 | 15 |
-| items | 118 | 13 | 80 | 29 | 3 | 5 | 222 |
+| units | 2084 | 26 | 491 | 1045 | 391 | 62 | 281 |
+| abilities | 1839 | 48 | 709 | 504 | 243 | 250 | 261 |
+| upgrades | 595 | 0 | 147 | 133 | 72 | 33 | 13 |
+| items | 118 | 14 | 80 | 28 | 3 | 18 | 209 |
 
 ## Unused in the main map
 
@@ -26,10 +26,11 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `nsko` | Skeletal Orc | unit | stock |  |  | unused |
 | `nsog` | Skeletal Orc Grunt | unit | stock |  |  | unused |
 
-### human (3)
+### human (4)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
+| `nZr9` | Core Hound (Refugee, Skywall) | unit | main |  |  | unused |
 | `n0D0` | Dalaran Shield Level 1 | unit | main |  |  | unused |
 | `n03R` | Dalaran Shield Level 2 | unit | main |  |  | unused |
 | `n0EA` | Dalaran Shield Level 3 | unit | main |  |  | unused |

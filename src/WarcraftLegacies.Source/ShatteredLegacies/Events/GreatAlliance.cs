@@ -20,9 +20,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   //   shared vision, the Thandol Span is sealed by stones that cannot be attacked, a "Truce" timer bar runs at the top.
   // - When the truce ends: war between North and South, the stones go, a lore announcement.
   // The tax (GreatAllianceTaxation) runs while it stands.
+  // 0.82.0 (TODO C12): the Thandol Span is open from the start while the Great Alliance stands (no preplaced rocks;
+  // sealed only on truce). The alliance also breaks if fewer than 6 tax mules reach Dalaran in a 10-minute window.
   internal static class GreatAlliance
   {
-    internal const float BridgeOpensAt = 1200f;  // 20:00
     internal const float LongTruceUntil = 1800f; // a break before 30:00 gets the long truce
     internal const float LongTruce = 900f;
     internal const float ShortTruce = 600f;
@@ -85,15 +86,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       Standing = true;
+      ThandolBridge.IsOpen = true;
       RefreshLimits();
       GreatAllianceTaxation.Activate();
       GreatAllianceVote.Setup();
-      var open = CreateTimer();
-      TimerStart(open, BridgeOpensAt - Now, false, () =>
-      {
-        DestroyTimer(open);
-        AiApi.Safe("thandol opens", OnBridgeTime);
-      });
       AiApi.Every("great alliance", 5f, Watch);
       var news = CreateTimer();
       TimerStart(news, 64f - Now, false, () =>
@@ -112,20 +108,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       Tell("|cffffcc00The Great Alliance stands.|r Lordaeron, Dalaran and Quel'thalas in the north, Stormwind, Ironforge "
-           + "and Kul Tiras in the south fight as one -- the south pays the Imperial Tax. The Thandol Span opens at "
-           + "minute 20. The southern kingdoms can vote to leave at their Hourglass of Fate; the alliance breaks only "
-           + "when all of them have voted.", 25f);
-    }
-
-    private static void OnBridgeTime()
-    {
-      if (Standing)
-      {
-        ThandolBridge.Open();
-        Tell("|cffffcc00The Thandol Span is open.|r The armies of the Great Alliance can cross between north and south.",
-          15f);
-        GreatAllianceTaxation.OnBridgeOpen(); // 0.80.6: the first tax convoy leaves at once
-      }
+           + "and Kul Tiras in the south fight as one. The Thandol Span is open. Starting at minute 5, five Imperial "
+           + "Tax mules depart Stormwind every 5 minutes -- at least 6 must reach Dalaran every 10 minutes or the "
+           + "alliance breaks. The southern kingdoms may also vote to leave at their Hourglass of Fate.", 25f);
     }
 
     // every 5 s: the vote's limits, bots' votes, the break
@@ -140,7 +125,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       GreatAllianceVote.BotsVote();
       if (GreatAllianceVote.AllVoted())
       {
-        Break();
+        Break("vote", null);
       }
     }
 
@@ -159,7 +144,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
     }
 
-    private static void Break()
+    internal static void BreakByTaxFailure(int arrived, int required)
+    {
+      var intro = "|cffff6666The Imperial Tax has failed!|r Only " + I2S(arrived) + " of " + I2S(required)
+                  + " tax mules reached Dalaran in the last 10 minutes. Furious at the broken tribute and the south's "
+                  + "failure to guard the road, Lordaeron dissolves the Great Alliance!";
+      Break("tax failure (" + I2S(arrived) + "/" + I2S(required) + ")", intro);
+    }
+
+    private static void Break(string reason, string customIntro)
     {
       if (!Standing)
       {
@@ -168,10 +161,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       var now = Now;
       var end = now < LongTruceUntil ? now + LongTruce : now + ShortTruce;
-      if (end < BridgeOpensAt)
-      {
-        end = BridgeOpensAt;
-      }
 
       Standing = false;
       InTruce = true;
@@ -200,10 +189,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       TimerDialogSetTitle(_truceDialog, "Truce");
       TimerDialogDisplay(_truceDialog, true);
       var minutes = R2I((end - now + 30f) / 60f);
-      Tell("|cffff6666The Great Alliance is broken!|r The southern kingdoms go their own way. The North and the South "
-           + "Alliance keep a truce for " + I2S(minutes) + " minutes: still allied, but without shared vision, and the "
-           + "Thandol Span is sealed. When the truce ends, North and South are at war.", 25f);
-      AiApi.LogPin("great alliance: broken at " + I2S(R2I(now)) + " s, truce until " + I2S(R2I(end)) + " s");
+      var lead = customIntro ?? "|cffff6666The Great Alliance is broken!|r The southern kingdoms go their own way.";
+      Tell(lead + " The North and the South Alliance keep a truce for " + I2S(minutes)
+           + " minutes: still allied, but without shared vision, and the Thandol Span is sealed. When the truce ends, "
+           + "North and South are at war.", 25f);
+      AiApi.LogPin("great alliance: broken (" + reason + ") at " + I2S(R2I(now)) + " s, truce until " + I2S(R2I(end)) + " s");
     }
 
     private static void EndTruce()

@@ -20,10 +20,10 @@ MAP = os.path.join(ROOT, "mapdata", "WarcraftLegacies")
 CS = os.path.join(ROOT, "src", "WarcraftLegacies.Source", "ShatteredLegacies", "Timelines", "Core", "HourglassData.g.cs")
 
 BUILDING = "nZh0"
-WL_RESEARCHES = ["R0XZ", "R0A7"]  # WL's own turning-point researches on the Hourglass (Scarlet Crusade, Escape to Theramore)
+WL_RESEARCHES = ["R0XZ"]  # WL's own turning-point researches on the Hourglass (Scarlet Crusade; Theramore is now a Timeline fallback)
 ICONS = "ReplaceableTextures\\CommandButtons\\"
 # command-card button per decision (x, y); default (0, 0). A faction with two turning points needs two positions.
-BUTTONS = {"Forsaken": (1, 0), "LordaeronGilneas": (1, 0),
+BUTTONS = {"Forsaken": (1, 0), "LordaeronGilneas": (1, 0), "HourOfMadness": (1, 0),
            # 0.88.0: WL's own elite choices are listed too (their buttons: Ironforge (0, 0) / (0, 1), Ahn'qiraj (0, 0) /
            # (0, 1)) -- the decision moves aside
            "Ironforge": (2, 0), "Ahnqiraj": (2, 0)}
@@ -42,8 +42,8 @@ EXTRA = ["RZq2", "RZgX", "RZgY", "RZx8", "RZy6"]  # 0.81.2: RZx8 Fell the Ashenv
 # Stormwind, Ironforge and Kul Tiras while the alliance stands). Button (3, 0): free on their Hourglasses.
 LEAVE_ALLIANCE = "RZa1"
 LEAVE_ALLIANCE_TEXT = ("Your kingdom votes to leave the Great Alliance. It breaks only when every southern kingdom still "
-                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes, but at least "
-                       "until minute 20; 10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
+                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes before minute 30; "
+                       "10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
                        "When it ends, North and South are at war. The vote cannot be taken back.")
 ELITE = [
     ("Stormwind", ("Stormwind Champions", "BTNTheCaptain"), ("Conjurers", "BTNSorceress")),
@@ -93,11 +93,14 @@ TURNING_POINTS = [
      "faction, serving whoever takes the Netherstorm CP. Everything left in Quel'thalas is lost.",
      "Silvermoon Palace lost", "BTNHeroBloodElfPrince"),
     ("Forsaken", "Quel'thalas", "RZdI", "RZcI", "Betrayal: Forsaken",
-     "Sylvanas' spirit rises as a banshee and breaks away: you play the Forsaken in Northrend, enslaved to the Scourge, "
-     "while Quel'thalas fights on in another slot under the AI.",
+     "Sylvanas' spirit rises as a banshee and breaks away: you play the Forsaken at Vengeance Landing in the Howling "
+     "Fjord, enslaved to the Scourge, while Quel'thalas fights on in another slot under the AI.",
      "Sylvanas Windrunner slain by the Scourge", "BTNBanshee"),
-    # 0.87.1: no "Gilneas" row any more (RZd2 / RZc2 free) -- Gilneas is itself a fallback (Lordaeron's), conquered
-    # instead of falling back again
+    # 0.82.0 (C11/I13): Dalaran soft fallback to Theramore when the Violet Citadel falls (reuses free RZd2 / RZc2)
+    ("Dalaran", "Dalaran", "RZd2", "RZc2", "Fallback: Theramore",
+     "Dalaran has fallen: the survivors regroup at Theramore in Kalimdor under Jaina Proudmoore. You keep your Dalaran "
+     "faction and gain control of Theramore.",
+     "The Violet Citadel is lost", "BTNJaina"),
     ("Stormwind", "Stormwind", "RZd3", "RZc3", "Fallback: Defias Brotherhood",
      "The red masks come out of the Deadmines: you play the Defias Brotherhood -- Dunco Ratsbon and Count "
      "Clessington, bandits that pillage what they strike, recruits every turn -- sworn to whoever broke Stormwind, then "
@@ -132,8 +135,11 @@ TURNING_POINTS = [
      "Queen Azshara's naga rise in Nazjatar beneath the Maelstrom: you play the Naga of Nazjatar, sworn to whoever "
      "broke the Sentinels -- then to whoever holds the Eternal Palace. Everything else of the Sentinels is lost.",
      "Auberdine and Feathermoon Stronghold lost", "BTNNagaSummoner"),
-    # 0.87.1: no "The Exodar" row any more (RZd8 / RZc8 free) -- the Draenei are themselves a fallback (the Legion's),
-    # conquered through the Exodar's bridge
+    # 0.82.0 (N10): Twilight's Hammer one-time Hour of Madness decision (reuses free RZd8 / RZc8)
+    ("HourOfMadness", "Twillight", "RZd8", "RZc8", "The Hour of Madness",
+     "Unleash a wave of madness from the Twilight Citadel: 10% of all non-hero units within range (out to Dalaran / "
+     "the Dark Portal) turn Neutral Hostile for good -- including your own. One-time.",
+     "Deathwing awake, Grim Batol held, 3 Whispering Obelisks charged", "BTNFacelessOne"),
     ("OrcishHorde", "Orcish Horde", "RZd9", "RZc9", "Fallback: Zandalari",
      "King Rastakhan swears the Zandalari trolls to your conqueror -- you play them at Zuldazar, sworn to whoever holds "
      "it.", "Orgrimmar lost", "BTNHeadHunterBerserker"),

@@ -15,7 +15,7 @@ public static class DruidsObjectInfo
     yield return new(UNIT_EMOW_MOON_WELL_DRUIDS_FARM, Unlimited, Farm);
     yield return new(UNIT_EATE_ALTAR_OF_ELDERS_DRUIDS_ALTAR, Unlimited, Altar);
     yield return new(UNIT_EAOE_ANCIENT_OF_LORE_DRUIDS_MAGIC, Unlimited, Magic);
-    yield return new(UNIT_EAOW_ANCIENT_OF_WIND_DRUIDS_SPECIALIST, Unlimited, Flyer);
+    yield return new(UNIT_EAOW_ANCIENT_OF_WIND_DRUIDS_SPECIALIST, Unlimited, FlyingBuilding); // [SL] (0.82.0, I9): was Flyer (unit category)
     yield return new(UNIT_EAOM_ANCIENT_OF_WAR_DRUIDS_BARRACKS, Unlimited, Barracks);
     yield return new(UNIT_ETRP_ANCIENT_PROTECTOR_DRUIDS_TOWER, Unlimited, Tower);
     yield return new(UNIT_E010_ANCIENT_OF_CREATION_DRUIDS_RESEARCH, Unlimited, Research);

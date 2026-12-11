@@ -304,6 +304,12 @@ def main():
             elif code.endswith("Rrk"):
                 mark(walk, gw, gh, x, y, ROCK_HALF, 0)
                 nrocks += 1
+    # 0.82.0 (C12): Thandol Span has no preplaced rocks at start; ThandolBridge.Seal spawns two gapless LTrc rows
+    # on truce. Keep those exact positions in gate_rocks so AiRouteLive.CheckRocks tracks the span both ways
+    # (open from minute 0, closed while sealed, open again after truce).
+    for ry in (0, 640):
+        for rx in range(15328, 16097, 128):
+            gate_rocks.append((rx, ry, "LTrc"))
     # rock groups
     groups = []        # lists of (x, y); one destructable type per group (the runtime check counts that type)
     group_type = []

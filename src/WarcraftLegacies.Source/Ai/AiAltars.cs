@@ -412,19 +412,21 @@ namespace WarcraftLegacies.Source.Ai
       {
         var i = (ReviveCursor[pid] + offset) % heroes.Count;
         var hero = heroes[i].Unit;
-        if (hero == null || GetUnitTypeId(hero) == 0 || GetOwningPlayer(hero) != p
-            || GetUnitState(hero, UNIT_STATE_LIFE) > 0.405f || GetUnitAbilityLevel(hero, SimpleBot.PermaDiesMarker) > 0
-            || SimpleBot.PermaDead.Contains(heroes[i].UnitType) || p.GetPlayerData().GetObjectLimit(GetUnitTypeId(hero)) <= 0
-            || AltarReserved(p, null, GetUnitTypeId(hero)))
+        var hut = hero != null ? GetUnitTypeId(hero) : 0;
+        if (hero == null || hut == 0 || GetOwningPlayer(hero) != p
+            || GetUnitState(hero, UNIT_STATE_LIFE) > 0.405f || IsUnitType(hero, UNIT_TYPE_SUMMONED)
+            || GetUnitAbilityLevel(hero, SimpleBot.PermaDiesMarker) > 0
+            || SimpleBot.PermaDead.Contains(heroes[i].UnitType) || SimpleBot.PermaDead.Contains(hut)
+            || AltarReserved(p, null, hut))
         {
           continue;
         }
-        if (OrderHero(p, altar, GetUnitTypeId(hero), hero))
+        if (OrderHero(p, altar, hut, hero))
         {
           ReviveCursor[pid] = i + 1;
           return true;
         }
-        ReserveMissingFood(p, GetUnitTypeId(hero));
+        ReserveMissingFood(p, hut);
       }
 
       // 0.81.0: dead heroes that are no legends (the fork's factions): revived from per-tick cached scan
@@ -434,8 +436,9 @@ namespace WarcraftLegacies.Source.Ai
         var u = _scanDeadNonLegends[i];
         var ut = GetUnitTypeId(u);
         if (ut != 0 && GetOwningPlayer(u) == p && GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f
+            && !IsUnitType(u, UNIT_TYPE_SUMMONED)
             && GetUnitAbilityLevel(u, SimpleBot.PermaDiesMarker) == 0 && !SimpleBot.PermaDead.Contains(ut)
-            && p.GetPlayerData().GetObjectLimit(ut) > 0 && !AltarReserved(p, null, ut))
+            && !AltarReserved(p, null, ut))
         {
           dead = u;
           break;
