@@ -43,6 +43,12 @@ because they travel with the bot's pull request.
 | `Setup/AmbianceSetup.cs` | no city sound in `ShipAmbient` (the flagship is gone; `[SL]`) | 0.81.1 |
 | `Factions/Kultiras/KultirasSpells.cs` | a note only: Open Ship (`A0LM`, no unit has it) still points at `ShipInside`, which is inside Nazjatar now (`[SL]`) | 0.81.1 |
 | `Factions/Scourge/Quests/QuestSpiderWar.cs` | War of the Spider also asks for the Azjol-Nerub CP and hands over the Spider Throne (`[SL]`) | 0.81.2 |
+| `Factions/Scourge/Quests/QuestSpiderWar.cs` | War of the Spider has no turn limit (`[SL]`) | 0.81.3 |
+| `WarcraftLegacies.Shared/FactionObjectLimits/ScourgeObjectInfo.cs` | 6 crypt fiends until the Scourge hold the Spider Throne (`[SL]`) | 0.81.3 |
+| `Ai/AiGates.cs`, `AiWaveTasks.cs`, `AiConfig.cs`, `AiPortals.cs`, `AiDebug.cs` | the Old Gods rift removed (the fork's bot code) | 0.81.3 |
+| `mapdata/WarcraftLegacies/Units/-5120_23040.json` | Queen Nezar'Azret moved to Azjol-Nerub's Spider Throne | 0.81.3 |
+| `mapdata/WarcraftLegacies/UnitData/n074.json` | Queen Nezar'Azret: 3000 hit points, Impale and Web | 0.81.3 |
+| `mapdata/WarcraftLegacies/Doodads/-23552_-1536.json`, `-23552_-2048.json`, `-23552_-17408.json`, `-24064_-17408.json`, `-24064_-17920.json` | the Silithid building below Deepholm and Ahn'Qiraj's decoration at the tunnel mouth removed | 0.81.3 |
 | `Factions/ScarletCrusade/Quests/QuestCrimsonCathedral.cs` | the cathedral's quest asks for Scarlet Harbour instead of Sholazar Basin (`[SL]`) | 0.81.2 |
 | `mapdata/WarcraftLegacies/Units/-7168_22016.json` -> `-11264_22016.json` | the Crimson Cathedral (h09L) moved onto the Scarlet island | 0.81.2 |
 | `mapdata/WarcraftLegacies/Doodads/-23552_-4608.json`, `-24064_-4096.json`, `-24064_-4608.json` | Ny'alotha's north edge: the doodads blocking the Deepholm passage's end removed, the tomb moved west | 0.81.2 |

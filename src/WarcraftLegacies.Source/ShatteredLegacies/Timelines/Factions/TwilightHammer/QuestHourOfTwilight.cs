@@ -27,12 +27,29 @@ internal sealed class QuestHourOfTwilight : QuestData
     }
   }
 
-  protected override string RewardDescription => "Deathwing emerges over Grim Batol as a hero and unlocks Nether Dragons (4).";
+  protected override string RewardDescription =>
+    "Deathwing emerges over Grim Batol as a hero at full strength and unlocks Nether Dragons (4) -- unless he has "
+    + "already risen in Deepholm: then 2000 gold for the Destroyer's war.";
 
+  // 0.81.3 (maintainer): one Deathwing only. If the Deepholm ritual woke him, the quest pays gold; otherwise he rises
+  // here and the ritual in Deepholm ends.
   protected override void OnComplete(Faction whichFaction)
   {
+    if (DeepholmEvent.Awakened)
+    {
+      if (whichFaction.Player != null)
+      {
+        SetPlayerState(whichFaction.Player, PLAYER_STATE_RESOURCE_GOLD,
+          GetPlayerState(whichFaction.Player, PLAYER_STATE_RESOURCE_GOLD) + 2000);
+      }
+
+      return;
+    }
+
+    DeepholmEvent.Cancel();
     whichFaction.ModObjectLimit(TwilightHammerObjects.NetherDragon, 4);
-    CreateUnit(whichFaction.Player, TwilightHammerObjects.Deathwing,
+    var dw = CreateUnit(whichFaction.Player, TwilightHammerObjects.Deathwing,
       17344f, -3456f, 270f);
+    DeathwingHealth.Watch(dw);
   }
 }

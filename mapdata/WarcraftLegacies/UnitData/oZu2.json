@@ -33,16 +33,6 @@
       "Value": 0
     },
     {
-      "Id": "usca",
-      "Type": 1,
-      "Value": 2.2
-    },
-    {
-      "Id": "umdl",
-      "Type": 3,
-      "Value": "Doodads\\Ashenvale\\Props\\Totem\\Totem"
-    },
-    {
       "Id": "upat",
       "Type": 3,
       "Value": "PathTextures\\4x4SimpleSolid.tga"
@@ -56,6 +46,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "The Sacred Ancestral Totem and the Claw of Ursoc, deep in Timbermaw Hold. Revives the Totem-Keeper; it cannot be destroyed."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "buildings\\orc\\TaurenTotem\\TaurenTotem"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.9
     }
   ]
 }

@@ -65,11 +65,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
 
       Timbermaw = new Instance("Timbermaw Hold", new Rectangle(-23808f, 13056f, -21760f, 14976f), circle, -22116f,
         14260f, -22116f, 14010f); // 0.81.1: east of the Exodar
-      Timbermaw.Prepare(new[] { FurbolgObjects.Shrine }, new[] { FurbolgFallback.ShrineX },
-        new[] { FurbolgFallback.ShrineY });
-      Timbermaw.PlaceEntrance(FurbolgObjects.Lodge, FurbolgFallback.LodgeX, FurbolgFallback.LodgeY,
+      // 0.81.3 (maintainer): the Totem Lodge of Ursoc stands INSIDE (the tribes' tech building); the way in is a cave
+      Timbermaw.Prepare(new[] { FurbolgObjects.Shrine, FurbolgObjects.Lodge },
+        new[] { FurbolgFallback.ShrineX, FurbolgFallback.LodgeInsideX },
+        new[] { FurbolgFallback.ShrineY, FurbolgFallback.LodgeInsideY });
+      Timbermaw.PlaceEntrance(DungeonObjects.TimbermawCave, FurbolgFallback.LodgeX, FurbolgFallback.LodgeY,
         FurbolgFallback.LodgeX, FurbolgFallback.LodgeY - 260f);
-      SetUnitOwner(Timbermaw.Entrance, Player(26), true); // Neutral Extra like before (README): visible, a building
+      SetUnitOwner(Timbermaw.Entrance, Player(26), true); // Neutral Extra like before (README): visible
 
       // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25718, 14029) (0.81.1: 384 west;
       // 0.81.2: 1152 south)
@@ -81,15 +83,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       // 0.81.2 (tools/shattered-legacies/terrain/void_layout_0812.py): the Twilight's Hammer start in the Stonecore
       // (south), Deathwing's forge on the Crimson Expanse above it, the gate in the exit chamber in the north-west. The
       // rift opens when the Twilight's Hammer holds Lorthuna's Gate and has the Ritual of the Rift (DeepholmEvent).
-      Deepholm = Make("Deepholm", new Rectangle(-28416f, -1920f, -23552f, 10368f), circle, -27616f, 9730f,
-        -27616f, 9474f);
+      // 0.81.3 (void_layout_0813.py): a snake of three lanes; the gate at the end of the third (north-west).
+      Deepholm = Make("Deepholm", new Rectangle(-28416f, -1920f, -23552f, 10368f), circle, -27636f, 9730f,
+        -27636f, 9474f);
 
       // 0.81.2 (maintainer): Azjol-Nerub at the bottom of the void, walkable from the Nerubian Tunnels (the Gilded Gate);
       // its door to Northrend: the inner gate at the arch on its east side, the world entrance by the Icecrown gate
       // beside Sapphiron's lair. Open from the start (the Spider Kingdom is contested: AzjolNerub.cs).
-      AzjolNerub = Make("Azjol-Nerub", new Rectangle(-23168f, -31744f, -16640f, -24704f), circle, -17780f, -29847f,
-        -18036f, -29847f);
-      AzjolNerub.PlaceEntrance(circle, -2728f, 18824f, -2760f, 18470f);
+      // 0.81.3 (void_layout_0813.py): the arch on the east side opens into a corridor to a gate hall in the north-east
+      // with two doors: Sapphiron's gate (this instance's gate) and the Icecrown wall between two spider statues
+      // (AzjolNerubSeat, a second waygate pair). Both are rune doors in front of the door doodads.
+      var door = DungeonObjects.RuneDoor;
+      AzjolNerub = Make("Azjol-Nerub", new Rectangle(-23168f, -31744f, -15232f, -24704f), door, -15620f, -25200f,
+        -15620f, -25456f);
+      AzjolNerub.PlaceEntrance(door, -2728f, 18824f, -2760f, 18470f);
       Open(AzjolNerub);
       AzjolNerubSeat.Setup();
     }

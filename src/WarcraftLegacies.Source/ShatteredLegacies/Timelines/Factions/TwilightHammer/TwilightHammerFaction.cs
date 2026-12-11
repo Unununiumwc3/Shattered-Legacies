@@ -31,9 +31,10 @@ public sealed class TwilightHammerFaction : Faction
       Turns = 10
     };
     IntroText = () => Loc.Format(
-      "You are playing as {faction}.\n\nCho'gall's cult begins in Deepholm, in the Stonecore, with Deathwing sleeping "
-      + "above it. Fight your way north to Lorthuna's Gate and perform the Ritual of the Rift to open the way to the "
-      + "Twilight Highlands. Retake the Southern Highlands to reclaim the Twilight Citadel, capture the Grim Batol "
+      "You are playing as {faction}.\n\nCho'gall's cult begins in Deepholm, in the Stonecore. Every army leaving the "
+      + "camp passes the ritual circle before Deathwing's forge and feeds him its strongest unit; he wakes after 30 "
+      + "minutes, as strong as the sacrifice made him. Fight your way along the winding lanes to Lorthuna's Gate and "
+      + "perform the Ritual of the Rift to open the way to the Twilight Highlands. Retake the Southern Highlands to reclaim the Twilight Citadel, capture the Grim Batol "
       + "control point to claim its fortress and workshops, win the Dragonmaw of the port for the old pact, gather the "
       + "ascendants -- and wake Deathwing.",
       ("{faction}", $"{PrefixCol}{Loc.Get("the Twilight's Hammer")}|r"));
@@ -58,6 +59,7 @@ public sealed class TwilightHammerFaction : Faction
       "BTNChogall", TwilightHammerObjects.Whispers, "High Priestess Azil joins the Altar of Visions",
       new ObjectiveResearch(TwilightHammerObjects.SpiritualInfusion, TwilightHammerObjects.WarMill)));
 
+    AddQuest(new QuestRitualOfTheRift()); // 0.81.3: the way out of Deepholm
     AddQuest(new QuestReturnToHighlands()); // 0.81.2: the citadel waits in the Highlands
     var fortress = AddQuest(new QuestCursedFortress());
     var blade = AddQuest(new QuestWindseeker());

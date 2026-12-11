@@ -167,7 +167,7 @@ public static class AiConfig
   public const int CapitalPalaceId = 1747988528;
   public const int LordaeronCityCpId = 1848652103;
 
-  // 0.37: Old Gods rift (AiGates.OpenOldGodsRift, portal phase "oldgods", graph gate "oldgods")
+  // 0.37-0.81.2: Old Gods rift (removed in 0.81.3; the constants stay for the tools)
   public static readonly List<string> OldGodsFactions = new() { "Ahn'qiraj", "Black Empire" };
   public const int NordrassilCpId = 1848652112;             // n01P -- an Old Gods faction taking it opens the rift
   public const float RiftMawX = -27768f;                    // 0.39.5: landing ring fully clear (Highlands -> Maw failed)                    // Maw of Gor'ma end (Black Empire realm, west edge)
@@ -659,11 +659,7 @@ public static class AiGraph
     // Event-gated bot transport ship between Azshara Coast and Northrend (opened by KalimdorCrossing; replaces the removed harbor waygate portal).
     new PortalLink(-4476f, 4880f, -8600f, 15400f, "hbot", "Ship to Northrend", "Ship to Azshara Coast", "ship", -1),
     // 0.49: the Argus <-> Northrend (prelegion) and Argus <-> Felwood (legion) bot waygates are removed for good.
-    // 0.37: the Old Gods rift (phase "oldgods", AiGates.OpenOldGodsRift): Maw of Gor'ma (beside the decorative
-    // portal doodads ~400 from the CP) <-> the unused preplaced portal n07E in the Twilight Highlands, which is
-    // replaced by the real one. Both ends walkable (tools/shattered-legacies/ai/map_query.py).
-    new PortalLink(AiConfig.RiftMawX, AiConfig.RiftMawY, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY, "n07E",
-      "Rift to the Twilight Highlands", "Rift to the Maw of Gor'ma", "oldgods"),
+    // 0.37-0.81.2: the Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) -- removed in 0.81.3 (maintainer).
   };
 
   // v34: Kul Tiras (Combined), Broken Isles, Zandalar, Nazjatar, The Abyss, Maelstrom (Kalimdor) are wired via

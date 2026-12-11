@@ -1,0 +1,37 @@
+{
+  "OldId": "AEer",
+  "NewId": "AZys",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Entangling Roots"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Nafien)"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Roots the target and up to 4 random enemies near it, dealing damage over time."
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Roots the target and up to 4 random enemies near it, dealing damage over time."
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Roots the target and up to 4 random enemies near it, dealing damage over time."
+    }
+  ]
+}

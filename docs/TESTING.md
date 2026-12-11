@@ -76,7 +76,6 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-budget on\|off` | control | Load budget: report only (default) or let deferrable tasks slide after a busy slot (test) |
 | `-botbreak` `-prod` `-atk` | ⚠ | Toggle all bot logic (0.91.0: every bot task; the fork's tasks and diagnostics run on) / production / attacking |
 | `-gold0` … `-gold200` | ⚠ | Gold every bot gets per production turn (default 25 ≈ 100 gold/min; Scourge/Legion 150 %) |
-| `-ogrift` | ⚠ | Force the Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) open |
 | `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
 | `-testkit [kits\|items\|foes\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
@@ -179,6 +178,30 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
+
+## 0.81.3 checks
+
+- **Deepholm**: walk base -> ritual circle -> lane 1 -> lane 2 -> lane 3 -> Lorthuna's Gate -> exit; every hill only from
+  the lane nearer the base, no ramp elsewhere (north-west of the forge either). The Silithid building is gone.
+- **Deathwing**: units of the cult in the circle are sacrificed every 12 s (red beam, blood, the bar fills, he glows
+  redder); he does not wake before turn 30; he wakes with the bar's share of his life; heals and regeneration do
+  nothing to him, no inventory, spells of allies fail. Not green any more.
+- **Ritual of the Rift** (quest): Lorthuna's Gate held + a hero 30 s in the rune circle -> the gate opens both ways.
+  The Hour of Twilight after the ritual pays 2,000 gold, before it spawns him at Grim Batol.
+- **Azjol-Nerub**: walk through the east arch to the gate hall; both rune doors work both ways (Sapphiron's gate,
+  Icecrown Glacier's wall). The Spider Throne is twice as big; Nezar'Azret fights by it (spiderlings below half, the Orb
+  of Venom). Scourge: 6 crypt fiends, no limit with the throne; War of the Spider does not expire. Ahn'Qiraj with the
+  throne: 3 spider lords.
+- **Nerubian Tunnels**: the dig starts only after Nordrassil (War of the Shifting Sands); 4 units at the wall for 90 s
+  open the rocks; the waystones speed Ahn'Qiraj's units in their stretch, nobody else. Reunited Azj'Aqir: +10% attack
+  speed and +1 armour on all their units (also new ones).
+- **Furbolgs**: enter through the cave by Nordrassil; the lodge inside trains 3 wisps that gather from the den's trees;
+  the researches give their abilities; Furbolgs have Maul; the turn's furbolgs appear inside. The Claw's bonus changes
+  with its holder. Seeds of Vordrassil (sapling in the den) -> The Bear Gods Awaken (Ursoc and Ursol). Nafien's totem is
+  visible; his roots catch up to 4 more enemies.
+- **Exodar**: no water outside, the deck round the airlock; arriving and leaving still work.
+- **Orgrimmar portal**: Orcish Horde holds Dragonmaw Port -> the research at the Hourglass -> the portals at the port
+  and before Orgrimmar work both ways. The Old Gods rift does not open any more.
 
 ## 0.81.2 checks
 

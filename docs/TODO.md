@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.81.2.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.81.3.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -150,10 +150,16 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   - The free area at the bottom (x about -11800 .. 9000, y -32000 .. -26000) is for later.
   - The minimap image (Git LFS) still shows the old layout; the Kul Tiras flagship's regions are unused.
   - The Mannoroth stones by the waterfall stay until Mannoroth is freed and looked at again (maintainer).
-  - The door "a wall between two spider statues" west of Shadowvault (a second Azjol-Nerub exit) was not found --
-    coordinates wanted.
   - `void_dungeons.py` is the source of the dungeon CPs again (0.81.2: the Deepholm Core in it; it keeps the fields
     other scripts or hands add to its object files).
+
+- [you] **0.81.3 in game** (`docs/TESTING.md` "0.81.3 checks"), especially:
+  - the look: the Timbermaw cave model by Nordrassil (`war3mapImported\Prop_Cave 2.mdl`, facing south), the rune doors
+    in Azjol-Nerub's gate hall, the Exodar's landing deck, the Deathwing ritual (beams, fire, bar);
+  - balance: the sacrifice goal (20,000 = 100%), the dig (4 units, 90 s), the waystones' speed, the Claw's bonuses, the
+    furbolg crafts' prices (lumber from 3 wisps);
+  - bots: the Furbolg bot neither trains wisps nor researches the lodge's crafts (no production data); Ahn'Qiraj's bot
+    digs by itself after Nordrassil.
 
 ## Bugs, to investigate
 

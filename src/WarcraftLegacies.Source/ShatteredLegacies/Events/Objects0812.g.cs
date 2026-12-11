@@ -4,8 +4,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
   internal static class Objects0812
   {
-    internal const int RitualOfTheRift = 1381660726; // RZx6 (upgrade)
-    internal const int RitualOfTheRiftCondition = 1381660727; // RZx7 (upgrade)
     internal const int FellTheAshenvaleLine = 1381660728; // RZx8 (upgrade)
     internal const int FellTheAshenvaleLineCondition = 1381660729; // RZx9 (upgrade)
     internal const int SpiderThrone = 1851422768; // nZx0 (unit)

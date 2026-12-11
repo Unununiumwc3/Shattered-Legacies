@@ -3,12 +3,10 @@
 Usage (repo root):  python3 tools/shattered-legacies/content/content_0812.py
 Writes
   mapdata/WarcraftLegacies/{UnitData,UpgradeData}/<id>.json   the objects below
-  mapdata/WarcraftLegacies/UnitData/oZw0..oZw2.json             the Twilight's Hammer's halls research the Ritual
   src/WarcraftLegacies.Source/ShatteredLegacies/Events/Objects0812.g.cs   the ids as constants
 
 Ids: ?Zx? -- kept in content_0812_ids.json (a new name gets the next free id, never one an object file already has).
-- Ritual of the Rift (the Twilight's Hammer, at their Great Hall / Stronghold / Fortress): opens the rift out of Deepholm;
-  its condition "Lorthuna's Gate held" is granted by code (Timelines/Factions/TwilightHammer/DeepholmEvent.cs)
+- (0.81.2's Ritual of the Rift research: a quest since 0.81.3)
 - Fell the Ashenvale Line (the Orcish Horde, at the Hourglass of Fate): cuts a gap into the forest line; its condition
   "Mannoroth is slain" is granted by code (ShatteredLegacies/Terrain/ForestLine.cs)
 - the Spider Throne of Azjol-Nerub (the nerubians' seat, a building that trains nerubians for its owner; the Scourge
@@ -59,19 +57,7 @@ def main():
     ids = Ids()
     I = lambda name, first, kind: ids.get(name, first, kind)
 
-    # ------------------------------------------------------------ the Ritual of the Rift (Twilight's Hammer)
-    rift = I("RitualOfTheRift", "R", "upgrade")
-    rift_cond = I("RitualOfTheRiftCondition", "R", "upgrade")
-    write("upgrade", rift, "Roch", [
-        n("gglb", 150), n("glmb", 100), n("gtib", 60), n("gbpx", 3), n("gbpy", 1), s("greq", rift_cond, 1),
-        s("gar1", BTN + "BTNDarkRitual.blp", 1), s("gnsf", "(Twilight's Hammer)", 1),
-        s("gnam", "Ritual of the Rift", 1), s("gtp1", "Ritual of the Rift", 1),
-        s("gub1", "The cult's shamans tear the veil between Deepholm and the Twilight Highlands: the rift south of "
-                  "the Twilight Citadel opens, for friend and foe alike -- and the ritual that reforges Deathwing "
-                  "can begin.|n|n|cffffcc00Requires Lorthuna's Gate (the control point by Deepholm's exit).|r", 1)])
-    write("upgrade", rift_cond, "Roch", [s("gnsf", "(condition)", 1), s("gnam", "Lorthuna's Gate held", 1)])
-    for hall in HALLS:
-        add_research(hall, rift)
+    # (0.81.3: the Ritual of the Rift is a quest -- its research RZx6 / RZx7 is gone, content_0813.py)
 
     # ------------------------------------------------------------ Fell the Ashenvale Line (Orcish Horde)
     fell = I("FellTheAshenvaleLine", "R", "upgrade")

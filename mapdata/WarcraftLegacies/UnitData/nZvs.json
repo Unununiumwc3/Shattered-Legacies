@@ -1,0 +1,24 @@
+{
+  "OldId": "nwgt",
+  "NewId": "nZvs",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Prop_Cave 2.mdl"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Timbermaw Hold"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.3
+    }
+  ]
+}

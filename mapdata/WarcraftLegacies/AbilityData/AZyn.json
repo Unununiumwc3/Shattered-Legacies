@@ -1,0 +1,25 @@
+{
+  "OldId": "AIlf",
+  "NewId": "AZyn",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Ilif",
+      "Value": 150
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "FurbolgAncestralVigor"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    }
+  ]
+}

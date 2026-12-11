@@ -6,11 +6,6 @@
   ],
   "Modifications": [
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": ""
-    },
-    {
       "Id": "ucol",
       "Type": 2,
       "Value": 39
@@ -30,10 +25,6 @@
     {
       "Id": "ua1b",
       "Value": 35
-    },
-    {
-      "Id": "uhpm",
-      "Value": 1500
     },
     {
       "Id": "umvs",
@@ -68,12 +59,21 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Queen Nezar\u0027Azret"
+      "Value": "Queen Nezar'Azret"
     },
     {
       "Id": "utub",
       "Type": 3,
       "Value": "Heavy melee unit with Unholy Aura. Casts Raise Dead and Carrion Swarm. "
+    },
+    {
+      "Id": "uhpm",
+      "Value": 3000
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0J3,ACca,Assp,ACmp,ACwb,Aspa"
     }
   ]
 }

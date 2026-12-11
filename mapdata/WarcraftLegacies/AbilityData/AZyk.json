@@ -1,0 +1,57 @@
+{
+  "OldId": "ACbh",
+  "NewId": "AZyk",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Hbh1",
+      "Type": 2,
+      "Value": 15.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Hbh2",
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Maul"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Maul"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Gives a 15% chance to stun the target for 1 second and deal 10 bonus damage."
+    }
+  ]
+}

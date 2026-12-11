@@ -1,0 +1,25 @@
+{
+  "OldId": "AIms",
+  "NewId": "AZyg",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Imvb",
+      "Value": 300
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Aqir Roads"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Nerubian Tunnels)"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 {
   // Place the camp once faction assignment has finished. The fortress and
   // its workshops are awarded by The Cursed Fortress when the team captures its CP.
+  // 0.81.3 (maintainer): the camp moved to the south-west of the snake; the rift is the quest "Ritual of the Rift".
   // 0.81.2 (maintainer): the cult starts IN DEEPHOLM -- its camp in the Stonecore, the Deepholm Core its start CP. It
   // has to walk out (the rift opens with Lorthuna's Gate and the Ritual of the Rift: DeepholmEvent) -- that slows it
   // down, Ironforge is not rushed any more. The Twilight Citadel stays in the Southern Highlands, Neutral Passive and
@@ -22,20 +23,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
     private const float GateY = -2176f;
     private static readonly int Watchtower = FourCC("B01W"); // the 24p's big watchtowers (scale 1.94 there)
 
-    // the camp in the Stonecore (tools/shattered-legacies/terrain/void_layout_0812.py: open, buildable ground)
-    internal const float BaseX = -27008f;
-    internal const float BaseY = -448f;
+    // the camp in the Stonecore, at the south-west end of the snake (tools/shattered-legacies/terrain/
+    // void_layout_0813.py: open, buildable ground); the way out passes the ritual circle before Deathwing's forge
+    internal const float BaseX = -27300f;
+    internal const float BaseY = -600f;
     private static readonly (int Type, float X, float Y)[] Camp =
     {
       (TwilightHammerObjects.GreatHall, BaseX, BaseY),
-      (TwilightHammerObjects.AltarOfVisions, -27712f, 256f),
-      (TwilightHammerObjects.Burrow, -26304f, -1152f),
-      (TwilightHammerObjects.Burrow, -26304f, -768f),
-      (TwilightHammerObjects.Burrow, -26688f, -1344f),
-      (TwilightHammerObjects.Burrow, -27200f, -1280f),
-      (TwilightHammerObjects.Lookout, -27008f, 448f),
-      (TwilightHammerObjects.Lookout, -27968f, -448f),
-      (TwilightHammerObjects.Lookout, -26048f, -384f),
+      (TwilightHammerObjects.AltarOfVisions, -27850f, 164f),
+      (TwilightHammerObjects.Burrow, -26450f, -1250f),
+      (TwilightHammerObjects.Burrow, -26450f, -850f),
+      (TwilightHammerObjects.Burrow, -26850f, -1350f),
+      (TwilightHammerObjects.Burrow, -27250f, -1254f),
+      (TwilightHammerObjects.Lookout, -26250f, 418f),
+      (TwilightHammerObjects.Lookout, -27968f, -532f),
+      (TwilightHammerObjects.Lookout, -26150f, -250f),
     };
 
     private static unit _citadel;
@@ -68,7 +70,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
       for (var i = 0; i < 5; i++)
       {
-        Place(p, TwilightHammerObjects.Cultist, -26624f + 64f * (i % 2), -448f - 64f * (i / 2));
+        Place(p, TwilightHammerObjects.Cultist, -26750f + 64f * (i % 2), -500f - 64f * (i / 2));
       }
 
       // the citadel waits in the Highlands for "Return to the Highlands"

@@ -11,11 +11,6 @@
       "Value": "Ancestral Totem"
     },
     {
-      "Id": "umdl",
-      "Type": 3,
-      "Value": "Doodads\\Ashenvale\\Props\\Totem\\Totem"
-    },
-    {
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp"
@@ -25,14 +20,19 @@
       "Value": 150
     },
     {
-      "Id": "usca",
-      "Type": 1,
-      "Value": 0.8
-    },
-    {
       "Id": "uabi",
       "Type": 3,
       "Value": "AZu3,AZu4,AZu5"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "Doodads\\Barrens\\Props\\TaurenTotem\\TaurenTotem0"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.7
     }
   ]
 }

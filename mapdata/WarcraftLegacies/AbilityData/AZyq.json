@@ -1,0 +1,25 @@
+{
+  "OldId": "AItg",
+  "NewId": "AZyq",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Iatt",
+      "Value": 8
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "ClawDeadwoodCorruption"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    }
+  ]
+}

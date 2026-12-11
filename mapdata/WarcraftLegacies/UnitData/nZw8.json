@@ -50,6 +50,18 @@
       "Id": "uabi",
       "Type": 3,
       "Value": "Avul,ACmi"
+    },
+    {
+      "Id": "uclr",
+      "Value": 255
+    },
+    {
+      "Id": "uclg",
+      "Value": 255
+    },
+    {
+      "Id": "uclb",
+      "Value": 255
     }
   ]
 }

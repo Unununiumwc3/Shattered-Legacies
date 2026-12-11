@@ -5,7 +5,6 @@ using MacroTools.Quests;
 using WarcraftLegacies.Source.Extensions;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Objectives.FactionBased;
-using WarcraftLegacies.Source.Objectives.TurnBased;
 using WarcraftLegacies.Source.Objectives.UnitBased;
 using WCSharp.Shared.Data;
 
@@ -26,7 +25,7 @@ public sealed class QuestSpiderWar : QuestData
     // [SL] 0.81.2 (maintainer): the Spider Kingdom's seat (Azjol-Nerub at the bottom of the void, ShatteredLegacies)
     AddObjective(new ObjectiveControlPoint(ShatteredLegacies.Dungeons.DungeonObjects.AzjolNerub));
     AddObjective(new ObjectiveUpgrade(UNIT_UNP2_BLACK_CITADEL_SCOURGE_T3, UNIT_UNP1_HALLS_OF_THE_DEAD_SCOURGE_T2));
-    AddObjective(new ObjectiveExpire(11, Title));
+    // [SL] 0.81.3 (maintainer): no turn limit -- the Spider Throne is worth fighting for later too
     AddObjective(new ObjectiveSelfExists());
 
     _rescueUnits = rescueRect.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures);

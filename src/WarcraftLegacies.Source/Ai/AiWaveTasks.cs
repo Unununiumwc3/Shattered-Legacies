@@ -23,7 +23,7 @@ namespace WarcraftLegacies.Source.Ai
       AiScheduler.AddWave(k++, "wave cycle start", BeginWaveCycle);
       k += 3; // 0.91.0: gate removal / old bot gate sweep (now AiBotGates) / Tempest Reach edge (old graph) -- phases kept
       AiScheduler.AddWave(k++, "named gates", AiGates.OpenNamedGates);                // 0.36: "greymane", "tomb"
-      AiScheduler.AddWave(k++, "old gods rift", AiGates.OpenOldGodsRift);             // 0.37
+      // 0.81.3: the old gods rift (0.37) is removed
       AiScheduler.AddWave(k++, "sulfuron barracks", AiMissions.RunSulfuronBarracks);  // 0.37
       AiScheduler.AddWave(k++, "yogg release", AiMissions.RunYogg);                   // 0.38.1
       AiScheduler.AddWave(k++, "feathermoon", AiMissions.RunFeathermoon);             // 0.39

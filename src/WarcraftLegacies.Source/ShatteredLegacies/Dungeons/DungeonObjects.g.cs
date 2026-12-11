@@ -6,7 +6,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
   // the control points of the void-area dungeons (docs/FEATURES.md, void dungeons): preplaced, Neutral Hostile
   internal static class DungeonObjects
   {
-    internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -13571, -30167
+    internal const int Undercity = 1851422256; // nZv0 "Undercity", 20 gold, -12035, -30167
     internal const int EternalPalace = 1851422257; // nZv1 "Eternal Palace", 25 gold, 10432, -31040
     internal const int HeartOfAzeroth = 1851422258; // nZv2 "Heart of Azeroth", 30 gold, 13632, -28928
     internal const int LightlessCavern = 1851422259; // nZv3 "Lightless Cavern", 15 gold, 16448, -29376
@@ -18,10 +18,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int GoblinFoundry = 1851422265; // nZv9 "Goblin Foundry", 10 gold, -28080, 19744
     internal const int IroncladCove = 1851422305; // nZva "Ironclad Cove", 15 gold, -25360, 17824
     internal const int TimbermawHold = 1851422309; // nZve "Timbermaw Hold", 10 gold, -22316, 13560
-    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -27132, 1497
-    internal const int TherazanesThrone = 1851422312; // nZvh "Therazane's Throne", 15 gold, -25816, 4580
-    internal const int MastersGate = 1851422313; // nZvi "Masters' Gate", 15 gold, -27466, 6530
-    internal const int LorthunasGate = 1851422314; // nZvj "Lorthuna's Gate", 15 gold, -26216, 9380
+    internal const int DeepholmCore = 1851422311; // nZvg "Deepholm Core", 20 gold, -27116, 180
+    internal const int TherazanesThrone = 1851422312; // nZvh "Therazane's Throne", 15 gold, -25266, 4480
+    internal const int MastersGate = 1851422313; // nZvi "Masters' Gate", 15 gold, -26926, 5980
+    internal const int LorthunasGate = 1851422314; // nZvj "Lorthuna's Gate", 15 gold, -27636, 8330
     internal const int KithixsDelve = 1851422315; // nZvk "Kith'ix's Delve", 10 gold, -26620, -17916
     internal const int RuinsOfAzjAqir = 1851422316; // nZvl "Ruins of Azj'Aqir", 15 gold, -27050, -25500
     internal const int GildedGate = 1851422317; // nZvm "The Gilded Gate", 10 gold, -25150, -31250
@@ -38,5 +38,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int DeadminesEntrance = 1851422307; // nZvc "The Deadmines"
     internal const int UndercityGate = 1851422308; // nZvd "Gate of the Undercity"
     internal const int ExodarShip = 1851422310; // nZvf "The Exodar"
+    internal const int RuneDoor = 1851422322; // nZvr "Door"
+    internal const int TimbermawCave = 1851422323; // nZvs "Timbermaw Hold"
   }
 }

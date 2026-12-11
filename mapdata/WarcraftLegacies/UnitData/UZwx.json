@@ -6,11 +6,6 @@
   ],
   "Modifications": [
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "AInv,ACrk"
-    },
-    {
       "Id": "uacq",
       "Type": 2,
       "Value": 850
@@ -81,16 +76,6 @@
     {
       "Id": "ua1r",
       "Value": 500
-    },
-    {
-      "Id": "uhpr",
-      "Type": 2,
-      "Value": 1
-    },
-    {
-      "Id": "uhrt",
-      "Type": 3,
-      "Value": "always"
     },
     {
       "Id": "ua1s",
@@ -347,6 +332,21 @@
       "Id": "ua2m",
       "Value": "Abilities\\Weapons\\RedDragonBreath\\RedDragonMissile.mdl",
       "Type": 3
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACrk,ACmi"
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "uhrt",
+      "Type": 3,
+      "Value": "none"
     }
   ]
 }

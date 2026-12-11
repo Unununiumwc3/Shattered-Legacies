@@ -1,0 +1,25 @@
+{
+  "OldId": "Arel",
+  "NewId": "AZyp",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Ihpr",
+      "Value": 3
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "ClawUrsocsBlessingRegen"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    }
+  ]
+}

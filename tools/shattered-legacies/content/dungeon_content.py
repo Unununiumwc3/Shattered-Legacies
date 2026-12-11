@@ -41,9 +41,9 @@ CAMPS = [
     ("Goblin Foundry", -28080, 19744, [("ngir", 2), ("nkol", 1), ("nkob", 3)]),       # 0.81.2: Deadmines moved
     ("Ironclad Cove", -25360, 17824, [("ngir", 1), ("nkot", 2), ("nkog", 2), ("nkol", 1), ("nkob", 2)]),
     # 0.81.2 (maintainer): Deepholm (the Deepholm Core is the Twilight's Hammer's start CP: unguarded)
-    ("Therazane's Throne", -25816, 4580, [("n02G", 1), ("n02H", 2), ("ngst", 1)]),
-    ("Masters' Gate", -27466, 6530, [("nggr", 1), ("ngst", 2), ("ngrk", 1)]),
-    ("Lorthuna's Gate", -26216, 9380, [("nele", 2), ("n02H", 2), ("nggr", 1)]),
+    ("Therazane's Throne", -25266, 4480, [("n02G", 1), ("n02H", 2), ("ngst", 1)]),       # 0.81.3: the snake
+    ("Masters' Gate", -26926, 5980, [("nggr", 1), ("ngst", 2), ("ngrk", 1)]),
+    ("Lorthuna's Gate", -27636, 8330, [("nele", 2), ("n02H", 2), ("nggr", 1), ("n02G", 1)]),
     # 0.81.2: the Nerubian Tunnels
     ("Kith'ix's Delve", -26620, -17916, [("nnwa", 2), ("nnwl", 1), ("nspr", 2)]),
     ("Ruins of Azj'Aqir", -27050, -25500, [("nnwa", 2), ("nnwr", 1), ("nnws", 1), ("nspb", 2)]),
@@ -57,11 +57,20 @@ CAMPS = [
 ]
 # 0.81.2 (maintainer): creeps in the open spaces and dead ends too (no CP): spot, camp, ring
 FREE = [
-    ("Deepholm: the Temple of Earth", -27166, 4230, [("ngrk", 2), ("n02H", 1)]),
-    ("Deepholm: Needlerock Chasm", -26066, 6730, [("ngst", 2)]),
-    ("Deepholm: the Crumbling Depths", -25116, 1500, [("n02H", 2), ("ngrk", 1)]),
+    # 0.81.3 (maintainer: "more creeps down there"): along the snake's three lanes, its corners and on the hills
+    ("Deepholm: the Temple of Earth", -26116, 5480, [("ngrk", 2), ("n02H", 1), ("ngst", 1)]),
+    ("Deepholm: Needlerock Chasm", -24366, 4980, [("ngst", 2), ("n02H", 1)]),
+    ("Deepholm: the Crumbling Depths", -27696, 4380, [("n02H", 2), ("ngrk", 1)]),
+    ("Deepholm: lane 1, south", -24416, 2280, [("ngrk", 2)]),
+    ("Deepholm: lane 1, north", -24416, 7880, [("ngst", 1), ("n02H", 2)]),
+    ("Deepholm: the top corner", -25316, 9430, [("nele", 1), ("ngrk", 2)]),
+    ("Deepholm: lane 2, south", -26116, 2680, [("n02H", 2)]),
+    ("Deepholm: lane 2, north", -26116, 7880, [("ngst", 2)]),
+    ("Deepholm: the bottom corner", -26916, 1530, [("nele", 1), ("n02H", 1)]),
+    ("Deepholm: the Crimson Expanse", -26926, 2780, [("nggr", 1), ("ngrk", 1)]),
+    ("Deepholm: Deathwing's Rise", -25266, 7980, [("n02G", 1), ("ngst", 1)]),
     ("Tunnels: the north turn", -27380, -13950, [("nspr", 2), ("nspd", 3)]),
-    ("Tunnels: the dead end", -26700, -21100, [("nanc", 1), ("nspb", 2)]),
+    ("Tunnels: the dead end", -26700, -21100, [("nano", 1), ("nanc", 1), ("nspb", 2)]),  # 0.81.3: its boss
     ("Tunnels: the west hall", -28050, -18600, [("nnwa", 2)]),
     ("Tunnels: the deep hall", -26200, -27800, [("nspb", 2), ("nnwl", 1)]),
     ("Azjol-Nerub: the north-west hall", -22300, -25400, [("nnwa", 2), ("nspb", 1)]),

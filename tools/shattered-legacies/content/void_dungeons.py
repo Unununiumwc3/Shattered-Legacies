@@ -40,11 +40,15 @@ GATES = [
      0.9),
     # 0.87: the Exodar itself -- the ship is the waygate into its own interior (Factions/Draenei/ExodarShip.cs)
     ("nZvf", "ExodarShip", "The Exodar", "埃索达", "war3mapImported\\Unit_Exodar.mdl", 0.32),
+    # 0.81.3: a door's gate -- glowing runes on the ground in front of a door doodad (Azjol-Nerub's two doors)
+    ("nZvr", "RuneDoor", "Door", "门", "Doodads\\Cinematic\\GlowingRunes\\GlowingRunes6.mdl", 1.2),
+    # 0.81.3: Timbermaw Hold's way in -- a cave in Kalimdor (the Totem Lodge went inside)
+    ("nZvs", "TimbermawCave", "Timbermaw Hold", "木喉要塞", "war3mapImported\\Prop_Cave 2.mdl", 1.3),
 ]
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)
 CPS = [
-    ("nZv0", "Undercity", "Undercity", "幽暗城", 20, -13571, -30167),            # maintainer's spot (0.81.2: 2432 east)
+    ("nZv0", "Undercity", "Undercity", "幽暗城", 20, -12035, -30167),  # maintainer's spot (0.81.2: 2432 east, 0.81.3: 1536)
     ("nZv1", "EternalPalace", "Eternal Palace", "永恒王宫", 25, 10432, -31040),  # 24p n05Q "Nazjatar"
     ("nZv2", "HeartOfAzeroth", "Heart of Azeroth", "艾泽拉斯之心", 30, 13632, -28928),  # 24p n0A0
     ("nZv3", "LightlessCavern", "Lightless Cavern", "无光洞穴", 15, 16448, -29376),  # 24p n05W
@@ -62,10 +66,11 @@ CPS = [
     # 0.87 (maintainer): the Furbolgs' den behind the Totem Lodge (a Felwood glade copied into the void)
     ("nZve", "TimbermawHold", "Timbermaw Hold", "木喉要塞", 10, -22316, 13560),
     # 0.81.0 Deepholm (by hand until 0.81.2); 0.81.2 (maintainer): the Twilight's Hammer's start CP, Deepholm rebuilt
-    ("nZvg", "DeepholmCore", "Deepholm Core", "深岩之洲核心", 20, -27132, 1497),
-    ("nZvh", "TherazanesThrone", "Therazane's Throne", "塞拉赞恩王座", 15, -25816, 4580),
-    ("nZvi", "MastersGate", "Masters' Gate", "大师之门", 15, -27466, 6530),
-    ("nZvj", "LorthunasGate", "Lorthuna's Gate", "洛苏纳之门", 15, -26216, 9380),  # the rift opens from it
+    # 0.81.3 (maintainer): Deepholm a snake (terrain/void_layout_0813.py) -- the Core in the base, the hills on the ridges
+    ("nZvg", "DeepholmCore", "Deepholm Core", "深岩之洲核心", 20, -27116, 180),
+    ("nZvh", "TherazanesThrone", "Therazane's Throne", "塞拉赞恩王座", 15, -25266, 4480),
+    ("nZvi", "MastersGate", "Masters' Gate", "大师之门", 15, -26926, 5980),
+    ("nZvj", "LorthunasGate", "Lorthuna's Gate", "洛苏纳之门", 15, -27636, 8330),  # the Ritual of the Rift needs it
     # 0.81.2: the Nerubian Tunnels (Ahn'Qiraj -> Azjol-Nerub)
     ("nZvk", "KithixsDelve", "Kith'ix's Delve", "基希克斯洞穴", 10, -26620, -17916),
     ("nZvl", "RuinsOfAzjAqir", "Ruins of Azj'Aqir", "阿兹阿基尔废墟", 15, -27050, -25500),

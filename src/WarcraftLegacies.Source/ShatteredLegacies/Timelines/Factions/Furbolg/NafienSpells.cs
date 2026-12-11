@@ -32,6 +32,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       SpellRegistry.Register(new AncestralTotemSpell(AncestralTotemId));
       SpellRegistry.Register(new BearsChargeSpell(BearsChargeId));
       SpellRegistry.Register(new AvatarOfUrsocSpell(AvatarOfUrsocId));
+      SpellRegistry.Register(new SpreadingRootsSpell(Events.Objects0813.NafienRoots)); // 0.81.3
     }
   }
 
@@ -78,6 +79,58 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       UnitApplyTimedLife(ward, FourCC("BTLF"), 45f);
       DestroyEffect(AddSpecialEffect(@"Abilities\Spells\Orc\FeralSpirit\feralspiritdone.mdl", targetPoint.X, targetPoint.Y));
       _activeTotem[caster] = ward;
+    }
+  }
+
+  /// <summary>
+  /// 0.81.3 (maintainer): Nafien's Entangling Roots also roots up to 4 random enemies within 450 of the target (a dummy
+  /// casts the same spell, without cost, at the same level).
+  /// </summary>
+  internal sealed class SpreadingRootsSpell : Spell
+  {
+    private const float Radius = 450f;
+    private const int Extra = 4;
+
+    public SpreadingRootsSpell(int id) : base(id)
+    {
+    }
+
+    public override void OnCast(unit caster, unit target, Point targetPoint)
+    {
+      if (target == null)
+      {
+        return;
+      }
+
+      var level = GetAbilityLevel(caster);
+      var owner = GetOwningPlayer(caster);
+      var pool = new List<unit>();
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, GetUnitX(target), GetUnitY(target), Radius, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (u == target || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || IsUnitType(u, UNIT_TYPE_STRUCTURE)
+            || IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE) || IsUnitType(u, UNIT_TYPE_FLYING) || !IsUnitEnemy(u, owner)
+            || !IsUnitVisible(u, owner))
+        {
+          continue;
+        }
+
+        pool.Add(u);
+      }
+
+      DestroyGroup(g);
+      var dummy = DummyCasterManager.GetGlobalDummyCaster();
+      for (var n = 0; n < Extra && pool.Count > 0; n++)
+      {
+        var k = GetRandomInt(0, pool.Count - 1);
+        var victim = pool[k];
+        pool.RemoveAt(k);
+        dummy.CastUnit(caster, Events.Objects0813.NafienRootsDummy, ORDER_ENTANGLING_ROOTS, level, victim,
+          DummyCastOriginType.Target);
+      }
     }
   }
 

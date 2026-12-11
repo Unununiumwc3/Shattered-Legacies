@@ -3,6 +3,7 @@ using MacroTools.Extensions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.Shared;
@@ -22,10 +23,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
   // 0.87.0 (maintainer): TIMBERMAW HOLD, their den (Dungeons/VoidDungeons): the lodge (moved to -11154,10970 -- the
   // maintainer's -11138,11210 is a cliff edge; this is the nearest open ground) is its entrance, shut until they come;
   // inside the Shrine of Ursoc (HQ, altar) and the Timbermaw Hold CP, theirs on arrival.
+  // 0.81.3 (maintainer): the way in is a CAVE by Nordrassil (DungeonObjects.TimbermawCave, at LodgeX / LodgeY); the
+  // Totem Lodge of Ursoc stands inside (LodgeInsideX / Y) -- the tribes' tech building: it trains up to 3 wisps that
+  // gather lumber from the den's trees, and researches Thick Hide, Ursine Fury and Ancestral Vigor with it. The turn's
+  // furbolgs gather inside, below the shrine (no more spawn-killing by Nordrassil). Every Furbolg has Maul (15% chance
+  // to stun); the crafts and the Claw of Ursoc's bonus are given to the furbolgs by code (Crafts, FurbolgClaw.Bonus).
   internal static class FurbolgFallback
   {
-    internal const float LodgeX = -11154f; // by Nordrassil (maintainer)
+    internal const float LodgeX = -11154f; // the cave by Nordrassil (maintainer; was the lodge)
     internal const float LodgeY = 10970f;
+    internal const float LodgeInsideX = -22804f; // void_layout_0813.py: the clearing north of the shrine
+    internal const float LodgeInsideY = 14366f;
+    internal const float SpawnX = -22788f; // the muster below the shrine
+    internal const float SpawnY = 13412f;
     internal const float ShrineX = -22916f; // inside Timbermaw Hold (0.81.1: - 7424, - 8448)
     internal const float ShrineY = 13860f;
     internal static readonly ExclusivePath Path = new("Furbolg Tribes", Prepare, Run, LodgeX, LodgeY);
@@ -69,23 +79,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       SwapFaction.Run(p, furbolgs);
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
-      var lodge = VoidDungeons.Timbermaw?.Entrance;
-      if (lodge != null && GetUnitTypeId(lodge) != 0)
-      {
-        SetUnitOwner(lodge, p, true);
-        SetUnitInvulnerable(lodge, true);
-      }
-
-      VoidDungeons.Timbermaw?.Open(p); // the den opens, the Shrine of Ursoc is theirs
+      VoidDungeons.Timbermaw?.Open(p); // the den opens, the Shrine of Ursoc and the Totem Lodge are theirs
       StartCps.Force(p, DungeonObjects.TimbermawHold);
 
-      Spawn.Units(p, LodgeX, LodgeY - 320f, new[] { FurbolgObjects.Nafien });
-      Spawn.Units(p, LodgeX + 256f, LodgeY - 320f, Band);
+      Spawn.Units(p, SpawnX, SpawnY, new[] { FurbolgObjects.Nafien });
+      Spawn.Units(p, SpawnX + 256f, SpawnY, Band);
       var overlord = LastConqueror.Of("Druids");
       // 0.88.0 (maintainer): no Nordrassil seat any more -- the CLAW OF URSOC decides (FurbolgClaw): their own masters
       // while Xavius lives or the Claw is theirs; never defeated
       FurbolgClaw.Start(p, overlord != p ? overlord : null);
       Empower(p);
+      Crafts(p);
+      FurbolgQuests.Add(furbolgs);
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("furbolg turn", () =>
       {
         Levy(p);
@@ -96,7 +101,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
       }
 
-      p.RepositionCamera(new Point(LodgeX, LodgeY));
+      p.RepositionCamera(new Point(SpawnX, SpawnY));
       AiApi.LogPin("Druids fallback -> Furbolgs" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))
         : ", no conqueror"));
     }
@@ -123,6 +128,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         {
           count++;
         }
+      }
+
+      // 0.81.3: Vordrassil's sapling in Timbermaw Hold (Seeds of Vordrassil) is theirs
+      if (FurbolgQuests.SaplingAlive && p.GetPlayerData().Faction is FurbolgFaction)
+      {
+        count++;
       }
 
       return count;
@@ -162,7 +173,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       }
 
       var trees = Trees(p);
-      CreateUnit(p, FurbolgObjects.Furbolg, LodgeX + 128f, LodgeY - 448f, 270f);
+      CreateUnit(p, FurbolgObjects.Furbolg, SpawnX + 128f, SpawnY - 128f, 270f);
       used++;
       for (var i = 0; i < trees && used < MaxEffectiveFood; i++)
       {
@@ -174,8 +185,75 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
           break;
         }
 
-        CreateUnit(p, t, LodgeX + 192f + 64f * i, LodgeY - 448f, 270f);
+        CreateUnit(p, t, SpawnX + 192f + 64f * i, SpawnY - 128f, 270f);
         used += cost;
+      }
+    }
+
+    // Maul on every Furbolg; the Totem Lodge's crafts on every furbolg once researched; the Claw's bonus (FurbolgClaw)
+    private static readonly int[] CraftResearch =
+    {
+      Objects0813.ThickHide, Objects0813.UrsineFury, Objects0813.AncestralVigor
+    };
+
+    private static readonly int[] CraftAbility =
+    {
+      Objects0813.FurbolgThickHide, Objects0813.FurbolgUrsineFury,
+      Objects0813.FurbolgAncestralVigor
+    };
+
+    private static void Crafts(player p)
+    {
+      AiRepeat t = null;
+      t = AiApi.Every("furbolg crafts", 2f, () =>
+      {
+        if (p.GetPlayerData().Faction is not FurbolgFaction)
+        {
+          t.Stop();
+          return;
+        }
+
+        var bonus = FurbolgClaw.Bonus(p);
+        var g = CreateGroup();
+        GroupEnumUnitsOfPlayer(g, p, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          var type = GetUnitTypeId(u);
+          if (!IsFurbolg(type) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+          {
+            continue;
+          }
+
+          if (type == FurbolgObjects.Furbolg)
+          {
+            Have(u, Objects0813.FurbolgMaul, true);
+          }
+
+          for (var i = 0; i < CraftResearch.Length; i++)
+          {
+            Have(u, CraftAbility[i], GetPlayerTechCount(p, CraftResearch[i], true) > 0);
+          }
+
+          FurbolgClaw.Apply(u, bonus);
+        }
+
+        DestroyGroup(g);
+      });
+    }
+
+    internal static void Have(unit u, int ability, bool on)
+    {
+      var has = GetUnitAbilityLevel(u, ability) > 0;
+      if (on && !has)
+      {
+        UnitAddAbility(u, ability);
+        UnitMakeAbilityPermanent(u, true, ability);
+      }
+      else if (!on && has)
+      {
+        UnitRemoveAbility(u, ability);
       }
     }
 

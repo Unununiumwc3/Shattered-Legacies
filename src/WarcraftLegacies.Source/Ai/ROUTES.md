@@ -2,8 +2,8 @@
 
 Written by `python3 tools/shattered-legacies/ai/gen_routes.py` together with `AiRoutes.g.cs`. Review this after every run.
 
-- Nodes: 191 CPs, 668 area nodes
-- Edges: 972, of them 24 behind rock groups (14 groups of `LTrc`)
+- Nodes: 191 CPs, 670 area nodes
+- Edges: 971, of them 24 behind rock groups (14 groups of `LTrc`)
 - Hand-written graph (`AiConfig`): 0 edges, 0 of them also generated.
 
 ## Hand-written edges NOT generated
@@ -18,72 +18,72 @@ walk is N times the straight line: check whether something blocks it that does n
 
 - #191 area 191 @ 5680,12528
 - #192 area 192 @ -13232,-8528
-- #193 area 193 @ -28048,-20240
-- #194 area 194 @ -25488,-27792
-- #195 area 195 @ -24048,-208
-- #196 area 196 @ -23600,-1968
-- #197 area 197 @ -24528,-1968
-- #198 area 198 @ -4336,24368
-- #199 area 199 @ -17424,-28592
-- #200 area 200 @ -9456,-17840
-- #201 area 201 @ 5936,6608
-- #202 area 202 @ -25168,-23312
-- #203 area 203 @ 10320,-27408
-- #204 area 204 @ -10704,4496
-- #205 area 205 @ -27888,-14736
-- #206 area 206 @ 16592,19952
-- #207 area 207 @ 17552,-21712
-- #208 area 208 @ -24304,5488
-- #209 area 209 @ -25072,1520
-- #210 area 210 @ 11184,12592
-- #211 area 211 @ -19984,-25008
-- #212 area 212 @ 5456,-25520
-- #213 area 213 @ -25680,14192
+- #193 area 193 @ -28048,-20208
+- #194 area 194 @ -25584,-27728
+- #195 area 195 @ -23600,-1968
+- #196 area 196 @ -24528,-1968
+- #197 area 197 @ -4336,24368
+- #198 area 198 @ -17424,-28592
+- #199 area 199 @ -27792,1840
+- #200 area 200 @ -15728,-25200
+- #201 area 201 @ -9456,-17840
+- #202 area 202 @ 5936,6608
+- #203 area 203 @ -24528,9488
+- #204 area 204 @ 10320,-27408
+- #205 area 205 @ -10704,4496
+- #206 area 206 @ -25168,-23312
+- #207 area 207 @ -27888,-14800
+- #208 area 208 @ 16592,19952
+- #209 area 209 @ 17552,-21712
+- #210 area 210 @ -24048,-2512
+- #211 area 211 @ 11184,12592
+- #212 area 212 @ -19984,-25008
+- #213 area 213 @ 5456,-25520
 - #214 area 214 @ -1200,976
 - #215 area 215 @ 21040,15600
 - #216 area 216 @ -28048,24336
 - #217 area 217 @ 20176,-23792
-- #218 area 218 @ -28176,-29392
-- #219 area 219 @ -25488,9744
+- #218 area 218 @ -28176,-29328
+- #219 area 219 @ -27056,-26640
 - #220 area 220 @ 18896,-18352
 - #221 area 221 @ 112,3056
 - #222 area 222 @ 13360,-31472
-- #223 area 223 @ -19888,14128
-- #224 area 224 @ -7120,-10064
-- #225 area 225 @ -24944,24720
-- #226 area 226 @ -27024,-26608
-- #227 area 227 @ 16944,-5136
-- #228 area 228 @ 20624,-26512
-- #229 area 229 @ 144,23632
-- #230 area 230 @ 3408,5456
-- #231 area 231 @ 9936,-28272
-- #232 area 232 @ 14224,-31344
-- #233 area 233 @ -24080,3184
-- #234 area 234 @ -22672,-26736
-- #235 area 235 @ -17136,-25328
-- #236 area 236 @ -23216,-6096
-- #237 area 237 @ 20560,-31472
-- #238 area 238 @ -16656,14896
-- #239 area 239 @ -26896,-21392
-- #240 area 240 @ 9456,-15536
-- #241 area 241 @ -9456,17616
-- #242 area 242 @ -18160,3536
-- #243 area 243 @ 13360,-5232
-- #244 area 244 @ -496,-23536
-- #245 area 245 @ 2256,10960
-- #246 area 246 @ 4304,-21616
-- #247 area 247 @ 18352,-5264
-- #248 area 248 @ 19184,2768
-- #249 area 249 @ -3664,15888
-- #250 area 250 @ 20336,-29360
-- #251 area 251 @ -5008,-12016
-- #252 area 252 @ -240,-31696
-- #253 area 253 @ 16912,-13168
-- #254 area 254 @ 18384,-816
-- #255 area 255 @ -1232,-9808
-- #256 area 256 @ -12656,2512
-- #257 area 257 @ -15024,-15056
-- #258 area 258 @ -26480,-1424
+- #223 area 223 @ -27024,2160
+- #224 area 224 @ -19888,14128
+- #225 area 225 @ -7120,-10064
+- #226 area 226 @ -25712,14736
+- #227 area 227 @ -24944,24720
+- #228 area 228 @ 16944,-5136
+- #229 area 229 @ 20624,-26512
+- #230 area 230 @ 144,23632
+- #231 area 231 @ 3408,5456
+- #232 area 232 @ 9936,-28272
+- #233 area 233 @ -26896,-21392
+- #234 area 234 @ 14224,-31344
+- #235 area 235 @ -24400,1296
+- #236 area 236 @ -22672,-26736
+- #237 area 237 @ -17264,-25328
+- #238 area 238 @ 20560,-31472
+- #239 area 239 @ -23216,-6128
+- #240 area 240 @ -16656,14896
+- #241 area 241 @ 9456,-15536
+- #242 area 242 @ -9456,17616
+- #243 area 243 @ -18160,3536
+- #244 area 244 @ 13360,-5232
+- #245 area 245 @ -496,-23536
+- #246 area 246 @ 2256,10960
+- #247 area 247 @ 4304,-21616
+- #248 area 248 @ 18352,-5264
+- #249 area 249 @ 19184,2768
+- #250 area 250 @ -3664,15888
+- #251 area 251 @ 20336,-29360
+- #252 area 252 @ -5008,-12016
+- #253 area 253 @ -240,-31696
+- #254 area 254 @ 16912,-13168
+- #255 area 255 @ 18384,-816
+- #256 area 256 @ -1232,-9808
+- #257 area 257 @ -12656,2512
+- #258 area 258 @ -15024,-15056
 - #259 area 259 @ -22736,-14032
 - #260 area 260 @ 19472,10864
 - #261 area 261 @ -5552,-29552
@@ -104,35 +104,35 @@ walk is N times the straight line: check whether something blocks it that does n
 - #276 area 276 @ -8368,9136
 - #277 area 277 @ 9040,-21136
 - #278 area 278 @ 12016,-17520
-- #279 area 279 @ -19408,16368
-- #280 area 280 @ 12144,-13424
-- #281 area 281 @ -13520,-19696
-- #282 area 282 @ -19888,-31248
-- #283 area 283 @ -17744,-10544
-- #284 area 284 @ 3728,-14288
-- #285 area 285 @ -15280,-9104
-- #286 area 286 @ -27792,3504
+- #279 area 279 @ -27792,5040
+- #280 area 280 @ -19408,16368
+- #281 area 281 @ 12144,-13424
+- #282 area 282 @ -13520,-19696
+- #283 area 283 @ -19888,-31248
+- #284 area 284 @ -17744,-10544
+- #285 area 285 @ 3728,-14288
+- #286 area 286 @ -15280,-9104
 - #287 area 287 @ 7984,19248
 - #288 area 288 @ -11504,-17392
 - #289 area 289 @ 20560,-7792
 - #290 area 290 @ 8336,-11792
 - #291 area 291 @ 21776,6896
-- #292 area 292 @ -28080,-31248
-- #293 area 293 @ -2896,18416
-- #294 area 294 @ 10800,-24016
-- #295 area 295 @ -26128,7088
-- #296 area 296 @ 17264,6544
-- #297 area 297 @ -2320,-1680
-- #298 area 298 @ -13232,3600
-- #299 area 299 @ -2672,24048
-- #300 area 300 @ 14928,9392
-- #301 area 301 @ 4432,15216
-- #302 area 302 @ -24048,-3248
-- #303 area 303 @ 8144,1840
-- #304 area 304 @ -17328,-18384
-- #305 area 305 @ 17072,-20240
-- #306 area 306 @ -16144,7952
-- #307 area 307 @ -28176,-23184
+- #292 area 292 @ -2896,18416
+- #293 area 293 @ 10800,-24016
+- #294 area 294 @ 17264,6544
+- #295 area 295 @ -2320,-1680
+- #296 area 296 @ -13232,3600
+- #297 area 297 @ -2672,24048
+- #298 area 298 @ 14928,9392
+- #299 area 299 @ 4432,15216
+- #300 area 300 @ -28080,-31248
+- #301 area 301 @ 8144,1840
+- #302 area 302 @ -15920,-28144
+- #303 area 303 @ -28176,-23184
+- #304 area 304 @ -25264,7152
+- #305 area 305 @ -17328,-18384
+- #306 area 306 @ 17072,-20240
+- #307 area 307 @ -16144,7952
 - #308 area 308 @ 3152,-22704
 - #309 area 309 @ -13648,-656
 - #310 area 310 @ -18128,-4976
@@ -141,30 +141,30 @@ walk is N times the straight line: check whether something blocks it that does n
 - #313 area 313 @ 16400,15664
 - #314 area 314 @ -18576,-1488
 - #315 area 315 @ -7664,-15600
-- #316 area 316 @ -27280,-24304
+- #316 area 316 @ -27312,-24304
 - #317 area 317 @ -20368,21488
 - #318 area 318 @ 16624,16624
 - #319 area 319 @ 5488,5520
 - #320 area 320 @ 8752,3024
 - #321 area 321 @ -16496,-3632
 - #322 area 322 @ 17392,18000
-- #323 area 323 @ 11504,-18000
-- #324 area 324 @ -26096,8336
+- #323 area 323 @ -26640,-15120
+- #324 area 324 @ 11504,-18000
 - #325 area 325 @ -7888,18352
 - #326 area 326 @ -15952,11920
 - #327 area 327 @ 19088,-12560
-- #328 area 328 @ -18544,-12368
-- #329 area 329 @ -26640,-15152
+- #328 area 328 @ -26096,7440
+- #329 area 329 @ -18544,-12368
 - #330 area 330 @ 1264,176
 - #331 area 331 @ 10896,-11792
 - #332 area 332 @ 16048,-15728
-- #333 area 333 @ -28144,-17456
-- #334 area 334 @ 3632,-27440
-- #335 area 335 @ 18672,-25296
-- #336 area 336 @ 13616,11664
-- #337 area 337 @ 4144,-10736
-- #338 area 338 @ 20432,17264
-- #339 area 339 @ 7216,1840
+- #333 area 333 @ 3632,-27440
+- #334 area 334 @ 18672,-25296
+- #335 area 335 @ 13616,11664
+- #336 area 336 @ 4144,-10736
+- #337 area 337 @ 20432,17264
+- #338 area 338 @ 7216,1840
+- #339 area 339 @ -28016,-17616
 - #340 area 340 @ 7600,7824
 - #341 area 341 @ 21744,-28944
 - #342 area 342 @ 5840,-29968
@@ -203,7 +203,7 @@ walk is N times the straight line: check whether something blocks it that does n
 - #375 area 375 @ -7696,18544
 - #376 area 376 @ -22544,-19056
 - #377 area 377 @ -22928,-17296
-- #378 area 378 @ -26032,-17904
+- #378 area 378 @ -26096,-17904
 - #379 area 379 @ -21072,-17872
 - #380 area 380 @ 5872,13552
 - #381 area 381 @ 6864,16016
@@ -486,8 +486,8 @@ walk is N times the straight line: check whether something blocks it that does n
 - #658 area 658 @ -15792,-9168
 - #659 area 659 @ -25648,-8816
 - #660 area 660 @ -21872,-11056
-- #661 area 661 @ -24592,-7280
-- #662 area 662 @ -23472,-6096
+- #661 area 661 @ -24560,-7216
+- #662 area 662 @ -23600,-6256
 - #663 area 663 @ -23824,-5616
 - #664 area 664 @ 2064,-19504
 - #665 area 665 @ 3024,-21680
@@ -537,8 +537,8 @@ walk is N times the straight line: check whether something blocks it that does n
 - #709 area 709 @ 8976,-1136
 - #710 area 710 @ -656,-9040
 - #711 area 711 @ -1232,-9744
-- #712 area 712 @ -26384,13168
-- #713 area 713 @ -25680,14000
+- #712 area 712 @ -26416,13136
+- #713 area 713 @ -25776,13904
 - #714 area 714 @ 8848,880
 - #715 area 715 @ -15952,-3728
 - #716 area 716 @ -16176,-3312
@@ -584,106 +584,108 @@ walk is N times the straight line: check whether something blocks it that does n
 - #756 area 756 @ -26096,22480
 - #757 area 757 @ -26448,22800
 - #758 area 758 @ -27664,23728
-- #759 area 759 @ -26384,4464
-- #760 area 760 @ -26832,3440
-- #761 area 761 @ -25136,2288
-- #762 area 762 @ -25552,5264
-- #763 area 763 @ -24368,4432
-- #764 area 764 @ -24080,3248
-- #765 area 765 @ -25328,6128
-- #766 area 766 @ -27952,5296
-- #767 area 767 @ -27920,3760
-- #768 area 768 @ -24720,8432
-- #769 area 769 @ -24560,8848
-- #770 area 770 @ -25328,8368
-- #771 area 771 @ -26000,7216
-- #772 area 772 @ -25648,-25552
-- #773 area 773 @ -25328,-26224
-- #774 area 774 @ -25744,-26512
-- #775 area 775 @ -27888,-25488
-- #776 area 776 @ -27984,-24784
-- #777 area 777 @ -27344,-24304
-- #778 area 778 @ -23024,-31120
-- #779 area 779 @ -22736,-30992
-- #780 area 780 @ -22736,-30512
-- #781 area 781 @ -25232,-30576
-- #782 area 782 @ -26864,-29968
-- #783 area 783 @ -28016,-29840
-- #784 area 784 @ -20048,-28624
-- #785 area 785 @ -20848,-29648
-- #786 area 786 @ -20144,-27152
-- #787 area 787 @ -21904,-26192
-- #788 area 788 @ -19792,-26128
-- #789 area 789 @ -18096,-25328
-- #790 area 790 @ -20272,-30096
-- #791 area 791 @ -18640,-29872
-- #792 area 792 @ -13680,-9040
-- #793 area 793 @ -25232,-28688
-- #794 area 794 @ -27728,-27696
-- #795 area 795 @ -27920,-26832
-- #796 area 796 @ -27440,-26640
-- #797 area 797 @ -23664,-4048
-- #798 area 798 @ -24048,-3504
-- #799 area 799 @ -24464,-4048
-- #800 area 800 @ -2544,24528
-- #801 area 801 @ -2416,24176
-- #802 area 802 @ -17232,-26672
-- #803 area 803 @ -17392,-25712
+- #759 area 759 @ -25360,-144
+- #760 area 760 @ -24432,912
+- #761 area 761 @ -24560,4176
+- #762 area 762 @ -24560,5008
+- #763 area 763 @ -24496,6224
+- #764 area 764 @ -24720,7824
+- #765 area 765 @ -26160,5264
+- #766 area 766 @ -26384,3184
+- #767 area 767 @ -26096,6416
+- #768 area 768 @ -25424,-25584
+- #769 area 769 @ -25264,-26000
+- #770 area 770 @ -25616,-26544
+- #771 area 771 @ -27856,-25520
+- #772 area 772 @ -28016,-24816
+- #773 area 773 @ -27376,-24304
+- #774 area 774 @ -23024,-31120
+- #775 area 775 @ -22768,-30864
+- #776 area 776 @ -22736,-30512
+- #777 area 777 @ -25232,-30576
+- #778 area 778 @ -26736,-29968
+- #779 area 779 @ -28016,-29840
+- #780 area 780 @ -20048,-28624
+- #781 area 781 @ -20848,-29648
+- #782 area 782 @ -20144,-27152
+- #783 area 783 @ -21904,-26192
+- #784 area 784 @ -19792,-26128
+- #785 area 785 @ -18096,-25328
+- #786 area 786 @ -20272,-30096
+- #787 area 787 @ -18640,-29872
+- #788 area 788 @ -15984,-29104
+- #789 area 789 @ -13680,-9040
+- #790 area 790 @ -25232,-28688
+- #791 area 791 @ -28112,-29328
+- #792 area 792 @ -27920,-27504
+- #793 area 793 @ -28016,-26928
+- #794 area 794 @ -27632,-26576
+- #795 area 795 @ -23664,-4112
+- #796 area 796 @ -23984,-3472
+- #797 area 797 @ -24464,-4112
+- #798 area 798 @ -2544,24528
+- #799 area 799 @ -2416,24176
+- #800 area 800 @ -17232,-26672
+- #801 area 801 @ -17360,-25776
+- #802 area 802 @ -26544,1616
+- #803 area 803 @ -26224,2000
 - #804 area 804 @ -7664,-15664
 - #805 area 805 @ 5904,7056
 - #806 area 806 @ 6832,7632
-- #807 area 807 @ -25552,-24208
-- #808 area 808 @ 11152,-27856
-- #809 area 809 @ 10544,-28016
-- #810 area 810 @ -27728,-14192
-- #811 area 811 @ -26640,-14384
-- #812 area 812 @ 16624,19408
-- #813 area 813 @ 17392,18448
-- #814 area 814 @ -25360,-272
-- #815 area 815 @ -21264,-25104
-- #816 area 816 @ -22000,-25520
-- #817 area 817 @ -18672,-25104
-- #818 area 818 @ -2384,-784
-- #819 area 819 @ 20272,16560
-- #820 area 820 @ -27152,23280
-- #821 area 821 @ -25264,7728
-- #822 area 822 @ 18448,-20240
-- #823 area 823 @ 1104,3536
-- #824 area 824 @ -18960,12304
-- #825 area 825 @ 20304,-26480
-- #826 area 826 @ 19920,-26224
-- #827 area 827 @ -17488,13936
-- #828 area 828 @ -17424,13200
-- #829 area 829 @ 9936,-15280
-- #830 area 830 @ 11568,-14672
-- #831 area 831 @ 10064,-16752
-- #832 area 832 @ 10704,-17136
-- #833 area 833 @ -18768,4016
-- #834 area 834 @ -18800,4496
-- #835 area 835 @ 19856,-7056
-- #836 area 836 @ -2672,17968
-- #837 area 837 @ 21360,-28912
-- #838 area 838 @ 18064,-13584
-- #839 area 839 @ 16176,-15664
-- #840 area 840 @ -18160,-9392
-- #841 area 841 @ -17680,-9808
-- #842 area 842 @ -13936,3472
-- #843 area 843 @ -12528,304
-- #844 area 844 @ -12912,-496
-- #845 area 845 @ 13840,12400
-- #846 area 846 @ 16272,10128
-- #847 area 847 @ 15952,9584
-- #848 area 848 @ 14832,11088
-- #849 area 849 @ 14448,11792
-- #850 area 850 @ -15984,11664
-- #851 area 851 @ 16528,-20240
-- #852 area 852 @ 8336,-11472
-- #853 area 853 @ -7408,18864
-- #854 area 854 @ 12368,-18352
-- #855 area 855 @ 11952,-18384
-- #856 area 856 @ -13360,-18608
-- #857 area 857 @ -11504,-17520
-- #858 area 858 @ -15952,-10128
+- #807 area 807 @ -24496,8688
+- #808 area 808 @ -25616,9328
+- #809 area 809 @ -26032,8592
+- #810 area 810 @ 11152,-27856
+- #811 area 811 @ 10544,-28016
+- #812 area 812 @ -25520,-24208
+- #813 area 813 @ -27760,-14192
+- #814 area 814 @ -26640,-14384
+- #815 area 815 @ 16624,19408
+- #816 area 816 @ 17392,18448
+- #817 area 817 @ -24464,-880
+- #818 area 818 @ -21264,-25104
+- #819 area 819 @ -22000,-25520
+- #820 area 820 @ -18672,-25104
+- #821 area 821 @ -2384,-784
+- #822 area 822 @ 20272,16560
+- #823 area 823 @ -27152,23280
+- #824 area 824 @ 18448,-20240
+- #825 area 825 @ 1104,3536
+- #826 area 826 @ -18960,12304
+- #827 area 827 @ 20304,-26480
+- #828 area 828 @ 19920,-26224
+- #829 area 829 @ -17488,13936
+- #830 area 830 @ -17424,13200
+- #831 area 831 @ 9936,-15280
+- #832 area 832 @ 11568,-14672
+- #833 area 833 @ 10064,-16752
+- #834 area 834 @ 10704,-17136
+- #835 area 835 @ -18768,4016
+- #836 area 836 @ -18800,4496
+- #837 area 837 @ 19856,-7056
+- #838 area 838 @ -2672,17968
+- #839 area 839 @ 21360,-28912
+- #840 area 840 @ 18064,-13584
+- #841 area 841 @ 16176,-15664
+- #842 area 842 @ -18160,-9392
+- #843 area 843 @ -17680,-9808
+- #844 area 844 @ -13936,3472
+- #845 area 845 @ -12528,304
+- #846 area 846 @ -12912,-496
+- #847 area 847 @ 13840,12400
+- #848 area 848 @ 16272,10128
+- #849 area 849 @ 15952,9584
+- #850 area 850 @ 14832,11088
+- #851 area 851 @ 14448,11792
+- #852 area 852 @ -15984,11664
+- #853 area 853 @ 16528,-20240
+- #854 area 854 @ 8336,-11472
+- #855 area 855 @ -7408,18864
+- #856 area 856 @ 12368,-18352
+- #857 area 857 @ 11952,-18384
+- #858 area 858 @ -13360,-18608
+- #859 area 859 @ -11504,-17520
+- #860 area 860 @ -15952,-10128
 
 ## All edges (A <-> B, walking cost, where the two areas touch)
 
@@ -693,7 +695,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Altar of Shatar <-> area 342: 967 via 5608,-29544
 - Altar of Shatar <-> area 344: 2085 via 4392,-29464
 - Western Stranglethorn <-> Stranglethorn: 2700 via 10208,-19616
-- Western Stranglethorn <-> area 323: 2577 via 10360,-18376
+- Western Stranglethorn <-> area 324: 2577 via 10360,-18376
 - Warden's Cage <-> area 345: 1342 via 5960,-30616
 - Warden's Cage <-> area 346: 2396 via 4248,-31160
 - Redridge Mountains <-> area 347: 998 via 14504,-13784
@@ -701,7 +703,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Redridge Mountains <-> area 350: 1139 via 14920,-14040
 - Redridge Mountains <-> area 352: 2245 via 13288,-14120
 - Dragonblight <-> Crystalsong Forest: 3269 via -480,18720
-- Dragonblight <-> area 293: 2789 via -1768,17784
+- Dragonblight <-> area 292: 2789 via -1768,17784
 - Dragonblight <-> area 353: 1112 via -280,17576
 - Dragonblight <-> area 354: 1169 via -136,16856
 - Dragonblight <-> area 355: 1427 via -1256,16792
@@ -733,7 +735,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Grizzly Hills <-> area 392: 3076 via 4552,17672 (rocks 0)
 - Grizzly Hills <-> area 393: 1785 via 6648,18712
 - Grizzly Hills <-> area 394: 1906 via 5800,17672
-- Borean Tundra <-> area 241: 2818 via -8600,16648
+- Borean Tundra <-> area 242: 2818 via -8600,16648
 - Borean Tundra <-> area 395: 626 via -7480,15848
 - Borean Tundra <-> area 397: 1265 via -7144,15880
 - Borean Tundra <-> area 399: 842 via -7848,16088
@@ -755,7 +757,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Feralas <-> area 405: 2128 via -19400,-5592
 - Feralas <-> area 415: 795 via -19224,-7016
 - Feralas <-> area 419: 1403 via -19304,-7352
-- Hellfire Peninsula <-> area 212: 4516 via 3336,-25880
+- Hellfire Peninsula <-> area 213: 4516 via 3336,-25880
 - Hellfire Peninsula <-> area 421: 2035 via 200,-26184
 - Hellfire Peninsula <-> area 423: 2083 via 2056,-26856
 - Nordrassil <-> area 424: 1822 via -10760,10072
@@ -843,7 +845,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Area 52 <-> area 498: 752 via 1272,-21624
 - Area 52 <-> area 501: 1454 via 1384,-21288
 - Area 52 <-> area 503: 1425 via 1672,-22360
-- Shattrath City <-> area 252: 3491 via -792,-30184
+- Shattrath City <-> area 253: 3491 via -792,-30184
 - Shattrath City <-> area 456: 387 via -1224,-28824
 - Shattrath City <-> area 504: 837 via -1048,-28376
 - Andorhal <-> area 506: 1239 via 12776,8008
@@ -909,11 +911,11 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Stormwind City <-> area 577: 881 via 9368,-10568
 - Stormwind City <-> area 578: 759 via 9672,-11048
 - Stranglethorn <-> Booty Bay: 2841 via 10784,-21728
-- Stranglethorn <-> area 323: 2583 via 11352,-19240
+- Stranglethorn <-> area 324: 2583 via 11352,-19240
 - Stranglethorn <-> area 579: 3197 via 12168,-21752
 - Stranglethorn <-> area 580: 2729 via 12344,-21224
 - Stranglethorn <-> area 581: 1853 via 10376,-20904
-- Stratholme <-> area 336: 2359 via 14456,12456
+- Stratholme <-> area 335: 2359 via 14456,12456
 - Stratholme <-> area 582: 1797 via 14424,13464
 - Stratholme <-> area 583: 943 via 15176,12792
 - Stromgarde <-> area 541: 661 via 14104,1352
@@ -950,7 +952,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Silvermyst Island <-> area 614: 2317 via -19224,7992
 - Menethil Harbour <-> area 597: 562 via 12184,-3160
 - Gnomeregan <-> area 537: 82 via 7880,-5608
-- Jaguero Isle <-> area 294: 2594 via 12056,-23944
+- Jaguero Isle <-> area 293: 2594 via 12056,-23944
 - Jaguero Isle <-> area 579: 866 via 13224,-23448
 - Jaguero Isle <-> area 617: 1492 via 13256,-23128
 - Blade's Edge Mountains <-> area 454: 881 via -2920,-22392
@@ -988,13 +990,13 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Spinebark Grove <-> area 448: 690 via -14568,-11608
 - Spinebark Grove <-> area 650: 2206 via -14936,-10216
 - Drustvar <-> area 651: 1055 via 2408,-8584
-- Nazmir <-> area 251: 3281 via -3720,-12856
+- Nazmir <-> area 252: 3281 via -3720,-12856
 - Nazmir <-> area 653: 1093 via -2600,-14216
 - Grove of the Ancients <-> Darkshore: 2822 via -17216,5664
 - Grove of the Ancients <-> area 275: 2547 via -17608,5000
 - Grove of the Ancients <-> area 635: 304 via -16840,4392
 - Grove of the Ancients <-> area 654: 1381 via -16952,3864
-- Dire Maul <-> area 283: 2550 via -17336,-9512
+- Dire Maul <-> area 284: 2550 via -17336,-9512
 - Dire Maul <-> area 418: 351 via -17080,-8568
 - Dire Maul <-> area 656: 2086 via -17832,-9000
 - Dire Maul <-> area 657: 634 via -16712,-8712
@@ -1002,12 +1004,12 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Maw of Gor'ma <-> area 659: 2475 via -26712,-8184
 - Twilight Landing <-> area 659: 1407 via -24952,-8920
 - Twilight Landing <-> area 660: 3132 via -23064,-10040
-- Twilight Landing <-> area 661: 1776 via -24424,-8152
+- Twilight Landing <-> area 661: 1833 via -24408,-8120
 - Ny'alotha, the Waking City <-> area 663: 2918 via -25256,-5336
 - Farahlon <-> area 500: 804 via 2856,-20744
 - Farahlon <-> area 664: 1222 via 2504,-19928
 - Farahlon <-> area 665: 1330 via 2984,-21016
-- Zul'Gurub <-> area 323: 2812 via 12536,-18824
+- Zul'Gurub <-> area 324: 2812 via 12536,-18824
 - Zul'Gurub <-> area 666: 2356 via 13000,-18616
 - Gilneas City <-> area 667: 486 via 6936,440
 - Gilneas City <-> area 671: 471 via 7208,744
@@ -1021,7 +1023,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Shimmering Flats <-> area 677: 1811 via -9528,-12296
 - Northern Ashenvale <-> Felwood: 4038 via -14464,6720
 - Northern Ashenvale <-> Ascendant's Rise: 3412 via -13504,5728
-- Northern Ashenvale <-> area 298: 2710 via -14040,4296
+- Northern Ashenvale <-> area 296: 2710 via -14040,4296
 - Northern Ashenvale <-> area 637: 177 via -14856,4904
 - Northern Ashenvale <-> area 678: 3049 via -16120,5832
 - Northern Ashenvale <-> area 679: 1338 via -15288,5496
@@ -1055,7 +1057,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - En'Kilah <-> area 396: 1469 via -5928,17960
 - En'Kilah <-> area 699: 895 via -5320,18152
 - En'Kilah <-> area 700: 1727 via -6344,18360
-- Auberdine <-> area 306: 2361 via -16392,9000
+- Auberdine <-> area 307: 2361 via -16392,9000
 - Auberdine <-> area 326: 2419 via -16296,10984
 - Auberdine <-> area 701: 1673 via -16952,9272
 - Shadowmoon Valley <-> area 344: 1496 via 2984,-30424
@@ -1079,7 +1081,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Blackwald <-> area 676: 68 via 7400,-1688
 - Blackwald <-> area 707: 672 via 7496,-1992
 - Kezan <-> area 710: 1897 via -808,-8104
-- Exodar Regalis <-> area 712: 1329 via -27048,13144
+- Exodar Regalis <-> area 712: 1296 via -27064,13128
 - Tempest Reach <-> area 670: 938 via 8584,-872
 - Tempest Reach <-> area 709: 32 via 8968,-1144
 - Tempest Reach <-> area 714: 2035 via 8904,-136
@@ -1141,273 +1143,269 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Dark Iron Treasury <-> Throne Room: 3439 via -16832,23072
 - Dark Iron Treasury <-> area 752: 1034 via -18728,22360
 - Siege Foundry <-> area 753: 1702 via -19880,23288
-- The Deadmines <-> area 225: 4215 via -25560,22920
+- The Deadmines <-> area 227: 4215 via -25560,22920
 - The Deadmines <-> area 754: 1553 via -26872,20776
 - The Deadmines <-> area 755: 2635 via -25688,19896
 - The Deadmines <-> area 756: 1362 via -26136,21800
 - Goblin Foundry <-> Ironclad Cove: 3515 via -26720,18784
 - Goblin Foundry <-> area 754: 858 via -27824,20088
 - Ironclad Cove <-> area 755: 863 via -25280,18248
-- Deepholm Core <-> area 258: 3177 via -26806,36
-- Deepholm Core <-> area 286: 2294 via -27462,2500
-- Therazane's Throne <-> Masters' Gate: 2641 via -26641,5555
-- Therazane's Throne <-> area 759: 580 via -26100,4522
-- Therazane's Throne <-> area 762: 733 via -25684,4922
-- Therazane's Throne <-> area 765: 1623 via -25572,5354
-- Masters' Gate <-> area 324: 2512 via -26781,7433
-- Masters' Gate <-> area 766: 1326 via -27709,5913
-- Lorthuna's Gate <-> area 768: 1771 via -25468,8906
-- Lorthuna's Gate <-> area 770: 1346 via -25772,8874
-- Kith'ix's Delve <-> area 239: 3831 via -26758,-19654
-- Kith'ix's Delve <-> area 329: 2765 via -26630,-16534
-- Kith'ix's Delve <-> area 378: 588 via -26326,-17910
-- Ruins of Azj'Aqir <-> area 772: 1403 via -26349,-25526
-- Ruins of Azj'Aqir <-> area 775: 838 via -27469,-25494
-- The Gilded Gate <-> area 292: 2944 via -26615,-31249
-- The Gilded Gate <-> area 778: 2130 via -24087,-31185
-- The Gilded Gate <-> area 781: 679 via -25191,-30913
-- Azjol-Nerub <-> area 282: 4807 via -19919,-29082
-- Azjol-Nerub <-> area 784: 1711 via -19999,-27770
-- Azjol-Nerub <-> area 786: 306 via -20047,-27034
-- Azjol-Nerub <-> area 788: 804 via -19871,-26522
-- The Brood Pit <-> area 780: 1143 via -22326,-30114
-- The Brood Pit <-> area 785: 1070 via -21382,-29682
-- The Brood Pit <-> area 790: 1687 via -21094,-29906
-- Hadronox's Lair <-> area 791: 1183 via -18080,-30062
+- Deepholm Core <-> area 759: 1786 via -26238,18
+- Therazane's Throne <-> area 761: 769 via -24913,4328
+- Therazane's Throne <-> area 762: 882 via -24913,4744
+- Masters' Gate <-> area 765: 1049 via -26543,5622
+- Masters' Gate <-> area 767: 938 via -26511,6198
+- Lorthuna's Gate <-> area 279: 3389 via -27714,6685
+- Kith'ix's Delve <-> area 233: 3975 via -26758,-19654
+- Kith'ix's Delve <-> area 323: 2797 via -26630,-16518
+- Kith'ix's Delve <-> area 378: 524 via -26358,-17910
+- Ruins of Azj'Aqir <-> area 768: 1628 via -26237,-25542
+- Ruins of Azj'Aqir <-> area 771: 806 via -27453,-25510
+- The Gilded Gate <-> area 300: 2944 via -26615,-31249
+- The Gilded Gate <-> area 774: 2130 via -24087,-31185
+- The Gilded Gate <-> area 777: 679 via -25191,-30913
+- Azjol-Nerub <-> area 283: 4807 via -19919,-29082
+- Azjol-Nerub <-> area 780: 1711 via -19999,-27770
+- Azjol-Nerub <-> area 782: 306 via -20047,-27034
+- Azjol-Nerub <-> area 784: 804 via -19871,-26522
+- The Brood Pit <-> area 776: 1143 via -22326,-30114
+- The Brood Pit <-> area 781: 1070 via -21382,-29682
+- The Brood Pit <-> area 786: 1687 via -21094,-29906
+- Hadronox's Lair <-> area 787: 1183 via -18080,-30062
+- Hadronox's Lair <-> area 788: 1918 via -16752,-29678
 - Scarlet Harbour <-> area 373: 1836 via -9210,21764
 - area 191 <-> area 380: 1042 via 5776,13040
 - area 192 <-> area 436: 1363 via -12560,-8416 (rocks 2)
 - area 192 <-> area 447: 96 via -13232,-8576
 - area 192 <-> area 735: 1820 via -13392,-7632
-- area 193 <-> area 307: 2997 via -28112,-21712
-- area 193 <-> area 333: 2824 via -28096,-18848
-- area 194 <-> area 793: 932 via -25360,-28240
-- area 194 <-> area 794: 2242 via -26608,-27744
-- area 195 <-> area 233: 3990 via -24064,1488
-- area 195 <-> area 302: 3199 via -24048,-1728
-- area 196 <-> area 797: 2081 via -23632,-3008 (rocks 7)
-- area 197 <-> area 799: 2081 via -24496,-3008 (rocks 7)
-- area 198 <-> area 717: 458 via -4544,24272
-- area 198 <-> area 800: 1799 via -3440,24448
-- area 199 <-> area 802: 1930 via -17328,-27632
-- area 200 <-> area 804: 2819 via -8560,-16752
-- area 201 <-> area 805: 449 via 5920,6832
-- area 202 <-> area 307: 3061 via -26672,-23248
-- area 202 <-> area 807: 975 via -25360,-23760
-- area 203 <-> area 750: 1286 via 10960,-27472
-- area 204 <-> area 298: 3027 via -11968,4048
-- area 205 <-> area 333: 2826 via -28016,-16096
-- area 205 <-> area 810: 567 via -27808,-14464
-- area 206 <-> area 812: 545 via 16608,19680
-- area 207 <-> area 271: 3265 via 16032,-21440
-- area 207 <-> area 312: 2234 via 18384,-21024
-- area 208 <-> area 768: 2973 via -24512,6960
-- area 209 <-> area 761: 771 via -25104,1904
-- area 209 <-> area 814: 1815 via -25216,624
-- area 210 <-> area 267: 2527 via 11840,13584
-- area 211 <-> area 815: 1284 via -20624,-25056
-- area 211 <-> area 817: 1316 via -19328,-25056
-- area 212 <-> area 334: 2694 via 4544,-26480
-- area 213 <-> area 713: 192 via -25680,14096
+- area 193 <-> area 303: 3029 via -28112,-21696
+- area 193 <-> area 339: 2605 via -28032,-18912
+- area 194 <-> area 790: 1022 via -25408,-28208
+- area 194 <-> area 792: 2347 via -26752,-27616
+- area 195 <-> area 795: 2145 via -23632,-3040 (rocks 7)
+- area 196 <-> area 797: 2145 via -24496,-3040 (rocks 7)
+- area 197 <-> area 717: 458 via -4544,24272
+- area 197 <-> area 798: 1799 via -3440,24448
+- area 198 <-> area 800: 1930 via -17328,-27632
+- area 199 <-> area 279: 3338 via -27792,3440
+- area 199 <-> area 802: 1268 via -27168,1728
+- area 200 <-> area 302: 3024 via -15824,-26672
+- area 201 <-> area 804: 2819 via -8560,-16752
+- area 202 <-> area 805: 449 via 5920,6832
+- area 203 <-> area 807: 801 via -24512,9088
+- area 203 <-> area 808: 1100 via -25072,9408
+- area 204 <-> area 750: 1286 via 10960,-27472
+- area 205 <-> area 296: 3027 via -11968,4048
+- area 206 <-> area 303: 3061 via -26672,-23248
+- area 206 <-> area 812: 963 via -25344,-23760
+- area 207 <-> area 339: 2970 via -27952,-16208
+- area 207 <-> area 813: 621 via -27824,-14496
+- area 208 <-> area 815: 545 via 16608,19680
+- area 209 <-> area 271: 3265 via 16032,-21440
+- area 209 <-> area 312: 2234 via 18384,-21024
+- area 210 <-> area 662: 3771 via -23824,-4384 (rocks 7)
+- area 210 <-> area 796: 962 via -24016,-2992
+- area 210 <-> area 817: 1684 via -24256,-1696
+- area 211 <-> area 267: 2527 via 11840,13584
+- area 212 <-> area 818: 1284 via -20624,-25056
+- area 212 <-> area 820: 1316 via -19328,-25056
+- area 213 <-> area 333: 2694 via 4544,-26480
 - area 214 <-> area 330: 2795 via 32,576
-- area 214 <-> area 818: 2121 via -1792,96
+- area 214 <-> area 821: 2121 via -1792,96
 - area 215 <-> area 564: 1988 via 20496,14768
 - area 215 <-> area 599: 577 via 20880,15360
-- area 215 <-> area 819: 1229 via 20656,16080
+- area 215 <-> area 822: 1229 via 20656,16080
 - area 216 <-> area 758: 719 via -27856,24032
-- area 216 <-> area 820: 1385 via -27600,23808
-- area 217 <-> area 335: 2570 via 19424,-24544
-- area 218 <-> area 783: 476 via -28096,-29616
-- area 218 <-> area 793: 3027 via -26704,-29040
-- area 219 <-> area 769: 1290 via -25024,9296
-- area 220 <-> area 305: 2831 via 17984,-19296
+- area 216 <-> area 823: 1385 via -27600,23808
+- area 217 <-> area 334: 2570 via 19424,-24544
+- area 218 <-> area 779: 536 via -28096,-29584
+- area 218 <-> area 791: 64 via -28144,-29328
+- area 219 <-> area 770: 1443 via -26336,-26592
+- area 219 <-> area 794: 580 via -27344,-26608
+- area 220 <-> area 306: 2831 via 17984,-19296
 - area 220 <-> area 588: 258 via 19024,-18368
-- area 220 <-> area 822: 1940 via 18672,-19296
+- area 220 <-> area 824: 1940 via 18672,-19296
 - area 221 <-> area 467: 1521 via -640,2944
 - area 221 <-> area 487: 653 via 48,3376
-- area 221 <-> area 823: 1102 via 608,3296
+- area 221 <-> area 825: 1102 via 608,3296
 - area 222 <-> area 742: 1385 via 12976,-30896
 - area 222 <-> area 746: 1404 via 13072,-30832
-- area 223 <-> area 493: 64 via -19888,14096
-- area 223 <-> area 824: 2046 via -19424,13216
-- area 224 <-> area 369: 91 via -7088,-10032
-- area 225 <-> area 820: 2636 via -26048,24000
-- area 226 <-> area 774: 1284 via -26384,-26560
-- area 226 <-> area 796: 417 via -27232,-26624
-- area 227 <-> area 518: 405 via 17008,-5328
-- area 227 <-> area 567: 1042 via 17040,-5648
-- area 228 <-> area 825: 322 via 20464,-26496
-- area 229 <-> area 412: 453 via -16,23472
-- area 229 <-> area 462: 1377 via 832,23664
-- area 229 <-> area 688: 2304 via -1008,23616
-- area 230 <-> area 480: 1992 via 2688,6144
-- area 230 <-> area 823: 2999 via 2256,4496
-- area 231 <-> area 743: 1332 via 10544,-28544
-- area 231 <-> area 747: 543 via 10128,-28464
-- area 231 <-> area 809: 660 via 10240,-28144
-- area 232 <-> area 748: 800 via 14336,-30960
-- area 233 <-> area 764: 64 via -24080,3216
-- area 234 <-> area 787: 941 via -22288,-26464
-- area 234 <-> area 816: 1389 via -22336,-26128
-- area 235 <-> area 789: 960 via -17616,-25328
-- area 235 <-> area 803: 462 via -17264,-25520
-- area 236 <-> area 662: 256 via -23344,-6096
-- area 236 <-> area 663: 775 via -23520,-5856
-- area 236 <-> area 799: 2398 via -23840,-5072 (rocks 7)
-- area 237 <-> area 402: 880 via 20144,-31328
-- area 237 <-> area 403: 604 via 20720,-31216
-- area 237 <-> area 404: 1536 via 21328,-31456
-- area 238 <-> area 827: 1270 via -17072,14416
-- area 240 <-> area 546: 64 via 9456,-15568
-- area 240 <-> area 829: 544 via 9696,-15408
-- area 240 <-> area 831: 1360 via 9760,-16144
-- area 242 <-> area 639: 391 via -18048,3376
-- area 242 <-> area 655: 702 via -17920,3280
-- area 242 <-> area 833: 775 via -18464,3776
-- area 243 <-> area 539: 315 via 13216,-5296
-- area 243 <-> area 569: 702 via 13504,-4912
-- area 244 <-> area 619: 2234 via -1184,-22656
-- area 244 <-> area 645: 834 via -848,-23760
-- area 245 <-> area 482: 1531 via 1920,10272
-- area 246 <-> area 665: 1282 via 3664,-21648
-- area 247 <-> area 694: 994 via 18768,-5536
-- area 247 <-> area 835: 2340 via 19104,-6160
-- area 248 <-> area 621: 916 via 19088,3216
-- area 248 <-> area 689: 1647 via 18464,2368
-- area 249 <-> area 356: 543 via -3472,16080
-- area 249 <-> area 398: 2018 via -4672,15840
-- area 249 <-> area 699: 2369 via -4400,16816
-- area 249 <-> area 836: 2304 via -3168,16928
-- area 250 <-> area 386: 288 via 20336,-29216
-- area 250 <-> area 837: 1118 via 20848,-29136
-- area 252 <-> area 458: 1516 via 304,-31168
-- area 252 <-> area 724: 455 via -384,-31520
-- area 253 <-> area 351: 704 via 16560,-13168
-- area 253 <-> area 525: 1184 via 16320,-13168
-- area 253 <-> area 590: 385 via 16928,-13360
-- area 253 <-> area 838: 1225 via 17488,-13376
-- area 254 <-> area 534: 891 via 17968,-976
-- area 255 <-> area 711: 64 via -1232,-9776
-- area 256 <-> area 647: 601 via -12528,2240
-- area 257 <-> area 624: 384 via -15216,-15056
-- area 258 <-> area 814: 1607 via -25920,-848
+- area 223 <-> area 766: 1208 via -26704,2672
+- area 224 <-> area 493: 64 via -19888,14096
+- area 224 <-> area 826: 2046 via -19424,13216
+- area 225 <-> area 369: 91 via -7088,-10032
+- area 226 <-> area 713: 834 via -25744,14320
+- area 227 <-> area 823: 2636 via -26048,24000
+- area 228 <-> area 518: 405 via 17008,-5328
+- area 228 <-> area 567: 1042 via 17040,-5648
+- area 229 <-> area 827: 322 via 20464,-26496
+- area 230 <-> area 412: 453 via -16,23472
+- area 230 <-> area 462: 1377 via 832,23664
+- area 230 <-> area 688: 2304 via -1008,23616
+- area 231 <-> area 480: 1992 via 2688,6144
+- area 231 <-> area 825: 2999 via 2256,4496
+- area 232 <-> area 743: 1332 via 10544,-28544
+- area 232 <-> area 747: 543 via 10128,-28464
+- area 232 <-> area 811: 660 via 10240,-28144
+- area 234 <-> area 748: 800 via 14336,-30960
+- area 235 <-> area 760: 385 via -24416,1104
+- area 235 <-> area 761: 2884 via -24480,2736
+- area 236 <-> area 783: 941 via -22288,-26464
+- area 236 <-> area 819: 1389 via -22336,-26128
+- area 237 <-> area 785: 832 via -17680,-25328
+- area 237 <-> area 801: 458 via -17312,-25552
+- area 238 <-> area 402: 880 via 20144,-31328
+- area 238 <-> area 403: 604 via 20720,-31216
+- area 238 <-> area 404: 1536 via 21328,-31456
+- area 239 <-> area 662: 405 via -23408,-6192
+- area 239 <-> area 663: 795 via -23520,-5872
+- area 240 <-> area 829: 1270 via -17072,14416
+- area 241 <-> area 546: 64 via 9456,-15568
+- area 241 <-> area 831: 544 via 9696,-15408
+- area 241 <-> area 833: 1360 via 9760,-16144
+- area 243 <-> area 639: 391 via -18048,3376
+- area 243 <-> area 655: 702 via -17920,3280
+- area 243 <-> area 835: 775 via -18464,3776
+- area 244 <-> area 539: 315 via 13216,-5296
+- area 244 <-> area 569: 702 via 13504,-4912
+- area 245 <-> area 619: 2234 via -1184,-22656
+- area 245 <-> area 645: 834 via -848,-23760
+- area 246 <-> area 482: 1531 via 1920,10272
+- area 247 <-> area 665: 1282 via 3664,-21648
+- area 248 <-> area 694: 994 via 18768,-5536
+- area 248 <-> area 837: 2340 via 19104,-6160
+- area 249 <-> area 621: 916 via 19088,3216
+- area 249 <-> area 689: 1647 via 18464,2368
+- area 250 <-> area 356: 543 via -3472,16080
+- area 250 <-> area 398: 2018 via -4672,15840
+- area 250 <-> area 699: 2369 via -4400,16816
+- area 250 <-> area 838: 2304 via -3168,16928
+- area 251 <-> area 386: 288 via 20336,-29216
+- area 251 <-> area 839: 1118 via 20848,-29136
+- area 253 <-> area 458: 1516 via 304,-31168
+- area 253 <-> area 724: 455 via -384,-31520
+- area 254 <-> area 351: 704 via 16560,-13168
+- area 254 <-> area 525: 1184 via 16320,-13168
+- area 254 <-> area 590: 385 via 16928,-13360
+- area 254 <-> area 840: 1225 via 17488,-13376
+- area 255 <-> area 534: 891 via 17968,-976
+- area 256 <-> area 711: 64 via -1232,-9776
+- area 257 <-> area 647: 601 via -12528,2240
+- area 258 <-> area 624: 384 via -15216,-15056
 - area 259 <-> area 729: 453 via -22576,-13872
 - area 260 <-> area 565: 968 via 18992,10928
 - area 261 <-> area 613: 322 via -5568,-29392
-- area 262 <-> area 828: 258 via -17536,13136
+- area 262 <-> area 830: 258 via -17536,13136
 - area 263 <-> area 366: 607 via -18960,-9840
 - area 263 <-> area 420: 1692 via -18832,-9312
 - area 263 <-> area 656: 687 via -18896,-9824
 - area 264 <-> area 640: 231 via -13520,912 (rocks 9)
 - area 264 <-> area 647: 1563 via -12928,1392 (rocks 9)
 - area 264 <-> area 649: 320 via -13296,816 (rocks 9)
-- area 264 <-> area 842: 2699 via -13696,2144 (rocks 9)
-- area 264 <-> area 843: 1060 via -12992,560 (rocks 9)
-- area 265 <-> area 304: 2895 via -18560,-18176 (rocks 10)
+- area 264 <-> area 844: 2699 via -13696,2144 (rocks 9)
+- area 264 <-> area 845: 1060 via -12992,560 (rocks 9)
+- area 265 <-> area 305: 2895 via -18560,-18176 (rocks 10)
 - area 265 <-> area 379: 1284 via -20432,-17920
 - area 265 <-> area 485: 1020 via -20176,-18304
 - area 266 <-> area 601: 1016 via 21008,11296
 - area 267 <-> area 582: 1385 via 13024,14128
-- area 267 <-> area 845: 2558 via 13168,13488
+- area 267 <-> area 847: 2558 via 13168,13488
 - area 268 <-> area 585: 352 via 15456,10608
 - area 268 <-> area 609: 2142 via 14240,10352
 - area 268 <-> area 726: 521 via 15536,10560
-- area 268 <-> area 846: 1102 via 15776,10368
-- area 268 <-> area 848: 657 via 15056,10848
-- area 269 <-> area 824: 719 via -18656,12112
-- area 269 <-> area 850: 2382 via -17168,11792
+- area 268 <-> area 848: 1102 via 15776,10368
+- area 268 <-> area 850: 657 via 15056,10848
+- area 269 <-> area 826: 719 via -18656,12112
+- area 269 <-> area 852: 2382 via -17168,11792
 - area 270 <-> area 319: 2628 via 6496,5680
 - area 270 <-> area 603: 660 via 7184,5760
 - area 271 <-> area 580: 1299 via 14000,-21568
 - area 271 <-> area 617: 1789 via 13856,-21776
 - area 271 <-> area 736: 250 via 14608,-21088
-- area 271 <-> area 851: 2219 via 15520,-20704
+- area 271 <-> area 853: 2219 via 15520,-20704
 - area 272 <-> area 577: 1358 via 8464,-9968
 - area 273 <-> area 437: 484 via -11344,-7072
 - area 273 <-> area 483: 506 via -11104,-6688
 - area 274 <-> area 374: 1250 via -6096,19776
 - area 274 <-> area 718: 730 via -5664,20240
-- area 274 <-> area 853: 2191 via -6448,19392
+- area 274 <-> area 855: 2191 via -6448,19392
 - area 275 <-> area 721: 641 via -18064,5440
-- area 275 <-> area 834: 1046 via -18592,4976
+- area 275 <-> area 836: 1046 via -18592,4976
 - area 277 <-> area 581: 547 via 9296,-21232
 - area 278 <-> area 666: 421 via 12224,-17552
-- area 279 <-> area 495: 250 via -19504,16288
-- area 280 <-> area 352: 545 via 12160,-13696
-- area 280 <-> area 548: 1236 via 11920,-14000
-- area 280 <-> area 551: 1225 via 11680,-13824
-- area 280 <-> area 830: 1375 via 11856,-14048
-- area 281 <-> area 632: 604 via -13776,-19536
-- area 281 <-> area 684: 516 via -13552,-19440
-- area 281 <-> area 856: 1100 via -13440,-19152
-- area 282 <-> area 790: 1214 via -20080,-30672
-- area 283 <-> area 841: 739 via -17712,-10176
-- area 283 <-> area 858: 1840 via -16848,-10336
-- area 284 <-> area 463: 1618 via 4064,-13552
-- area 285 <-> area 650: 64 via -15280,-9136
-- area 285 <-> area 658: 516 via -15536,-9136
-- area 285 <-> area 792: 1601 via -14480,-9072
-- area 286 <-> area 767: 286 via -27856,3632
+- area 280 <-> area 495: 250 via -19504,16288
+- area 281 <-> area 352: 545 via 12160,-13696
+- area 281 <-> area 548: 1236 via 11920,-14000
+- area 281 <-> area 551: 1225 via 11680,-13824
+- area 281 <-> area 832: 1375 via 11856,-14048
+- area 282 <-> area 632: 604 via -13776,-19536
+- area 282 <-> area 684: 516 via -13552,-19440
+- area 282 <-> area 858: 1100 via -13440,-19152
+- area 283 <-> area 786: 1214 via -20080,-30672
+- area 284 <-> area 843: 739 via -17712,-10176
+- area 284 <-> area 860: 1840 via -16848,-10336
+- area 285 <-> area 463: 1618 via 4064,-13552
+- area 286 <-> area 650: 64 via -15280,-9136
+- area 286 <-> area 658: 516 via -15536,-9136
+- area 286 <-> area 789: 1601 via -14480,-9072
 - area 287 <-> area 383: 679 via 7744,19008
 - area 287 <-> area 393: 634 via 7760,19024
 - area 288 <-> area 444: 703 via -11808,-17216
 - area 288 <-> area 685: 1747 via -12368,-17264
 - area 288 <-> area 706: 1611 via -12032,-18000
-- area 288 <-> area 857: 128 via -11504,-17456
+- area 288 <-> area 859: 128 via -11504,-17456
 - area 289 <-> area 628: 870 via 20912,-7536
 - area 289 <-> area 695: 272 via 20656,-7696
 - area 290 <-> area 578: 1275 via 8944,-11600
-- area 290 <-> area 852: 320 via 8336,-11632
+- area 290 <-> area 854: 320 via 8336,-11632
 - area 291 <-> area 469: 487 via 21552,6992
-- area 293 <-> area 414: 1105 via -2352,18512
-- area 293 <-> area 836: 501 via -2784,18192
-- area 294 <-> area 692: 607 via 11088,-23920
-- area 295 <-> area 765: 1250 via -25728,6608
-- area 295 <-> area 768: 1946 via -25424,7760
-- area 295 <-> area 771: 181 via -26064,7152
-- area 295 <-> area 821: 1075 via -25696,7408
-- area 296 <-> area 560: 816 via 17440,6176
-- area 296 <-> area 622: 1288 via 17552,5968
-- area 297 <-> area 470: 1446 via -2656,-1040
-- area 297 <-> area 471: 862 via -2208,-2096
-- area 297 <-> area 474: 1489 via -1664,-2032
-- area 297 <-> area 818: 898 via -2352,-1232
-- area 298 <-> area 644: 244 via -13280,3712
-- area 299 <-> area 688: 680 via -2416,23824
-- area 299 <-> area 719: 1757 via -3536,23888
-- area 299 <-> area 801: 286 via -2544,24112
-- area 300 <-> area 511: 1060 via 14400,9344
-- area 300 <-> area 610: 866 via 14496,9360
-- area 300 <-> area 727: 405 via 15120,9328
-- area 300 <-> area 847: 1042 via 15440,9488
-- area 301 <-> area 384: 1405 via 5040,14864
-- area 301 <-> area 394: 2060 via 5136,15968
-- area 301 <-> area 698: 375 via 4496,15392
-- area 302 <-> area 798: 256 via -24048,-3376
-- area 303 <-> area 672: 845 via 8320,1456
-- area 303 <-> area 714: 1190 via 8496,1360
-- area 304 <-> area 362: 1824 via -17888,-17664
-- area 305 <-> area 312: 2290 via 18144,-20288
-- area 305 <-> area 521: 1917 via 16832,-19312
-- area 305 <-> area 522: 2127 via 17200,-19184
-- area 305 <-> area 851: 544 via 16800,-20240
-- area 306 <-> area 681: 45 via -16160,7936
+- area 292 <-> area 414: 1105 via -2352,18512
+- area 292 <-> area 838: 501 via -2784,18192
+- area 293 <-> area 692: 607 via 11088,-23920
+- area 294 <-> area 560: 816 via 17440,6176
+- area 294 <-> area 622: 1288 via 17552,5968
+- area 295 <-> area 470: 1446 via -2656,-1040
+- area 295 <-> area 471: 862 via -2208,-2096
+- area 295 <-> area 474: 1489 via -1664,-2032
+- area 295 <-> area 821: 898 via -2352,-1232
+- area 296 <-> area 644: 244 via -13280,3712
+- area 297 <-> area 688: 680 via -2416,23824
+- area 297 <-> area 719: 1757 via -3536,23888
+- area 297 <-> area 799: 286 via -2544,24112
+- area 298 <-> area 511: 1060 via 14400,9344
+- area 298 <-> area 610: 866 via 14496,9360
+- area 298 <-> area 727: 405 via 15120,9328
+- area 298 <-> area 849: 1042 via 15440,9488
+- area 299 <-> area 384: 1405 via 5040,14864
+- area 299 <-> area 394: 2060 via 5136,15968
+- area 299 <-> area 698: 375 via 4496,15392
+- area 301 <-> area 672: 845 via 8320,1456
+- area 301 <-> area 714: 1190 via 8496,1360
+- area 302 <-> area 788: 962 via -15952,-28624
+- area 304 <-> area 764: 865 via -24992,7488
+- area 304 <-> area 807: 1717 via -24880,7920
+- area 305 <-> area 362: 1824 via -17888,-17664
+- area 306 <-> area 312: 2290 via 18144,-20288
+- area 306 <-> area 521: 1917 via 16832,-19312
+- area 306 <-> area 522: 2127 via 17200,-19184
+- area 306 <-> area 853: 544 via 16800,-20240
+- area 307 <-> area 681: 45 via -16160,7936
 - area 308 <-> area 503: 898 via 2704,-22736
 - area 308 <-> area 665: 1032 via 3088,-22192
 - area 309 <-> area 431: 684 via -13584,-992
 - area 309 <-> area 433: 417 via -13632,-864
 - area 309 <-> area 733: 1216 via -13664,-1264
-- area 309 <-> area 844: 753 via -13280,-576
+- area 309 <-> area 846: 753 via -13280,-576
 - area 311 <-> area 739: 708 via -6720,1824
-- area 312 <-> area 822: 774 via 18832,-20288
+- area 312 <-> area 824: 774 via 18832,-20288
 - area 314 <-> area 408: 640 via -18576,-1808
 - area 314 <-> area 441: 484 via -18544,-1248
 - area 314 <-> area 734: 1046 via -18096,-1280
 - area 315 <-> area 445: 1092 via -8128,-15312
 - area 315 <-> area 728: 1231 via -7760,-14992
 - area 315 <-> area 804: 64 via -7664,-15632
-- area 316 <-> area 777: 64 via -27312,-24304
-- area 316 <-> area 807: 1731 via -26416,-24256
+- area 316 <-> area 773: 64 via -27344,-24304
+- area 316 <-> area 812: 1795 via -26416,-24256
 - area 317 <-> area 752: 1417 via -19696,21712
 - area 317 <-> area 753: 1154 via -20400,22064
 - area 318 <-> area 570: 1225 via 17200,16832
@@ -1417,43 +1415,45 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 321 <-> area 716: 453 via -16336,-3472
 - area 322 <-> area 490: 1440 via 17824,18576
 - area 322 <-> area 576: 997 via 17888,17952
-- area 322 <-> area 813: 448 via 17392,18224
-- area 323 <-> area 550: 160 via 11440,-17952
-- area 323 <-> area 832: 1177 via 11104,-17568
-- area 323 <-> area 855: 590 via 11728,-18192
+- area 322 <-> area 816: 448 via 17392,18224
+- area 323 <-> area 814: 736 via -26640,-14752
+- area 324 <-> area 550: 160 via 11440,-17952
+- area 324 <-> area 834: 1177 via 11104,-17568
+- area 324 <-> area 857: 590 via 11728,-18192
 - area 325 <-> area 375: 272 via -7792,18448
 - area 325 <-> area 400: 1195 via -7680,17792
 - area 325 <-> area 700: 730 via -7536,18256
-- area 325 <-> area 853: 702 via -7648,18608
+- area 325 <-> area 855: 702 via -7648,18608
 - area 326 <-> area 427: 988 via -15520,11680
-- area 326 <-> area 850: 258 via -15968,11792
+- area 326 <-> area 852: 258 via -15968,11792
 - area 327 <-> area 519: 384 via 18896,-12560
 - area 327 <-> area 591: 2284 via 18864,-13680
 - area 327 <-> area 629: 1505 via 19056,-11808
-- area 327 <-> area 838: 1448 via 18576,-13072
-- area 328 <-> area 626: 834 via -18512,-12784
-- area 328 <-> area 730: 345 via -18704,-12432
-- area 329 <-> area 811: 768 via -26640,-14768
+- area 327 <-> area 840: 1448 via 18576,-13072
+- area 328 <-> area 767: 1024 via -26096,6928
+- area 328 <-> area 809: 1154 via -26064,8016
+- area 329 <-> area 626: 834 via -18512,-12784
+- area 329 <-> area 730: 345 via -18704,-12432
 - area 331 <-> area 553: 803 via 10496,-11760
 - area 331 <-> area 578: 1398 via 10224,-11600
 - area 332 <-> area 520: 1720 via 16656,-16336
 - area 332 <-> area 530: 1216 via 15552,-16080
-- area 332 <-> area 839: 143 via 16112,-15696
-- area 334 <-> area 423: 737 via 3264,-27456
-- area 335 <-> area 387: 890 via 18944,-25648
-- area 335 <-> area 826: 1555 via 19296,-25760
-- area 336 <-> area 845: 769 via 13728,12032
-- area 336 <-> area 849: 842 via 14032,11728
-- area 337 <-> area 464: 1056 via 4128,-11264
-- area 337 <-> area 703: 702 via 4464,-10592
-- area 338 <-> area 573: 250 via 20352,17168
-- area 338 <-> area 819: 722 via 20352,16912
-- area 339 <-> area 606: 91 via 7184,1872
-- area 339 <-> area 696: 1604 via 6512,1456
+- area 332 <-> area 841: 143 via 16112,-15696
+- area 333 <-> area 423: 737 via 3264,-27456
+- area 334 <-> area 387: 890 via 18944,-25648
+- area 334 <-> area 828: 1555 via 19296,-25760
+- area 335 <-> area 847: 769 via 13728,12032
+- area 335 <-> area 851: 842 via 14032,11728
+- area 336 <-> area 464: 1056 via 4128,-11264
+- area 336 <-> area 703: 702 via 4464,-10592
+- area 337 <-> area 573: 250 via 20352,17168
+- area 337 <-> area 822: 722 via 20352,16912
+- area 338 <-> area 606: 91 via 7184,1872
+- area 338 <-> area 696: 1604 via 6512,1456
 - area 340 <-> area 594: 896 via 7600,8272
 - area 340 <-> area 603: 2267 via 7232,6752
 - area 340 <-> area 806: 792 via 7216,7728
-- area 341 <-> area 837: 385 via 21552,-28928
+- area 341 <-> area 839: 385 via 21552,-28928
 - area 342 <-> area 343: 1068 via 6368,-30048
 - area 347 <-> area 348: 1959 via 15216,-12528
 - area 350 <-> area 351: 1000 via 15824,-13488
@@ -1463,10 +1463,10 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 363 <-> area 364: 1060 via -20704,-9760
 - area 363 <-> area 366: 1915 via -19808,-9392
 - area 364 <-> area 365: 1032 via -20912,-10736
-- area 366 <-> area 840: 722 via -18512,-9472
+- area 366 <-> area 842: 722 via -18512,-9472
 - area 367 <-> area 368: 861 via -7440,-7376
 - area 367 <-> area 369: 2306 via -7104,-8848
-- area 377 <-> area 378: 3163 via -24480,-17600 (rocks 12)
+- area 377 <-> area 378: 3226 via -24512,-17600 (rocks 12)
 - area 381 <-> area 382: 1611 via 7152,16768
 - area 382 <-> area 383: 1250 via 7472,18144
 - area 385 <-> area 386: 1389 via 19792,-28640
@@ -1489,7 +1489,7 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 440 <-> area 441: 1379 via -18768,-368
 - area 442 <-> area 444: 2341 via -12544,-15952
 - area 442 <-> area 449: 513 via -12960,-15120
-- area 447 <-> area 792: 611 via -13456,-8832
+- area 447 <-> area 789: 611 via -13456,-8832
 - area 451 <-> area 452: 1385 via -3936,-27344
 - area 453 <-> area 454: 1389 via -3072,-23504
 - area 459 <-> area 611: 1842 via -3344,-29984
@@ -1544,14 +1544,14 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 571 <-> area 572: 1174 via 18928,16928
 - area 572 <-> area 573: 769 via 19888,17056
 - area 574 <-> area 575: 831 via 12832,-9216
-- area 577 <-> area 852: 1191 via 8640,-10960
+- area 577 <-> area 854: 1191 via 8640,-10960
 - area 579 <-> area 615: 1403 via 12512,-22704
 - area 581 <-> area 616: 1475 via 10032,-21888
 - area 583 <-> area 584: 1680 via 15600,11696
 - area 584 <-> area 585: 680 via 15888,10832
 - area 587 <-> area 588: 1797 via 19216,-17488
 - area 589 <-> area 590: 1056 via 16816,-14064
-- area 590 <-> area 839: 2247 via 16560,-14608
+- area 590 <-> area 841: 2247 via 16560,-14608
 - area 592 <-> area 593: 528 via 8080,10736
 - area 595 <-> area 596: 528 via 8592,-16464
 - area 598 <-> area 599: 854 via 20816,14704
@@ -1574,15 +1574,15 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 641 <-> area 642: 1116 via -14768,2336
 - area 642 <-> area 643: 1184 via -14144,3296
 - area 643 <-> area 644: 453 via -13552,3792
-- area 643 <-> area 842: 329 via -13856,3616
+- area 643 <-> area 844: 329 via -13856,3616
 - area 646 <-> area 647: 304 via -12256,1920
 - area 648 <-> area 649: 2532 via -11952,1264 (rocks 9)
-- area 650 <-> area 858: 1172 via -15616,-9648
+- area 650 <-> area 860: 1172 via -15616,-9648
 - area 651 <-> area 652: 2612 via 2736,-7488
 - area 654 <-> area 655: 629 via -17376,3104
 - area 657 <-> area 658: 739 via -16144,-9056
-- area 661 <-> area 662: 1630 via -24032,-6688
-- area 666 <-> area 854: 771 via 12400,-17968
+- area 661 <-> area 662: 1358 via -24080,-6736
+- area 666 <-> area 856: 771 via 12400,-17968
 - area 667 <-> area 668: 1195 via 6496,-192
 - area 667 <-> area 669: 1075 via 7024,-64
 - area 669 <-> area 670: 869 via 7776,-544
@@ -1597,13 +1597,13 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 690 <-> area 691: 933 via 11488,-22752
 - area 691 <-> area 692: 702 via 11520,-23504
 - area 693 <-> area 694: 577 via 19472,-5824
-- area 695 <-> area 835: 1048 via 20304,-7328
+- area 695 <-> area 837: 1048 via 20304,-7328
 - area 697 <-> area 698: 951 via 4240,15920
 - area 702 <-> area 703: 702 via 4928,-10128
 - area 707 <-> area 708: 611 via 7872,-2352
 - area 708 <-> area 709: 1482 via 8576,-1760
 - area 710 <-> area 711: 910 via -944,-9392
-- area 712 <-> area 713: 1090 via -26032,13584
+- area 712 <-> area 713: 1000 via -26096,13520
 - area 715 <-> area 716: 472 via -16064,-3520
 - area 717 <-> area 719: 570 via -4576,23952
 - area 720 <-> area 721: 401 via -17568,5520
@@ -1615,52 +1615,53 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - area 745 <-> area 751: 928 via 12048,-28288
 - area 747 <-> area 751: 1408 via 11024,-28640
 - area 749 <-> area 750: 358 via 11760,-27456
-- area 750 <-> area 808: 551 via 11376,-27696
+- area 750 <-> area 810: 551 via 11376,-27696
 - area 756 <-> area 757: 476 via -26272,22640
 - area 757 <-> area 758: 1530 via -27056,23264
-- area 759 <-> area 760: 1118 via -26608,3952
-- area 760 <-> area 761: 2050 via -25984,2864
-- area 762 <-> area 763: 1447 via -24960,4848
-- area 763 <-> area 764: 1219 via -24224,3840
-- area 766 <-> area 767: 1536 via -27936,4528
-- area 768 <-> area 769: 446 via -24640,8640
-- area 769 <-> area 821: 1323 via -24912,8288
-- area 770 <-> area 771: 1334 via -25664,7792
-- area 772 <-> area 773: 744 via -25488,-25888
-- area 773 <-> area 774: 506 via -25536,-26368
-- area 775 <-> area 776: 711 via -27936,-25136
-- area 776 <-> area 777: 800 via -27664,-24544
-- area 778 <-> area 779: 315 via -22880,-31056
-- area 779 <-> area 780: 480 via -22736,-30752
-- area 781 <-> area 782: 1742 via -26048,-30272
-- area 782 <-> area 783: 1159 via -27440,-29904
-- area 784 <-> area 785: 1299 via -20448,-29136
-- area 786 <-> area 787: 2005 via -21024,-26672
-- area 788 <-> area 789: 1875 via -18944,-25728
-- area 789 <-> area 817: 618 via -18384,-25216
-- area 790 <-> area 791: 1647 via -19456,-29984
-- area 794 <-> area 795: 885 via -27824,-27264
-- area 795 <-> area 796: 517 via -27680,-26736
-- area 797 <-> area 798: 666 via -23856,-3776 (rocks 7)
-- area 798 <-> area 799: 685 via -24256,-3776 (rocks 7)
-- area 800 <-> area 801: 375 via -2480,24352
-- area 802 <-> area 803: 973 via -17312,-26192
+- area 759 <-> area 760: 1406 via -24896,384
+- area 759 <-> area 817: 1160 via -24912,-512
+- area 762 <-> area 763: 1218 via -24528,5616
+- area 763 <-> area 764: 1616 via -24608,7024
+- area 765 <-> area 766: 2092 via -26272,4224
+- area 766 <-> area 803: 1195 via -26304,2592
+- area 768 <-> area 769: 446 via -25344,-25792
+- area 769 <-> area 770: 648 via -25440,-26272
+- area 771 <-> area 772: 722 via -27936,-25168
+- area 772 <-> area 773: 820 via -27696,-24560
+- area 774 <-> area 775: 362 via -22896,-30992
+- area 775 <-> area 776: 353 via -22752,-30688
+- area 777 <-> area 778: 1622 via -25984,-30272
+- area 778 <-> area 779: 1286 via -27376,-29904
+- area 780 <-> area 781: 1299 via -20448,-29136
+- area 782 <-> area 783: 2005 via -21024,-26672
+- area 784 <-> area 785: 1875 via -18944,-25728
+- area 785 <-> area 820: 618 via -18384,-25216
+- area 786 <-> area 787: 1647 via -19456,-29984
+- area 790 <-> area 791: 2950 via -26672,-29008
+- area 792 <-> area 793: 584 via -27968,-27216
+- area 793 <-> area 794: 521 via -27824,-26752
+- area 795 <-> area 796: 716 via -23824,-3792 (rocks 7)
+- area 796 <-> area 797: 800 via -24224,-3792 (rocks 7)
+- area 798 <-> area 799: 375 via -2480,24352
+- area 800 <-> area 801: 905 via -17296,-26224
+- area 802 <-> area 803: 500 via -26384,1808
 - area 805 <-> area 806: 1092 via 6368,7344
-- area 808 <-> area 809: 629 via 10848,-27936
-- area 810 <-> area 811: 1105 via -27184,-14288
-- area 812 <-> area 813: 1229 via 17008,18928
-- area 815 <-> area 816: 845 via -21632,-25312
-- area 825 <-> area 826: 462 via 20112,-26352
-- area 827 <-> area 828: 739 via -17456,13568
-- area 829 <-> area 830: 1742 via 10752,-14976
-- area 831 <-> area 832: 746 via 10384,-16944
-- area 833 <-> area 834: 481 via -18784,4256
-- area 840 <-> area 841: 635 via -17920,-9600
-- area 843 <-> area 844: 887 via -12720,-96
-- area 846 <-> area 847: 631 via 16112,9856
-- area 848 <-> area 849: 802 via 14640,11440
-- area 854 <-> area 855: 417 via 12160,-18368
-- area 856 <-> area 857: 2151 via -12432,-18064
+- area 808 <-> area 809: 845 via -25824,8960
+- area 810 <-> area 811: 629 via 10848,-27936
+- area 813 <-> area 814: 1136 via -27200,-14288
+- area 815 <-> area 816: 1229 via 17008,18928
+- area 818 <-> area 819: 845 via -21632,-25312
+- area 827 <-> area 828: 462 via 20112,-26352
+- area 829 <-> area 830: 739 via -17456,13568
+- area 831 <-> area 832: 1742 via 10752,-14976
+- area 833 <-> area 834: 746 via 10384,-16944
+- area 835 <-> area 836: 481 via -18784,4256
+- area 842 <-> area 843: 635 via -17920,-9600
+- area 845 <-> area 846: 887 via -12720,-96
+- area 848 <-> area 849: 631 via 16112,9856
+- area 850 <-> area 851: 802 via 14640,11440
+- area 856 <-> area 857: 417 via 12160,-18368
+- area 858 <-> area 859: 2151 via -12432,-18064
 
 ## Edges behind rocks
 
@@ -1675,16 +1676,16 @@ Check suspicious ones in the editor at the 'via' point: a wall, cliff or mountai
 - Venture Bay <-> area 392 (cost 710, rock group 0)
 - Venture Bay <-> area 697 (cost 1245, rock group 0)
 - area 192 <-> area 436 (cost 1363, rock group 2)
-- area 196 <-> area 797 (cost 2081, rock group 7)
-- area 197 <-> area 799 (cost 2081, rock group 7)
-- area 236 <-> area 799 (cost 2398, rock group 7)
+- area 195 <-> area 795 (cost 2145, rock group 7)
+- area 196 <-> area 797 (cost 2145, rock group 7)
+- area 210 <-> area 662 (cost 3771, rock group 7)
 - area 264 <-> area 640 (cost 231, rock group 9)
 - area 264 <-> area 647 (cost 1563, rock group 9)
 - area 264 <-> area 649 (cost 320, rock group 9)
-- area 264 <-> area 842 (cost 2699, rock group 9)
-- area 264 <-> area 843 (cost 1060, rock group 9)
-- area 265 <-> area 304 (cost 2895, rock group 10)
-- area 377 <-> area 378 (cost 3163, rock group 12)
+- area 264 <-> area 844 (cost 2699, rock group 9)
+- area 264 <-> area 845 (cost 1060, rock group 9)
+- area 265 <-> area 305 (cost 2895, rock group 10)
+- area 377 <-> area 378 (cost 3226, rock group 12)
 - area 648 <-> area 649 (cost 2532, rock group 9)
-- area 797 <-> area 798 (cost 666, rock group 7)
-- area 798 <-> area 799 (cost 685, rock group 7)
+- area 795 <-> area 796 (cost 716, rock group 7)
+- area 796 <-> area 797 (cost 800, rock group 7)

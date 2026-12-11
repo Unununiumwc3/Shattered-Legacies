@@ -1,0 +1,51 @@
+{
+  "OldId": "ewsp",
+  "NewId": "nZy3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Timbermaw Wisp"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Awha"
+    },
+    {
+      "Id": "ubui",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ugol",
+      "Value": 60
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A spirit of the forest that serves the furbolgs. Gathers lumber from the trees of Timbermaw Hold for the Totem Lodge's researches. At most 3."
+    }
+  ]
+}

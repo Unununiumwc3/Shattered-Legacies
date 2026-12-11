@@ -1,6 +1,9 @@
+using System.Collections.Generic;
 using MacroTools.Artifacts;
 using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Setup;
+using WCSharp.Api.Enums;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
@@ -16,6 +19,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
   //   no longer rule the furbolgs (that also ends a hand-over trick). From then on the Claw is their seat: whoever
   //   carries it is their master; the Furbolgs carrying it themselves change nothing (they keep their team).
   // - Never defeated. No bot hook: bots fight the satyrs as any enemy once they are hostile.
+  // 0.81.3 (maintainer): the Claw's bonus for every furbolg depends on who holds it (Bonus / Apply, from
+  // FurbolgFallback's crafts loop): Xavius (the Nightmare) -> Deadwood Corruption (chaos attacks, +8 damage); a furbolg
+  // or the Night Elves' team -> Ursoc's Blessing (+3 armour, +3 life regeneration); the Burning Legion's or the Old
+  // Gods' team -> Deadwood Corruption; anyone else -> Tribal Haste (+10% attack speed); lying on the ground -> none.
   internal static class FurbolgClaw
   {
     private static unit _xavius;
@@ -72,6 +79,69 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       }
 
       AiApi.LogPin("Furbolgs: the Claw is lost to " + name);
+    }
+
+    internal const int NoBonus = 0;
+    internal const int Blessing = 1;
+    internal const int Corruption = 2;
+    internal const int Haste = 3;
+    private static readonly Dictionary<unit, AttackType> _attack = new();
+
+    internal static int Bonus(player furbolgs)
+    {
+      var u = _claw?.OwningUnit;
+      if (u == null || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        return NoBonus;
+      }
+
+      if (u == _xavius || u == _perotharn)
+      {
+        return Corruption;
+      }
+
+      var holder = GetOwningPlayer(u);
+      if (holder == furbolgs)
+      {
+        return Blessing;
+      }
+
+      if (GetPlayerId(holder) >= 24)
+      {
+        return NoBonus;
+      }
+
+      var team = holder.GetPlayerData().Team;
+      if (team != null && team == TeamSetup.NightElves)
+      {
+        return Blessing;
+      }
+
+      if (team != null && (team == TeamSetup.Legion || team == TeamSetup.OldGods))
+      {
+        return Corruption;
+      }
+
+      return Haste;
+    }
+
+    internal static void Apply(unit u, int bonus)
+    {
+      FurbolgFallback.Have(u, Objects0813.ClawUrsocsBlessingArmor, bonus == Blessing);
+      FurbolgFallback.Have(u, Objects0813.ClawUrsocsBlessingRegen, bonus == Blessing);
+      FurbolgFallback.Have(u, Objects0813.ClawDeadwoodCorruption, bonus == Corruption);
+      FurbolgFallback.Have(u, Objects0813.ClawTribalHaste, bonus == Haste);
+      var chaos = _attack.ContainsKey(u);
+      if (bonus == Corruption && !chaos)
+      {
+        _attack[u] = u.AttackAttackType1;
+        u.AttackAttackType1 = AttackType.Chaos;
+      }
+      else if (bonus != Corruption && chaos)
+      {
+        u.AttackAttackType1 = _attack[u];
+        _attack.Remove(u);
+      }
     }
 
     private static void Hostile(unit u)

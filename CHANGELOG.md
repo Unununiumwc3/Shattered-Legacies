@@ -5,6 +5,74 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.81.3 - Deepholm as a snake, Deathwing's ritual, the Spider Kingdom, Timbermaw, the Orgrimmar portal
+
+### Map
+
+Agreed with the maintainer on 2026-12-10. One-shot terrain tool `tools/shattered-legacies/terrain/
+void_layout_0813.py`; the CPs and creeps come from `content/void_dungeons.py` / `content/dungeon_content.py`, the new
+objects from `content/content_0813.py`.
+
+- **Deepholm, a snake**: lane 1 north, a corner, lane 2 south, a corner, lane 3 north to Lorthuna's Gate and the exit
+  (about 30,000 walking from the base to the gate). The hills are defence lines on the ridges between the lanes: each
+  is reached by a ramp from the lane nearer the base and looks down on the lane before it, no shortcut. The extra ramp
+  north-west of the old forge, WL's Silithid building in the passage below Deepholm and the crystal in it are gone; 11
+  more creep camps. The passage to Ny'alotha leaves Deathwing's forge alcove (shorter).
+- **The cult's base and Deathwing swapped**: the camp lies in the south-west; the only way out passes the ritual circle
+  before Deathwing's forge. Every 12 s the cult's strongest unit in the circle is sacrificed (a quarter of its maximum
+  life counts; 20,000 is everything). **Deathwing wakes on turn 30 at the earliest** and rises with the sacrificed
+  share of his life (at least 10%). He has no regeneration and cannot be healed, is spell immune (also against allies)
+  and has no inventory. If "The Hour of Twilight" finishes first, Deathwing rises over Grim Batol and the ritual ends;
+  after the ritual the quest pays 2,000 gold instead (one Deathwing only).
+- **The ritual looks like one**: Deathwing lies dark and slow and glows redder as the sacrifice grows; four cultists pour
+  red beams into him, fire pillars round the forge, a beam and blood for every victim, a progress bar over the forge.
+  The dormant Deathwing is no longer green (his base, the Nether Dragon, tinted the model).
+- **"Ritual of the Rift" is a quest** (no research, no tome): hold Lorthuna's Gate and keep a hero in the rune circle
+  before the exit for 30 seconds (a bot: holding the gate is enough).
+- **Azjol-Nerub**: the arch on its east side opens into a corridor to a new **gate hall** in the north-east with two
+  doors -- Sapphiron's gate and a copy of the Icecrown Glacier wall between two spider statues, each a waygate to its
+  original (rune doors in front of the door doodads). A uniform rock rim all round. The Undercity moved 1,536 further east.
+- **The Spider Throne** is twice the size. **Queen Nezar'Azret** stands by it as a boss: 3,000 hit points, Impale and Web
+  besides her old spells, spiderlings below half her life, she drops the Orb of Venom.
+- **Crypt fiends**: the Scourge start with 6; holding the Spider Throne lifts the limit. **War of the Spider** has no
+  turn limit any more. Ahn'Qiraj trains up to **3 spider lords** at the throne.
+- **The Nerubian Tunnels**: the rocks are the only barrier (Ahn'Qiraj's decoration in front of them is gone); the floor
+  changes from sand through Nerubian stone to frost; a rock rim where the floor met the void (also the open north end);
+  a Silithid hive, rubble, webs, eggs, drifting dust, a dead end with an Arachnathid Overlord.
+- **The Sundered Tunnels** (Ahn'Qiraj): needs the **War of the Shifting Sands** (Nordrassil), then four of the swarm dig
+  at the sealed wall for 90 seconds (progress bar; a bot digs by itself). Three invulnerable **Aqir Waystones** along the
+  tunnels: once one of the swarm reaches one, Ahn'Qiraj's units move at double speed in its stretch.
+- **"Reunited Azj'Aqir"** (was "Reclaim Azjol-Nerub"): the Spider Throne and +10% attack speed, +1 armour for all of
+  Ahn'Qiraj's units.
+- **Timbermaw Hold**: the way in is a cave by Nordrassil; the Totem Lodge of Ursoc stands inside and is the tribes' tech
+  building: up to **3 wisps** gather lumber from the den's trees, and the lodge researches **Thick Hide** (+2 armour),
+  **Ursine Fury** (+15% attack speed) and **Ancestral Vigor** (+150 life) for every furbolg. Every Furbolg has **Maul**
+  (15% chance to stun). The turn's furbolgs gather inside the den (no more spawn-killing at Nordrassil). A rock rim and a
+  ring of trees round the den.
+- **The Claw of Ursoc** blesses by its holder: Xavius or the Burning Legion's / Old Gods' team -> Deadwood Corruption
+  (chaos attacks, +8 damage); a furbolg or the Night Elves' team -> Ursoc's Blessing (+3 armour, +3 life regeneration);
+  anyone else -> Tribal Haste (+10% attack speed).
+- **Furbolg quests**: "Seeds of Vordrassil" (a hero visits Vordrassil, Shaladrassil and Seradane) plants a sapling of
+  Vordrassil in the den -- it counts as a world tree of theirs; "The Bear Gods Awaken" (the sapling and three world trees
+  for their side) wakes **Ursoc and Ursol**.
+- **Nafien**: the Ancestral Totem has a model now (also the Shrine of Ursoc); Entangling Roots also roots up to 4 random
+  enemies near the target.
+- **The Exodar**: the water north of the hull is void; the trees round the airlock became a landing deck.
+- **The Old Gods rift** (Maw of Gor'ma <-> Twilight Highlands) is removed. New: **"Reunite the Horde"** (Orcish Horde,
+  hold Dragonmaw Port) unlocks **Portal to Orgrimmar** at the Hourglass of Fate (100 gold) -- WL's portal at the port
+  and a second one before Orgrimmar, both ways, for everyone.
+
+### Bot
+
+- The Old Gods rift's wave, portal link and pseudo-portal are gone (`-ogrift` too); the Orgrimmar portal is a live
+  waygate pair (the live portal check finds it). A bot researches Portal to Orgrimmar as soon as it may.
+- Routes regenerated (Deepholm's snake, the tunnels' rocks, Timbermaw's trees).
+
+### Tools
+
+- `content/content_0813.py` (new objects, ids `?Zy?`), `terrain/void_layout_0813.py` (one-shot). `content_0812.py` no
+  longer writes the Ritual of the Rift research; `void_dungeons.py`: the Rune Door and the Timbermaw cave gates.
+
 ## 0.81.2 - The Twilight's Hammer starts in Deepholm; Azjol-Nerub joins the Nerubian Tunnels
 
 ### Map

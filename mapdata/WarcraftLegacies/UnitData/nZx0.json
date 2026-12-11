@@ -71,19 +71,9 @@
       "Value": "buildings\\other\\NerubianZiggurat\\NerubianZiggurat.mdl"
     },
     {
-      "Id": "usca",
-      "Type": 1,
-      "Value": 1.7
-    },
-    {
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNNerubianQueen.blp"
-    },
-    {
-      "Id": "upat",
-      "Type": 3,
-      "Value": "PathTextures\\8x8SimpleSolid.tga"
     },
     {
       "Id": "uhpm",
@@ -137,6 +127,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "The seat of the Spider Kingdom. Trains nerubians for its master; provides 10 food.|n|n|cffffcc00The Scourge win it in War of the Spider, Ahn'Qiraj in Reclaim Azjol-Nerub.|r"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 3.4
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": "PathTextures\\16x16SimpleSolid.tga"
     }
   ]
 }

@@ -16,11 +16,6 @@
       "Value": "Nafien"
     },
     {
-      "Id": "uhab",
-      "Type": 3,
-      "Value": "AEer,AZu0,AZu1,AZu2,Aamk"
-    },
-    {
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv"
@@ -86,6 +81,11 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZys,AZu0,AZu1,AZu2,Aamk"
     }
   ]
 }

@@ -31,7 +31,9 @@ public static class ScourgeObjectInfo
     yield return new(UNIT_UGHO_GHOUL_SCOURGE, Unlimited, new List<UnitCategory> { Fighter, Builder });
     yield return new(UNIT_UABO_ABOMINATION_SCOURGE, Unlimited, Tank);
     yield return new(UNIT_UMTW_MEAT_WAGON_SCOURGE, 8, Siege);
-    yield return new(UNIT_UCRY_CRYPT_FIEND_SCOURGE, Unlimited, Marksman);
+    // [SL] 0.81.3 (maintainer): 6 crypt fiends until the Scourge hold the Spider Throne of Azjol-Nerub (no limit then)
+    yield return new(UNIT_UCRY_CRYPT_FIEND_SCOURGE, 6, Marksman,
+      "holding the Spider Throne of Azjol-Nerub (War of the Spider)");
     yield return new(UNIT_UGAR_GARGOYLE_SCOURGE, 12, new List<UnitCategory> { Flyer, AntiAir });
     yield return new(UNIT_H02G_VRYKUL_WARRIOR_SCOURGE, Unlimited, Fighter);
     yield return new(UNIT_H061_VRYKUL_BERSERK_SCOURGE, 12, Fighter);

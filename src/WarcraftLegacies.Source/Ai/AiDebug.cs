@@ -105,7 +105,6 @@ public static class AiDebug
     RegisterLoose("-ferry", AiFerries.OnCommand, Level.Control);          // 0.50: -ferry on|off (bot ferries)
     RegisterLoose("-recall", AiRecall.OnCommand, Level.Control);          // 0.79.0: -recall on|off (HQ teleport)
     RegisterLoose("-spells", AiSpells.OnCommand, Level.Control);          // 0.70.0: -spells on|off|ab|ab2
-    Register("-ogrift", OnOgRift, Level.Control);   // 0.37 (replaces -ogwave)
     Register("-gold0", () => SetGold(0), Level.Control);
     Register("-gold50", () => SetGold(50), Level.Control);
     Register("-gold100", () => SetGold(100), Level.Control);
@@ -542,11 +541,6 @@ public static class AiDebug
     DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 6, "bot gold bonus = " + I2S(amount));
   }
 
-  private static void OnOgRift()
-  {
-    AiGates.ForceOldGodsRift();
-    DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8, "|cffaa00ffOld Gods rift forced open.|r");
-  }
 
   // Report the identity of the selected unit: type id as decimal AND 4-char rawcode (so FourCC byte-order
   // mistakes are obvious), plus name, owner and position. Read-only -> lockstep-safe, fine to leave in.

@@ -243,8 +243,7 @@ namespace WarcraftLegacies.Source.Ai
     //  - 0.49: Tomb of Sargeras <-> Argus, BOTH WAYS (maintainer): open once the Legion is summoned OR the Tomb of
     //    Sargeras CP (n00J) is held by any player (AiGates.TombPortalOpen, gate "tombportal"). The Argus end stands
     //    beside WL's interior Demon Portal (n03C, Antoran) -- before 0.49 one-way, behind the Tomb quest.
-    //  - Old Gods rift, both ways: Maw of Gor'ma <-> Twilight Highlands (gate "oldgods", AiGates). Replaces the bot's
-    //    visible rift waygates; WL's preplaced portal in the Twilight Highlands stays.
+    //  - (0.37-0.81.2: the Old Gods rift, Maw of Gor'ma <-> Twilight Highlands -- removed in 0.81.3)
     private const float TombX = -736f;   // Regions.Sargeras_Entrance (the Tomb visit spot), open ground +-200
     private const float TombY = 8336f;
     private const float TombLandX = -736f; // arrivals from Argus: 400 south of the entry (walkable +-128)
@@ -255,8 +254,6 @@ namespace WarcraftLegacies.Source.Ai
     private const float ArgusLandY = -28656f;
     private static unit _tombMarker;
     private static unit _argusMarker;
-    private static unit _riftMaw;
-    private static unit _riftHigh;
     internal static string BotPortals = "-";
 
     internal static unit Marker(unit m, float x, float y)
@@ -290,21 +287,6 @@ namespace WarcraftLegacies.Source.Ai
         if (AiRouteLive.AddPortalEdge(_argusMarker, TombLandX, TombLandY))
         {
           BotPortals = BotPortals + " Argus->tomb";
-        }
-      }
-
-      if (SimpleBot.GateOpen("oldgods"))
-      {
-        _riftMaw = Marker(_riftMaw, AiConfig.RiftMawX, AiConfig.RiftMawY);
-        _riftHigh = Marker(_riftHigh, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY);
-        if (AiRouteLive.AddPortalEdge(_riftMaw, AiConfig.RiftHighlandsX, AiConfig.RiftHighlandsY))
-        {
-          BotPortals = BotPortals + " rift->Highlands";
-        }
-
-        if (AiRouteLive.AddPortalEdge(_riftHigh, AiConfig.RiftMawX, AiConfig.RiftMawY))
-        {
-          BotPortals = BotPortals + " rift->Maw";
         }
       }
 

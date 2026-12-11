@@ -7,25 +7,30 @@ using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer
 {
   /// <summary>
-  /// §4.1 Twilight's Hammer — Deepholm Rift &amp; Reforge the Destroyer (5-minute troop sacrifice ritual).
-  /// 0.81.2 (maintainer): the cult starts in Deepholm (TwilightStart). The rift opens when it holds Lorthuna's Gate
-  /// (the CP by Deepholm's exit: grants the condition) and has researched the Ritual of the Rift at a hall
-  /// (content_0812.py) -- no turn any more. A bot orders the research as soon as it may.
+  /// §4.1 Twilight's Hammer — Deepholm Rift &amp; Reforge the Destroyer (troop sacrifice ritual).
+  /// 0.81.3 (maintainer): Deepholm is a snake (tools/shattered-legacies/terrain/void_layout_0813.py). The cult's base
+  /// lies in the south-west; its only way out runs through the Stonecore, past the ritual circle before Deathwing's
+  /// forge -- an army walking out (a bot's too) feeds him: every 12 s the strongest of the cult's units in the circle is
+  /// sacrificed (a quarter of its maximum life counts). Deathwing wakes on turn 30 at the earliest (30 minutes); the
+  /// sacrifice decides his strength -- he rises with that share of his life (SacrificeGoal = 100 %, at least 10 %).
+  /// He then has no regeneration and cannot be healed (DeathwingHealth), is spell immune and has no inventory
+  /// (content_0813.py). The rift out of Deepholm is the quest "Ritual of the Rift" (QuestRitualOfTheRift).
   /// </summary>
   internal static class DeepholmEvent
   {
     private const float ArchX = 19066.375f;
     private const float ArchY = -7316.7227f;
-    // 0.81.2: Deepholm rebuilt (tools/shattered-legacies/terrain/void_layout_0812.py) -- on the Crimson Expanse
-    // above the Stonecore, north of the Deepholm Core
-    private const float ForgeX = -27132f;
-    private const float ForgeY = 2480f;
-    private const float RitualX = -27132f;
-    private const float RitualY = 2180f;
+    // void_layout_0813.py: Deathwing in the Stonecore's forge alcove, the circle on the way out of the base
+    internal const float ForgeX = -24416f;
+    internal const float ForgeY = -970f;
+    internal const float RitualX = -25066f;
+    internal const float RitualY = -20f;
     private const float RitualRadius = 360f;
-    private const float SacrificeCooldown = 12.0f; // 25 intervals x 12s = 300s (~5 min) for fastest legal mix (6 Battlemasters + 20 Dragonspawn)
-    private const float TargetHealth = 12000f;
-    private const float StartHealth = 2000f; // 10,000 HP short of full health
+    private const float SacrificeCooldown = 12.0f;
+    private const float SacrificeGoal = 20000f;  // 25 % of the sacrificed units' maximum life adds up to this = 100 %
+    private const float MinimumShare = 0.10f;    // he does not wake below this share
+    internal const int AwakenTurn = 30;          // turns are 60 s: 30 minutes
+    private const float StartHealth = 2000f;
 
     private static readonly int DormantDeathwingId = FourCC("nZw8");
     private static readonly int LocustAbil = FourCC("Aloc");
@@ -37,11 +42,55 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
     private static player _twilight;
     private static unit _dormant;
     private static float _cooldown;
+    private static float _sacrificed;
     private static texttag _progressTag;
     private static effect _ritualRing;
     private static readonly List<unit> _smiths = new();
     private static readonly List<lightning> _beams = new();
+    private static readonly List<effect> _fires = new();
     private static readonly List<unit> _chamberProducers = new();
+
+    internal static bool RiftOpen => _riftOpen;
+    internal static bool Awakened => _awakened;
+
+    // The Hour of Twilight woke him over Grim Batol first: the forge goes cold.
+    internal static void Cancel()
+    {
+      if (_awakened)
+      {
+        return;
+      }
+
+      _awakened = true;
+      ClearRitual();
+      if (_dormant != null)
+      {
+        RemoveUnit(_dormant);
+        _dormant = null;
+      }
+    }
+
+    private static void ClearRitual()
+    {
+      if (_progressTag != null)
+      {
+        DestroyTextTag(_progressTag);
+        _progressTag = null;
+      }
+
+      if (_ritualRing != null)
+      {
+        DestroyEffect(_ritualRing);
+        _ritualRing = null;
+      }
+
+      for (var i = 0; i < _beams.Count; i++) DestroyLightning(_beams[i]);
+      _beams.Clear();
+      for (var i = 0; i < _fires.Count; i++) DestroyEffect(_fires[i]);
+      _fires.Clear();
+      for (var i = 0; i < _smiths.Count; i++) RemoveUnit(_smiths[i]);
+      _smiths.Clear();
+    }
 
     internal static void Setup(player twilightPlayer)
     {
@@ -55,9 +104,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
       PrepareChamber();
       WatchDeepholmCp();
-      WatchRitual();
 
-      // Phase 1: flicker staggered Purge animations at the arch until the rift opens
+      // the arch in the Highlands flickers until the rift opens
       var step = 0;
       AiRepeat flicker = null;
       flicker = AiApi.Every("deepholm rift", 1.2f, () =>
@@ -73,6 +121,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         var oy = ((step / 3) % 2 == 0 ? 30f : -30f);
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\Purge\\PurgeBuffTarget.mdl", ArchX + ox, ArchY + oy));
       });
+
+      // the ritual runs from the start: every army that walks out of the base passes the circle
+      AiRepeat rit = null;
+      rit = AiApi.Every("deepholm ritual", 1f, () =>
+      {
+        if (_awakened || _dormant == null || GetUnitTypeId(_dormant) == 0)
+        {
+          rit.Stop();
+          return;
+        }
+
+        if (GameTimeManager.Turn >= AwakenTurn && _sacrificed >= SacrificeGoal * MinimumShare)
+        {
+          AwakenDeathwing();
+          return;
+        }
+
+        if (_cooldown > 0f)
+        {
+          _cooldown -= 1f;
+          return;
+        }
+
+        TrySacrifice();
+      });
     }
 
     private static void PrepareChamber()
@@ -80,13 +153,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       var passive = Player(PLAYER_NEUTRAL_PASSIVE);
       var waiting = Player(26);
 
-      _dormant = CreateUnit(passive, DormantDeathwingId, ForgeX, ForgeY, 270f);
+      // Deathwing lies chained in the forge: dark as cooling stone, slow, glowing redder as the sacrifice grows
+      _dormant = CreateUnit(passive, DormantDeathwingId, ForgeX, ForgeY, 135f);
       SetUnitState(_dormant, UNIT_STATE_LIFE, StartHealth);
       SetUnitInvulnerable(_dormant, true);
+      SetUnitTimeScale(_dormant, 0.15f);
+      Tint();
 
-      // 4 cultist smiths visibly channeling around dormant Deathwing
-      float[] ox = { -260f, 260f, -220f, 220f };
-      float[] oy = { -160f, -160f, 180f, 180f };
+      // four cultist casters pour fire into him; fire pillars round the forge
+      float[] ox = { -330f, 330f, -300f, 300f };
+      float[] oy = { -200f, -200f, 240f, 240f };
       for (var i = 0; i < 4; i++)
       {
         var cx = ForgeX + ox[i];
@@ -94,25 +170,45 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         var c = CreateUnit(passive, TwilightHammerObjects.Cultist, cx, cy, Atan2(ForgeY - cy, ForgeX - cx) * 57.29578f);
         UnitAddAbility(c, LocustAbil);
         SetUnitInvulnerable(c, true);
-        // The Flagellant model loops Stand Work while the ritual beam is active.
+        SetUnitVertexColor(c, 150, 90, 255, 255);
         SetUnitAnimation(c, "stand work");
         _smiths.Add(c);
-        _beams.Add(AddLightningEx("DRAB", true, cx, cy, 70f, ForgeX, ForgeY, 200f));
+        _beams.Add(AddLightningEx("AFOD", true, cx, cy, 70f, ForgeX, ForgeY, 160f));
       }
 
-      // Visibly marked ritual sacrifice area
+      for (var i = 0; i < 5; i++)
+      {
+        var a = i * 1.2566f;
+        _fires.Add(AddSpecialEffect("Doodads\\Cinematic\\FirePillarMedium\\FirePillarMedium.mdl",
+          ForgeX + 470f * Cos(a), ForgeY + 470f * Sin(a)));
+      }
+
+      // the sacrifice circle on the way out of the base
       _ritualRing = AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", RitualX, RitualY);
 
-      // Chamber production buildings handed over while Twilight holds the Deepholm Core CP (0.81.2: its start CP --
-      // they stand in the Stonecore camp)
-      var b1 = CreateUnit(waiting, FourCC("oZw4"), -26240f, 256f, 270f);
-      var b2 = CreateUnit(waiting, FourCC("oZw7"), -27712f, -1088f, 270f);
+      // Chamber production buildings handed over while Twilight holds the Deepholm Core CP (its start CP: they stand
+      // in the camp)
+      var b1 = CreateUnit(waiting, FourCC("oZw4"), -26550f, 200f, 270f);
+      var b2 = CreateUnit(waiting, FourCC("oZw7"), -27722f, -1150f, 270f);
       SetUnitInvulnerable(b1, true);
       SetUnitInvulnerable(b2, true);
       _chamberProducers.Add(b1);
       _chamberProducers.Add(b2);
 
       UpdateProgressTag();
+    }
+
+    private static float Share() => _sacrificed / SacrificeGoal > 1f ? 1f : _sacrificed / SacrificeGoal;
+
+    private static void Tint()
+    {
+      if (_dormant == null)
+      {
+        return;
+      }
+
+      var f = Share();
+      SetUnitVertexColor(_dormant, 60 + R2I(195f * f), 45 + R2I(40f * f), 40, 255);
     }
 
     private static void WatchDeepholmCp()
@@ -138,78 +234,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
             {
               SetUnitOwner(b, _twilight, true);
               SetUnitInvulnerable(b, false);
-              IssuePointOrder(b, "setrally", RitualX, RitualY);
             }
           }
 
           DisplayTimedTextToPlayer(_twilight, 0, 0, 15f,
-            "|cffff6600Deepholm Core held!|r The War Camp and the Dragon Hatchery serve the cult. Once the rift is open, rally combat troops into the glowing ritual circle before Deathwing to reforge the Destroyer.");
+            "|cffff6600Deepholm Core held!|r The War Camp and the Dragon Hatchery serve the cult. Every army that leaves "
+            + "the base passes the glowing circle before Deathwing: its strongest unit is sacrificed every 12 seconds. "
+            + "Deathwing wakes on turn 30 at the earliest -- the more you sacrifice, the stronger he rises.");
         }
       });
     }
 
-    // 0.81.2: Lorthuna's Gate held -> the Ritual of the Rift may be researched; its end opens the rift
-    private static void WatchRitual()
+    // the quest "Ritual of the Rift": the gate out of Deepholm opens (the world end at the Highlands' arch)
+    internal static void OpenRift()
     {
-      var done = CreateTrigger();
-      TriggerRegisterPlayerUnitEvent(done, _twilight, EVENT_PLAYER_UNIT_RESEARCH_FINISH, null);
-      TriggerAddAction(done, () =>
+      if (_riftOpen)
       {
-        if (GetResearched() == Events.Objects0812.RitualOfTheRift && !_riftOpen)
-        {
-          AiApi.Safe("deepholm rift", OpenRift);
-        }
-      });
-
-      var granted = false;
-      AiRepeat watch = null;
-      watch = AiApi.Every("lorthuna's gate", 3f, () =>
-      {
-        if (_riftOpen)
-        {
-          watch.Stop();
-          return;
-        }
-
-        var cp = AiApi.SafeCp(DungeonObjects.LorthunasGate);
-        if (!granted && cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) == _twilight)
-        {
-          granted = true;
-          SetPlayerTechResearched(_twilight, Events.Objects0812.RitualOfTheRiftCondition, 1);
-          DisplayTimedTextToPlayer(_twilight, 0, 0, 15f,
-            "|cffff6600Lorthuna's Gate is ours!|r Research the Ritual of the Rift at your hall to open the way to the Twilight Highlands.");
-        }
-
-        if (granted && AiApi.IsBot(_twilight) && GetPlayerTechCount(_twilight, Events.Objects0812.RitualOfTheRift, true) == 0)
-        {
-          OrderRitual();
-        }
-      });
-    }
-
-    // a bot: the first hall that takes the order researches the ritual (free, like the other event researches)
-    private static void OrderRitual()
-    {
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, _twilight, null);
-      unit u;
-      var ordered = false;
-      while ((u = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, u);
-        var t = GetUnitTypeId(u);
-        if (!ordered && (t == TwilightHammerObjects.GreatHall || t == TwilightHammerObjects.Stronghold
-                         || t == TwilightHammerObjects.Fortress) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
-        {
-          ordered = AiApi.FreeOrder(_twilight, u, Events.Objects0812.RitualOfTheRift);
-        }
+        return;
       }
 
-      DestroyGroup(g);
-    }
-
-    private static void OpenRift()
-    {
       _riftOpen = true;
       if (VoidDungeons.Deepholm != null)
       {
@@ -229,25 +272,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
       PingMinimap(ArchX, ArchY, 6f);
       AiApi.LogPin("Deepholm rift opened on Turn " + I2S(GameTimeManager.Turn) + " (Ritual of the Rift)");
-
-      // Start the 1s sacrifice ritual tick
-      AiRepeat rit = null;
-      rit = AiApi.Every("deepholm ritual", 1f, () =>
-      {
-        if (_awakened || _dormant == null || GetUnitTypeId(_dormant) == 0)
-        {
-          rit.Stop();
-          return;
-        }
-
-        if (_cooldown > 0f)
-        {
-          _cooldown -= 1f;
-          return;
-        }
-
-        TrySacrifice();
-      });
     }
 
     private static void TrySacrifice()
@@ -286,24 +310,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         return;
       }
 
-      var restore = bestHp * 0.25f;
-      DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\UndeadDissipate\\UndeadDissipate.mdl",
-        GetUnitX(best), GetUnitY(best)));
+      // the victim is torn into Deathwing: a red beam, a burst of blood, a flare on the dragon
+      var vx = GetUnitX(best);
+      var vy = GetUnitY(best);
+      var beam = AddLightningEx("AFOD", true, vx, vy, 60f, ForgeX, ForgeY, 160f);
+      var fade = CreateTimer();
+      TimerStart(fade, 0.9f, false, () =>
+      {
+        DestroyLightning(beam);
+        DestroyTimer(fade);
+      });
+      DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdl",
+        vx, vy));
+      DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\DeathPact\\DeathPactTarget.mdl", ForgeX, ForgeY));
       KillUnit(best);
 
-      var cur = GetUnitState(_dormant, UNIT_STATE_LIFE);
-      var next = cur + restore;
-      if (next >= TargetHealth)
-      {
-        AwakenDeathwing();
-        return;
-      }
-
-      SetUnitState(_dormant, UNIT_STATE_LIFE, next);
+      _sacrificed += bestHp * 0.25f;
+      SetUnitState(_dormant, UNIT_STATE_LIFE, StartHealth + (GetUnitState(_dormant, UNIT_STATE_MAX_LIFE) - StartHealth) * Share());
       _cooldown = SacrificeCooldown;
+      Tint();
       UpdateProgressTag();
     }
 
+    // a bar of 20 marks over the forge
     private static void UpdateProgressTag()
     {
       if (_progressTag != null)
@@ -317,50 +346,73 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         return;
       }
 
-      var restored = R2I(GetUnitState(_dormant, UNIT_STATE_LIFE) - StartHealth);
-      if (restored < 0) restored = 0;
+      var pct = R2I(Share() * 100f);
+      var full = pct / 5;
+      var bar = "";
+      for (var i = 0; i < 20; i++)
+      {
+        bar += i < full ? "|cffff3300I|r" : "|cff553322I|r";
+      }
+
       _progressTag = CreateTextTag();
-      SetTextTagText(_progressTag, "|cffff6600Reforging Deathwing: " + I2S(restored) + " / 10000 HP|r", 0.025f);
-      SetTextTagPos(_progressTag, ForgeX - 160f, ForgeY + 120f, 160f);
+      SetTextTagText(_progressTag, "|cffff6600Deathwing|r  " + bar + "  |cffffcc00" + I2S(pct) + "%|r", 0.024f);
+      SetTextTagPos(_progressTag, ForgeX - 210f, ForgeY + 160f, 220f);
       SetTextTagPermanent(_progressTag, true);
     }
 
     private static void AwakenDeathwing()
     {
       _awakened = true;
-      if (_progressTag != null)
-      {
-        DestroyTextTag(_progressTag);
-        _progressTag = null;
-      }
-
-      if (_ritualRing != null)
-      {
-        DestroyEffect(_ritualRing);
-        _ritualRing = null;
-      }
-
-      for (var i = 0; i < _beams.Count; i++) DestroyLightning(_beams[i]);
-      _beams.Clear();
-      for (var i = 0; i < _smiths.Count; i++) RemoveUnit(_smiths[i]);
-      _smiths.Clear();
-
+      var share = Share();
+      ClearRitual();
       RemoveUnit(_dormant);
       _dormant = null;
 
       var dw = CreateUnit(_twilight, TwilightHammerObjects.Deathwing, ForgeX, ForgeY, 270f);
       SetHeroLevel(dw, 10, false);
+      SetUnitState(dw, UNIT_STATE_LIFE, GetUnitState(dw, UNIT_STATE_MAX_LIFE) * share);
+      DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Doom\\DoomDeath.mdl", ForgeX, ForgeY));
+      DeathwingHealth.Watch(dw);
       var fac = _twilight.GetPlayerData().Faction;
       fac?.ModObjectLimit(TwilightHammerObjects.NetherDragon, 4);
 
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 25f,
-          "|cffff3300DEATHWING AWAKENS!|r Reforged in the fires of Deepholm, the Destroyer rises to shatter Azeroth — and the Nether Dragonflight answers his call!");
+          "|cffff3300DEATHWING AWAKENS!|r Reforged in the fires of Deepholm (" + I2S(R2I(share * 100f))
+          + "% of his strength), the Destroyer rises to shatter Azeroth -- and the Nether Dragonflight answers his call!");
       }
 
       PingMinimap(ForgeX, ForgeY, 6f);
-      AiApi.LogPin("Deepholm: Deathwing awakened for P" + I2S(GetPlayerId(_twilight)));
+      AiApi.LogPin("Deepholm: Deathwing awakened for P" + I2S(GetPlayerId(_twilight)) + " at " + I2S(R2I(share * 100f)) + "%");
+    }
+  }
+
+  /// <summary>0.81.3 (maintainer): Deathwing never regains life -- no regeneration, no heal of any kind.</summary>
+  internal static class DeathwingHealth
+  {
+    internal static void Watch(unit dw)
+    {
+      var last = GetUnitState(dw, UNIT_STATE_LIFE);
+      AiRepeat t = null;
+      t = AiApi.Every("deathwing health", 0.25f, () =>
+      {
+        if (GetUnitTypeId(dw) == 0 || GetUnitState(dw, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          t.Stop();
+          return;
+        }
+
+        var now = GetUnitState(dw, UNIT_STATE_LIFE);
+        if (now > last + 0.5f)
+        {
+          SetUnitState(dw, UNIT_STATE_LIFE, last);
+        }
+        else
+        {
+          last = now;
+        }
+      });
     }
   }
 }

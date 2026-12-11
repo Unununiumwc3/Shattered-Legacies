@@ -1,0 +1,24 @@
+{
+  "OldId": "nwgt",
+  "NewId": "nZvr",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "Doodads\\Cinematic\\GlowingRunes\\GlowingRunes6.mdl"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Door"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.2
+    }
+  ]
+}

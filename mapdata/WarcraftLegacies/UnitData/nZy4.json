@@ -1,0 +1,62 @@
+{
+  "OldId": "ngz4",
+  "NewId": "nZy4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ursoc"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(the Bear Gods)"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 2.1
+    },
+    {
+      "Id": "uhpm",
+      "Value": 4500
+    },
+    {
+      "Id": "ua1b",
+      "Value": 85
+    },
+    {
+      "Id": "udef",
+      "Value": 6
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ulev",
+      "Value": 10
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "One of the twin bear gods, woken by the furbolgs with the seeds of Vordrassil."
+    }
+  ]
+}

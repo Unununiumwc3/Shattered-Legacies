@@ -1,0 +1,66 @@
+{
+  "OldId": "hhou",
+  "NewId": "nZy2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Aqir Waystone"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(the Nerubian Tunnels)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Building_NyAlothaObeliskFix.mdl"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.9
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNerubianQueen.blp"
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": "PathTextures\\4x4SimpleSolid.tga"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "ufma",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "An aqir road marker from before the Sundering. Once a unit of Ahn'Qiraj reaches it, Ahn'Qiraj's units move at double speed in its part of the tunnels."
+    }
+  ]
+}
