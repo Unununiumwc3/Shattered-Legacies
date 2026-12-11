@@ -42,6 +42,9 @@ because they travel with the bot's pull request.
 | `mapdata/WarcraftLegacies/Regions/ExodarBaseUnlock.json`, `SlipstreamArgusOrigin.json`, `SlipstreamTempestOrigin.json`, `Regions.g.cs` | moved 384 west with the Exodar (`ExodarBaseUnlock` cut at the map's left edge) | 0.81.1 |
 | `Setup/AmbianceSetup.cs` | no city sound in `ShipAmbient` (the flagship is gone; `[SL]`) | 0.81.1 |
 | `Factions/Kultiras/KultirasSpells.cs` | a note only: Open Ship (`A0LM`, no unit has it) still points at `ShipInside`, which is inside Nazjatar now (`[SL]`) | 0.81.1 |
+| `GameModes/GameModeExtensions.cs` | no Control Point victory (the fork's team victory, `ShatteredLegacies/Events/TeamVictory.cs`) (`[SL]`) | 0.81.4 |
+| `Factions/Dalaran/Quests/QuestCrystalGolem.cs` | the Earth Golems already trained become Crystal Golems (`[SL]`) | 0.81.4 |
+| `mapdata/WarcraftLegacies/UnitData/uZf3.json` | (the fork's Forsaken Graveyard) trains the Forsaken Undertaker | 0.81.4 |
 | `Factions/Scourge/Quests/QuestSpiderWar.cs` | War of the Spider also asks for the Azjol-Nerub CP and hands over the Spider Throne (`[SL]`) | 0.81.2 |
 | `Factions/Scourge/Quests/QuestSpiderWar.cs` | War of the Spider has no turn limit (`[SL]`) | 0.81.3 |
 | `WarcraftLegacies.Shared/FactionObjectLimits/ScourgeObjectInfo.cs` | 6 crypt fiends until the Scourge hold the Spider Throne (`[SL]`) | 0.81.3 |

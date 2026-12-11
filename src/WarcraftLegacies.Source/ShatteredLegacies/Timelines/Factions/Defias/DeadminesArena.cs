@@ -5,45 +5,42 @@ using WarcraftLegacies.Source.Ai;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 {
   /// <summary>
-  /// §4.8 The Deadmines Arena: 1v1 fighting pit located in the bottom-left corner of the Deadmines,
-  /// naturally enclosed by dungeon hills on the west, north, and south sides, with a straight-line
-  /// non-blocking visual fence across the east entrance.
+  /// §4.8 The Deadmines Arena: a 1v1 fighting pit in the Deadmines' south-west.
+  /// 0.81.4 (C3, maintainer): a real enclosure -- village fences (map doodads, tools/shattered-legacies/terrain/
+  /// void_layout_0814.py) on the north, south and east, the map's edge on the west, one small gap in the east fence
+  /// as the entrance. Brutus (the Pit Champion) stands by the west hill. The zone is everything inside the fences:
+  /// the first eligible unit in it is the challenger, every other unit is pushed out through the gap (checked every
+  /// 0.25 s), and damage from outside the zone does not reach Brutus. Below half his life he flies into a frenzy
+  /// (Bloodlust, once per life).
   /// Neutral level-10 Pit Champion respawns 60s after death with cumulative +10 dmg and +100 HP.
   /// Surviving challengers earn personal permanent stat growth (+10 dmg, +100 HP).
   /// </summary>
   internal static class DeadminesArena
   {
-    // Bottom-left natural hill amphitheatre: hills/rocks enclose West/North/South; flat walkable floor at height 5.8-6.1,
-    // 1700u S of Goblin Foundry, 2700u W of Ironclad Cove, completely off all dungeon transit routes.
-    // 0.81.2: the Deadmines moved to the north-west corner (-5632, +48128: void_layout_0812.py)
-    internal const float ArenaX = -28078f;
-    internal const float ArenaY = 18050f;
-    private const float FenceX = -27628f;
-    private const float FenceStartY = 17650f;
-    private const float FenceSpacing = 170f;
-    private const int FenceSegments = 6;
-    private const float PocketMinX = -28678f;
-    private const float PocketMaxX = -27608f;
-    private const float PocketMinY = 17400f;
-    private const float PocketMaxY = 18680f;
-    private const float ScanRadius = 680f;
-    private const float PushExitX = -27448f;
-    private const float FallbackExitX = -27428f;
-    private const float FallbackExitY = 18100f;
-    private const float PitRadius = 320f;
-    private const float LeaveRadius = 420f;
-    private const float PushCooldown = 2f;
+    // void_layout_0814.py: ZONE (inside the fences) and GAP (the entrance in the east fence)
+    internal const float ArenaX = -28352f;
+    internal const float ArenaY = 18080f;
+    private const float ZoneMinX = -28640f;
+    private const float ZoneMaxX = -27424f;
+    private const float ZoneMinY = 17600f;
+    private const float ZoneMaxY = 18560f;
+    private const float PushExitX = -27232f;  // outside the gap
+    private const float FallbackExitX = -27168f;
+    private const float FallbackExitY = 18096f;
+    private const float PushCooldown = 1f;
     private const float RespawnSeconds = 60f;
-    private const string FenceModel = "Doodads\\Village\\Props\\Village_Fencelong\\Village_Fencelong.mdl";
+    private const float Tick = 0.25f;
+    private static readonly int Frenzy = FourCC("ACbl");
 
     private static readonly int ChampionType = FourCC("OZp7");
     private static readonly int LocustAbility = FourCC("Aloc");
     private static readonly int[] ChampSkills = { FourCC("AOcr"), FourCC("AEev"), FourCC("AHbh"), FourCC("AOws") };
-    private static readonly float[] ExitYOffsets = { 0f, 96f, -96f, 192f, -192f };
 
     private static bool _started;
     private static unit _champion;
     private static unit _challenger;
+    private static bool _frenzied;
+    private const float ScanRadius = 800f; // covers the whole zone (1216 x 960) from its middle
     private static int _respawns;
     private static float _clock;
     private static readonly Dictionary<unit, float> _pushUntil = new();
@@ -57,23 +54,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       }
 
       _started = true;
-      AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", ArenaX, ArenaY);
-      SpawnEntranceFence();
+      AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", ArenaX + 180f, ArenaY);
       SpawnChampion();
 
-      AiApi.Every("deadmines arena", 0.5f, Tick);
-    }
-
-    // Straight non-blocking visual fence across the east entrance of the bottom-left pocket (yaw pi/2 = north-south).
-    private static void SpawnEntranceFence()
-    {
-      for (var i = 0; i < FenceSegments; i++)
-      {
-        var fy = FenceStartY + i * FenceSpacing;
-        var eff = AddSpecialEffect(FenceModel, FenceX, fy);
-        BlzSetSpecialEffectYaw(eff, 1.5707963f);
-        BlzSetSpecialEffectScale(eff, 0.9f);
-      }
+      AiApi.Every("deadmines arena", Tick, OnTick);
     }
 
     private static void SpawnChampion()
@@ -81,6 +65,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       _champion = CreateUnit(hostile, ChampionType, ArenaX, ArenaY, 0f);
       SetHeroLevel(_champion, 10, false);
+      UnitAddAbility(_champion, Frenzy); // C3: his frenzy (Bloodlust; also cast by code below half his life)
+      _frenzied = false;
+      var champ = _champion;
+      var hit = CreateTrigger();
+      TriggerRegisterUnitEvent(hit, champ, EVENT_UNIT_DAMAGING);
+      TriggerAddAction(hit, () =>
+      {
+        var src = GetEventDamageSource();
+        if (src != null && !InZone(GetUnitX(src), GetUnitY(src)))
+        {
+          BlzSetEventDamage(0f); // C3: no damage from outside the fences
+        }
+      });
       for (var i = 0; i < ChampSkills.Length; i++)
       {
         for (var l = 0; l < 3; l++)
@@ -103,6 +100,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       TriggerAddAction(death, () => AiApi.Safe("arena champ death", () =>
       {
         MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(death);
+        MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(hit);
         var killer = GetKillingUnit();
         var winner = (_challenger != null && GetUnitState(_challenger, UNIT_STATE_LIFE) > 0.405f) ? _challenger : killer;
         if (winner != null && GetUnitTypeId(winner) != 0 && GetUnitState(winner, UNIT_STATE_LIFE) > 0.405f)
@@ -145,20 +143,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
              && GetPlayerId(GetOwningPlayer(u)) < 24;
     }
 
-    private static bool InPocket(float ux, float uy)
+    private static bool InZone(float ux, float uy)
     {
-      return ux >= PocketMinX && ux <= PocketMaxX && uy >= PocketMinY && uy <= PocketMaxY;
+      return ux >= ZoneMinX && ux <= ZoneMaxX && uy >= ZoneMinY && uy <= ZoneMaxY;
     }
 
-    private static void FindWalkablePushPoint(float uy, out float outX, out float outY)
+    private static readonly float[] ExitYOffsets = { 0f, 96f, -96f, 192f, -192f };
+
+    private static void FindWalkablePushPoint(out float outX, out float outY)
     {
-      var baseY = uy < 17820f ? 17820f : (uy > 18380f ? 18380f : uy); // 0.81.1: -128; 0.81.2: +48128
-      for (var step = 0; step < 2; step++)
+      for (var step = 0; step < 3; step++)
       {
-        var nx = PushExitX + step * 128f;
+        var nx = PushExitX + step * 96f;
         for (var i = 0; i < ExitYOffsets.Length; i++)
         {
-          var ny = baseY + ExitYOffsets[i];
+          var ny = FallbackExitY + ExitYOffsets[i];
           if (!IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY))
           {
             outX = nx;
@@ -172,9 +171,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       outY = FallbackExitY;
     }
 
-    private static void Tick()
+    private static void OnTick()
     {
-      _clock += 0.5f;
+      _clock += Tick;
 
       // Lazily prune expired cooldown entries
       if (_pushUntil.Count > 32)
@@ -202,47 +201,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
         return;
       }
 
-      // Clear active challenger if dead or left the pit
-      if (_challenger != null)
+      // the frenzy: below half his life, once per life
+      if (!_frenzied && GetUnitState(_champion, UNIT_STATE_LIFE) < 0.5f * GetUnitState(_champion, UNIT_STATE_MAX_LIFE))
       {
-        var cdx = GetUnitX(_challenger) - ArenaX;
-        var cdy = GetUnitY(_challenger) - ArenaY;
-        if (!IsEligibleUnit(_challenger) || cdx * cdx + cdy * cdy > LeaveRadius * LeaveRadius)
-        {
-          _challenger = null;
-        }
+        _frenzied = true;
+        IssueTargetOrder(_champion, "bloodlust", _champion);
+        DestroyEffect(AddSpecialEffectTarget(@"Abilities\Spells\Orc\Bloodlust\BloodlustTarget.mdl", _champion, "overhead"));
+      }
+
+      // Clear active challenger if dead or left the zone
+      if (_challenger != null && (!IsEligibleUnit(_challenger) || !InZone(GetUnitX(_challenger), GetUnitY(_challenger))))
+      {
+        _challenger = null;
       }
 
       var g = CreateGroup();
-      GroupEnumUnitsInRange(g, ArenaX, ArenaY, ScanRadius, null);
+      GroupEnumUnitsInRange(g, (ZoneMinX + ZoneMaxX) / 2f, (ZoneMinY + ZoneMaxY) / 2f, ScanRadius, null);
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (!IsEligibleUnit(u))
+        if (!IsEligibleUnit(u) || !InZone(GetUnitX(u), GetUnitY(u)))
         {
           continue;
         }
 
-        var ux = GetUnitX(u);
-        var uy = GetUnitY(u);
-        if (!InPocket(ux, uy))
-        {
-          continue;
-        }
-
-        var dx = ux - ArenaX;
-        var dy = uy - ArenaY;
-        var distSq = dx * dx + dy * dy;
-
-        if (_challenger == null && distSq <= PitRadius * PitRadius)
+        if (_challenger == null)
         {
           _challenger = u;
           continue;
         }
 
-        // Push additional entrants east outside the entrance fence only while a real duel is in progress
-        if (_challenger != null && u != _challenger)
+        // C3: one against one -- everyone else goes out through the gap
+        if (u != _challenger)
         {
           if (_pushUntil.TryGetValue(u, out var until) && _clock < until)
           {
@@ -250,7 +241,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           }
 
           _pushUntil[u] = _clock + PushCooldown;
-          FindWalkablePushPoint(uy, out var nx, out var ny);
+          FindWalkablePushPoint(out var nx, out var ny);
           AiApi.RecordArenaPush();
           SetUnitPosition(u, nx, ny);
         }

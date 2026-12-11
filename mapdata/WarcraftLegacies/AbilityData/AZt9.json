@@ -1,0 +1,44 @@
+{
+  "OldId": "Asds",
+  "NewId": "AZt9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Kaboom!"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Shattered Legacies 0.81.4)"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Kaboom! [|cffffcc00W|r]"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Lights the fuse: the Demolitionist blows himself up, damaging units and buildings nearby."
+    }
+  ]
+}

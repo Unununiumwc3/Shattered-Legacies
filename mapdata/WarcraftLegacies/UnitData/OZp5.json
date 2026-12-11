@@ -79,13 +79,13 @@
       "Value": 1.0
     },
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "AInv,Asal"
-    },
-    {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,AZt1"
     }
   ]
 }

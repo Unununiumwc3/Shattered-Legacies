@@ -20,6 +20,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       GreatAlliance.Setup(); // 0.80.4 (TODO C1): the Great Alliance from the start, on both of Lordaeron's paths
       Timelines.Factions.Furbolg.NafienSpells.Setup();
       PortalToOrgrimmar.Setup(); // 0.81.3: Dragonmaw Port <-> Orgrimmar (replaces the Old Gods rift)
+      TeamVictory.Setup(); // 0.81.4 (C10): the first team with 11 members wins, softly
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, Objects088.KalecgosDragon); // one hero in two forms
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, FourCC("HZq5"));
       AiApi.RegisterHeroFamily(UNIT_HANT_GRAND_MAGUS_OF_THE_KIRIN_TOR_DALARAN, FourCC("HZq2"));

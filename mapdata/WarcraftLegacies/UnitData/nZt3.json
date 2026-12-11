@@ -1,0 +1,49 @@
+{
+  "OldId": "hvlt",
+  "NewId": "nZt3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Smugglers' Den"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Defias)"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Aall,Apit"
+    },
+    {
+      "Id": "umki",
+      "Type": 3,
+      "Value": "rat3,rde1,rlif,bspd,rag1,clsd,phea,pman"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\MerchantGoblinAlternateV1_02.mdl"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.0
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Smuggled goods, cheap -- nothing special. The Brotherhood's Conjurers and Demolitionists muster here."
+    }
+  ]
+}

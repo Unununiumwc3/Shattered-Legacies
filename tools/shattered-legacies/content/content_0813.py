@@ -93,7 +93,7 @@ def main():
     roads = I("AqirRoads", "A", "ability")
     write("ability", roads, "AIms", [lvl("Imvb", 300), s("anam", "Aqir Roads"), s("ansf", "(Nerubian Tunnels)")])
     haste = I("ReunitedHaste", "A", "ability")
-    write("ability", haste, "AIas", [lvl("Isx1", 0.1, 2), s("anam", "Reunited Azj'Aqir (attack speed)"),
+    write("ability", haste, "AIsx", [lvl("Isx1", 0.1, 2), s("anam", "Reunited Azj'Aqir (attack speed)"),
                                      s("ansf", "(Ahn'Qiraj)")])
     guard = I("ReunitedArmor", "A", "ability")
     write("ability", guard, "AId1", [lvl("Idef", 1), s("anam", "Reunited Azj'Aqir (armour)"), s("ansf", "(Ahn'Qiraj)")])
@@ -125,12 +125,12 @@ def main():
     abil = {}
     for name, base, mods in [
             ("FurbolgThickHide", "AId1", [lvl("Idef", 2)]),
-            ("FurbolgUrsineFury", "AIas", [lvl("Isx1", 0.15, 2)]),
+            ("FurbolgUrsineFury", "AIsx", [lvl("Isx1", 0.15, 2)]),
             ("FurbolgAncestralVigor", "AIlf", [lvl("Ilif", 150)]),
             ("ClawUrsocsBlessingArmor", "AId1", [lvl("Idef", 3)]),
             ("ClawUrsocsBlessingRegen", "Arel", [lvl("Ihpr", 3)]),
             ("ClawDeadwoodCorruption", "AItg", [lvl("Iatt", 8)]),
-            ("ClawTribalHaste", "AIas", [lvl("Isx1", 0.1, 2)])]:
+            ("ClawTribalHaste", "AIsx", [lvl("Isx1", 0.1, 2)])]:
         abil[name] = I(name, "A", "ability")
         write("ability", abil[name], base, mods + [s("anam", name), s("ansf", "(Furbolg)")])
     researches = []

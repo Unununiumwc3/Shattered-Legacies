@@ -2,17 +2,20 @@ using System.Collections.Generic;
 using MacroTools.Factions;
 using MacroTools.Localization;
 using MacroTools.Quests;
+using MacroTools.Shared;
 using WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Objectives.QuestBased;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 {
   // 0.85.0 (maintainer): the Defias Brotherhood -- Stormwind's fallback in the Deadmines (DefiasFallback). WL's bandit
-  // creeps as Defias units, every one with Pillage (tools/shattered-legacies/content/minor_factions.py), no buildings:
+  // creeps as Defias units, every one with Plunder (0.81.4: content_0814.py; Pillage before), two buildings that
+  // cannot be destroyed (0.81.4: the Hideout and the Smugglers' Den):
   // recruits come every turn (Core/Effects/TurnLevy). Two leaders with two goals:
   //   Dunco Ratsbon wants the loot  -> "Ratsbon's Haul": hold 1500 gold at once
   //   Count Clessington wants land  -> "The Clessington Estates": Westfall, Duskwood and Elwynn Forest
@@ -29,9 +32,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       IntroText = () => Loc.Format(
         "You are playing as {faction}.\n\nStormwind has fallen and its gutters belong to the Brotherhood. Dunco "
         + "Ratsbon wants the kingdom's gold, Count Clessington wants its lands -- you serve whoever holds the Deadmines, "
-        + "and every one of your cutthroats pillages what he strikes. Recruits come every turn.",
+        + "and every one of your cutthroats plunders what he strikes -- buildings and men. Recruits muster every turn at "
+        + "the Hideout and the Smugglers' Den, which also sells cheap gear.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Defias Brotherhood")}|r"));
       ProcessObjectInfo(DefiasObjectInfo.GetAllObjectLimits());
+      // 0.81.4 (C3): the caster and the saboteur, the Deadmines' buildings (content_0814.py)
+      ProcessObjectInfo(new List<ObjectInfo>
+      {
+        new(Objects0814.DefiasConjurer, 200, UnitCategory.Support),
+        new(Objects0814.DefiasDemolitionist, 200, UnitCategory.Siege),
+        new(Objects0814.DefiasHideout, 1, UnitCategory.Barracks),
+        new(Objects0814.SmugglersDen, 1, UnitCategory.Shop),
+      });
     }
 
     public override void OnRegistered()

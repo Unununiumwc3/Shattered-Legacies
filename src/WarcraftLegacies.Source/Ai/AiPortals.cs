@@ -241,19 +241,22 @@ namespace WarcraftLegacies.Source.Ai
     // A HIDDEN, inactive marker (n036 without its blocking aura) is the "gate" of each one: the pseudo-portal trigger
     // works on its area like on any waygate; no human can use it, nothing shows. Open conditions follow WL's gates.
     //  - 0.49: Tomb of Sargeras <-> Argus, BOTH WAYS (maintainer): open once the Legion is summoned OR the Tomb of
-    //    Sargeras CP (n00J) is held by any player (AiGates.TombPortalOpen, gate "tombportal"). The Argus end stands
-    //    beside WL's interior Demon Portal (n03C, Antoran) -- before 0.49 one-way, behind the Tomb quest.
+    //    Sargeras CP (n00J) is held by any player (AiGates.TombPortalOpen, gate "tombportal"). 0.81.4 (C8, maintainer):
+    //    also when a player takes the Eye of Sargeras -- and no longer bot-only: a VISIBLE waygate pair (the Dragonmaw
+    //    portal's model, n07E) for everyone, at the Eye's spot in the Tomb and on Argus's north-east plaza (WL's
+    //    Outland portal h03V and the Legion teleporters stand on the other eastern plateaus). Live waygates: the
+    //    route graph's portal check (AiRouteLive.CheckPortals) finds them like any other.
     //  - (0.37-0.81.2: the Old Gods rift, Maw of Gor'ma <-> Twilight Highlands -- removed in 0.81.3)
-    private const float TombX = -736f;   // Regions.Sargeras_Entrance (the Tomb visit spot), open ground +-200
-    private const float TombY = 8336f;
-    private const float TombLandX = -736f; // arrivals from Argus: 400 south of the entry (walkable +-128)
-    private const float TombLandY = 7936f;
-    private const float ArgusX = 20843f;   // Argus entry: 400 east of WL's interior Demon Portal n03C (walkable +-150)
-    private const float ArgusY = -28656f;
-    private const float ArgusLandX = 20043f; // arrivals from the Tomb: 400 west of n03C (walkable +-150)
-    private const float ArgusLandY = -28656f;
-    private static unit _tombMarker;
-    private static unit _argusMarker;
+    private const float TombX = -70f;      // the Eye of Sargeras' spot (Artifacts: -78, 10910), open ground +-96
+    private const float TombY = 10918f;
+    private const float TombLandX = -70f;  // arrivals from Argus: 310 south of the portal (walkable +-128)
+    private const float TombLandY = 10608f;
+    private const float ArgusX = 22016f;   // Argus' north-east plaza (walkable +-128)
+    private const float ArgusY = -26880f;
+    private const float ArgusLandX = 22016f; // arrivals from the Tomb: 128 south (walkable +-128)
+    private const float ArgusLandY = -27008f;
+    private static unit _tombPortal;
+    private static unit _argusPortal;
     internal static string BotPortals = "-";
 
     internal static unit Marker(unit m, float x, float y)
@@ -277,23 +280,38 @@ namespace WarcraftLegacies.Source.Ai
       BotPortals = "";
       if (AiGates.TombPortalOpen())
       {
-        _tombMarker = Marker(_tombMarker, TombX, TombY);
-        _argusMarker = Marker(_argusMarker, ArgusX, ArgusY);
-        if (AiRouteLive.AddPortalEdge(_tombMarker, ArgusLandX, ArgusLandY))
+        if (_tombPortal == null)
         {
-          BotPortals = BotPortals + " tomb->Argus";
+          _tombPortal = SargerasPortal(TombX, TombY, ArgusLandX, ArgusLandY, "Portal to Argus");
+          _argusPortal = SargerasPortal(ArgusX, ArgusY, TombLandX, TombLandY, "Portal to the Tomb of Sargeras");
+          for (var i = 0; i < 24; i++)
+          {
+            DisplayTimedTextToPlayer(Player(i), 0, 0, 15f,
+              "|cff66ff66The Tomb of Sargeras opens a way to Argus.|r A portal now joins the Eye of Sargeras' chamber "
+              + "and the Legion's home world -- both ways, for anyone.");
+          }
+
+          PingMinimap(TombX, TombY, 5f);
+          PingMinimap(ArgusX, ArgusY, 5f);
         }
 
-        if (AiRouteLive.AddPortalEdge(_argusMarker, TombLandX, TombLandY))
-        {
-          BotPortals = BotPortals + " Argus->tomb";
-        }
+        BotPortals = " tomb<->Argus (visible)";
       }
 
       if (BotPortals == "")
       {
         BotPortals = " none open";
       }
+    }
+
+    private static unit SargerasPortal(float x, float y, float toX, float toY, string name)
+    {
+      var u = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), UNIT_N07E_PORTAL_QUELTHALAS_NAZJATAR, x, y, 270f);
+      BlzSetUnitName(u, name);
+      SetUnitInvulnerable(u, true);
+      WaygateSetDestination(u, toX, toY);
+      WaygateActivate(u, true);
+      return u;
     }
 
     // ---- 0.73.0: Dalaran's Way Gates (WL 5.0.4, built by Dalaran's workers, two at most) ------------------------

@@ -5,6 +5,59 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.81.4 - The Defias' Deadmines, the Sargeras portal, the team victory, the Undertakers
+
+### Map
+
+Agreed with the maintainer on 2026-12-11. New objects: `content/content_0814.py` (ids `?Zt?`); the arena's fences:
+`terrain/void_layout_0814.py` (one-shot).
+
+- **The Deadmines Arena (C3)**: village fences (map doodads, upright, blocking) close the arena on the north, south and
+  east -- the map's edge on the west -- with one small gap as the entrance. Brutus stands by the west hill; the zone is
+  everything inside the fences: the first unit in it fights him, everyone else is pushed out through the gap (every
+  0.25 s), and damage from outside the fences does not reach him. Below half his life he flies into a frenzy
+  (Bloodlust).
+- **Plunder (C3, I7)**: the Brotherhood's own ability replaces WC3's Pillage on every Defias unit and hero -- half the
+  damage to enemy buildings AND a tenth of the damage to enemy units becomes gold. "The Stonemasons' Due" counts
+  exactly that gold (before, it guessed Pillage from the damage dealt to buildings -- the answer to I7).
+- **Four bandit types with two active abilities each (one a snare)**: the Enforcer (melee: Throw Net, Brutal Stomp),
+  the Assassin (ranged: Hamstring, Poisoned Blade), the new **Defias Conjurer** (caster, the Bandit Mage: Shackle,
+  Fire Bolt) and the new **Defias Demolitionist** (saboteur, a goblin sapper: Smoke Bomb, Kaboom!). 2 food each for the
+  new ones.
+- **The Deadmines' buildings (N12)**: the **Defias Hideout** (the turn's bandits muster there) and the **Smugglers'
+  Den** (a Conjurer and a Demolitionist muster there every turn; a cheap shop: Claws of Attack +3, Ring of Protection
+  +2, Ring of Regeneration, Boots of Speed, Slippers of Agility, Cloak of Shadows, potions). Both indestructible.
+- **The Sargeras portal (C8)**: the Tomb of Sargeras <-> Argus portal is no longer bot-only -- a visible portal pair
+  (the Dragonmaw portal's model) for everyone, at the Eye of Sargeras' spot in the Tomb and on Argus' north-east
+  plaza. It opens when a player takes the Eye of Sargeras -- and, as before, when the Legion is summoned or a player
+  holds the Tomb of Sargeras' CP.
+- **The Legion's fallback (C8)**: Nath'raxas Hold, Argus' CP, can be attacked from the start. Before the summon, an
+  enemy of the Legion who takes it breaks the Legion (the Draenei fallback); after the summon the Legion Stronghold
+  must fall, as before.
+- **The winner (C10)**: WL's 90-Control-Point victory is gone. The first team with **11 members** wins -- conquered
+  factions join their conqueror, so a winning team grows. Announced once, the game goes on; a box under the
+  scoreboard keeps the winner's name (and the minute), the dump records it.
+- **Dalaran's golems (C11)**: "Crystalsong Forest" now turns the Earth Golems already trained into Crystal Golems --
+  never more than 6 golems (before: 6 + 6).
+- **The Forsaken Undertaker (N5)**: corpse looters of the Royal Apothecary Society (the Zombie, tinted; 35 gold, 1
+  food, at most 3, trained at the Graveyard). "Plague Research" unlocks them at its first payout (and sends one).
+  Every 5 seconds each strips a corpse within 300 for 10 gold; together at most 150 gold a minute.
+
+### Bot
+
+- The Tomb <-> Argus portal is a live waygate pair now (no hidden markers); bots use it like any portal.
+- The Defias' new abilities are stock-based (cast by the engine), their units come by muster as before.
+
+### Docs
+
+- `docs/TODO.md`: the 0.81.4 discussions. READY: the bots' Great Alliance vote one minute later; the difficulty
+  rework (a share of the CP income instead of the broken flat deduction, heroes always free, ability researches early
+  on every level); the tax convoy (C12; the Thandol Span without stones until the vote -- WL's rocks leaked anyway);
+  walking flyers (C6, after a one-unit test); the Hour of Madness (N10); the Ethereals' direction (N13); Vengeance
+  Landing (N14, with C2); Bribe for Kezan's heroes (N15); the Scourge's break 10 minutes after the summon (N17); new:
+  Satyrnaar, the Legion's Kalimdor front with Xavius (N18), and Illidan's cage (N19). Still open: Iso'rath's abilities
+  (N8, needs C6), the Book of Medivh's Voodoo check (C5). N4 and I7 removed.
+
 ## 0.81.3 - Deepholm as a snake, Deathwing's ritual, the Spider Kingdom, Timbermaw, the Orgrimmar portal
 
 ### Map
@@ -72,6 +125,9 @@ objects from `content/content_0813.py`.
 
 - `content/content_0813.py` (new objects, ids `?Zy?`), `terrain/void_layout_0813.py` (one-shot). `content_0812.py` no
   longer writes the Ritual of the Rift research; `void_dungeons.py`: the Rune Door and the Timbermaw cave gates.
+- Fixed before release: three new abilities were based on `AIas`, which does not exist (Gloves of Haste is `AIsx`) --
+  the publish step stopped ("The value of argument 'abilityType' (1935755585) is invalid"). `check_json.py` now checks
+  every custom object's base against War3Api's stock lists.
 
 ## 0.81.2 - The Twilight's Hammer starts in Deepholm; Azjol-Nerub joins the Nerubian Tunnels
 

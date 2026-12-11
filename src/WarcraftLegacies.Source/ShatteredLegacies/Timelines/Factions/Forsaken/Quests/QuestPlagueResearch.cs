@@ -19,9 +19,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.
       {
         SetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER, GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER) + Knowledge);
         DisplayTimedTextToPlayer(p, 0, 0, 10, "|cffffcc00Plague Research:|r +5 knowledge.");
+        ForsakenUndertaker.Unlock(p); // 0.81.4 (N5): the first payout unlocks the Undertakers (once)
       }));
     }
 
-    protected override string RewardDescription => "+5 knowledge for every 100 enemy units killed";
+    protected override string RewardDescription =>
+      "+5 knowledge for every 100 enemy units killed; the first time also the Forsaken Undertakers (corpse looters, at "
+      + "most 3, trained at the Graveyard)";
   }
 }

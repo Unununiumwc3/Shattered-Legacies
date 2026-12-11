@@ -8,69 +8,44 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 {
   // 0.88.0 (maintainer): EDWIN VANCLEEF for 1,500 gold pillaged. Stormwind's nobles never paid the stonemasons who
-  // rebuilt their city; every coin the Brotherhood pillages is a coin of the old debt. Counted from the Defias' attacks
-  // on buildings (Pillage: half the damage dealt to a building becomes gold -- WC3's stock value).
+  // rebuilt their city; every coin the Brotherhood pillages is a coin of the old debt.
+  // 0.81.4 (C3, I7): counted from Plunder itself (DefiasPlunder: every coin it pays, from buildings AND units). Before,
+  // the quest guessed WC3's Pillage from the damage dealt to buildings (half of it), which is why it "worked".
   internal sealed class QuestStonemasonsDue : QuestData
   {
     private const int Gold = 1500;
-    private const float PillageShare = 0.5f;
-    private static readonly int PillageAbil = FourCC("Asal");
     private readonly ObjectiveCounter _pillaged;
-    private trigger _hitTrig;
-    private float _sum;
+    private System.Action<int, int> _onPlunder;
 
     internal QuestStonemasonsDue() : base("The Stonemasons' Due",
       "The House of Nobles never paid the stonemasons who rebuilt Stormwind. Edwin VanCleef has not forgotten -- "
       + "pillage enough of what the nobles owe and the Defias Kingpin comes to collect the rest himself.",
       @"ReplaceableTextures\CommandButtons\BTNDarkSoldier2.blp")
     {
-      _pillaged = new ObjectiveCounter("Gold pillaged", Gold);
+      _pillaged = new ObjectiveCounter("Gold plundered", Gold);
       AddObjective(_pillaged);
-      _hitTrig = CreateTrigger();
-      for (var i = 0; i < 28; i++)
+      _onPlunder = (playerId, gold) =>
       {
-        TriggerRegisterPlayerUnitEvent(_hitTrig, Player(i), EVENT_PLAYER_UNIT_DAMAGED, null);
-      }
+        if (Progress == QuestProgress.Complete || Progress == QuestProgress.Failed)
+        {
+          Unsubscribe();
+          return;
+        }
 
-      TriggerAddAction(_hitTrig, OnDamage);
+        if (Player(playerId).GetPlayerData().Faction?.Name == DefiasFaction.FactionName)
+        {
+          _pillaged.Add(gold);
+        }
+      };
+      DefiasPlunder.Plundered += _onPlunder;
     }
 
-    private void DestroyHitTrigger()
+    private void Unsubscribe()
     {
-      if (_hitTrig != null)
+      if (_onPlunder != null)
       {
-        var trig = _hitTrig;
-        _hitTrig = null;
-        MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(trig);
-      }
-    }
-
-    private void OnDamage()
-    {
-      if (Progress == QuestProgress.Complete || Progress == QuestProgress.Failed)
-      {
-        DestroyHitTrigger();
-        return;
-      }
-
-      var src = GetEventDamageSource();
-      if (src == null || GetOwningPlayer(src).GetPlayerData().Faction?.Name != DefiasFaction.FactionName)
-      {
-        return;
-      }
-
-      var target = BlzGetEventDamageTarget();
-      if (target == null || !IsUnitType(target, UNIT_TYPE_STRUCTURE) || GetUnitAbilityLevel(src, PillageAbil) <= 0)
-      {
-        return;
-      }
-
-      _sum += GetEventDamage() * PillageShare;
-      var whole = R2I(_sum);
-      if (whole > 0)
-      {
-        _sum -= whole;
-        _pillaged.Add(whole);
+        DefiasPlunder.Plundered -= _onPlunder;
+        _onPlunder = null;
       }
     }
 
@@ -82,7 +57,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 
     protected override void OnComplete(Faction whichFaction)
     {
-      DestroyHitTrigger();
+      Unsubscribe();
       var p = whichFaction.Player;
       if (p == null)
       {

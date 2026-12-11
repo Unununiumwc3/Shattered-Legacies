@@ -12,13 +12,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   // Keep lost (the catalog's Hq; replaces the Gilneas fallback -- Gilneas is Lordaeron's now).
   // - run: Stormwind's units are left behind; the Deadmines' gates open and its seat is theirs (0.87.0: the others are
   //   guarded by creeps); Dunco Ratsbon, Count Clessington and a band arrive; Westfall's bandit camp joins; recruits
-  //   every turn (TurnLevy: 3 Bandits and a Brigand, more with the quests); the heroes return by themselves in the
+  //   every turn (TurnLevy: 3 Bandits and a Brigand at the Hideout, a Conjurer and a Demolitionist at the Smugglers'
+  //   Den -- 0.81.4; more with the quests); the heroes return by themselves in the
   //   Deadmines (HeroRevival). A VASSAL of whoever holds the Deadmines (at the start: whoever took or razed Stormwind
   //   Keep), never defeated.
   internal static class DefiasFallback
   {
     internal const float StartX = -27936f; // the Deadmines, by the inner gate (0.81.1: + 5504, -128; 0.81.2: -5632, +48128)
     internal const float StartY = 23600f;
+    // 0.81.4 (C3, N12): the Deadmines' buildings in the south hall below the gate -- the Defias Hideout (the turn's
+    // bandits muster there) and the Smugglers' Den (the Conjurers and Demolitionists muster there; a cheap shop).
+    // Both are the Brotherhood's and cannot be destroyed.
+    internal const float HideoutX = -27960f;
+    internal const float HideoutY = 23036f;
+    internal const float DenX = -27192f;
+    internal const float DenY = 22772f;
+    internal static TurnLevy DenLevy;
     private const float CampX = 7787f;     // Westfall's bandit camp (WL's creeps)
     private const float CampY = -17311f;
     internal static readonly ExclusivePath Path = new("Defias Brotherhood", Prepare, Run, StartX, StartY);
@@ -59,8 +68,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       Spawn.Units(p, StartX, StartY, new[] { DefiasObjects.Ratsbon, DefiasObjects.Clessington });
       Spawn.Units(p, StartX + 256f, StartY - 256f, Band);
       JoinCamp(p);
-      Levy = new TurnLevy(p, defias, StartX + 128f, StartY - 512f, DefiasObjects.Bandit, DefiasObjects.Bandit,
+      Buildings(p);
+      DefiasPlunder.Setup();
+      Levy = new TurnLevy(p, defias, HideoutX + 64f, HideoutY - 320f, DefiasObjects.Bandit, DefiasObjects.Bandit,
         DefiasObjects.Bandit, DefiasObjects.Brigand)
+        .WithFoodCap(60)
+        .WithOnSpawn(u => DefiasExperiencePower.Active?.OnUnitSpawned(u));
+      DenLevy = new TurnLevy(p, defias, DenX, DenY - 320f, Events.Objects0814.DefiasConjurer,
+          Events.Objects0814.DefiasDemolitionist)
         .WithFoodCap(60)
         .WithOnSpawn(u => DefiasExperiencePower.Active?.OnUnitSpawned(u));
       DeadminesArena.Setup();
@@ -75,6 +90,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Stormwind fallback -> Defias" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))
         : ", no conqueror"));
+    }
+
+    private static void Buildings(player p)
+    {
+      var hideout = CreateUnit(p, Events.Objects0814.DefiasHideout, HideoutX, HideoutY, 270f);
+      var den = CreateUnit(p, Events.Objects0814.SmugglersDen, DenX, DenY, 270f);
+      SetUnitInvulnerable(hideout, true);
+      SetUnitInvulnerable(den, true);
     }
 
     // WL's bandits at the Deadmines' entrance in Westfall are the Brotherhood's men

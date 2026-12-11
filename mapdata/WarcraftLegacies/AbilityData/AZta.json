@@ -1,0 +1,51 @@
+{
+  "OldId": "ACev",
+  "NewId": "AZta",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Eev1",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Loot the Dead"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Forsaken Undertaker)"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCannibalize.blp"
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Loot the Dead"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Every 5 seconds the Undertaker strips a corpse within 300 for 10 gold. All Undertakers together make at most 150 gold a minute."
+    }
+  ]
+}

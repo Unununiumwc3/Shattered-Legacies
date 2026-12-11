@@ -1,0 +1,44 @@
+{
+  "OldId": "ACcr",
+  "NewId": "AZt4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Hamstring"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Shattered Legacies 0.81.4)"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Hamstring [|cffffcc00Q|r]"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Cuts an enemy's tendons: it moves and attacks much slower for a while."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "OldId": "ACfb",
+  "NewId": "AZt7",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Fire Bolt"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Shattered Legacies 0.81.4)"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Fire Bolt [|cffffcc00W|r]"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Hurls a bolt of fire that damages and stuns an enemy unit."
+    }
+  ]
+}

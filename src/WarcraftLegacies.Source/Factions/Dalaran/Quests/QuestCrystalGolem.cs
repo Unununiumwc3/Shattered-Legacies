@@ -32,6 +32,37 @@ public sealed class QuestCrystalGolem : QuestData
     completingFaction.Player?.DisplayResearchAcquired(RewardResearchTypeId, 1);
     completingFaction.ModObjectLimit(UNIT_N096_EARTH_GOLEM_DALARAN, -6);
     completingFaction.ModObjectLimit(UNIT_N0AD_CRYSTAL_GOLEM_DALARAN_HARD_CRYSTAL_CONSTRUCTS, 6);
+    // [SL] 0.81.4 (C11, maintainer): the golems ARE transformed -- the Earth Golems already trained become Crystal
+    // Golems, so Dalaran never fields more than 6 golems (before: 6 old Earth Golems + 6 new Crystal Golems).
+    if (completingFaction.Player != null)
+    {
+      TransformGolems(completingFaction.Player);
+    }
+  }
+
+  private static void TransformGolems(player p)
+  {
+    var g = CreateGroup();
+    GroupEnumUnitsOfPlayer(g, p, null);
+    unit u;
+    while ((u = FirstOfGroup(g)) != null)
+    {
+      GroupRemoveUnit(g, u);
+      if (GetUnitTypeId(u) != UNIT_N096_EARTH_GOLEM_DALARAN || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        continue;
+      }
+
+      var share = GetUnitState(u, UNIT_STATE_LIFE) / GetUnitState(u, UNIT_STATE_MAX_LIFE);
+      var crystal = CreateUnit(p, UNIT_N0AD_CRYSTAL_GOLEM_DALARAN_HARD_CRYSTAL_CONSTRUCTS, GetUnitX(u), GetUnitY(u),
+        GetUnitFacing(u));
+      SetUnitState(crystal, UNIT_STATE_LIFE, GetUnitState(crystal, UNIT_STATE_MAX_LIFE) * share);
+      DestroyEffect(AddSpecialEffectTarget(@"Abilities\Spells\Human\Polymorph\PolyMorphDoneGround.mdl", crystal,
+        "origin"));
+      RemoveUnit(u);
+    }
+
+    DestroyGroup(g);
   }
 
   /// <inheritdoc/>

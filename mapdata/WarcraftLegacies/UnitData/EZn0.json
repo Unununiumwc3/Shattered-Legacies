@@ -99,11 +99,6 @@
       "Value": 2.3
     },
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "AInv"
-    },
-    {
       "Id": "ugor",
       "Value": 0
     },
@@ -193,6 +188,11 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,AZt1"
     }
   ]
 }

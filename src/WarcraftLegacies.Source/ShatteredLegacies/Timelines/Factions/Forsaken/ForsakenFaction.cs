@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MacroTools.Factions;
+using MacroTools.Shared;
 using WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.Quests;
@@ -19,6 +20,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       ControlPointDefenderUnitTypeId = UNIT_U028_CONTROL_POINT_DEFENDER_SCOURGE;
       Nicknames = new List<string> { "forsaken", "fs" };
       ProcessObjectInfo(ForsakenObjectInfo.GetAllObjectLimits());
+      // 0.81.4 (N5): the Undertakers -- none until "Plague Research" first pays (ForsakenUndertaker.Unlock)
+      ProcessObjectInfo(new List<ObjectInfo> { new(Events.Objects0814.ForsakenUndertaker, 0, UnitCategory.Builder) });
     }
 
     public override void OnRegistered()

@@ -1,0 +1,95 @@
+{
+  "OldId": "nzom",
+  "NewId": "uZt0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Forsaken Undertaker"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Forsaken)"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZta"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "ugol",
+      "Value": 35
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uhpm",
+      "Value": 300
+    },
+    {
+      "Id": "uclr",
+      "Value": 170
+    },
+    {
+      "Id": "uclg",
+      "Value": 160
+    },
+    {
+      "Id": "uclb",
+      "Value": 210
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.95
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "U"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNZombie.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Forsaken |cffffcc00U|rndertaker"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The Royal Apothecary Society's undertakers strip the battlefield's dead for coin. Loot the Dead: every 5 seconds a corpse nearby becomes 10 gold (all Undertakers together: at most 150 gold a minute). At most 3."
+    }
+  ]
+}

@@ -68,6 +68,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
           Conquerors.Watch(hq[i], "Legion");
         }
       }
+
+      ObjectiveLegionBroken.Arm(); // 0.81.4 (C8): Nath'raxas Hold before the summon
     }
 
     private static void Run(player p, TurningPointDef def)

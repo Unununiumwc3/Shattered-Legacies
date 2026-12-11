@@ -80,6 +80,23 @@ for f in files:
                     missing += 1
                     bad += 1
                     print(f"{os.path.relpath(f, ROOT)}: {m['Id']} names the ability {t!r}, which does not exist")
+# 0.81.3: every custom object's base (OldId) must be a STOCK object of its kind -- the CLI's object database builds
+# each one from War3Api's factory and stops the publish step on an unknown base ("The value of argument
+# 'abilityType' (1935755585) is invalid": AIas instead of AIsx, Gloves of Haste).
+BASES = {"AbilityData": "AbilityType.cs", "UnitData": "UnitType.cs", "UpgradeData": "UpgradeType.cs",
+         "ItemData": "ItemType.cs", "BuffData": "BuffType.cs", "DestructableData": "DestructableType.cs",
+         "DoodadData": "DoodadType.cs"}
+stock_of = {}
+for kind, enum_name in BASES.items():
+    e = glob.glob(os.path.join(ROOT, "src", "War3Api.Object", "Generated", "*", "Enums", enum_name))
+    stock_of[kind] = set(re.findall(r"\('(\w{4})'\)", open(e[0], encoding="utf-8").read())) if e else None
+for f in files:
+    kind = os.path.basename(os.path.dirname(f))
+    old_id = json.load(open(f, encoding="utf-8-sig")).get("OldId")
+    if kind in stock_of and stock_of[kind] and old_id and old_id not in stock_of[kind]:
+        missing += 1
+        bad += 1
+        print(f"{os.path.relpath(f, ROOT)}: based on {old_id!r}, which is no stock object of its kind")
 # 0.90.2 / 0.91.0: a periodic spell whose interval falls back to 0 on a level the base does not have freezes the game
 # on the cast (AZwf). check_ability_levels.py finds these for every base from War3Api's stock data -- no hand list.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

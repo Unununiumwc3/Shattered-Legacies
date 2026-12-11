@@ -66,8 +66,9 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
-    // 0.49: the bot's Tomb of Sargeras <-> Argus pseudo-portal (AiPortals) -- open for good once the Legion is summoned
-    // (WL's "Under the Burning Sky") or the Tomb of Sargeras CP (n00J) is held by any player. Gate "tombportal" also
+    // 0.49: the Tomb of Sargeras <-> Argus portal (AiPortals) -- open for good once the Legion is summoned
+    // (WL's "Under the Burning Sky") or the Tomb of Sargeras CP (n00J) is held by any player. 0.81.4 (C8, maintainer):
+    // also once a player takes the Eye of Sargeras, and it is a VISIBLE portal for everyone now (AiPortals). Gate "tombportal" also
     // lets every faction target Argus (AiRoutes.Candidate).
     private const int TombCpId = 1848651850; // n00J Tomb of Sargeras
 
@@ -79,9 +80,14 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var why = "";
+      var eye = Setup.Artifacts.EyeOfSargeras?.OwningUnit;
       if (AiRitual.Summoned())
       {
         why = "the Legion is summoned";
+      }
+      else if (eye != null && GetPlayerId(GetOwningPlayer(eye)) < 24)
+      {
+        why = SimpleBot.FacName(GetOwningPlayer(eye)) + " took the Eye of Sargeras"; // 0.81.4 (C8)
       }
       else
       {

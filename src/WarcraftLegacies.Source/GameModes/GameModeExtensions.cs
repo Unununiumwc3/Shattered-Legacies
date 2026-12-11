@@ -50,8 +50,9 @@ public static class GameModeExtensions
 
   public static IGameMode SetupControlPointVictory(this IGameMode gameMode)
   {
-    ControlPointVictory.Setup();
-    Hint.Register(new Hint(() => Loc.Format("Win the game by capturing {cps} Control Points.", ("{cps}", ControlPointVictory.CpsVictory.ToString()))));
+    // [SL] 0.81.4 (C10, maintainer): no Control Point victory -- the first team with 11 members wins, softly
+    // (ShatteredLegacies/Events/TeamVictory.cs).
+    Hint.Register(new Hint(() => Loc.Get("The first team with 11 members wins -- conquered factions join their conqueror's team. The game goes on afterwards.")));
     return gameMode;
   }
 

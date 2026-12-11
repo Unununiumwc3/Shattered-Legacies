@@ -179,6 +179,25 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.81.4 checks
+
+- **Deadmines Arena**: the fences stand upright and close the arena; the only way in is the gap in the east fence.
+  One unit fights Brutus, a second one is pushed out through the gap; ranged attacks from outside the fences do no
+  damage to him; below half his life he casts Bloodlust.
+- **Defias**: every unit and hero shows Plunder (no Pillage); hitting units and buildings gives gold (half of the
+  damage to buildings, a tenth to units); "The Stonemasons' Due" counts it. The Enforcer, the Assassin, the Conjurer
+  and the Demolitionist have their two abilities (enough mana). The Hideout and the Smugglers' Den stand in the south
+  hall, cannot be destroyed; the turn's bandits appear at the Hideout, a Conjurer and a Demolitionist at the Den; the
+  Den sells its items to the Defias' heroes.
+- **Sargeras portal**: take the Eye of Sargeras -> the portal pair appears (Tomb, Argus north-east), works both ways.
+- **Legion fallback**: an enemy of the Legion takes Nath'raxas Hold before the summon -> the Legion's turning point
+  fires (the Draenei fallback); after the summon only the Legion Stronghold counts.
+- **Team victory**: `-testkit` / a long game: the first team with 11 members -> the announcement once, the box
+  "Winner: <team>" under the scoreboard, the game goes on. No Control Point victory any more.
+- **Dalaran**: train Earth Golems, complete "Crystalsong Forest" -> they become Crystal Golems; never more than 6.
+- **Forsaken**: "Plague Research" first pays -> an Undertaker appears at the Graveyard (or the hero), up to 3 can be
+  trained there (35 gold); near corpses they loot 10 gold every 5 s (floating "+10"), at most 150 gold a minute.
+
 ## 0.81.3 checks
 
 - **Deepholm**: walk base -> ritual circle -> lane 1 -> lane 2 -> lane 3 -> Lorthuna's Gate -> exit; every hill only from
