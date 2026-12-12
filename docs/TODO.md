@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.82.0.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.82.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -113,8 +113,8 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
     the internment camps, Lordaeron's debts from the Second War, the fate of Alterac ..." (`GreatAlliance.EndTruce`).
   - The two sides are WL's teams "North Alliance" / "South Alliance" (the concept said "Northern / Southern
     Alliance"; renaming WL's teams touches WL code and the Chinese texts).
-  - The tax runs on Garithos' path too (the alliance does, *decided*). The chest fills from the start; the first
-    convoy leaves once the Thandol Span opens (20:00), as no road leads north before.
+  - The tax runs on Garithos' path too (the alliance does, *decided*). (0.82.0, C12: the span is open from the start,
+    convoys leave every 5 minutes from minute 5.)
   - At the break, a member that is neither North nor South by its faction goes to the North; a conquered vassal
     follows its master on the conquest's next check.
   - Undelivered tax at the break: the chest back to its payers, horses on the way back to Stormwind.
@@ -141,6 +141,117 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
     furbolg crafts' prices (lumber from 3 wisps);
   - bots: the Furbolg bot neither trains wisps nor researches the lodge's crafts (no production data); Ahn'Qiraj's bot
     digs by itself after Nordrassil.
+
+## The maintainer's notes (paper, 0.82.1)
+
+Read from a photo of handwritten notes (2026-12-11), answered by the maintainer on 2026-12-12.
+
+### I20 -- Azjol-Nerub: the gate hall's two doors are too close (READY)
+- *Decided* (maintainer, 0.82.1): the two exits are simply too close to each other. Today both rune doors stand 560
+  apart on one line: Sapphiron's gate (the instance's gate, -15620 / -25200 -> -2728 / 18824) and the Icecrown wall
+  (`AzjolNerubSeat`, -16180 / -25200 -> -5547 / 23800).
+- *Default*: Sapphiron's gate stays; the Icecrown door moves to the hall's other end (at least 1,200 apart, on walkable
+  ground, its door doodad with it).
+
+### I21 -- The Deadmines arena: the fences are badly placed (READY)
+- *Decided* (maintainer, 0.82.1): the fences stay, but placed properly -- today there are many spaces between pieces
+  and vertical pieces mixed with horizontal ones; barrels and the like as extras would be nice.
+- Why (`void_layout_0814.py`): the script **guessed** the pieces' length (256 / 128) and their facing (0 / 90 degrees)
+  instead of reading them from the models, and it **skipped** a piece wherever the ground under it was not walkable --
+  hence the gaps and the turned pieces; no corner pieces.
+- Fix: read the real length and native axis of `VOfl` / `VOfs` from their models (or measure one piece in game), one
+  facing per side, pieces end to end at that pitch, corner posts, no skipping (the map's edge closes the west side
+  only); the baked pathing cells follow the new pieces. Then props along the inside: barrels, crates, ore carts, a
+  broken mine support.
+
+### I22 -- The pass gate by the Twilight Citadel sits slightly off its arch
+- *Decided* (maintainer, 0.82.1): the gate near the Twilight Citadel -- almost under the arch asset, but slightly off.
+- Code (`TwilightStart.Gate`): the pass's wooden gate is replaced by the Elven Gate (`h01X`, open) at 18048 / -2176.
+  The arch's two pillars (doodad `D01K`) stand at 17658 / -2184 and 18438 / -2175 -- their middle is 18048 / -2180, so
+  x matches; the offset is in y or in the gate model's own pivot / facing.
+- [you] which way it is off (a screenshot from above is enough) -- then move or turn it by that amount.
+
+### I23 -- The Spider Throne is destroyed by neutrals (READY)
+- *Confirmed* (maintainer, 0.82.1): a faction got the throne through the quest (automatically), then the neutrals
+  destroyed it.
+- `AzjolNerub.cs`: the throne turns vulnerable the moment a quest wins it, while Queen Nezar'Azret and the hall's creeps
+  (Neutral Hostile) are still alive. Fix (*default*): the throne stays invulnerable while a Neutral Hostile unit lives
+  in the throne hall (checked every 2 s, released once the hall is clear).
+
+### I24 -- Nazjatar: a hostile building at the start
+- `NazjatarFallback.cs`: the naga's base waits (visible, invulnerable) as **Neutral Extra** (player 26) -- WL clears
+  Neutral Passive units in its regions. Neutral Extra is hostile to players by default (red, attack-move targets it).
+- *Proposal*: passive alliance both ways between every player and Neutral Extra.
+- The maintainer's worry (0.82.1): does it clash with mechanics like the Kalimdor (Quilboar) plague? *Checked*: the
+  plague does not use player 26. Its users: the bot portals (`AiLegion`), Kezan's unruled slave camps, the waiting
+  units of Deepholm and Nazjatar, the Timbermaw entrance. With the passive alliance, players no longer auto-attack an
+  unruled slave camp (an explicit attack order still works). [you] fine, or only change the Nazjatar base?
+
+### I25 -- Deathwing must fight: he loses life, life steal slows it (READY, numbers *default*)
+- *Decided* (maintainer, 0.82.1, a feature, not a bug): Deathwing **loses life by himself** and has a **small vampiric
+  effect**, so fighting slows his death a bit. The vampiric ability's **tooltip explains** that he loses life
+  constantly.
+- Today the code does the opposite (0.81.3: "he never regains life" -- `DeathwingHealth` takes back every gain every
+  0.25 s, life steal included; his regeneration is 0, not negative). Change: drop the clamp, a negative regeneration
+  on `UZwx`, a life-steal passive.
+- *Default*: -10 life per second; life steal 15% of his attack damage; the passive "Hunger of the Destroyer": "Deathwing
+  burns away -- he loses 10 life every second and can never regenerate. His attacks steal 15% of the damage dealt as
+  life." *Open*: whether heals from others still count (*default*: yes, no clamp at all).
+
+### I26 -- Deathwing: later, and dies for good (READY, the time *default*)
+- *Decided* (maintainer, 0.82.1): a rule -- he spawns **too early** for the game's balance, and he must **die forever**.
+- Today: the ritual can wake him from turn 30 (a bot within 15 minutes of reaching him); he is a normal hero made by
+  code (`DeepholmEvent.AwakenDeathwing`) -- *check*: whether a Twilight altar offers his revive (WC3 altars revive the
+  owner's dead heroes); if so, block it (remove him when he dies).
+- *Default*: the earliest awakening moves from turn 30 to **turn 45**. [you] the turn.
+
+### N36 -- Zuldazar and Kezan: a conquerable building each, for the emergency recall (READY, names *default*)
+- *Decided* (maintainer, 0.82.1): the problem is that nobody can emergency-recall there, because the waiting bases'
+  buildings are indestructible -- they stay indestructible. New: one building in each area that is **conquerable**,
+  with a **unique name**, a **flavour ability**, and **on the recall list** (the emergency HQ teleport):
+  - **Zuldazar**: a temple asset that is not clickable today becomes the building;
+  - **Kezan**: the factory building near Kezan.
+- *Default*: "Atal'Dazar, Temple of the Loa" (flavour: "Blessing of the Loa", +10% movement speed nearby) and the
+  "Kaja'mite Works" (flavour: "Kaja'mite Rush", +10% attack speed nearby); conquered like a capital (at 0 HP it goes to
+  the attacker), Neutral Passive at the start.
+
+### N37 -- Northrend's furbolgs: the great stump (READY for a concept, details *default*)
+- *Decided* (maintainer, 0.82.1): a **big tree stump asset** in Northrend becomes a **clickable building for quests**.
+  At the start there are **snow furbolgs** there (killed very quickly). The Furbolgs get a quest, access to the snow
+  furbolgs and some effect.
+- Lore: Northrend's furbolgs live in the Grizzly Hills -- the **Grizzlemaw** (friendly, they keep Ursoc's memory: the
+  bear god fell and was buried there, "Ursoc's Den"), the **Redfang** and **Frostpaw** (hostile). It ties to the
+  Furbolgs' Claw of Ursoc.
+- *Default*: quest "The Grizzlemaw" (Furbolgs): the holder of the Claw of Ursoc brings it to the stump (the hero
+  within 400). Reward: the stump becomes the Furbolgs' (indestructible, recall-able), trains **Grizzlemaw snow
+  furbolgs** (limit 6) and gives "Ursoc's Den": +1 armour and frost resistance (slow reduced) for all furbolgs. The
+  snow furbolgs at the stump become Neutral Passive (no longer attacked) until the quest ends or fails.
+
+### N38 -- Ahn'Qiraj's dig into Azjol-Nerub: make it a research (READY, *default*)
+- *Decided* (maintainer, 0.82.1): the dig is not intuitive for humans and bots do not use it; the 90 s are fine.
+- *Default*: a research "Dig the Sundered Tunnels" (90 s) at Ahn'Qiraj's main hall, available under the same condition
+  as the dig today; finishing it opens the wall. Humans find a button, bots research it like any other step.
+
+### N39 -- Less gold overall (needs more thought)
+- Note: "reduce overall gold". Maintainer (0.82.1): extremely difficult, needs more thought; removing 5 gold from
+  every CP could already help.
+- To measure first: income per faction over time (T2), the share of CP income vs. quests / events.
+
+### I27 -- Azjol-Nerub's layout is messy (READY)
+- Maintainer (0.82.1, replaces "nerf"): several passages are blocked, the **Spider Throne cannot be reached**, and some
+  paths look closed but are walkable (the assets there are visual only).
+- Fix: a pathing pass over the whole dungeon -- a tool that lists every doodad without pathing over walkable cells and
+  every blocked cell without a visible asset; then open the throne hall's way, block what looks closed (or remove the
+  asset), and re-run the route graph (`gen_routes.py`).
+
+### N41 -- A CP for the Legion Stronghold (the early fallback) (READY, *default*)
+- Maintainer (0.82.1): "Control point for the Legion Stronghold -- did we remove it? We need one for the early fallback
+  if the Stronghold never was part of the Legion."
+- *Checked*: nothing was removed -- there never was a CP at the Stronghold (`u00G`, 20128 / -23776, Neutral Passive
+  until the summon; same in 0.81.3 and 0.80.6). The early fallback (C8, `ObjectiveLegionBroken`) watches **Nath'raxas
+  Hold** (`n03A`, 18944 / -30464), the Legion's own start CP in Argus' south, 6,700 away.
+- *Default*: a new CP **"Legion Stronghold"** beside the Stronghold, Neutral Hostile (guarded) before the summon and
+  the Legion's at the summon; before the summon an enemy taking it breaks the Legion (instead of Nath'raxas Hold).
 
 ## Bugs, to investigate
 
@@ -183,6 +294,12 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ### I15 -- The three newest artifacts are slightly bugged
 - Which three, and what is wrong with each: to note in the next game (name, owner, what happens).
+- 0.82.1, cause found for one or two (maintainer's note: "Claw of Ursoc has an active but it is broken"): the fork's
+  four artifacts (`content_088.py`: Claw of Ursoc `IZq0`, Benediction `IZq1`, Pearl of the Grimscale `IZq2`,
+  Blackmane Warbanner `IZq3`) copy the Scepter of the Queen (`I00I`), including **"usable" (`iusa = 1`)**. Benediction
+  (a heal) and the Pearl (area armour) have an active ability; the **Claw** (+10 Strength, bash) and the **Warbanner**
+  (+Strength, Command Aura) have none -- their button does nothing. Fix: `iusa = 0` for those two (and an `utip`, both
+  have an empty tooltip title).
 
 ### I16 -- Majordomo's model is completely white
 - A missing or wrong texture path (or a model that needs a texture from an import that is gone). Check his unit data
@@ -391,7 +508,7 @@ portals**.
 - *Default*: the ritual uses the preplaced Mannoroth -- revives him if the orcs killed him, unhides him if they did not
   (the Orcish Horde quest then still counts his death with Grom nearby). Drinking and the ritual are open the whole
   game.
-- *Open*: the size of the flat bonus (*proposal* +4; a grunt does about 20), and the aura's radius (*proposal* 4000).
+- *Decided* (0.82.1): the flat bonus **+4 damage**, the aura's radius **4000**.
 - Pairs closed: Fel Horde with Orcish Horde, Tauren, Druids, Sentinels.
 
 ### N22 -- The Kaldorei Accord and the Horde (READY, details *default*)
@@ -403,10 +520,9 @@ portals**.
   only to the Orcish Horde / Tauren team; the new team is created once **at least 3** have researched it (the
   Forsaken or the blood elves + the Orcish Horde or the Tauren + one more).
 - *Default*: the Kaldorei Accord forms once the full Night Elves team and at least one full Alliance team (the South
-  Alliance) have researched it; nobody leaves an accord again. *Open*: "blood elves" = Quel'thalas or the Sunfury
-  (conquerable: they serve whoever holds Netherstorm)? How `TeamVictory` counts a merged team.
-- Pairs closed: Stormwind, Ironforge, Kul Tiras with the Druids and Sentinels; Quel'thalas with the Orcish Horde and
-  Tauren (if the blood elves are Quel'thalas).
+  Alliance) have researched it; nobody leaves an accord again. *Decided* (0.82.1): the "blood elves" are the
+  **Sunfury**. *Open*: how `TeamVictory` counts a merged team.
+- Pairs closed: Stormwind, Ironforge, Kul Tiras with the Druids and Sentinels.
 
 ### N23 -- Alterac: the Blackrock Encampment can be captured (READY, details *default*)
 - *Decided* (maintainer, 0.81.4): no new building or camp -- Lordaeron frees Alterac at the start, so the existing
@@ -465,8 +581,19 @@ portals**.
 - *Decided* (maintainer, 0.81.4): the Legion can **create the Avatar of Sargeras** once **Deathwing, C'Thun, N'Zoth
   and Yogg-Saron** (the boss in Northrend) are **destroyed** -- by anyone. Lore: Sargeras' crusade exists to stop the
   void's corruption of the world-soul.
-- *Default*: an Hourglass research for the Legion that unlocks once all four are dead; one Avatar, a hero that does
-  not revive; a new object (none exists yet). Deaths before the summon count too. *Open*: his model and abilities.
+- *Decided* (maintainer, 0.82.1):
+  - **Model**: Kazzak's demon model at **5x** size, with the Ethereals' cosmetic look (`SetUnitVertexColor`) tinted
+    darker, almost black.
+  - **Also needs the Eye of Sargeras**, and a **ritual**: created at the **Tomb of Sargeras**.
+  - **Walks over water** (*default*: movement type hover).
+  - **Three ultimates, no other abilities**, all with a big radius, each **3 levels**:
+    1. **Starfall** with meteors as the particles, **no channel**;
+    2. **Volcanic eruption** -- four volcanoes around him (north, south, west, east, 500 away); he channels, no target;
+    3. **another existing ultimate, "on crack"** -- *open*. *Proposals*: Rain of Chaos (Archimonde: infernals rain in a
+       huge area), Doom on every enemy hero in range, or Inferno x5 (five infernals at once).
+- *Default*: the ritual = the Legion's hero holding the Eye of Sargeras channels 3 minutes at the Tomb
+  (`ObjectiveChannelRect`, as N21); one Avatar, a hero that does not revive; deaths of the four before the summon
+  count too. *Open*: his life, damage and the ultimates' numbers per level.
 - Pairs closed: the Legion with Ahn'Qiraj and Twilight's Hammer (the Black Empire already via N27).
 
 ### N32 -- The Well of Eternity: more claimants (*open*)

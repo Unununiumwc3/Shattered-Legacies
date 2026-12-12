@@ -5,6 +5,25 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.82.1 - The maintainer's notes in TODO.md
+
+### Map
+
+Docs only. `docs/TODO.md`: the maintainer's handwritten notes (2026-12-11) and his answers (2026-12-12):
+- bugs: Azjol-Nerub's two exits too close (I20) and its messy layout -- blocked passages, the Spider Throne out of
+  reach, paths that look closed but are walkable (I27); the Deadmines arena's fences badly placed -- why, and the fix
+  (I21); the pass gate by the Twilight Citadel off its arch (I22); the Spider Throne destroyed by neutrals after a quest
+  won it (I23, cause found); Nazjatar's waiting base shown hostile (I24); I15's cause found for the Claw of Ursoc and
+  the Blackmane Warbanner (a "usable" flag without an active ability);
+- Deathwing: he loses life by himself and a small life steal slows it, explained in the tooltip (I25); later, and dead
+  for good (I26);
+- new: a conquerable building with a unique name at Zuldazar and at Kezan for the emergency recall (N36); the
+  Grizzlemaw's great stump in Northrend (N37); Ahn'Qiraj's dig as a research (N38); less gold overall (N39, needs
+  thought); a CP for the Legion Stronghold for the early fallback (N41);
+- decided: the Horde accord's blood elves are the Sunfury (N22); the Blood of Mannoroth's +4 damage and 4000 radius
+  (N21); the Avatar of Sargeras' model, ritual and three ultimates (N30);
+- the Great Alliance's old tax timing note brought up to C12.
+
 ## 0.82.0 - Bot build order & difficulty rework, Imperial Tax windows, Forsaken split & Vengeance Landing, Dalaran fallback, Hour of Madness, C6 hgry test
 
 ### Map
