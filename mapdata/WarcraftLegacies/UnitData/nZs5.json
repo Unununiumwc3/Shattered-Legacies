@@ -1,0 +1,107 @@
+{
+  "OldId": "nfpu",
+  "NewId": "nZs5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Grizzlemaw Snow Furbolg"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.1
+    },
+    {
+      "Id": "uhpm",
+      "Value": 820
+    },
+    {
+      "Id": "ua1b",
+      "Value": 36
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 6
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.45
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "umvs",
+      "Value": 290
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ugol",
+      "Value": 32
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 16
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACfa"
+    },
+    {
+      "Id": "udaa",
+      "Type": 3,
+      "Value": "ACfa"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Grizzlemaw Snow Furbolg"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Massive polar furbolg of the Grizzly Hills armed with Frost Armor. Strengthened by World Trees, the Totem Lodge's crafts, and the Claw of Ursoc.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

@@ -87,11 +87,6 @@
       "Value": 1
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R03O,Roen,R02L,R00Y,Rhar,Rhme,R00O,Rguv"
-    },
-    {
       "Id": "ua1t",
       "Type": 3,
       "Value": "normal"
@@ -130,6 +125,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Mobile pillager with high health regeneration, infused with the blood of demons."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R03O,Roen,R02L,R00Y,Rhar,Rhme,R00O,Rguv,RZo4"
     }
   ]
 }

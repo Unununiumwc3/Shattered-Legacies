@@ -16,7 +16,7 @@ namespace WarcraftLegacies.Source.Ai
   {
     // Bump on every code drop. Shown by the -version command and in every -dump header, so we can always
     // tell which AI build a map actually contains (a stale build looked exactly like "the new commands are broken").
-    public const string Build = "0.82.1";
+    public const string Build = "0.83.0";
 
     public static void Setup()
     {
@@ -33,6 +33,7 @@ namespace WarcraftLegacies.Source.Ai
       AiBotGates.Setup();  // 0.91.0: bot-owned gates are open (events + a 60-s sweep)
       AiRecall.Setup();    // 0.79.0: emergency HQ teleport (own troops + allied bots)
       AiHeroSkills.Setup(); // 0.38: bot heroes learn skills on level-up
+      AiGameStats.Setup(); // 0.83.0 (T2): rolling 60s game stats snapshots (-autodump / -stats)
       // 0.39.10: a fork's own content is set up from GameSetup.cs itself, never from here.
     }
   }

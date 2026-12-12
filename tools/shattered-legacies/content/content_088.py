@@ -165,6 +165,7 @@ def main():
         s("utub", "Xavius' first follower, a satyr lord of the Nightmare.")])
     claw = I("ClawOfUrsoc", "I", "item")
     write("item", claw, "ckng", merged(mods_of("item", "I00I"), [
+        n("iusa", 0), s("utip", "Claw of Ursoc"),
         s("iabi", "A0AL,A0MC"), s("unam", "Claw of Ursoc"), s("iico", BTN + "BTNClawsOfAttack.blp"),
         s("ides", "The furbolgs' sacred totem. Increases Strength; attacks can bash."),
         s("utub", "|cffff8c00Artifact|r|nThe Sacred Ancestral Totem of the furbolgs. Increases Strength by 10; "
@@ -173,6 +174,7 @@ def main():
     # ------------------------------------------------------------ Majordomo's drop: Benediction
     ben = I("Benediction", "I", "item")
     write("item", ben, "ckng", merged(mods_of("item", "I00I"), [
+        s("utip", "Benediction"),
         s("iabi", "A0BF,A03Y"), s("unam", "Benediction"), s("iico", BTN + "BTNStaffOfSanctuary.blp"),
         s("ides", "The Eye of Divinity, from Majordomo's Cache of the Firelord. Increases Intelligence; heals."),
         s("utub", "|cffff8c00Artifact|r|nThe Eye of Divinity, kept in Majordomo Executus' Cache of the Firelord, "
@@ -281,12 +283,14 @@ def main():
     # ------------------------------------------------------------ the mini-bosses' artifacts
     pearl = I("PearlOfTheGrimscale", "I", "item")
     write("item", pearl, "ckng", merged(mods_of("item", "I00I"), [
-        s("iabi", "A03X,AIdb"), s("unam", "Pearl of the Grimscale"), s("iico", BTN + "BTNWaterOrb.blp"),
+        s("utip", "Pearl of the Grimscale"),
+        s("iabi", "AIdb,A03X"), s("unam", "Pearl of the Grimscale"), s("iico", BTN + "BTNWaterOrb.blp"),
         s("ides", "Mmmrrrggglll's treasure. Increases all attributes; heals."),
         s("utub", "|cffff8c00Artifact|r|nThe Grimscale chieftain's hoarded pearl. Increases all attributes. Can "
                   "cast Crown Heal.")]))
     banner = I("BlackmaneWarbanner", "I", "item")
     write("item", banner, "ckng", merged(mods_of("item", "I00I"), [
+        n("iusa", 0), s("utip", "Blackmane Warbanner"),
         s("iabi", "A0AL,AIcd"), s("unam", "Blackmane Warbanner"), s("iico", BTN + "BTNInv_bannerpvp_02.blp"),
         s("ides", "Snarlmane's banner. Increases Strength; nearby allies deal more damage."),
         s("utub", "|cffff8c00Artifact|r|nThe warbanner of the Blackmane gnolls. Increases Strength by 10; nearby "

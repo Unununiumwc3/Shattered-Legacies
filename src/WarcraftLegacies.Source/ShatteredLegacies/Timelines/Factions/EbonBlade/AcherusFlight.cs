@@ -244,61 +244,77 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
       }
     }
 
-    // Simple periodic bot relocation to a friendly CP near the active front (or safe friendly CP)
+    // 0.83.0 (I6/N9): follow the living Death Knight hero pack instead of parking at Icecrown; cast Remorseless Winter /
+    // Army of the Dead when enemies are in range, and land to fight near the heroes.
     private static void StartBotRelocation(player p)
     {
-      AiApi.Every("acherus bot move", 35f, () =>
+      AiApi.Every("acherus bot move", 15f, () =>
       {
         if (!AiApi.IsBot(p) || _flyer == null || _burning || GetUnitTypeId(_flyer) == 0)
         {
           return;
         }
 
-        var cps = ControlPointManager.Instance.GetAllControlPoints();
-        unit best = null;
-        var bestScore = -1e9f;
         var fx = GetUnitX(_flyer);
         var fy = GetUnitY(_flyer);
-        for (var i = 0; i < cps.Count; i++)
+
+        // Compute centroid of living Ebon Blade heroes
+        var hx = 0f;
+        var hy = 0f;
+        var hCount = 0;
+        var g = CreateGroup();
+        GroupEnumUnitsOfPlayer(g, p, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
         {
-          var u = cps[i].Unit;
-          if (u == null)
+          GroupRemoveUnit(g, u);
+          if (IsUnitType(u, UNIT_TYPE_HERO) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
           {
-            continue;
-          }
-
-          var owner = GetOwningPlayer(u);
-          if (owner != p && !IsPlayerAlly(owner, p))
-          {
-            continue;
-          }
-
-          var cx = GetUnitX(u);
-          var cy = GetUnitY(u);
-          if (IsTerrainPathable(cx, cy, PATHING_TYPE_WALKABILITY))
-          {
-            continue;
-          }
-
-          // Prefer friendly CPs that are reasonably close and not deep inside hostile concentrations
-          var dist = SquareRoot((cx - fx) * (cx - fx) + (cy - fy) * (cy - fy));
-          var score = -dist * 0.25f + (owner == p ? 500f : 0f);
-          if (score > bestScore)
-          {
-            bestScore = score;
-            best = u;
+            hx += GetUnitX(u);
+            hy += GetUnitY(u);
+            hCount++;
           }
         }
+        DestroyGroup(g);
 
-        if (best == null)
+        // Check nearby enemies for combat casting / rooting
+        var enemies = 0;
+        unit enemySample = null;
+        var eg = CreateGroup();
+        GroupEnumUnitsInRange(eg, fx, fy, 750f, null);
+        while ((u = FirstOfGroup(eg)) != null)
+        {
+          GroupRemoveUnit(eg, u);
+          if (IsUnitEnemy(u, p) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+          {
+            enemies++;
+            enemySample = u;
+          }
+        }
+        DestroyGroup(eg);
+
+        if (enemies >= 3 && enemySample != null)
+        {
+          if (!_rooted && !IsTerrainPathable(fx, fy, PATHING_TYPE_WALKABILITY))
+          {
+            SetRooted(_flyer, true);
+          }
+          IssueImmediateOrder(_flyer, "animatedead");
+          IssuePointOrder(_flyer, "deathanddecay", GetUnitX(enemySample), GetUnitY(enemySample));
+          return;
+        }
+
+        if (hCount == 0)
         {
           return;
         }
 
-        var tx = GetUnitX(best);
-        var ty = GetUnitY(best);
-        var dSq = (tx - fx) * (tx - fx) + (ty - fy) * (ty - fy);
-        if (dSq > 1200f * 1200f)
+        var tx = hx / hCount;
+        var ty = hy / hCount;
+        var dx = tx - fx;
+        var dy = ty - fy;
+        var dSq = dx * dx + dy * dy;
+        if (dSq > 1600f * 1600f)
         {
           if (_rooted)
           {
@@ -306,7 +322,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
           }
           IssuePointOrder(_flyer, "move", tx, ty);
         }
-        else if (!_rooted && !IsTerrainPathable(fx, fy, PATHING_TYPE_WALKABILITY))
+        else if (dSq < 900f * 900f && !_rooted && !IsTerrainPathable(fx, fy, PATHING_TYPE_WALKABILITY))
         {
           SetRooted(_flyer, true);
         }

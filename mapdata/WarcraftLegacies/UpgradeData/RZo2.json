@@ -1,0 +1,75 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZo2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "glvl",
+      "Value": 1
+    },
+    {
+      "Id": "gglb",
+      "Value": 0
+    },
+    {
+      "Id": "glmb",
+      "Value": 0
+    },
+    {
+      "Id": "gtib",
+      "Value": 90
+    },
+    {
+      "Id": "gbpx",
+      "Value": 2
+    },
+    {
+      "Id": "gbpy",
+      "Value": 1
+    },
+    {
+      "Level": 1,
+      "Id": "greq",
+      "Type": 3,
+      "Value": "RZo3"
+    },
+    {
+      "Level": 1,
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNerubianQueen.blp"
+    },
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Ahn'Qiraj)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Dig the Sundered Tunnels"
+    },
+    {
+      "Level": 1,
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Dig the Sundered Tunnels"
+    },
+    {
+      "Level": 1,
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D"
+    },
+    {
+      "Level": 1,
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Orders the qiraji swarm to tunnel through the sealed west wall of Ahn'Qiraj (90 seconds), opening the ancient Nerubian Tunnels all the way to Azjol-Nerub.|n|n|cffffcc00Requires War of the Shifting Sands.|r"
+    }
+  ]
+}

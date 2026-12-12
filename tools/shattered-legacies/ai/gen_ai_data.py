@@ -28,9 +28,9 @@ SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "hZk1", 
                 "oZx0", "oZx1", "oZx2", "oZx3", "oZx4", "oZx5", "oZx6", "oZx7",  # 0.80.0 Zandalari (no dock oZxc)
                 "nZb0", "nZb1", "nZb2", "nZb3", "nZb4", "nZb6", "hZb0", "nZb7", "nZb8", "nZb9",  # 0.84.0 Nazjatar
                 "nZj4", "nZj5",  # 0.85.0 the Harpies' nests
-                "hZi0", "hZi1", "hZi2", "hZi4", "hZi5", "hZi7", "hZi8", "hZi9",  # 0.86.0 Dark Iron (no shipyard hZid)
+                "hZi4", "hZi5", "hZi7", "hZi8", "hZi9",  # 0.86.0 Dark Iron (no buildable halls since 0.83.0 I18, no shipyard hZid)
                 "hZiy", "oZu2",  # 0.87.0 the Throne of Thaurissan, the Shrine of Ursoc
-                "uZe0"]  # 0.80.0 Acherus (Ebon Blade)
+                "uZe0", "oZc0", "oZs0", "oZs3", "nZd0"]  # 0.80.0 Acherus, 0.83.0 Aeris Nexus (N13), Satyrnaar (N18/N27), Grizzlemaw (N37), Void Well (N25)
 ABIL = os.path.join(us.ROOT, "mapdata", "WarcraftLegacies", "AbilityData")
 BUILDING_CATS = {"TownHall", "Keep", "Castle", "GilneasManor", "Shipyard", "Lighthouse", "Farm", "Altar", "Specialist",
                  "SiegeWorkshop", "Barracks", "Research", "Magic", "Tower", "Shop", "Teleport", "FlyingBuilding"}
@@ -82,6 +82,11 @@ def build(infos, extra_buildings):
             if heroes:
                 altars.setdefault(b, [])
                 altars[b] += [h for h in heroes if h not in altars[b]]
+        # 0.83.0 (I12): Tempest Keep (n05X) is rescued by QuestTempestKeep and not in SunfuryObjectInfo; train n0E7
+        if fac == "Sunfury" and "n0E7" in faction_units:
+            trains.setdefault("n05X", [])
+            if "n0E7" not in trains["n05X"]:
+                trains["n05X"].append("n0E7")
     # extra buildings (Shattered Legacies factions): their full train lists (no builders or ships), heroes into AltarHeroes
     shipyards = set()
     for fac, items in infos.items():
@@ -107,6 +112,7 @@ def build(infos, extra_buildings):
             owned_units.add(u)
     if extra_buildings:
         owned_units.add("UZwx")  # Deathwing unlocks through the endgame quest, outside an altar.
+        owned_units.add("OZd0")  # 0.83.0 (N23): Orgrim Doomhammer (spawned at Blackrock Encampment)
         # 0.79.0: Sylvanas of the Forsaken (forsaken_heroes.py) -- placed by code, never trained: her skills for the
         # bot (she learned nothing before; now two ultimates, no Attribute Bonus in phases 2 and 3)
         owned_units |= {"UZa1", "UZa2", "UZa3"}

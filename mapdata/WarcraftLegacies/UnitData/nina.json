@@ -153,11 +153,6 @@
       "Value": "structure"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "ua1w",
       "Type": 3,
       "Value": "artillery"
@@ -217,6 +212,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Hellforged contraption of the doom."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,Rguv,RZo4"
     }
   ]
 }

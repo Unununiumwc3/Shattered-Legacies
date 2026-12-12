@@ -1,0 +1,25 @@
+{
+  "OldId": "AId1",
+  "NewId": "AZs9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Idef",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Ursoc's Den (Armor)"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    }
+  ]
+}

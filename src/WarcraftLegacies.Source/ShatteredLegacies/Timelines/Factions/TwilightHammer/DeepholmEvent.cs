@@ -11,10 +11,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
   /// 0.81.3 (maintainer): Deepholm is a snake (tools/shattered-legacies/terrain/void_layout_0813.py). The cult's base
   /// lies in the south-west; its only way out runs through the Stonecore, past the ritual circle before Deathwing's
   /// forge -- an army walking out (a bot's too) feeds him: every 12 s the strongest of the cult's units in the circle is
-  /// sacrificed (a quarter of its maximum life counts). Deathwing wakes on turn 30 at the earliest (30 minutes); the
+  /// sacrificed (a quarter of its maximum life counts). Deathwing wakes on turn 45 at the earliest (45 minutes); the
   /// sacrifice decides his strength -- he rises with that share of his life (SacrificeGoal = 100 %, at least 10 %).
-  /// He then has no regeneration and cannot be healed (DeathwingHealth), is spell immune and has no inventory
-  /// (content_0813.py). The rift out of Deepholm is the quest "Ritual of the Rift" (QuestRitualOfTheRift).
+  /// He has no regeneration, loses 10 life per second while controlled by a player, steals 15 % life on attack, and
+  /// dies permanently (DeathwingHealth); he is spell immune and has no inventory (content_0813.py). The rift out of
+  /// Deepholm is the quest "Ritual of the Rift" (QuestRitualOfTheRift).
   /// </summary>
   internal static class DeepholmEvent
   {
@@ -29,7 +30,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
     private const float SacrificeCooldown = 12.0f;
     private const float SacrificeGoal = 20000f;  // 25 % of the sacrificed units' maximum life adds up to this = 100 %
     private const float MinimumShare = 0.10f;    // he does not wake below this share
-    internal const int AwakenTurn = 30;          // turns are 60 s: 30 minutes
+    internal const int AwakenTurn = 45;          // 0.83.0 (I26): turns are 60 s: 45 minutes
     private const float StartHealth = 2000f;
 
     private static readonly int DormantDeathwingId = FourCC("nZw8");
@@ -240,7 +241,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
           DisplayTimedTextToPlayer(_twilight, 0, 0, 15f,
             "|cffff6600Deepholm Core held!|r The War Camp and the Dragon Hatchery serve the cult. Every army that leaves "
             + "the base passes the glowing circle before Deathwing: its strongest unit is sacrificed every 12 seconds. "
-            + "Deathwing wakes on turn 30 at the earliest -- the more you sacrifice, the stronger he rises.");
+            + "Deathwing wakes on turn 45 at the earliest -- the more you sacrifice, the stronger he rises.");
         }
       });
     }
@@ -389,12 +390,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
     }
   }
 
-  /// <summary>0.81.3 (maintainer): Deathwing never regains life -- no regeneration, no heal of any kind.</summary>
+  /// <summary>
+  /// 0.83.0 (I25): Deathwing loses 10 life per second while player-controlled (his 15% lifesteal AZws keeps him
+  /// fighting; neutral Deathwing does not drain) and dies permanently when slain (never revivable at the altar).
+  /// </summary>
   internal static class DeathwingHealth
   {
+    private const float DrainPerTick = 2.5f; // 10 HP/s at 0.25s tick
+
     internal static void Watch(unit dw)
     {
-      var last = GetUnitState(dw, UNIT_STATE_LIFE);
+      // Permanent death: dispose as soon as the hero enters the revivable state (same Reforged-safe pattern as LegendaryHero).
+      var revTrig = CreateTrigger();
+      TriggerRegisterUnitEvent(revTrig, dw, EVENT_UNIT_HERO_REVIVABLE);
+      TriggerAddAction(revTrig, () =>
+      {
+        DisableTrigger(revTrig);
+        var x = GetUnitX(dw);
+        var y = GetUnitY(dw);
+        var fx = AddSpecialEffect("Abilities\\Spells\\Other\\Doom\\DoomDeath.mdl", x, y);
+        BlzSetSpecialEffectScale(fx, 2f);
+        DestroyEffect(fx);
+        dw.SafeDisposeDeferred();
+        for (var i = 0; i < 24; i++)
+        {
+          DisplayTimedTextToPlayer(Player(i), 0, 0, 20f,
+            "|cffff3300DEATHWING HAS FALLEN!|r The Aspect of Death is shattered and will not rise again.");
+        }
+
+        var cleanup = CreateTimer();
+        TimerStart(cleanup, 0f, false, () =>
+        {
+          PauseTimer(cleanup);
+          DestroyTimer(cleanup);
+          DestroyTrigger(revTrig);
+        });
+      });
+
       AiRepeat t = null;
       t = AiApi.Every("deathwing health", 0.25f, () =>
       {
@@ -404,14 +436,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
           return;
         }
 
-        var now = GetUnitState(dw, UNIT_STATE_LIFE);
-        if (now > last + 0.5f)
+        // Only player-owned Deathwing drains life (neutral Deathwing for N30 does not bleed out alone).
+        if (GetPlayerId(GetOwningPlayer(dw)) >= 24)
         {
-          SetUnitState(dw, UNIT_STATE_LIFE, last);
+          return;
+        }
+
+        var now = GetUnitState(dw, UNIT_STATE_LIFE);
+        var next = now - DrainPerTick;
+        if (next <= 0.405f)
+        {
+          KillUnit(dw);
+          t.Stop();
         }
         else
         {
-          last = now;
+          SetUnitState(dw, UNIT_STATE_LIFE, next);
         }
       });
     }

@@ -549,9 +549,9 @@ DARK_IRON = {
         "h0A7": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": "",
                  "utub": "Dark Iron shock cavalry on war bears.|n|cfff5962dAbilities:|R Charge, War Plating|n|n"
                          "|cffffcc00Attacks land units.|r"},
-        "h0A8": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": "=hZi2",
+        "h0A8": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar,RZq7", "ureq": "=hZi7",
                  "utub": "Veteran commander of the Dark Iron legions.|n|cfff5962dAbilities:|R Taunt, Storming Brew, "
-                         "Bash, Avatar|n|n|cffffcc00Requires a Dark Iron Great Hold.|r"},
+                         "Bash, Avatar|n|n|cffffcc00Requires a Dark Iron Forgeworks.|r"},
         "h0AA": {"unsf": "(Dark Iron)", "upgr": "Rhme,Rhar", "ureq": ""},
         "h0AB": {"unsf": "(Dark Iron)", "upgr": "Rhar", "ureq": ""},
         "n0CH": {"unsf": "(Dark Iron)", "upgr": "Rhar", "ureq": ""},
@@ -894,7 +894,12 @@ def copy_import(value, imp_main, imp_24):
     if not re.search(r"\.(mdl|mdx|blp|tga)$", p) and "/" not in p:
         return copied, value
     stem = os.path.splitext(p)[0]
-    if stem in imp_main or stem not in imp_24:
+    if stem not in imp_24:
+        return copied, value
+    if stem in imp_main:
+        # 0.83.0 (I16): main map may hold an orphaned .mdx without its 24p .blp textures (e.g. Hero_Executus)
+        for rel in imp_24[stem]:
+            copied |= copy_missing_textures(os.path.join(P24, "Imports", rel), imp_main, imp_24)
         return copied, value
     folder, base = os.path.split(stem)
     candidates = [k for k in imp_24 if k == stem or (os.path.split(k)[0] == folder and os.path.split(k)[1].startswith(base + "_"))]
@@ -911,6 +916,20 @@ def copy_import(value, imp_main, imp_24):
     return copied, new_value.replace("/", "\\")
 
 
+def copy_missing_textures(src, imp_main, imp_24):
+    copied = set()
+    for tex in textures(src):
+        key = os.path.splitext(tex.replace("\\", "/").lower())[0]
+        if key in imp_24 and key not in imp_main:
+            for trel in imp_24[key]:
+                tdst = os.path.join(MAIN, "Imports", trel)  # textures keep their names (the model names them)
+                if not os.path.exists(tdst):
+                    os.makedirs(os.path.dirname(tdst), exist_ok=True)
+                    shutil.copyfile(os.path.join(P24, "Imports", trel), tdst)
+                    copied.add(trel)
+    return copied
+
+
 def copy_file(rel, imp_main, imp_24):
     copied = set()
     dst_rel = safe_name(rel)
@@ -921,15 +940,7 @@ def copy_file(rel, imp_main, imp_24):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
     copied.add(dst_rel)
-    for tex in textures(src):
-        key = os.path.splitext(tex.replace("\\", "/").lower())[0]
-        if key in imp_24 and key not in imp_main:
-            for trel in imp_24[key]:
-                tdst = os.path.join(MAIN, "Imports", trel)  # textures keep their names (the model names them)
-                if not os.path.exists(tdst):
-                    os.makedirs(os.path.dirname(tdst), exist_ok=True)
-                    shutil.copyfile(os.path.join(P24, "Imports", trel), tdst)
-                    copied.add(trel)
+    copied |= copy_missing_textures(src, imp_main, imp_24)
     return copied
 
 

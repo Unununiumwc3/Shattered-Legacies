@@ -1,6 +1,5 @@
 {
   "OldId": "nfgu",
-  "NewId": "n05B",
   "Unk": [
     0
   ],
@@ -65,11 +64,6 @@
       "Value": 40
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "ua1c",
       "Type": 2,
       "Value": 1.25
@@ -110,6 +104,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Frontline demon warrior."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,Rguv,RZo4"
     }
-  ]
+  ],
+  "NewId": "n05B"
 }

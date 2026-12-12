@@ -82,11 +82,6 @@
       "Value": 1
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R09W,R03O,Rguv,R02L,Robf,R00Y,Rhar,Rhme"
-    },
-    {
       "Id": "ucs1",
       "Type": 3,
       "Value": "MetalMediumBash"
@@ -129,6 +124,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Strong mounted warrior of Outland."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R09W,R03O,Rguv,R02L,Robf,R00Y,Rhar,Rhme,RZo4"
     }
   ]
 }

@@ -66,11 +66,6 @@
       "Value": 1
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R03O,Robf,R00Y,Rhar,Rhme,Rguv"
-    },
-    {
       "Id": "ua1b",
       "Value": 20
     },
@@ -116,6 +111,11 @@
       "Id": "ucua",
       "Type": 3,
       "Value": "NONE"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R03O,Robf,R00Y,Rhar,Rhme,Rguv,RZo4"
     }
   ]
 }

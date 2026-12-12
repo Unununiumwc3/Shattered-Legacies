@@ -1,6 +1,5 @@
 {
   "OldId": "unpl",
-  "NewId": "u020",
   "Unk": [
     0
   ],
@@ -36,11 +35,6 @@
       "Id": "upap",
       "Type": 3,
       "Value": "unwalkable"
-    },
-    {
-      "Id": "ures",
-      "Type": 3,
-      "Value": "RDBD,R003"
     },
     {
       "Id": "utra",
@@ -136,6 +130,12 @@
       "Id": "ussc",
       "Type": 1,
       "Value": 3.5
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "RDBD,R003,RZo2"
     }
-  ]
+  ],
+  "NewId": "u020"
 }

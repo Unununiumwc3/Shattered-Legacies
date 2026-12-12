@@ -46,11 +46,6 @@
       "Value": "A11J,A0GK,AInv"
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": "RZwa"
-    },
-    {
       "Id": "udaa",
       "Type": 3,
       "Value": "A00Y"
@@ -101,11 +96,6 @@
       "Value": "Protectorate Commander"
     },
     {
-      "Id": "utub",
-      "Type": 3,
-      "Value": "A water ascendant of the Twilight cult. Learns Blizzard, Frost Bite, Chilling Aura and Living Tornado."
-    },
-    {
       "Id": "upro",
       "Type": 3,
       "Value": "Ameer"
@@ -124,21 +114,6 @@
       "Id": "ussi",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNFrostRevenant2.blp"
-    },
-    {
-      "Id": "uawt",
-      "Type": 3,
-      "Value": "Revive Feludius"
-    },
-    {
-      "Id": "utip",
-      "Type": 3,
-      "Value": "Summon Feludius"
-    },
-    {
-      "Id": "utpr",
-      "Type": 3,
-      "Value": "Revive Feludius"
     },
     {
       "Id": "ua1m",
@@ -182,8 +157,33 @@
       "Value": 255
     },
     {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Commander Ameer"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Commander Ameer"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Commander Ameer"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Arcane commander of the Ethereal Protectorate. Learns Blizzard, Frost Bite, Chilling Aura, and Living Tornado.|n|n|cffffcc00Attacks land and air units.|r"
     }
   ]
 }

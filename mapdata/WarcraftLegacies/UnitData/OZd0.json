@@ -1,0 +1,165 @@
+{
+  "OldId": "Otch",
+  "NewId": "OZd0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Warchief of the Old Horde"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Orgrim Doomhammer"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Orcish Horde)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\orc\\ThrallMountless\\ThrallMountless"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTheDoomhammer.blp"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTheDoomhammer.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "STR"
+    },
+    {
+      "Id": "ustr",
+      "Value": 28
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 3.4
+    },
+    {
+      "Id": "uagi",
+      "Value": 16
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.6
+    },
+    {
+      "Id": "uint",
+      "Value": 18
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 1.8
+    },
+    {
+      "Id": "uhpm",
+      "Value": 700
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "umvs",
+      "Value": 280
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 55
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOsh,A0WM,AOae,AOre,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rome,Roar"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 3
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "O"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Orgrim Doomhammer"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Orgrim Doomhammer"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Orgrim Doomhammer"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Legendary Warchief of the Old Horde, reclaimed at the Blackrock Encampment. Learns Shockwave, War Stomp, Endurance Aura, and Reincarnation.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

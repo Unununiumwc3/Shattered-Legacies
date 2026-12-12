@@ -128,7 +128,14 @@ def is_ship(c):
 
 
 def is_hero(c):
-    return c[0] in "HOENU"  # WC3 hero ids start with a capital H/O/E/N/U (Z/R... are researches)
+    # 0.83.0 (I11): WL has custom hero ids starting with T/M/V (TGGN, MD25, VSWS, TP83, VH01). Check hero OldId/uhab too.
+    if c[0] in "HOENU":
+        return True
+    if c[0].isupper() and c[0] not in "RZ":
+        d = udata(c)
+        base = d.get("_base") or ""
+        return (len(base) == 4 and base[0] in "HOENU") or bool(d.get("uhab"))
+    return False
 
 
 def quest_unlocks(consts):

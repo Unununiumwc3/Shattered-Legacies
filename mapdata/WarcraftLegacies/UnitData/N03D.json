@@ -1,6 +1,5 @@
 {
   "OldId": "Nbbc",
-  "NewId": "N03D",
   "Unk": [
     0
   ],
@@ -188,6 +187,12 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "RZo4"
     }
-  ]
+  ],
+  "NewId": "N03D"
 }

@@ -1,6 +1,5 @@
 {
   "OldId": "nfel",
-  "NewId": "n059",
   "Unk": [
     0
   ],
@@ -78,11 +77,6 @@
       "Value": 0
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "ulur",
       "Value": 0
     },
@@ -127,6 +121,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Arcane thirsting hound of the Fel."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,Rguv,RZo4"
     }
-  ]
+  ],
+  "NewId": "n059"
 }

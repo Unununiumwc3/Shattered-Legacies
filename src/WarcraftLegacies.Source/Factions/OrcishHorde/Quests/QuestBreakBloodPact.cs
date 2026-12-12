@@ -1,4 +1,4 @@
-using MacroTools.Extensions;
+﻿using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.PreplacedWidgets;
 using MacroTools.Quests;
@@ -58,6 +58,14 @@ public sealed class QuestBreakBloodPact : QuestData
         {
           return;
         }
+        // [SL] N21: if Fel Horde already revived Mannoroth, do not hijack him with Grom's reveal watch
+        if (GetPlayerId(_mannoroth.Owner) < 24)
+        {
+          _revealed = true;
+          watching = false;
+          watch.Dispose();
+          return;
+        }
         _revealed = true;
         _mannoroth.IsVisible = true;
         _mannoroth.IsInvulnerable = false;
@@ -81,10 +89,7 @@ public sealed class QuestBreakBloodPact : QuestData
                    killer != null && IsPlayerOnSameTeamAsAnyEligibleFaction(killer.Owner)
           ? QuestProgress.Complete
           : QuestProgress.Failed;
-        if (Progress == QuestProgress.Complete)
-        {
-          fountain.Name = "Cleansed Fountain";
-        }
+        // [SL] N21: keep Fountain of Blood name intact for Fel Horde's Blood of Mannoroth quests
         death.Dispose();
         if (watching)
         {

@@ -254,6 +254,11 @@
       "Id": "utip",
       "Type": 3,
       "Value": "Upgrade to Dwarf Hold"
+    },
+    {
+      "Id": "udep",
+      "Type": 3,
+      "Value": "hZi7"
     }
   ]
 }

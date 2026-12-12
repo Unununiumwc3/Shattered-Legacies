@@ -1,0 +1,84 @@
+{
+  "OldId": "nsty",
+  "NewId": "nZs0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Satyr Trickster"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrnaar)"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 420
+    },
+    {
+      "Id": "ua1b",
+      "Value": 20
+    },
+    {
+      "Id": "udef",
+      "Value": 2
+    },
+    {
+      "Id": "umvs",
+      "Value": 300
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "ugol",
+      "Value": 16
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 8
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACpu"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Satyr Trickster"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Nimble satyr skirmisher that can Purge enemies.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

@@ -76,18 +76,26 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
-    // wave tick: legends of bots with unspent points
+    // wave tick: all living bot heroes with unspent points (0.83.0 I6: includes non-legend fork heroes)
     internal static void Run()
     {
-      var all = LegendaryHeroManager.GetAll();
-      for (var i = 0; i < all.Count; i++)
+      var g = CreateGroup();
+      for (var i = 0; i < SimpleBot.Bots.Count; i++)
       {
-        var u = all[i].Unit;
-        if (u != null && GetUnitTypeId(u) != 0 && SimpleBot.IsBot(GetOwningPlayer(u)) && GetHeroSkillPoints(u) > 0)
+        var p = SimpleBot.Bots[i];
+        GroupEnumUnitsOfPlayer(g, p, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
         {
-          Learn(u);
+          GroupRemoveUnit(g, u);
+          if (IsUnitType(u, UNIT_TYPE_HERO) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f && GetHeroSkillPoints(u) > 0)
+          {
+            Learn(u);
+          }
         }
       }
+
+      DestroyGroup(g);
     }
 
     internal static void Learn(unit u)

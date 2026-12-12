@@ -1,0 +1,25 @@
+{
+  "OldId": "AId1",
+  "NewId": "AZc5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Idef",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Heart of Dimensius (Armor)"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Ethereals)"
+    }
+  ]
+}

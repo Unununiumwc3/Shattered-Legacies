@@ -1,0 +1,31 @@
+{
+  "OldId": "AIva",
+  "NewId": "AZws",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Ivam",
+      "Type": 2,
+      "Value": 0.15
+    },
+    {
+      "Id": "amat",
+      "Type": 3,
+      "Value": "Abilities\\Weapons\\RedDragonBreath\\RedDragonMissile.mdl"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Hunger of the Destroyer"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Deathwing-Real)"
+    }
+  ]
+}

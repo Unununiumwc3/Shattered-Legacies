@@ -167,9 +167,16 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var cp = SimpleBot.SafeCp(AiRouteData.NodeType[_ownerCp[i]]);
-      if (cp == null || cp.Unit == null || GetOwningPlayer(cp.Unit) != p)
+      if (cp == null || cp.Unit == null)
       {
-        return null; // only in the area of a CP the bot holds
+        return null;
+      }
+
+      var cpOwner = GetOwningPlayer(cp.Unit);
+      var heroOnly = AiState.HeroOnlyFactions.Contains(SimpleBot.FacName(p));
+      if (cpOwner != p && !(heroOnly && (IsPlayerAlly(cpOwner, p) || GetPlayerId(cpOwner) >= 24)))
+      {
+        return null; // normal bots: own CPs only; hero-only bots (I6/N9): allied/neutral CPs too so heroes can level
       }
 
       if (AiArmy.ArmyFood(pid) < _creepLevel[i] * CreepFoodPerLevel || AiCombat.IsBlacklisted(pid, cu))

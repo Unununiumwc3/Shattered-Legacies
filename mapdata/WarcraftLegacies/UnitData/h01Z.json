@@ -1,6 +1,5 @@
 {
   "OldId": "hcas",
-  "NewId": "h01Z",
   "Unk": [
     0
   ],
@@ -74,11 +73,6 @@
     {
       "Id": "urev",
       "Value": 0
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "oZwf"
     },
     {
       "Id": "utyp",
@@ -159,6 +153,12 @@
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNDarkIronLair.blp"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "oZwf,nZd2"
     }
-  ]
+  ],
+  "NewId": "h01Z"
 }

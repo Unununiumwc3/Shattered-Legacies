@@ -37,11 +37,6 @@
       "Value": "unwalkable"
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "Hlgr,H01J,Huth,Hart"
-    },
-    {
       "Id": "ulum",
       "Value": 0
     },
@@ -82,6 +77,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Summons Heroes and Demi-heroes. "
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "Hlgr,H01J,Huth,Hart,hZd0"
     }
   ]
 }

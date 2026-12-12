@@ -1,6 +1,5 @@
 {
   "OldId": "hdes",
-  "NewId": "h0AS",
   "Unk": [
     0
   ],
@@ -52,11 +51,6 @@
       "Id": "ua1g",
       "Type": 3,
       "Value": "air,debris,ground,item,nonancient,structure,ward"
-    },
-    {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R00C,Rguv,R006"
     },
     {
       "Id": "ucam",
@@ -160,6 +154,12 @@
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNScoutShip3.blp"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R00C,Rguv,R006,RZo4"
     }
-  ]
+  ],
+  "NewId": "h0AS"
 }

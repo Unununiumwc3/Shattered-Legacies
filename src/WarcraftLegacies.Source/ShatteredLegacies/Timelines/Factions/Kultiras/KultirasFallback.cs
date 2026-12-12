@@ -99,6 +99,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Kultiras
       KezanEnterpriseOil.Start(p);
       KezanEnterpriseBombers.Start(p); // 0.61: Fuel Transports as suicide bombers
       KezanEnterpriseTrade.Start(p);
+      KezanEnterpriseBribe.Start(p); // 0.83.0 (N15): Bribe on Kezan heroes (dynamically added to Katherine)
       KezanEnterpriseBot.Start(p); // 0.79.0: a bot runs the oil (free, at the caster-research pace)
       // 0.81.0 (maintainer): Kezan joins whoever conquers it -- not now (it stays in Kul Tiras' team), but when its CP
       // falls to another team later (Core/Conquest.cs, seat Kezan)

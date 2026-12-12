@@ -1,0 +1,24 @@
+{
+  "OldId": "BOae",
+  "NewId": "BZd1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Banner of Alterac"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "This unit rallies beneath the Blackrock Encampment; attack speed is increased by 15%."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTheDoomhammer.blp"
+    }
+  ]
+}

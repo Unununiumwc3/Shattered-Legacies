@@ -77,11 +77,6 @@
       "Value": 2.1
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": "RZw9"
-    },
-    {
       "Id": "ua1z",
       "Value": 0
     },
@@ -124,11 +119,6 @@
       "Value": "ReplaceableTextures\\CommandButtons\\BTNFireMetalRevenant.blp"
     },
     {
-      "Id": "uawt",
-      "Type": 3,
-      "Value": "Revive Ignacious"
-    },
-    {
       "Id": "ubpx",
       "Value": 2
     },
@@ -167,24 +157,9 @@
       "Value": "Haramad"
     },
     {
-      "Id": "utpr",
-      "Type": 3,
-      "Value": "Revive Ignacious"
-    },
-    {
       "Id": "ussi",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNFireMetalRevenant.blp"
-    },
-    {
-      "Id": "utip",
-      "Type": 3,
-      "Value": "Summon Ignacious"
-    },
-    {
-      "Id": "utub",
-      "Type": 3,
-      "Value": "Cunning Hero, Adept at augmenting the offensive potential of your army. |n|cfff5962dCan learn:|R Blast of Fire, Ritual of Fire, Dilligence Aura, Burning Vengeance|n|r|n|cffffcc00Attacks land units."
     },
     {
       "Id": "usnd",
@@ -223,8 +198,33 @@
       "Value": 255
     },
     {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Nexus-Prince Haramad"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Nexus-Prince Haramad"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Nexus-Prince Haramad"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Cunning Ethereal prince of the Consortium. Learns Blast of Fire, Ritual of Fire, Diligence Aura, and Burning Vengeance.|n|n|cffffcc00Attacks land units.|r"
     }
   ]
 }

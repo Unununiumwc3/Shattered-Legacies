@@ -1,0 +1,94 @@
+{
+  "OldId": "obar",
+  "NewId": "oZs3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Grizzlemaw"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Grizzly Hills)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Tree_HugeStump.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFurbolgElder.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 5.0
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "nZs5"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uupt",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uhpm",
+      "Value": 4000
+    },
+    {
+      "Id": "udef",
+      "Value": 10
+    },
+    {
+      "Id": "ufma",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The hollowed stump of the fallen World Tree Vordrassil. Bring the Claw of Ursoc here to awaken the Grizzlemaw tribes and train Snow Furbolgs."
+    }
+  ]
+}

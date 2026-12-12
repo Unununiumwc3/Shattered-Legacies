@@ -179,6 +179,12 @@ internal static class AiDump
       o.Add(pd == "" ? "(none)" : pd);
     });
 
+    Section(o, "hero skills", () => HeroSkillLines(o)); // 0.83.0 (T1): all living heroes + skill levels + cast counts
+    if (SimpleBot.Clock >= 1800f)
+    {
+      Section(o, "neutrals", () => AiNeutrals.Lines(o)); // 0.83.0 (T3): Neutral Passive buildings & heroes at min 30+
+    }
+
     Section(o, "event log", () =>
     {
       o.Add("## EVENT LOG (oldest first, state changes only)");
@@ -191,6 +197,56 @@ internal static class AiDump
     Section(o, "track", () => AiTrack.Lines(o)); // 0.48.3: turnarounds (all bots) + unit trail (one bot)
     Section(o, "nodes", () => NodeLines(o));
     o.Add("=== END ===");
+  }
+
+  // 0.83.0 (T1): dump section HERO_SKILLS -- every living hero across P0..P23 (incl. fork non-legends)
+  private static void HeroSkillLines(List<string> o)
+  {
+    o.Add("## HERO_SKILLS (living heroes: pid fac code name lv unspent [abil:L<lvl>(<casts>)...])");
+    var found = 0;
+    for (var pid = 0; pid < 24; pid++)
+    {
+      var p = Player(pid);
+      var fac = p.GetPlayerData().Faction?.Name ?? "-";
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!IsUnitType(u, UNIT_TYPE_HERO) || IsUnitIllusion(u) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          continue;
+        }
+
+        var ht = GetUnitTypeId(u);
+        var hCode = AiDebug.RawCode(ht);
+        var sb = "  P" + I2S(pid) + " " + fac + " " + hCode + " \"" + GetUnitName(u) + "\" lv="
+                 + I2S(GetHeroLevel(u)) + " pts=" + I2S(GetHeroSkillPoints(u));
+        if (AiData.HeroSkills.TryGetValue(ht, out var skills))
+        {
+          for (var i = 0; i < skills.Length; i++)
+          {
+            var ab = skills[i];
+            var aCode = AiDebug.RawCode(ab);
+            var lvl = GetUnitAbilityLevel(u, ab);
+            var key = hCode + ":" + aCode;
+            var casts = AiDiag.HeroCastCounts.TryGetValue(key, out var c) ? c : 0;
+            sb += " " + aCode + ":L" + I2S(lvl) + "(" + I2S(casts) + ")";
+          }
+        }
+
+        o.Add(sb);
+        found++;
+      }
+
+      DestroyGroup(g);
+    }
+
+    if (found == 0)
+    {
+      o.Add("  (none)");
+    }
   }
 
   private static void Section(List<string> o, string name, System.Action build)

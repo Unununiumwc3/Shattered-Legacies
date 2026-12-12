@@ -6,11 +6,6 @@
   ],
   "Modifications": [
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "A0GK,AInv"
-    },
-    {
       "Id": "uagi",
       "Value": 21
     },
@@ -180,6 +175,11 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0GK,AInv,AZq7"
     }
   ]
 }

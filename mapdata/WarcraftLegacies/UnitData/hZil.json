@@ -92,11 +92,6 @@
       "Value": 3
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": "hZi2"
-    },
-    {
       "Id": "ua1s",
       "Value": 6
     },
@@ -111,7 +106,7 @@
     {
       "Id": "upgr",
       "Type": 3,
-      "Value": "Rhri,Rhme,Rhar,Rguv,RZq7"
+      "Value": "Rhri,Rhme,Rhar,Rguv"
     },
     {
       "Id": "ua1w",
@@ -190,6 +185,11 @@
       "Id": "unam",
       "Type": 3,
       "Value": "Dark Iron Engineer"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "hZi9"
     },
     {
       "Id": "unsf",

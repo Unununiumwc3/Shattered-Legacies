@@ -1,15 +1,9 @@
 {
   "OldId": "obar",
-  "NewId": "o02H",
   "Unk": [
     0
   ],
   "Modifications": [
-    {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "A0BV"
-    },
     {
       "Id": "ucol",
       "Type": 2,
@@ -123,6 +117,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Encampment of orcs under the guideance of the Legion."
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0BV,AZd1"
     }
-  ]
+  ],
+  "NewId": "o02H"
 }

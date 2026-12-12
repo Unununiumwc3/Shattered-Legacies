@@ -7,6 +7,7 @@ using WarcraftLegacies.Source.Factions.Ahnqiraj.Quests;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Objectives.FactionBased;
 using WarcraftLegacies.Source.Objectives.QuestBased;
+using WarcraftLegacies.Source.Objectives.UnitBased;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Terrain;
 
@@ -40,15 +41,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
 
     private static unit _throne;
     private static Faction _master;
+    private static AiRepeat _clearPoll;
 
     internal static unit Throne => _throne;
 
-    // the second door: the Icecrown wall copied into the gate hall <-> the wall itself in Icecrown Glacier
-    private const float IcecrownInnerX = -16180f;
+    // 0.83.0 (I20): expanded gate hall east by +1280 so the two doors stand 1280 apart (Sapphiron -15620, Icecrown -14340)
+    private const float IcecrownInnerX = -14340f;
     private const float IcecrownInnerY = -25200f;
     private const float IcecrownOuterX = -5547f;
     private const float IcecrownOuterY = 23800f;
     private const int CryptFiendExtra = 194; // 6 -> 200 (Unlimited)
+
+    // 0.83.0 (I23): Throne Hall bounds for neutral-hostile clear check before the throne turns vulnerable
+    private const float HallMinX = -21200f;
+    private const float HallMaxX = -18800f;
+    private const float HallMinY = -26350f;
+    private const float HallMaxY = -25400f;
 
     internal static void Setup()
     {
@@ -65,6 +73,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         {
           if (FactionManager.TryGetFactionByName(AhnqirajName, out var aq))
           {
+            aq.ModObjectLimit(Objects0830.DigSunderedTunnels, 1);
             var tunnels = aq.AddQuest(new QuestSunderedTunnels(aq.GetAllQuests().Find(q => q is QuestWarOfTheShiftingSand)));
             aq.AddQuest(new QuestReclaimAzjolNerub(tunnels));
           }
@@ -105,12 +114,71 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
 
       _master = faction;
       SetUnitOwner(_throne, p, true);
-      SetUnitInvulnerable(_throne, false);
+      // 0.83.0 (I23): keep the throne invulnerable while Neutral Hostile creeps (Queen Nezar'Azret & brood) live in the hall
+      if (_clearPoll != null)
+      {
+        _clearPoll.Stop();
+        _clearPoll = null;
+      }
+
+      if (HasHostileCreepsInHall())
+      {
+        SetUnitInvulnerable(_throne, true);
+        _clearPoll = AiApi.Every("azjol throne clear", 2f, () =>
+        {
+          if (_throne == null || GetUnitTypeId(_throne) == 0 || GetUnitState(_throne, UNIT_STATE_LIFE) <= 0.405f)
+          {
+            _clearPoll?.Stop();
+            _clearPoll = null;
+            return;
+          }
+
+          if (!HasHostileCreepsInHall())
+          {
+            SetUnitInvulnerable(_throne, false);
+            _clearPoll?.Stop();
+            _clearPoll = null;
+          }
+        });
+      }
+      else
+      {
+        SetUnitInvulnerable(_throne, false);
+      }
+
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 15f,
           "|cffffcc00The Spider Throne of Azjol-Nerub|r now answers to " + faction.Name + ".");
       }
+    }
+
+    private static bool HasHostileCreepsInHall()
+    {
+      var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, hostile, null);
+      var found = false;
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          continue;
+        }
+
+        var x = GetUnitX(u);
+        var y = GetUnitY(u);
+        if (x >= HallMinX && x <= HallMaxX && y >= HallMinY && y <= HallMaxY)
+        {
+          found = true;
+          break;
+        }
+      }
+
+      DestroyGroup(g);
+      return found;
     }
 
     // Ahn'Qiraj: 3 spider lords (nnws), the others the standard limits
@@ -287,13 +355,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     }
   }
 
+  // 0.83.0 (N38): Ahn'Qiraj digs the Sundered Tunnels via a 90s research (RZo2) at any AQ hall (u020/u021/u022/n05A)
+  // once War of the Shifting Sands completes (unlocks RZo3); a bot AQ issues FreeOrder automatically.
   internal sealed class QuestSunderedTunnels : QuestData
   {
+    private static int[] AqHalls =
+    {
+      UNIT_U020_MONUMENT_CTHUN_T1,
+      UNIT_U021_RUINED_TEMPLE_CTHUN_T2,
+      UNIT_U022_NEXUS_CTHUN_T3,
+      UNIT_N05A_TEMPLE_OF_AHN_QIRAJ_CTHUN_OTHER,
+    };
+
+    internal const float DigX = -24576f;
+    internal const float DigY = -17920f;
+
+    private readonly QuestData _shiftingSands;
+
     internal QuestSunderedTunnels(QuestData shiftingSands) : base("The Sundered Tunnels",
-      "Before the Sundering the aqir's tunnels ran from Ahn'Qiraj all the way to Azjol-Nerub. Once the night elves "
-      + "have fallen, the swarm digs out the sealed passage in the temple's west wall.",
+      "Before the Sundering the aqir's tunnels ran from Ahn'Qiraj all the way to Azjol-Nerub. Once the War of the "
+      + "Shifting Sands is won, research Dig the Sundered Tunnels (90 seconds) at any Ahn'Qiraj temple or monument to "
+      + "break through the sealed west wall.",
       @"ReplaceableTextures\CommandButtons\BTNNerubianQueen.blp")
     {
+      _shiftingSands = shiftingSands;
       if (shiftingSands != null)
       {
         var sands = new ObjectiveQuestComplete(shiftingSands);
@@ -305,12 +390,84 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         AddObjective(sands);
       }
 
-      AddObjective(new ObjectiveDig(shiftingSands));
+      AddObjective(new ObjectiveResearch(Objects0830.DigSunderedTunnels, UNIT_U020_MONUMENT_CTHUN_T1));
       AddObjective(new ObjectiveSelfExists());
     }
 
     protected override string RewardDescription =>
       "The Nerubian Tunnels open, from the temple's west wall to Azjol-Nerub (for everyone)";
+
+    protected override void OnAdd(Faction whichFaction)
+    {
+      base.OnAdd(whichFaction);
+      var unlocked = false;
+      AiRepeat poll = null;
+      poll = AiApi.Every("aq tunnel research", 5f, () =>
+      {
+        var p = whichFaction.Player;
+        if (Progress == QuestProgress.Complete || p == null)
+        {
+          poll.Stop();
+          return;
+        }
+
+        if (_shiftingSands != null && _shiftingSands.Progress != QuestProgress.Complete)
+        {
+          return;
+        }
+
+        if (!unlocked)
+        {
+          unlocked = true;
+          SetPlayerTechResearched(p, Objects0830.DigSunderedTunnelsCond, 1);
+          DisplayTimedTextToPlayer(p, 0, 0, 14f,
+            "|cffffcc00Dig the Sundered Tunnels|r is now available at your Ahn'Qiraj monuments and temple (90 seconds).");
+        }
+
+        if (GetPlayerTechCount(p, Objects0830.DigSunderedTunnels, true) > 0)
+        {
+          poll.Stop();
+          return;
+        }
+
+        if (AiApi.IsBot(p))
+        {
+          TryBotResearch(p);
+        }
+      });
+    }
+
+    private static void TryBotResearch(player p)
+    {
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit hall = null;
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (hall != null || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          continue;
+        }
+
+        var id = GetUnitTypeId(u);
+        for (var i = 0; i < AqHalls.Length; i++)
+        {
+          if (id == AqHalls[i] && GetUnitCurrentOrder(u) == 0)
+          {
+            hall = u;
+            break;
+          }
+        }
+      }
+
+      DestroyGroup(g);
+      if (hall != null)
+      {
+        AiApi.FreeOrder(p, hall, Objects0830.DigSunderedTunnels);
+      }
+    }
 
     protected override void OnComplete(Faction completingFaction)
     {
@@ -322,114 +479,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       }
 
       PingMinimap(DigX, DigY, 5f);
-    }
-
-    internal const float DigX = -24576f;
-    internal const float DigY = -17920f;
-
-    // four of the swarm dig at the sealed wall for 90 seconds (the progress stays when they leave); a bot digs once
-    // the night elves have fallen (its armies are elsewhere)
-    private sealed class ObjectiveDig : Objective
-    {
-      private const float Radius = 420f;
-      private const int Diggers = 4;
-      private const int Needed = 90;
-      private int _dug;
-      private texttag _tag;
-
-      private readonly QuestData _sands;
-
-      internal ObjectiveDig(QuestData sands)
-      {
-        _sands = sands;
-        SetDescription("Four of the swarm dig at the sealed wall in the temple's west (0/90 seconds)");
-        Position = new(DigX, DigY);
-        DisplaysPosition = true;
-      }
-
-      public override void OnAdd(Faction faction)
-      {
-        AiRepeat t = null;
-        t = AiApi.Every("sundered tunnels dig", 1f, () =>
-        {
-          if (Progress == QuestProgress.Complete || faction.Player == null)
-          {
-            t.Stop();
-            return;
-          }
-
-          if (_sands != null && _sands.Progress != QuestProgress.Complete)
-          {
-            return;
-          }
-
-          var p = faction.Player;
-          if (Count(p) >= Diggers || AiApi.IsBot(p))
-          {
-            _dug++;
-            if (_dug % 3 == 0)
-            {
-              DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl",
-                DigX + GetRandomReal(-160f, 160f), DigY + GetRandomReal(-160f, 160f)));
-            }
-          }
-
-          SetDescription("Four of the swarm dig at the sealed wall in the temple's west ({n}/90 seconds)",
-            ("{n}", I2S(_dug > Needed ? Needed : _dug)));
-          Tag();
-          if (_dug >= Needed)
-          {
-            if (_tag != null)
-            {
-              DestroyTextTag(_tag);
-              _tag = null;
-            }
-
-            Progress = QuestProgress.Complete;
-            t.Stop();
-          }
-        });
-      }
-
-      private static int Count(player p)
-      {
-        var g = CreateGroup();
-        GroupEnumUnitsInRange(g, DigX, DigY, Radius, null);
-        var n = 0;
-        unit u;
-        while ((u = FirstOfGroup(g)) != null)
-        {
-          GroupRemoveUnit(g, u);
-          if (GetOwningPlayer(u) == p && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !IsUnitIllusion(u)
-              && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
-          {
-            n++;
-          }
-        }
-
-        DestroyGroup(g);
-        return n;
-      }
-
-      private void Tag()
-      {
-        if (_tag != null)
-        {
-          DestroyTextTag(_tag);
-        }
-
-        var full = (_dug > Needed ? Needed : _dug) * 20 / Needed;
-        var bar = "";
-        for (var i = 0; i < 20; i++)
-        {
-          bar += i < full ? "|cffffcc00I|r" : "|cff665533I|r";
-        }
-
-        _tag = CreateTextTag();
-        SetTextTagText(_tag, "|cffffcc00Dig|r  " + bar, 0.024f);
-        SetTextTagPos(_tag, DigX - 140f, DigY + 120f, 120f);
-        SetTextTagPermanent(_tag, true);
-      }
     }
   }
 

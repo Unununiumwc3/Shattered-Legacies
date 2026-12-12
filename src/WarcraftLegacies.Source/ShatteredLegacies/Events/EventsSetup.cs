@@ -21,6 +21,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       Timelines.Factions.Furbolg.NafienSpells.Setup();
       PortalToOrgrimmar.Setup(); // 0.81.3: Dragonmaw Port <-> Orgrimmar (replaces the Old Gods rift)
       TeamVictory.Setup(); // 0.81.4 (C10): the first team with 11 members wins, softly
+      SatyrnaarEvent.Setup(); // 0.83.0 (N18/N27): Satyrnaar stronghold in Ashenvale (Legion / Black Empire after Legion fallback)
+      RecallCapitalsEvent.Setup(); // 0.83.0 (N36): Atal'Dazar (Zuldazar) & Kaja'mite Works (Kezan) recall capitals
+      Timelines.Factions.Furbolg.GrizzlemawEvent.Setup(); // 0.83.0 (N37): Northrend Great Stump & Snow Furbolgs
+      BloodOfMannorothEvent.Setup(); // 0.83.0 (N21): Fel Horde Fountain of Blood (+4 dmg & 3m Mannoroth revival)
+      DiplomaticAccords.Setup(); // 0.83.0 (N22): Kaldorei Accord & The Horde (Sunfury-only; bots always vote)
+      BlackrockEncampmentEvent.Setup(); // 0.83.0 (N23): Alterac Blackrock Encampment capturable after Legion holds it
+      UlduarRaceEvent.Setup(); // 0.83.0 (N24): Halls of Ulduar race (Ironforge vs Ahn'Qiraj)
+      VoidSunwellEvent.Setup(); // 0.83.0 (N25): Black Empire Void Well & Ren'dorei
+      SonsOfLotharEvent.Setup(); // 0.83.0 (N26): Lordaeron Hellfire Peninsula -> Turalyon
+      GrimBatolDragonsEvent.Setup(); // 0.83.0 (N29): Grim Batol Red Dragons (capturable after Twilight holds it once)
+      UtgardeCaptureEvent.Setup(); // 0.83.0 (N33): Utgarde Keep capturable + Vrykul limits for capturer
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, Objects088.KalecgosDragon); // one hero in two forms
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, FourCC("HZq5"));
       AiApi.RegisterHeroFamily(UNIT_HANT_GRAND_MAGUS_OF_THE_KIRIN_TOR_DALARAN, FourCC("HZq2"));

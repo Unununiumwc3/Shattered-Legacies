@@ -29,6 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int BroodPit = 1851422319; // nZvo "The Brood Pit", 15 gold, -21916, -29716
     internal const int HadronoxsLair = 1851422320; // nZvp "Hadronox's Lair", 15 gold, -17520, -30252
     internal const int ScarletHarbour = 1851422321; // nZvq "Scarlet Harbour", 15 gold, -10116, 21912
+    internal const int LegionStronghold = 1851422324; // nZvt "Legion Stronghold", 10 gold, 19904, -24000
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

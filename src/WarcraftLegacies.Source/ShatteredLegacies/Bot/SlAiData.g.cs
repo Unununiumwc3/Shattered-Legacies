@@ -13,16 +13,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
     // building type -> unit types it trains (faction units; no heroes, builders, ships)
     internal static readonly Dictionary<int, int[]> Trains = new()
     {
-      { 1747988826, new[] { 1868199782 } }, // h01Z: oZwf
+      { 1747988826, new[] { 1868199782, 1851417650 } }, // h01Z: oZwf nZd2
       { 1750754864, new[] { 1851418161 } }, // hZf0: nZf1
       { 1750754866, new[] { 1851418161 } }, // hZf2: nZf1
       { 1750754871, new[] { 1851418161 } }, // hZf7: nZf1
-      { 1750755632, new[] { 1750755692 } }, // hZi0: hZil
-      { 1750755633, new[] { 1750755692 } }, // hZi1: hZil
-      { 1750755634, new[] { 1750755692 } }, // hZi2: hZil
       { 1750755637, new[] { 1750759984, 1750755688, 1750759985, 1750755689, 1750759986 } }, // hZi5: hZz0 hZih hZz1 hZii hZz2
       { 1750755640, new[] { 1851423280, 1750759988 } }, // hZi8: nZz0 hZz4
       { 1750755641, new[] { 1851418930, 1851418929, 1750759987, 1750759989 } }, // hZi9: nZi2 nZi1 hZz3 hZz5
+      { 1750755705, new[] { 1750755692 } }, // hZiy: hZil
       { 1750756145, new[] { 1968859952, 1851419442 } }, // hZk1: uZk0 nZk2
       { 1750759217, new[] { 1868199782 } }, // hZw1: oZwf
       { 1851417136, new[] { 1750753841 } }, // nZb0: hZb1
@@ -33,8 +31,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1851417143, new[] { 1853319027, 1968857648 } }, // nZb7: nwgs uZb0
       { 1851417144, new[] { 1851417193, 1851417192 } }, // nZb8: nZbi nZbh
       { 1851417145, new[] { 1851417195, 1750753842 } }, // nZb9: nZbk hZb2
+      { 1851417648, new[] { 1851417649 } }, // nZd0: nZd1
       { 1851419188, new[] { 1851419184, 1851419185, 1851419186, 1851419193 } }, // nZj4: nZj0 nZj1 nZj2 nZj9
       { 1851419189, new[] { 1851419187 } }, // nZj5: nZj3
+      { 1868194608, new[] { 1851417392, 1851417393, 1851417394, 1851417395 } }, // oZc0: nZc0 nZc1 nZc2 nZc3
       { 1868196656, new[] { 1868196712 } }, // oZk0: oZkh
       { 1868196657, new[] { 1868196712 } }, // oZk1: oZkh
       { 1868196658, new[] { 1868196712 } }, // oZk2: oZkh
@@ -50,6 +50,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1868198195, new[] { 1750757986, 1750757987, 1750757988, 1750757990 } }, // oZq3: hZrb hZrc hZrd hZrf
       { 1868198196, new[] { 1750757991, 1851421288, 1851421289 } }, // oZq4: hZrg nZrh nZri
       { 1868198197, new[] { 1700426346, 1700426347 } }, // oZq5: eZrj eZrk
+      { 1868198704, new[] { 1851421488, 1851421489, 1851421490, 1851421491, 1851421492, 1851420976 } }, // oZs0: nZs0 nZs1 nZs2 nZs3 nZs4 nZq0
+      { 1868198707, new[] { 1851421493 } }, // oZs3: nZs5
       { 1868198960, new[] { 1868200243, 1852076654, 1852076659 } }, // oZt0: oZy3 ndrn ndrs
       { 1868198961, new[] { 1868200243, 1852076654, 1852076659 } }, // oZt1: oZy3 ndrn ndrs
       { 1868198963, new[] { 1868200244, 1750759736 } }, // oZt3: oZy4 hZy8
@@ -108,7 +110,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1750754873, new[] { 1381656112 } }, // hZf9: RZf0
       { 1750755688, new[] { 1750755639 } }, // hZih: hZi7
       { 1750755689, new[] { 1750755641 } }, // hZii: hZi9
-      { 1750755692, new[] { 1750755634 } }, // hZil: hZi2
+      { 1750755692, new[] { 1750755641 } }, // hZil: hZi9
       { 1750756146, new[] { 1868196661 } }, // hZk2: oZk5
       { 1750756147, new[] { 1868196657 } }, // hZk3: oZk1
       { 1750756148, new[] { 1868196658 } }, // hZk4: oZk2
@@ -121,7 +123,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1750757988, new[] { 1381659236 } }, // hZrd: RZrd
       { 1750757990, new[] { 1381659238 } }, // hZrf: RZrf
       { 1750757991, new[] { 1381659239 } }, // hZrg: RZrg
-      { 1750759986, new[] { 1750755634 } }, // hZz2: hZi2
+      { 1750759986, new[] { 1750755639 } }, // hZz2: hZi7
       { 1851417191, new[] { 1750753840 } }, // nZbg: hZb0
       { 1851417194, new[] { 1851417139 } }, // nZbj: nZb3
       { 1851417195, new[] { 1381655088 } }, // nZbk: RZb0
@@ -164,6 +166,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1213888825, new[] { 1093677875, 1096448357, 1096448358, 1093678677, 1096904043 } }, // HZy9: A033 AZye AZyf A06U Aamk
       { 1314548531, new[] { 1093685825, 1095660409, 1095656307, 1096444779, 1096904043 } }, // NZk3: A0RA ANsy ANcs AZkk Aamk
       { 1314548532, new[] { 1096444774, 1093685834, 1096444775, 1093684046, 1096904043 } }, // NZk4: AZkf A0RJ AZkg A0KN Aamk
+      { 1331323952, new[] { 1095721317, 1095725928, 1093687117, 1095725669, 1096904043 } }, // OZd0: AOae AOsh A0WM AOre Aamk
       { 1331325494, new[] { 1095066998, 1095721842, 1095070568, 1096117363, 1096904043 } }, // OZj6: AEev AOcr AEsh AUls Aamk
       { 1331325495, new[] { 1095657068, 1095660393, 1096119148, 1095660655, 1096904043 } }, // OZj7: ANfl ANsi AUsl ANto Aamk
       { 1331325537, new[] { 1095065970, 1095067243, 1095656033, 1095660404, 1096904043 } }, // OZja: AEar AEfk ANba ANst Aamk

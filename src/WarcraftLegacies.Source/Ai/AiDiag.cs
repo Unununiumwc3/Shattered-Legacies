@@ -58,6 +58,8 @@ namespace WarcraftLegacies.Source.Ai
     private static int _safePos;
     private static int _safeCount;
 
+    internal static Dictionary<string, int> HeroCastCounts = new(); // 0.83.0 (T1): "HERO:ABIL" -> cast count
+
     private static string _traceMode = "off";
     private static HashSet<string> _errorNames = new();
     private static float _arenaBurstStart = -999f;
@@ -511,6 +513,9 @@ namespace WarcraftLegacies.Source.Ai
 
         return;
       }
+
+      var keyH = AiDebug.RawCode(unitType) + ":" + AiDebug.RawCode(abil);
+      HeroCastCounts[keyH] = HeroCastCounts.TryGetValue(keyH, out var hc) ? hc + 1 : 1;
 
       _castT[_castPos] = SimpleBot.Clock;
       _castPid[_castPos] = pid;

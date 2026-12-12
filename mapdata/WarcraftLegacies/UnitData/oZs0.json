@@ -1,0 +1,94 @@
+{
+  "OldId": "obar",
+  "NewId": "oZs0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Satyrnaar"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Ashenvale)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\ShrineRuinsV1_01.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSatyrTrickster.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.25
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": "PathTextures\\8x8SimpleSolid.tga"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "u00D,n0B5,nZs0,nZs1,nZs2,nZs3,nZs4,nZq0"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uupt",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uhpm",
+      "Value": 3500
+    },
+    {
+      "Id": "udef",
+      "Value": 8
+    },
+    {
+      "Id": "ufma",
+      "Value": 20
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "demon"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Ancient satyr stronghold in eastern Ashenvale. Claimed by the Burning Legion (or the Black Empire if the Legion falls) to muster satyrs, workers, and Lord Xavius."
+    }
+  ]
+}

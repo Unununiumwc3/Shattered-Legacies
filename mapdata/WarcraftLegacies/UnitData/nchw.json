@@ -98,11 +98,6 @@
       "Value": 1
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R035,Rhme,Rhar,R023,R00M,Rguv"
-    },
-    {
       "Id": "ua1s",
       "Value": 3
     },
@@ -144,6 +139,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Vile warlock of the various Outland clans."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R035,Rhme,Rhar,R023,R00M,Rguv,RZo4"
     }
   ]
 }

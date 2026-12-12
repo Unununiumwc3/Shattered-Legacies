@@ -4,13 +4,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
 {
   internal static class DarkIronObjects
   {
-    internal const int MiningColonyT1 = 1750755632; // hZi0 (Ironforge h07E)
-    internal const int DwarfHoldT2 = 1750755633; // hZi1 (Ironforge h07F)
-    internal const int GreatHoldT3 = 1750755634; // hZi2 (Ironforge h07G)
     internal const int TavernFarm = 1750755635; // hZi3 (Ironforge h01S)
     internal const int AltarOfFortitudeAltar = 1750755636; // hZi4 (Ironforge h07B)
     internal const int MusteringHallBarracks = 1750755637; // hZi5 (Ironforge h07C)
-    internal const int LumberMill = 1750755638; // hZi6 (Ironforge hlum)
     internal const int ForgeworksResearch = 1750755639; // hZi7 (Ironforge h048)
     internal const int PinnacleMagic = 1750755640; // hZi8 (Ironforge h042)
     internal const int WorkshopSpecialist = 1750755641; // hZi9 (Ironforge harm)

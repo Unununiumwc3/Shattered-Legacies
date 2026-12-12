@@ -1,5 +1,6 @@
 {
   "OldId": "Ntin",
+  "NewId": "NZk3",
   "Unk": [
     0
   ],
@@ -120,11 +121,6 @@
       "Value": 200
     },
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "AZk3,AInv"
-    },
-    {
       "Id": "ufoo",
       "Value": 0
     },
@@ -193,7 +189,11 @@
     {
       "Id": "ulum",
       "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZk3,AInv,AZq7"
     }
-  ],
-  "NewId": "NZk3"
+  ]
 }

@@ -71,6 +71,7 @@ def main():
     print("wrote", os.path.relpath(path, ROOT))
     refinery()
     detonate()
+    bribe()
 
 
 def refinery():
@@ -106,6 +107,36 @@ def detonate():
                   "allies too. Autocast: detonates when an enemy comes close.", 1), s("aart", BTN + "BTNGoblinSapper.blp"),
         v("amcs", 0, 1), v("aran", 300.0, 1), v("acdn", 1.0, 1), v("adur", 0.01, 1), v("ahdu", 0.01, 1),
         i("abpx", 3), i("abpy", 2), s("ahky", "D")]})
+
+
+def bribe():
+    """0.83.0 (N15): Bribe (AZq7, Faerie Fire based: autocastable, zero order clashes on Kezan heroes).
+    Button (1,1) is the only universally free row-1 slot (Gazlowe uses (2,1) for AZk3).
+    Added to OZki, NZk3, NZk4; Katherine (H05L) receives it dynamically in KezanEnterpriseBribe.cs so Kul Tiras
+    is untouched."""
+    write("AbilityData", "AZq7", {"OldId": "Afae", "NewId": "AZq7", "Unk": [0], "Modifications": [
+        s("anam", "Bribe"), s("ansf", "(Kezan Enterprise)"),
+        s("atp1", "Bribe", 1),
+        s("aub1", "Pays 10 times the target enemy unit's gold cost to buy its allegiance permanently. Cannot target "
+                  "heroes, structures, summons, or illusions.|n|n|cffffcc00Cooldown:|r 25 seconds.", 1),
+        s("aart", BTN + "BTNTransmute.blp"),
+        v("amcs", 0, 1), v("aran", 600.0, 1), v("acdn", 25.0, 1),
+        v("adur", 0.01, 1), v("ahdu", 0.01, 1),
+        {"Level": 1, "Pointer": 1, "Id": "Fae1", "Value": 0},
+        s("atar", "air,ground,enemy,organic,mechanical,nonhero,nonsapper,vuln", 1),
+        i("abpx", 1), i("abpy", 1), s("ahky", "B")]})
+    # Add AZq7 to OZki (Gallywix), NZk3 (Gazlowe), NZk4 (Noggenfogger); keep AInv intact
+    for uid, default_uabi in (("OZki", "A0GK,AInv"), ("NZk3", "AZk3,AInv"), ("NZk4", "AInv")):
+        d = unit_json(uid)
+        mods = list(d["Modifications"])
+        cur = next((m["Value"] for m in mods if m["Id"] == "uabi"), default_uabi)
+        parts = [p for p in str(cur).split(",") if p]
+        if "AInv" not in parts:
+            parts.append("AInv")
+        if "AZq7" not in parts:
+            parts.append("AZq7")
+        mods = [m for m in mods if m["Id"] != "uabi"] + [s("uabi", ",".join(parts))]
+        write("UnitData", uid, {"OldId": d["OldId"], "NewId": uid, "Unk": d.get("Unk", [0]), "Modifications": mods})
 
 
 # ---------------------------------------------------------------------------------------------------------------- camps

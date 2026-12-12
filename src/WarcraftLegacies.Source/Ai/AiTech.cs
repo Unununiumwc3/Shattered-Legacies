@@ -306,6 +306,16 @@ namespace WarcraftLegacies.Source.Ai
 
       var u = GetTriggerUnit();
       var owner = GetOwningPlayer(u);
+      // 0.83.0 (N36/N18/N23/N33): newly captured/lost capitals invalidate AiRecall's HQ cache immediately
+      if (CapitalManager.UnitIsCapital(u))
+      {
+        AiRecall.Invalidate(GetPlayerId(owner));
+        var prev = GetChangingUnitPrevOwner();
+        if (prev != null)
+        {
+          AiRecall.Invalidate(GetPlayerId(prev));
+        }
+      }
       if (u == _lastCapUnit && owner == _lastCapOwner)
       {
         return;

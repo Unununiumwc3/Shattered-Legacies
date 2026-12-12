@@ -50,14 +50,9 @@
       "Value": 18
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": "hZi1"
-    },
-    {
       "Id": "ures",
       "Type": 3,
-      "Value": "R00V,TP42"
+      "Value": ""
     },
     {
       "Id": "utra",
@@ -112,6 +107,11 @@
       "Id": "unam",
       "Type": 3,
       "Value": "Dark Iron Pinnacle"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "hZi7"
     },
     {
       "Id": "unsf",

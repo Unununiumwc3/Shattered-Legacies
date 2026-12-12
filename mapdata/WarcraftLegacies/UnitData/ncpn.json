@@ -59,11 +59,6 @@
       "Value": "sapper,peon"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Ropg,Rguv"
-    },
-    {
       "Id": "unsf",
       "Type": 3,
       "Value": "(Fel, Worker)"
@@ -77,6 +72,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Basic laborer of the Fel Horde machine."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Ropg,Rguv,RZo4"
     }
   ]
 }

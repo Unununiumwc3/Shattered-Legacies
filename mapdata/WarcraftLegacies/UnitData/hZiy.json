@@ -6,11 +6,6 @@
   ],
   "Modifications": [
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "A0K5,A0CY,A0GC,A0GD,A0GA"
-    },
-    {
       "Id": "uacq",
       "Type": 2,
       "Value": 1300
@@ -259,11 +254,6 @@
       "Value": "ancient,mechanical,townhall"
     },
     {
-      "Id": "udep",
-      "Type": 3,
-      "Value": "h01U,h001"
-    },
-    {
       "Id": "ubpx",
       "Value": 2
     },
@@ -328,9 +318,14 @@
       "Value": 2.0
     },
     {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0K5,A0CY"
+    },
+    {
       "Id": "utra",
       "Type": 3,
-      "Value": "hZig"
+      "Value": "hZig,hZil"
     },
     {
       "Id": "uupt",

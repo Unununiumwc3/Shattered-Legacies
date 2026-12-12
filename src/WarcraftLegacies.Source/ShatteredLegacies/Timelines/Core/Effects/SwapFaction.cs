@@ -1,6 +1,7 @@
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.GameTime;
+using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Objectives.TurnBased;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
@@ -26,6 +27,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
 
       data.Faction = successor;
       NameSlot(p, successor);
+      AiApi.ResetOnSwap(p); // 0.83.0 (I6/I12): clear inherited AiRegroup/recall/goal state from old faction
       RegisterArriving(successor);
     }
 

@@ -51,6 +51,7 @@ ISGC	main	used	The Scarab Gong	ckng	Artifact	ReplaceableTextures/CommandButtons/
 IYGL	main	used	Val'anyr, Hammer of Ancient Kings	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNNatureHammer.blp	A03X,AYGS	-
 IZb0	main	used	Summon Mur'gul Workers	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNMurgalSlave.blp	AZbn	nZbc
 IZb1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZbo	nZbc
+IZc0	main	used	Heart of Dimensius	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	AZc4,AZc5	-
 IZf0	main	used	Summon Forsaken Acolyte	infs	Purchasable	ReplaceableTextures\CommandButtons\BTNAcolyte.blp	AZfx	uZf6
 IZf1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZfy	uZf6
 IZg0	main	unused	Imperial Tax Coin (250g)	gold	PowerUp	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	AIgo	-
@@ -71,7 +72,7 @@ IZw1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandBut
 IZx0	main	used	Summon Gatherer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNIceTrollWitchDoctor.blp	AZx9	oZxb
 IZx1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZxa	oZxb
 IZz0	main	used	Book of Experience	pclr	Charged	ReplaceableTextures\CommandButtons\BTNTomeBrown.blp	AIlm	nZiy
-IZz1	main	used	Mercenary Staff of Town Portal	stel	Permanent	ReplaceableTextures\CommandButtons\BTNWandOfCyclone.blp	A0CS	-
+IZz1	main	used	Mercenary Staff of Town Portal	stel	Permanent	ReplaceableTextures\CommandButtons\BTNWandOfCyclone.blp	A0CS	nZiy
 IZz2	main	used	Staff of Teleportation	stwp	Permanent	ReplaceableTextures\CommandButtons\BTNWandOfCyclone.blp	A00M,AIi4	nZiy
 IZz3	main	used	Granite Token	fgrg	Charged	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	AIfr	nZiy
 ZB07	main	used	Frostmourne	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNfrostmourne.blp	A04M,AItx	-

@@ -183,8 +183,9 @@ def main():
     d = load("unit", "UZwx")
     abil = [a for a in str(next(m["Value"] for m in d["Modifications"] if m["Id"] == "uabi")).split(",")
             if a and a != "AInv"]
-    if "ACmi" not in abil:
-        abil.append("ACmi")
+    for req_a in ("ACmi", "AZws", "AZwt"):
+        if req_a not in abil:
+            abil.append(req_a)
     edit_unit("UZwx", [s("uabi", ",".join(abil)), r("uhpr", 0.0), s("uhrt", "none")])
     # the dormant Deathwing looked green: its base (the Nether Dragon) tints its model 60 / 255 / 0
     edit_unit("nZw8", [n("uclr", 255), n("uclg", 255), n("uclb", 255)])

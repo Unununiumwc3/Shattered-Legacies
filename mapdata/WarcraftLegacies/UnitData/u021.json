@@ -1,6 +1,5 @@
 {
   "OldId": "unp1",
-  "NewId": "u021",
   "Unk": [
     0
   ],
@@ -52,11 +51,6 @@
     {
       "Id": "urtm",
       "Value": 90
-    },
-    {
-      "Id": "ures",
-      "Type": 3,
-      "Value": "RDBD,R003"
     },
     {
       "Id": "ua1s",
@@ -175,6 +169,12 @@
       "Id": "ussc",
       "Type": 1,
       "Value": 4
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "RDBD,R003,RZo2"
     }
-  ]
+  ],
+  "NewId": "u021"
 }

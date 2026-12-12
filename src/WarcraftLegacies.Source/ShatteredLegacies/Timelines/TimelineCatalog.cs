@@ -247,7 +247,7 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
       // conqueror's team (Factions/Draenei/DraeneiFallback.cs; the announcement is the fallback's own, by conqueror)
       new TurningPointDef("Legion", TurningPointKind.Fallback, DraeneiFallback.Path)
       {
-        Trigger = "Nath'raxas Hold taken before the summon, or the Legion Stronghold lost after it",
+        Trigger = "Legion Stronghold Control Point taken before the summon, or the Legion Stronghold lost after it",
         // 0.81.4 (C8, maintainer): before the summon Argus' CP decides (an enemy takes it), after it the stronghold
         MakeTrigger = () => new Factions.Draenei.ObjectiveLegionBroken { ResearchId = HourglassData.ConditionLegion },
         Description = "With the Legion beaten the Exodar wakes: you play the Draenei, sworn to whoever beat "

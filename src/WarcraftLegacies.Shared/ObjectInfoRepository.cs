@@ -49,6 +49,7 @@ public sealed class ObjectInfoRepository
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.DarkIronForcesObjectInfo.GetAllObjectLimits()); // [SL] (0.87)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.FurbolgObjectInfo.GetAllObjectLimits()); // [SL] (0.86)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.EbonBladeObjectInfo.GetAllObjectLimits()); // [SL] (0.80)
+    AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.EtherealObjectInfo.GetAllObjectLimits()); // [SL] (0.83.0, N13)
     AddFactionObjectInfo(ScourgeObjectInfo.GetAllObjectLimits());
     AddFactionObjectInfo(SentinelsObjectInfo.GetAllObjectLimits());
     AddFactionObjectInfo(SkywallObjectInfo.GetAllObjectLimits());

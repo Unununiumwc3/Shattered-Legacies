@@ -1,6 +1,5 @@
 {
   "OldId": "nntt",
-  "NewId": "n05A",
   "Unk": [
     0
   ],
@@ -55,11 +54,6 @@
       "Value": 120
     },
     {
-      "Id": "ures",
-      "Type": 3,
-      "Value": ""
-    },
-    {
       "Id": "urev",
       "Value": 1
     },
@@ -109,7 +103,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Temple of Ahn\u0027Qiraj"
+      "Value": "Temple of Ahn'Qiraj"
     },
     {
       "Id": "ussc",
@@ -124,7 +118,7 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Build Temple of Ahn\u0027Qiraj"
+      "Value": "Build Temple of Ahn'Qiraj"
     },
     {
       "Id": "usca",
@@ -153,6 +147,12 @@
     {
       "Id": "uclb",
       "Value": 150
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "RZo2"
     }
-  ]
+  ],
+  "NewId": "n05A"
 }

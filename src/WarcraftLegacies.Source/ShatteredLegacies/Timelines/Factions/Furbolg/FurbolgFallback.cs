@@ -54,10 +54,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
     };
 
     internal const string ArrivalText =
-      "|cffffcc00Nordrassil is lost to the druids.|r From the deep woods the furbolg tribes gather at the Totem Lodge "
-      + "of Ursoc -- and with them Xavius, Lord of the Nightmare, who holds their sacred |cffffcc00Claw of Ursoc|r. "
-      + "While he lives or the Claw stays with them, the furbolgs are their own masters. Whoever takes the Claw from "
-      + "them takes the furbolgs.";
+      "|cffffcc00Nordrassil is lost to the druids.|r From the deep woods the furbolg tribes gather in Timbermaw Hold, "
+      + "and their sacred |cffffcc00Claw of Ursoc|r has fallen near Nordrassil for any champion to claim. The tribes "
+      + "serve whoever conquered Nordrassil -- and whoever bears the Claw shapes their blessing.";
+
+    // 0.83.0 (N37): flipped true when QuestGrizzlemaw completes
+    internal static bool UrsocsDenUnlocked;
 
     private static void Prepare()
     {
@@ -236,6 +238,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
             Have(u, CraftAbility[i], GetPlayerTechCount(p, CraftResearch[i], true) > 0);
           }
 
+          Have(u, Objects0830.UrsocsDenArmor, UrsocsDenUnlocked);
+          Have(u, Objects0830.UrsocsDenResist, UrsocsDenUnlocked);
           FurbolgClaw.Apply(u, bonus);
         }
 
@@ -259,7 +263,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
 
     private static bool IsFurbolg(int type) =>
       type == FurbolgObjects.Furbolg || type == FurbolgObjects.Shaman || type == FurbolgObjects.Tracker
-      || type == FurbolgObjects.Champion || type == FurbolgObjects.UrsaWarrior || type == FurbolgObjects.Nafien;
+      || type == FurbolgObjects.Champion || type == FurbolgObjects.UrsaWarrior || type == FurbolgObjects.Nafien
+      || type == Objects0830.SnowFurbolg;
 
     // +3 damage, +1 armour, +60 life per tree on every furbolg of theirs (the difference to what it has)
     private static void Empower(player p)

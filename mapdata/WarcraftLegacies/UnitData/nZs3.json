@@ -1,0 +1,84 @@
+{
+  "OldId": "nsth",
+  "NewId": "nZs3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Satyr Hellcaller"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrnaar)"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 820
+    },
+    {
+      "Id": "ua1b",
+      "Value": 40
+    },
+    {
+      "Id": "udef",
+      "Value": 5
+    },
+    {
+      "Id": "umvs",
+      "Value": 290
+    },
+    {
+      "Id": "ufoo",
+      "Value": 3
+    },
+    {
+      "Id": "ugol",
+      "Value": 46
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 16
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACua,ACbf"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "A"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Satyr Hellcaller"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Towering satyr warlord radiating Unholy Aura and summoning fel flames.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

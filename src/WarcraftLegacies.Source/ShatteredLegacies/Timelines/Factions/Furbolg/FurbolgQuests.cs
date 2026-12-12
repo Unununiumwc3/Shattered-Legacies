@@ -29,6 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
     {
       var seeds = furbolgs.AddQuest(new QuestSeedsOfVordrassil());
       furbolgs.AddQuest(new QuestBearGodsAwaken(seeds));
+      furbolgs.AddQuest(new QuestGrizzlemaw()); // 0.83.0 (N37): Northrend stump & Snow Furbolgs
     }
 
     internal static void PlantSapling()

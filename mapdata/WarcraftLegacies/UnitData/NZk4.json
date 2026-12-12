@@ -1,5 +1,6 @@
 {
   "OldId": "Nalc",
+  "NewId": "NZk4",
   "Unk": [
     0
   ],
@@ -126,7 +127,11 @@
     {
       "Id": "ulum",
       "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,AZq7"
     }
-  ],
-  "NewId": "NZk4"
+  ]
 }

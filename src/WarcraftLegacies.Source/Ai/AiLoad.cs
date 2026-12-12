@@ -674,10 +674,20 @@ namespace WarcraftLegacies.Source.Ai
       return t < MidFrom ? EarlyUnits : (t < LateFrom ? MidUnits : LateUnits);
     }
 
+    internal static void Reset(int pid)
+    {
+      if (pid >= 0 && pid < 24)
+      {
+        Active[pid] = false;
+        Peaked[pid] = false;
+      }
+    }
+
     // AiArmy.Select: true = take nobody into the attack group (everyone rests at the staging CP)
     internal static bool Holding(player p, int pid, int armyUnits)
     {
-      if (pid < 0 || pid >= 24 || !AiAb.For(Mode, pid, AiAb.BitRegroup))
+      if (pid < 0 || pid >= 24 || !AiAb.For(Mode, pid, AiAb.BitRegroup)
+          || AiState.HeroOnlyFactions.Contains(SimpleBot.FacName(p)))
       {
         if (pid >= 0 && pid < 24)
         {

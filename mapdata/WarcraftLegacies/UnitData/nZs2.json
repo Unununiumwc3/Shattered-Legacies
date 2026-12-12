@@ -1,0 +1,84 @@
+{
+  "OldId": "nstl",
+  "NewId": "nZs2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Satyr Soulstealer"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrnaar)"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 620
+    },
+    {
+      "Id": "ua1b",
+      "Value": 32
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "umvs",
+      "Value": 300
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ugol",
+      "Value": 32
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 12
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACm2,ACrn"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Satyr Soulstealer"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Vicious satyr adept at draining mana and raising the dead.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

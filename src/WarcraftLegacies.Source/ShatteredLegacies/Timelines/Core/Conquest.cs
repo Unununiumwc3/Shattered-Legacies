@@ -25,6 +25,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     // Include the vassal in the callback signature. CSharp.lua caches Func<player> at the same key prefix as Action<player>.
     internal static List<System.Func<player, player>> SeatHolders = new();
     internal static List<player> Holders = new(); // per vassal: who held the seat at the last check
+    // 0.83.0 (N22): true while waiting for the first foreign capture (keepTeam=true); cleared once conquered so the
+    // vassal subsequently follows its overlord whenever the overlord moves to a new team (e.g. Accords)
+    internal static List<bool> WaitForCapture = new();
     // 0.87.0: a vassal's own line when its seat is taken (Gilneas' mercy text); none = the plain "now serve" line
     internal static Dictionary<player, string> ConquestTexts = new();
     internal static bool Running;
@@ -43,6 +46,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       SeatHolders.Add(null);
       var cp = AiApi.SafeCp(seatCp);
       Holders.Add(cp != null && cp.Unit != null ? GetOwningPlayer(cp.Unit) : null);
+      WaitForCapture.Add(keepTeam);
       Start(vassal, overlord, keepTeam);
     }
 
@@ -59,6 +63,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       Seats.Add(0);
       SeatHolders.Add(holder);
       Holders.Add(holder(vassal));
+      WaitForCapture.Add(keepTeam);
       Start(vassal, overlord, keepTeam);
     }
 
@@ -75,6 +80,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       Seats.RemoveAt(i);
       SeatHolders.RemoveAt(i);
       Holders.RemoveAt(i);
+      WaitForCapture.RemoveAt(i);
     }
 
     private static void Start(player vassal, player overlord, bool keepTeam)
@@ -115,21 +121,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           holder = cp != null && cp.Unit != null ? GetOwningPlayer(cp.Unit) : null;
         }
 
-        if (holder == Holders[i])
+        var vassal = Vassals[i];
+        var changed = holder != Holders[i];
+        if (changed)
         {
-          continue;
+          Holders[i] = holder;
         }
 
-        Holders[i] = holder;
-        var vassal = Vassals[i];
         if (holder == null || holder == vassal || GetPlayerId(holder) >= 24)
         {
           continue; // its own conquest (anti-abuse), or a neutral: nothing changes
         }
 
+        if (WaitForCapture[i])
+        {
+          if (!changed)
+          {
+            continue; // keepTeam=true: stay on initial team until a later capture changes the seat holder
+          }
+
+          WaitForCapture[i] = false;
+        }
+
+        // 0.83.0 (N22): also follow an existing overlord when that overlord moves to a new team (e.g. Kaldorei Accord / Horde)
         if (holder.GetPlayerData().Team != vassal.GetPlayerData().Team)
         {
-          if (ConquestTexts.TryGetValue(vassal, out var text))
+          if (changed && ConquestTexts.TryGetValue(vassal, out var text))
           {
             for (var j = 0; j < 24; j++)
             {

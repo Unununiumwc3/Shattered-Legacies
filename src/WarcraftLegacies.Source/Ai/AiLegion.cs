@@ -326,14 +326,12 @@ namespace WarcraftLegacies.Source.Ai
 
       // 3) graph switches (Legion home -> Kalimdor, hub gates, MERGE) happen in OnLegionSummoned, after this.
 
-      // 4) the betrayal: the Scourge turns on its demon masters. Scattered northern Legion units are left to die.
+      // 4) 0.83.0 (N17): the pact holds for 10 more minutes after the summon, then the Scourge breaks free (both human & bot).
       var scourge = SimpleBot.PlayerOfFaction("Scourge");
-      if (scourge != null && legion != null)
+      if (scourge != null && legion != null && !_scourgeBreakScheduled)
       {
-        // 0.39.8: WL's own Unally -- the Scourge gets its own team ("Scourge Pact"), the scoreboard follows
-        scourge.GetPlayerData().Faction?.Unally();
-        SetPlayerAlliance(scourge, legion, ALLIANCE_PASSIVE, false);
-        SetPlayerAlliance(legion, scourge, ALLIANCE_PASSIVE, false);
+        _scourgeBreakScheduled = true;
+        ScheduleScourgeBreak();
       }
 
       if (_portalFound)
@@ -341,8 +339,65 @@ namespace WarcraftLegacies.Source.Ai
         SimpleBot.PingAt(_portalX, _portalY);
       }
 
-      SimpleBot.Announce("|cffff5555The Burning Legion pours into Azeroth -- and the Scourge turns on its masters!"
-                         + (_portalFound ? " (see the ping)" : "") + "|r");
+      SimpleBot.Announce("|cffff5555The Burning Legion pours into Azeroth!|r Their dark pact with the Scourge holds for "
+                         + "10 more minutes before the Lich King breaks free."
+                         + (_portalFound ? " (see the ping)" : ""));
+    }
+
+    private static bool _scourgeBreakScheduled;
+
+    private static void ScheduleScourgeBreak()
+    {
+      var t = CreateTimer();
+      var dlg = CreateTimerDialog(t);
+      TimerDialogSetTitle(dlg, "Scourge Civil War");
+      TimerDialogDisplay(dlg, true);
+      TimerStart(t, 600f, false, () =>
+      {
+        PauseTimer(t);
+        DestroyTimer(t);
+        TimerDialogDisplay(dlg, false);
+        DestroyTimerDialog(dlg);
+        AiDiag.Safe("ScourgeBreak", () =>
+        {
+          var sc = SimpleBot.PlayerOfFaction("Scourge");
+          if (sc == null)
+          {
+            return;
+          }
+
+          var scFac = sc.GetPlayerData().Faction;
+          if (scFac == null)
+          {
+            return;
+          }
+
+          scFac.Unally();
+          var lg = SimpleBot.PlayerOfFaction("Legion");
+          if (lg != null)
+          {
+            SetPlayerAlliance(sc, lg, ALLIANCE_PASSIVE, false);
+            SetPlayerAlliance(lg, sc, ALLIANCE_PASSIVE, false);
+          }
+
+          var lgTeam = lg?.GetPlayerData().Team;
+          if (lgTeam != null)
+          {
+            for (var i = 0; i < 24; i++)
+            {
+              var other = Player(i);
+              if (other != sc && other.GetPlayerData().Team == lgTeam)
+              {
+                SetPlayerAlliance(sc, other, ALLIANCE_PASSIVE, false);
+                SetPlayerAlliance(other, sc, ALLIANCE_PASSIVE, false);
+              }
+            }
+          }
+
+          SimpleBot.Announce("|cffff4444The Scourge breaks with the Burning Legion!|r The Lich King claims Northrend for himself.");
+          SimpleBot.LogPin("Scourge Civil War: Scourge unallied from Burning Legion (10 min after summon)");
+        });
+      });
     }
 
     private static bool _legionGoldGiven;

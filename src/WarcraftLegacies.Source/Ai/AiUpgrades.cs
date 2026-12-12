@@ -138,7 +138,6 @@ public static class AiUpgrades
     },
     { "Legion", new List<int>
       {
-        1378890073, // Astral Walk
         1378890295, // Eredar Summoner Adept Training
         1378890823, // Improved Carrion Swarm
         1378890802, // Nathrezim Warlock Adept Training

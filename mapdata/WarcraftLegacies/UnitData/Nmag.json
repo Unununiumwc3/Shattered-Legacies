@@ -145,6 +145,11 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "RZo4"
     }
   ]
 }

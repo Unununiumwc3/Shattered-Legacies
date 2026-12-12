@@ -81,6 +81,8 @@ CPS = [
     ("nZvp", "HadronoxsLair", "Hadronox's Lair", "哈多诺克斯之巢", 15, -17520, -30252),
     # 0.81.2: the Scarlet island off Northrend
     ("nZvq", "ScarletHarbour", "Scarlet Harbour", "血色港口", 15, -10116, 21912),
+    # 0.83.0 (N41): Legion Stronghold CP on Argus (watched by ObjectiveLegionBroken before summon)
+    ("nZvt", "LegionStronghold", "Legion Stronghold", "军团要塞", 10, 19904, -24000),
 ]
 
 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines;
@@ -16,6 +17,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
 {
@@ -69,13 +71,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       // 0.86.0: the Dark Iron (Ironforge's tree as copies; Dagran is WL's legend) and the Furbolgs (lodge + Nafien)
       // 0.87.0: the Throne of Thaurissan is their HQ, the Shrine of Ursoc the Furbolgs' (inside their dens)
       AiApi.RegisterHeadquarters(DarkIronFaction.FactionName, new[] { DarkIronObjects.ThroneOfThaurissan,
-        DarkIronObjects.MiningColonyT1, DarkIronObjects.DwarfHoldT2, DarkIronObjects.GreatHoldT3 });
+        UNIT_H01O_SHADOWFORGE_CITY_IRONFORGE_OTHER });
+      AiApi.RegisterHeroFamily(UNIT_HLGR_GRAND_MARSHAL_SCARLET, FourCC("HZg0"), FourCC("HZg1"), FourCC("HZg2"));
       AiApi.RegisterHeroes(DarkIronFaction.FactionName, new List<int> { UNIT_H03G_EMPEROR_OF_BLACKROCK_IRONFORGE,
         DarkIronObjects.Argelmach, DarkIronObjects.Darkvire });
       AiApi.RegisterHeadquarters(FurbolgFaction.FactionName, new[] { FurbolgObjects.Shrine });
       AiApi.RegisterHeroes(FurbolgFaction.FactionName, new List<int> { FurbolgObjects.Nafien });
       AiApi.RegisterHeadquarters(EbonBladeFaction.FactionName, new[] { EbonBladeFallback.Acherus });
       AiApi.RegisterHeroes(EbonBladeFaction.FactionName, new List<int>(EbonBladeFallback.Heroes));
+      AiApi.RegisterHeroOnlyFaction(EbonBladeFaction.FactionName);
+      AiApi.RegisterNonArmyUnitType(Objects088.AcherusFlying);
+      // 0.83.0 (N13): Ethereals HQ (Aeris Nexus), heroes, and non-army Crystal Trader caravans
+      AiApi.RegisterHeadquarters(EtherealFaction.FactionName, new[] { EtherealObjects.AerisNexus });
+      AiApi.RegisterHeroes(EtherealFaction.FactionName, new List<int> { EtherealObjects.Haramad, EtherealObjects.Ameer });
+      AiApi.RegisterNonArmyUnitType(EtherealObjects.CrystalTrader);
+      // 0.83.0 (N18/N27): Satyrnaar recall anchor for Legion & Black Empire
+      AiApi.AddHeadquarters("Legion", Objects0830.Satyrnaar);
+      AiApi.AddHeadquarters("Black Empire", Objects0830.Satyrnaar);
+      // 0.83.0 (N41): Legion Stronghold CP on Argus
+      AiApi.AddArgusNode(DungeonObjects.LegionStronghold);
       AiApi.RegisterHeroes(DragonmawFaction.FactionName, new List<int> { DragonmawObjects.Nekrosh, DragonmawObjects.Zuluhed });
       AiApi.RegisterHeroes(KezanEnterpriseConfig.Name, new List<int>
         { KezanEnterpriseObjects.Gallywix, KezanEnterpriseObjects.Gazlowe, KezanEnterpriseObjects.Noggenfogger });

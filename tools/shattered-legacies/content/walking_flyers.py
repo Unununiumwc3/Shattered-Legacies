@@ -20,11 +20,11 @@ UNIT_DIR = os.path.join(ROOT, "mapdata", "WarcraftLegacies", "UnitData")
 # 0.82.0: one-unit test set per TODO.md ("Test with one unit first (-testkit)").
 # Full faction combat-flyer list comes after the hgry playtest; hero/boss flyers (UZwx Deathwing, EZn1 Kalecgos
 # Dragon Form, OZj6/7/a/b Harpy heroes) are flagged in TODO.md for maintainer decision.
-# Entries: unit_id -> (stock_umvh, stock_umvf) when inherited from stock WC3.
+# 0.83.0: C6 hgry test reverted (stood on ground and could not move); kept as unapplied tool until a new approach is ready.
 STOCK_HEIGHT = {
     "hgry": (240, 90),
 }
-ENABLED_UNITS = ["hgry"]
+ENABLED_UNITS = []
 
 
 def upsert_mod(mods, fid, value, typ=None):

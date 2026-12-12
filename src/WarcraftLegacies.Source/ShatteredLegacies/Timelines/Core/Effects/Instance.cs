@@ -89,12 +89,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
     }
 
     // 0.84: an existing building with the waygate ability is the entrance (its owner and life are left alone)
+    // 0.83.0 (I19): enforce permanent invulnerability across scripted rescues, owner transfers, and damage events
     internal void UseEntrance(unit entrance, float exitX, float exitY)
     {
       _entrance = entrance;
       _exitX = exitX;
       _exitY = exitY;
       WaygateActivate(_entrance, false);
+      SetUnitInvulnerable(_entrance, true);
+      var guard = CreateTrigger();
+      TriggerRegisterUnitEvent(guard, entrance, EVENT_UNIT_CHANGE_OWNER);
+      TriggerAddAction(guard, () =>
+      {
+        var t = CreateTimer();
+        TimerStart(t, 0f, false, () =>
+        {
+          PauseTimer(t);
+          DestroyTimer(t);
+          if (entrance != null && GetUnitTypeId(entrance) != 0)
+          {
+            SetUnitInvulnerable(entrance, true);
+          }
+        });
+      });
+      var dmg = CreateTrigger();
+      TriggerRegisterUnitEvent(dmg, entrance, EVENT_UNIT_DAMAGING);
+      TriggerAddAction(dmg, () =>
+      {
+        BlzSetEventDamage(0f);
+        SetUnitInvulnerable(entrance, true);
+      });
     }
 
     // the entrance at (x, y), a stock waygate (the Undercity: Lordaeron's palace ruins) -- then Open(owner)

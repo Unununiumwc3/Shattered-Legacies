@@ -1,6 +1,5 @@
 {
   "OldId": "nftr",
-  "NewId": "n058",
   "Unk": [
     0
   ],
@@ -90,11 +89,6 @@
     {
       "Id": "uspe",
       "Value": 1
-    },
-    {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R03O,Robf,Rguv,R00Y,R02L,Rhme,Rhar"
     },
     {
       "Id": "ureq",
@@ -187,6 +181,12 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "ChaosGrunt"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R03O,Robf,Rguv,R00Y,R02L,Rhme,Rhar,RZo4"
     }
-  ]
+  ],
+  "NewId": "n058"
 }

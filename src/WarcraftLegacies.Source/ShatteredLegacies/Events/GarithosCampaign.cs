@@ -121,6 +121,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SetPlayerTechMaxAllowed(p, HourglassData.DecisionLordaeronGilneas, 0);
       SetPlayerTechMaxAllowed(p, FourCC("R0XZ"), 0);
 
+      var fac = p.GetPlayerData().Faction;
+      if (fac != null)
+      {
+        // 0.83.0 (I14): disable WL's standard Hlgr Garithos (prevents duplicate after QuestTyrHand) and grant
+        // object limits for HZg0 / Lady Sorrow / Marwyn so RefundZeroLimitUnits does not delete them on revive.
+        fac.ModObjectLimit(UNIT_HLGR_GRAND_MARSHAL_SCARLET, -1);
+        fac.ModObjectLimit(GarithosBaseId, 1);
+        fac.ModObjectLimit(AdvisorId, 1);
+        fac.ModObjectLimit(CaptainId, 1);
+      }
+
       // Spawn Garithos and supporting court heroes at Capital Palace
       _garithos = CreateUnit(p, GarithosBaseId, 9088f, 7600f, 270f);
       SetHeroLevel(_garithos, 4, false);
@@ -129,7 +140,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SetHeroLevel(advisor, 3, false);
       SetHeroLevel(captain, 3, false);
 
-      var fac = p.GetPlayerData().Faction;
       if (fac != null)
       {
         var q1 = fac.AddQuest(new QuestGarithosMalganis());
@@ -442,6 +452,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         items[s] = UnitItemInSlot(_garithos, s);
         if (items[s] != null) UnitRemoveItemFromSlot(_garithos, s);
+      }
+
+      var oldType = GetUnitTypeId(_garithos);
+      var fac = p.GetPlayerData().Faction;
+      if (fac != null && oldType != newType)
+      {
+        // 0.83.0 (I14): keep object limit 1 on the active Garithos phase so altar revives are never refunded/deleted
+        fac.ModObjectLimit(oldType, -1);
+        fac.ModObjectLimit(newType, 1);
       }
 
       RemoveUnit(_garithos);

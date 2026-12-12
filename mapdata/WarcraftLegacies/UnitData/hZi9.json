@@ -46,11 +46,6 @@
       "Value": 18
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": "hZi1"
-    },
-    {
       "Id": "ures",
       "Type": 3,
       "Value": "TP38,R00T,R010"
@@ -107,6 +102,11 @@
       "Id": "unam",
       "Type": 3,
       "Value": "Dark Iron Workshop"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "hZi7"
     },
     {
       "Id": "unsf",

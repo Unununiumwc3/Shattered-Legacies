@@ -19,12 +19,12 @@
     },
     {
       "Id": "iusa",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": ""
+      "Value": "Claw of Ursoc"
     },
     {
       "Id": "iabi",

@@ -54,6 +54,8 @@ CAMPS = [
     ("Hadronox's Lair", -17520, -30252, [("nnws", 1), ("nanc", 2), ("nnwa", 1)]),
     # 0.81.2: the Scarlet island
     ("Scarlet Harbour", -10116, 21912, [("nmrl", 2), ("nmrr", 1), ("nmrm", 1), ("ntrt", 1)]),
+    # 0.83.0 (N41): Legion Stronghold CP on Argus (Neutral Hostile until summon)
+    ("Legion Stronghold", 19904, -24000, [("npfl", 3), ("nvdg", 2)]),
 ]
 # 0.81.2 (maintainer): creeps in the open spaces and dead ends too (no CP): spot, camp, ring
 FREE = [

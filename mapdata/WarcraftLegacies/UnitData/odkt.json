@@ -85,11 +85,6 @@
       "Value": 1
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R03I,Rhme,Rhar"
-    },
-    {
       "Id": "ureq",
       "Type": 3,
       "Value": "o030"
@@ -166,6 +161,11 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "PitLord"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R03I,Rhme,Rhar,RZo4"
     }
   ]
 }

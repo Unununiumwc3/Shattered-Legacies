@@ -1,0 +1,24 @@
+{
+  "OldId": "BOac",
+  "NewId": "BZd0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Aura of the Destroyer"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "This unit is empowered by Mannoroth's presence; attack damage is increased by 15%."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNPitLord.blp"
+    }
+  ]
+}

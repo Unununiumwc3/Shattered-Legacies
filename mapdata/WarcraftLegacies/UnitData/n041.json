@@ -1,6 +1,5 @@
 {
   "OldId": "ninf",
-  "NewId": "n041",
   "Unk": [
     0
   ],
@@ -61,11 +60,6 @@
       "Value": 0
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "ulur",
       "Value": 0
     },
@@ -93,6 +87,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Heavy melee unit cloaked in demonic flames that damage nearby enemy ground units. Immune to magic. "
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,Rguv,RZo4"
     }
-  ]
+  ],
+  "NewId": "n041"
 }

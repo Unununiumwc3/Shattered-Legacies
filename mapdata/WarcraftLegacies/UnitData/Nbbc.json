@@ -76,11 +76,6 @@
       "Value": 0
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R011"
-    },
-    {
       "Id": "ugol",
       "Value": 100
     },
@@ -139,7 +134,7 @@
     {
       "Id": "upro",
       "Type": 3,
-      "Value": "Dal\u0027rend Blackhand"
+      "Value": "Dal'rend Blackhand"
     },
     {
       "Id": "utpr",
@@ -164,6 +159,11 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R011,RZo4"
     }
   ]
 }

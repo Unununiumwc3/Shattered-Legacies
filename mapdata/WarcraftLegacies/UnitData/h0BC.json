@@ -1,6 +1,5 @@
 {
   "OldId": "hbsh",
-  "NewId": "h0BC",
   "Unk": [
     0
   ],
@@ -64,11 +63,6 @@
       "Id": "ua1g",
       "Type": 3,
       "Value": "debris,ground,item,mechanical,nonancient,structure,ward"
-    },
-    {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R00C,R006"
     },
     {
       "Id": "ua2w",
@@ -171,6 +165,12 @@
     {
       "Id": "ubpy",
       "Value": 2
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R00C,R006,RZo4"
     }
-  ]
+  ],
+  "NewId": "h0BC"
 }

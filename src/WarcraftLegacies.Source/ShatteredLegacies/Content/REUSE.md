@@ -10,19 +10,20 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2084 | 26 | 491 | 1045 | 391 | 62 | 281 |
-| abilities | 1839 | 48 | 709 | 504 | 243 | 250 | 261 |
-| upgrades | 595 | 0 | 147 | 133 | 72 | 33 | 13 |
-| items | 118 | 14 | 80 | 28 | 3 | 18 | 209 |
+| units | 2104 | 28 | 491 | 1045 | 391 | 62 | 281 |
+| abilities | 1854 | 48 | 709 | 504 | 243 | 253 | 258 |
+| upgrades | 602 | 0 | 147 | 133 | 72 | 35 | 11 |
+| items | 119 | 14 | 80 | 28 | 3 | 18 | 209 |
 
 ## Unused in the main map
 
 Objects of the main map that nothing uses (no faction limit, not preplaced, not in the code, not made or referenced by anything used). Free to reuse under their id.
 
-### creeps (2)
+### creeps (3)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
+| `nZe3` | Arcane Golem (Ethereals) | unit | stock |  |  | unused |
 | `nsko` | Skeletal Orc | unit | stock |  |  | unused |
 | `nsog` | Skeletal Orc Grunt | unit | stock |  |  | unused |
 
@@ -34,6 +35,12 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `n0D0` | Dalaran Shield Level 1 | unit | main |  |  | unused |
 | `n03R` | Dalaran Shield Level 2 | unit | main |  |  | unused |
 | `n0EA` | Dalaran Shield Level 3 | unit | main |  |  | unused |
+
+### naga (1)
+
+| Id | Name | Kind | Model | Made at | Trains / builds | Status |
+|---|---|---|---|---|---|---|
+| `nZe1` | Ethereal Fateweaver (Ethereals) | unit | main |  |  | unused |
 
 ### nightelf (10)
 

@@ -1,0 +1,24 @@
+{
+  "OldId": "BOae",
+  "NewId": "BZs3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Kaja'mite Rush"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "This unit is energized by the Kaja'mite Works; attack speed is increased by 10%."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEngineeringUpgrade.blp"
+    }
+  ]
+}

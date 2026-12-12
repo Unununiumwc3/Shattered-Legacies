@@ -1,0 +1,84 @@
+{
+  "OldId": "nsts",
+  "NewId": "nZs1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Satyr Shadowdancer"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrnaar)"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 520
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "udef",
+      "Value": 3
+    },
+    {
+      "Id": "umvs",
+      "Value": 310
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ugol",
+      "Value": 24
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 10
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACcs,Ashm"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Satyr Shadowdancer"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Cunning satyr assassin armed with Curse and Shadow Meld.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

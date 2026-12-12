@@ -1,0 +1,63 @@
+{
+  "OldId": "ckng",
+  "NewId": "IZc0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Heart of Dimensius"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Heart of Dimensius"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A pulsing void core ripped from Dimensius the All-Devouring. Grants +10 to all attributes and +4 armor to the bearer."
+    },
+    {
+      "Id": "ides",
+      "Type": 3,
+      "Value": "Grants +10 to all attributes and +4 armor."
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEtherealFormOn.blp"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AZc4,AZc5"
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "idrp",
+      "Value": 1
+    },
+    {
+      "Id": "isel",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    }
+  ]
+}

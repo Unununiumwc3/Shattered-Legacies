@@ -134,6 +134,15 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    internal static void Invalidate(int pid)
+    {
+      if (pid >= 0 && pid < 24)
+      {
+        _hqCache[pid] = null;
+        _hqCacheAt[pid] = 0f;
+      }
+    }
+
     // Keep HQ list cached indefinitely while faction is unchanged and cached HQ units remain alive and owned by p.
     // Eliminates periodic full-army GroupEnumUnitsOfPlayer scans every 30s across all 17 bots (~97% op reduction).
     private static List<unit> CachedHqOf(player p, int pid)

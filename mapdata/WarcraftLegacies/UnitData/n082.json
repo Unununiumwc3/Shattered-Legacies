@@ -1,6 +1,5 @@
 {
   "OldId": "ninf",
-  "NewId": "n082",
   "Unk": [
     0
   ],
@@ -75,11 +74,6 @@
       "Value": "summoned"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "ulur",
       "Value": 0
     },
@@ -128,6 +122,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Demonic demon ingulfed in flames."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,Rguv,RZo4"
     }
-  ]
+  ],
+  "NewId": "n082"
 }

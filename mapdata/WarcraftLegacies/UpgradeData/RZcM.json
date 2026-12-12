@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZcM",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Hourglass condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Minute 50 and the Great Alliance dissolved"
+    }
+  ]
+}

@@ -17,32 +17,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   /// </summary>
   internal static class DeadminesArena
   {
-    // void_layout_0814.py: ZONE (inside the fences) and GAP (the entrance in the east fence)
-    internal const float ArenaX = -28352f;
-    internal const float ArenaY = 18080f;
-    private const float ZoneMinX = -28640f;
-    private const float ZoneMaxX = -27424f;
-    private const float ZoneMinY = 17600f;
-    private const float ZoneMaxY = 18560f;
-    private const float PushExitX = -27232f;  // outside the gap
-    private const float FallbackExitX = -27168f;
-    private const float FallbackExitY = 18096f;
+    // 0.83.0 (I21): void_layout_0822.py flat-ground rectangle (CliffLevel=2, dH=0.31, zero slopes/void)
+    internal const float ArenaX = -28096f;
+    internal const float ArenaY = 18048f;
+    private const float ZoneMinX = -28288f;
+    private const float ZoneMaxX = -27520f;
+    private const float ZoneMinY = 17792f;
+    private const float ZoneMaxY = 18304f;
+    private const float PushExitX = -27392f;  // flat ground outside the east gate gap, 128u clear of YTpc/LOth
+    private const float FallbackExitX = -27392f;
+    private const float FallbackExitY = 18048f;
     private const float PushCooldown = 1f;
     private const float RespawnSeconds = 60f;
     private const float Tick = 0.25f;
+    private const float StompInterval = 7.5f;
+    private const float StompRange = 260f;
+    private const int MaxChampLevel = 20;
     private static readonly int Frenzy = FourCC("ACbl");
 
     private static readonly int ChampionType = FourCC("OZp7");
     private static readonly int LocustAbility = FourCC("Aloc");
-    private static readonly int[] ChampSkills = { FourCC("AOcr"), FourCC("AEev"), FourCC("AHbh"), FourCC("AOws") };
+    private static readonly int[] ChampSkills = { FourCC("AOws"), FourCC("AOcr"), FourCC("AEev"), FourCC("AHbh") };
 
     private static bool _started;
     private static unit _champion;
     private static unit _challenger;
     private static bool _frenzied;
-    private const float ScanRadius = 800f; // covers the whole zone (1216 x 960) from its middle
+    private const float ScanRadius = 600f; // covers the whole flat zone (768 x 512) from its middle
     private static int _respawns;
     private static float _clock;
+    private static float _nextStompAt;
     private static readonly Dictionary<unit, float> _pushUntil = new();
     private static readonly List<unit> _stale = new();
 
@@ -54,19 +58,61 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       }
 
       _started = true;
-      AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", ArenaX + 180f, ArenaY);
+      AddSpecialEffect("Doodads\\Cinematic\\GlowingRunes\\GlowingRunes4.mdl", ArenaX + 192f, ArenaY);
       SpawnChampion();
 
       AiApi.Every("deadmines arena", Tick, OnTick);
+    }
+
+    // 0.83.0 (I8): spend all available hero skill points round-robin across War Stomp / Crit / Evasion / Bash
+    private static void SpendSkillPoints(unit champ)
+    {
+      var guard = 0;
+      while (GetHeroSkillPoints(champ) > 0 && guard < 20)
+      {
+        guard++;
+        var spent = false;
+        var bestSkill = 0;
+        var bestLvl = 99;
+        for (var i = 0; i < ChampSkills.Length; i++)
+        {
+          var sk = ChampSkills[i];
+          var maxLvl = sk == FourCC("AHbh") ? 3 : 4;
+          var lvl = GetUnitAbilityLevel(champ, sk);
+          if (lvl < maxLvl && lvl < bestLvl)
+          {
+            bestLvl = lvl;
+            bestSkill = sk;
+          }
+        }
+        if (bestSkill != 0)
+        {
+          var before = GetHeroSkillPoints(champ);
+          SelectHeroSkill(champ, bestSkill);
+          spent = GetHeroSkillPoints(champ) < before;
+        }
+        if (!spent)
+        {
+          break;
+        }
+      }
     }
 
     private static void SpawnChampion()
     {
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       _champion = CreateUnit(hostile, ChampionType, ArenaX, ArenaY, 0f);
-      SetHeroLevel(_champion, 10, false);
-      UnitAddAbility(_champion, Frenzy); // C3: his frenzy (Bloodlust; also cast by code below half his life)
+      // 0.83.0 (I8): scale spawn level up to 20 with respawns (12..20) so all 4 skills start at 3+ and reach max
+      var lvl = 12 + _respawns;
+      if (lvl > MaxChampLevel)
+      {
+        lvl = MaxChampLevel;
+      }
+      SetHeroLevel(_champion, lvl, false);
+      SpendSkillPoints(_champion);
+      SetUnitState(_champion, UNIT_STATE_MANA, GetUnitState(_champion, UNIT_STATE_MAX_MANA));
       _frenzied = false;
+      _nextStompAt = 0f;
       var champ = _champion;
       var hit = CreateTrigger();
       TriggerRegisterUnitEvent(hit, champ, EVENT_UNIT_DAMAGING);
@@ -78,13 +124,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           BlzSetEventDamage(0f); // C3: no damage from outside the fences
         }
       });
-      for (var i = 0; i < ChampSkills.Length; i++)
-      {
-        for (var l = 0; l < 3; l++)
-        {
-          SelectHeroSkill(_champion, ChampSkills[i]);
-        }
-      }
+      var lvlTrig = CreateTrigger();
+      TriggerRegisterUnitEvent(lvlTrig, champ, EVENT_UNIT_HERO_LEVEL);
+      TriggerAddAction(lvlTrig, () => AiApi.Safe("arena champ level", () => SpendSkillPoints(champ)));
 
       // Apply cumulative scaling (+10 dmg, +100 HP per previous death)
       if (_respawns > 0)
@@ -101,6 +143,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       {
         MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(death);
         MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(hit);
+        MacroTools.Extensions.UnitExtensions.SafeDestroyTrigger(lvlTrig);
         var killer = GetKillingUnit();
         var winner = (_challenger != null && GetUnitState(_challenger, UNIT_STATE_LIFE) > 0.405f) ? _challenger : killer;
         if (winner != null && GetUnitTypeId(winner) != 0 && GetUnitState(winner, UNIT_STATE_LIFE) > 0.405f)
@@ -201,12 +244,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
         return;
       }
 
-      // the frenzy: below half his life, once per life
+      // 0.83.0 (I8): frenzy below half life, once per life -- add ACbl only here so Neutral Hostile cannot cast early
       if (!_frenzied && GetUnitState(_champion, UNIT_STATE_LIFE) < 0.5f * GetUnitState(_champion, UNIT_STATE_MAX_LIFE))
       {
-        _frenzied = true;
-        IssueTargetOrder(_champion, "bloodlust", _champion);
-        DestroyEffect(AddSpecialEffectTarget(@"Abilities\Spells\Orc\Bloodlust\BloodlustTarget.mdl", _champion, "overhead"));
+        if (GetUnitAbilityLevel(_champion, Frenzy) == 0)
+        {
+          UnitAddAbility(_champion, Frenzy);
+        }
+        if (GetUnitState(_champion, UNIT_STATE_MANA) < 50f)
+        {
+          SetUnitState(_champion, UNIT_STATE_MANA, 50f);
+        }
+        if (IssueTargetOrder(_champion, "bloodlust", _champion))
+        {
+          _frenzied = true;
+          DestroyEffect(AddSpecialEffectTarget(@"Abilities\Spells\Orc\Bloodlust\BloodlustTarget.mdl", _champion, "overhead"));
+          var champ = _champion;
+          var strip = CreateTimer();
+          TimerStart(strip, 1.0f, false, () =>
+          {
+            PauseTimer(strip);
+            DestroyTimer(strip);
+            if (champ != null && GetUnitTypeId(champ) != 0)
+            {
+              UnitRemoveAbility(champ, Frenzy);
+            }
+          });
+        }
+      }
+
+      // 0.83.0 (I8): actively cast War Stomp in 1v1 when challenger is in range
+      if (_challenger != null && _clock >= _nextStompAt && GetUnitAbilityLevel(_champion, FourCC("AOws")) > 0)
+      {
+        var sdx = GetUnitX(_challenger) - GetUnitX(_champion);
+        var sdy = GetUnitY(_challenger) - GetUnitY(_champion);
+        if (sdx * sdx + sdy * sdy <= StompRange * StompRange && IssueImmediateOrder(_champion, "stomp"))
+        {
+          _nextStompAt = _clock + StompInterval;
+        }
       }
 
       // Clear active challenger if dead or left the zone

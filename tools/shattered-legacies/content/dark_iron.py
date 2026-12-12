@@ -44,7 +44,19 @@ TINT = (170, 140, 130)  # soot and ember
 EXCLUDE = {"H00S", "Hmbr", "H028", "H03G", "hgra", "hgry", "tp01", "tp02", "hbot", "h0AR", "h0AX", "h0B3", "h0B0",
            "h0B6", "h0AN", "h0B7"}
 SHARED_UNITS = {"H03G", "hbot", "h0AR", "h0AX", "h0B3", "h0B0", "h0B6", "h0AN", "h0B7"}  # kept under WL's ids
-DROP_RESEARCH = {"TP28", "TP29", "R014"}
+DROP_RESEARCH = {"TP28", "TP29", "R014", "R00V", "TP42", "TP41", "R02K", "Rhhb", "R063"}
+# 0.83.0 (I18): Dark Iron keep their fallback roster without a buildable town hall (h07E/h07F/h07G) or dead Lumber Mill (hlum);
+# IDs stay reserved so downstream hZi* IDs never shift, while their files, limits, and build menus are dropped.
+DROPPED = {"h07E", "h07F", "h07G", "hlum"}
+# 0.83.0 (I18): remap broken h07F/h07G prerequisites onto Dark Iron's own buildable non-hall buildings
+REQ_OVERRIDES = {
+    "h042": "hZi7",   # Dark Iron Pinnacle (hZi8): Forgeworks instead of Dwarf Hold
+    "harm": "hZi7",   # Dark Iron Workshop (hZi9): Forgeworks instead of Dwarf Hold
+    "hctw": "hZi9",   # Dark Iron Cannon Tower (hZib): Workshop instead of Great Hold
+    "h037": "hZi9",   # Dark Iron Engineer (hZil): Workshop instead of Great Hold
+}
+# Clutter from Ironforge menus/upgrades not belonging to Dark Iron
+DROP_REFS = {"h057", "h056", "ndgt", "negt", "n06Y", "hatw"}
 # the two new heroes: copied from WL's hero, renamed (title, proper name, story)
 HEROES = {
     "Hmbr": ("Golem Lord of Shadowforge", "Golem Lord Argelmach",
@@ -145,11 +157,11 @@ def main():
         used[first] = k + 1
     forces = imported()
     successor = {oid: forces[new] for oid, new in REPLACED.items()}
-    for oid in successor:  # 0.87.0: replaced -- the id stays reserved, the file goes
+    for oid in list(successor) + [x for x in DROPPED if x in ids]:  # replaced or dropped -- id stays reserved, file goes
         stale = os.path.join(MAP, "UnitData", ids[oid] + ".json")
         if os.path.exists(stale):
             os.remove(stale)
-    written = [oid for oid in copied if oid not in successor]
+    written = [oid for oid in copied if oid not in successor and oid not in DROPPED]
 
     def remap(value, field):
         out = []
@@ -158,6 +170,8 @@ def main():
             if not t:
                 continue
             if field == "ures" and t in DROP_RESEARCH:
+                continue
+            if t in DROPPED or t in DROP_REFS:
                 continue
             if t in successor:
                 out.append(successor[t])
@@ -209,6 +223,9 @@ def main():
                 hit[0]["Value"] = ",".join([t for t in str(hit[0]["Value"]).split(",") if t] + extra)
             else:
                 keep.append({"Id": "utra", "Type": 3, "Value": ",".join(extra)})
+        if oid in REQ_OVERRIDES:
+            keep = [m for m in keep if m["Id"] != "ureq"]
+            keep.append({"Id": "ureq", "Type": 3, "Value": REQ_OVERRIDES[oid]})
         keep.append({"Id": "unsf", "Type": 3, "Value": "(Dark Iron)"})
         if oid not in HEROES:
             keep += [{"Id": "uclr", "Value": TINT[0]}, {"Id": "uclg", "Value": TINT[1]}, {"Id": "uclb", "Value": TINT[2]}]
@@ -224,8 +241,8 @@ def main():
              "  public static class DarkIronObjectInfo", "  {",
              "    public static IEnumerable<ObjectInfo> GetAllObjectLimits()", "    {"]
     for oid, limit, cats, _ in rows:
-        if oid in DROP_RESEARCH or (oid in EXCLUDE and oid not in SHARED_UNITS) or oid in successor:
-            continue  # 0.87.0: the 24p successors' limits are DarkIronForcesObjectInfo's
+        if oid in DROP_RESEARCH or (oid in EXCLUDE and oid not in SHARED_UNITS) or oid in successor or oid in DROPPED:
+            continue  # 0.87.0: 24p successors are in DarkIronForcesObjectInfo; 0.83.0 (I18): no buildable town halls
         new = ids.get(oid, oid)
         cat = (", " + cats) if cats else ""
         lines.append("      yield return new(%d, %d%s); // %s%s" % (fourcc(new), limit, cat, new,
@@ -297,15 +314,17 @@ def shadowforge(ids, forces):
     write_obj("AbilityData", FORGE_GOLEM, "AHwe", mods)
 
     # the Throne of Thaurissan: the Dark Iron HQ by the Throne Room CP (a Great Hold with the throne's model)
+    # 0.83.0 (I18): strip Ironforge udep/A0GC/A0GD/A0GA clutter, and train Dark Iron Engineer (hZil) alongside Mason (hZig)
     _, hold = load("h07G")
     keep = [m for m in json.loads(json.dumps(hold)) if m["Id"] not in
             ("unam", "unsf", "umdl", "upat", "usca", "ussc", "uupt", "ures", "utra", "ureq", "utub", "utip", "uico",
-             "ubui", "uclr", "uclg", "uclb", "upro")]
+             "ubui", "uclr", "uclg", "uclb", "upro", "udep", "uabi")]
     keep += [t3("unam", "Throne of Thaurissan"), t3("unsf", "(Dark Iron)"),
              t3("umdl", "Doodads\\Barrens\\Props\\HellscreamThrone\\HellscreamThrone.mdl"),
              t3("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarvenTreasury.blp"),
              t3("upat", "PathTextures\\4x4SimpleSolid.tga"), {"Id": "usca", "Type": 1, "Value": 1.6},
-             {"Id": "ussc", "Type": 1, "Value": 2.0}, t3("utra", ids["h019"]), t3("uupt", ""), t3("ures", ""),
+             {"Id": "ussc", "Type": 1, "Value": 2.0}, t3("uabi", "A0K5,A0CY"),
+             t3("utra", ids["h019"] + "," + ids["h037"]), t3("uupt", ""), t3("ures", ""),
              t3("ureq", ""), t3("utub", "The seat of the Dark Iron emperors in the heart of Shadowforge.")]
     write_obj("UnitData", THRONE, "hcas", keep)
 

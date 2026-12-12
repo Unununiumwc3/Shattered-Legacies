@@ -1,0 +1,54 @@
+{
+  "OldId": "nrdr",
+  "NewId": "nZd3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Alexstrasza the Life-Binder"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Grim Batol)"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.85
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The Dragonqueen, bound in chains above the halls of Grim Batol."
+    }
+  ]
+}

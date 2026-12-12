@@ -71,11 +71,6 @@
       "Value": "air,debris,ground,item,nonancient,structure,ward"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R00P,R034,R036,Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "uaen",
       "Value": 1
     },
@@ -159,6 +154,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Child of Sabellian, enslaved by the Fel Dragonmaw."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R00P,R034,R036,Rhme,Rhar,Rguv,RZo4"
     }
   ]
 }

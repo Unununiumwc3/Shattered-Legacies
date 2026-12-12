@@ -5,13 +5,15 @@ using WarcraftLegacies.Source.Shared;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals.Quests;
 using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
 {
   /// <summary>
-  /// §4.3 Fel Horde -> Ethereals fallback at Aeris Landing near Oshu'gun, with automated crystal trade caravans
-  /// to Halaa and Shattrath (max 2 per destination, 4 total; higher payout after Oshu'gun is purified).
+  /// 0.83.0 (N13): Fel Horde -> Ethereals fallback at Aeris Landing near Oshu'gun.
+  /// Indestructible Aeris Nexus (oZc0: HQ, Altar, Barracks), fresh 5-unit Netherstorm roster, automated crystal trade
+  /// caravans to Halaa and Shattrath (upgraded by The Consortium's Ledger), and 3 Ethereal quests.
   /// </summary>
   internal static class EtherealFallback
   {
@@ -23,17 +25,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
     private const float ShattrathY = -28672f;
     private const int BasePayout = 80;
     private const int PurifiedPayout = 140;
+    private const int UpgradedBasePayout = 140;
+    private const int UpgradedPurifiedPayout = 200;
     private const int MaxPerRoute = 2;
     private const int MaxTotal = 4;
 
-    private static readonly int TraderType = FourCC("nZe0");
-    private static readonly int HaramadType = FourCC("HZe0");
-    private static readonly int AmeerType = FourCC("UZe5");
-    private static readonly int FateweaverType = FourCC("nZe1");
-    private static readonly int ShardGolemType = FourCC("nZe2");
-    private static readonly int ArcaneGolemType = FourCC("nZe3");
-    private static readonly int NetherDrakeType = FourCC("nZe4");
-    private static readonly int HeraldType = FourCC("bHN1");
     private static readonly int HarvesterType = FourCC("hpea");
 
     private sealed class Trader
@@ -43,8 +39,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       internal bool Returning;
     }
 
+    internal static bool LedgerUpgraded;
     private static readonly List<Trader> _traders = new();
-    private static TurnLevy _levy;
     private static float _dispatchCd;
 
     internal static void Run(player p, TurningPointDef def)
@@ -61,44 +57,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
 
-      // Heroes with permanent cosmetic ethereal translucency (no WC3 Ethereal combat rules)
-      var h1 = CreateUnit(p, HaramadType, CampX, CampY, 270f);
-      var h2 = CreateUnit(p, AmeerType, CampX + 128f, CampY, 270f);
+      // Indestructible Aeris Nexus (HQ + Altar + Barracks)
+      var nexus = CreateUnit(p, EtherealObjects.AerisNexus, CampX, CampY, 270f);
+      SetUnitInvulnerable(nexus, true);
+      EtherealSoulTrader.ApplyTint(nexus);
+
+      // Heroes with permanent cosmetic Ethereal translucency (revivable natively at Aeris Nexus)
+      var h1 = CreateUnit(p, EtherealObjects.Haramad, CampX - 180f, CampY - 220f, 270f);
+      var h2 = CreateUnit(p, EtherealObjects.Ameer, CampX + 180f, CampY - 220f, 270f);
       SetHeroLevel(h1, 6, false);
       SetHeroLevel(h2, 6, false);
-      ApplyCosmeticEthereal(h1);
-      ApplyCosmeticEthereal(h2);
+      EtherealSoulTrader.ApplyTint(h1);
+      EtherealSoulTrader.ApplyTint(h2);
 
-      // Starting army: Shard Golems, Arcane Golems, Fateweavers, Nether Drakes, Black Empire Heralds
+      // Starting army from the fresh Netherstorm roster
       int[] startArmy =
       {
-        ShardGolemType, ShardGolemType, ShardGolemType,
-        ArcaneGolemType, ArcaneGolemType, ArcaneGolemType,
-        FateweaverType, FateweaverType, FateweaverType,
-        NetherDrakeType, NetherDrakeType,
-        HeraldType, HeraldType
+        EtherealObjects.Shocktrooper, EtherealObjects.Shocktrooper, EtherealObjects.Shocktrooper, EtherealObjects.Shocktrooper,
+        EtherealObjects.NexusStalker, EtherealObjects.NexusStalker, EtherealObjects.NexusStalker,
+        EtherealObjects.SoulTrader, EtherealObjects.SoulTrader,
+        EtherealObjects.ArcaneAnnihilator, EtherealObjects.ArcaneAnnihilator,
       };
       for (var i = 0; i < startArmy.Length; i++)
       {
-        var u = CreateUnit(p, startArmy[i], CampX - 200f + 72f * (i % 6), CampY - 220f - 72f * (i / 6), 90f);
-        if (startArmy[i] == FateweaverType)
-        {
-          ApplyCosmeticEthereal(u);
-        }
+        var u = CreateUnit(p, startArmy[i], CampX - 220f + 76f * (i % 6), CampY - 340f - 76f * (i / 6), 90f);
+        EtherealSoulTrader.ApplyTint(u);
       }
 
-      // Per-turn reinforcements at Aeris Landing (capped at 60 food total)
-      _levy = new TurnLevy(p, eth, CampX, CampY - 320f, ShardGolemType, ArcaneGolemType, FateweaverType, NetherDrakeType)
-        .WithFoodCap(60)
-        .WithOnSpawn(u =>
-        {
-          if (GetUnitTypeId(u) == FateweaverType)
-          {
-            ApplyCosmeticEthereal(u);
-          }
-        });
-
-      HeroRevival.Register(p, eth, CampX, CampY, 60f);
+      EtherealSoulTrader.Start(p);
+      AiApi.InvalidateRecallCache(p);
 
       // Crystal harvesters visually using Mana Burn FX at Aeris Landing
       StartHarvestVisuals(p);
@@ -119,25 +106,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20f,
-          "|cffaa88ffThe Ethereals arrive at Aeris Landing!|r Rogue crystal traders open routes to Halaa and Shattrath, sworn to whoever holds Oshu'gun.");
+          "|cffaa88ffThe Ethereals raise the Aeris Nexus!|r Consortium forces muster beside Oshu'gun and open crystal routes to Halaa and Shattrath.");
       }
 
       AiApi.LogPin("Fel Horde fallback -> Ethereals (P" + I2S(GetPlayerId(p)) + ")");
     }
 
-    private static void ApplyCosmeticEthereal(unit u)
-    {
-      SetUnitVertexColor(u, 170, 140, 255, 135);
-    }
-
     private static void StartHarvestVisuals(player p)
     {
-      var w1 = CreateUnit(p, HarvesterType, CampX - 260f, CampY + 140f, 315f);
-      var w2 = CreateUnit(p, HarvesterType, CampX + 260f, CampY + 140f, 225f);
+      var w1 = CreateUnit(p, HarvesterType, CampX - 280f, CampY + 140f, 315f);
+      var w2 = CreateUnit(p, HarvesterType, CampX + 280f, CampY + 140f, 225f);
       SetUnitInvulnerable(w1, true);
       SetUnitInvulnerable(w2, true);
-      ApplyCosmeticEthereal(w1);
-      ApplyCosmeticEthereal(w2);
+      EtherealSoulTrader.ApplyTint(w1);
+      EtherealSoulTrader.ApplyTint(w2);
 
       AiRepeat fxTask = null;
       fxTask = AiApi.Every("ethereal harvest fx", 4f, () =>
@@ -159,13 +141,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
         if (alive1)
         {
           DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl",
-            CampX - 310f, CampY + 190f));
+            CampX - 330f, CampY + 190f));
         }
 
         if (alive2)
         {
           DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl",
-            CampX + 310f, CampY + 190f));
+            CampX + 330f, CampY + 190f));
         }
       });
     }
@@ -232,7 +214,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
           return;
         }
 
-        // Dispatch a new trader on whichever eligible route has fewer active traders (max 2 per route)
         var route = -1;
         if (count0 < MaxPerRoute && EligibleDestination(0) != null)
         {
@@ -245,7 +226,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
 
         if (route >= 0)
         {
-          var u = CreateUnit(p, TraderType, CampX, CampY, 90f);
+          var u = CreateUnit(p, EtherealObjects.CrystalTrader, CampX, CampY - 240f, 90f);
           var tx = route == 0 ? HalaaX : ShattrathX;
           var ty = route == 0 ? HalaaY : ShattrathY;
           IssuePointOrder(u, "move", tx, ty);
@@ -277,12 +258,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       }
 
       var purified = AshtonguePurification.Step > 3 || AshtonguePurification.Done;
-      var gold = purified ? PurifiedPayout : BasePayout;
+      var gold = LedgerUpgraded
+        ? (purified ? UpgradedPurifiedPayout : UpgradedBasePayout)
+        : (purified ? PurifiedPayout : BasePayout);
       SetPlayerState(ethereals, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(ethereals, PLAYER_STATE_RESOURCE_GOLD) + gold);
       if (destOwner != ethereals)
       {
         SetPlayerState(destOwner, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(destOwner, PLAYER_STATE_RESOURCE_GOLD) + gold);
       }
+
+      QuestConsortiumLedger.RecordDelivery();
     }
   }
 }

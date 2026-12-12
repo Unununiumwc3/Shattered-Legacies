@@ -1,0 +1,151 @@
+{
+  "OldId": "hkni",
+  "NewId": "hZd0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "High Exarch Turalyon"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Turalyon"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Lordaeron Demi-Hero)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\human\\HeroPaladinBoss\\HeroPaladinBoss"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroPaladin.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "uclr",
+      "Value": 255
+    },
+    {
+      "Id": "uclg",
+      "Value": 235
+    },
+    {
+      "Id": "uclb",
+      "Value": 150
+    },
+    {
+      "Id": "uhpm",
+      "Value": 2400
+    },
+    {
+      "Id": "umpm",
+      "Value": 500
+    },
+    {
+      "Id": "umpi",
+      "Value": 500
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Id": "ua1b",
+      "Value": 58
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 10
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.4
+    },
+    {
+      "Id": "udef",
+      "Value": 7
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "hero"
+    },
+    {
+      "Id": "umvs",
+      "Value": 290
+    },
+    {
+      "Id": "ulev",
+      "Value": 10
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 60
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,ACrk,ACav,ACds,ACbh"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "T"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon High Exarch Turalyon"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Supreme Commander of the Sons of Lothar, returned from Hellfire Peninsula. A powerful Light-forged demi-hero with Devotion Aura, Divine Shield, Bash, and Resistant Skin.|n|n|cffffcc00Attacks land units.|r"
+    }
+  ]
+}

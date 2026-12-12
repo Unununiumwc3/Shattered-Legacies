@@ -1,6 +1,5 @@
 {
   "OldId": "unec",
-  "NewId": "u00V",
   "Unk": [
     0
   ],
@@ -93,11 +92,6 @@
       "Value": ""
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R03L,Rhme,Rhar,R024,R023,Rguv,Ropm"
-    },
-    {
       "Id": "uhpm",
       "Value": 800
     },
@@ -150,6 +144,12 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "ShamanX"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R03L,Rhme,Rhar,R024,R023,Rguv,Ropm,RZo4"
     }
-  ]
+  ],
+  "NewId": "u00V"
 }

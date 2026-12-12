@@ -35,10 +35,27 @@ namespace WarcraftLegacies.Source.Ai
     public static void Run()
     {
       var acted = false; // cap expensive MoveVia/teleport actions to 1 hero per tick (prevents 3k-op spikes)
-      var all = LegendaryHeroManager.GetAll();
-      for (var i = 0; i < all.Count; i++)
+      // 0.83.0 (I6): scan all bot heroes (including fork non-legend heroes like Ebon Blade's UZe1..UZe4)
+      var heroes = new List<unit>();
+      var g = CreateGroup();
+      for (var bi = 0; bi < SimpleBot.Bots.Count; bi++)
       {
-        var u = all[i].Unit;
+        GroupEnumUnitsOfPlayer(g, SimpleBot.Bots[bi], null);
+        unit hu;
+        while ((hu = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, hu);
+          if (IsUnitType(hu, UNIT_TYPE_HERO))
+          {
+            heroes.Add(hu);
+          }
+        }
+      }
+      DestroyGroup(g);
+
+      for (var i = 0; i < heroes.Count; i++)
+      {
+        var u = heroes[i];
         if (u == null || GetUnitTypeId(u) == 0)
         {
           continue;

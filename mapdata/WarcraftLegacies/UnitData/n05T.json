@@ -1,6 +1,5 @@
 {
   "OldId": "nbal",
-  "NewId": "n05T",
   "Unk": [
     0
   ],
@@ -97,11 +96,6 @@
       "Value": "giant"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "ulur",
       "Value": 0
     },
@@ -154,6 +148,12 @@
     {
       "Id": "ubpy",
       "Value": 1
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,Rguv,RZo4"
     }
-  ]
+  ],
+  "NewId": "n05T"
 }

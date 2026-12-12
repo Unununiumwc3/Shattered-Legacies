@@ -1,6 +1,5 @@
 {
   "OldId": "ocat",
-  "NewId": "o01O",
   "Unk": [
     0
   ],
@@ -71,11 +70,6 @@
       "Value": "debris,ground,item,structure,tree,wall,ward"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R066,Rolf,Rguv,Rhme,Rhar"
-    },
-    {
       "Id": "uaen",
       "Value": 1
     },
@@ -119,6 +113,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Siege engine of fel destruction and the doom of Azerothian structures."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R066,Rolf,Rguv,Rhme,Rhar,RZo4"
     }
-  ]
+  ],
+  "NewId": "o01O"
 }

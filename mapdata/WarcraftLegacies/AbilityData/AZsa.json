@@ -1,0 +1,19 @@
+{
+  "OldId": "ACrk",
+  "NewId": "AZsa",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Ursoc's Den (Frost Hardened)"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Furbolg)"
+    }
+  ]
+}

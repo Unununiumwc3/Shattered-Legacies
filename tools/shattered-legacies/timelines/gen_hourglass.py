@@ -45,6 +45,17 @@ LEAVE_ALLIANCE_TEXT = ("Your kingdom votes to leave the Great Alliance. It break
                        "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes before minute 30; "
                        "10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
                        "When it ends, North and South are at war. The vote cannot be taken back.")
+# 0.83.0 (N22): Late-game diplomatic accords at button (2, 1) (Events/DiplomaticAccords.cs)
+KALDOREI_ACCORD = ("RZdM", "RZcM", "Join the Kaldorei Accord",
+                   "Vote to unite the South Alliance and the Night Elves under the Kaldorei Accord. Forms once every "
+                   "living member of both sides has voted (requires minute 50 and the Great Alliance dissolved). "
+                   "Once joined, no member may leave.",
+                   "Minute 50 and the Great Alliance dissolved", "BTNTyrande")
+FORM_THE_HORDE = ("RZdN", "RZcN", "Form the Horde",
+                  "Vote to unite the Orcish Horde, Tauren Tribes, free Forsaken, and Sunfury into one Horde. Forms once "
+                  "at least three eligible members (including all living Orcish Horde and Tauren Tribes) have voted. "
+                  "Once joined, no member may leave.",
+                  "Free Forsaken or Sunfury present", "BTNThrall")
 ELITE = [
     ("Stormwind", ("Stormwind Champions", "BTNTheCaptain"), ("Conjurers", "BTNSorceress")),
     ("Lordaeron", ("Paladins", "BTNHeroPaladin"), ("Pegasus Knights", "BTNGryphonRider")),
@@ -127,10 +138,10 @@ TURNING_POINTS = [
      "Katherine Proudmoore rallies the survivors on Kezan, joined by the goblins: a mercenary faction on its own team. "
      "Kul Tiras' old holdings go to Stormwind if it still fights on your team.", "Boralus Keep lost", "BTNHeroTinker"),
     ("Druids", "Druids", "RZd6", "RZc6", "Fallback: Furbolgs",
-     "The furbolg tribes follow whoever holds their Sacred Ancestral Totem: you play the Furbolgs -- Nafien and their "
-     "den, Timbermaw Hold, warriors every turn, more and stronger for every world tree your side holds -- with "
-     "Xavius and Peroth'arn. Your own masters while Xavius lives or the Claw of Ursoc is yours; whoever takes the "
-     "Claw takes the furbolgs. They cannot be defeated.", "Nordrassil and Cenarion Hold lost", "BTNFurbolgElder"),
+     "The furbolg tribes gather in Timbermaw Hold and drop the Claw of Ursoc near Nordrassil: you play the Furbolgs "
+     "-- Nafien, Timbermaw Hold, warriors every turn, more and stronger for every world tree your side holds -- sworn "
+     "to whoever conquered Nordrassil and whoever bears the Claw of Ursoc. They cannot be defeated.",
+     "Nordrassil and Cenarion Hold lost", "BTNFurbolgElder"),
     ("Sentinels", "Sentinels", "RZd7", "RZc7", "Fallback: Naga of Nazjatar",
      "Queen Azshara's naga rise in Nazjatar beneath the Maelstrom: you play the Naga of Nazjatar, sworn to whoever "
      "broke the Sentinels -- then to whoever holds the Eternal Palace. Everything else of the Sentinels is lost.",
@@ -207,7 +218,8 @@ def write(path, data):
 
 
 def building():
-    ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA + [LEAVE_ALLIANCE]
+    ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
+                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0]]
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
             mod("uhrt", "always", typ=3), mod("utyp", "ancient,sapper", typ=3), mod("ua1b", -1), mod("ua1d", 1),
@@ -233,6 +245,16 @@ def leave_alliance():
             mod("gar1", ICONS + "BTNHumanCaptureFlag.blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
             mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", LEAVE_ALLIANCE_TEXT, 1, 3)]
     return {"OldId": "Roch", "NewId": LEAVE_ALLIANCE, "Unk": [0], "Modifications": mods}
+
+
+def accord_research(spec):
+    rid, cid, title, text, cond, icon = spec
+    d_mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", 2), mod("gbpy", 1),
+              mod("greq", cid, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
+              mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", text, 1, 3)]
+    c_mods = [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", cond, 1, 3)]
+    return ({"OldId": "Roch", "NewId": rid, "Unk": [0], "Modifications": d_mods},
+            {"OldId": "Roch", "NewId": cid, "Unk": [0], "Modifications": c_mods})
 
 
 def condition(t):
@@ -264,6 +286,10 @@ def constants():
     lines.append("    // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)")
     lines.append(f"    internal const int EliteCondition = {be(ELITE_CONDITION)}; // {ELITE_CONDITION}")
     lines.append(f"    internal const int LeaveGreatAlliance = {be(LEAVE_ALLIANCE)}; // {LEAVE_ALLIANCE} (0.80.4)")
+    lines.append(f"    internal const int KaldoreiAccord = {be(KALDOREI_ACCORD[0])}; // {KALDOREI_ACCORD[0]} (0.83.0 N22)")
+    lines.append(f"    internal const int KaldoreiAccordCond = {be(KALDOREI_ACCORD[1])}; // {KALDOREI_ACCORD[1]}")
+    lines.append(f"    internal const int FormTheHorde = {be(FORM_THE_HORDE[0])}; // {FORM_THE_HORDE[0]} (0.83.0 N22)")
+    lines.append(f"    internal const int FormTheHordeCond = {be(FORM_THE_HORDE[1])}; // {FORM_THE_HORDE[1]}")
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
@@ -281,6 +307,10 @@ def main():
         for b in (0, 1):
             write(os.path.join(MAP, "UpgradeData", elite_id(i, b) + ".json"), elite_research(i, b))
     write(os.path.join(MAP, "UpgradeData", LEAVE_ALLIANCE + ".json"), leave_alliance())
+    for spec in (KALDOREI_ACCORD, FORM_THE_HORDE):
+        d_json, c_json = accord_research(spec)
+        write(os.path.join(MAP, "UpgradeData", spec[0] + ".json"), d_json)
+        write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), c_json)
     write(os.path.join(MAP, "UpgradeData", ELITE_CONDITION + ".json"),
           {"OldId": "Roch", "NewId": ELITE_CONDITION, "Unk": [0],
            "Modifications": [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", "Turn 10", 1, 3)]})

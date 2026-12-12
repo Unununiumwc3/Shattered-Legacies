@@ -135,6 +135,7 @@ namespace WarcraftLegacies.Source.Ai
         var best = -1;
         var bestN = 0;
         var bestLimited = false;
+        var bestDemi = false;
         for (var k = 0; k < avail.Count; k++)
         {
           var idx = (start + k) % avail.Count;
@@ -145,12 +146,16 @@ namespace WarcraftLegacies.Source.Ai
           {
             continue;
           }
+          // 0.83.0 (I11): 0-food limit-1 demi-heroes (Kazzak, Sapphiron, Xavius, Turalyon) take top priority
+          var demi = limit == 1 && GetFoodUsed(type) == 0;
           var limited = limit < Faction.Unlimited;
-          if (best < 0 || (limited && !bestLimited) || (limited == bestLimited && n < bestN))
+          if (best < 0 || (demi && !bestDemi) || (demi == bestDemi && limited && !bestLimited)
+              || (demi == bestDemi && limited == bestLimited && n < bestN))
           {
             best = idx;
             bestN = n;
             bestLimited = limited;
+            bestDemi = demi;
           }
         }
 
@@ -181,6 +186,32 @@ namespace WarcraftLegacies.Source.Ai
         else
         {
           avail.RemoveAt(best); // not possible right now (gold, food, limit) -> try another type
+        }
+      }
+    }
+
+    // 0.83.0 (I11): train 0-food limit-1 demi-heroes (Kazzak, Sapphiron, Xavius, Turalyon) at an idle altar even when food-capped
+    private static void TrainDemiOnly(unit building, int[] list, player p, Dictionary<int, int> counts)
+    {
+      var pid = GetPlayerId(p);
+      for (var i = 0; i < list.Length; i++)
+      {
+        var t = list[i];
+        var limit = p.GetPlayerData().GetObjectLimit(t);
+        if (limit != 1 || GetFoodUsed(t) > 0)
+        {
+          continue;
+        }
+        var n = counts.ContainsKey(t) ? counts[t] : 0;
+        if (n >= 1 || !RequirementsMet(p, t))
+        {
+          continue;
+        }
+        if (AiBuilder.CanBuy(p, t) && IssueImmediateOrderById(building, t))
+        {
+          AiStats.Planned(pid, building, t);
+          counts[t] = 1;
+          return;
         }
       }
     }
@@ -381,11 +412,13 @@ namespace WarcraftLegacies.Source.Ai
           }
           AiTech.TryGateUpgrade(p, u, tid);
           // 0.38: collect first, train after the loop -- heroes before units (see below)
+          // 0.83.0 (I11): independent `if` so altars / Arev buildings that ALSO train non-hero units (Kazzak at o02V,
+          // Sapphiron at uaod, Storm-hag at nZj5, Ashtongue temples oZt0/oZt1) run regular production when idle.
           if (ListHas(altars, tid) || AiData.AltarHeroes.ContainsKey(tid) || GetUnitAbilityLevel(u, FourCC("Arev")) > 0)
           {
             altarUnits.Add(u);
           }
-          else if (!IsShipyardType(tid) && (AiData.Trains.ContainsKey(tid) || ListHas(barracks, tid) || ListHas(siegeShops, tid)
+          if (!IsShipyardType(tid) && (AiData.Trains.ContainsKey(tid) || ListHas(barracks, tid) || ListHas(siegeShops, tid)
                    || ListHas(magicBuildings, tid) || ListHas(flyBuildings, tid)))
           {
             trainers.Add(u);
@@ -411,10 +444,24 @@ namespace WarcraftLegacies.Source.Ai
         SimpleBot.GetDiag(pid0).Saving = saving;
         // 0.46: unit budget per CP (AiBudget) -- bots only; heroes above are not affected
         var capped = perks && !AiBudget.Allows(p, pid0, faction, armyFood);
-        for (var ti = 0; ti < trainers.Count && !saving && !capped && AiAltars.FoodNeeded[pid0] == 0; ti++)
+        for (var ti = 0; ti < trainers.Count && !saving && AiAltars.FoodNeeded[pid0] == 0; ti++)
         {
           var tu = trainers[ti];
           var ttid = GetUnitTypeId(tu);
+          var isAltarTrainer = AiData.AltarHeroes.ContainsKey(ttid) || GetUnitAbilityLevel(tu, FourCC("Arev")) > 0;
+          if (isAltarTrainer && GetUnitCurrentOrder(tu) != 0)
+          {
+            continue; // hero training / reviving takes precedence at this altar
+          }
+          if (capped)
+          {
+            if (isAltarTrainer && AiData.Trains.ContainsKey(ttid))
+            {
+              // 0.83.0 (I11): allow 0-food limit-1 demi-heroes even while food-capped
+              TrainDemiOnly(tu, AiData.Trains[ttid], p, counts);
+            }
+            continue;
+          }
           if (perks && AiBuilder.NeedsUpgradeQueue(p, tu))
           {
             continue;

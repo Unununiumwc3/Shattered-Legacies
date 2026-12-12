@@ -19,6 +19,11 @@ namespace WarcraftLegacies.Source.Ai
 
     // Composable movement goal API: fork quests, events and factions can declare strategic goals for bots without
     // modifying AiRoutes/AiCombat. Goals route cleanly through AiRouteChains, AiPortals and AiFerries.
+    public const int PriorityLow = AiGoalPriority.Low;
+    public const int PriorityNormal = AiGoalPriority.Normal;
+    public const int PriorityHigh = AiGoalPriority.High;
+    public const int PriorityCritical = AiGoalPriority.Critical;
+
     public static void SetPointGoal(player p, string key, int kind, float x, float y,
       int priority = AiGoalPriority.Normal, float durationSec = 0f, float radius = 600f,
       bool wholeArmy = true, bool completeOnArrive = false) =>
@@ -168,6 +173,51 @@ namespace WarcraftLegacies.Source.Ai
     {
       AiBuildSites.Headquarters[faction] = types;
     }
+
+    // 0.83.0 (N18/N27/N37): append one HQ building type without overwriting existing HQs for that faction
+    public static void AddHeadquarters(string faction, int type)
+    {
+      if (!AiBuildSites.Headquarters.TryGetValue(faction, out var existing) || existing == null)
+      {
+        AiBuildSites.Headquarters[faction] = new[] { type };
+        return;
+      }
+      for (var i = 0; i < existing.Length; i++)
+      {
+        if (existing[i] == type)
+        {
+          return;
+        }
+      }
+      var next = new int[existing.Length + 1];
+      for (var i = 0; i < existing.Length; i++)
+      {
+        next[i] = existing[i];
+      }
+      next[existing.Length] = type;
+      AiBuildSites.Headquarters[faction] = next;
+    }
+
+    // 0.83.0 (N18/N36): force AiRecall to refresh cached HQs for this player immediately
+    public static void InvalidateRecallCache(player p) => AiRecall.Invalidate(GetPlayerId(p));
+
+    // 0.83.0 (I6/I12): clear inherited regroup / recall / goal state when a slot swaps to a successor faction
+    public static void ResetOnSwap(player p)
+    {
+      var pid = GetPlayerId(p);
+      AiRegroup.Reset(pid);
+      AiRecall.Invalidate(pid);
+      AiGoals.ClearAll(p);
+    }
+
+    // 0.83.0 (I6/N9): mark a unit type as self-managed (e.g. flying Acherus) so AiCombat never army-orders it
+    public static void RegisterNonArmyUnitType(int unitTypeId) => AiState.NonArmyTypes.Add(unitTypeId);
+
+    // 0.83.0 (I6/N9): mark a faction as hero-only (no AiRegroup lock, level-weighted hero creep farming)
+    public static void RegisterHeroOnlyFaction(string factionName) => AiState.HeroOnlyFactions.Add(factionName);
+
+    // 0.83.0 (N41): register a fork Argus CP (e.g. Legion Stronghold nZvt) into AiGraph.ArgusNodes
+    public static void AddArgusNode(int cpUnitTypeId) => AiGraph.ArgusNodes.Add(cpUnitTypeId);
 
     // 0.54: the bot takes over a player and plays it from now on, with the full bot treatment -- the same as for a
     // leaving human (AiAutopilot.TakeOverLeaver). For a fork that hands a faction to a free slot mid-game. False if

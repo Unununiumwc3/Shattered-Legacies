@@ -1,6 +1,5 @@
 {
   "OldId": "odkt",
-  "NewId": "o01L",
   "Unk": [
     0
   ],
@@ -146,11 +145,6 @@
       "Value": "debris,ground,item,structure,ward"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R09W,R03O,R00Y,Rhme,Rhar,Rguv"
-    },
-    {
       "Id": "uwal",
       "Type": 1,
       "Value": 250
@@ -255,6 +249,12 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "Shaman"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R09W,R03O,R00Y,Rhme,Rhar,Rguv,RZo4"
     }
-  ]
+  ],
+  "NewId": "o01L"
 }

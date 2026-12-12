@@ -95,6 +95,10 @@ namespace WarcraftLegacies.Source.Ai
         {
           AiSpells.Note(u); // 0.70.0: casters of Channel spells (type lookup; checked by the "spells" task)
           AiAutocast.Note(u); // 0.71.0: autocast abilities (type lookup; switched on by the "autocast" task)
+          if (AiState.NonArmyTypes.Contains(GetUnitTypeId(u)))
+          {
+            continue; // 0.83.0 (I6): self-managed flying bases (Acherus) stay out of ground army chains
+          }
           army++;
           var ux = GetUnitX(u);
           var uy = GetUnitY(u);

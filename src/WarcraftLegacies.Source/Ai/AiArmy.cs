@@ -778,6 +778,12 @@ namespace WarcraftLegacies.Source.Ai
 
     private static int Food(unit u)
     {
+      // 0.83.0 (I6/N9): hero-only factions have 0-food heroes; weight by level so creep/flyer checks see real combat power
+      if (IsUnitType(u, UNIT_TYPE_HERO) && AiState.HeroOnlyFactions.Contains(SimpleBot.FacName(GetOwningPlayer(u))))
+      {
+        var lv = GetHeroLevel(u);
+        return lv < 2 ? 2 : lv;
+      }
       var f = GetUnitFoodUsed(u);
       return f < 1 ? 1 : f;
     }

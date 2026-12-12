@@ -50,13 +50,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
 
     private static readonly int[] HallTypes =
     {
-      DarkIronObjects.MiningColonyT1, DarkIronObjects.DwarfHoldT2, DarkIronObjects.GreatHoldT3,
       UNIT_H01O_SHADOWFORGE_CITY_IRONFORGE_OTHER, DarkIronObjects.ThroneOfThaurissan
     };
 
+    // 0.83.0 (I18): town-hall-free fallback roster (Throne of Thaurissan hZiy is their unique HQ)
     private static readonly int[] Town =
     {
-      DarkIronObjects.MiningColonyT1, DarkIronObjects.AltarOfFortitudeAltar, DarkIronObjects.MusteringHallBarracks,
+      DarkIronObjects.AltarOfFortitudeAltar, DarkIronObjects.MusteringHallBarracks,
       DarkIronObjects.WorkshopSpecialist, DarkIronObjects.ForgeworksResearch, DarkIronObjects.TavernFarm,
       DarkIronObjects.TavernFarm
     };
@@ -130,6 +130,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
 
       Spawn.Buildings(p, StartX, StartY, Town);
       Spawn.Units(p, StartX + 256f, StartY - 256f, Army);
+      // 0.83.0 (I18): unlock R01A so Dagran (H03G, ureq=R01A) can be revived at hZi4 even if Ironforge skipped QuestDarkIron
+      SetPlayerTechResearched(p, UPGRADE_R01A_QUEST_COMPLETED_DARK_IRON_ALLIANCE, 1);
       AllLegends.Ironforge.Dagran.ForceCreate(p, new Point(StartX, StartY), 270f);
       var overlord = LastConqueror.Of("Ironforge");
       _controller = overlord != p ? overlord : null;
@@ -188,6 +190,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
         while ((u = FirstOfGroup(g)) != null)
         {
           GroupRemoveUnit(g, u);
+          if (GetUnitTypeId(u) == UNIT_H01O_SHADOWFORGE_CITY_IRONFORGE_OTHER)
+          {
+            // 0.83.0 (I19): never call Rescue on Shadowforge portal; transfer directly and keep invulnerable
+            AiApi.GiveUnit(u, p);
+            SetUnitInvulnerable(u, true);
+            continue;
+          }
           if (GetOwningPlayer(u) == Player(PLAYER_NEUTRAL_PASSIVE) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
               && GetUnitTypeId(u) != UNIT_N03B_DEEPRUN_TRAM)
           {

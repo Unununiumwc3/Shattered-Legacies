@@ -1,6 +1,5 @@
 {
   "OldId": "hbsh",
-  "NewId": "h0AO",
   "Unk": [
     0
   ],
@@ -64,11 +63,6 @@
       "Id": "ua1g",
       "Type": 3,
       "Value": "debris,ground,item,nonancient,structure,ward"
-    },
-    {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "R00C,R006"
     },
     {
       "Id": "ureq",
@@ -279,6 +273,12 @@
       "Id": "ua2m",
       "Type": 3,
       "Value": "war3mapImported\\LowQualityCannonball.mdl"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R00C,R006,RZo4"
     }
-  ]
+  ],
+  "NewId": "h0AO"
 }

@@ -113,6 +113,9 @@ public static class AiDebug
     Register("-help", OnHelp, Level.Read);
     Register("-dump", () => AiDump.WriteDump(GetTriggerPlayer(), "manual"), Level.Read);
     Register("-autodump", AiDump.OnAutoDump, Level.Heavy);
+    Register("-neutrals", AiNeutrals.OnCommand, Level.Read); // 0.83.0 (T3)
+    RegisterLoose("-stats", AiGameStats.OnCommand, Level.Heavy); // 0.83.0 (T2)
+    Register("-statsdump", AiGameStats.OnDumpCommand, Level.Read); // 0.83.0 (T2)
     RegisterLoose("-edges", OnEdges, Level.Heavy); // 0.46: the generated route graph (0.91.0: the old graph is gone)
     RegisterLoose("-why", OnWhy, Level.Read);
     RegisterLoose("-track", AiTrack.OnCommand, Level.Read); // 0.48.3: -track <pid>|off -- unit trail (dump TRAIL)

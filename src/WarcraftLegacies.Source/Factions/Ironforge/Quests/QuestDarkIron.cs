@@ -34,7 +34,9 @@ public sealed class QuestDarkIron : QuestData
     AddObjective(_heroEnteringShadowforge);
     AddObjective(new ObjectiveSelfExists());
     ResearchId = UPGRADE_R01A_QUEST_COMPLETED_DARK_IRON_ALLIANCE;
-    _rescueUnitsShadowforge = shadowforgeCity.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures);
+    // [SL] 0.83.0 (I19): exclude Shadowforge City (h01O, Shadowforge dungeon portal) so Rescue never strips invulnerability
+    _rescueUnitsShadowforge = shadowforgeCity.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures,
+      u => u.UnitType != UNIT_H01O_SHADOWFORGE_CITY_IRONFORGE_OTHER);
     _rescueUnitsShadowforgeBase = shadowforgeCityBase.PrepareUnitsForRescue(RescuePreparationMode.HideAll);
   }
 

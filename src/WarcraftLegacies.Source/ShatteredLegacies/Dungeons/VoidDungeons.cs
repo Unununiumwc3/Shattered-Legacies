@@ -94,7 +94,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       // with two doors: Sapphiron's gate (this instance's gate) and the Icecrown wall between two spider statues
       // (AzjolNerubSeat, a second waygate pair). Both are rune doors in front of the door doodads.
       var door = DungeonObjects.RuneDoor;
-      AzjolNerub = Make("Azjol-Nerub", new Rectangle(-23168f, -31744f, -15232f, -24704f), door, -15620f, -25200f,
+      // 0.83.0 (I20): gate hall expanded east by +1280 (-15232 -> -13952) so Sapphiron & Icecrown doors sit 1280 apart
+      AzjolNerub = Make("Azjol-Nerub", new Rectangle(-23168f, -31744f, -13952f, -24704f), door, -15620f, -25200f,
         -15620f, -25456f);
       AzjolNerub.PlaceEntrance(door, -2728f, 18824f, -2760f, 18470f);
       Open(AzjolNerub);

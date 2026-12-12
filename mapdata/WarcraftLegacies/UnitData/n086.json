@@ -1,6 +1,5 @@
 {
   "OldId": "nchr",
-  "NewId": "n086",
   "Unk": [
     0
   ],
@@ -176,11 +175,6 @@
       "Value": "undead"
     },
     {
-      "Id": "upgr",
-      "Type": 3,
-      "Value": "Rguv,Rhme,Rhar"
-    },
-    {
       "Id": "uwal",
       "Type": 1,
       "Value": 380
@@ -300,6 +294,12 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "HeroLich"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rguv,Rhme,Rhar,RZo4"
     }
-  ]
+  ],
+  "NewId": "n086"
 }
