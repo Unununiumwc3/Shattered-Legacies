@@ -30,6 +30,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         DestroyTimer(t);
         AiApi.Safe("blood of mannoroth setup", () =>
         {
+          // 0.83.1 (maintainer): the corrupted well is Neutral Hostile (it was Neutral Passive); its ability AZo2
+          // (content_0831.py) says what it does
+          var fountain = AllLegends.Neutral.FountainOfBlood?.Unit;
+          if (fountain != null && GetOwningPlayer(fountain) == Player(PLAYER_NEUTRAL_PASSIVE))
+          {
+            SetUnitOwner(fountain, Player(PLAYER_NEUTRAL_AGGRESSIVE), true);
+          }
+
           if (FactionManager.TryGetFactionByName("Fel Horde", out var fel))
           {
             var drink = fel.AddQuest(new QuestBloodOfMannoroth());
@@ -81,26 +89,33 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         nman = all[0];
       }
 
-      if (nman != null && GetUnitTypeId(nman) != 0)
+      // 0.83.1 (maintainer's playtest: the channel completed, no Mannoroth): WL's Break the Blood Pact hides the
+      // preplaced Mannoroth and stuns him with BlzPauseUnitEx (a counter PauseUnit does not undo) -- he was handed
+      // over hidden-then-shown but still stunned. Release that pause; a dead one (a Neutral hero ReviveHero may
+      // refuse) is replaced by a new Mannoroth.
+      if (nman != null && GetUnitTypeId(nman) != 0 && GetUnitState(nman, UNIT_STATE_LIFE) > 0.405f)
       {
-        if (GetUnitState(nman, UNIT_STATE_LIFE) <= 0.405f)
+        if (IsUnitHidden(nman))
         {
-          ReviveHero(nman, FountainX, FountainY - 180f, true);
-        }
-        else
-        {
-          SetUnitPosition(nman, FountainX, FountainY - 180f);
+          BlzPauseUnitEx(nman, false);
         }
 
+        SetUnitOwner(nman, p, true);
         ShowUnit(nman, true);
         PauseUnit(nman, false);
         SetUnitInvulnerable(nman, false);
-        SetUnitOwner(nman, p, true);
+        SetUnitPosition(nman, FountainX, FountainY - 180f);
         SetUnitState(nman, UNIT_STATE_LIFE, GetUnitState(nman, UNIT_STATE_MAX_LIFE));
         SetUnitState(nman, UNIT_STATE_MANA, GetUnitState(nman, UNIT_STATE_MAX_MANA));
+        IssueImmediateOrder(nman, "stop");
       }
       else
       {
+        if (nman != null && GetUnitTypeId(nman) != 0)
+        {
+          RemoveUnit(nman);
+        }
+
         nman = CreateUnit(p, UNIT_NMAN_MANNOROTH_THE_DESTROYER_WARSONG_BLOODPACT, FountainX, FountainY - 180f, 270f);
       }
 

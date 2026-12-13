@@ -307,6 +307,10 @@ namespace WarcraftLegacies.Source.Ai
     private static unit SargerasPortal(float x, float y, float toX, float toY, string name)
     {
       var u = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), UNIT_N07E_PORTAL_QUELTHALAS_NAZJATAR, x, y, 270f);
+      // 0.83.1: exactly at the Eye of Sargeras' spot (a building may be moved off a blocked spot; QuestTombOfSargeras'
+      // push-out no longer moves buildings)
+      SetUnitX(u, x);
+      SetUnitY(u, y);
       BlzSetUnitName(u, name);
       SetUnitInvulnerable(u, true);
       WaygateSetDestination(u, toX, toY);
@@ -468,6 +472,9 @@ namespace WarcraftLegacies.Source.Ai
     // (the one near 22939,-29345 -> Northrend 3587,20680; the other -> Alterac 11000,6424). Owner + allies only
     // (player-owned gate). 0.48.1 cast the spells -- the Legion never left Argus that way.
     private const int TeleporterType = 1848656453; // n0BE
+    internal static bool SummonedTargetSet;
+    internal static float SummonedTargetX;
+    internal static float SummonedTargetY;
     internal static string LegionTeleporterState = "-";
     private static QuestData _argusQuest;
 
@@ -500,6 +507,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var n = 0;
+      var summoned = AiRitual.Summoned();
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, legion, null);
       unit u;
@@ -517,14 +525,25 @@ namespace WarcraftLegacies.Source.Ai
         var dx = GetUnitX(u) - 22939f;
         var dy = GetUnitY(u) - (-29345f);
         var north = dx * dx + dy * dy < 300f * 300f;
-        if (AiRouteLive.AddPortalEdge(u, north ? 3587f : 11000f, north ? 20680f : 6424f))
+        // 0.83.1 (maintainer): once the Legion is summoned the north teleporter leads the bots to Satyrnaar instead
+        // of Northrend (the edges are rebuilt on every portal check, AiRouteLive.CheckPortals; the fork tells the
+        // bot where Satyrnaar is: AiApi.SetSummonedTeleporterTarget)
+        float tx = 11000f, ty = 6424f;
+        if (north)
+        {
+          var useSummon = summoned && SummonedTargetSet;
+          tx = useSummon ? SummonedTargetX : 3587f;
+          ty = useSummon ? SummonedTargetY : 20680f;
+        }
+
+        if (AiRouteLive.AddPortalEdge(u, tx, ty))
         {
           n++;
         }
       }
 
       DestroyGroup(g);
-      LegionTeleporterState = "open (" + I2S(n) + " edges)";
+      LegionTeleporterState = "open (" + I2S(n) + " edges" + (summoned && SummonedTargetSet ? ", north -> Satyrnaar" : "") + ")";
     }
 
     // ---- commands and dump -------------------------------------------------------------------------------------

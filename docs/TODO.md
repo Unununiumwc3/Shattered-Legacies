@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.83.0.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.83.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -165,6 +165,52 @@ Read from a photo of handwritten notes (2026-12-11), answered by the maintainer 
 - Note: "reduce overall gold". Maintainer (0.82.1): extremely difficult, needs more thought; removing 5 gold from
   every CP could already help.
 - To measure first: income per faction over time (T2, built in 0.83.0), the share of CP income vs. quests / events.
+
+## The maintainer's 0.83.0 playtest (2026-12-13)
+
+Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
+
+### I29 -- Gilneas: units wait beside the Greymane Wall
+- Maintainer: Gilneas' units wait on the other side of the wall although there are enough ways out.
+- Looked at in 0.83.1: the wall is a line of pathing blockers (`YTlb`, y 2656) with Greymane's Gate (6912, 2688) in
+  a 640-wide opening; the route graph crosses there (edge 609 -> 92), the bot opened the gate at 65:26. The 256-unit
+  route regions along the wall mix both sides (cells at y 2560-2816), so a unit north of the wall can count as south
+  and the reverse. Not proven to be the cause; the dump does not say where the units stood.
+- [you] a screenshot (where they wait, which side) or `-trail on` + `-dump` while it happens.
+
+### N43 -- Stasis chambers (Ethereals): better than "go there" quests
+- Maintainer: badly placed, only "walk to it" quests, the third one cannot be found.
+- [ai] proposal for the next round: a chamber is a structure that must be held or channelled (like the Fountain's
+  ritual), marked on the minimap from the start, each one in a CP area; or one stasis quest with three objectives that
+  show their positions.
+
+### N44 -- Ethereals: gold, the idle worker, Dimensius
+- The fallback has far too much gold -- the crystal traders need a nerf (measure with T2 first: income per minute).
+- Their worker does nothing and cannot be destroyed -- give it a use (build the Nexus' add-ons) or remove it.
+- Dimensius is too weak and needs abilities (a kit of 4 like the other demi-heroes).
+
+### N45 -- Fallback factions need food
+- Some fallbacks cannot build food buildings. [ai] a bot production rule: build food while the cap is below what the
+  CPs allow (`Rules/FoodCap.cs`); fallbacks without a food building get one indestructible food giver at their HQ.
+
+### N47 -- Azjol-Nerub: 179 of 376 objects gone in 0.83.0
+- 0.83.0's cleanup removed `B011` x40, `YTpc` / `YTpb`, `B009` x26 ... (the invisible 24p blockers) and some visible
+  props; the audit says all landmarks are connected. [you] look at the kingdom in game: is anything missing that
+  should be there?
+
+### N48 -- Unflyable terrain, the void push-out, Archaedas (spec for Antigravity; on hold)
+- **Unflyable terrain** (`tools/shattered-legacies/terrain/unflyable.py`, generated offline): flyers do not cross
+  water or void; the pathing map's unflyable flag (0x04) on deep water and void cells, exceptions where flyers must
+  pass (bridges, forest edges), checked by a route-style reachability report.
+- **Void push-out**: one push-out for every void area, its region generated offline from the terrain tile type (the
+  boundary tiles), instead of rectangles; units that end up in the void are moved to the nearest walkable cell.
+  The one exception: Archaedas while Earthmelded (he moves under stone).
+- **Archaedas** (Ironforge, quest at Uldaman): "The Discs of Norgannon" -- bring a hero to the Northern Badlands
+  (`n02M`, 16960 / -9216) and use Awaken; lore: the Titan watcher wakes, finds the dwarves (the earthen's heirs)
+  guarding the discs and joins Ironforge against the Old Gods. Kit: Q Awaken the Watchers, W Bouncing Boulder (a
+  chain of stone that stuns), E Granite Skin, R Shatter (Reincarnation based, 120 s cooldown: he breaks into
+  fragments that reform), Reform (autocast, so bots use it), Z Earthmeld. Fragments younger than 10 s do not split
+  again and have no Earthmeld.
 
 ## Bugs, to investigate
 

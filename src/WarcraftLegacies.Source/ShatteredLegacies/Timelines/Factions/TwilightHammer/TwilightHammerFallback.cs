@@ -174,7 +174,12 @@ internal static class TwilightHammerFallback
 
   // the turning point's prerequisite: no living Cho'gall (dead, or never trained -- 0.80.5: a cult that lost everything
   // before training him never fell back); its HQ condition is Grim Batol and the first Great Hall lost
-  internal static bool ChogallDead(player p)
+  internal static bool ChogallDead(player p) => !Owns(p, TwilightHammerObjects.Chogall);
+
+  // 0.83.1: ... or the cult has no Twilight Citadel any more (a living Cho'gall alone is no home)
+  internal static bool FallbackAllowed(player p) => ChogallDead(p) || !Owns(p, TwilightHammerObjects.TwilightCitadel);
+
+  private static bool Owns(player p, int type)
   {
     var g = CreateGroup();
     GroupEnumUnitsOfPlayer(g, p, null);
@@ -183,13 +188,13 @@ internal static class TwilightHammerFallback
     while ((u = FirstOfGroup(g)) != null)
     {
       GroupRemoveUnit(g, u);
-      if (!alive && GetUnitTypeId(u) == TwilightHammerObjects.Chogall && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+      if (!alive && GetUnitTypeId(u) == type && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
       {
         alive = true;
       }
     }
 
     DestroyGroup(g);
-    return !alive;
+    return alive;
   }
 }

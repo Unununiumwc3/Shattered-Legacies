@@ -181,6 +181,40 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.83.1 checks
+
+- **Deadmines**: start as Stormwind and lose Stormwind Keep (or `-testkit` the Defias). The Hideout and the Smugglers'
+  Den stand in the open middle hall, the levies muster below them. The arena is twice as long and taller; walk in
+  through the east doorway: the first unit inside is the challenger, a second one is pushed out. Shoot the champion
+  from outside the walls and from inside with a second unit: no damage. The first champion is level 1; kill him and
+  check the next one is level 2. The fence between the Deadmines and Ironclad Cove has no gap at either end.
+- **Grizzlemaw**: the stump at 5216, 18592 looks like before 0.83.0 (a stump, not a tree) and can still be clicked
+  (selection circle on the stump); bring the Claw of Ursoc and check the Furbolgs get it.
+- **Atal'Dazar & Kaja'mite Works**: both are red (Neutral Hostile) from the start and stand exactly where the old
+  doodads stood (compare with a 0.82 replay or screenshot); attack one down and check the capture.
+- **Azjol-Nerub**: the Icecrown door is at the ruined archway on the west side (-19923, -28970); use it both ways.
+  The Nerubian Tunnels are blocked by rocks at the Azjol-Nerub end until Ahn'Qiraj finishes "The Sundered Tunnels";
+  then both ends open.
+- **Twilight's Hammer**: at the start the Elven Gate in the Grim Batol pass is the cult's and open (bot). Lose
+  everything but keep Cho'gall alive: the fallback offer comes once the Twilight Citadel is not the cult's.
+- **Fel Horde**: an allied unit in Shadowmoon Valley completes "Ash and Smoke"'s first objective; the Shadowmoon
+  Valley CP is attackable from minute 0. Drink at the Fountain of Blood, channel 3 minutes: Mannoroth appears, is
+  yours and can act (not stunned). The Fountain of Blood is red and shows its info ability.
+- **Ethereals**: the fallback brings no Marin Noggenfogger.
+- **Satyrnaar** stands against the hill north of the glade (-14360, 7088). After the Legion's summon, a Legion bot on
+  Argus that uses the north teleporter arrives at Satyrnaar, not in Northrend (dump: `Legion teleporters open (...,
+  north -> Satyrnaar)`).
+- **Kezan**: the Oil Supply trains a Builder; a Kezan bot without builders trains two.
+- **Sunfury** after a mid-game fallback: the Artificer's Court and the Ancient Pool can be built; the bot trains units.
+- **Portal to Argus**: once open it stands at the Eye of Sargeras' spot inside the Tomb (not at the entrance), also
+  while the Tomb is still sealed.
+- **Taxation**: no `TICK ERROR in tax mule death` in `WLAI_heartbeat.txt` after a mule dies.
+- **Hero revives (bots)**: kill a bot's hero (Quel'thalas' Sylvanas by a non-Scourge faction, a fallback faction's
+  hero, e.g. Kezan's Gallywix): it comes back at the altar, or -- if the altar does not bring it -- for free after
+  30 s + 8 s per level (at most 150 s) at an altar / town hall / building. The event log shows `hero revive: ...`,
+  the dump's altar line `free revives=N`. Sylvanas slain by the Scourge stays dead for Quel'thalas.
+- **Bribe**: Kazzak, Xavius, Turalyon, Sapphiron and the tax mules cannot be bribed (the cast stops with a message).
+
 ## 0.82.0 checks
 
 - **Bot build order & economy (I9 / C7 / I3 / Difficulty)**:

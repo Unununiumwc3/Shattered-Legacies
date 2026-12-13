@@ -6,15 +6,17 @@ using WarcraftLegacies.Source.Ai;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
   /// <summary>
-  /// 0.83.0 (N18 & N27): Satyrnaar stronghold in Ashenvale (-14200, 6600).
+  /// 0.83.0 (N18 & N27): Satyrnaar stronghold in Ashenvale (0.83.1: -14360, 7088).
   /// Stands Neutral Passive & invulnerable from map start; becomes destructible once claimed by the Burning Legion
   /// (QuestWhispersOfXavius) or -- ONLY after the Legion has used its Draenei fallback (2026-12-12 decision) -- by
   /// the Black Empire (QuestXaviusNewMaster).
   /// </summary>
   internal static class SatyrnaarEvent
   {
-    internal const float SatyrX = -14200f;
-    internal const float SatyrY = 6600f;
+    // 0.83.1 (maintainer): against the hill and the tree line north of the glade (was -14200, 6600 in the open);
+    // the 256 x 256 footprint is walkable and clear of the trees (CreateUnit would push it off), the cliff ~190 away
+    internal const float SatyrX = -14360f;
+    internal const float SatyrY = 7088f;
 
     private static readonly int AvulId = FourCC("Avul");
     private static unit _building;
@@ -30,6 +32,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       _building = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Objects0830.Satyrnaar, SatyrX, SatyrY, 270f);
       SetUnitInvulnerable(_building, true);
+      // 0.83.1 (maintainer): after the summon the Legion's north teleporter brings the bots here (not Northrend)
+      AiApi.SetSummonedTeleporterTarget(SatyrX, SatyrY - 300f);
 
       var t = CreateTimer();
       TimerStart(t, 1.5f, false, () =>

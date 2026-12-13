@@ -237,6 +237,7 @@ namespace WarcraftLegacies.Source.Ai
       AiSpells.Setup(); // 0.70.0: bots cast WL's Channel spells in big fights
       AiCastLog.Setup(); // 0.73.0: every cast of a bot unit, for the dump
       AiAutocast.Setup(); // 0.71.0: autocast on for every autocast ability of bot units
+      AiHeroRevive.Setup(); // 0.83.1: free revive for bot heroes the altars do not bring back
       AiScheduler.Start();
 
       var portals = CreateTimer();

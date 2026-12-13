@@ -8,6 +8,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
   /// 0.83.0 (N15): Kezan Enterprise hero ability "Bribe" (AZq7, Faerie Fire base).
   /// Pays 10x the target enemy non-hero/non-structure/non-summon/non-illusion unit's gold cost to buy it permanently.
   /// Dynamically added to Katherine Proudmoore (H05L) while owned by Kezan so Kul Tiras is unaffected.
+  /// 0.83.1: demi-heroes and tax mules cannot be bribed.
   /// </summary>
   internal static class KezanEnterpriseBribe
   {
@@ -122,8 +123,41 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
         return -1;
       }
 
+      if (IsProtected(target))
+      {
+        return -1;
+      }
+
       var baseCost = GetUnitGoldCost(GetUnitTypeId(target));
       return baseCost > 0 ? baseCost * CostMultiplier : -1;
+    }
+
+    // 0.83.1 (maintainer): no demi-heroes (Kazzak, Xavius, Turalyon, Sapphiron -- any unit its owner may have only one
+    // of and that costs no food) and no tax mules (the Great Alliance's convoys and the replacement mules)
+    private static readonly int[] Unbribable =
+    {
+      FourCC("n05T"), FourCC("nZq0"), FourCC("hZd0"), UNIT_UBDD_SAPPHIRON_SCOURGE_DEMI, UNIT_UBDR_SAPPHIRON_CREEP,
+      FourCC("nZg0"), FourCC("nZu0"),
+    };
+
+    private static bool IsProtected(unit target)
+    {
+      var t = GetUnitTypeId(target);
+      for (var i = 0; i < Unbribable.Length; i++)
+      {
+        if (Unbribable[i] == t)
+        {
+          return true;
+        }
+      }
+
+      var owner = GetOwningPlayer(target);
+      if (GetFoodUsed(t) == 0 && GetPlayerId(owner) < 24 && owner.GetPlayerData().GetObjectLimit(t) == 1)
+      {
+        return true; // a demi-hero of a faction
+      }
+
+      return false;
     }
 
     private static void OnChannel()
@@ -140,7 +174,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       if (price <= 0)
       {
         IssueImmediateOrder(caster, "stop");
-        Notify(owner, "|cffffcc00Bribe:|r Only non-hero, non-summoned enemy units with a gold cost can be bribed.");
+        Notify(owner, "|cffffcc00Bribe:|r Only non-hero, non-summoned enemy units with a gold cost can be bribed -- no demi-heroes or tax mules.");
         return;
       }
 

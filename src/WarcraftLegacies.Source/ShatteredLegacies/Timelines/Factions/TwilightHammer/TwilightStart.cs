@@ -73,6 +73,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         Place(p, TwilightHammerObjects.Cultist, -26750f + 64f * (i % 2), -500f - 64f * (i / 2));
       }
 
+      // 0.83.1 (maintainer): the pass's gate is the cult's from the start (the bot gate keeper only opens gates their
+      // owner had when it scanned -- a gate handed over later stayed shut)
+      Gate(p);
       // the citadel waits in the Highlands for "Return to the Highlands"
       _citadel = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), TwilightHammerObjects.TwilightCitadel, CitadelX, CitadelY,
         270f);
@@ -87,7 +90,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
       AiApi.LogPin("Twilight's Hammer starts (P20)");
     }
 
-    // "Return to the Highlands": the citadel and the pass's gate go to the cult
+    // "Return to the Highlands": the citadel goes to the cult (0.83.1: the pass's gate is theirs from the start;
+    // Gate() hands it back if someone took it)
     internal static void ReturnToHighlands(player p)
     {
       if (_citadel != null && GetUnitTypeId(_citadel) != 0 && GetUnitState(_citadel, UNIT_STATE_LIFE) > 0.405f)
@@ -129,10 +133,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
     }
 
     // the wooden gate of the pass -> the big Elven Gate (open), Twilight's; two watchtowers beside it
+    // 0.83.1: once only -- a second call gives a living Elven Gate (open or closed) back to the cult
     private static void Gate(player p)
     {
       var g = CreateGroup();
       GroupEnumUnitsInRange(g, GateX, GateY, 160f, null);
+      unit elven = null;
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
@@ -142,10 +148,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         {
           RemoveUnit(u);
         }
+        else if ((t == UNIT_H01X_ELVEN_GATE_GATE_OPEN || t == UNIT_H01W_ELVEN_GATE_GATE_CLOSED)
+                 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+        {
+          elven = u;
+        }
       }
 
       DestroyGroup(g);
-      Place(p, UNIT_H01X_ELVEN_GATE_GATE_OPEN, GateX, GateY);
+      if (elven != null)
+      {
+        if (GetOwningPlayer(elven) != p)
+        {
+          SetUnitOwner(elven, p, true);
+        }
+
+        return;
+      }
+
+      var gate = CreateUnit(p, UNIT_H01X_ELVEN_GATE_GATE_OPEN, GateX, GateY, 270f);
+      CinematicMode.AddPausedUnit(gate);
+      AiApi.TrackGate(gate);
       // on the cliffs either side of the pass (map_query: the pass is open from about 17756 to 18332 here)
       CreateDestructable(Watchtower, GateX - 440f, GateY + 20f, 270f, 1.9f, 0);
       CreateDestructable(Watchtower, GateX + 390f, GateY + 20f, 270f, 1.9f, 0);

@@ -63,6 +63,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
 
       var sunfury = new SunfuryFaction();
       SwapFaction.Run(p, sunfury); // first: if it fails, the player keeps his units
+      // 0.83.1 (maintainer's playtest: the Sunfury trained nothing after joining at 68:40): their Eco-domes quest
+      // expires on turn 10, so a fallback after that fails it at once -- Tempest Keep is rescued, but the Artificer's
+      // Court and the Ancient Pool (its reward) stayed locked and the bot's builder stopped at them. Like Gilneas'
+      // Liberation, the fallback brings the research along.
+      SetPlayerTechResearched(p, UPGRADE_R09I_QUEST_COMPLETED_ECO_DOMES, 1);
       LeaveBehind.ToNeutralHostile(p, keep);
       var area = Regions.SunfuryStartingPosition;
       var taken = StartArea.Take(p, _startUnits, sunfury);

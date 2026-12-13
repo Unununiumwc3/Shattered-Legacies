@@ -267,6 +267,7 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
           { ResearchId = HourglassData.ConditionFelHorde },
         X = Factions.Ethereals.EtherealFallback.CampX,
         Y = Factions.Ethereals.EtherealFallback.CampY,
+        HeroType = 0,                          // 0.83.1: no placeholder hero (Marin Noggenfogger appeared)
         Run = (p, def) => Factions.Ethereals.EtherealFallback.Run(p, def),
         Announcement = "|cffaa88ffThe Fel Horde has fallen.|r Rogue Ethereals establish Aeris Landing beside Oshu'gun!",
       },
@@ -292,7 +293,7 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
       // also counts a Cho'gall never trained
       new TurningPointDef("Twillight", TurningPointKind.Fallback, TwilightHammerFallback.Path)
       {
-        Trigger = "Grim Batol and the Great Hall are lost and Cho'gall is not alive",
+        Trigger = "Grim Batol and the Great Hall are lost, and Cho'gall is not alive or the Twilight Citadel is not theirs",
         Description = TwilightHammerFallback.OfferDescription,
         Decision = HourglassData.DecisionTwilight, Condition = HourglassData.ConditionTwilight,
         Hq = new[]
@@ -300,8 +301,10 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
           UNIT_H01Z_GRIM_BATOL_CREEP_TWILIGHT, TwilightHammerObjects.GreatHall, TwilightHammerObjects.Stronghold,
           TwilightHammerObjects.Fortress
         },
-        Prerequisite = TwilightHammerFallback.ChogallDead,
-Announcement = "|cffffcc00The Twilight's Hammer is broken.|r",
+        // 0.83.1 (maintainer's playtest: a cult with Cho'gall alive but nothing else -- food 0/0 -- never fell back):
+        // a living Cho'gall only holds the fallback off while the cult also holds the Twilight Citadel
+        Prerequisite = TwilightHammerFallback.FallbackAllowed,
+        Announcement = "|cffffcc00The Twilight's Hammer is broken.|r",
       },
       // 0.63 (maintainer): the Black Temple destroyed -> Akama's Ashtongue Deathsworn, sworn to whoever destroyed it, then
       // to whoever holds its CP (Timelines/Factions/Illidari/IllidariFallback.cs)

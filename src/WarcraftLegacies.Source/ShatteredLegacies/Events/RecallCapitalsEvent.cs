@@ -8,6 +8,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   /// ("Kaja'mite Works", oZs2). Spawned on a 1.5s timer inside EventsSetup (AFTER TimelineSetup / StartArea.Prepare)
   /// so neutral start-area sweeps never touch them. Registered as capturable Capitals so AiRecall automatically
   /// anchors on them whenever owned by any player.
+  /// 0.83.1 (maintainer): both start Neutral Hostile and stand EXACTLY where the map's own models stood (the doodads
+  /// 0.83.0 removed: ZSrb variation 1 on Zuldazar, D038 on Kezan) with their facing -- a building is moved to the
+  /// nearest free spot by CreateUnit, so SetUnitX/Y put it back; no pathing texture (upat ""), like the doodads.
   /// </summary>
   internal static class RecallCapitalsEvent
   {
@@ -15,6 +18,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private const float AtalDazarY = -15083.2f;
     private const float KajamiteX = -2110.2f;
     private const float KajamiteY = -7326.3f;
+    private const float AtalDazarFacing = 3.97f;   // the doodad's 0.0692 rad
+    private const float KajamiteFacing = 259.82f;  // the doodad's 4.5347 rad
 
     internal static Capital AtalDazar;
     internal static Capital KajamiteWorks;
@@ -28,9 +33,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         DestroyTimer(t);
         AiApi.Safe("recall capitals setup", () =>
         {
-          var passive = Player(PLAYER_NEUTRAL_PASSIVE);
+          var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
 
-          var atalUnit = CreateUnit(passive, Objects0830.AtalDazar, AtalDazarX, AtalDazarY, 270f);
+          var atalUnit = Place(hostile, Objects0830.AtalDazar, AtalDazarX, AtalDazarY, AtalDazarFacing);
           AtalDazar = new Capital
           {
             Unit = atalUnit,
@@ -38,7 +43,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           };
           CapitalManager.Register(AtalDazar);
 
-          var kajaUnit = CreateUnit(passive, Objects0830.KajamiteWorks, KajamiteX, KajamiteY, 270f);
+          var kajaUnit = Place(hostile, Objects0830.KajamiteWorks, KajamiteX, KajamiteY, KajamiteFacing);
           KajamiteWorks = new Capital
           {
             Unit = kajaUnit,
@@ -47,6 +52,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           CapitalManager.Register(KajamiteWorks);
         });
       });
+    }
+
+    private static unit Place(player owner, int type, float x, float y, float facing)
+    {
+      var u = CreateUnit(owner, type, x, y, facing);
+      SetUnitX(u, x);
+      SetUnitY(u, y);
+      return u;
     }
   }
 }

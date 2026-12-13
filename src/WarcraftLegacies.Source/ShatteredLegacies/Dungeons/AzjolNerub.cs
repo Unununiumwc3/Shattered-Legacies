@@ -46,8 +46,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal static unit Throne => _throne;
 
     // 0.83.0 (I20): expanded gate hall east by +1280 so the two doors stand 1280 apart (Sapphiron -15620, Icecrown -14340)
-    private const float IcecrownInnerX = -14340f;
-    private const float IcecrownInnerY = -25200f;
+    // 0.83.1 (maintainer): the second exit on the kingdom's left (west) side instead -- the ruined archway (D02F
+    // "Archway Ruined Dark") by the wall at (-19923, -28970); arrivals 256 south of it (walkable)
+    private const float IcecrownInnerX = -19923f;
+    private const float IcecrownInnerY = -28970f;
     private const float IcecrownOuterX = -5547f;
     private const float IcecrownOuterY = 23800f;
     private const int CryptFiendExtra = 194; // 6 -> 200 (Unlimited)

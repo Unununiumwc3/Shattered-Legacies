@@ -43,7 +43,7 @@ DUNGEONS = {
             ("Spider Throne (Upper)", -20060, -25740),
             ("Azjol-Nerub CP (Upper)", -19904, -26432),
             ("Sapphiron Gate Arrival", -15620, -25456),
-            ("Icecrown Gate Arrival", -14340, -25456),
+            ("Icecrown Gate Arrival", -19923, -29226),  # 0.83.1: the west archway
         ],
     },
     "Nerubian Tunnels": {
@@ -72,8 +72,8 @@ DUNGEONS = {
         "rect": (-28672, 16512, -24576, 25088),
         "landmarks": [
             ("Entrance Arrival", -27936, 23840),
-            ("Arena Inside (Brutus)", -28096, 18048),
-            ("Arena Outside East", -27392, 18048),
+            ("Arena Inside (Brutus)", -28096, 18112),  # 0.83.1: void_layout_0831.py
+            ("Arena Outside East", -26816, 18176),
         ],
     },
     "Shadowforge": {

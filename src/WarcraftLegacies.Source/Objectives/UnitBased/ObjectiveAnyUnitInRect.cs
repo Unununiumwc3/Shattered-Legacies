@@ -76,10 +76,16 @@ public sealed class ObjectiveAnyUnitInRect : Objective, IHasCompletingUnit, IObj
   /// <inheritdoc />
   public unit? CompletingUnit { get; private set; }
 
+  /// <summary>
+  /// [SL] 0.83.1: if true, a unit of a player on the same team as an eligible faction completes it too.
+  /// </summary>
+  public bool AllowAllies { get; init; }
+
   /// <inheritdoc />
   public string CompletingUnitName => CompletingUnit != null ? CompletingUnit.GetProperName() : Loc.Get("an unknown hero");
 
-  private bool IsUnitValid(unit whichUnit) => EligibleFactions.Contains(whichUnit.Owner) &&
+  private bool IsUnitValid(unit whichUnit) => (EligibleFactions.Contains(whichUnit.Owner)
+                                               || AllowAllies && IsPlayerOnSameTeamAsAnyEligibleFaction(whichUnit.Owner)) && // [SL] 0.83.1
                                               whichUnit.Alive && (_unitType == 0 || whichUnit.UnitType == _unitType) &&
                                               (whichUnit.IsUnitType(unittype.Hero) || !_heroOnly) &&
                                               !whichUnit.IsControlPoint() && whichUnit.IsSelectable();

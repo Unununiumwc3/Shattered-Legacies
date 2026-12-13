@@ -9,22 +9,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
   // The rocks are invulnerable from the start; Open(seal) kills them. 0.81.2: Ahn'Qiraj's quest "The Sundered Tunnels"
   // opens the tunnels (Dungeons/AzjolNerub.cs); the Ny'alotha seal has no event yet. The bot's route graph keeps a
   // route across rocks (gen_routes.py: a rock group) closed while they stand.
+  // 0.83.1 (maintainer): the tunnels' other end -- four rocks across the mouth into Azjol-Nerub (x -23936,
+  // y -31072..-31456, void_layout_0831.py); the tunnels were open from the Spider Kingdom. Opening the Nerubian
+  // Tunnels opens both ends.
   internal static class Seals
   {
     internal const int Nyalotha = 0;
     internal const int NerubianTunnels = 1;
+    private const int NerubianTunnelsAzjol = 2; // opens with NerubianTunnels
 
     // per seal: the rocks' bounding box (centres) + a margin
-    private static readonly float[] MinX = { -24448f, -24576f };
-    private static readonly float[] MinY = { -4096f, -18304f };
-    private static readonly float[] MaxX = { -23680f, -24576f };
-    private static readonly float[] MaxY = { -4096f, -17536f };
+    private static readonly float[] MinX = { -24448f, -24576f, -23936f };
+    private static readonly float[] MinY = { -4096f, -18304f, -31456f };
+    private static readonly float[] MaxX = { -23680f, -24576f, -23936f };
+    private static readonly float[] MaxY = { -4096f, -17536f, -31072f };
     private const float Margin = 64f;
     private static readonly int Rock = FourCC("LTrc");
 
-    private static readonly bool[] Closed = { false, false };
+    private static readonly bool[] Closed = { false, false, false };
 
-    internal static bool IsClosed(int seal) => Closed[seal];
+    internal static bool IsClosed(int seal) => Closed[seal] || (seal == NerubianTunnels && Closed[NerubianTunnelsAzjol]);
 
     internal static void Setup()
     {
@@ -41,6 +45,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     {
       Each(seal, true);
       Closed[seal] = false;
+      if (seal == NerubianTunnels)
+      {
+        Each(NerubianTunnelsAzjol, true);
+        Closed[NerubianTunnelsAzjol] = false;
+      }
     }
 
     private static int Each(int seal, bool kill)

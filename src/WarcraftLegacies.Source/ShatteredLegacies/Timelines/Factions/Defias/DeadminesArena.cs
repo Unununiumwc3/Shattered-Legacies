@@ -13,20 +13,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   /// 0.25 s), and damage from outside the zone does not reach Brutus. Below half his life he flies into a frenzy
   /// (Bloodlust, once per life).
   /// Neutral level-10 Pit Champion respawns 60s after death with cumulative +10 dmg and +100 HP.
+  /// 0.83.1: the arena is twice as big (void_layout_0831.py), only the challenger's damage counts, the champion
+  /// starts at level 1 and comes back one level higher after every death.
   /// Surviving challengers earn personal permanent stat growth (+10 dmg, +100 HP).
   /// </summary>
   internal static class DeadminesArena
   {
     // 0.83.0 (I21): void_layout_0822.py flat-ground rectangle (CliffLevel=2, dH=0.31, zero slopes/void)
+    // 0.83.1 (maintainer): bigger -- void_layout_0831.py walls x -28288..-26944, y 17792..18432 (1344 x 640), the
+    // doorway in the east wall at y 18112..18240
     internal const float ArenaX = -28096f;
-    internal const float ArenaY = 18048f;
+    internal const float ArenaY = 18112f;
     private const float ZoneMinX = -28288f;
-    private const float ZoneMaxX = -27520f;
+    private const float ZoneMaxX = -26944f;
     private const float ZoneMinY = 17792f;
-    private const float ZoneMaxY = 18304f;
-    private const float PushExitX = -27392f;  // flat ground outside the east gate gap, 128u clear of YTpc/LOth
-    private const float FallbackExitX = -27392f;
-    private const float FallbackExitY = 18048f;
+    private const float ZoneMaxY = 18432f;
+    private const float PushExitX = -26816f;  // flat ground outside the east doorway
+    private const float FallbackExitX = -26816f;
+    private const float FallbackExitY = 18176f;
     private const float PushCooldown = 1f;
     private const float RespawnSeconds = 60f;
     private const float Tick = 0.25f;
@@ -43,7 +47,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     private static unit _champion;
     private static unit _challenger;
     private static bool _frenzied;
-    private const float ScanRadius = 600f; // covers the whole flat zone (768 x 512) from its middle
+    private const float ScanRadius = 760f; // covers the whole zone (1344 x 640) from its middle
     private static int _respawns;
     private static float _clock;
     private static float _nextStompAt;
@@ -102,8 +106,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     {
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       _champion = CreateUnit(hostile, ChampionType, ArenaX, ArenaY, 0f);
-      // 0.83.0 (I8): scale spawn level up to 20 with respawns (12..20) so all 4 skills start at 3+ and reach max
-      var lvl = 12 + _respawns;
+      // 0.83.0 (I8): scale spawn level up to 20 with respawns
+      // 0.83.1 (maintainer): the first champion is level 1; every respawn one level more (up to 20)
+      var lvl = 1 + _respawns;
       if (lvl > MaxChampLevel)
       {
         lvl = MaxChampLevel;
@@ -118,10 +123,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       TriggerRegisterUnitEvent(hit, champ, EVENT_UNIT_DAMAGING);
       TriggerAddAction(hit, () =>
       {
+        // 0.83.1 (maintainer): only the challenger hurts the champion -- no ranged support from outside the walls
+        // (0.81.4 C3: no damage from outside the zone) and none from anyone else inside
         var src = GetEventDamageSource();
-        if (src != null && !InZone(GetUnitX(src), GetUnitY(src)))
+        if (src == null || src != _challenger || !InZone(GetUnitX(src), GetUnitY(src)))
         {
-          BlzSetEventDamage(0f); // C3: no damage from outside the fences
+          BlzSetEventDamage(0f);
         }
       });
       var lvlTrig = CreateTrigger();

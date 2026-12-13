@@ -595,7 +595,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static void OnUnitDeath()
     {
       var dead = GetTriggerUnit();
-      if (dead == null || !_byUnit.TryGetValue(dead, out var horse) || horse.Done)
+      if (dead == null)
+      {
+        return;
+      }
+
+      // 0.83.1: no `out var` inside a || chain -- CSharp.lua declared it in an inner scope and the next test read a
+      // global 'horse' (TICK ERROR "attempt to index a nil value (global 'horse')", 0.82.0 heartbeat at 6:24)
+      TaxHorse horse = null;
+      var known = _byUnit.TryGetValue(dead, out horse);
+      if (!known || horse == null || horse.Done)
       {
         return;
       }

@@ -23,10 +23,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     // 0.81.4 (C3, N12): the Deadmines' buildings in the south hall below the gate -- the Defias Hideout (the turn's
     // bandits muster there) and the Smugglers' Den (the Conjurers and Demolitionists muster there; a cheap shop).
     // Both are the Brotherhood's and cannot be destroyed.
-    internal const float HideoutX = -27960f;
-    internal const float HideoutY = 23036f;
-    internal const float DenX = -27192f;
-    internal const float DenY = 22772f;
+    // 0.83.1 (maintainer): away from the entrance and the walls -- the open middle hall (both footprints with a
+    // 64-unit margin on walkable, buildable ground; the musters 320 below are walkable)
+    internal const float HideoutX = -27600f;
+    internal const float HideoutY = 21460f;
+    internal const float DenX = -27600f;
+    internal const float DenY = 20980f;
     internal static TurnLevy DenLevy;
     private const float CampX = 7787f;     // Westfall's bandit camp (WL's creeps)
     private const float CampY = -17311f;

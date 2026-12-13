@@ -29,7 +29,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         AiApi.Safe("grizzlemaw setup", () =>
         {
           var passive = Player(PLAYER_NEUTRAL_PASSIVE);
-          _stump = CreateUnit(passive, Objects0830.Grizzlemaw, StumpX, StumpY, 278f);
+          _stump = CreateUnit(passive, Objects0830.Grizzlemaw, StumpX, StumpY, 278.65f);
+          // 0.83.1 (maintainer): the map's own stump (the dead huge tree B00W, restored by void_layout_0831.py) is
+          // what you see; the building stands exactly on it and is invisible (its model is the living tree)
+          SetUnitX(_stump, StumpX);
+          SetUnitY(_stump, StumpY);
+          SetUnitVertexColor(_stump, 255, 255, 255, 0);
           SetUnitInvulnerable(_stump, true);
 
           // Protect the 4 stump-side Polar Furbolgs from early neutral clears (eastern 2 stay guarding n03U CP)

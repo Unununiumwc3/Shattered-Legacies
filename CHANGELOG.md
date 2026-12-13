@@ -5,6 +5,76 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.83.1 - The maintainer's 0.83.0 playtest: placements, Deadmines arena, fallbacks, Mannoroth
+
+### Map
+
+New one-shot tools: `tools/shattered-legacies/terrain/void_layout_0831.py` (mark `Doodads/Terrain_Void_0831.json`) and
+`tools/shattered-legacies/content/content_0831.py` (idempotent).
+
+- **Deadmines**:
+  - The Defias Hideout and the Smugglers' Den moved from the entrance into the open middle hall (-27600, 21460 /
+    -27600, 20980), away from walls and hills (`DefiasFallback.cs`).
+  - The arena is bigger: walls x -28288..-26944, y 17792..18432 (1344 x 640, was 768 x 512), the doorway in the east
+    wall at y 18112..18240, the floor unbuildable; the rock, pathing blocker and props that stood on the new floor
+    are gone (`void_layout_0831.py`).
+  - Only the challenger's damage reaches the champion (no ranged support from outside, nor from anyone else inside).
+    The champion starts at level 1 and comes back one level higher after every death, up to 20
+    (`DeadminesArena.cs`).
+  - The fence between the Deadmines and Ironclad Cove is closed at both ends (YTpc blockers + a fence piece).
+- **Grizzlemaw**: the map's own stump is back (the dead huge tree `B00W` at 5216, 18592, as before 0.83.0); the
+  Grizzlemaw building stands exactly on it and is invisible (its model was the living tree).
+- **Atal'Dazar & Kaja'mite Works**: Neutral Hostile from the start (were Neutral Passive), exactly on the spots and
+  with the facing of the doodads they replace (a building is moved off a blocked spot by `CreateUnit`: now put back
+  with `SetUnitX/Y`, and no pathing texture, like the doodads).
+- **Azjol-Nerub**: the second exit (to Icecrown) is the ruined archway on the kingdom's west side (-19923, -28970)
+  instead of the gate hall's east end. The Nerubian Tunnels are sealed at their Azjol-Nerub end too: four rocks at
+  x -23936 that only Ahn'Qiraj's "The Sundered Tunnels" removes (`Seals.cs`: opening the tunnels opens both ends).
+- **Twilight's Hammer**: owns the Elven Gate of the Grim Batol pass from the start (the bot's gate keeper kept it shut
+  when it was handed over later; script-made gates are now tracked, `AiApi.TrackGate`). The fallback no longer waits
+  for a living Cho'gall when the cult has no Twilight Citadel any more (playtest: Cho'gall alive, food 0/0, no
+  fallback).
+- **Fel Horde**: "Ash and Smoke" counts an allied unit in Shadowmoon Valley; the Shadowmoon Valley CP is no longer
+  part of the rescued base -- Neutral Hostile and attackable from the start (`[SL]`). "Awaken the Destroyer" gives
+  Mannoroth for real: WL's blood-pact quest stuns the hidden Mannoroth with `BlzPauseUnitEx`, which `PauseUnit` did not
+  undo; a dead Mannoroth is replaced by a new one.
+- **Fountain of Blood**: Neutral Hostile (was Neutral Passive) with an info ability (`AZo2`) saying what it does.
+- **Ethereals**: no placeholder hero (Marin Noggenfogger) at the fallback.
+- **Satyrnaar**: moved against the hill and the tree line north of the glade (-14360, 7088).
+- **Kezan Oil Supply** (`hZk1`): trains the Kezan Builder (`oZke`) -- the Kezan fallback had none and could not get one.
+- **Sunfury**: the fallback brings "Quest Completed: Eco-domes" along (the quest expires on turn 10, so a later
+  fallback failed it at once and the Artificer's Court and Ancient Pool stayed locked).
+- **Portal to Argus**: stands at the Eye of Sargeras' spot in the Tomb. The sealed Tomb's push-out (WL's
+  `QuestTombOfSargeras`) had moved it to the entrance; it no longer moves buildings (`[SL]`).
+- **Great Alliance taxation**: the tax mule death handler no longer throws "attempt to index a nil value (global
+  'horse')" (an `out var` inside an `||` chain).
+- **Kezan Bribe**: demi-heroes (Kazzak, Xavius, Turalyon, Sapphiron -- any 0-food unit its owner may have only one
+  of) and the tax mules can no longer be bribed; the tooltip (`AZq7`) says so.
+
+### Bot
+
+- **Heroes come back** (maintainer: "bots do not revive heroes after a while"; Quel'thalas never brought Sylvanas
+  back): new `Ai/AiHeroRevive.cs`. The altar path stays first, but it fails for good for a faction without an altar
+  (most fallbacks: `altars=0` in the dump), for a revive queued behind units that wait for food (it never starts, the
+  job expires, the next one queues behind the same units) and for refused orders. Every 5 s a bot hero (bots with
+  perks) dead longer than its revive time (30 s + 8 s per level, at most 150 s) and not being revived at an altar
+  comes back for free at an altar, else a town hall, else any building, else a CP. Heroes meant to stay dead stay
+  dead: PermaDies, the bot's PermaDead list, a limit of 0 (Sylvanas after the Scourge slew her), or the same hero /
+  another form of it alive. The dump's altar line shows `free revives=N`.
+- Legion teleporters: once the Legion is summoned, the north teleporter's bot route leads to Satyrnaar instead of
+  Northrend (the fork hands Satyrnaar's spot over through `AiApi.SetSummonedTeleporterTarget`).
+- `AiBuildData.g.cs` / `SlBuildData.g.cs` regenerated: the Oil Supply's builder, and the 0.83.0 data that had not been
+  regenerated (Grim Batol trains `nZd2`, the Altar of Kings trains Turalyon `hZd0`). `AiRoutes.g.cs` regenerated (the
+  arena walls, the closed fence, the new rock group at the Nerubian Tunnels' end).
+- Not fixed: Gilneas' units waiting beside the Greymane Wall -- the 69:41 dump does not show where they stood
+  (`docs/TODO.md`).
+
+### Docs
+
+- `docs/TODO.md`: the maintainer's 0.83.0 discussion points (stasis chambers, Ethereal gold, the idle worker,
+  Dimensius, fallback food, Azjol-Nerub's lost objects, the unflyable / void push-out / Archaedas spec, Gilneas).
+- `docs/TESTING.md`: 0.83.1 checks. `docs/WARCRAFT_LEGACIES_UPSTREAM.md`: the 0.83.1 `[SL]` code and map-data changes.
+
 ## 0.83.0 - Bug fixes, terrain & pathing pass, Ethereals, Kezan Bribe, Satyrnaar, Accords, Faction Interactions & Diagnostics
 
 ### Map

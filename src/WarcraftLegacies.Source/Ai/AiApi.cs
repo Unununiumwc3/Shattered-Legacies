@@ -52,6 +52,17 @@ namespace WarcraftLegacies.Source.Ai
     // 0.81.4: the Legion's host has come through (WL's summon quest; AiRitual)
     public static bool LegionSummoned() => AiRitual.Summoned();
 
+    // 0.83.1: a gate created by script after the map-start scans (AiBotGates) -- kept open while a bot owns it
+    public static void TrackGate(unit gate) => AiBotGates.Track(gate);
+
+    // 0.83.1: where the Legion's north teleporter leads the bots once the Legion is summoned (Satyrnaar)
+    public static void SetSummonedTeleporterTarget(float x, float y)
+    {
+      AiPortals.SummonedTargetX = x;
+      AiPortals.SummonedTargetY = y;
+      AiPortals.SummonedTargetSet = true;
+    }
+
     // 0.88.0: the bot's landmass id of a point (0 = Eastern Kingdoms / Northrend, 1 = Kalimdor; Geography's grid)
     public static int Landmass(float x, float y) => Geography.Landmass(x, y);
 

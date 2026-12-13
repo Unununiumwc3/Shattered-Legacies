@@ -117,6 +117,29 @@ namespace WarcraftLegacies.Source.Ai
       return reserved;
     }
 
+    // 0.83.1: an altar is reviving (or about to start reviving) this hero type -- AiHeroRevive waits for it
+    internal static bool ReviveInProgress(player p, int type)
+    {
+      var pid = GetPlayerId(p);
+      var jobs = pid >= 0 && pid < 24 ? HeroJobs[pid] : null;
+      if (jobs == null)
+      {
+        return false;
+      }
+
+      for (var i = 0; i < jobs.Count; i++)
+      {
+        var job = jobs[i];
+        if (job.Type == type && GetUnitTypeId(job.Altar) != 0 && GetUnitState(job.Altar, UNIT_STATE_LIFE) > 0.405f
+            && SimpleBot.Clock - job.Issued <= 210f && (job.Started || SimpleBot.Clock - job.Issued <= 8f))
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
     // Per-tick hero scan cache (eliminates 2x full GroupEnumUnitsOfPlayer per altar -> max 1 scan per tick)
     // and per-(altar, heroType) 30s refusal backoff (eliminates thousands of repeated refused FreeOrders).
     private static int _scanPid = -1;
@@ -347,7 +370,7 @@ namespace WarcraftLegacies.Source.Ai
     }
 
     // a phase of the same hero counts (AiConfig.HeroFamilies: Sylvanas' three forms)
-    private static bool OwnsFamily(HashSet<int> owned, int heroType)
+    internal static bool OwnsFamily(HashSet<int> owned, int heroType)
     {
       if (owned.Contains(heroType))
       {

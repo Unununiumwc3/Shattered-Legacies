@@ -198,6 +198,17 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    // 0.83.1: a gate a script created after the map-start scans (TwilightStart's Elven Gate) -- listed and looked at
+    internal static void Track(unit g)
+    {
+      if (_gateTypes == null || !IsGate(g))
+      {
+        return;
+      }
+
+      Watch(g, 0.5f);
+    }
+
     private static void Forget(unit g)
     {
       _nextTry.Remove(g);

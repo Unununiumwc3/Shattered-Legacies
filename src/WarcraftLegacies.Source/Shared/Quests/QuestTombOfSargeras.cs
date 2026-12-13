@@ -98,6 +98,13 @@ public sealed class QuestTombOfSargeras : QuestData
       enterTrigger.RegisterEnterRegion(rect.Region);
       enterTrigger.AddAction(() =>
       {
+        // [SL] 0.83.1: buildings stay -- the Tomb <-> Argus portal (Ai/AiPortals.cs) stands at the Eye of Sargeras'
+        // spot inside the sealed tomb and was pushed out to the entrance
+        if (@event.EnteringUnit.IsUnitType(unittype.Structure))
+        {
+          return;
+        }
+
         var center = _entrance.Center;
         @event.EnteringUnit.SetPosition(center.X, center.Y);
       });
