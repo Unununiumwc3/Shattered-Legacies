@@ -26,7 +26,9 @@ public sealed class AbilitySpecificDummyCaster
     var originPoint = originType == DummyCastOriginType.Caster ? caster.GetPosition() : target.GetPosition();
     var whichPlayer = caster.Owner;
     _unit.SetOwner(whichPlayer);
-    _unit.SetPosition(originPoint.X, originPoint.Y);
+    // [SL] 0.83.2: X / Y, not SetPosition -- the dummy flies; unflyable ground (cliffs, the sea) would move it
+    _unit.X = originPoint.X;
+    _unit.Y = originPoint.Y;
     _unit.AddAbility(_abilityTypeId);
     _unit.SetAbilityLevel(_abilityTypeId, level);
 
@@ -42,7 +44,9 @@ public sealed class AbilitySpecificDummyCaster
   {
     var whichPlayer = caster.Owner;
     _unit.SetOwner(whichPlayer);
-    _unit.SetPosition(caster.X, caster.Y);
+    // [SL] 0.83.2: X / Y, not SetPosition -- the dummy flies; unflyable ground (cliffs, the sea) would move it
+    _unit.X = caster.X;
+    _unit.Y = caster.Y;
     _unit.AddAbility(_abilityTypeId);
     _unit.SetAbilityLevel(_abilityTypeId, level);
 
@@ -56,7 +60,9 @@ public sealed class AbilitySpecificDummyCaster
   {
     var whichPlayer = caster.Owner;
     _unit.SetOwner(whichPlayer);
-    _unit.SetPosition(target.X, target.Y);
+    // [SL] 0.83.2: X / Y, not SetPosition -- the dummy flies; unflyable ground (cliffs, the sea) would move it
+    _unit.X = target.X;
+    _unit.Y = target.Y;
     _unit.AddAbility(_abilityTypeId);
     _unit.SetAbilityLevel(_abilityTypeId, level);
 
@@ -69,7 +75,9 @@ public sealed class AbilitySpecificDummyCaster
   public void CastPoint(player whichPlayer, int level, Point target)
   {
     _unit.SetOwner(whichPlayer);
-    _unit.SetPosition(target.X, target.Y);
+    // [SL] 0.83.2: X / Y, not SetPosition -- the dummy flies; unflyable ground (cliffs, the sea) would move it
+    _unit.X = target.X;
+    _unit.Y = target.Y;
     _unit.AddAbility(_abilityTypeId);
     _unit.SetAbilityLevel(_abilityTypeId, level);
     _unit.IssueOrder(_abilityOrderId, target.X, target.Y);

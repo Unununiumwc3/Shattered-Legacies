@@ -236,6 +236,12 @@ playtests. Details: `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`; how to 
   walkable / 0x04 not flyable / 0x08 not buildable / 0x40 NOT water. Destructables (trees, WL's `LTrc` rocks) and
   units are NOT in it -- `gen_routes.py` adds trees (64 x 64) and rock doodads; `LTrc` marks removable edges (+-192:
   +-96 left a gap at the Thandol bridge railing). `tools/shattered-legacies/ai/map_query.py` wraps it (walk / area / near / find / around / rect).
+- **0.83.2: every unwalkable cell is unflyable** (`tools/shattered-legacies/terrain/unflyable.py`, flyers follow the
+  ground). Its cells also carry the unused bit 0x10, so a cliff (0xca -> 0xde) never looks like the void (0xce = 206):
+  test the void with `v & 0x16 == 0x06`, and compare a cell's terrain value with `unflyable.base(v)` (74 -> 94,
+  10 -> 30, 202 -> 222 on disk). `terrain_081.save()` re-applies the rule to every PathingMap.json a tool writes;
+  `unflyable.py --check` belongs to the release checks. A FLYING unit created on unflyable ground is moved off it
+  (decor, dummies: put it back with `SetUnitX/Y`; `SetUnitPosition` / WCSharp `SetPosition` respect the air pathing).
 - Preplaced units: `Units/<x>_<y>.json`, grouped by area. The names follow NO simple rounding rule (checked in
   0.38) -- append a new unit to the file that already holds its nearest neighbours; never create new files. `TypeId`/`SkinId` **little-endian** (`struct.unpack('<I', b'n0JS')`), unique
   `CreationNumber` (max + 1). Doodads/destructables: `Doodads/*.json`. Object data: `UnitData/<id>.json` (`OldId`

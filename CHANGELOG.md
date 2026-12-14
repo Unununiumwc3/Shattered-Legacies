@@ -5,6 +5,37 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.83.2 - Flyers follow the ground
+
+### Map
+
+- **Unflyable terrain** (TODO C6 / N48, new tool `tools/shattered-legacies/terrain/unflyable.py`): every unwalkable
+  pathing cell -- deep water, cliffs, hills, walls and other baked doodads -- is unflyable now (1,297,699 cells, 740,119
+  of them deep water). Flying units take the ground's ways: ramps, bridges, shores, chokepoints. Combat stays as it was:
+  they are still air units (ground melee cannot hit them, anti-air can, Ensnare / Web pull them down). Forests stay
+  open to them (trees are destructables, not pathing cells); bridges stay open (the map bakes them walkable). The
+  marked cells carry the unused bit 0x10 so they stay apart from the void (206); `terrain_081.save()` applies the rule
+  to every PathingMap.json a terrain tool writes; `render_map.py` and `copy_area.py` tell the void by
+  `v & 0x16 == 0x06`.
+- **Sky lanes** (`ShatteredLegacies/Terrain/SkyLanes.cs`): the airships keep crossing what flyers cannot -- Acherus
+  (the flying Ebon Hold), the Kezan Trading Zeppelins and goblin zeppelins. A move to a target the air pathing cannot
+  reach (over unflyable ground, or another landmass) becomes a straight scripted flight at the ship's own speed, cargo
+  inside; any new order ends it, a rooted Acherus does not fly. The Trading Zeppelins' trade waits for the flight.
+- Flying dummies and decor stay where they are put: the dummy casters set X / Y instead of `SetPosition` (`[SL]`
+  MacroTools), Alexstrasza's chained decor over Grim Batol is put back on her spot.
+- `-testkit flyers` tests the new version: a stock Gryphon Rider (a real flyer now) and a Goblin Zeppelin, with the
+  Footman / Rifleman / Ensnare / Web targets.
+
+### Bot
+
+- Nothing to change: the bots already route flyers over the ground graph (`AiRoutes`) and ferry them like ground units
+  (`AiFerries` hides passengers, it does not load them). Flyers now count on their landmass instead of "over the sea".
+
+### Docs
+
+- `docs/LESSONS.md`: the unflyable rule and the void test. `docs/TODO.md`: C6 and N48 updated. `docs/TESTING.md`:
+  0.83.2 checks. `docs/WARCRAFT_LEGACIES_UPSTREAM.md`: the dummy casters and the pathing map.
+
 ## 0.83.1 - The maintainer's 0.83.0 playtest: placements, Deadmines arena, fallbacks, Mannoroth
 
 ### Map

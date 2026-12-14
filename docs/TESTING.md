@@ -181,6 +181,23 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.83.2 checks
+
+- **Flyers follow the ground**: `-testkit flyers` beside a coast or a cliff. Order the Gryphon Rider across the water
+  and up a cliff: it flies around (shore, ramp, bridge) or stops at the edge, never over. It still flies over trees.
+  The Footman cannot hit it until the Raider's Ensnare or the Crypt Fiend's Web pulls it down; the Rifleman hits it.
+- **Airships**: the Goblin Zeppelin from the test kit, ordered across the sea, flies straight over it (smooth, facing
+  its way) and lands on the far side; a new order mid-flight stops the flight. Ebon Blade: Acherus, once risen, flies
+  over the sea the same way; rooted (landed) it does not move. Kezan: the Trading Zeppelins reach the goblin towns
+  over the sea and pay on their return (`Kezan trade` on the scoreboard grows).
+- **Bots**: a bot with flyers on an island (Zandalari, Kul Tiras, Night Elves on Teldrassil) gets them across by its
+  ferry; no flyer hangs over the sea at a shore for minutes.
+- **Spells with dummies** near cliffs and coasts (any dummy-cast spell -- e.g. Dalaran's, the Scourge's ice block):
+  the effect lands where it was aimed.
+- **Decor**: Alexstrasza chained over Grim Batol stays at her spot; flying creeps (dragons on the mountains) may have
+  moved a little at the start -- report any that look wrong.
+- Offline: `python3 tools/shattered-legacies/terrain/unflyable.py --check` -- 0 unwalkable cells still flyable.
+
 ## 0.83.1 checks
 
 - **Deadmines**: start as Stormwind and lose Stormwind Keep (or `-testkit` the Defias). The Hideout and the Smugglers'

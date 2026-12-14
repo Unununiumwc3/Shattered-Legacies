@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.83.1.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.83.2.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -198,10 +198,12 @@ Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
   props; the audit says all landmarks are connected. [you] look at the kingdom in game: is anything missing that
   should be there?
 
-### N48 -- Unflyable terrain, the void push-out, Archaedas (spec for Antigravity; on hold)
-- **Unflyable terrain** (`tools/shattered-legacies/terrain/unflyable.py`, generated offline): flyers do not cross
-  water or void; the pathing map's unflyable flag (0x04) on deep water and void cells, exceptions where flyers must
-  pass (bridges, forest edges), checked by a route-style reachability report.
+### N48 -- Unflyable terrain (BUILT 0.83.2), the void push-out, Archaedas (spec for Antigravity; on hold)
+- **Unflyable terrain**: built in 0.83.2 (`unflyable.py`: every unwalkable cell unflyable; bridges and forests stay
+  open by themselves; airships fly sky lanes, `Terrain/SkyLanes.cs`). [you] playtest with `-testkit flyers` and a
+  real game: which places need an exception rectangle (`EXCEPTIONS` in the tool)? Decide: island flyers (Teldrassil,
+  Zandalar, Northrend's frost wyrms) can no longer leave by air, and WC3's transports cannot load flyers -- only the
+  bots' ferries carry them. Keep it, give those factions a zeppelin, or open sea lanes as exceptions?
 - **Void push-out**: one push-out for every void area, its region generated offline from the terrain tile type (the
   boundary tiles), instead of rectangles; units that end up in the void are moved to the nearest walkable cell.
   The one exception: Archaedas while Earthmelded (he moves under stone).
@@ -232,7 +234,7 @@ Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
   list (Guardian's Banishment, Scrying of Karazhan, Path of the Magus, Echo of the Last Guardian) stays a pool *if* a
   third spell is wanted -- *open*.
 
-### C6 -- Flying units: "walking flyers" (postponed -- `hgry` test failed, reverted in 0.83.0)
+### C6 -- Flying units: "walking flyers" (0.83.2: solved by unflyable terrain instead -- N48)
 - *Decided* (maintainer, 0.81.4 discussion): flyers must **NOT** fly over hills and water -- they follow the ground's
   paths (chokepoints, Deepholm's lanes, the defence lines on the hills) -- but **combat stays exactly as today**: they
   are air units with their flying height; ground melee cannot hit them, anti-air can; a net or a web (Ensnare, Web)

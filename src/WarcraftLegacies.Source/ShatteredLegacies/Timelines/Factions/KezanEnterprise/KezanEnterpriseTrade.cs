@@ -98,7 +98,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
           continue;
         }
 
-        var stopped = GetUnitCurrentOrder(u) == 0;
+        // 0.83.2: over the sea the zeppelin flies a sky lane (Terrain/SkyLanes.cs): no order, but not arrived
+        var stopped = GetUnitCurrentOrder(u) == 0 && !Terrain.SkyLanes.IsFlying(u);
         var tooLong = Clock - LegStart[i] > KezanEnterpriseConfig.TradeLegMax;
         if (!stopped && !tooLong)
         {
@@ -176,7 +177,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
           continue;
         }
 
-        var stopped = GetUnitCurrentOrder(u) == 0;
+        // 0.83.2: over the sea the zeppelin flies a sky lane (Terrain/SkyLanes.cs): no order, but not arrived
+        var stopped = GetUnitCurrentOrder(u) == 0 && !Terrain.SkyLanes.IsFlying(u);
         var tooLong = Clock - TankerStart[i] > KezanEnterpriseConfig.TradeLegMax;
         var target = Target[i];
         if (target != null)

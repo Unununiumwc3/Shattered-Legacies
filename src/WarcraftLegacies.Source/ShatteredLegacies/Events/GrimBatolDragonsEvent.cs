@@ -54,6 +54,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       // Chained Alexstrasza decor above Grim Batol
       var alex = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Objects0840.AlexstraszaDecor, AlexX, AlexY, 270f);
+      // 0.83.2: she flies, and her spot over the mountain is unflyable now (unflyable.py) -- CreateUnit moved her off
+      SetUnitX(alex, AlexX);
+      SetUnitY(alex, AlexY);
       SetUnitInvulnerable(alex, true);
 
       // 2026-12-12 decision: Grim Batol is capturable by others ONLY after Twilight's Hammer has held it once

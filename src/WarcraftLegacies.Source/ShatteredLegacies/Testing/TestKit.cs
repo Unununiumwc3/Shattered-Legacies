@@ -129,15 +129,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       }
 
       DisplayTimedTextToPlayer(p, 0, 0, 10, "-testkit " + what + ": spawned (kits = WL 5.0.4 hero kits, items = "
-        + "artifacts, foes = 8 hostile footmen, flyers = walking-flyer test [hgry + Footman/Rifleman/Ensnare/Web], "
+        + "artifacts, foes = 8 hostile footmen, flyers = unflyable-terrain test [hgry + zeppelin + Footman/Rifleman/Ensnare/Web], "
         + "dalaran = shield, Way Gates, caster teleport, council = Wise Council heroes: learn it to level 2 by hand)");
     }
 
     // 0.82.0 (TODO C6): one-unit walking-flyer test -- Gryphon Rider (hgry: umvt=foot, utar=air) vs ground melee
     // (Footman), anti-air (Rifleman), Ensnare (Raider), and Web (Crypt Fiend).
+    // 0.83.2: the unflyable-terrain version -- a stock Gryphon Rider (a real flyer) that may not cross water or cliffs,
+    // and a Goblin Zeppelin that flies its sky lane over them (Terrain/SkyLanes.cs).
     private static void Flyers(player p, float x, float y)
     {
       var gryphon = CreateUnit(p, FourCC("hgry"), x, y, 0f);
+      CreateUnit(p, FourCC("nzep"), x - 200f, y, 0f);
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       SetPlayerTechResearched(hostile, FourCC("Rens"), 1);
       SetPlayerTechResearched(hostile, FourCC("Ruwb"), 1);
@@ -146,9 +149,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       CreateUnit(hostile, FourCC("orai"), x + 450f, y - 40f, 180f);  // Raider (Ensnare)
       CreateUnit(hostile, FourCC("ucry"), x + 450f, y - 120f, 180f); // Crypt Fiend (Web)
       DisplayTimedTextToPlayer(p, 0, 0, 18,
-        "|cffffcc00C6 Walking Flyer Test:|r hgry spawned (UNIT_TYPE_FLYING="
+        "|cffffcc00C6 Flyer Test (0.83.2):|r hgry + Goblin Zeppelin spawned (UNIT_TYPE_FLYING="
         + (IsUnitType(gryphon, UNIT_TYPE_FLYING) ? "1" : "0") + ", MoveType=" + I2S((int)gryphon.MoveType)
-        + "). Verify: follows ground paths/chokes, Footman cannot hit until netted, Rifleman hits, Ensnare/Web pull down.");
+        + "). Verify: the gryphon will not fly over water or cliffs (it takes ramps and bridges), Footman cannot hit "
+        + "until netted, Rifleman hits, Ensnare/Web pull down; the zeppelin crosses the sea in a straight line.");
     }
 
     private static void Dalaran(player p, float x, float y)

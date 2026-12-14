@@ -60,7 +60,7 @@ def terrain():
         y = h - 1 - r  # map y grows upwards, image y downwards
         for c in range(w):
             f = cells[row + c]
-            if f & 0x04 and f & 0x02:
+            if f & 0x16 == 0x06:  # 0.83.2: the void (unflyable.py marks the other unflyable cells with 0x10)
                 col = EDGE_OF_MAP
             elif not f & 0x40:  # water
                 col = DEEP if f & 0x02 else SHALLOW

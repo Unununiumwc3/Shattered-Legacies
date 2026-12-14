@@ -59,7 +59,11 @@ public sealed class GlobalDummyCaster
     }
 
     temp = true;
-    return unit.Create(owner, DummyCasterManager.UnitTypeId, cx, cy, 0);
+    // [SL] 0.83.2: a flying dummy created over unflyable ground (cliffs, the sea) is moved off -- put it back
+    var extra = unit.Create(owner, DummyCasterManager.UnitTypeId, cx, cy, 0);
+    extra.X = cx;
+    extra.Y = cy;
+    return extra;
   }
 
   private void ReleaseDummy(unit dummy, int abilId, bool temp)
