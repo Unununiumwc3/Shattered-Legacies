@@ -5,6 +5,38 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.84.0 - The timeline direction: new pairings, the troll start, the first temptations (docs only)
+
+### Map
+
+Docs only -- no code or map data changes (the version is bumped in `Ai/AiSetup.cs` and `appsettings.json` as for every
+drop). The maintainer's roster discussion of 2026-12-15, written into the existing docs:
+- **`docs/DESIGN.md`, "Timelines"**: new vocabulary (temptation, reaction, alignment, exile, pre-fall seat, levy seat,
+  soft fallback) and ground rules (no liberations but the Forsaken; one alternative per faction; no Shadowlands lore;
+  Illidari / Fel Horde / Sunfury are one side and are not tempted; master-neutral fallback quests; two alignments by
+  team; the soft victory stays at 11); the P9 trolls in the slot table and the main map's real player slots (19 in
+  `Info.json` -- P9 is not one yet); decisions D18 - D24 (D13 replaced by D22); every slot's 0.84.0 direction in section
+  8; new sections 15 (the master table of pairings), 16 (alignment by team, roster swaps, exile, announcement drafts),
+  17 (the Legion's temptation slot and the Horde chain) and 18 (concept gaps); the replaced designs and the rejected
+  ideas in section 14. Corrected: section 8 still named the Dragonmaw as the Fel Horde's fallback (Ethereals since
+  0.83.0).
+- **The direction in short**: Kul Tiras -> Gilneas (Lordaeron and the Scarlet Crusade lose it; the Crusade is
+  guaranteed through Scarlet Harbour and becomes a vassal with Balnazzar as its evil-master hero); Orcish Horde ->
+  Bilgewater Cartel (Kezan renamed; Ratchet, the Kezan trade, goblins for the troll units); the trolls a new start (P9,
+  Zandalar as a soft fallback, Hakkar on Zul's path); Black Empire -> Naga, the Harpies removed (the Broodmother a quest
+  reward); Sentinels -> Satyrs of Satyrnaar (a new small faction, "Corrupt the Forest"); Skywall without Firelands
+  content, its southern bases as levy seats; the Fireland Invasion to the Old Gods with an uncontrollable Ragnaros
+  (turn 8 - 15); the Ethereals' Consortium contract and Dimensius as a level-12 boss; Magtheridon chained at the Black
+  Citadel, the Fel Horde gets another hero; the Ebon Blade before the Scourge's fall; the Legion's temptations (orcs,
+  Forsaken, Scarlet; one at a time; only while it holds Kil'jaeden).
+- **`docs/FEATURES.md`, "Timelines" 0**: a table of the built rows that change and what has to change in the code; the
+  built table stays the truth until then.
+- **`docs/TODO.md`**: a new section "Timeline direction 0.84.0" with the work items N57 - N75 -- each names the existing
+  code, data and docs that must change, the bot's part and the checks -- and a suggested order. N53 (Kil'jaeden) and
+  N54 (Forsaken liberation) now point to N67 / N69; N19 (Illidan's cage) moves to the Black Citadel; N44's Dimensius
+  goes to N65; N48: the maintainer's 0.83.3 check of `-testkit flyers` passed (no hills, no water, trees are fine --
+  the proof of concept for the flyer rework); N55 got more name proposals.
+
 ## 0.83.3 - The map builds again; bot heroes learn their skills, summoners summon
 
 ### Map

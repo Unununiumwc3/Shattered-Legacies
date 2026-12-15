@@ -17,6 +17,16 @@ fallback. The fallback concepts they replaced are listed in section 14 (one line
 open and kept here in full: the **Garithos path** of Lordaeron (D1, section 8 P10) and the **Great Alliance**
 (section 7). New ideas were in the old TODO ("Discussed 0.87.1", now `docs/history/TODO-archive.md`).
 
+**0.84.0 (maintainer, 2026-12-15): a new direction for the pairings and the first temptations.** Decided in a
+discussion of the whole roster: five fallbacks move (Kul Tiras -> Gilneas, Orcish Horde -> Bilgewater Cartel, Black
+Empire -> Naga, Sentinels -> Satyrs; Lordaeron keeps only the Scarlet Crusade), the Harpies go, the trolls become a
+start faction (P9), the Fireland Invasion moves to the Old Gods with Ragnaros, and the Legion gets a temptation slot.
+NOTHING of it is built yet: `docs/FEATURES.md`, "Timelines" 0 stays the built state until the work items in
+`docs/TODO.md` ("Timeline direction 0.84.0", N57 - N75) are done. Where it lands in this file: vocabulary (1), ground
+rules (2), slots (3), decision register (4, D18 - D24), shared mechanics (5), the slots (8), the new sections 15
+(the master table), 16 (conquest framing: alignment, roster swaps, exile, announcements), 17 (temptation) and 18
+(concept gaps); replaced designs in section 14.
+
 ---
 
 ### 1. Vocabulary
@@ -36,6 +46,13 @@ open and kept here in full: the **Garithos path** of Lordaeron (D1, section 8 P1
 | End goal          | a faction's final quest; some change alliances                                    |
 | Defection         | the human switches to a new faction; the old faction moves to a free slot as a bot                      |
 | Arthas game / Garithos game | the two outcomes of Lordaeron's pick (D1)                                                     |
+| Soft fallback     | the faction keeps itself and moves on (Dalaran -> Theramore, the trolls -> Zandalar)                    |
+| Temptation (0.84) | a cosmic power offers a STANDING faction its one alternative; Accept / Refuse at the Hourglass with a timer (section 17) |
+| Reaction (0.84)   | an alternative that opens only because another faction took its temptation (the Horde chain, section 17) |
+| Alignment (0.84)  | good or evil, decided by the TEAM a faction serves (section 16)                                         |
+| Exile (0.84)      | a faction turns dark: its good leader is stored away and a dark leader rules; the good one returns when a good team conquers it (section 16) |
+| Pre-fall seat (0.84) | a fallback's building / CP that stands on the map before the fallback exists; its holder gets a small benefit and becomes the fallback's master when it spawns |
+| Levy seat         | a conquerable building whose holder receives units on a timer (`TurnLevy`)                              |
 
 Alliance terms: **Great Alliance** = the starting alliance in Arthas games. **North / South Alliance** = what is left
 after it breaks (and the start teams in Garithos games). **Empire of Mankind** = Garithos' empire.
@@ -45,6 +62,7 @@ after it breaks (and the start teams in Garithos games). **Empire of Mankind** =
 ### 2. Ground rules
 
 - **Scope cap per slot**: fallback, plus at most 1 sub path, 1 betrayal, 1 pick. A sub path may also be the betrayal.
+  0.84.0: tightened -- besides the fallback, at most ONE alternative per faction (a temptation or a reaction).
 - **Lore test**: every concept names a lore anchor and one divergence.
 - **One fallback per faction; team changes at most once.** Approved exceptions: rogue Quel'thalas (North -> rogue -> Kalimdor / South), Forsaken (puppet -> free), South factions joining the Empire of Mankind, evil fallbacks that join the victor after an earlier betrayal.
 - **Living target**: an option to join team X only appears while team X has a member.
@@ -58,6 +76,28 @@ after it breaks (and the start teams in Garithos games). **Empire of Mankind** =
 - **Fallback vs betrayal of the same faction must clearly differ** (team, start size, heroes, what is left behind).
 - **Conquered, not defeated** (0.76 - 0.87): most fallbacks serve the team of whoever holds their seat (`Core/Conquest`,
   `docs/FEATURES.md`, "Timelines" 0); a fallback never has a fallback of its own.
+  0.84.0: combinations that make little sense in lore WILL happen (the Scourge holding the Scarlet Crusade, Lordaeron
+  holding the satyrs) -- accepted. They are softened by framing (section 16: loyalty objects, roster swaps, exile,
+  announcements); what is still odd after that is ignored on purpose.
+
+**0.84.0 ground rules (maintainer, 2026-12-15)** -- they come on top of the list above:
+- **No liberations** (factions freeing themselves prolong the game). The one exception: the **Forsaken**. The Ebon
+  Blade, the Draenei and the Dark Iron are NOT liberation factions.
+- **Few choices**: per faction "stay on your path, or take ONE alternative" -- no three-way forks, no menus. Many
+  factions have no alternative at all.
+- **No Shadowlands lore** (no Maw, Jailer, afterlife realms, covenants). "Death" as a power = undeath and necromancy
+  (the Lich King, the Scourge, the Cult of the Damned).
+- **The Illidari, the Fel Horde and Sunfury are one side** (Outland): no pairing or turning point sets them against each
+  other. No Fel Horde team flip, no temptation of the Outland team (it would put too much pressure on the Alliance).
+- **Fallback quests are master-neutral**: a fallback can serve anyone, so its quests are about its own land, power and
+  people -- never about who its master is.
+- **Two alignments only** -- good and evil, decided by the team (section 16).
+- **Pre-fall seat = future master** (where a fallback has one): Satyrnaar, Skywall's southern bases, Kezan.
+- **No built faction is benched forever**: content that loses its slot gets another use (a pairing, a hero-only
+  faction, a quest reward, a levy seat, a neutral quest).
+- **Start positions of existing factions do not move** (too complex, above all for bots). New content may add terrain
+  (void dungeons joined by in-game portals) and rename / re-model heroes; stock WC3 objects need no import.
+- **The soft team victory stays at 11 members**; temptations have no turn limit.
 
 #### Bot rules
 
@@ -83,7 +123,7 @@ From `PlayerSetup.cs` and each faction's `playercolor`. P = WC3 player number (P
 | P5  | Ironforge                            | Yellow     | | P19 | Sentinels                   | Mint     |
 | P6  | Tauren Tribes                        | Orange     | | P23 | Kul Tiras                   | Emerald  |
 | P7  | Fel Horde                            | Green      | | P24 | Burning Legion              | Peanut   |
-| P8  | Dalaran                              | Pink       | |     |                             |          |
+| P8  | Dalaran                              | Pink       | | P9  | **Trolls (0.84.0, planned: N59)** | *open* |
 | P10 | Lordaeron (Arthas / Garithos pick: *open*) | Light Blue | | P20 | Twilight's Hammer (0.89) | Red      |
 
 0.87.1: from `Setup/PlayerSetup.cs`. The picks are gone: Sunfury (0.53, Quel'thalas' fallback), Gilneas (0.76, now
@@ -106,6 +146,13 @@ New colours: **Forsaken = Lavender** (the P3 human after defecting); the Quel'th
 
 - Checked (0.52): WL's `CleanupUnoccupiedPlayerSlots` only defeats empty slots that HAVE a faction, so the preplaced
   units of P15 / P18 stay in the game. *Open*: remove them at start (then the slots are free too)?
+- **Checked against the MAIN map (0.84.0)**: `mapdata/WarcraftLegacies/Info.json` defines **19 player slots** -- the 17
+  start factions plus P11 and P14 (computer "NPC" slots, the defections). **P9, P15, P18, P21 and P22 are not player
+  slots of the main map** (the table above was checked against the 24p map). Preplaced units in the main map: P9 0,
+  P15 0, P18 0, **P21 187** (`NeutralHostileSetup`), P22 0. In code only WL's "Great War" game mode
+  (`GameModes/GameModeExtensions.SetupGreatWarTeams`) puts P9 on a team. So the trolls' slot (P9, *decided*) needs a
+  new player slot in the map's player settings, a place in the Horde force (today P1 + P6) and a start location
+  (TODO N59).
 - The lobby names in `Info.json` are stale (old WL 24p layout: index 9 "Forsaken", 19 "Twilight Hammer", 21 "Nazjatar" ...) -> rename to the Shattered Legacies layout.
 - WL still has Twilight's Hammer creep assets (Grim Batol, Enforcer, Champion, dragonspawn, Altar of Visions) -> reused by the Dragonmaw (0.80) and, *open*, by a Twilight sub path of the Black Empire (`docs/history/TODO-archive.md`).
 
@@ -132,13 +179,26 @@ New colours: **Forsaken = Lavender** (the P3 human after defecting); the Quel'th
 | D15 | The Triumvirate                  | Draenei pick, Velen meets Archimonde; open 3 min              | Hourglass                          | one roll                               |
 | D16 | Rogue Quel'thalas: Kalimdor / South | Garithos games; Kalimdor any time, South once Lordaeron is gone | Hourglass                     | random among available                 |
 | D17 | The Blade turns                  | Xal'atath on the victor's team, World Tree not yet consumed   | channel at the World Tree          | one roll                               |
+| D18 | Orcs: the Burning Blade (0.84)   | the Legion offers it (D24)                                    | Accept / Refuse, timer, default Refuse | one roll                           |
+| D19 | Tauren: join the Night Elves (0.84) | reaction: the orcs accepted D18                            | Accept / Refuse, timer, default Refuse | one roll                           |
+| D20 | Trolls: Zul's path (0.84)        | reaction: the orcs accepted D18 (the Horde's alliance breaks); offered by the Black Empire | Accept / Refuse, timer, default Refuse (= stay, Vol'jin Warchief) | one roll |
+| D21 | Forsaken: Varimathras' coup (0.84) | the Legion offers it (D24), only after "Free Will"          | Accept / Refuse, timer, default Refuse | one roll                           |
+| D22 | Scarlet: the Grand Crusader's mask (0.84; replaces D13) | the Legion offers it (D24), only while the Crusade is free | Accept / Refuse, timer, default Refuse | one roll |
+| D23 | The Fireland Invasion (0.84)     | the Old Gods' owner, from turn 8; automatic at turn 15        | research (early) / automatic       | research at once from turn 8 (*default*) |
+| D24 | The Legion's offer (0.84)        | the Legion controls Kil'jaeden, its temptation slot is free, the target's condition holds | Hourglass research per target | offers as soon as a condition holds (*default*) |
 
 Pop-up choices (D3, D6, D11) have a 60 s window; Hourglass options stay until used or until their condition disappears.
+Accept / Refuse pairs (D18 - D22, 0.84.0) are incompatible sets (`ResearchManager.RegisterIncompatibleSet`) with a
+timer; no choice when the timer ends = Refuse. Bots roll once when the pair appears (bot rules 1 - 3); a higher accept
+chance for a losing target is allowed (still random). Details: section 17.
 
 **Superseded by 0.87** (section 14): D6 (Theramore stays WL's; Jaina's new idea is in `docs/history/TODO-archive.md`), D7 (Gilneas is
 Lordaeron's fallback), D8 (Maiev on hold), D9 (Stormwind / Ironforge fall to the Defias / Dark Iron), D15 (the
 Draenei are the Legion's fallback; "The Triumvirate" is a Draenei quest), D17 (no Xal'atath -- the Black Empire falls
 to the Harpies). Still open: D1 - D5, D10 - D14, D16.
+**0.84.0**: D13 is replaced by D22 (the Grand Crusader becomes a temptation of the free Crusade, not a forced one after
+the civil war). D5 (civil war) and D12 (Found the Horde) stay open; the Kil'jaeden bargain with Illidan and the
+Scourge's schism are DEFERRED to the temptation phase (section 17).
 
 ---
 
@@ -155,6 +215,11 @@ to the Harpies). Still open: D1 - D5, D10 - D14, D16.
 | Channel                   | World Tree (Archimonde, Garithos), Argus portal            | WL's existing channel mechanic (Archimonde at the tree)                        |
 | Inheritance               | every fallback, sub path, betrayal              | see section 6                                                                             |
 | Barks                     | Garithos, Quel'thalas                           | one table: event / speaker / line / sound                                                 |
+| Temptation slot (0.84)    | the Legion (Orcs, Forsaken, Scarlet); the Old Gods (trolls, as a reaction only) | one target at a time; Accept / Refuse with a timer (section 17) |
+| Roster swap by alignment (0.84) | Gilneas, Bilgewater, Furbolgs, Satyrs, Scarlet, Draenei, Theramore (built) | name only / name + model / real hero change (section 16) |
+| Exile (0.84)              | Forsaken, trolls (Gilneas as a name-only variant) | the good leader stored (XP, items), the dark leader rules; reversed by a good conqueror (section 16) |
+| Levy seat (0.84)          | Skywall's Vortex Pinnacle and Lost City (before the fall); the Sulfuron Spire trains for the invader | `TurnLevy`; the holder gets units on a timer |
+| Neutral quest (0.84)      | the Consortium's Contract (Ethereals), the Broodmother (Stonetalon), Ragnaros (slay -> Sulfuras) | any faction; the first / current holder gets the reward |
 
 ---
 
@@ -229,21 +294,39 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
   - 0.54 (maintainer): Sylvanas is lost to Quel'thalas either way. Bots always defect (one player becomes two). No time window: the decision stays open. The Forsaken start in Northrend near Drak'Tharon (2968, 17655; safe, not lore) with Sylvanas as a banshee hero, an altar and builders, and grow quest by quest into a full faction; breaking free (D4) turns her into the Dark Ranger and frees more of the tech tree; the last quest takes Lordaeron City as Undercity.
 - **Fallback: Sunfury** (HQ: Silvermoon Palace lost -- 0.53, maintainer): Kael leads the survivors to Netherstorm. Team: Outland while the Black Citadel stands under the Illidari, then the Horde, otherwise own team (lore: the blood elves joined the Horde after Illidan).
 - **Garithos games -- rogue nation** after Treason: **D16** join the night elves (Kalimdor, any time -- the Highborne come home after ten thousand years) or the South (once Lordaeron is gone; bark "Selama ashal'anore!").
+- **0.84.0**: Sunfury stays Quel'thalas' fallback (the only slot it fits: canon, Kael's elves served Illidan in Outland
+  while Lor'themar still held Silvermoon; it cannot be a start faction -- the pure Sunwell exists at the start).
+  **Kil'jaeden** ("The Deceiver") can only be summoned while Sunfury is on its own starting team (Outland / alone), never
+  as a conquered vassal; summoning him ends the Legion's temptations (section 17). No roster swap (they serve whoever
+  feeds their addiction).
 
 **Forsaken** (P3 human, Lavender):
 - **D4 break free**: from the civil war on (lore: Sylvanas broke free when the Lich King's grip failed, in the Plaguelands civil war). Latest: automatic when Lich King Arthas dies. May also stay with the Scourge.
 - Free Forsaken: Horde if it exists, otherwise own team -- meant to be hard. Quest "The Throne of Lordaeron" (take Lordaeron City -> Undercity).
+- **0.84.0 (maintainer)**: the Forsaken stay the one liberation exception. Their seat while they do not hold the
+  Undercity is **Howling Fjord** (Vengeance Landing; the code uses Icecrown Citadel today -- TODO N69). **Varimathras**
+  joins their roster (lore: he swore himself to Sylvanas in The Frozen Throne and betrayed her at the Battle for the
+  Undercity). Only once free ("Free Will") can they be tempted: **D21 Varimathras' coup** -- Accept: he overthrows
+  Sylvanas, the Forsaken join the Legion's team, Sylvanas goes into **exile** and returns when a good team conquers
+  them; Refuse: Varimathras defects to the Legion (it gains him as a hero). Section 17.
 
 #### P8 Dalaran
 
 - **Fallback: Theramore** (WL's, as is). *Open* (`docs/history/TODO-archive.md`): Jaina's Sanctum conquerable; Jaina stays allied to her
   conqueror. D6 and D7 are superseded (section 14).
 
-#### P10 Lordaeron -- fallback Gilneas (built)
+#### P10 Lordaeron -- fallback Gilneas (built; to be replaced, 0.84.0)
 
 - **Fallback: Gilneas** (0.85): the survivors flee behind the Greymane Wall; North Alliance, conquered through Gilneas
   City (mercy text). Lordaeron's other fallback stays WL's Scarlet Crusade. Garithos games: the P10 section above
   (*open*; it says "no fallback" -- the gamble).
+- **0.84.0 (maintainer)**: Lordaeron -> Gilneas and Scarlet -> Gilneas go -- the cause contradicted the lore (Greymane
+  built the wall to keep Lordaeron's refugees OUT). Gilneas becomes **Kul Tiras'** fallback (P23 below). Lordaeron keeps
+  **only the Scarlet Crusade**, now **guaranteed**: if Tyr's Hand is lost before WL's research, the Crusade rises at
+  **Scarlet Harbour** (the Crimson Cathedral, TODO N7) -- trigger proposal: the old Gilneas trigger (Tyr's Hand,
+  Capital Palace, Stratholme Castle lost). Since a fallback has no fallback, the Crusade becomes a **conquered vassal**
+  (seat: Tyr's Hand or the Crimson Cathedral, *open*). Its evil-master roster: Saidan Dathrohan unmasked as
+  **Balnazzar** (a real hero change); while it is free, the Legion may tempt it (D22). TODO N62.
 
 #### P2 Stormwind / P5 Ironforge / P23 Kul Tiras
 
@@ -251,15 +334,53 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
 - **P5 Dark Iron of Shadowforge** (0.86 / 0.87): Shadowforge, sworn to whoever holds the Throne Room (undefeatable).
 - **P23 Kezan Enterprise** (fallback, own team). End goal: **acquire 20,000 gold** (confirmed, 0.59).
 - In Garithos games all three join the Empire of Mankind when it forms (*open*, with the Garithos path).
+- **0.84.0 (maintainer)**:
+  - **P23 Kul Tiras -> Gilneas** (replaces Kezan). Lore anchor: both kingdoms left the Alliance and closed themselves
+    off. Divergence: Genn kept Lordaeron's refugees out, but when Boralus burns he opens his harbour to a navy. Team:
+    Kul Tiras' (South). Roster swap: Genn Greymane (good master) / Lord Godfrey (evil master; he betrayed Genn in
+    Cataclysm) -- **name only** (the "King of Gilneas" hero has a human king model). TODO N57.
+  - **Kezan Enterprise** becomes the **Orcish Horde's** fallback under the name **Bilgewater Cartel** (P1 below).
+  - **P2 Defias** and **P5 Dark Iron** stay; **no roster swap** for either (bandits serve whoever pays; the Dark Iron are
+    bound by the Mercenary Charter -- Ragnaros enslaved them for about two centuries, they are used to kneeling; no
+    Moira model exists). The Dark Iron get an extra reward when they slay Ragnaros (P17 below).
 
 #### P12 Druids
 
 - **Fallback: Furbolgs** (0.86): Timbermaw Hold (void den), sworn to whoever holds Nordrassil (undefeatable).
+- **0.84.0**: stays. Good master: the **Timbermaw**; evil master: the **Deadwood** (Felwood's fel-corrupted furbolgs) --
+  the chieftain renamed (name only) and the units tinted. Names *open* (proposal: Chieftain Bloodmaw for the Deadwood,
+  to be verified).
 
 #### P19 Sentinels
 
 - **Fallback: the naga of Azshara** (0.84): Nazjatar (void dungeon), sworn to whoever holds the Eternal Palace.
 - Maiev (fallback / D8 The River) is on hold (0.87.0); the announcements are kept in section 14.
+- **0.84.0 (maintainer): the Sentinels' fallback becomes the Satyrs of Satyrnaar** (a new small faction); the naga go
+  to the Black Empire (P13). Lore anchor: Xavius and the Highborne who became satyrs; Satyrnaar stands in Ashenvale,
+  the Sentinels' own land -- the Sentinels were the wall that kept the satyrs in, and when they fall the satyrs fill
+  the room. TODO N61.
+  - **Satyrnaar** (the built event, `Events/SatyrnaarEvent.cs`): keeps working for the Legion / the Black Empire, but
+    belongs to **whoever holds the CP in front of it**; the main building **cannot be destroyed**. When the satyrs
+    spawn they get Satyrnaar and serve that CP's holder (their conquest seat) -- an early claim picks their future
+    master.
+  - **Buildings** (stock WC3, no import): Corrupted Tree of Life -> Tree of Ages -> Tree of Eternity (`nctl`, `ncta`,
+    `ncte`), Corrupted Moon Well (`ncmw`, food), Corrupted Ancient of War (`ncaw`, production), Corrupted Ancient
+    Protector (`ncap`, tower); altar: Satyrnaar itself (no stock corrupted altar exists); worker: Corrupted Ent (`nenc`)
+    or a tinted wisp. No lumber cost.
+  - **Units / heroes**: the five satyrs of the event (Trickster, Shadowdancer, Soulstealer, Hellcaller, Shadowmancer),
+    Xavius (`HZn0`, from the 24p map's "Lord of the Satyrs (Legion Vassal)"), two more heroes (*open*; candidates: the
+    satyr lords of Dire Maul, to be verified).
+  - **Core loop "Corrupt the Forest"**: ONE carrier, **Xavius** ("Corrupting Presence", a pseudo-autocast with a long
+    cooldown: while on, the trees around him turn into corrupted trees every N seconds; bots: always on). Every **100
+    corrupted trees give 10 lumber** (lumber = tech points; nothing else in the map harvests lumber). No purification.
+    The ground turns demonic too -- NOT with WC3 blight (one texture per tileset: it would recolour the Scourge's
+    blight, and blight is a game mechanic -- the Scourge builds on it, undead regenerate on it), but with a tile change
+    (`SetTerrainType`) to a tile already in the map: Outland Dirt (`Odrt`) or Outland stones (`Olgb`).
+  - **Quest** (master-neutral): reach **Shaladrassil** (Val'sharah, the Broken Isles) -- reward: Corrupted Ents as
+    fighting units (lore: the Nightmare corrupted Shaladrassil). **Teldrassil**: no quest (too easy to reach); a channel
+    ability that corrupts many of its trees at once (a one-time lumber burst; *default*).
+  - Roster swap: **bound** satyrs under a good master (shackled, weaker -- an untrusted ally), **unleashed** under an
+    evil one (name + tint). Rejected: corrupting a world tree as a goal.
 
 #### P1 Orcish Horde / P6 Tauren Tribes
 
@@ -267,6 +388,56 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
   their own way).
 - **P1 fallback: the Zandalari** (0.80; trolls only since 0.87.0): Zuldazar, sworn to the conqueror (`HordeRoute`).
 - **P6 fallback: the Centaur Khans** (0.85): Thunder Bluff and the khans' huts, sworn to whoever holds Thunder Bluff.
+
+**0.84.0 (maintainer)** -- the Horde gets a third start, the orcs get goblins, and the Legion can open a chain:
+- **P1 fallback: the Bilgewater Cartel** (Kezan Enterprise renamed; replaces the Zandalari). Lore anchor: the Bilgewater
+  goblins joined the Horde; goblin sappers and zeppelins served the Horde in WC3; Ratchet is Gazlowe's goblin port.
+  TODO N58.
+  - **Before the fall** (replaces the orcs' Darkspear event "The Darkspear Trolls"): reach **Ratchet** -> Gazlowe and a
+    small goblin outpost (same event mechanic as the old Echo Isles rescue and the Tauren's ogre events). Follow-up
+    quest **"Trade with Kezan"**: a zeppelin trader flies between Ratchet and Kezan; **while the orcs hold Kezan, every
+    finished run pays gold** (it can be shot down).
+  - **The orcs' troll units go to the trolls**; the orcs get goblins **function for function** from the Kezan roster:
+    Headhunter -> Gunner (`hZk2`), Witch Doctor -> Alchemist (`oZkg`; no healer replacement for now), Batrider -> War
+    Zeppelin (`hZk5`, without "Oil Consumer"), Vol'jin -> Gazlowe (`NZk3`), Voodoo Lounge -> Kezan's Voodoo Lounge copy
+    (`oZkb`) or Trading Center (`oZkj`), Witch Doctor Adept Training -> Alchemist Training (`RZk1`).
+  - **The fallback**: Kezan itself is won through a **quest**; the **20,000-gold** end goal stays; special abilities
+    later. Roster swap: Gazlowe (good master) / Gallywix (evil master) -- name + model. Seat: Kezan (*open*: if the orcs
+    still hold Kezan when they fall, it passes to Orgrimmar's conqueror -- no accidental liberation).
+  - **D18 the Burning Blade** -- the orcs' one alternative, a Legion temptation (lore: the Burning Blade cult in
+    Durotar; Grom and Mannoroth's blood). Accept: the orcs join the Legion's team. It opens the **Horde chain**
+    (section 17): the Tauren (D19) and the trolls (D20) react. If the orcs are conquered instead, the chain stays shut.
+- **P6 Tauren**: Centaur stay their fallback. **D19**: only as a reaction to D18, they may join the **Night Elves**
+  (Elune; lore: tauren and night elves stood together at Hyjal) -- never at the start, so they do not leave the orcs
+  at once. They get an **ogre hero instead of Rokhan** (Rokhan goes to the trolls; candidate: Mok'Morokk, a Stonemaul
+  ogre leader -- to be verified). TODO N72.
+- **No Pact of Hyjal** for now (a Horde / Night Elves truce at the start was discussed and set aside).
+
+#### P9 Trolls (0.84.0, new start -- planned)
+
+- **Lore anchor**: the Zandalari tried to unite all troll tribes (Cataclysm, Mists of Pandaria); Vol'jin refused.
+  **Divergence**: what if Vol'jin answered the call -- the Darkspear become the heart of a reunited troll empire that
+  stays in the Horde. Big goal: reunite all trolls (the existing quests). TODO N59.
+- **Team**: Horde (the third member -- the Horde's two-front problem). **Slot**: P9 (not a player slot in the main map
+  yet, section 3).
+- **Start**: retaking the Echo Isles from **Zalazane** (Vol'jin's canon fight) is the start quest, so the trolls start
+  beside them -- candidate: **Sen'jin Village** on the Durotar coast (the map has the unused region
+  `Zandalari_Echo_Unlock`; *open*: room for a start base).
+- **Quests**: (1) retake the Echo Isles; (2) **"The Zandalari Envoy"** (text only, no envoy unit): reach Zandalar ->
+  Rastakhan, the dinosaurs and the golden buildings; (3) the existing troll cities -- Zul'Aman, Zul'Drak, Zul'Farrak,
+  Zul'Gurub -> "The Empire Reborn".
+- **Buildings**: the Zandalari tree; the Echo Isles' preplaced buildings are replaced at the start by their Zandalari
+  counterparts (like Kezan's id pairs).
+- **Roster**: Vol'jin (`Orkn`, the leader -- the orcs lose him), Rokhan (from the Tauren), the Headhunter, Witch Doctor,
+  Batrider and Voodoo Lounge (from the orcs, with their upgrades), the Zandalari units, Rastakhan (with Zandalar), Zul.
+- **Fallback: soft, to itself** -- lose the mainland and the trolls carry on from Zandalar (like Dalaran -> Theramore);
+  Zandalar must be conquerable as their last seat.
+- **D20 Zul's path** (a reaction, offered by the Black Empire only when the Horde's alliance breaks, i.e. after D18):
+  Refuse = stay -- **Vol'jin becomes Warchief of the true Horde** (lore: the Darkspear Rebellion and Vol'jin as Warchief,
+  Mists of Pandaria). Accept = the trolls join the Old Gods: **Vol'jin goes into exile, Zul leads** (lore: Zul served
+  N'Zoth), and **Hakkar** can be **summoned** (a ritual at Zul'Gurub; a strong hero, like Arthas; never together with
+  Vol'jin). Conquered by a good team: Hakkar is bound again (lost), Vol'jin returns. Model: the 24p hero "The Soulflayer"
+  (`U023`, its model `Hero_Executus.mdl` is already imported), made bigger.
 
 #### P4 Scourge
 
@@ -277,6 +448,9 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
 - In Garithos games the civil war is possible too (Kel'Thuzad leads); the Ascension then needs Arthas from the Coronation path.
 - **Fallback: Knights of the Ebon Blade** (0.80): Acherus, sworn to whoever holds Icecrown Citadel (undefeatable).
   *Open* (`docs/history/TODO-archive.md`): a flying Acherus.
+- **0.84.0**: the Scourge gets the Ebon Blade **before** it falls -- Acherus and one death knight (proposal: Thassarian,
+  through a Scourge quest "The Lich King's Knights"), so the switch is seamless (TODO N71). No roster swap: Thassarian,
+  Koltira, Nazgrim and Thoras Trollbane served the Lich King and later both sides.
 
 #### P24 Burning Legion
 
@@ -287,6 +461,17 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
 - **Puppets in the Legion team**: Corrupted Scarlet Crusade, Fel Horde (if the Legion beats the Illidari). Jaina
   (turncoat) and the Man'ari draenei are superseded (section 14).
 - **Argus**: the portal is one-way; a non-Legion hero channels at its site to make it two-way (*Beyond the Dark Portal*: the Alliance went through the enemy's own gate).
+- **0.84.0 (maintainer)**:
+  - The **Draenei** stay its fallback ("with the hunter gone they can land"; the Exodar can start anywhere). Evil master:
+    the **"The Naaru" hero (`H09M`) darkens** (lore: M'uru drained by Kael's elves became Entropius) -- a real hero
+    change; Velen stays.
+  - The Legion holds a **temptation slot** (section 17): it tempts the orcs (D18), the Forsaken (D21) and the Scarlet
+    Crusade (D22) -- **one target at a time**; the slot frees when the tempted faction is beaten. It may tempt only
+    **while it controls Kil'jaeden** (an immovable hero from the start, TODO N53 / N67); when Sunfury summons Kil'jaeden
+    ("The Deceiver"), the Legion loses its temptations -- the light link between the Legion and Outland.
+  - D13 / "Puppets in the Legion team" above: replaced by D22; the Fel Horde does NOT join the Legion (P16 / P7 below).
+  - **Magtheridon**: the Legion can free him by a quest (he is chained at the Black Citadel, P16 below) -> a Legion
+    hero.
 
 #### P16 Illidari / P7 Fel Horde
 
@@ -327,8 +512,28 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
     theirs.
 - **Sunfury is no longer the Illidari slot's pick** -- it becomes Quel'thalas' fallback (a full turning point to WL's Sunfury faction).
 - If the **Legion** beats the Illidari, Magtheridon is unleashed and the **Fel Horde** joins the Legion. Otherwise the Fel Horde stays where it is.
+  **0.84.0: replaced** -- no Fel Horde team flip (its base stands in front of the Illidari: a flip hits Illidan from his
+  own front line, he has no other allies there, and "only after Illidan is dead" never triggers because the Fel Horde
+  dies first).
 - **Fel Horde fallback: the Dragonmaw Clan** (0.80; dragons since 0.87.0): Dragonmaw Port, sworn to the conqueror
-  (undefeatable).
+  (undefeatable). **Out of date**: since 0.83.0 the Fel Horde's fallback is the **Ethereals** (Aeris Landing, Oshu'gun;
+  `docs/FEATURES.md`, "Timelines" 0); the Dragonmaw are Twilight's Hammer's fallback.
+- **0.84.0 (maintainer)**:
+  - **Fel Horde -> Ethereals stays** (the link: a power vacuum in Nagrand). New: the Ethereals appear **before** the fall
+    through a neutral quest, **"The Consortium's Contract"** (any faction, one holder at a time): slay **Dimensius**
+    (stronger, spawned as a boss like Yogg-Saron, a level 12 hero required), hold Halaa, bring a hero to Aeris Landing
+    -> the Consortium's crystal caravans run for the holder; they can be raided, losing Halaa suspends the contract,
+    and it ends when the Fel Horde falls. TODO N65.
+  - **Magtheridon** is no longer the Fel Horde's hero: he is **chained at the Black Citadel** (a divergence for the look
+    -- in lore beneath Hellfire Citadel), next to the planned chained Illidan (TODO N19). He **cannot be slain** and
+    stays chained unless the Legion frees him. The Fel Horde's quest "The Citadel" keeps its mechanics but gives a
+    **tanky hero of another race** (no pit lord ever served Magtheridon): proposal **Warbringer O'mrogg**, the
+    two-headed ogre of the Shattered Halls (Kargath's part of Hellfire Citadel), with the stock two-headed Ogre Magi
+    model scaled up and tinted. TODO N70.
+  - **Illidan** (planned, maintainer): chained at the Black Citadel; freed by the Druids (he joins their roster) or his
+    powers extracted by the Sentinels / Maiev (Maiev becomes a demon) -- TODO N19 moves from the Black Temple's cage to
+    the Black Citadel.
+  - **Outland is not tempted** (too much pressure on the Alliance teams).
 
 #### Old Gods: P13 Black Empire / P17 Ahn'qiraj
 
@@ -338,6 +543,32 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
   whoever holds the Vortex Pinnacle. Skywall is itself a fallback: no fallback of its own (the Hourglass shows an info
   row).
 - Old Gods flavour: they win through other people's falls. Later candidates: Emerald Nightmare, Druids of the Flame.
+
+**0.84.0 (maintainer)**:
+- **P13 Black Empire -> the Naga of Azshara** (moved from the Sentinels; replaces the Harpies). Lore anchor: Azshara is
+  N'Zoth's queen; when he falls she looks for new ways and new allies. Nazjatar and its seat (the Eternal Palace) stay;
+  the trigger becomes N'Zoth (`U01Z`). No roster swap (Azshara leases her people to anyone). TODO N60.
+- **The Harpies are removed** as a faction (they were only Black Empire's fallback, never a start faction). The
+  **Broodmother** (`HarpyBroodmother`: corpse-fed eggs) stays as a **quest reward** that boosts a faction's forces --
+  placement *open* (proposal: a neutral quest in Stonetalon, "kill the harpy matriarchs").
+- **P17 Ahn'qiraj -> Skywall stays**, with a better hook: the elemental lords were the Old Gods' lieutenants; when
+  C'Thun falls, the bond passes to whoever broke the master. TODO N63.
+  - **Firelands content leaves Skywall**: Ragnaros (Lord of the Firelands, `U02K`), the Core Hound (`n0CG`), the Fire
+    Wyrm (`n0CF`) and their upgrades go; the **Efreet stays** (a genie of Uldum). The quest "Emissary of the Firelands"
+    becomes the emissary of something else (*open*).
+  - **Southern bases as pre-fall seats**: the **Vortex Pinnacle** (air units) and the **Lost City of the Tol'vir**
+    (proposal: Djinn, Animated Armor) can be conquered before the fall; their holder gets free units every 3 minutes;
+    when Ahn'qiraj falls, Skywall serves the Pinnacle's holder.
+- **The Fireland Invasion goes to the Old Gods** (it was Skywall's quest in WL; owner *open*: Ahn'qiraj -- already the
+  invasion's secondary faction in WL's code -- or Twilight's Hammer, canon in Cataclysm). TODO N64.
+  - It **always** happens: from turn 8 if researched, **at turn 15 at the latest** (WL: turn 10).
+  - **Ragnaros comes with it** as a hero that is **not controllable**: he walks an attack path from the Sulfuron Spire to
+    the World Tree. Permanent death for his controller; on death: "Ragnaros is driven back into the Firelands".
+  - The **Sulfuron Spire trains Core Hounds and Fire Wyrms** for the invader.
+  - Slaying Ragnaros drops **Sulfuras** -- everyone's reward. The **Dark Iron** also get Core Hounds and Fire Wyrms.
+  - No "who comes first" with WL's Blackrock summon ("Lord of the Firelands"): the invasion always brings him (*open*:
+    remove that pedestal quest).
+- **P20 Twilight's Hammer -> Dragonmaw stays** (*decided*: no better pairing exists, not even with a new faction).
 
 ---
 
@@ -378,7 +609,8 @@ Open for most factions. Known so far:
 - **Naxxramas** (extra reward for a free Scourge).
 - **The Four Horsemen** (raise enemy heroes) -- too strong, too much setup.
 - **The Scarlet Enclave** (Ebon Blade vs the Scarlet puppet) -- breaks with the "wrong" victor.
-- **Arugal's Folly** (a Gilneas worgen sub path) -- not reviewed.
+- **Arugal's Folly** (a Gilneas worgen sub path) -- not reviewed. 0.84.0: Arugal's worgen are an option for Gilneas'
+  evil-master roster (section 16).
 - **Sylvanas' Knife** (Forsaken vs Garithos -- the TFT ending).
 - **Emerald Nightmare / Druids of the Flame** (Old Gods corruption paths).
 
@@ -391,6 +623,10 @@ Open for most factions. Known so far:
 - Rename lobby slots in `Info.json`.
 - Sudden death numbers.
 - Source / sound for "Die, mongrel!".
+- 0.84.0 open points (details in `docs/TODO.md`, N57 - N75): the trolls' start spot and the P9 slot; the owner of the
+  Fireland Invasion; the Scarlet Crusade's seat; Skywall's new emissary quest; the Lost City's levy units; the satyrs'
+  two heroes; the Tauren's ogre hero; the furbolg names; the Fel Horde's new hero (O'mrogg?); what the Legion pays for
+  an offer (section 18); the Broodmother's quest; the name of the alliance of desperation (TODO N55).
 
 ---
 
@@ -421,6 +657,151 @@ lost; any of them can come back as a sub path or a quest.
   Blade turns**, Xal'atath at the World Tree and in sudden death); Ahn'qiraj -> Brood of Nozdormu.
 - Open items that went with them: the Dwarven Expedition's name; assets for the Earthen Ring, Brood of Nozdormu,
   Xal'atath, Mag'har; "Azshara's naga" (backlog, built in 0.84).
+
+**Superseded by the 0.84.0 direction** (built, to be changed by the TODO items N57 - N75):
+- **Lordaeron -> Gilneas** and **Scarlet Crusade -> Gilneas** (Gilneas goes to Kul Tiras; the Scarlet Crusade is
+  guaranteed through Scarlet Harbour).
+- **Kul Tiras -> Kezan Enterprise** (Kezan goes to the orcs as the Bilgewater Cartel; Kul Tiras gets Gilneas).
+- **Orcish Horde -> Zandalari** (`HordeRoute`; the Zandalari become the trolls' start content and soft fallback).
+- **Sentinels -> Naga** (the naga go to the Black Empire; the Sentinels get the satyrs).
+- **Black Empire -> Harpies** (removed; the Broodmother becomes a quest reward).
+- **Skywall's Ragnaros**, the Core Hounds / Fire Wyrms and "Emissary of the Firelands"; Skywall's Fireland Invasion
+  (moves to the Old Gods).
+- **D13 The Grand Crusader** (replaced by D22); the Fel Horde joining the Legion after the Illidari's defeat.
+- **Magtheridon as the Fel Horde's hero** ("The Citadel" gives another hero).
+- **Satyrnaar's claims** as they are (Legion quest; Black Empire only after the Legion's fallback): the satyrs' seat
+  rule replaces them.
+- **The Forsaken's seat at Icecrown Citadel** (Howling Fjord instead).
+- Discussed and rejected (2026-12-15), kept so they are not proposed again: Draenei as the Sentinels' fallback (no
+  cause), Wildhammer as a fallback (already merged into Ironforge), Drust / Drustvar for Kul Tiras (no assets),
+  Pandaria, Quel'thalas -> Amani / Zandalari (Sunfury would lose its slot; the Zandalari assets are dinosaur-themed),
+  Fel Horde -> Sunfury (one side in lore), Sunfury as a start or neutral faction, merging Illidari / Sunfury / Fel
+  Horde, an earlier start with an independent Fel Horde, the orcs starting from the internment camps, a replacement
+  hero for Ragnaros in Skywall, the satyrs corrupting a world tree, conquered factions playing their master's tech tree,
+  hero locks through a repeatable quest, more than two alignments, a cap of "two accepted temptations per game",
+  the Pact of Hyjal (for now), new factions from another assistant's proposal (Kvaldir, Shadow Council, Krokul, Sons of
+  Gruul, Argent Dawn, Grimtotem), three-way forks and fail deadlines (conflict with TODO N42).
+
+---
+
+### 15. The pairings after 0.84.0 (master table)
+
+Pairing tests: **cause** (the fall creates the successor), **place** (it inherits the land), **niche** (same role,
+different play), **universal** (plausible under any master and after a reconquest; section 16 softens the rest).
+"Built" = as in `docs/FEATURES.md`, "Timelines" 0 today.
+
+| P | Start faction | Team | Fallback | State | Hook before the fall | Good / evil master (16) | TODO |
+|---|---|---|---|---|---|---|---|
+| 1 | Orcish Horde | Horde | **Bilgewater Cartel** (Kezan renamed) | to change | Ratchet: Gazlowe + outpost; Kezan trade zeppelin | Gazlowe / Gallywix (name + model) | N58 |
+| 2 | Stormwind | Great Alliance -> South | Defias | built | -- | no swap | -- |
+| 3 | Quel'thalas | Great Alliance -> North | Sunfury | built | -- | no swap; Kil'jaeden only on its starting team | N67 |
+| 4 | Scourge | Burning Legion | Ebon Blade (hero-only) | built | Acherus + a death knight early | no swap | N71 |
+| 5 | Ironforge | Great Alliance -> South | Dark Iron | built | -- | no swap | N64 (Ragnaros reward) |
+| 6 | Tauren Tribes | Horde | Centaur Khans | built | -- | no swap | N72 (ogre hero) |
+| 7 | Fel Horde | Outland | Ethereals | built | the Consortium's Contract (neutral quest) | no swap | N65 |
+| 8 | Dalaran | Great Alliance -> North | Theramore (soft) | built | WL's "Theramore" quest | Jaina's court / dreadlords (built) | N66 |
+| 9 | **Trolls** (new start) | Horde | Zandalar (soft, to itself) | new | -- | Vol'jin / Zul + Hakkar (exile) | N59 |
+| 10 | Lordaeron | Great Alliance -> North | Scarlet Crusade (only) | to change | WL's research; Scarlet Harbour | today's heroes / Balnazzar (real) | N62 |
+| 12 | Druids | Night Elves | Furbolgs | built | the Claw of Ursoc | Timbermaw / Deadwood (name + tint) | N66 |
+| 13 | Black Empire | Old Gods | **Naga of Azshara** | to change | -- | no swap | N60 |
+| 16 | Illidari | Outland | Ashtongue | built | -- | no swap | N19, N70 |
+| 17 | Ahn'qiraj | Old Gods | Skywall | to change | Vortex Pinnacle / Lost City levy seats; the Fireland Invasion | no swap | N63, N64 |
+| 19 | Sentinels | Night Elves | **Satyrs of Satyrnaar** (new) | new | Satyrnaar (held through its CP) | bound / unleashed (name + tint) | N61 |
+| 20 | Twilight's Hammer | Old Gods | Dragonmaw | built | -- | no swap | -- |
+| 23 | Kul Tiras | Great Alliance -> South | **Gilneas** | to change | -- | Genn / Godfrey (name only) | N57 |
+| 24 | Burning Legion | Burning Legion | Draenei | built | -- | "The Naaru" darkens (real); Velen stays | N66 |
+| -- | Forsaken (split from P3) | Scourge's, later own | -- (the liberation exception) | to change | -- | Sylvanas / Varimathras (exile) | N69 |
+
+Teams at the start afterwards: Great Alliance 6, Horde 3, Burning Legion 2, Night Elves 2, Outland 2, Old Gods 3 (18
+start factions).
+
+---
+
+### 16. Conquest framing: alignment, roster swaps, exile, announcements (0.84.0)
+
+**Alignment by team** (*decided*: two alignments, team-based):
+
+| Alignment | Teams |
+|---|---|
+| Evil | Burning Legion, Old Gods, Outland |
+| Good | Great Alliance, North Alliance, South Alliance, the alliance of desperation (TODO N55), Horde, Night Elves, Kalimdor |
+| Own team / alone | the faction's own fixed flag (*open*: one list for every faction) |
+
+A vassal takes the alignment of the team it serves; a faction that changes team by a turning point changes alignment
+with it, and its vassals swap. A swap happens only when the alignment changes (a reconquest by a master of the same
+alignment changes nothing). This replaces the evil list of `Events/TheramoreJaina.cs` (today: the Legion's and the Old
+Gods' teams and whoever serves them, plus the Fel Horde and the Dragonmaw -- not the Illidari).
+
+**The tools** (*decided*):
+
+| Tool | How | For |
+|---|---|---|
+| Name only | `BlzSetHeroProperName` at runtime; no second unit type, no level loss | Gilneas, the furbolg chieftain, the satyrs |
+| Name + model | also `BlzSetUnitSkin` (already used in `Ai/AiLegion.cs`; never on 8x8 structures, never inside a damage event -- Reforged crash / deadlock, see the code comments) | Bilgewater |
+| Real hero change | WL's unit replacement (life, mana, XP, items kept; skill points refunded; a dead hero changes when revived) -- the `TheramoreJaina.SyncLegend` pattern | Theramore (built), Balnazzar, the darkened naaru |
+| Exile | the good leader is removed and stored (XP and items), the dark leader appears; reversed when a good team conquers the faction | Forsaken (Sylvanas / Varimathras), trolls (Vol'jin / Zul + Hakkar); Gilneas as a name-only variant |
+| Unit tint | a vertex colour, like the Ethereals' translucency | the Deadwood, the unleashed satyrs, Old God corruption (*default*: a void tint for any vassal of the Old Gods) |
+| Loyalty object | the vassal obeys whoever holds an object or a place | the Claw of Ursoc, the Mercenary Charter, Satyrnaar, the Vortex Pinnacle |
+| No swap | -- | Defias, Sunfury, Dark Iron, Ebon Blade, Centaur, Ethereals, Naga, Ashtongue, Skywall, Dragonmaw |
+| Garrison (*open*) | the vassal gets one unit or building of its master | -- |
+
+**Announcements** (drafts; vague on purpose so they fit any master):
+
+| Fallback | To evil | Back to good |
+|---|---|---|
+| Gilneas | "Genn Greymane goes into exile. Lord Godfrey takes control of what remains of Gilneas -- and bends the knee to its new masters." | "Godfrey's rule collapses. Genn Greymane returns from exile to lead his people." |
+| Forsaken | "Varimathras strikes. Sylvanas flees the Undercity, and the dreadlord rules the Forsaken in the Legion's name." | "The dreadlord's rule breaks. Sylvanas returns from exile to reclaim her people." |
+| Trolls | "Vol'jin will not kneel to the Blood God and walks into exile. Zul speaks for the trolls now." | "Hakkar is bound again in Zul'Gurub. Vol'jin returns to lead his people." |
+| Bilgewater Cartel | "Gazlowe is bought out. Trade Prince Gallywix now runs the Cartel -- and the new masters pay well." | "Gallywix's ledger burns. Gazlowe takes the Cartel back." |
+| Furbolgs | "A dark rot spreads through the tribe. The Deadwood rise, and the Timbermaw flee into the hills." | "The rot fades. The Timbermaw elders return to the fires." |
+| Satyrs | "The shackles break. The satyrs are unleashed." | "New shackles are forged. The satyrs bow -- for now." |
+| Scarlet Crusade | "Grand Crusader Dathrohan's mask slips. Balnazzar commands the Crusade." | "The dreadlord is cast out. The Crusade's true zealots take back their banner." |
+| Draenei | "The naaru's light gutters and turns to void." | "The void recedes. The naaru shines again." |
+
+---
+
+### 17. Temptation (0.84.0)
+
+The first temptations; the rest of the old "temptation" ideas (pacts with debts, more cosmic powers) stays DEFERRED.
+
+- **Who tempts**: the **Legion** (Fel) -- the orcs (D18), the Forsaken (D21), the Scarlet Crusade (D22). The **Old Gods**
+  (Void) tempt only the trolls, and only as a reaction when the Horde's alliance breaks (D20). **Life** catches the
+  Tauren (D19, a reaction). Outland is never tempted.
+- **Limit** (*decided*): **one tempted target at a time**. The slot frees when the tempted faction is beaten (conquered /
+  fallen); a refused offer frees it at once (*default*). No turn limit.
+- **Kil'jaeden** (*decided*): the Legion may tempt only **while it controls Kil'jaeden** -- an immovable hero it holds
+  from the start (TODO N53). When **Sunfury summons Kil'jaeden** ("The Deceiver"; only while on its starting team) the
+  Legion loses all temptations.
+- **How the choice works**: the Legion researches an offer at its Hourglass when the slot is free and the target's
+  condition holds (D24); the target gets **Accept** and **Refuse** with a timer -- no choice = Refuse. Bots: the Legion
+  bot offers as soon as a condition holds; a target bot rolls once.
+
+| Target | Lore anchor | Condition | Accept | Refuse |
+|---|---|---|---|---|
+| Orcs (D18) | the Burning Blade cult; Mannoroth's blood | the Legion offers | the orcs join the Legion's team; the Horde chain opens | they stay in the Horde |
+| Forsaken (D21) | Varimathras inside Sylvanas' court; the Battle for the Undercity | after "Free Will" (on the Scourge's team an offer would change nothing) | Varimathras' coup: the Forsaken join the Legion's team, Sylvanas in exile (returns when a good team conquers them) | Varimathras defects to the Legion (the Legion gains him) |
+| Scarlet Crusade (D22) | Balnazzar wore Saidan Dathrohan's face | while the Crusade is free; conquered by an evil team the mask slips by itself | Balnazzar unmasked; the Crusade joins the Legion's team | the zealots purge the dreadlord; Dathrohan dies |
+
+**The Horde chain**: (1) the Legion offers the Burning Blade; (2) the orcs accept and leave for the Legion's team -- the
+Horde is the Tauren and the trolls; (3) reactions: the Tauren stay or join the Night Elves (D19); the trolls stay --
+Vol'jin Warchief of the true Horde -- or follow Zul to the Old Gods (D20; Hakkar can be summoned). Fel opens it, Life
+and Void exploit it. The orcs pay with their neighbour; the Tauren stay good.
+
+---
+
+### 18. Concept gaps (0.84.0, *open* -- think before building)
+
+| Gap | Why it matters | Pitch |
+|---|---|---|
+| What the Legion pays | the ground rule says both sides pay; today only the target does | every offer costs the Legion something visible (gold up front, a hero on loan, a CP) -- decide per target; today every price falls on the target, even a refusal (the Forsaken lose Varimathras to the Legion) |
+| The trolls' Void path is rare | Zul only opens after the Burning Blade -- in many games Hakkar never appears | accepted for now (*decided*: the Old Gods tempt the trolls only when the Horde breaks) |
+| Bots for every new mechanic | trolls (a new start: builder, routes, missions), satyrs, Ragnaros' path, the Kezan zeppelin, Accept / Refuse, Hakkar's ritual, Xavius' toggle | a "what does the bot do" line in every TODO item before building |
+| One seat list | "pre-fall seat = future master" has special cases (Kezan, Satyrnaar, the Vortex Pinnacle, Scarlet Harbour, Howling Fjord, Zandalar) | one table in `docs/FEATURES.md`, "Timelines" 0 when built |
+| Alignment flags | own / alone teams (the free Forsaken), the unused Kalimdor team, the alliance of desperation | one flag per faction |
+| Hooks before the fall | the Defias, Sunfury, Dark Iron, Centaur, Naga, Dragonmaw, Gilneas, Draenei have none | decide which need one (a sentence of lore or a small quest) |
+| Exile details | the exiled leader dead at the time; items; hero limits while two leaders "exist" | stored with XP and items, returns revived; the dark leader's items drop |
+| Pacing | the invasion (turn 8 - 15), temptations, Zandalar, the troll cities, Dimensius (level 12) can pile up | one turn timeline of all events |
+| Cosmic powers | Light (only the naaru), Order (nothing), Death (only the deferred schism) barely appear | DEFERRED -- keep slots in mind (Death: Dalaran / Kel'Thuzad; the Scourge schism) |
 
 ## Map ideas (brainstorm)
 

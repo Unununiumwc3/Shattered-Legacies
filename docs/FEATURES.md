@@ -174,6 +174,27 @@ Dragonmaw, `HordeRoute` = the Zandalari). Twilight's Hammer starts in Deepholm (
 armies at the ritual circle to forge Deathwing (wakes at turn 45+, 10 HP/s drain, 15% lifesteal, permanent death),
 exits via `QuestRitualOfTheRift`, and can trigger the one-time Hour of Madness (`RZd8`/`RZc8`).
 
+**Planned changes to this table (0.84.0 direction, NOT built)** -- the design is in `docs/DESIGN.md`, "Timelines" 8
+and 15 - 18; the work items in `docs/TODO.md`, "Timeline direction 0.84.0". Until they are done the table above stays
+the truth.
+
+| Row today | Becomes | What has to change in the built code (summary) | TODO |
+|---|---|---|---|
+| Lordaeron -> Gilneas; Scarlet Crusade -> Gilneas | removed; Kul Tiras -> Gilneas (South) | two catalog definitions go, one new; Gilneas' trigger, team and Hourglass rows | N57 |
+| Lordaeron -> Scarlet Crusade (WL) | guaranteed: Scarlet Harbour if Tyr's Hand is lost; a conquered vassal; Balnazzar under an evil master | a new turning point, a conquest registration on WL's faction, a Balnazzar hero type | N62 |
+| Kul Tiras -> Kezan Enterprise | Orcish Horde -> **Bilgewater Cartel** (renamed); Kezan won by quest | catalog, faction name / colour / leader, `keepTeam` own team -> conquered vassal, bot data keyed by the new name | N58 |
+| Orcish Horde -> Zandalari (`HordeRoute`) | removed; the Zandalari become the trolls' start content (P9) and soft fallback | `HordeRoute` / `ZandalariFallback.FromHorde` go; a new start faction in a new player slot | N58, N59 |
+| Sentinels -> Naga | Sentinels -> **Satyrs of Satyrnaar** (new faction) | a new faction; `SatyrnaarEvent` becomes its seat | N61 |
+| Black Empire -> Harpies | Black Empire -> **Naga** | `NazjatarFallback` triggers on N'Zoth; the Harpy faction goes, the Broodmother becomes a quest reward | N60 |
+| Ahn'qiraj -> Skywall | stays; Firelands content out of Skywall; Vortex Pinnacle / Lost City as pre-fall levy seats | `SkywallObjectInfo`, `SkywallFaction` quests, `SkywallFallback` seat | N63 |
+| (Skywall's Fireland Invasion) | an Old Gods event, turn 8 - 15, Ragnaros uncontrollable | the quest moves; Ragnaros' legend, the Sulfuron Spire's train list | N64 |
+| Fel Horde -> Ethereals | stays; a neutral Consortium quest before the fall; Dimensius as a level-12 boss | the caravans for a contract holder; a Dimensius boss spawn | N65 |
+| Quel'thalas -> Forsaken (split) | seat Howling Fjord; Varimathras; the Legion's coup temptation | `ForsakenBetrayal` seat; a new hero; an exile helper | N69 |
+| Dalaran -> Theramore (Jaina's dreadlords) | the evil test becomes the team alignment rule | `TheramoreJaina`'s evil list -> one shared alignment helper | N66 |
+
+The satyrs' Satyrnaar (`Events/SatyrnaarEvent.cs`, "Diplomatic Accords & Faction Interactions" below) changes with
+N61: it is held through the CP in front of it, cannot be destroyed, and becomes the satyrs' seat.
+
 ### Diplomatic Accords & Faction Interactions (0.83.0)
 
 - **Kaldorei Accord (`RZdM`) & The Horde (`RZdN`)** (`Events/DiplomaticAccords.cs`): late-game Hourglass votes at
@@ -353,6 +374,8 @@ player. The bot's data is keyed by faction name: a renamed faction needs its own
 
 Section 0 is the status (0.87.1). Open work per slot: `docs/TODO.md`; designs still open (the Garithos path for
 Lordaeron, the Great Alliance and its tax, Jaina's choice, the civil war ...): `docs/DESIGN.md`, "Timelines".
+0.84.0: the planned pairings per slot are in `docs/DESIGN.md`, "Timelines" 15 (the master table) and the planned
+changes under section 0 above.
 
 ### 7. History (implemented so far)
 
