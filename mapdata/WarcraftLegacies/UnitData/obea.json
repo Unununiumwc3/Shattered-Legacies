@@ -45,16 +45,6 @@
       "Value": "ofrt"
     },
     {
-      "Id": "ures",
-      "Type": 3,
-      "Value": "RZ05,R01J,Rovs"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "vP53,otbr,orai"
-    },
-    {
       "Id": "ulum",
       "Value": 0
     },
@@ -91,6 +81,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "War-beast production building."
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "vP53,hZa1,orai"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "R01J"
     }
   ]
 }

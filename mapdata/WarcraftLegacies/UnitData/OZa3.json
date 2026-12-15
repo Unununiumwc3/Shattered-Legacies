@@ -1,0 +1,176 @@
+{
+  "OldId": "Othr",
+  "NewId": "OZa3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Master of the Burning Blade"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Neeru Fireblade"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Orcish Horde - D18)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Neeru Fireblade"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Neeru Fireblade"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Neeru Fireblade"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Master of the Burning Blade warlock coven in Orgrimmar. Can learn Rain of Fire, Howl of Terror, Life Drain and Inferno."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\orc\\OrcWarlockGuldan\\OrcWarlockGuldan.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNChaosWarlock.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "uclr",
+      "Value": 255
+    },
+    {
+      "Id": "uclg",
+      "Value": 120
+    },
+    {
+      "Id": "uclb",
+      "Value": 95
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "INT"
+    },
+    {
+      "Id": "ustr",
+      "Value": 21
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 2.2
+    },
+    {
+      "Id": "uagi",
+      "Value": 23
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "uint",
+      "Value": 25
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 3.1
+    },
+    {
+      "Id": "uhpm",
+      "Value": 200
+    },
+    {
+      "Id": "umvs",
+      "Value": 285
+    },
+    {
+      "Id": "udef",
+      "Value": 3
+    },
+    {
+      "Id": "ua1w",
+      "Type": 3,
+      "Value": "missile"
+    },
+    {
+      "Id": "ua1r",
+      "Value": 550
+    },
+    {
+      "Id": "ua1m",
+      "Type": 3,
+      "Value": "Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 26
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 6
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "ANrf,ANht,ANdr,AUin,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

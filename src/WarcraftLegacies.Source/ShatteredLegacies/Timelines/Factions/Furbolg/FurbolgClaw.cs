@@ -85,7 +85,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         return Blessing;
       }
 
-      if (team != null && (team == TeamSetup.Legion || team == TeamSetup.OldGods))
+      if (Alignment.IsEvil(holder))
       {
         return Corruption;
       }

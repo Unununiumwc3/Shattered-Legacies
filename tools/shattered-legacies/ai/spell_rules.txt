@@ -98,6 +98,10 @@ AZl6   instant  ally   3    600     -      Gale Winds (Centaur Shaman): +30% mov
 AZu0   point    ally   3    -       -      Ancestral Totem (Nafien, 0.91.0): a healing / armour / speed ward among allies (NafienSpells)
 AZu1   point    enemy  -    -       -      Bear's Charge (Nafien, 0.91.0): charge into enemies, damage + stun on impact (NafienSpells)
 AZe3   skip     -      -    -       -      Land / Take Flight (Acherus, 0.91.0): the Ebon Hold's own landing logic (AcherusFlight)
+A0QK   point    ally   3    -       -      Mass Enrage (Hakkar, 0.84.0 N59/N68): MassAnySpell Unholy Frenzy on allies
+AZa2   skip     -      -    -       -      Corrupt Teldrassil (Xavius, 0.84.0 N61): Teldrassil script event (SatyrCorruption)
+AZa3   skip     -      -    -       -      Awaken Dimensius (Void Rift, 0.84.0 N65): quest building spell (ConsortiumContractEvent)
+AZa4   skip     -      -    -       -      Unload Flyers (AirTransport, 0.84.0 C6): human naval transport unload spell
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

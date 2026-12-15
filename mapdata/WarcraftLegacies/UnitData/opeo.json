@@ -14,11 +14,6 @@
       "Value": 2
     },
     {
-      "Id": "ubui",
-      "Type": 3,
-      "Value": "o05G,obea,ovln,oshy,ogre,otrb,npgf,obar,ofor,oalt,obea,osld,owtw"
-    },
-    {
       "Id": "ucol",
       "Type": 2,
       "Value": 8
@@ -63,6 +58,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Basic worker unit."
+    },
+    {
+      "Id": "ubui",
+      "Type": 3,
+      "Value": "o05G,obea,oZa0,oshy,ogre,otrb,npgf,obar,ofor,oalt,obea,osld,owtw"
     }
   ]
 }

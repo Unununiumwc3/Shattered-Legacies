@@ -1,0 +1,78 @@
+{
+  "OldId": "nbal",
+  "NewId": "nZa6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Kil'jaeden the Deceiver"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Argus)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Commander of the Burning Legion on Argus. Directs the Legion's temptations from afar; departs if Sunfury summons him to Azeroth."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\demon\\Kiljaeden\\Kiljaeden.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNKiljaedin.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 2.0
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 5000
+    }
+  ]
+}

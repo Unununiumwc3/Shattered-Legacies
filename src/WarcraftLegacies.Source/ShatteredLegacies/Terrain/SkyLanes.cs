@@ -30,6 +30,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       Types.Add(Objects088.AcherusFlying);
       Types.Add(KezanEnterpriseObjects.TradingZeppelin);
       Types.Add(FourCC("nzep")); // Goblin Zeppelin (transport)
+      Types.Add(FourCC("n0B9")); // Gallywix Personal Transport
+      Types.Add(FourCC("n03L")); // Legion Sky Barge
+      Types.Add(FourCC("n06N")); // Stormwind Gunship
+      Types.Add(FourCC("n0E8")); // Sunfury Skyship
       var point = CreateTrigger();
       var other = CreateTrigger();
       for (var i = 0; i < 28; i++)
@@ -42,6 +46,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       TriggerAddAction(point, () => AiApi.Safe("sky lanes order", OnPointOrder));
       TriggerAddAction(other, () => AiApi.Safe("sky lanes other order", OnOtherOrder));
     }
+
+    internal static void Register(int unitTypeId) => Types.Add(unitTypeId);
+
+    internal static bool IsRegistered(int unitTypeId) => Types.Contains(unitTypeId);
 
     internal static bool IsFlying(unit u) => Ships.Contains(u);
 
@@ -80,7 +88,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       }
     }
 
-    // the engine's air pathing cannot get there: the target or the ship over unflyable ground, or another landmass
+    // the engine's air pathing cannot get there: unflyable end, another landmass, or unflyable terrain along the line
     private static bool NeedsLane(unit u, float x, float y)
     {
       var ux = GetUnitX(u);
@@ -92,7 +100,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
 
       var a = AiApi.Landmass(ux, uy);
       var b = AiApi.Landmass(x, y);
-      return a < 0 || b < 0 || a != b;
+      if (a < 0 || b < 0 || a != b)
+      {
+        return true;
+      }
+
+      var dx = x - ux;
+      var dy = y - uy;
+      var dist = SquareRoot(dx * dx + dy * dy);
+      var steps = (int)(dist / 128f);
+      if (steps > 64)
+      {
+        steps = 64;
+      }
+
+      for (var i = 1; i < steps; i++)
+      {
+        var t = (float)i / steps;
+        if (IsTerrainPathable(ux + dx * t, uy + dy * t, PATHING_TYPE_FLYABILITY))
+        {
+          return true;
+        }
+      }
+
+      return false;
     }
 
     private static void Begin(unit u, float x, float y)

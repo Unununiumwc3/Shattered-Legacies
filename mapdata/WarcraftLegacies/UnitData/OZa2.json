@@ -1,0 +1,145 @@
+{
+  "OldId": "Otch",
+  "NewId": "OZa2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Warbringer of the Shattered Halls"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Warbringer O'mrogg"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Fel)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Warbringer O'mrogg"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A ferocious two-headed fel ogre warlord of the Shattered Halls. Can learn Shockwave, Howl of Terror, Cleaving Attack and Reincarnation."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\OgreLord\\OgreLord"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNOgreLord.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.35
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.8
+    },
+    {
+      "Id": "uclr",
+      "Value": 210
+    },
+    {
+      "Id": "uclg",
+      "Value": 90
+    },
+    {
+      "Id": "uclb",
+      "Value": 90
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "STR"
+    },
+    {
+      "Id": "ustr",
+      "Value": 32
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 3.6
+    },
+    {
+      "Id": "uagi",
+      "Value": 18
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "uint",
+      "Value": 16
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "uhpm",
+      "Value": 650
+    },
+    {
+      "Id": "ua1b",
+      "Value": 40
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "umvs",
+      "Value": 270
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "R00P"
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOsh,ANht,ANca,AOre,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

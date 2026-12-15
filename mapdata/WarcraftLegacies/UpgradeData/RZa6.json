@@ -1,0 +1,55 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZa6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "glvl",
+      "Value": 1
+    },
+    {
+      "Id": "gglb",
+      "Value": 0
+    },
+    {
+      "Id": "glmb",
+      "Value": 0
+    },
+    {
+      "Id": "gtib",
+      "Value": 10
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Fireland Invasion"
+    },
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Ahn'Qiraj)"
+    },
+    {
+      "Level": 1,
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFireLandStrike.blp"
+    },
+    {
+      "Level": 1,
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Unleash the Fireland Invasion"
+    },
+    {
+      "Level": 1,
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Awakens the Sulfuron Spire in Mount Hyjal and unleashes Ragnaros and the Firelands army toward Nordrassil. Triggers automatically at Turn 15."
+    }
+  ]
+}

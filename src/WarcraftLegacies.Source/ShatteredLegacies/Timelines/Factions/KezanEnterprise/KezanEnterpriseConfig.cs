@@ -5,7 +5,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
   // tools/shattered-legacies/content/import_24p.py (KezanEnterpriseObjects.g.cs).
   internal static class KezanEnterpriseConfig
   {
-    internal const string Name = "Kezan Enterprise"; // 0.39.7: "The ..." was cut off on the scoreboard
+    internal const string Name = "Bilgewater Cartel"; // 0.84.0 (N58): renamed from Kezan Enterprise; Orcish Horde fallback
 
     // the start (maintainer: the island is right): Kezan's CP, the base preplaced in Regions.KezanUnlock (Neutral
     // Passive in the map data: Fortress, War Camp, Lumber Mill, Laboratory, Burrows, Missile Towers, the Bilgewater

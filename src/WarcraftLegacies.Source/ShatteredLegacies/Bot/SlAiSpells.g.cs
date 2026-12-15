@@ -6,68 +6,66 @@
 namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
 {
   // One column per array, one row per ability:
-  //    0 AZl6 Gale Winds -- instant ally; on nZl5
-  //    1 AZs6 Dark Lady's Command -- point enemy; on UZa2 UZa3
-  //    2 AZu0 Ancestral Totem -- point ally; on OZu0
-  //    3 AZu1 Bear's Charge -- point enemy; on OZu0
-  //    4 AZc3 Summon Mana Wraith -- summon (ACsf); on nZc3
-  //    5 AZfa Summon Zombie -- summon (AHwe); on hZfa
-  //    6 AZxc Animal Companion -- summon (ACsf); on oZxe
+  //    0 A0QK Mass Enrage -- point ally; on UZa5
+  //    1 AZl6 Gale Winds -- instant ally; on nZl5
+  //    2 AZs6 Dark Lady's Command -- point enemy; on UZa2 UZa3
+  //    3 AZc3 Summon Mana Wraith -- summon (ACsf); on nZc3
+  //    4 AZfa Summon Zombie -- summon (AHwe); on hZfa
+  //    5 AZxc Animal Companion -- summon (ACsf); on oZxe
   internal static class SlAiSpells
   {
     // ability id
     internal static int[] Id = new int[]
     {
-      1096444982, 1096446774, 1096447280, 1096447281, 1096442675, 1096443489, 1096448099,
+      1093685579, 1096444982, 1096446774, 1096442675, 1096443489, 1096448099,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
     internal static int[] Kind = new int[]
     {
-      3, 2, 2, 2, 3, 3, 3,
+      2, 3, 2, 3, 3, 3,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
     internal static int[] Who = new int[]
     {
-      2, 1, 2, 1, 3, 3, 3,
+      2, 2, 1, 3, 3, 3,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
     internal static int[] Min = new int[]
     {
-      3, 4, 3, 0, 2, 2, 2,
+      3, 3, 4, 2, 2, 2,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
     internal static int[] Radius = new int[]
     {
-      600, 0, 0, 0, 900, 900, 900,
+      0, 600, 0, 900, 900, 900,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
     // 8 = organic targets only (4 / 8 from the ability's targets allowed)
     internal static int[] Flags = new int[]
     {
-      0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
     internal static string[] Order = new string[]
     {
-      "roar", "stampede", "ward", "shockwave", "spiritwolf", "waterelemental",
-      "spiritwolf",
+      "channel", "roar", "stampede", "spiritwolf", "waterelemental", "spiritwolf",
     };
 
     // who carries what: unit type -> row (one entry per pair)
     internal static int[] CarrierType = new int[]
     {
-      1851419701, 1431986482, 1431986483, 1331328304, 1331328304, 1851417395, 1750754913, 1868200037,
+      1431986485, 1851419701, 1431986482, 1431986483, 1851417395, 1750754913, 1868200037,
     };
 
     internal static int[] CarrierRow = new int[]
     {
-      0, 1, 1, 2, 3, 4, 5, 6,
+      0, 1, 2, 2, 3, 4, 5,
     };
   }
 }

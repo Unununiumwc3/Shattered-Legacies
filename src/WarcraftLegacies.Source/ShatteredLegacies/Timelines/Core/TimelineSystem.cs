@@ -223,7 +223,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }, diagnosticName: "TimelineSystem:195");
     }
 
-    private static void Later(System.Action action)
+    internal static void Later(System.Action action)
     {
       var t = CreateTimer();
       TimerStart(t, 0f, false, () =>

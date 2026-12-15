@@ -53,6 +53,8 @@ def object_infos(consts):
     for f in glob.glob(os.path.join(SRC, "WarcraftLegacies.Shared", "FactionObjectLimits", "*ObjectInfo.cs")):
         s = open(f, encoding="utf-8-sig").read()
         cls = re.search(r"class (\w+ObjectInfo)", s).group(1)
+        if cls in ("FrostwolfObjectInfo", "WarsongObjectInfo"):
+            continue  # 0.84.0 (N74): retired WL Orc split factions replaced by OrcishHordeObjectInfo
         fac = names.get(cls, cls.replace("ObjectInfo", ""))
         items = []
         for args in re.findall(r"yield return new\((.*?)\);", s, re.S):

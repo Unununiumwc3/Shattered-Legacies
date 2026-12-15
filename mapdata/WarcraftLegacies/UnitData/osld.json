@@ -48,16 +48,6 @@
       "Value": 0
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "o00A,oshm,odoc"
-    },
-    {
-      "Id": "ures",
-      "Type": 3,
-      "Value": "Rost,Rowd,R00R,RZ04"
-    },
-    {
       "Id": "ubpx",
       "Value": 1
     },
@@ -80,6 +70,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Spellcaster production building. "
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "o00A,oshm,oZkg"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "Rost,RZk1,R00R,RZ04"
     }
   ]
 }

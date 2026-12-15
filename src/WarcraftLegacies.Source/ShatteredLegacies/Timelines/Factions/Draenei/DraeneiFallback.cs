@@ -101,16 +101,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       }
 
       StartCps.Force(p, UNIT_N0BL_EXODAR_REGALIS); // 0.81.0 (maintainer): theirs whoever holds it
+      draenei.ModObjectLimit(Objects084.DarkenedNaaru, 1); // 0.84.0 (N66): evil-master darkened naaru swap
       draenei.AddQuest(new QuestSurvivorsOfShattrath()); // 0.88.0: hold the bridge six turns -> Maraad
       AllLegends.Draenei.Velen.ForceCreate(p, new Point(StartX, StartY), 270f);
       Spawn.Units(p, StartX + 128f, StartY - 192f, Guard);
       var team = victor != null && GetPlayerId(victor) < 24 ? victor.GetPlayerData().Team : null;
       // 0.87.0: a vassal of the bridge -- the conqueror's team (none: their own), then whoever takes the Exodar's CP
       Conquest.Register(p, UNIT_N0BL_EXODAR_REGALIS, team != null ? victor : null, false, ConquestText);
+      RosterSwap.RegisterHeroSwap(p, AllLegends.Draenei.Adal, UNIT_H09M_THE_NAARU_DRAENEI, Objects084.DarkenedNaaru);
+      Conquest.OnAlignmentChanged(p, (vassal, evil, _) =>
+      {
+        RosterSwap.ApplyAlignment(vassal, evil);
+        RosterSwap.Announce(evil
+          ? "|cffaa66ffThe naaru's light gutters and turns to void.|r"
+          : "|cffffcc00The void recedes.|r The naaru shines again.");
+      });
       ExodarShip.LandNear(victor);
-      var text = team == null || team == TeamSetup.Alliance || team == TeamSetup.NorthAlliance
-                 || team == TeamSetup.SouthAlliance || team == TeamSetup.NightElves || team == TeamSetup.Horde
-                 || team == TeamSetup.Kalimdor
+      var text = victor == null || !Alignment.IsEvil(victor)
         ? GoodText
         : victor.GetPlayerData().Faction?.Name == "Fel Horde" ? FelHordeText : EvilText;
       for (var i = 0; i < 24; i++)

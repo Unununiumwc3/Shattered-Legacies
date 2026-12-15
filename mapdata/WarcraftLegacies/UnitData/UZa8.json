@@ -1,0 +1,132 @@
+{
+  "OldId": "Udre",
+  "NewId": "UZa8",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Nathrezim Strategist"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Varimathras"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Forsaken)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Varimathras"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A cunning Dreadlord bound to the Forsaken -- or awaiting the Burning Legion's signal. Can learn Carrion Swarm, Sleep, Vampiric Aura and Inferno."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\undead\\Tichondrius\\Tichondrius"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDreadLord.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.1
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.5
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "INT"
+    },
+    {
+      "Id": "ustr",
+      "Value": 22
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 2.6
+    },
+    {
+      "Id": "uagi",
+      "Value": 18
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.6
+    },
+    {
+      "Id": "uint",
+      "Value": 24
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 2.8
+    },
+    {
+      "Id": "uhpm",
+      "Value": 450
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "umvs",
+      "Value": 290
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ubpx",
+      "Value": 3
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AUcs,AUsl,AUav,AUin,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

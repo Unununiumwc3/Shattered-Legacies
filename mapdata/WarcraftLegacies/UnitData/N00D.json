@@ -1,6 +1,5 @@
 {
   "OldId": "Nfir",
-  "NewId": "N00D",
   "Unk": [
     0
   ],
@@ -32,11 +31,6 @@
     {
       "Id": "ucam",
       "Value": 1
-    },
-    {
-      "Id": "ucol",
-      "Type": 2,
-      "Value": 70
     },
     {
       "Id": "ua1c",
@@ -90,11 +84,6 @@
       "Value": 5000
     },
     {
-      "Id": "umvt",
-      "Type": 3,
-      "Value": ""
-    },
-    {
       "Id": "upra",
       "Type": 3,
       "Value": "STR"
@@ -125,10 +114,6 @@
     {
       "Id": "ua1s",
       "Value": 10
-    },
-    {
-      "Id": "umvs",
-      "Value": 0
     },
     {
       "Id": "ua1p",
@@ -194,6 +179,21 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Mystical Hero, adept at disrupting spells and dealing large amounts of fire damage.  Can learn Soul Burn, Summon Lava Spawn, Incinerate and Volcano."
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": "foot"
+    },
+    {
+      "Id": "umvs",
+      "Value": 230
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 32.0
     }
-  ]
+  ],
+  "NewId": "N00D"
 }

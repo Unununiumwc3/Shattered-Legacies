@@ -1,0 +1,37 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZa2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "glvl",
+      "Value": 1
+    },
+    {
+      "Id": "gglb",
+      "Value": 0
+    },
+    {
+      "Id": "glmb",
+      "Value": 0
+    },
+    {
+      "Id": "gtib",
+      "Value": 0
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Quest Completed: Ratchet Outpost"
+    },
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Condition)"
+    }
+  ]
+}

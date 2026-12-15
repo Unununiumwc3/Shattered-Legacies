@@ -23,7 +23,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     internal static void Start(player kezan)
     {
       _owner = kezan;
-      GrantToKatherine(kezan);
+      EnableBotAutocast(kezan);
 
       if (_started)
       {
@@ -32,7 +32,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
       _started = true;
 
-      // Re-grant to Katherine if revived under Kezan (and turn autocast on for bot Kezan)
+      // Turn autocast on for bot Bilgewater heroes when trained/revived
       var revTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(revTrig, kezan, EVENT_PLAYER_HERO_REVIVE_FINISH, null);
       TriggerRegisterPlayerUnitEvent(revTrig, kezan, EVENT_PLAYER_UNIT_TRAIN_FINISH, null);
@@ -45,11 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
           return;
         }
 
-        if (GetUnitTypeId(u) == UNIT_H05L_LADY_OF_HOUSE_PROUDMOORE_KULTIRAS)
-        {
-          EnsureBribe(u, AiApi.IsBot(_owner));
-        }
-        else if (AiApi.IsBot(_owner) && GetUnitAbilityLevel(u, BribeAbility) > 0)
+        if (AiApi.IsBot(_owner) && GetUnitAbilityLevel(u, BribeAbility) > 0)
         {
           IssueImmediateOrder(u, "faeriefireon");
         }
@@ -66,45 +62,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       TriggerAddAction(effTrig, OnEffect);
     }
 
-    private static void GrantToKatherine(player kezan)
+    private static void EnableBotAutocast(player kezan)
     {
-      var bot = AiApi.IsBot(kezan);
+      if (!AiApi.IsBot(kezan))
+      {
+        return;
+      }
+
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, kezan, null);
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (GetUnitTypeId(u) == UNIT_H05L_LADY_OF_HOUSE_PROUDMOORE_KULTIRAS)
-        {
-          EnsureBribe(u, bot);
-        }
-        else if (bot && GetUnitAbilityLevel(u, BribeAbility) > 0)
+        if (GetUnitAbilityLevel(u, BribeAbility) > 0)
         {
           IssueImmediateOrder(u, "faeriefireon");
         }
       }
 
       DestroyGroup(g);
-    }
-
-    private static void EnsureBribe(unit hero, bool autocast)
-    {
-      if (hero == null || GetUnitTypeId(hero) == 0)
-      {
-        return;
-      }
-
-      if (GetUnitAbilityLevel(hero, BribeAbility) == 0)
-      {
-        UnitAddAbility(hero, BribeAbility);
-        UnitMakeAbilityPermanent(hero, true, BribeAbility);
-      }
-
-      if (autocast)
-      {
-        IssueImmediateOrder(hero, "faeriefireon");
-      }
     }
 
     private static int PriceOf(unit target, player owner)

@@ -218,7 +218,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
           {
             DisplayTimedTextToPlayer(ruler, 0, 0, 12, "|cffffcc00Refugee Slave Camp of "
               + KezanEnterpriseSlaveCampsData.CampTowns[k] + "|r: you rule the town -- you may buy its refugees "
-              + "(the Kezan Enterprise takes its cut).");
+              + "(the Bilgewater Cartel takes its cut).");
           }
 
           UpdateCamp(k, old);

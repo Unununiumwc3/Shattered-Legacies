@@ -170,8 +170,7 @@ KEZAN = {
     "zero_lumber": True,
     # main-map objects the Enterprise uses (limits): Katherine (moved to Kezan, revived at the altar), WL's Horde ships
     # (trained at the Goblin Dock)
-    "extra": [("H05L", "KatherineProudmoore", ["Support"], 1),
-              ("hZq0", "OilRefinery", [], 200),  # 0.61, hand-made (kezan_objects.py); its research: RZko
+    "extra": [("hZq0", "OilRefinery", [], 200),  # 0.61, hand-made (kezan_objects.py); its research: RZko
               ("RZko", "OilRefining", [], 200),
               ("obot", "TransportShip", [], 200), ("h0AS", "ScoutShip", [], 200), ("h0AP", "Frigate", [], 200),
               ("h0B2", "Fireship", [], 200), ("h0AY", "Galley", [], 200), ("h0B5", "BoardingVessel", [], 200),

@@ -17,6 +17,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
       Terrain.ForestLine.Setup(); // 0.81.0: the forest line south of Astranaar is invulnerable (terrain_081.py)
       Terrain.Seals.Setup(); // 0.81.1: the sealed passages (Deepholm -> Ny'alotha, Ahn'Qiraj -> the Nerubian Tunnels)
       Terrain.SkyLanes.Setup(); // 0.83.2: airships (Acherus, zeppelins) fly straight where flyers cannot
+      Terrain.AirTransport.Setup(); // 0.84.0 (C6/N48): human naval transport for flyers, Deathwing & Kalecgos
       ScoreboardLines.Setup(); // 0.58: the fork's lines on the scoreboard (end goals)
       FoodCap.Setup();         // 0.80.5: the food cap from control points, for everyone (TODO C4)
       Testing.TestKit.Setup(); // 0.72.0: "-testkit" -- spawns the heroes / artifacts of a port for a quick check

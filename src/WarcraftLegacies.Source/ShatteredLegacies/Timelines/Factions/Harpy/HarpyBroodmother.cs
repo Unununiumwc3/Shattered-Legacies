@@ -28,7 +28,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     private const float MaxLegTime = 35f;
     private const float EggHatchTime = 15f;
     private const float EggRadius = 175f;
-    private const int MaxFood = 60;
     private const int EggFoodCost = 2;
 
     private const int StateIdle = 0;
@@ -165,8 +164,51 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     private static bool Alive(unit u) =>
       u != null && GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f;
 
-    private static bool CanFitEgg() =>
-      GetPlayerState(Owner, PLAYER_STATE_RESOURCE_FOOD_USED) + EggFoodCost <= MaxFood;
+    private static player CurrentOwner()
+    {
+      if (!Alive(Brood))
+      {
+        return null;
+      }
+
+      var p = GetOwningPlayer(Brood);
+      if (p == null || GetPlayerId(p) >= 24)
+      {
+        return null;
+      }
+
+      if (p != Owner)
+      {
+        Owner = p;
+        for (var i = 0; i < Scavengers.Count; i++)
+        {
+          if (Alive(Scavengers[i]))
+          {
+            SetUnitOwner(Scavengers[i], Owner, true);
+          }
+        }
+      }
+
+      return Owner;
+    }
+
+    private static bool CanFitEgg()
+    {
+      var p = CurrentOwner();
+      if (p == null)
+      {
+        return false;
+      }
+
+      var cap = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP);
+      var ceiling = GetPlayerState(p, PLAYER_STATE_FOOD_CAP_CEILING);
+      if (ceiling > 0 && cap > ceiling)
+      {
+        cap = ceiling;
+      }
+
+      return GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_USED) + EggFoodCost <= cap;
+    }
 
     private static bool WithinHuntingRange(float x, float y, float bx, float by)
     {
@@ -227,7 +269,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy
     private static void Tick()
     {
       Clock += TickEvery;
-      if (Owner == null || !Alive(Brood))
+      if (CurrentOwner() == null || !Alive(Brood))
       {
         return;
       }

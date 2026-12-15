@@ -1,0 +1,122 @@
+{
+  "OldId": "Hpb1",
+  "NewId": "UZa4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 16
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 3
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "umvs",
+      "Value": 235
+    },
+    {
+      "Id": "ubld",
+      "Value": 13
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSaidan Dathrohan.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.97
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Dreadlord"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Balnazzar"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Scarlet Evil)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Balnazzar"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Grand Crusader Dathrohan's mask slips, revealing the Nathrezim lord Balnazzar."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Team Coloured Nathrezim.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDreadLord.blp"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AUcs,AUsl,AUav,AUin,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "upri",
+      "Value": 10
+    }
+  ]
+}

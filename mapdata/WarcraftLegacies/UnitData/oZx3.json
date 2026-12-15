@@ -1,6 +1,5 @@
 {
   "OldId": "oalt",
-  "NewId": "oZx3",
   "Unk": [
     0
   ],
@@ -31,11 +30,6 @@
       "Id": "upap",
       "Type": 3,
       "Value": "unwalkable"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "OZxi,OZxj"
     },
     {
       "Id": "ulum",
@@ -99,6 +93,12 @@
       "Id": "upor",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "Orkn,MD25,OZxi,OZxj"
     }
-  ]
+  ],
+  "NewId": "oZx3"
 }

@@ -50,6 +50,7 @@ trains it (heroes: the altar).
 | hero | Grand Magus of the Kirin Tor | `Hant` | Altar of Knowledge -- needs quest "Outskirts" (Dalaran) [AI: driven] | |
 | hero | Matriarch of Tirisfal | `H09N` | Altar of Knowledge -- needs quest "Return from Exile" (Dalaran) [AI: not driven] | |
 | hero | The Fallen Guardian | `Haah` | Altar of Knowledge -- needs quest "The Fallen Guardian" (Dalaran) [AI: not driven] | |
+| unit | Way Gate Dalaran Siege | `n0AO` | no building of this faction trains it (quest/summon unit) | |
 | unit | Arcanist | `h01I` | Arcane Sanctuary (Magic) | |
 | unit | Hydromancer Dalaran | `nhym` | Arcane Sanctuary (Magic) | |
 | unit | Geomancer | `h02D` | Arcane Sanctuary (Magic) -- needs needs h066 | |
@@ -74,11 +75,12 @@ trains it (heroes: the altar).
 | unit | Bear | `edcm` | Eaoe (Magic) -- needs research Redc | |
 | unit | Sapling | `n05H` | Eaom (Barracks) | |
 | unit | Dryad Druids | `edry` | Eaom (Barracks) -- needs needs e010 | |
-| unit | Siege Ancient | `e012` | Eaom (Barracks) -- needs quest "The War of the Shifting Sands" (Druids) [AI: not driven] | |
-| unit | Druid Of The Talon Druids | `edot` | Eaow (Flyer) | |
-| unit | Faerie Dragon Druids | `efdr` | Eaow (Flyer) -- needs research R09X | |
-| unit | Green Dragon | `n065` | Eaow (Flyer) -- needs research R09X | |
-| unit | Keeper of the Grove | `e00N` | Etol (TownHall), Etoa (Keep), Etoe (Castle) -- needs needs etoe | |
+| unit | Siege Ancient | `e012` | Eaom (Barracks) -- needs needs e010 | |
+| unit | Druid Of The Talon Druids | `edot` | Eaow (FlyingBuilding) | |
+| unit | Faerie Dragon Druids | `efdr` | Eaow (FlyingBuilding) -- needs research R09X | |
+| unit | Green Dragon | `n065` | Eaow (FlyingBuilding) -- needs research R09X | |
+| unit | Keeper of the Grove | `e00N` | Etol (TownHall), Etoa (Keep), Etoe (Castle) -- needs needs etoe; research RK01 | |
+| unit | Heartwood Ancient | `e03H` | Etol (TownHall), Etoa (Keep), Etoe (Castle) -- needs needs etoe; research RK02 | |
 
 ## Fel Horde
 
@@ -86,7 +88,6 @@ trains it (heroes: the altar).
 |---|---|---|---|---|
 | hero | Warchief of the Fel Horde | `N03D` | Altar of Domination | |
 | hero | Warchief of the Blackrock Clan | `Nbbc` | Altar of Domination -- needs quest "Blackrock Unification" (FelHorde) [AI: driven] | |
-| hero | Lord of Outland | `Nmag` | Altar of Domination -- needs quest "The Citadel" (FelHorde) [AI: driven] | |
 | hero | Death Knight Lord | `U02D` | Altar of Domination -- needs quest "Those Who Came Before" (FelHorde) [AI: not driven] | |
 | unit | Focal Demon Gate | `n0AP` | no building of this faction trains it (quest/summon unit) -- needs needs o030 | |
 | unit | Kazzak the Supreme | `n05T` | Altar of Domination (Altar) | |
@@ -104,32 +105,11 @@ trains it (heroes: the altar).
 | unit | Infernal Juggernaut Fel | `nina` | O02Y (TownHall), O02Z (Keep), O030 (Castle) -- needs needs o030; quest "Felsteel Refining" (FelHorde) [AI: not driven] | |
 | unit | Fel Death Knight | `n086` | O02Y (TownHall), O02Z (Keep), O030 (Castle) -- needs needs o030; quest "Those Who Came Before" (FelHorde) [AI: not driven] | |
 
-## Frostwolf
-
-| Kind | Name | Code | Trained at / note | Timeline |
-|---|---|---|---|---|
-| hero | Warchief of the Horde | `Othr` | Oalt | |
-| hero | Chieftain of the Darkspear Tribe | `Orkn` | Oalt -- needs quest "The Darkspear Trolls" (Frostwolf) [AI: driven] | |
-| hero | Chieftain of the Bloodhoof | `Ocbh` | Oalt -- needs quest "The Long March" (Frostwolf) [AI: driven] | |
-| hero | Beastmaster Frostwolf | `Orex` | Oalt -- needs quest "To Tame a Land" (Warsong) [AI: driven] | |
-| unit | Packleader | `h0CN` | Obea (Specialist) -- needs needs ofrt | |
-| unit | Mammoth Wrangler | `h0CO` | Obea (Specialist) -- needs quest "Lone Wanderer" (Frostwolf) [AI: not driven] | |
-| unit | Batrider Frostwolf | `otbr` | Obea (Specialist) -- needs research R09X | |
-| unit | Far Seer | `o00A` | Ogre (TownHall), Ostr (Keep), Ofrt (Castle) -- needs needs ofrt | |
-| unit | Shaman Frostwolf | `oshm` | Osld (Magic) | |
-| unit | Spirit Walker Frostwolf | `ospw` | Osld (Magic) | |
-| unit | Witch Doctor Frostwolf | `odoc` | Osld (Magic) | |
-| unit | Wanderer | `n049` | Otto (SiegeWorkshop) -- needs quest "A Feast for Our Kin" (Frostwolf) [AI: driven]; needs ofor; needs ofrt | |
-| unit | Tauren Gladiator | `o06T` | Otto (SiegeWorkshop) -- needs quest "Ragetotem Tribe" (Frostwolf) [AI: not driven]; needs ofor; needs ofrt | |
-| unit | Tauren Frostwolf | `otau` | Otto (SiegeWorkshop) -- needs quest "The Long March" (Frostwolf) [AI: driven]; needs ofor; needs ofrt | |
-| unit | Catapult | `ocat` | War Camp (Barracks) | |
-| unit | Grunt Frostwolf | `ogru` | War Camp (Barracks) | |
-| unit | Headhunter Frostwolf | `ohun` | War Camp (Barracks) | |
-
 ## Gilneas
 
 | Kind | Name | Code | Trained at / note | Timeline |
 |---|---|---|---|---|
+| hero | Princess of Gilneas | `TGGN` | H02X | |
 | hero | King of Gilneas | `Hhkl` | H02X -- needs quest "Gilneas City" (Gilneas) [AI: not driven] | |
 | hero | Ancient Guardian | `E01E` | H02X -- needs quest "Shrine of the Wolf God" (Gilneas) [AI: not driven] | |
 | hero | Gilnean Lord | `Hpb2` | H02X -- needs quest "The Rebel" (Gilneas) [AI: not driven] | |
@@ -137,7 +117,6 @@ trains it (heroes: the altar).
 | unit | Cyclone Cannon | `o04U` | City Watch (Barracks) -- needs needs h02C | |
 | unit | Shotgunner | `h03L` | City Watch (Barracks) -- needs needs h03O | |
 | unit | Greyguard | `o01V` | H01R (TownHall), H023 (Keep), H02C (Castle) -- needs needs h02C; quest "Gilneas City" (Gilneas) [AI: not driven] | |
-| unit | Princess of Gilneas | `TGGN` | H02X (Altar) | |
 | unit | Armored Wolf | `n06L` | Manor (GilneasManor), Worgen Manor (Specialist) | |
 | unit | Worgen | `o02J` | Manor (GilneasManor), Worgen Manor (Specialist) | |
 | unit | Worgen Shaman | `o06P` | Manor (GilneasManor), Worgen Manor (Specialist) -- needs quest "Shrine of the Wolf God" (Gilneas) [AI: not driven] | |
@@ -249,6 +228,23 @@ trains it (heroes: the altar).
 | unit | Mangonel | `o02F` | Siege Workshop (SiegeWorkshop) | |
 | unit | Scorpion | `e017` | Siege Workshop (SiegeWorkshop) | |
 
+## Orcish Horde
+
+| Kind | Name | Code | Trained at / note | Timeline |
+|---|---|---|---|---|
+| hero | Warchief of the Horde | `Othr` | Oalt | |
+| hero | Warlord of the Warsong Clan | `O06L` | Oalt -- needs quest "Kalimdor Ablaze" (OrcishHorde) [AI: not driven] | |
+| hero | Chieftain of the Warsong Clan | `Ogrh` | Oalt -- needs quest "To Tame a Land" (Frostwolf) [AI: driven] | |
+| unit | Raider Orcish Horde | `orai` | Obea (Specialist) -- needs needs obea | |
+| unit | Wind Rider | `vP53` | Obea (Specialist) -- needs research R09X | |
+| unit | Kor'kron Elite | `n03F` | Ogre (TownHall), Ostr (Keep), Ofrt (Castle) -- needs needs ofrt; research RZ03 | |
+| unit | Blademaster | `o00G` | Ogre (TownHall), Ostr (Keep), Ofrt (Castle) -- needs needs ofrt; research RZo1 | |
+| unit | Far Seer | `o00A` | Osld (Magic) | |
+| unit | Shaman Orcish Horde | `oshm` | Osld (Magic) | |
+| unit | Azerite Siege Engine | `e01M` | Siege Workshop (SiegeWorkshop) | |
+| unit | Demolisher | `ocat` | Siege Workshop (SiegeWorkshop) | |
+| unit | Grunt Orcish Horde | `ogru` | War Camp (Barracks) | |
+
 ## Quel'thalas
 
 | Kind | Name | Code | Trained at / note | Timeline |
@@ -326,30 +322,27 @@ trains it (heroes: the altar).
 | hero | High Priestess of Elune  | `Etyr` | Altar of Watchers -- needs quest "Daughters of the Moon" (Sentinels) [AI: driven] | |
 | hero | Lieutenant of the Watchers | `E025` | Altar of Watchers -- needs quest "Daughters of the Moon" (Sentinels) [AI: driven] | |
 | hero | Leader of the Watchers  | `Ewrd` | Altar of Watchers -- needs quest "Shores of Feathermoon" (Sentinels) [AI: driven] | |
-| unit | Moon Rider | `e022` | Roost (FlyingBuilding) -- needs quest "Gates of Ahn'Qiraj" (Sentinels) [AI: not driven] | |
+| unit | Moon Rider | `e022` | Roost (FlyingBuilding) -- needs quest "Break the Bluff" (Sentinels) [AI: not driven] | |
 | unit | Chimaera Sentinels | `echm` | Roost (FlyingBuilding) -- needs research R09X | |
 | unit | Hippogryph Rider Sentinels | `ehpr` | Roost (FlyingBuilding) -- needs research R09X | |
-| unit | Priestess of the Moon | `h04L` | Sentinel Embassy (Keep), Sentinel Enclave (Castle), Sentinel Outpost (TownHall) -- needs needs n06P | |
+| unit | Priestess of the Moon | `h04L` | Sentinel Embassy (Keep), Sentinel Enclave (Castle), Sentinel Outpost (TownHall) -- needs needs n06P; research RV01 | |
+| unit | Warden | `h045` | Sentinel Embassy (Keep), Sentinel Enclave (Castle), Sentinel Outpost (TownHall) -- needs needs n06P; research RV02 | |
 | unit | Moonhunter | `n06C` | Temple of Elune (Magic) | |
 | unit | Priestess | `e006` | Temple of Elune (Magic) | |
-| unit | Redeemed Highborne | `nnmg` | Temple of Elune (Magic) -- needs quest "Return to the Fold" (Sentinels) [AI: not driven] | |
+| unit | Redeemed Highborne | `nnmg` | Temple of Elune (Magic) | |
 | unit | Archer Sentinels | `earc` | War Academy (Barracks) | |
 | unit | Glaive Thrower Sentinels | `ebal` | War Academy (Barracks) | |
 | unit | Huntress Sentinels | `esen` | War Academy (Barracks) | |
 | unit | Glaive Maiden | `h08V` | Watcher's Bastion (Specialist) -- needs needs n06P | |
-| unit | Guild Ranger | `n034` | Watcher's Bastion (Specialist) -- needs quest "Otherwordly Invaders" (Sentinels) [AI: not driven] | |
-| unit | Warden | `h045` | Watcher's Bastion (Specialist) -- needs quest "Vault of the Wardens" (Sentinels) [AI: driven] | |
+| unit | Guild Ranger | `n034` | Watcher's Bastion (Specialist) -- needs quest "Raze Orgrimmar" (Sentinels) [AI: not driven] | |
 
 ## Skywall
 
 | Kind | Name | Code | Trained at / note | Timeline |
 |---|---|---|---|---|
 | hero | Grand Vizier | `E023` | Altar of Elements | |
-| hero | Lord of the Firelands | `U02K` | Altar of Elements -- needs quest "Emissary of the Firelands" (Skywall) [AI: not driven] | |
 | hero | The Tidehunter | `UELN` | Altar of Elements -- needs quest "Subduing Neptulon" (Skywall) [AI: not driven] | |
 | hero | Windlord | `U01S` | Altar of Elements -- needs quest "The Vortex Pinnacle" (Skywall) [AI: driven] | |
-| unit | Core Hound | `n0CG` | no building of this faction trains it (quest/summon unit) | |
-| unit | Fire Wyrm | `n0CF` | no building of this faction trains it (quest/summon unit) | |
 | unit | Djinn | `u02P` | Djinn Palace (Specialist) | |
 | unit | Efreet | `ls06` | Djinn Palace (Specialist) | |
 | unit | Animated Armor | `o01I` | Foundry (Barracks) | |
@@ -405,6 +398,28 @@ trains it (heroes: the altar).
 | unit | Blood Knight Squire | `h0CE` | Training Quarter (Barracks) -- needs needs h0C6 | |
 | unit | Bowman | `h0CF` | Training Quarter (Barracks) -- needs needs h0C8 | |
 
+## Tauren Tribes
+
+| Kind | Name | Code | Trained at / note | Timeline |
+|---|---|---|---|---|
+| hero | Chieftain of the Bloodhoof | `Ocbh` | Altar of the Ancestors | |
+| hero | Grimtotem Matriarch | `TP83` | Altar of the Ancestors -- needs quest "Link with the Moon" (TaurenTribes) [AI: not driven] | |
+| hero | Beastmaster Tauren Tribes | `Orex` | Altar of the Ancestors -- needs quest "Stonemaul Diplomacy" (TaurenTribes) [AI: not driven] | |
+| unit | Tauren Chieftain | `vP51` | Chief's Lodge (TownHall), Warchief's Lodge (Keep), High Chieftain's Lodge (Castle) -- needs needs othl; research RT01; research RT20 | |
+| unit | Ogre Lord | `vP52` | Chief's Lodge (TownHall), Warchief's Lodge (Keep), High Chieftain's Lodge (Castle) -- needs needs othl; research RT02; research RT21; research RT20 | |
+| unit | Ancestral Spirit | `vP57` | Hall of Elders (Magic) -- needs needs otsl; research RT20 | |
+| unit | Earthcaller | `vP54` | Hall of Elders (Magic) -- needs research RT20 | |
+| unit | Spirit Walker Tauren Tribes | `ospw` | Hall of Elders (Magic) -- needs research RT20 | |
+| unit | Sunwalker Champion | `vP56` | Hall of Elders (Magic) -- needs research RT20 | |
+| unit | Ogre Crusher | `vP58` | Ogre Mound (SiegeWorkshop) -- needs research RT21; research RT20 | |
+| unit | Ogre Magi Tauren Tribes | `n08O` | Ogre Mound (SiegeWorkshop) -- needs research RT21; research RT20 | |
+| unit | Ogre Stone Thrower | `vP50` | Ogre Mound (SiegeWorkshop) -- needs research RT21; research RT20 | |
+| unit | Kodo Beast Tauren Tribes | `okod` | Proving Ground (Barracks) -- needs needs othl; research RT20 | |
+| unit | Bluffwatcher | `n049` | Proving Ground (Barracks) -- needs needs otwm; research RT20 | |
+| unit | Tauren Tauren Tribes | `otau` | Proving Ground (Barracks) -- needs research RT20 | |
+| unit | Spirit Eagle | `vP55` | Wyvern Roost (Specialist) -- needs research R09X; research RT20 | |
+| unit | Spirit Wyvern | `owyv` | Wyvern Roost (Specialist) -- needs research R09X; research RT20 | |
+
 ## The Exodar
 
 | Kind | Name | Code | Trained at / note | Timeline |
@@ -425,27 +440,4 @@ trains it (heroes: the altar).
 | unit | Lightforged Dragoon | `n0BM` | Lightforged Gateway (Specialist) -- needs quest "The Dimensional Ship" (Draenei) [AI: not driven] | |
 | unit | Lightforged Juggernaut | `n0BP` | Lightforged Gateway (Specialist) -- needs quest "The Dimensional Ship" (Draenei) [AI: not driven] | |
 | unit | Lightforged Sharpshooter | `n0BJ` | Lightforged Gateway (Specialist) -- needs quest "The Dimensional Ship" (Draenei) [AI: not driven] | |
-
-## Warsong
-
-| Kind | Name | Code | Trained at / note | Timeline |
-|---|---|---|---|---|
-| hero | Warsong Battlemaster | `O005` | Altar of Conquerors | |
-| hero | Warlord of the Warsong Clan | `O06L` | Altar of Conquerors -- needs quest "Twilight's Reckoning" (Warsong) [AI: not driven] | |
-| hero | Corruptor of the Warsong Clan | `Opgh` | no altar of this faction trains it (quest/summon hero) | |
-| unit | Ogre Warrior | `n07A` | no building of this faction trains it (quest/summon unit) -- needs research R012 | |
-| unit | High Overlord of the Kor'kron | `VSWS` | Altar of Conquerors (Altar) -- needs quest "To Tame a Land" (Warsong) [AI: driven] | |
-| unit | Darkspear Champion | `MD25` | Altar of Conquerors (Altar) -- needs research R037 | |
-| unit | Kor'kron Elite | `n03F` | O00C (TownHall), O02R (Keep), O02S (Castle) -- needs needs o02S | |
-| unit | Raider Warsong | `orai` | O02Q (Specialist) | |
-| unit | Kodo Beast Warsong | `okod` | O02Q (Specialist) -- needs research R00O; needs o02S | |
-| unit | Wind Rider Warsong | `owyv` | O02Q (Specialist) -- needs research R09X | |
-| unit | War Machine | `o00I` | Siege Workshop (SiegeWorkshop) -- needs needs o009; needs o02R | |
-| unit | Azerite Siege Engine | `e01M` | Siege Workshop (SiegeWorkshop) -- needs quest "To Tame a Land" (Warsong) [AI: driven] | |
-| unit | Warlock | `nogn` | Spire (Magic) | |
-| unit | Shadowpriest | `n08E` | Spire (Magic) -- needs research R00K | |
-| unit | Ogre Magi Warsong | `n08O` | Spire (Magic) -- needs research R012 | |
-| unit | Warsong Grunt | `o02M` | War Camp (Barracks) | |
-| unit | Axe Thrower | `otbk` | War Camp (Barracks) -- needs needs o009 | |
-| unit | Blademaster | `o00G` | War Camp (Barracks) -- needs needs o02S | |
 

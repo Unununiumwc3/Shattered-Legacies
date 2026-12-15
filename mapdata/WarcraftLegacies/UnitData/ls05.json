@@ -1,6 +1,5 @@
 {
   "OldId": "ewsp",
-  "NewId": "ls05",
   "Unk": [
     0
   ],
@@ -8,11 +7,6 @@
     {
       "Id": "ubld",
       "Value": 2
-    },
-    {
-      "Id": "ubui",
-      "Type": 3,
-      "Value": "n05Q,eLFA,h03I,n08A,n07N,n08B,sELF,n078,n08L,n07J,h07X"
     },
     {
       "Id": "ucol",
@@ -99,6 +93,12 @@
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNShaper.blp"
+    },
+    {
+      "Id": "ubui",
+      "Type": 3,
+      "Value": "n05Q,eLFA,h03I,n08A,n07N,n08B,n078,n08L,n07J,h07X"
     }
-  ]
+  ],
+  "NewId": "ls05"
 }

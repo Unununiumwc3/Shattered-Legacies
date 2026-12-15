@@ -27,7 +27,8 @@ public sealed class DraeneiFaction : Faction
     : base("The Exodar", playercolor.Mint, @"ReplaceableTextures\CommandButtons\BTNBOSSVelen.blp")
   {
     _asFallback = asFallback;
-    TraditionalTeam = TeamSetup.NightElves;
+    // [SL] (0.84.0, N74): Draenei are a conquered fallback (Conquest), not a Night Elves start pick.
+    TraditionalTeam = asFallback ? null : TeamSetup.NightElves;
     StartingGold = new StartingGold
     {
       Instant = 200,

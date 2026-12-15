@@ -1,6 +1,5 @@
 {
   "OldId": "oalt",
-  "NewId": "o02V",
   "Unk": [
     0
   ],
@@ -31,11 +30,6 @@
       "Id": "upap",
       "Type": 3,
       "Value": "unwalkable"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "N03D,U02D,Nmag,Nbbc,n05T"
     },
     {
       "Id": "ulum",
@@ -93,6 +87,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Summons Heroes and Demi-heroes. "
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "N03D,U02D,OZa2,Nbbc,n05T"
     }
-  ]
+  ],
+  "NewId": "o02V"
 }

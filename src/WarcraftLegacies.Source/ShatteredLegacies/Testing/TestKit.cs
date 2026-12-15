@@ -3,6 +3,7 @@ using MacroTools.Legends;
 using MacroTools.PreplacedWidgets;
 using WCSharp.Shared.Data;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.Shared;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
@@ -140,6 +141,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
     private static void Flyers(player p, float x, float y)
     {
       var gryphon = CreateUnit(p, FourCC("hgry"), x, y, 0f);
+      CreateUnit(p, FourCC("n065"), x, y - 160f, 0f);   // Green Dragon (ucar=5)
+      CreateUnit(p, Objects088.KalecgosDragon, x, y + 160f, 0f); // Kalecgos Dragon Form (ucar=5, utar=air)
+      CreateUnit(p, FourCC("UZwx"), x + 160f, y + 160f, 0f); // Deathwing (ucar=5, ACmi Spell Immune)
+      CreateUnit(p, FourCC("hbot"), x - 200f, y - 160f, 0f); // Transport Ship (native + AirTransport check)
       CreateUnit(p, FourCC("nzep"), x - 200f, y, 0f);
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       SetPlayerTechResearched(hostile, FourCC("Rens"), 1);
@@ -149,10 +154,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       CreateUnit(hostile, FourCC("orai"), x + 450f, y - 40f, 180f);  // Raider (Ensnare)
       CreateUnit(hostile, FourCC("ucry"), x + 450f, y - 120f, 180f); // Crypt Fiend (Web)
       DisplayTimedTextToPlayer(p, 0, 0, 18,
-        "|cffffcc00C6 Flyer Test (0.83.2):|r hgry + Goblin Zeppelin spawned (UNIT_TYPE_FLYING="
+        "|cffffcc00C6 Flyer Test:|r hgry, Green Dragon (n065), Kalecgos Dragon (EZn1), Deathwing (UZwx), Transport Ship (hbot) and Zeppelin spawned (UNIT_TYPE_FLYING="
         + (IsUnitType(gryphon, UNIT_TYPE_FLYING) ? "1" : "0") + ", MoveType=" + I2S((int)gryphon.MoveType)
-        + "). Verify: the gryphon will not fly over water or cliffs (it takes ramps and bridges), Footman cannot hit "
-        + "until netted, Rifleman hits, Ensnare/Web pull down; the zeppelin crosses the sea in a straight line.");
+        + "). Test coastal hbot boarding + Unload Flyers [E] across water, ground pathing, Footman/Rifleman/Ensnare/Web, and zeppelin sky lanes.");
     }
 
     private static void Dalaran(player p, float x, float y)

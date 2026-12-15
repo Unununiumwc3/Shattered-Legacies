@@ -32,6 +32,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SonsOfLotharEvent.Setup(); // 0.83.0 (N26): Lordaeron Hellfire Peninsula -> Turalyon
       GrimBatolDragonsEvent.Setup(); // 0.83.0 (N29): Grim Batol Red Dragons (capturable after Twilight holds it once)
       UtgardeCaptureEvent.Setup(); // 0.83.0 (N33): Utgarde Keep capturable + Vrykul limits for capturer
+      BroodmotherQuest.Setup(); // 0.84.0 (N60): neutral Stonetalon quest awarding the Broodmother wagon
+      FirelandInvasionEvent.Setup(); // 0.84.0 (N64): Old Gods Fireland Invasion + uncontrollable marching Ragnaros
+      ConsortiumContractEvent.Setup(); // 0.84.0 (N65): Aeris Trading Post, Void Rift Dimensius boss & Consortium's Contract
+      ChainedMagtheridonEvent.Setup(); // 0.84.0 (N70): Chained Magtheridon at Black Citadel (Legion unchain quest)
+      Timelines.Factions.EbonBlade.ScourgeEbonBladeQuest.Setup(); // 0.84.0 (N71): Early Acherus + Thassarian for Scourge
+      Timelines.Factions.Quelthalas.SunfuryKiljaedenGuard.Setup(); // 0.84.0 (N73): Sunfury Kil'jaeden only while unconquered
+      Timelines.Core.TemptationManager.Setup(); // 0.84.0 (N67/N68/N69): Legion temptation slot, Horde chain & Forsaken coup
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, Objects088.KalecgosDragon); // one hero in two forms
       AiApi.RegisterHeroFamily(Objects088.KalecgosHuman, FourCC("HZq5"));
       AiApi.RegisterHeroFamily(UNIT_HANT_GRAND_MAGUS_OF_THE_KIRIN_TOR_DALARAN, FourCC("HZq2"));

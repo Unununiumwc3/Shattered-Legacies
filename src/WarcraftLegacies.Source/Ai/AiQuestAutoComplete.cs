@@ -275,7 +275,9 @@ namespace WarcraftLegacies.Source.Ai
           // only for factions of the game start (a later faction's starting quest is a real goal -- e.g. "A Once Great
           // People" of the Scarlet Crusade, the Forsaken's "The Banshee's Rise")
           // These opening campaigns depend on live objectives, including the Legion capturing Argus and upgrading its hall.
-          if (q == f.StartingQuest && (f.Name == "Orcish Horde" || f.Name == "Tauren Tribes" || f.Name == "Legion"))
+          // 0.84.0 (N59): Darkspear Tribe's Echo Isles start quest has no ObjectiveExpire (N42) -- exempt it here.
+          if (q == f.StartingQuest && (f.Name == "Orcish Horde" || f.Name == "Tauren Tribes" || f.Name == "Legion"
+              || f.Name == "Darkspear Tribe" || f.Name == "Zandalari Empire" || f.Name == "Troll Empire"))
           {
             continue;
           }

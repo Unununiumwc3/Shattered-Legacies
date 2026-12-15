@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZaf",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Temptation condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Legion temptation received (90s)"
+    }
+  ]
+}

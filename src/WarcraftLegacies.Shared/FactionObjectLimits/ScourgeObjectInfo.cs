@@ -1,4 +1,5 @@
 ﻿using MacroTools.Shared;
+using WarcraftLegacies.Shared.ShatteredLegacies;
 using static MacroTools.Shared.UnitCategory;
 
 namespace WarcraftLegacies.Shared.FactionObjectLimits;
@@ -71,6 +72,9 @@ public static class ScourgeObjectInfo
     yield return new(UNIT_U00A_SCOURGE_COMMANDER_SCOURGE, 1, new List<UnitCategory> { Support, Summoner });
     yield return new(UNIT_UKTL_ARCHLICH_OF_THE_SCOURGE_SCOURGE_LICH, 1, new List<UnitCategory> { Destroyer, Support, Summoner });
     yield return new(UNIT_UEAR_CHAMPION_OF_THE_SCOURGE_SCOURGE, 1, new List<UnitCategory> { Fighter, Support });
+    // [SL] 0.84.0 (N71): Early Ebon Blade unlocked by Scourge's "The Lich King's Knights" quest (carried into fallback).
+    yield return new(SlObjects.UNIT_UZE0_ACHERUS_EBON_BLADE, 0, Altar);
+    yield return new(SlObjects.UNIT_UZE1_THASSARIAN_EBON_BLADE, 0, new List<UnitCategory> { Tank, Fighter });
 
     //Upgrades
     yield return new(UPGRADE_RUBA_BANSHEE_ADEPT_TRAINING_SCOURGE_RESEARCH, Unlimited);

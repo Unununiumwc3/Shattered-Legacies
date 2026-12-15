@@ -154,14 +154,8 @@ public sealed class OrcishHordeFaction : Faction
     });
     AddQuest(questCrossroads);
 
-    var questSenjinIsles = new QuestSenjinIsles(AllLegends.Orc.Voljin);
-    questSenjinIsles.AddObjective(new ObjectiveQuestResolved(questOrgrimmar)
-    {
-      Progress = QuestProgress.Undiscovered,
-      ShowsInQuestLog = false,
-      ShowsInPopups = false
-    });
-    AddQuest(questSenjinIsles);
+    // [SL] 0.84.0 (N58/N59): Echo Isles / Darkspear Trolls belong to the Trolls start faction (P9);
+    // Ratchet outpost and Trade with Kezan are attached via FactionManager.FactionRegistered (OrcishHordeRatchet).
 
     _bloodPact = AddQuest(new QuestBreakBloodPact(questOrgrimmar));
 

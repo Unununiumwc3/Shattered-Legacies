@@ -16,6 +16,11 @@
       "Value": "Nafien"
     },
     {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "ANsg,AEer,AOhw,AEtq,Aamk"
+    },
+    {
       "Id": "uabi",
       "Type": 3,
       "Value": "AInv"
@@ -66,7 +71,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "A spirit warrior of the Furbolgs. Can learn Entangling Roots, Ancestral Totem, Bear's Charge, and Avatar of Ursoc."
+      "Value": "Keeper of the Sacred Ancestral Totem. The tribes follow whoever proves worthy of holding it. Summon Bear, Entangling Roots, Healing Wave; ultimate Tranquility."
     },
     {
       "Id": "upra",
@@ -81,11 +86,6 @@
     {
       "Id": "ufoo",
       "Value": 0
-    },
-    {
-      "Id": "uhab",
-      "Type": 3,
-      "Value": "AZys,AZu0,AZu1,AZu2,Aamk"
     }
   ]
 }

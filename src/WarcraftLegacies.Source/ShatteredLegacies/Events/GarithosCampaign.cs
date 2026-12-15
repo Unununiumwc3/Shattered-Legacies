@@ -117,8 +117,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       IsGarithosPath = true;
       _startCps = p.GetPlayerData().ControlPoints.Count;
 
-      // No fallback for Garithos; Gilneas remains exclusive to Arthas's timeline
-      SetPlayerTechMaxAllowed(p, HourglassData.DecisionLordaeronGilneas, 0);
+      // No fallback for Garithos; the Scarlet Crusade remains exclusive to Arthas's timeline
+      SetPlayerTechMaxAllowed(p, HourglassData.DecisionLordaeronScarletHarbour, 0);
       SetPlayerTechMaxAllowed(p, FourCC("R0XZ"), 0);
 
       var fac = p.GetPlayerData().Faction;

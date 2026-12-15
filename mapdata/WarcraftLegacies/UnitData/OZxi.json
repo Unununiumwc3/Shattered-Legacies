@@ -1,6 +1,5 @@
 {
   "OldId": "Obla",
-  "NewId": "OZxi",
   "Unk": [
     0
   ],
@@ -106,11 +105,6 @@
       "Value": 0
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": ""
-    },
-    {
       "Id": "ugol",
       "Value": 100
     },
@@ -208,6 +202,12 @@
     {
       "Id": "ulum",
       "Value": 0
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "RZa3"
     }
-  ]
+  ],
+  "NewId": "OZxi"
 }

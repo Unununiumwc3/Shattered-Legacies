@@ -10,9 +10,9 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2104 | 28 | 491 | 1045 | 391 | 62 | 281 |
-| abilities | 1854 | 48 | 709 | 504 | 243 | 253 | 258 |
-| upgrades | 602 | 0 | 147 | 133 | 72 | 35 | 11 |
+| units | 2125 | 26 | 491 | 1045 | 391 | 64 | 279 |
+| abilities | 1861 | 47 | 709 | 505 | 243 | 252 | 259 |
+| upgrades | 624 | 0 | 147 | 133 | 72 | 35 | 11 |
 | items | 119 | 14 | 80 | 28 | 3 | 18 | 209 |
 
 ## Unused in the main map
@@ -36,22 +36,20 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `n03R` | Dalaran Shield Level 2 | unit | main |  |  | unused |
 | `n0EA` | Dalaran Shield Level 3 | unit | main |  |  | unused |
 
-### naga (1)
+### naga (2)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
+| `sELF` | Magma Cavern Complex (Skywall Specialist) | building | main |  | n0CF,n0CG | unused |
 | `nZe1` | Ethereal Fateweaver (Ethereals) | unit | main |  |  | unused |
 
-### nightelf (10)
+### nightelf (7)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
-| `HZy4` | High Priestess of the Aldor (Draenei) | hero | main |  |  | unused |
-| `HZy3` | The Naaru (Draenei) | hero | main |  |  | unused |
 | `n039` | Big Tree (Druids - Malfurion) | unit | stock |  |  | unused |
 | `oZy0` | Defender (Draenei) | unit | main |  |  | unused |
 | `hZy1` | Elekk Knight (draenei) | unit | main |  |  | unused |
-| `nZy0` | Lightforged Warframe (Draenei) | unit | main |  |  | unused |
 | `oZy1` | Luminarch (Draenei) | unit | main |  |  | unused |
 | `hZy0` | Rangari (draenei) | unit | main |  |  | unused |
 | `even` | Spirit of Vengeance | unit | stock |  |  | unused |

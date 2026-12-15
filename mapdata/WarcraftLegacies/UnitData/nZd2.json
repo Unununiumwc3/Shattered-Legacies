@@ -222,6 +222,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Mighty dragon of the Red Dragonflight bound beneath Grim Batol. Limit 4 for whoever holds Grim Batol.|n|n|cffffcc00Attacks land and air units.|r"
+    },
+    {
+      "Id": "ucar",
+      "Value": 5
     }
   ]
 }

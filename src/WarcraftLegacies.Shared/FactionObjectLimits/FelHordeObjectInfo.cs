@@ -1,4 +1,5 @@
 ﻿using MacroTools.Shared;
+using WarcraftLegacies.Shared.ShatteredLegacies;
 using static MacroTools.Shared.UnitCategory;
 
 namespace WarcraftLegacies.Shared.FactionObjectLimits;
@@ -53,7 +54,8 @@ public static class FelHordeObjectInfo
     yield return new(UNIT_N03D_WARCHIEF_OF_THE_FEL_HORDE_FEL, 1, new List<UnitCategory> { Fighter, Support });
     yield return new(UNIT_NBBC_WARCHIEF_OF_THE_BLACKROCK_CLAN_FEL, 1, new List<UnitCategory> { Fighter, Support, Assassin });
     yield return new(UNIT_U02D_DEATH_KNIGHT_LORD_FEL_HORDE, 1, Support);
-    yield return new(UNIT_NMAG_LORD_OF_OUTLAND_FEL, 1, new List<UnitCategory> { Tank, Fighter, Destroyer });
+    // [SL] 0.84.0 (N70): Magtheridon is chained beneath the Black Citadel for Legion; Fel Horde gets Warbringer O'mrogg.
+    yield return new(SlObjects.UNIT_OZA2_WARBRINGER_OMROGG_FEL, 1, new List<UnitCategory> { Tank, Fighter, Destroyer });
 
     yield return new(UPGRADE_ROBF_DEMONIC_FLUX_FEL_HORDE, Unlimited);
     yield return new(UPGRADE_R066_BURNING_OIL_FEL_HORDE, Unlimited);

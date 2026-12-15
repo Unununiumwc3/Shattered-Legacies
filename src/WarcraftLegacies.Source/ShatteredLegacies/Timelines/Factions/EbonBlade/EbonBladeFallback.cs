@@ -11,13 +11,8 @@ using WCSharp.Shared.Data;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
 {
   // 0.80.0 (maintainer): Scourge -> the Knights of the Ebon Blade.
-  // - Trigger: the Frozen Throne lost (WL ruptures it when it is taken: "CAPITAL DAMAGED") AND, if Arthas became the
-  //   Lich King, the Lich King permanently dead (LichKingGone, the turning point's Prerequisite).
-  // - The rest of the Scourge turns Neutral Hostile, its heroes leave.
-  // - Acherus: The Ebon Hold (uZe0, indestructible) rises at AcherusX/Y near Icecrown, the four death knights beside it
-  //   (level 6). Hero-only: Acherus revives them and gives the food.
-  // - A vassal of whoever holds Icecrown Citadel's CP (n04R) -- at the start its holder, else the one who broke the
-  //   throne (the last enemy to damage it) --, never defeated.
+  // 0.84.0 (N71): If Scourge already raised Acherus (uZe0) and Thassarian (UZe1) via "The Lich King's Knights",
+  // keep the existing building and hero (preserving Thassarian's XP & items) instead of spawning duplicates.
   internal static class EbonBladeFallback
   {
     internal const float AcherusX = -2081f; // open ground south-east of Icecrown Citadel (map_query: walkable, buildable)
@@ -80,16 +75,58 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
         keep.Add(glass);
       }
 
+      // 0.84.0 (N71): preserve Scourge's early Acherus and Thassarian across the fallback without duplicates.
+      var spectralHero = Heroes[0]; // Thassarian (UZe1)
+      unit existingHold = null;
+      unit existingThassarian = null;
+      var scan = CreateGroup();
+      GroupEnumUnitsOfPlayer(scan, p, null);
+      unit cur;
+      while ((cur = FirstOfGroup(scan)) != null)
+      {
+        GroupRemoveUnit(scan, cur);
+        var tid = GetUnitTypeId(cur);
+        if (tid == Acherus && existingHold == null && UnitAlive(cur))
+        {
+          existingHold = cur;
+          keep.Add(cur);
+        }
+        else if (tid == spectralHero && existingThassarian == null)
+        {
+          existingThassarian = cur;
+          keep.Add(cur);
+        }
+      }
+
+      DestroyGroup(scan);
+
       var blade = new EbonBladeFaction();
       SwapFaction.Run(p, blade);
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
-      var hold = CreateUnit(p, Acherus, AcherusX, AcherusY, 270f);
+
+      var hold = existingHold ?? CreateUnit(p, Acherus, AcherusX, AcherusY, 270f);
       SetUnitInvulnerable(hold, true);
       AcherusFlight.Start(p, hold); // 0.88.0: the four at level 10 -> "The Ebon Hold Rises", Acherus flies
-      var spectralHero = Heroes[0]; // Thassarian (UZe1)
+
       for (var i = 0; i < Heroes.Length; i++)
       {
+        if (Heroes[i] == spectralHero && existingThassarian != null)
+        {
+          if (!UnitAlive(existingThassarian))
+          {
+            ReviveHero(existingThassarian, HeroX, HeroY, false);
+          }
+
+          if (GetHeroLevel(existingThassarian) < 6)
+          {
+            SetHeroLevel(existingThassarian, 6, false);
+          }
+
+          SetUnitVertexColor(existingThassarian, 145, 220, 255, 130);
+          continue;
+        }
+
         var h = CreateUnit(p, Heroes[i], HeroX + 128f * (i % 2), HeroY - 128f * (i / 2), 270f);
         SetHeroLevel(h, 6, false);
         if (Heroes[i] == spectralHero)

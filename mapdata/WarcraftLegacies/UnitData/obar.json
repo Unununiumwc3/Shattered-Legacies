@@ -46,11 +46,6 @@
       "Value": "RZo0,Robs"
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "ogru,ohun"
-    },
-    {
       "Id": "ulum",
       "Value": 0
     },
@@ -100,6 +95,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Primary troop production building. "
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "ogru,hZa0"
     }
   ]
 }

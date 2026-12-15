@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MacroTools.Factions;
 using MacroTools.Shared;
+using WarcraftLegacies.Shared.ShatteredLegacies;
 using WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.Quests;
@@ -26,6 +27,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       {
         new(Events.Objects0814.ForsakenUndertaker, 0, UnitCategory.Builder),
         new(Events.Objects0820.VengeanceLanding, 0, UnitCategory.TownHall),
+        // 0.84.0 (N69): Varimathras starts trainable at the Altar of the Queen (defects to Legion if D21 is refused)
+        new(SlObjects.UNIT_UZA8_VARIMATHRAS_FORSAKEN, 1, new List<UnitCategory> { UnitCategory.Fighter, UnitCategory.Support }),
       });
     }
 

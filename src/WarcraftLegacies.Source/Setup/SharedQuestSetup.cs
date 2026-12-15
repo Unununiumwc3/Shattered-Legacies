@@ -20,7 +20,7 @@ public static class SharedQuestSetup
   public static void Setup()
   {
     SharedQuestRepository.RegisterQuest(CreateTombOfSargerasQuest());
-    SharedQuestRepository.RegisterQuest(CreateRagnarosQuest());
+    // [SL] 0.84.0 (N64): WL's Blackrock Ragnaros summon removed -- the Old Gods Fireland Invasion always brings Ragnaros.
     SharedQuestRepository.RegisterQuest(CreateYoggSaronQuest());
     SharedQuestRepository.RegisterQuest(CreateDragonsOfNightmareQuest());
     SharedQuestRepository.RegisterQuestFactory(_ => new QuestZinrokhAssembly(new List<Artifact>

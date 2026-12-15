@@ -23,6 +23,11 @@ namespace WarcraftLegacies.Source.Ai
     public const int PriorityNormal = AiGoalPriority.Normal;
     public const int PriorityHigh = AiGoalPriority.High;
     public const int PriorityCritical = AiGoalPriority.Critical;
+    public const int GoalAttackPoint = AiGoalKind.AttackPoint;
+    public const int GoalCaptureCp = AiGoalKind.CaptureCp;
+    public const int GoalKillUnit = AiGoalKind.KillUnit;
+    public const int GoalDefendPoint = AiGoalKind.DefendPoint;
+    public const int GoalHoldPoint = AiGoalKind.HoldPoint;
 
     public static void SetPointGoal(player p, string key, int kind, float x, float y,
       int priority = AiGoalPriority.Normal, float durationSec = 0f, float radius = 600f,

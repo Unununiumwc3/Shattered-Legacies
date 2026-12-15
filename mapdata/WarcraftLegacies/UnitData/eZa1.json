@@ -1,0 +1,74 @@
+{
+  "OldId": "ncta",
+  "NewId": "eZa1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Corrupted Tree of Ages"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs T2)"
+    },
+    {
+      "Id": "uupt",
+      "Type": 3,
+      "Value": "eZa2"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "nZa1"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Aeat,Aro1,Atol"
+    },
+    {
+      "Id": "ugol",
+      "Value": 120
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ufma",
+      "Value": 15
+    },
+    {
+      "Id": "uhpm",
+      "Value": 2100
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCorruptedTreeOfAges.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Upgrade to Corrupted Tree of Ages"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Upgraded satyr hall. Unlocks stronger satyr units and upgrades to Corrupted Tree of Eternity."
+    }
+  ]
+}

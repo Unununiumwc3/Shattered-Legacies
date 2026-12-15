@@ -5,6 +5,7 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
@@ -74,7 +75,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return false;
       }
 
-      // Free Forsaken: no longer on the Scourge's team (or Scourge no longer exists on that team)
+      // Free Forsaken: no longer on the Scourge's team, not conquered, and did not join Legion via D21
+      if (TemptationManager.ForsakenJoinedLegion || Conquest.IsVassal(p))
+      {
+        return false;
+      }
+
       if (FactionManager.TryGetFactionByName("Scourge", out var sc) && sc.Player != null
           && sc.Player.GetPlayerData().Team == data.Team)
       {
@@ -90,8 +96,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       return fac != null && fac.ScoreStatus != ScoreStatus.Defeated && fac.Name == "Sunfury";
     }
 
-    private static bool IsCoreHorde(string name) =>
-      name == "Orcish Horde" || name == "Tauren Tribes";
+    // 0.84.0 (N59/N68): Core Horde includes Trolls and excludes any faction that defected via D18/D19/D20.
+    private static bool IsCoreHorde(string name)
+    {
+      if (name == "Orcish Horde")
+      {
+        return !TemptationManager.OrcsJoinedLegion;
+      }
+
+      if (name == "Tauren Tribes")
+      {
+        return !TemptationManager.TaurenJoinedNightElves;
+      }
+
+      if (name == ZandalariFaction.FactionName || name == ZandalariFaction.ZandalariName
+          || name == ZandalariFaction.EmpireName)
+      {
+        return !TemptationManager.TrollsJoinedOldGods;
+      }
+
+      return false;
+    }
 
     private static bool HordeUnlocked()
     {

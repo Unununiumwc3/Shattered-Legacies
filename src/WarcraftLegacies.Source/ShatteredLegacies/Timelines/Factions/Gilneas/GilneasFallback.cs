@@ -48,6 +48,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
 
     internal const string MercyText =
       "|cffffcc00Greymane's walls have fallen.|r Gilneas begs for mercy and bends the knee to its conqueror.";
+    private const string GodfreyText =
+      "|cffff5555Genn Greymane goes into exile.|r Lord Godfrey takes control of what remains of Gilneas -- and bends the knee to its new masters.";
+    private const string GennReturnText =
+      "|cffffcc00Godfrey's rule collapses.|r Genn Greymane returns from exile to lead his people.";
 
     internal static void Run(player p, TurningPointDef def)
     {
@@ -58,10 +62,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
         keep.Add(hourglass);
       }
 
+      // 0.84.0 (N57): keep Kul Tiras's current team (South Alliance, Great Alliance, Kaldorei Accord, etc.)
+      var currentTeam = p.GetPlayerData().Team ?? TeamSetup.SouthAlliance;
       var gilneas = new GilneasFaction(true);
       SwapFaction.Run(p, gilneas); // first: if it fails, the player keeps his units
       LeaveBehind.RemoveHeroes(p, keep);
-      LeaveBehind.ToNeutralHostile(p, keep);
+      LeaveBehind.ToHeir(p, "Stormwind", keep); // Kul Tiras's old holdings pass to Stormwind if allied, else Neutral Hostile
       var taken = StartArea.Take(p, _units, gilneas);
       var cps = (StartCps.Force(p, UNIT_N046_GILNEAS_CITY) ? 1 : 0)
                 + StartCps.Give(p, UNIT_N08X_KEEL_HARBOR, UNIT_N031_DUSKHAVEN, UNIT_N06V_BLACKWALD,
@@ -70,10 +76,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       var castle = AllLegends.Gilneas.GilneasCastle.Unit;
       var at = castle != null ? castle.GetPosition() : Regions.Gilneas.Center;
       AllLegends.Gilneas.Genn.ForceCreate(p, at, 270f);
-      ChangeTeam.JoinOrAlone(p, TeamSetup.NorthAlliance);
-      // 0.87.0 (maintainer): CONQUERABLE -- in the North Alliance until someone takes Gilneas City; then Gilneas begs
-      // for mercy and serves that player's team (the mercy text, agreed 0.81).
+      ChangeTeam.JoinOrAlone(p, currentTeam);
+      // 0.84.0 (N57/N66): conquered through Gilneas City; Genn Greymane (good) <-> Lord Godfrey (evil, name-only swap)
       Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
+      RosterSwap.RegisterNameSwap(p, UNIT_HHKL_KING_OF_GILNEAS_GILNEAS, "Genn Greymane", "Lord Godfrey");
+      Conquest.OnAlignmentChanged(p, (vassal, evil, _) =>
+      {
+        RosterSwap.ApplyAlignment(vassal, evil);
+        RosterSwap.Announce(evil ? GodfreyText : GennReturnText);
+      });
       p.RepositionCamera(at);
       AiApi.LogPin(def.Faction + " fallback -> Gilneas: " + I2S(taken) + " units, " + I2S(cps) + " more CPs, team "
                    + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name : "-"));

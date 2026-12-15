@@ -9,6 +9,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
     {
       TimelineSystem.Setup();
       Factions.TwilightHammer.TwilightStart.Setup(); // 0.89.0: Twilight's Hammer, a start faction on P20
+      Factions.Zandalari.TrollStart.Setup(); // 0.84.0 (N59): Trolls start faction on P9 (Sen'jin Village) + Tauren N72 quest
     }
   }
 }

@@ -232,7 +232,7 @@ R09P	main	used	Revert Bloodpact	-	Rhde	undead	ReplaceableTextures/CommandButtons
 R09U	main	used	Seal of Blood	(Sunfury)	Rhse	human	ReplaceableTextures\CommandButtons\BTNPotionOfVampirism.blp	h0C9
 R09V	main	used	Storm Crow Form	(Druids)	Rhse	nightelf	ReplaceableTextures\CommandButtons\BTNRavenForm.blp	eaow
 R09W	main	used	Felsteel Refining	(Fel Horde)	Rhse	orc	ReplaceableTextures\CommandButtons\BTNTenebriousArmor.blp	o008,o013,o017,o02Y,o02Z,o030
-R09X	main	used	Flight	(Universal Upgrade)	Rhar	other	ReplaceableTextures\CommandButtons\BTNWing.blp	e010,edob,h02N,h02Y,h048,h06F,h06S,h06U,+20
+R09X	main	used	Flight	(Universal Upgrade)	Rhar	other	ReplaceableTextures\CommandButtons\BTNWing.blp	e010,edob,h02N,h02Y,h048,h06F,h06S,h06U,+19
 R09Y	main	used	Quest Completed: Return to Outland	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 R0A7	main	used	Escape to Theramore	(Dalaran)	Rhde	human	ReplaceableTextures\CommandButtons\BTNOldRock.blp	h002
 R0A8	main	used	Your team controls Jaina Proudmoore	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -267,12 +267,12 @@ RDBD	main	used	Deep Burrow	(C'thun)	Rhse	undead	ReplaceableTextures\CommandButto
 RDTP	main	used	Teleportation	(Dalaran)	Rhde	human	ReplaceableTextures\CommandButtons\BTNStaffOfTeleportation.blp	-
 RELA	main	used	Infused Steel	(skywall)	Remk	nightelf	ReplaceableTextures\CommandButtons\BTNMercenaryArmor.blp	n08A
 RELB	main	used	Bursting Miracles	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNElementalObliteration.blp	n08B
-RELD	main	used	Magma Fire	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNDragonFire2.blp	sELF
+RELD	main	used	Magma Fire	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNDragonFire2.blp	sELF,swSS
 RELG	main	used	Inspiring Gifts	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNMagicBurst.BLP	n08B
 RELL	main	used	Lurking Tempest Adept Training	(Skywall)	Redt	nightelf	ReplaceableTextures\CommandButtons\BTNLightningShield.blp	n07N
 RELO	main	used	Tidal Lord Adept Training	(Skywall)	Rhpt	nightelf	ReplaceableTextures\CommandButtons\BTNWaterBurst.blp	n07N
 RELP	main	used	Shocking Blades	(skywall)	Remk	nightelf	ReplaceableTextures\CommandButtons\BTNPhaseBlade.blp	n08A
-RELS	main	used	Magma Heart	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNSphereOfFire.blp	sELF
+RELS	main	used	Magma Heart	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNSphereOfFire.blp	sELF,swSS
 RELT	main	used	Windforging	(Skywall)	Rhde	nightelf	ReplaceableTextures/CommandButtons/BTNItemForging.blp	n05Q,n05W,n06R,nELC
 RELW	main	used	Whipping Wind Adept Training	(Skywall)	Redt	nightelf	ReplaceableTextures\CommandButtons\BTNPriestAdept.blp	n07N
 REOW	main	used	Offensive Wishes	(Elemental)	Recb	nightelf	ReplaceableTextures\CommandButtons\BTNPhoenixStrike.blp	n08B
@@ -320,9 +320,35 @@ RZ01	main	used	Burning Oil	(Orcish Horde)	Robf	orc	ReplaceableTextures\CommandBu
 RZ02	main	used	Shadow Weaver Adept Training	(Cthun)	Ruba	undead	ReplaceableTextures\CommandButtons\BTNRejuvenation.blp	o00D
 RZ03	main	used	Kor'kron Elites	(Orcish Horde)	Rnsb	orc	ReplaceableTextures\CommandButtons\BTNBlack hand.blp	nZh0,o01B,o02D,ofrt,ogre,ostr
 RZ04	main	used	Far Seer Adept Training	(Orcish Horde)	Rost	orc	ReplaceableTextures\CommandButtons\BTNHex.blp	osld
-RZ05	main	used	Airborne Toxins	(Orcish Horde)	Rolf	orc	ReplaceableTextures\CommandButtons\BTNUnstableConcoction.blp	obea
+RZ05	main	used	Airborne Toxins	(Orcish Horde)	Rolf	orc	ReplaceableTextures\CommandButtons\BTNUnstableConcoction.blp	oZx7
 RZZL	main	used	Quest Completed: The Emperor's Constructs	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa1	main	used	Leave the Great Alliance	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHumanCaptureFlag.blp	nZh0
+RZa2	main	used	Quest Completed: Ratchet Outpost	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZa3	main	used	Quest Completed: The Zandalari Envoy	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZa4	main	used	Quest Completed: Stonemaul Champion	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZa5	main	used	Quest Completed: Shaladrassil Corrupted	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZa6	main	used	Fireland Invasion	(Ahn'Qiraj)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFireLandStrike.blp	n05A
+RZa7	main	used	Tempt: Whispers to the Horde	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFelOrcGrunt.blp	nZh0
+RZa8	main	used	Orcish Horde weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZa9	main	used	Tempt: Varimathras' Envoy	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	nZh0
+RZaa	main	used	Free Forsaken weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZab	main	used	Tempt: The Grand Crusader's Mask	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	nZh0
+RZac	main	used	Free Scarlet Crusade weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZad	main	used	Accept: Embrace the Burning Blade	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFelOrcGrunt.blp	nZh0
+RZae	main	used	Refuse: Defy the Legion	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThrall.blp	nZh0
+RZaf	main	used	Legion temptation received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZag	main	used	Accept: Heed Cenarius' Call	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNKeeperOfTheGrove.blp	nZh0
+RZah	main	used	Refuse: Stand Alone	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroTaurenChieftain.blp	nZh0
+RZai	main	used	Cenarius' call received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZaj	main	used	Accept: Answer N'Zoth's Call	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFacelessOne.blp	nZh0
+RZak	main	used	Refuse: Vol'jin Warchief	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNShadowHunter.blp	nZh0
+RZal	main	used	Old Gods' whispers received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZam	main	used	Accept: Varimathras' Coup	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	nZh0
+RZan	main	used	Refuse: Purge the Dreadlord	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBanshee.blp	nZh0
+RZao	main	used	Varimathras' ultimatum received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZap	main	used	Accept: Embrace Balnazzar	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	nZh0
+RZaq	main	used	Refuse: Purge the Impostor	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	nZh0
+RZar	main	used	Balnazzar's revelation received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZb0	main	used	Quest Completed: Nazjatar Empire	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb1	main	used	Quest Completed: The Bloodcursed Naga	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb2	main	used	Quest Completed: Reel them back	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
@@ -352,38 +378,36 @@ RZcB	main	used	Frozen Throne lost, Lich King dead	(Hourglass condition)	Roch	dem
 RZcC	main	used	Legion Stronghold lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcD	main	used	Kil'sorrow Fortress destroyed	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcE	main	used	Black Temple destroyed	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZcF	main	used	Not available	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcG	main	used	N'Zoth lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcH	main	used	C'Thun lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcI	main	used	Sylvanas Windrunner slain by the Scourge	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZcJ	main	used	Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcK	main	used	Grim Batol and the first Great Hall lost, Cho'gall not alive	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZcL	main	used	Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcM	main	used	Minute 50 and the Great Alliance dissolved	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcN	main	used	Free Forsaken or Sunfury present	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZcP	main	used	Tyr's Hand, Capital Palace, and Stratholme Castle all lost without Scarlet Crusade research	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZcQ	main	used	Mainland troll halls lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZd1	main	used	Fallback: Sunfury	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroBloodElfPrince.blp	nZh0
 RZd2	main	used	Fallback: Theramore	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNJaina.blp	nZh0
 RZd3	main	used	Fallback: Defias Brotherhood	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBanditLord.blp	nZh0
 RZd4	main	used	Fallback: Dark Iron of Shadowforge	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroMountainKing.blp	nZh0
-RZd5	main	used	Fallback: Kezan Enterprise	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroTinker.blp	nZh0
+RZd5	main	used	Fallback: Gilneas	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNGreymane.blp	nZh0
 RZd6	main	used	Fallback: Furbolgs	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFurbolgElder.blp	nZh0
-RZd7	main	used	Fallback: Naga of Nazjatar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNNagaSummoner.blp	nZh0
+RZd7	main	used	Fallback: Satyrs of Satyrnaar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp	nZh0
 RZd8	main	used	The Hour of Madness	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFacelessOne.blp	nZh0
-RZd9	main	used	Fallback: Zandalari	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeadHunterBerserker.blp	nZh0
+RZd9	main	used	Fallback: Bilgewater Cartel	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroTinker.blp	nZh0
 RZdA	main	used	Fallback: Centaur Khans	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	nZh0
 RZdB	main	used	Fallback: Knights of the Ebon Blade	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	nZh0
 RZdC	main	used	Fallback: Draenei	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBOSSVelen.blp	nZh0
 RZdD	main	used	Fallback: Ethereals	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	nZh0
 RZdE	main	used	Fallback: Ashtongue Deathsworn	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDranaiAkama.blp	nZh0
-RZdF	main	used	Conquered, not defeated	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroAvatarOfFlame.blp	nZh0
-RZdG	main	used	Fallback: Harpies	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHarpyQueen.blp	nZh0
+RZdG	main	used	Fallback: Naga of Azshara	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNNagaSummoner.blp	nZh0
 RZdH	main	used	Fallback: Skywall	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroAvatarOfFlame.blp	nZh0
 RZdI	main	used	Betrayal: Forsaken	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBanshee.blp	nZh0
-RZdJ	main	used	Fallback: Gilneas	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNGreymane.blp	nZh0
 RZdK	main	used	Fallback: Dragonmaw	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNRedDragon.blp	nZh0
-RZdL	main	used	Fallback: Gilneas	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNGreymane.blp	nZh0
 RZdM	main	used	Join the Kaldorei Accord	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNTyrande.blp	nZh0
 RZdN	main	used	Form the Horde	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThrall.blp	nZh0
+RZdP	main	used	Fallback: Scarlet Crusade (Scarlet Harbour)	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	nZh0
+RZdQ	main	used	Fallback: Zandalar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeadHunterBerserker.blp	nZh0
 RZe0	main	used	Turn 10	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZe1	main	used	Elite: Stormwind Champions	(elite choice)	Roch	demon	ReplaceableTextures\CommandButtons\BTNTheCaptain.blp	nZh0
 RZe2	main	used	Elite: Paladins	(elite choice)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroPaladin.blp	nZh0
@@ -445,10 +469,8 @@ RZgi	main	used	Elite: Val'kyr	(elite choice)	Roch	demon	ReplaceableTextures\Comm
 RZgj	main	used	Elite: Oil Armada (+Oil Ship Cap)	(elite choice)	Roch	demon	ReplaceableTextures\CommandButtons\BTNGoblinZeppelin.blp	nZh0
 RZgk	main	used	Elite: Orcish Death Knights	(elite choice)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	nZh0
 RZgl	main	used	Elite: Anvilrage Might (Stronger Living)	(elite choice)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroMountainKing.blp	nZh0
-RZj0	main	used	Quest Completed: Matriarch of the Dry Hills	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZj1	main	used	Quest Completed: The Relics of Teldrassil	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZk0	main	used	Wizard Adept Training	(goblin)	Rost	orc	ReplaceableTextures\CommandButtons\BTNShamanAdept.blp	oZk6
-RZk1	main	used	Alchemist Adept Training	(goblin)	Rost	orc	ReplaceableTextures\CommandButtons\BTNDOTAdeptTraining.blp	oZk6
+RZk1	main	used	Alchemist Adept Training	(goblin)	Rost	orc	ReplaceableTextures\CommandButtons\BTNDOTAdeptTraining.blp	oZk6,osld
 RZk2	main	used	Quest Completed: Explosive Engineering	(Frostwolf)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThoriumArmor.blp	-
 RZk3	main	used	Quest Completed: Gadgetzan	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZk5	main	used	Quest Completed: Lumber Market Crash	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
@@ -459,7 +481,7 @@ RZk9	main	used	Horde War Machine	(Warsong-Quest)	Rhse	orc	ReplaceableTextures\Co
 RZka	main	used	Solo Upgrade	(Global Dummy)	Rguv	unknown	ReplaceableTextures\CommandButtons\BTNGlyph.blp	-
 RZkb	main	used	Backpack	(Orc)	Ropm	orc	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	-
 RZkc	main	used	Needs to be Made	-	Rnsb	naga	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
-RZko	main	used	Improved Oil Refining	(Kezan Enterprise)	Rhar	orc	ReplaceableTextures\CommandButtons\BTNOilStation.blp	hZq0
+RZko	main	used	Improved Oil Refining	(Bilgewater Cartel)	Rhar	orc	ReplaceableTextures\CommandButtons\BTNOilStation.blp	hZq0
 RZm0	main	used	Tier 4	(Universal Upgrade)	Rhar	human	ReplaceableTextures\CommandButtons\BTNFourthUgrade.blp	-
 RZm1	main	used	Horde War Machine	(Warsong-Quest)	Rhse	orc	ReplaceableTextures\CommandButtons\BTNBundleOfLumber.blp	-
 RZm2	main	used	Solo Upgrade	(Global Dummy)	Rguv	unknown	ReplaceableTextures\CommandButtons\BTNGlyph.blp	-
@@ -485,7 +507,7 @@ RZr2	main	used	No refugees from Fel Horde yet	(Condition)	Roch	demon	Replaceable
 RZr3	main	used	No refugees from Illidan yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZr4	main	used	No refugees from Sunfury yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZr6	main	used	No refugees from Black Empire yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZr7	main	used	No refugees from Frostwolf / Warsong yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZr7	main	used	No refugees from Orcish Horde / Frostwolf / Warsong yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZr9	main	used	No refugees from Tauren Tribes yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZra	main	used	No refugees from Ahn'qiraj yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZrb	main	used	No refugees from Lordaeron yet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -532,9 +554,9 @@ RZy4	main	used	Spiritual Infusion	(Warsong-Frostwolf-Fel Horde)	Rhan	orc	Replace
 RZy5	main	used	Needs to be Made	-	Rnsb	naga	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 RZy6	main	used	Portal to Orgrimmar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNPortal.blp	nZh0
 RZy7	main	used	Dragonmaw Port held	(condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZy8	main	used	Thick Hide	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThickFur.blp	oZu1
-RZy9	main	used	Ursine Fury	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBerserkForTrolls.blp	oZu1
-RZya	main	used	Ancestral Vigor	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	oZu1
+RZy8	main	used	Thick Hide	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThickFur.blp	-
+RZy9	main	used	Ursine Fury	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBerserkForTrolls.blp	-
+RZya	main	used	Ancestral Vigor	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	-
 Redc	main	used	Druid of the Claw Adept Training	(Druids)	Redc	nightelf	ReplaceableTextures\CommandButtons\BTNDOCAdeptTraining.blp	eaoe
 Redt	main	used	Druid of the Talon Advanced Training	(Druids)	Redt	nightelf	ReplaceableTextures\CommandButtons\BTNDOTAdeptTraining.blp	eaow
 Reib	main	used	Improved Bows	(Light Blue Research)	Reib	nightelf	ReplaceableTextures\CommandButtons\BTNImprovedBows.blp	e00L
@@ -545,12 +567,12 @@ Reuv	main	used	Ultravision	(Light Blue Research)(Brown Research)	Reuv	nightelf	R
 Rews	main	used	Well Spring	-	Rews	nightelf	ReplaceableTextures\CommandButtons\BTNWellSpring.blp	edob
 Rhac	main	used	Improved Masonry	(Yellow/Purple/Orange/Green/Dark Green Research)	Rhac	human	ReplaceableTextures\CommandButtons\BTNStoneArchitecture.blp	h03O,h048,h06F,h07O,h0A3,hZi7,hbla,hlum
 Rhan	main	used	Animal War Training	(Dark Green/Purple Research)	Rhan	human	ReplaceableTextures\CommandButtons\BTNAnimalWarTraining.blp	h06E,hbar
-Rhar	main	used	Copper Armor Plating	(Universal Upgrade)	Rhar	human	ReplaceableTextures\CommandButtons\BTNHumanArmorUpOne.blp	e010,edob,h02N,h02Y,h03I,h03O,h048,h06F,+24
+Rhar	main	used	Copper Armor Plating	(Universal Upgrade)	Rhar	human	ReplaceableTextures\CommandButtons\BTNHumanArmorUpOne.blp	e010,eZa4,edob,h02N,h02Y,h03I,h03O,h048,+25
 Rhcd	main	used	Cloud	(Quel'thalas)	Rhcd	human	ReplaceableTextures\CommandButtons\BTNCloudOfFog.blp	h03J
 Rhfl	main	used	Flare	(Ironforge)	Rhfl	human	ReplaceableTextures\CommandButtons\BTNFlare.blp	h07C,hZi5
 Rhfs	main	used	Fragmentation Shards	(Yellow Research)	Rhfs	human	ReplaceableTextures\CommandButtons\BTNFragmentationBombs.blp	h07C,hZi5
 Rhhb	main	used	Storm Hammers	(Khaz Modan)	Rhhb	human	ReplaceableTextures\CommandButtons\BTNStormHammer.blp	hgra
-Rhme	main	used	Copper Forged Weaponry	(Universal Upgrade)	Rhme	human	ReplaceableTextures\CommandButtons\BTNSteelMelee.blp	e010,edob,h02N,h02Y,h03I,h03O,h048,h06F,+24
+Rhme	main	used	Copper Forged Weaponry	(Universal Upgrade)	Rhme	human	ReplaceableTextures\CommandButtons\BTNSteelMelee.blp	e010,eZa4,edob,h02N,h02Y,h03I,h03O,h048,+25
 Rhpt	main	used	Priest Adept Training	(Quel'Thalas)	Rhpt	human	ReplaceableTextures\CommandButtons\BTNPriestAdept.blp	h034
 Rhri	main	used	Long Rifles	(Ironforge)	Rhri	human	ReplaceableTextures\CommandButtons\BTNDwarvenLongRifle.blp	h07C,hZi5
 Rhse	main	used	Magic Sentry	-	Rhse	human	ReplaceableTextures\CommandButtons\BTNMagicalSentry.blp	h035
@@ -567,8 +589,8 @@ Ropg	main	used	Pillage	(Pink/Grey Research)	Ropg	orc	ReplaceableTextures\Command
 Rorb	main	used	Reinforced Defenses	(Fel Horde/Orcish Horde/Tauren Tribes)	Rorb	orc	ReplaceableTextures\CommandButtons\BTNReinforcedBurrows.blp	o009,o031,o042,oZk5,ofor,otwm
 Rosp	main	used	Spiked Barricades	(Fel Horde/Orcish Horde/Tauren Tribes)	Rosp	orc	ReplaceableTextures\CommandButtons\BTNSpikedBarricades.blp	o009,o031,o03J,oZk5,oZm5,oZw5,ofor,otwm
 Rost	main	used	Shaman Adept Training	(Orcish Horde)	Rost	orc	ReplaceableTextures\CommandButtons\BTNShamanAdept.blp	osld
-Rovs	main	used	Envenomed Spears	(Orcish Horde)	Rovs	orc	ReplaceableTextures\CommandButtons\BTNEnvenomedSpear.blp	o02Q,oZw7,obea
-Rowd	main	used	Witch Doctor Adept Training	(Orcish Horde)	Rowd	orc	ReplaceableTextures\CommandButtons\BTNWitchDoctorAdept.blp	osld
+Rovs	main	used	Envenomed Spears	(Orcish Horde)	Rovs	orc	ReplaceableTextures\CommandButtons\BTNEnvenomedSpear.blp	o02Q,oZw7,oZx7
+Rowd	main	used	Witch Doctor Adept Training	(Orcish Horde)	Rowd	orc	ReplaceableTextures\CommandButtons\BTNWitchDoctorAdept.blp	oZx6
 Rows	main	used	Improved Pulverize	(Frostwolf)	Rows	orc	ReplaceableTextures\CommandButtons\BTNSmash.blp	otto
 Rowt	main	used	Spirit Walker Adept Training	(Frostwolf)	Rowt	orc	ReplaceableTextures\CommandButtons\BTNSpiritWalkerAdeptTraining.blp	-
 Ruba	main	used	Banshee Grandmaster Training	(Scourge Research)	Ruba	undead	ReplaceableTextures\CommandButtons\BTNShamanScroll.blp	utod

@@ -1,0 +1,62 @@
+{
+  "OldId": "nenc",
+  "NewId": "nZa2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Corrupted Ent"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs)"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "RZa5"
+    },
+    {
+      "Id": "ugol",
+      "Value": 28
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "uhpm",
+      "Value": 700
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "udef",
+      "Value": 3
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Corrupted Ent"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A heavy Nightmare-twisted treant unlocked by reaching Shaladrassil."
+    }
+  ]
+}

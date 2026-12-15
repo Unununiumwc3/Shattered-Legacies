@@ -44,12 +44,12 @@ public sealed class ObjectInfoRepository
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.NazjatarObjectInfo.GetAllObjectLimits()); // [SL] (0.84)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.DefiasObjectInfo.GetAllObjectLimits()); // [SL] (0.85)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.CentaurObjectInfo.GetAllObjectLimits()); // [SL] (0.85)
-    AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.HarpyObjectInfo.GetAllObjectLimits()); // [SL] (0.85)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.DarkIronObjectInfo.GetAllObjectLimits()); // [SL] (0.86)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.DarkIronForcesObjectInfo.GetAllObjectLimits()); // [SL] (0.87)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.FurbolgObjectInfo.GetAllObjectLimits()); // [SL] (0.86)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.EbonBladeObjectInfo.GetAllObjectLimits()); // [SL] (0.80)
     AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.EtherealObjectInfo.GetAllObjectLimits()); // [SL] (0.83.0, N13)
+    AddFactionObjectInfo(ShatteredLegacies.FactionObjectLimits.SatyrObjectInfo.GetAllObjectLimits()); // [SL] (0.84.0, N61)
     AddFactionObjectInfo(ScourgeObjectInfo.GetAllObjectLimits());
     AddFactionObjectInfo(SentinelsObjectInfo.GetAllObjectLimits());
     AddFactionObjectInfo(SkywallObjectInfo.GetAllObjectLimits());

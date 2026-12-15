@@ -9,7 +9,7 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
   {
     public static IEnumerable<ObjectInfo> GetAllObjectLimits()
     {
-      yield return new(1211118924, 1, Support); // H05L KatherineProudmoore
+      // 0.84.0 (N58): H05L Katherine Proudmoore removed (Bilgewater Cartel is the Orcs' fallback, not Kul Tiras's)
       yield return new(1750757680, 200); // hZq0 OilRefinery
       yield return new(1381657455, 200); // RZko OilRefining
       yield return new(1868722036, 200); // obot TransportShip

@@ -52,6 +52,18 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1382380147, 200); // Rers research
       yield return new(1378889782, 200); // R006 research
       yield return new(1378889795, 200); // R00C research
+      // 0.84.0 (N59): Darkspear & Horde troll roster moved from Orcs/Tauren + Zul's path Hakkar
+      yield return new(1332898670, 1, Support); // Orkn Vol'jin
+      yield return new(1296314933, 1, Support); // MD25 Rokhan
+      yield return new(1431986485, 1, Destroyer); // UZa5 Hakkar (locked to 0 until Zul's path ritual)
+      yield return new(1869116782, 200, Marksman); // ohun Headhunter
+      yield return new(1868853091, 200, Support); // odoc Witch Doctor
+      yield return new(1869898354, 12, Flyer); // otbr Batrider
+      yield return new(1870031982, 200, Shop); // ovln Voodoo Lounge
+      yield return new(1383036531, 200); // Rovs Envenomed Spears
+      yield return new(1383036772, 200); // Rowd Witch Doctor Adept Training
+      yield return new(1381642293, 200); // RZ05 Airborne Toxins
+      yield return new(1381654835, 1); // RZa3 Quest Completed: The Zandalari Envoy
     }
   }
 }

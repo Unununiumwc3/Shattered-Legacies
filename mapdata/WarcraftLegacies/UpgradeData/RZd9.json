@@ -35,7 +35,7 @@
       "Level": 1,
       "Id": "gar1",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeadHunterBerserker.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp"
     },
     {
       "Level": 1,
@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Fallback: Zandalari"
+      "Value": "Fallback: Bilgewater Cartel"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Fallback: Zandalari"
+      "Value": "Fallback: Bilgewater Cartel"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "King Rastakhan swears the Zandalari trolls to your conqueror -- you play them at Zuldazar, sworn to whoever holds it."
+      "Value": "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel cut a deal at Ratchet: you play the Bilgewater Cartel, sworn to Orgrimmar's conqueror -- then to whoever holds Kezan. Reclaim Kezan and amass 20,000 gold."
     }
   ]
 }

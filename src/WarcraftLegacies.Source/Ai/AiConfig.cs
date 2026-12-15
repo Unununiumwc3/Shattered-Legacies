@@ -137,7 +137,9 @@ public static class AiConfig
     new EarlyQuest("The Long March", 12),              // Frostwolf
     new EarlyQuest("To Tame a Land", 13),              // Frostwolf
     new EarlyQuest("Blackrock Unification", 15),       // Fel Horde
-    new EarlyQuest("The Darkspear Trolls", 15),        // Frostwolf
+    new EarlyQuest("Ratchet Outpost", 15),              // Orcish Horde (0.84.0 N58)
+    new EarlyQuest("Retake the Echo Isles", 10),        // Darkspear Tribe (0.84.0 N59)
+    new EarlyQuest("Stonemaul Champion", 12),           // Tauren Tribes (0.84.0 N72)
   };
 
   // v32: a perma-dead legend that WL brings back in a NEW FORM is removed again when a BOT owns it.

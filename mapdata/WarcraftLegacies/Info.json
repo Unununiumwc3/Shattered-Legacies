@@ -6,7 +6,7 @@
   "MapName": "Shattered Legacies",
   "MapAuthor": "Based on Warcraft Legacies by Technopig, Vampirika, Madsen",
   "MapDescription": "When your capital falls, your faction does not. Every faction carries more than one story: rise again as something new, betray your allies, or break away and fight alone. Play with friends, against bots, or both.",
-  "RecommendedPlayers": "17 Players ",
+  "RecommendedPlayers": "18 Players ",
   "CameraBounds": {
     "BottomLeft": {
       "X": -28160,
@@ -188,6 +188,21 @@
       },
       "AllyLowPriorityFlags": 262144,
       "AllyHighPriorityFlags": 262664,
+      "EnemyLowPriorityFlags": 0,
+      "EnemyHighPriorityFlags": 0
+    },
+    {
+      "Id": 8,
+      "Controller": 1,
+      "Race": 2,
+      "Flags": 1,
+      "Name": "Darkspear Tribe",
+      "StartPosition": {
+        "X": -8832,
+        "Y": -4928
+      },
+      "AllyLowPriorityFlags": 0,
+      "AllyHighPriorityFlags": 0,
       "EnemyLowPriorityFlags": 0,
       "EnemyHighPriorityFlags": 0
     },
@@ -395,7 +410,7 @@
     },
     {
       "Flags": 7,
-      "Players": 33,
+      "Players": 289,
       "Name": "Horde"
     }
   ],
@@ -575,7 +590,7 @@
       "Availability": 0
     },
     {
-      "Players": 15999,
+      "Players": 16255,
       "Id": 875573330,
       "Level": 0,
       "Availability": 0
@@ -1163,19 +1178,19 @@
       "Availability": 0
     },
     {
-      "Players": 2057,
+      "Players": 2313,
       "Id": 1496395858,
       "Level": 3,
       "Availability": 0
     },
     {
-      "Players": 2057,
+      "Players": 2313,
       "Id": 1496395858,
       "Level": 2,
       "Availability": 0
     },
     {
-      "Players": 2057,
+      "Players": 2313,
       "Id": 1496395858,
       "Level": 1,
       "Availability": 0
@@ -1187,25 +1202,25 @@
       "Availability": 0
     },
     {
-      "Players": 2304,
+      "Players": 2048,
       "Id": 1412509778,
       "Level": 4,
       "Availability": 0
     },
     {
-      "Players": 2304,
+      "Players": 2048,
       "Id": 1412509778,
       "Level": 3,
       "Availability": 0
     },
     {
-      "Players": 2304,
+      "Players": 2048,
       "Id": 1412509778,
       "Level": 2,
       "Availability": 0
     },
     {
-      "Players": 2304,
+      "Players": 2048,
       "Id": 1412509778,
       "Level": 1,
       "Availability": 0
@@ -1961,13 +1976,13 @@
       "Availability": 0
     },
     {
-      "Players": 4090,
+      "Players": 3834,
       "Id": 825241682,
       "Level": 2,
       "Availability": 0
     },
     {
-      "Players": 4090,
+      "Players": 3834,
       "Id": 825241682,
       "Level": 1,
       "Availability": 0
@@ -2201,25 +2216,25 @@
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1496395858,
       "Level": 7,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1496395858,
       "Level": 6,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1496395858,
       "Level": 5,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1496395858,
       "Level": 4,
       "Availability": 0
@@ -2231,43 +2246,43 @@
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 7,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 6,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 5,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 4,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 3,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 2,
       "Availability": 0
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1513173074,
       "Level": 1,
       "Availability": 0
@@ -2333,7 +2348,7 @@
       "Availability": 0
     },
     {
-      "Players": 384,
+      "Players": 128,
       "Id": 1429352530,
       "Level": 1,
       "Availability": 0
@@ -2399,7 +2414,7 @@
       "Availability": 0
     },
     {
-      "Players": 384,
+      "Players": 128,
       "Id": 1717727058,
       "Level": 1,
       "Availability": 0
@@ -4057,7 +4072,7 @@
       "Id": 875573358
     },
     {
-      "Players": 133,
+      "Players": 389,
       "Id": 875573352
     },
     {
@@ -4445,7 +4460,7 @@
       "Id": 1919842159
     },
     {
-      "Players": 260,
+      "Players": 4,
       "Id": 1836086127
     },
     {
@@ -4453,7 +4468,7 @@
       "Id": 1801614447
     },
     {
-      "Players": 1129,
+      "Players": 1385,
       "Id": 1144008808
     },
     {
@@ -4537,7 +4552,7 @@
       "Id": 1952544622
     },
     {
-      "Players": 2573,
+      "Players": 2829,
       "Id": 1684566885
     },
     {
@@ -4949,7 +4964,7 @@
       "Id": 1412509807
     },
     {
-      "Players": 2573,
+      "Players": 2829,
       "Id": 1836344421
     },
     {
@@ -5005,39 +5020,39 @@
       "Id": 1885698670
     },
     {
-      "Players": 15,
+      "Players": 271,
       "Id": 1835167591
     },
     {
-      "Players": 3,
+      "Players": 259,
       "Id": 1668444787
     },
     {
-      "Players": 11,
+      "Players": 267,
       "Id": 1919906419
     },
     {
-      "Players": 11,
+      "Players": 267,
       "Id": 1735550822
     },
     {
-      "Players": 3,
+      "Players": 259,
       "Id": 1936551799
     },
     {
-      "Players": 27,
+      "Players": 283,
       "Id": 1868852327
     },
     {
-      "Players": 27,
+      "Players": 283,
       "Id": 1937010546
     },
     {
-      "Players": 27,
+      "Players": 283,
       "Id": 1818588275
     },
     {
-      "Players": 3,
+      "Players": 259,
       "Id": 1851880307
     },
     {
@@ -5069,7 +5084,7 @@
       "Id": 1885430638
     },
     {
-      "Players": 13,
+      "Players": 269,
       "Id": 1852796781
     },
     {
@@ -5493,7 +5508,7 @@
       "Id": 959459445
     },
     {
-      "Players": 2049,
+      "Players": 2305,
       "Id": 942747749
     },
     {
@@ -6141,7 +6156,7 @@
       "Id": 1110519919
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1379151982
     },
     {
@@ -7189,23 +7204,23 @@
       "Id": 1128345704
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1819044165
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1144074309
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1345335381
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1110585429
     },
     {
-      "Players": 388,
+      "Players": 132,
       "Id": 859123822
     },
     {
@@ -7777,7 +7792,7 @@
       "Id": 1110454345
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1412968513
     },
     {
@@ -8245,11 +8260,11 @@
       "Id": 1329803374
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 893464648
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1429745736
     },
     {
@@ -8441,7 +8456,7 @@
       "Id": 892350575
     },
     {
-      "Players": 1,
+      "Players": 257,
       "Id": 1093808213
     },
     {
@@ -8461,7 +8476,7 @@
       "Id": 1211183205
     },
     {
-      "Players": 13,
+      "Players": 269,
       "Id": 1378955337
     },
     {
@@ -8469,7 +8484,7 @@
       "Id": 1278423112
     },
     {
-      "Players": 11,
+      "Players": 267,
       "Id": 1362178121
     },
     {
@@ -8513,7 +8528,7 @@
       "Id": 1295003765
     },
     {
-      "Players": 2573,
+      "Players": 2829,
       "Id": 1093677157
     },
     {
@@ -8533,7 +8548,7 @@
       "Id": 1211183177
     },
     {
-      "Players": 388,
+      "Players": 132,
       "Id": 808530003
     },
     {

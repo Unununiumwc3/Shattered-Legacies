@@ -14,18 +14,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
   public sealed class KezanEnterpriseFaction : Faction
   {
     public KezanEnterpriseFaction()
-      : base(KezanEnterpriseConfig.Name, playercolor.Peanut, @"ReplaceableTextures\CommandButtons\BTNGoblinPrince.blp")
+      : base(KezanEnterpriseConfig.Name, playercolor.Red, @"ReplaceableTextures\CommandButtons\BTNGoblinPrince.blp")
     {
-      ControlPointDefenderUnitTypeId = UNIT_H09W_CONTROL_POINT_DEFENDER_KULTIRAS; // Kul Tiras' survivors hold them
-      Nicknames = new List<string> { "kezan", "goblin", "goblins", "ke" };
+      ControlPointDefenderUnitTypeId = UNIT_N0B6_CONTROL_POINT_DEFENDER_FROSTWOLF; // 0.84.0 (N58): Horde successor
+      Nicknames = new List<string> { "bilgewater", "cartel", "kezan", "goblin", "goblins", "bc" };
       ProcessObjectInfo(KezanEnterpriseObjectInfo.GetAllObjectLimits());
     }
 
     public override void OnRegistered()
     {
-      var engineering = new QuestExplosiveEngineering();
-      AddQuest(engineering);
-      StartingQuest = engineering;
+      var claimKezan = new QuestClaimKezan();
+      AddQuest(claimKezan);
+      StartingQuest = claimKezan;
+      AddQuest(new QuestExplosiveEngineering());
       AddQuest(new QuestGadgetzan());
       // 0.60: no Western Expansion (maintainer: the Sentinels are probably dead by then)
       // a capital of a slot whose pick may have replaced it: only while it exists (WL's objective needs the unit)

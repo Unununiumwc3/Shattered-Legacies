@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZao",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Temptation condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Varimathras' ultimatum received (90s)"
+    }
+  ]
+}

@@ -43,6 +43,7 @@ ShatteredLegacies/
     DungeonObjects.g.cs         GENERATED (tools/shattered-legacies/content/void_dungeons.py): CP & gate types
   Terrain/
     ForestLine.cs, Seals.cs     invulnerable Ashenvale forest line; Deepholm <-> Ny'alotha & AQ <-> Nerubian Tunnels seals
+    SkyLanes.cs, AirTransport.cs  airship straight-flight sky lanes; human naval transport fallback for flyers, Deathwing & Kalecgos (`AZa4`)
   Events/                       Theramore / Jaina, Kalecgos (The Nexus), creep bosses, elite choices, Kalimdor <->
                                 Northrend crossing, quilboar plague, Garithos campaign, Portal to Orgrimmar,
                                 TeamVictory (11 members), Satyrnaar (Legion / Black Empire), RecallCapitals (Zuldazar /
@@ -71,29 +72,34 @@ ShatteredLegacies/
       TimelineSystem.cs         attaches the quests (FactionRegistered), HQ checks, bot decisions, effects
       Hourglass.cs              the Hourglass of Fate buildings and their per-player research limits
       HourglassData.g.cs        GENERATED (tools/shattered-legacies/timelines/gen_hourglass.py): its object ids
-      Conquest.cs, LastConqueror.cs, ExclusivePath.cs  conquered vassals, their first master, one-claim paths
+      Conquest.cs, LastConqueror.cs, ExclusivePath.cs  conquered vassals, alignment swaps, first master, one-claim paths
+      Alignment.cs, RosterSwap.cs, Exile.cs            0.84.0 (N66): team alignment helper, name/skin/hero swaps, exile
+      TemptationManager.cs, TemptationChains.cs        0.84.0 (N67-N69): Legion temptation slot, Horde chain & Forsaken coup
+      ObjectiveHeroChannelAt.cs                        0.84.0 (N68/N70): reusable any-hero channel objective
       Effects/                  SwapFaction, LeaveBehind, StartArea, ChangeTeam, SplitFaction, Spawn, StartCps,
                                 TurnLevy, HeroRevival, Instance -- the building blocks of turning points
       Factions/<Faction>/         content per WL faction or new faction -- the template is in "Timelines" 3 below
-      Quelthalas/               Quel'thalas -> WL's Sunfury (QuelthalasFallback)
-      Forsaken/                 Quel'thalas' betrayal -> the Forsaken (ForsakenBetrayal, split, Vengeance Landing HQ)
-      Dalaran/                  Dalaran soft fallback to Theramore (RZd2/RZc2)
-      Gilneas/                  Lordaeron / Scarlet Crusade -> Kingdom of Gilneas
-      Kultiras/                 Kul Tiras -> Kezan Enterprise (KultirasFallback)
+      Quelthalas/               Quel'thalas -> WL's Sunfury (`QuelthalasFallback`, `SunfuryKiljaedenGuard`)
+      Forsaken/                 Quel'thalas' betrayal -> the Forsaken (`ForsakenBetrayal`, Howling Fjord seat, Varimathras)
+      Dalaran/                  Dalaran soft fallback to Theramore (`RZd2`/`RZc2`)
+      Gilneas/                  Kul Tiras -> Kingdom of Gilneas (`GilneasFallback`, Genn / Lord Godfrey)
+      ScarletCrusade/           Guaranteed Scarlet Crusade fallback at Scarlet Harbour + Conquest & Balnazzar swap (`ScarletFallback`)
       Ashtongue/                the Ashtongue Deathsworn (Illidari fallback): purification, income, Quests/
       Illidari/                 IllidariFallback
-      KezanEnterprise/          the Kezan Enterprise (24p goblin tree): oil, trade, Bribe (0.83.0), Refugee Slave Camps, Quests/
-      Ethereals/                the Ethereals (Fel Horde fallback; 0.83.0: Aeris Nexus HQ, 5-unit roster, Soul Ledger, 3 quests)
+      KezanEnterprise/          Orcish Horde -> Bilgewater Cartel (`BilgewaterFallback`, `OrcishHordeRatchet`, oil, trade, Bribe, Slave Camps)
+      Ethereals/                the Ethereals (Fel Horde fallback; pre-fall `ConsortiumContractEvent`, Dimensius boss, trimmed caravans)
       TwilightHammer/           the Twilight's Hammer (P20 start faction): Deepholm snake, Deathwing (45m, lifesteal, drain, permadeath), Hour of Madness
       Dragonmaw/                the Dragonmaw Clan (Twilight's Hammer fallback at Dragonmaw Port)
-      Zandalari/                the Zandalari Empire (Orcish Horde fallback at Zuldazar)
-      Nazjatar/                 the Naga of Azshara (Sentinels fallback in Nazjatar void dungeon)
-      Defias/, Centaur/, Harpy/ Defias Brotherhood (Deadmines + Brutus arena + Plunder + Stromgarde handover), Centaur Khans, Harpies
-      DarkIron/, DarkIronForces/  Dark Iron of Shadowforge (Ironforge fallback, town-hall-free tech tree since 0.83.0)
-      Furbolg/                  Furbolg Tribes (Druids fallback in Timbermaw Hold, Nordrassil Claw drop, Grizzlemaw Northrend stump)
-      EbonBlade/                Knights of the Ebon Blade (Scourge fallback, hero-only, flying Acherus)
-      Draenei/                  the Draenei (Legion fallback; ObjectiveLegionBroken watches Legion Stronghold CP nZvt; flying Exodar)
-      Skywall/                  Skywall (Ahn'Qiraj fallback at Lost City / Vortex Pinnacle)
+      Zandalari/                P9 start faction Darkspear Tribe -> Zandalari Empire -> Troll Empire (`TrollStart`, soft Zandalar fallback, Hakkar)
+      Nazjatar/                 the Naga of Azshara (Black Empire fallback in Nazjatar void dungeon)
+      Satyrs/                   the Satyrs of Satyrnaar (Sentinels fallback; Xavius forest corruption, Shaladrassil, Dire Maul lords)
+      Defias/, Centaur/         Defias Brotherhood (Deadmines + Brutus arena + Plunder + Stromgarde handover), Centaur Khans
+      Harpy/                    `HarpyBroodmother.cs` only (Harpy faction removed; Broodmother awarded by neutral `Events/BroodmotherQuest.cs`)
+      DarkIron/, DarkIronForces/  Dark Iron of Shadowforge (Ironforge fallback, town-hall-free tech tree; Firelands reward on Ragnaros kill)
+      Furbolg/                  Furbolg Tribes (Druids fallback in Timbermaw Hold, Nordrassil Claw drop, Timbermaw / Deadwood Bloodmaw swap)
+      EbonBlade/                Knights of the Ebon Blade (Scourge fallback + early `ScourgeEbonBladeQuest` Acherus & Thassarian)
+      Draenei/                  the Draenei (Legion fallback; `HZa0` Darkened Naaru swap; flying Exodar)
+      Skywall/                  Skywall (Ahn'Qiraj fallback; pre-fall Vortex Pinnacle & Lost City levy seats, Firelands moved to `FirelandInvasionEvent`)
       Heroes088/                shared custom hero spell logic (0.88+)
 ```
 
@@ -138,73 +144,67 @@ path. The design behind it (vocabulary, decision register D1-D17, every slot) is
 this section is how it is built. The sections keep their numbers (code comments cite them: "Timelines 0", "3", "4").
 Parts are older than 0.80.0 -- a review is in `docs/TODO.md`.
 
-### 0. The fallback map today (0.83.0)
+### 0. The fallback map today (0.84.0)
 
 Every successor is **conquered, not defeated** unless the table says otherwise: it serves the TEAM of its SEAT's
 holder (`Core/Conquest`, migrating automatically if its overlord changes team); at first that is the conqueror of the
-old faction (`Core/LastConqueror`). "Undefeatable" = its halls cannot be destroyed. Soft team victory (`Events/TeamVictory`)
-triggers when any team reaches 11 members. Fallbacks get no second fallback.
+old faction (`Core/LastConqueror`). Alignment-driven roster swaps (`Core/Alignment`, `Core/RosterSwap`, `Core/Exile`)
+fire only when good <-> evil alignment flips. "Undefeatable" = its halls cannot be destroyed. Soft team victory
+(`Events/TeamVictory`) triggers when any team reaches 11 members. Fallbacks get no second fallback.
 
 | Slot | Turning point | Base | Seat (whoever holds it is the master) | Team at the start | Undefeatable | Code |
 |---|---|---|---|---|---|---|
-| Lordaeron | Scarlet Crusade (WL) | Tyr's Hand | -- | own | no | WL |
-| Lordaeron | Gilneas | Gilneas | Gilneas City (mercy text) | North Alliance | no | `Factions/Gilneas` |
-| Scarlet Crusade | Gilneas (Tyr's Hand, Capital Palace, Stratholme Castle lost) | Gilneas | Gilneas City | North Alliance | no | `Factions/Gilneas` |
+| Lordaeron | Scarlet Crusade (WL `R0XZ` or guaranteed Scarlet Harbour fallback `RZdP`) | Tyr's Hand / Crimson Cathedral | Tyr's Hand (`n02W`) or Scarlet Harbour (`nZvq`); Balnazzar (`UZa4`) under evil master | Lordaeron's team (`keepTeam`) | no | WL + `Factions/ScarletCrusade` |
 | Dalaran | Theramore (`RZd2`/`RZc2` soft fallback when Violet Citadel falls) | Theramore | Jaina's Sanctum (taken at 0 life; Jaina a dreadlord under evil holder) | Dalaran keeps faction | no | `Factions/Dalaran` + `Events/TheramoreJaina` |
-| Quel'thalas | Sunfury | Netherstorm | Netherstorm CP | Outland / own (eligible for The Horde) | no | `Factions/Quelthalas` |
-| Quel'thalas | Forsaken (betrayal, a split) | Vengeance Landing (HQ), Undercity | -- | Scourge's, free later (eligible for The Horde) | no | `Factions/Forsaken` |
+| Quel'thalas | Sunfury | Netherstorm | Netherstorm CP (`The Deceiver` only while unconquered) | Outland / own (eligible for The Horde) | no | `Factions/Quelthalas` |
+| Quel'thalas | Forsaken (betrayal, a split) | Vengeance Landing (HQ), Undercity | Howling Fjord (`n02J`) before Undercity, then Undercity CP; Sylvanas exiled on D21 coup | Scourge's, free later (eligible for The Horde) | no | `Factions/Forsaken` |
 | Stormwind | Defias Brotherhood | the Deadmines (void dungeon + Brutus arena) | Deadmines | the conqueror's | yes | `Factions/Defias` |
-| Ironforge | Dark Iron of Shadowforge | Shadowforge (void dungeon, town-hall-free tech tree) | Throne Room | the conqueror's | yes | `Factions/DarkIron` |
-| Kul Tiras | Kezan Enterprise | Kezan (oil, trade, Bribe, Refugee Slave Camps) | Kezan | own (`keepTeam`) | no | `Factions/KezanEnterprise` |
-| Druids | Furbolgs | Timbermaw Hold + Grizzlemaw stump (Northrend) | Claw of Ursoc (drops near Nordrassil) | the conqueror's, then Claw carrier's | yes | `Factions/Furbolg` |
-| Sentinels | Naga of Azshara | Nazjatar (void dungeon) | Eternal Palace | the conqueror's | yes | `Factions/Nazjatar` |
-| Orcish Horde | Zandalari | Zuldazar | Zuldazar | the conqueror's | yes | `Factions/Zandalari` |
-| Tauren Tribes | Centaur Khans | Thunder Bluff and the khans' huts | Thunder Bluff | the conqueror's | yes | `Factions/Centaur` |
-| Scourge | Knights of the Ebon Blade | Acherus (hero-only; flies once the four reach lv10) | Icecrown Citadel | the conqueror's | yes | `Factions/EbonBlade` |
-| Legion | Draenei (`ObjectiveLegionBroken`: `nZvt` CP before summon, `u00G` after) | the Exodar (flying ship) | the Exodar's bridge | the conqueror's | no | `Factions/Draenei` |
-| Fel Horde | Ethereals | Aeris Landing (`oZc0` Aeris Nexus HQ, 5-unit roster, crystal caravans, 3 quests) | Oshu'gun | own, until Oshu'gun is taken (`keepTeam`) | no | `Factions/Ethereals` |
+| Ironforge | Dark Iron of Shadowforge | Shadowforge (void dungeon, town-hall-free tech tree; Firelands units on Ragnaros kill) | Throne Room | the conqueror's | yes | `Factions/DarkIron` |
+| Kul Tiras | Gilneas (`RZd5`) | Gilneas (behind Greymane Wall; Genn / Lord Godfrey name swap) | Gilneas City (mercy text) | Kul Tiras's current team (`keepTeam`) | no | `Factions/Gilneas` |
+| Druids | Furbolgs | Timbermaw Hold + Grizzlemaw stump (Timbermaw / Deadwood Bloodmaw swap) | Claw of Ursoc (drops near Nordrassil) | the conqueror's, then Claw carrier's | yes | `Factions/Furbolg` |
+| Sentinels | Satyrs of Satyrnaar (`RZd7`) | Satyrnaar (Xavius forest corruption, Alzzin & Zevrim; bound / unleashed) | Satyrnaar CP (`n07C` Felwood) | the CP holder's | no | `Factions/Satyrs` |
+| Orcish Horde | Bilgewater Cartel (`RZd9`) | Ratchet outpost (Kezan won by quest; Gazlowe / Gallywix swap; 20k gold goal) | Kezan | Orgrimmar's conqueror's | no | `Factions/KezanEnterprise` |
+| Darkspear Tribe (P9) | Zandalar (`RZdQ` soft fallback to itself) | Sen'jin / Echo Isles -> Zuldazar (Vol'jin / Zul + Hakkar on D20) | Zuldazar (conquerable on Zul's path) | Horde (keeps Troll faction) | no | `Factions/Zandalari` |
+| Tauren Tribes | Centaur Khans | Thunder Bluff and the khans' huts (Tauren get ogre hero Mok'Morokk `OZa0`) | Thunder Bluff | the conqueror's | yes | `Factions/Centaur` |
+| Scourge | Knights of the Ebon Blade | Acherus (early Acherus + Thassarian carried across; hero-only, flies at lv10) | Icecrown Citadel | the conqueror's | yes | `Factions/EbonBlade` |
+| Legion | Draenei (`ObjectiveLegionBroken`: `nZvt` CP before summon, `u00G` after) | the Exodar (flying ship; `HZa0` Darkened Naaru under evil master) | the Exodar's bridge | the conqueror's | no | `Factions/Draenei` |
+| Fel Horde | Ethereals | Aeris Landing (`oZc0` Aeris Nexus HQ; pre-fall Consortium's Contract & lv12 Dimensius) | Oshu'gun | own, until Oshu'gun is taken (`keepTeam`) | no | `Factions/Ethereals` |
 | Twilight's Hammer (P20 start in Deepholm snake; Deathwing at 45m + Hour of Madness) | Dragonmaw Clan | Dragonmaw Port | Dragonmaw Port | Grim Batol's holder / Cho'gall's killer | yes | `Factions/Dragonmaw` |
 | Illidari | Ashtongue Deathsworn | the Black Temple | Black Temple CP | the destroyer's | no | `Factions/Ashtongue` |
-| Black Empire | Harpies | Stonetalon | the caged Broodmother | the slayer's | yes | `Factions/Harpy` |
-| Ahn'qiraj | Skywall | the Lost City, the Vortex Pinnacle | the Vortex Pinnacle | the slayer's | yes | `Factions/Skywall` |
-| Skywall | -- (Hourglass info row "Conquered, not defeated") | -- | -- | -- | -- | `TimelineCatalog` |
+| Black Empire | Naga of Azshara (`RZdG`) | Nazjatar (void dungeon) | Eternal Palace | N'Zoth's slayer's | yes | `Factions/Nazjatar` |
+| Ahn'qiraj | Skywall | Lost City & Vortex Pinnacle (both pre-fall levy seats; Firelands moved to Fireland Invasion) | the Vortex Pinnacle | Pinnacle holder's / C'Thun's slayer's | yes | `Factions/Skywall` |
 
 Shared paths: `ExclusivePath` (`Core/`) -- one destination, claimed once (`TwilightHammerFallback.Path` = the
-Dragonmaw, `HordeRoute` = the Zandalari). Twilight's Hammer starts in Deepholm (P20, `TwilightStart`), sacrifices
-armies at the ritual circle to forge Deathwing (wakes at turn 45+, 10 HP/s drain, 15% lifesteal, permanent death),
-exits via `QuestRitualOfTheRift`, and can trigger the one-time Hour of Madness (`RZd8`/`RZc8`).
+Dragonmaw). Twilight's Hammer starts in Deepholm (P20, `TwilightStart`), sacrifices armies at the ritual circle to
+forge Deathwing (wakes at turn 45+, 10 HP/s drain, 15% lifesteal, permanent death), exits via `QuestRitualOfTheRift`,
+and can trigger the one-time Hour of Madness (`RZd8`/`RZc8`). The Harpy faction is removed; the Broodmother wagon is
+awarded by the neutral Stonetalon quest `Events/BroodmotherQuest.cs`.
 
-**Planned changes to this table (0.84.0 direction, NOT built)** -- the design is in `docs/DESIGN.md`, "Timelines" 8
-and 15 - 18; the work items in `docs/TODO.md`, "Timeline direction 0.84.0". Until they are done the table above stays
-the truth.
-
-| Row today | Becomes | What has to change in the built code (summary) | TODO |
-|---|---|---|---|
-| Lordaeron -> Gilneas; Scarlet Crusade -> Gilneas | removed; Kul Tiras -> Gilneas (South) | two catalog definitions go, one new; Gilneas' trigger, team and Hourglass rows | N57 |
-| Lordaeron -> Scarlet Crusade (WL) | guaranteed: Scarlet Harbour if Tyr's Hand is lost; a conquered vassal; Balnazzar under an evil master | a new turning point, a conquest registration on WL's faction, a Balnazzar hero type | N62 |
-| Kul Tiras -> Kezan Enterprise | Orcish Horde -> **Bilgewater Cartel** (renamed); Kezan won by quest | catalog, faction name / colour / leader, `keepTeam` own team -> conquered vassal, bot data keyed by the new name | N58 |
-| Orcish Horde -> Zandalari (`HordeRoute`) | removed; the Zandalari become the trolls' start content (P9) and soft fallback | `HordeRoute` / `ZandalariFallback.FromHorde` go; a new start faction in a new player slot | N58, N59 |
-| Sentinels -> Naga | Sentinels -> **Satyrs of Satyrnaar** (new faction) | a new faction; `SatyrnaarEvent` becomes its seat | N61 |
-| Black Empire -> Harpies | Black Empire -> **Naga** | `NazjatarFallback` triggers on N'Zoth; the Harpy faction goes, the Broodmother becomes a quest reward | N60 |
-| Ahn'qiraj -> Skywall | stays; Firelands content out of Skywall; Vortex Pinnacle / Lost City as pre-fall levy seats | `SkywallObjectInfo`, `SkywallFaction` quests, `SkywallFallback` seat | N63 |
-| (Skywall's Fireland Invasion) | an Old Gods event, turn 8 - 15, Ragnaros uncontrollable | the quest moves; Ragnaros' legend, the Sulfuron Spire's train list | N64 |
-| Fel Horde -> Ethereals | stays; a neutral Consortium quest before the fall; Dimensius as a level-12 boss | the caravans for a contract holder; a Dimensius boss spawn | N65 |
-| Quel'thalas -> Forsaken (split) | seat Howling Fjord; Varimathras; the Legion's coup temptation | `ForsakenBetrayal` seat; a new hero; an exile helper | N69 |
-| Dalaran -> Theramore (Jaina's dreadlords) | the evil test becomes the team alignment rule | `TheramoreJaina`'s evil list -> one shared alignment helper | N66 |
-
-The satyrs' Satyrnaar (`Events/SatyrnaarEvent.cs`, "Diplomatic Accords & Faction Interactions" below) changes with
-N61: it is held through the CP in front of it, cannot be destroyed, and becomes the satyrs' seat.
-
-### Diplomatic Accords & Faction Interactions (0.83.0)
+### Diplomatic Accords, Temptations & Faction Interactions (0.83.0 - 0.84.0)
 
 - **Kaldorei Accord (`RZdM`) & The Horde (`RZdN`)** (`Events/DiplomaticAccords.cs`): late-game Hourglass votes at
   `(2, 1)`. Kaldorei Accord unlocks at minute 50 while the Great Alliance is dissolved (all living South Alliance +
   Night Elves); The Horde unlocks once free Forsaken or Sunfury (Sunfury only, not Quel'thalas) exists (`>= 3` votes
-  including all living Orcish Horde & Tauren Tribes). Bots always vote immediately; conquered vassals follow their
-  overlords onto the new team (`Conquest.cs`).
-- **Satyrnaar (`Events/SatyrnaarEvent.cs`)**: Ashenvale stronghold (`oZs0`) with satyrs & demi-hero Xavius. Claimed by
-  the Burning Legion (`QuestWhispersOfXavius`, hero + Kalimdor CP or summon) or -- only after Legion uses its Draenei
-  fallback -- by the Black Empire (`QuestXaviusNewMaster`).
+  including all living non-defected core Horde: Orcish Horde, Tauren Tribes, Trolls). Bots always vote immediately;
+  conquered vassals follow their overlords onto the new team (`Conquest.cs`).
+- **Burning Legion Temptation Slot & Horde Chain (`Timelines/Core/TemptationManager.cs`, `TemptationChains.cs`)**:
+  Immovable Argus Kil'jaeden (`nZa6`) directs one temptation slot at a time (500g offer on weakened free Orcs D18,
+  free Forsaken D21, or free Scarlet Crusade D22; 90s Accept/Refuse timer; closes permanently if Sunfury summons
+  Kil'jaeden). D18 Orcs accepting permanently replaces Thrall with **Neeru Fireblade (`OZa3`)** (fails `"The World-Shaman"`)
+  and triggers D19 Tauren (Cenarius' Call -> Night Elves) and D20 Trolls (Vol'jin Warchief vs N'Zoth's Call -> Old Gods
+  + Zul'Gurub Hakkar summoning ritual).
+- **Fireland Invasion (`Events/FirelandInvasionEvent.cs`)**: Old Gods (Ahn'Qiraj) quest (Turn 8 research `RZa6` on
+  `n05A`, or Turn 15 guaranteed even if C'Thun fell early) unleashes Sulfuron Spire (`swSS`), Hyjal fire waves, and an
+  uncontrollable marching Ragnaros (`N00D` carrying Sulfuras). Dark Iron slaying Ragnaros unlocks Core Hounds & Fire
+  Wyrms (`hZi9`). WL's Blackrock pedestal `QuestRagnaros` is removed (bot skips cleanly when pedestal is absent).
+- **Chained Magtheridon (`Events/ChainedMagtheridonEvent.cs`)**: Magtheridon (`nZa5`) starts chained at the Black
+  Citadel (`n055`); Fel Horde gets Warbringer O'mrogg (`OZa2`) from `QuestHellfireCitadel`, while Legion channels 60s
+  at the Black Citadel to free Magtheridon (`Nmag`).
+- **Consortium's Contract & Dimensius (`Events/ConsortiumContractEvent.cs`)**: Aeris Trading Post (`nZa4`) and
+  Netherstorm Void Rift (`nZa3`) stand from start; level-12 hero summons raid-boss Dimensius (`nZc6`), and holding
+  Halaa + visiting Aeris runs raidable crystal caravans until Fel Horde falls.
+- **Satyrnaar (`Events/SatyrnaarEvent.cs`)**: permanently invulnerable Ashenvale stronghold (`oZs0`) owned by whoever
+  holds `SatyrConfig.SeatCp` (`n07C` Felwood); grants satyr limits to Legion/Black Empire and serves as the Satyrs' seat.
 - **Blood of Mannoroth (`Events/BloodOfMannorothEvent.cs`)**: Fel Horde drinks at the Fountain of Blood (`RZo4` +4 flat
   damage across all Fel Horde units) and channels 3 minutes to revive 1.5x Mannoroth with a 4000-range Command Aura
   (`AZd0`), revivable at the Fel Horde altar (`o02V`).

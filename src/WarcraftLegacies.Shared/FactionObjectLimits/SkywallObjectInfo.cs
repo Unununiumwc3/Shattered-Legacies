@@ -31,8 +31,7 @@ public static class SkywallObjectInfo
     yield return new(UNIT_OETL_TIDAL_LORD_SKYWALL, 6, new List<UnitCategory> { Destroyer, Summoner, Support });
     yield return new(UNIT_U02P_DJINN_SKYWALL, 4, Support, limitIncreaseHint: "completing Druids Demise");
     yield return new(UNIT_LS06_EFREET_SKYWALL, 4, new List<UnitCategory> { Destroyer, Support }, limitIncreaseHint: "completing Druids Demise");
-    yield return new(UNIT_N0CG_CORE_HOUND_RAGNAROS, 12, Fighter);
-    yield return new(UNIT_N0CF_FIRE_WYRM_RAGNAROS, 2, new List<UnitCategory> { Marksman, Destroyer });
+    // [SL] 0.84.0 (N63): Core Hound (n0CG) and Fire Wyrm (n0CF) leave Skywall (moved to Fireland Invasion / Dark Iron).
 
     yield return new(UNIT_H07X_SHIPYARD_SKYWALL_SHIPYARD, Unlimited, Shipyard);
     yield return new(UNIT_ETRS_NIGHT_ELF_TRANSPORT_SHIP_DRUIDS_SENTINELS, Unlimited);
@@ -44,7 +43,7 @@ public static class SkywallObjectInfo
     yield return new(UNIT_H0BA_JUGGERNAUT_NIGHTELVES, Unlimited);
     yield return new(UNIT_H0B8_BOMBARD_NIGHTELVES, Unlimited);
 
-    yield return new(UNIT_U02K_LORD_OF_THE_FIRELANDS_SKYWALL, 1, new List<UnitCategory> { Tank, Summoner, Support });
+    // [SL] 0.84.0 (N63): Lord of the Firelands (U02K) leaves Skywall (Ragnaros leads the Old Gods Fireland Invasion).
     yield return new(UNIT_E023_GRAND_VIZIER_SKYWALL, 1, new List<UnitCategory> { Destroyer, Support });
     yield return new(UNIT_U01S_WINDLORD_SKYWALL, 1, new List<UnitCategory> { Destroyer, Support });
     yield return new(UNIT_UELN_THE_TIDEHUNTER_SKYWALL, 1, Destroyer);
@@ -55,8 +54,7 @@ public static class SkywallObjectInfo
     yield return new(UPGRADE_RELL_LURKING_TEMPEST_ADEPT_TRAINING_SKYWALL, Unlimited);
     yield return new(UPGRADE_RELW_WHIPPING_WIND_ADEPT_TRAINING_SKYWALL, Unlimited);
     yield return new(UPGRADE_RELO_TIDAL_LORD_ADEPT_TRAINING_SKYWALL, Unlimited);
-    yield return new(UPGRADE_RELD_MAGMA_FIRE_ELEMENTAL, Unlimited);
-    yield return new(UPGRADE_RELS_MAGMA_HEART_ELEMENTAL, Unlimited);
+    // [SL] 0.84.0 (N63): Magma Fire (RELD) and Magma Heart (RELS) leave Skywall with the Firelands units.
     yield return new(UPGRADE_REOW_OFFENSIVE_WISHES_ELEMENTAL, Unlimited);
     yield return new(UPGRADE_RELB_BURSTING_MIRACLES_ELEMENTAL, Unlimited);
     yield return new(UPGRADE_RELG_INSPIRING_GIFTS_ELEMENTAL, Unlimited);

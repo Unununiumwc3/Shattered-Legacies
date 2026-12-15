@@ -1,4 +1,5 @@
 using MacroTools.ControlPoints;
+using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
@@ -18,22 +19,38 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     internal const float SatyrX = -14360f;
     internal const float SatyrY = 7088f;
 
-    private static readonly int AvulId = FourCC("Avul");
     private static unit _building;
     private static bool _claimed;
+    private static bool _ownedBySatyrs;
     private static bool _blackEmpireOffered;
     private static QuestData _legionQuest;
     private static QuestData _blackEmpireQuest;
+    private static player _lastSeatHolder;
+    private static readonly System.Collections.Generic.HashSet<Faction> GrantedLimits = new();
 
     internal static bool Claimed => _claimed;
     internal static unit Building => _building;
 
+    internal static void HandToSatyrs(player satyrPlayer)
+    {
+      _ownedBySatyrs = true;
+      _claimed = true;
+      if (_building != null && GetUnitTypeId(_building) != 0)
+      {
+        SetUnitInvulnerable(_building, true);
+        SetUnitOwner(_building, satyrPlayer, true);
+      }
+    }
+
     internal static void Setup()
     {
       _building = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Objects0830.Satyrnaar, SatyrX, SatyrY, 270f);
-      SetUnitInvulnerable(_building, true);
+      SetUnitInvulnerable(_building, true); // 0.84.0 (N61): permanently indestructible
       // 0.83.1 (maintainer): after the summon the Legion's north teleporter brings the bots here (not Northrend)
       AiApi.SetSummonedTeleporterTarget(SatyrX, SatyrY - 300f);
+
+      // 0.84.0 (N61): Satyrnaar belongs to whoever holds the CP in front of it (until the Satyrs fallback arrives).
+      AiApi.Every("satyrnaar seat", 2f, SyncSeatOwner);
 
       var t = CreateTimer();
       TimerStart(t, 1.5f, false, () =>
@@ -49,18 +66,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         });
       });
 
-      // 2026-12-12 decision: Black Empire can claim Satyrnaar ONLY after the Legion has used its fallback ("Draenei")
+      // Black Empire can claim Satyrnaar ONLY after the Legion has used its Draenei fallback ("The Exodar")
       AiRepeat watch = null;
       watch = AiApi.Every("satyrnaar black empire watch", 5f, () =>
       {
-        if (_claimed || _blackEmpireOffered || _building == null || GetUnitTypeId(_building) == 0
-            || GetUnitState(_building, UNIT_STATE_LIFE) <= 0.405f)
+        if (_claimed || _ownedBySatyrs || _blackEmpireOffered || _building == null || GetUnitTypeId(_building) == 0)
         {
           watch.Stop();
           return;
         }
 
-        if (FactionManager.TryGetFactionByName("Draenei", out _))
+        if (FactionManager.TryGetFactionByName("The Exodar", out _))
         {
           _blackEmpireOffered = true;
           watch.Stop();
@@ -144,18 +160,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       _claimed = true;
       var p = winner.Player;
 
-      // Hand Satyrnaar over and make it destructible from now on
-      UnitRemoveAbility(_building, AvulId);
-      SetUnitInvulnerable(_building, false);
+      // Hand Satyrnaar over while keeping it permanently invulnerable (0.84.0 N61)
+      SetUnitInvulnerable(_building, true);
       SetUnitOwner(_building, p, true);
-
-      // Grant Satyr & Xavius demi-hero limits (worker u00D or n0B5 is already in each faction's own limits!)
-      winner.ModObjectLimit(Objects0830.SatyrTrickster, 12);
-      winner.ModObjectLimit(Objects0830.SatyrShadowdancer, 12);
-      winner.ModObjectLimit(Objects0830.SatyrSoulstealer, 8);
-      winner.ModObjectLimit(Objects0830.SatyrHellcaller, 6);
-      winner.ModObjectLimit(Objects0830.SatyrShadowmancer, 6);
-      winner.ModObjectLimit(Objects088.Xavius, 1);
+      GrantSatyrLimits(winner);
 
       // Spawn Lord Xavius & an opening warband beside Satyrnaar
       var xav = CreateUnit(p, Objects088.Xavius, SatyrX, SatyrY - 240f, 270f);
@@ -189,6 +197,50 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       AiApi.LogPin("Satyrnaar claimed by " + winner.Name + " (P" + I2S(GetPlayerId(p)) + ")");
+    }
+
+    private static void GrantSatyrLimits(Faction fac)
+    {
+      if (fac == null || !GrantedLimits.Add(fac))
+      {
+        return;
+      }
+
+      fac.ModObjectLimit(Objects0830.SatyrTrickster, 12);
+      fac.ModObjectLimit(Objects0830.SatyrShadowdancer, 12);
+      fac.ModObjectLimit(Objects0830.SatyrSoulstealer, 8);
+      fac.ModObjectLimit(Objects0830.SatyrHellcaller, 6);
+      fac.ModObjectLimit(Objects0830.SatyrShadowmancer, 6);
+      fac.ModObjectLimit(Objects088.Xavius, 1);
+    }
+
+    private static void SyncSeatOwner()
+    {
+      if (_ownedBySatyrs || _building == null || GetUnitTypeId(_building) == 0)
+      {
+        return;
+      }
+
+      var cp = AiApi.SafeCp(Timelines.Factions.Satyrs.SatyrConfig.SeatCp);
+      if (cp == null || cp.Unit == null)
+      {
+        return;
+      }
+
+      var holder = GetOwningPlayer(cp.Unit);
+      if (holder == _lastSeatHolder || holder == null || GetPlayerId(holder) >= 24)
+      {
+        return;
+      }
+
+      _lastSeatHolder = holder;
+      SetUnitInvulnerable(_building, true);
+      SetUnitOwner(_building, holder, true);
+      var fac = MacroTools.Extensions.PlayerExtensions.GetPlayerData(holder).Faction;
+      if (fac != null && (fac.Name == "Legion" || fac.Name == "Black Empire"))
+      {
+        GrantSatyrLimits(fac);
+      }
     }
   }
 }

@@ -6,7 +6,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
 {
   // 0.80.5 (TODO C4, maintainer): THE FOOD CAP COMES FROM CONTROL POINTS, for everyone (humans and bots alike).
   //   cap = max(Minimum, Base + PerCp x held CPs), at most the faction's food maximum (WL's FoodMaximum: 200, 250 for
-  //   the Legion / Scourge / Fel Horde ..., 60 for the Centaur and the Harpies).
+  //   the Legion / Scourge / Fel Horde ..., 60 for the Centaur).
   // Food buildings (and the CPs' own +3 food) are still needed -- but only up to that cap: the cap is WC3's food
   // ceiling (PLAYER_STATE_FOOD_CAP_CEILING), set every 2 s (WL's Faction sets it to FoodMaximum when a faction
   // arrives; the next pass corrects it). The scoreboard's food column shows it ([SL] FactionMultiboard.FoodCap); every

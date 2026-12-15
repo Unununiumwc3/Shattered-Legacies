@@ -7,7 +7,7 @@ public sealed class SkywallLegends
 {
   public LegendaryHero Ertan { get; }
   public LegendaryHero Aqir { get; }
-  public LegendaryHero Ragnaros { get; }
+  // [SL] 0.84.0 (N63): Ragnaros hero removed from Skywall (leads Old Gods Fireland Invasion instead).
   public LegendaryHero Neptulon { get; }
   public Capital Vortex { get; }
 
@@ -23,12 +23,6 @@ public sealed class SkywallLegends
     {
       UnitType = UNIT_U01S_WINDLORD_SKYWALL,
       StartingXp = 1000,
-    };
-
-    Ragnaros = new LegendaryHero("Ragnaros")
-    {
-      UnitType = UNIT_U02K_LORD_OF_THE_FIRELANDS_SKYWALL,
-      StartingXp = 2800,
     };
 
     Neptulon = new LegendaryHero("Neptulon")
@@ -48,7 +42,6 @@ public sealed class SkywallLegends
   {
     LegendaryHeroManager.Register(Ertan);
     LegendaryHeroManager.Register(Aqir);
-    LegendaryHeroManager.Register(Ragnaros);
     LegendaryHeroManager.Register(Neptulon);
     CapitalManager.Register(Vortex);
   }

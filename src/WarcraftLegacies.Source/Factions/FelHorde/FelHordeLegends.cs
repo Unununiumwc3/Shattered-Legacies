@@ -1,11 +1,14 @@
 ﻿using MacroTools.Legends;
 using MacroTools.PreplacedWidgets;
+using WarcraftLegacies.Shared.ShatteredLegacies;
 
 namespace WarcraftLegacies.Source.Factions.FelHorde;
 
 public sealed class FelHordeLegends
 {
   public LegendaryHero Magtheridon { get; }
+  // [SL] 0.84.0 (N70): Warbringer O'mrogg replaces Magtheridon on Fel Horde's Altar of Domination.
+  public LegendaryHero Omrogg { get; }
   public LegendaryHero Rend { get; }
   public LegendaryHero Teron { get; }
   public LegendaryHero Kargath { get; }
@@ -23,6 +26,13 @@ public sealed class FelHordeLegends
       UnitType = UNIT_NMAG_LORD_OF_OUTLAND_FEL,
       StartingXp = 1800,
       DeathMessage = "Magtheridon’s eternal demon soul has been consumed, and his life permanently extinguished. The Lord of Outland has fallen."
+    };
+
+    // [SL] 0.84.0 (N70): Warbringer O'mrogg (Shattered Halls) replaces Magtheridon for Fel Horde.
+    Omrogg = new LegendaryHero("Warbringer O'mrogg")
+    {
+      UnitType = SlObjects.UNIT_OZA2_WARBRINGER_OMROGG_FEL,
+      StartingXp = 1800
     };
 
     Rend = new LegendaryHero("Rend Blackhand")
@@ -78,6 +88,7 @@ public sealed class FelHordeLegends
   public void RegisterLegends()
   {
     LegendaryHeroManager.Register(Magtheridon);
+    LegendaryHeroManager.Register(Omrogg);
     LegendaryHeroManager.Register(Rend);
     LegendaryHeroManager.Register(Teron);
     LegendaryHeroManager.Register(Kargath);

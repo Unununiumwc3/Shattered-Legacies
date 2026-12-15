@@ -213,23 +213,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       AiApi.LogPin("Theramore conquerable (Jaina's Sanctum, P" + I2S(GetPlayerId(owner)) + ")");
     }
 
-    internal static bool IsEvil(player p)
-    {
-      if (p == null || GetPlayerId(p) >= 24)
-      {
-        return false;
-      }
-
-      var data = p.GetPlayerData();
-      var team = data.Team;
-      if (team != null && (team == TeamSetup.Legion || team == TeamSetup.OldGods))
-      {
-        return true;
-      }
-
-      var name = data.Faction?.Name;
-      return name == "Fel Horde" || name == "Dragonmaw" || name == "Scourge" || name == "Legion"
-             || name == "Black Empire" || name == "Ahn'qiraj";
-    }
+    internal static bool IsEvil(player p) => Alignment.IsEvil(p);
   }
 }

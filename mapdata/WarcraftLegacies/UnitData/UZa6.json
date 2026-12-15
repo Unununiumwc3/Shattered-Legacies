@@ -1,0 +1,124 @@
+{
+  "OldId": "Ulic",
+  "NewId": "UZa6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Shadowcaller of Dire Maul"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Zevrim Thornhoof"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Zevrim Thornhoof"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A satyr warlock of Dire Maul who drains the vitality of living forests. Can learn Carrion Swarm, Frost Armor, Life Drain and Death and Decay."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\satyrhellcaller\\satyrhellcaller"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSatyr.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.4
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.5
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "INT"
+    },
+    {
+      "Id": "ustr",
+      "Value": 18
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Id": "uagi",
+      "Value": 16
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "uint",
+      "Value": 28
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 3.3
+    },
+    {
+      "Id": "uhpm",
+      "Value": 300
+    },
+    {
+      "Id": "ua1b",
+      "Value": 22
+    },
+    {
+      "Id": "udef",
+      "Value": 3
+    },
+    {
+      "Id": "umvs",
+      "Value": 300
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AUcs,AUfu,ANdr,AUdd,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

@@ -90,6 +90,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       // 0.88.0 (maintainer): no Nordrassil seat any more -- the CLAW OF URSOC decides (FurbolgClaw): their own masters
       // while Xavius lives or the Claw is theirs; never defeated
       FurbolgClaw.Start(p, overlord != p ? overlord : null);
+      // 0.84.0 (N66): Timbermaw (good) <-> Deadwood (evil: Chieftain Bloodmaw + fel-darkened tint)
+      RosterSwap.RegisterNameSwap(p, FurbolgObjects.Nafien, "Nafien", "Chieftain Bloodmaw");
+      Conquest.OnAlignmentChanged(p, (vassal, evil, _) =>
+      {
+        RosterSwap.ApplyAlignment(vassal, evil);
+        RosterSwap.Announce(evil
+          ? "|cffff5555A dark rot spreads through the tribe.|r The Deadwood rise, and the Timbermaw flee into the hills."
+          : "|cffffcc00The rot fades.|r The Timbermaw elders return to the fires.");
+      });
       Empower(p);
       Crafts(p);
       FurbolgQuests.Add(furbolgs);
@@ -241,6 +250,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
           Have(u, Objects0830.UrsocsDenArmor, UrsocsDenUnlocked);
           Have(u, Objects0830.UrsocsDenResist, UrsocsDenUnlocked);
           FurbolgClaw.Apply(u, bonus);
+          if (Alignment.IsEvil(p))
+          {
+            SetUnitVertexColor(u, 155, 195, 130, 255); // Deadwood fel-rot tint (N66)
+          }
+          else
+          {
+            SetUnitVertexColor(u, 255, 255, 255, 255);
+          }
         }
 
         DestroyGroup(g);

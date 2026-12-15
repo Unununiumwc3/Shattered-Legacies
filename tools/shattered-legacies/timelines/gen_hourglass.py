@@ -23,7 +23,7 @@ BUILDING = "nZh0"
 WL_RESEARCHES = ["R0XZ"]  # WL's own turning-point researches on the Hourglass (Scarlet Crusade; Theramore is now a Timeline fallback)
 ICONS = "ReplaceableTextures\\CommandButtons\\"
 # command-card button per decision (x, y); default (0, 0). A faction with two turning points needs two positions.
-BUTTONS = {"Forsaken": (1, 0), "LordaeronGilneas": (1, 0), "HourOfMadness": (1, 0),
+BUTTONS = {"Forsaken": (1, 0), "LordaeronScarletHarbour": (1, 0), "HourOfMadness": (1, 0),
            # 0.88.0: WL's own elite choices are listed too (their buttons: Ironforge (0, 0) / (0, 1), Ahn'qiraj (0, 0) /
            # (0, 1)) -- the decision moves aside
            "Ironforge": (2, 0), "Ahnqiraj": (2, 0)}
@@ -52,10 +52,60 @@ KALDOREI_ACCORD = ("RZdM", "RZcM", "Join the Kaldorei Accord",
                    "Once joined, no member may leave.",
                    "Minute 50 and the Great Alliance dissolved", "BTNTyrande")
 FORM_THE_HORDE = ("RZdN", "RZcN", "Form the Horde",
-                  "Vote to unite the Orcish Horde, Tauren Tribes, free Forsaken, and Sunfury into one Horde. Forms once "
-                  "at least three eligible members (including all living Orcish Horde and Tauren Tribes) have voted. "
+                  "Vote to unite the Orcish Horde, Tauren Tribes, Trolls, free Forsaken, and Sunfury into one Horde. "
+                  "Forms once at least three eligible members (including all living core Horde) have voted. "
                   "Once joined, no member may leave.",
                   "Free Forsaken or Sunfury present", "BTNThrall")
+
+# 0.84.0 (N67/N68/N69): Legion Temptation offers (buttons (0,1), (1,1), (2,1), cost 500g) & target Accept/Refuse pairs
+# (buttons (0,1) Accept, (1,1) Refuse). All use free RZa7..RZar ids.
+TEMPT_OFFERS = [
+    ("OfferOrcs", "RZa7", "RZa8", (0, 1), 500, "Tempt: Whispers to the Horde",
+     "Spend 500 gold to offer the weakened Orcish Horde demonic power (Burning Blade). Uses the Burning Legion's "
+     "temptation slot while pending or accepted; if they refuse, the slot reopens.",
+     "Orcish Horde weakened & Legion temptation slot free", "BTNFelOrcGrunt"),
+    ("OfferForsaken", "RZa9", "RZaa", (1, 1), 500, "Tempt: Varimathras' Envoy",
+     "Spend 500 gold to activate Varimathras' coup inside the weakened free Forsaken. Uses the Burning Legion's "
+     "temptation slot while pending or accepted; if they refuse, Varimathras defects to the Legion.",
+     "Free Forsaken weakened & Legion temptation slot free", "BTNHeroDreadLord"),
+    ("OfferScarlet", "RZab", "RZac", (2, 1), 500, "Tempt: The Grand Crusader's Mask",
+     "Spend 500 gold to unmask Balnazzar inside the weakened free Scarlet Crusade. Uses the Burning Legion's "
+     "temptation slot while pending or accepted; if they refuse, Saiden Dathrohan is purged.",
+     "Free Scarlet Crusade weakened & Legion temptation slot free", "BTNDivine_Reckoning_Icon"),
+]
+
+TEMPT_CHOICES = [
+    ("D18Orcs", "RZad", "RZae", "RZaf",
+     "Accept: Embrace the Burning Blade",
+     "Join the Burning Legion's team and break your old alliances. The Tauren and Trolls will face their own crossroads.",
+     "Refuse: Defy the Legion",
+     "Reject Kil'jaeden's whispers and remain true to the Horde.",
+     "Legion temptation received (90s)", "BTNFelOrcGrunt", "BTNThrall"),
+    ("D19Tauren", "RZag", "RZah", "RZai",
+     "Accept: Heed Cenarius' Call",
+     "Join the Night Elves' team to stand against the demonic Horde.",
+     "Refuse: Stand Alone",
+     "Refuse the Night Elves' offer and hold your own banner.",
+     "Cenarius' call received (90s)", "BTNKeeperOfTheGrove", "BTNHeroTaurenChieftain"),
+    ("D20Trolls", "RZaj", "RZak", "RZal",
+     "Accept: Answer N'Zoth's Call",
+     "Join the Old Gods' team. Vol'jin goes into exile while Zul leads and unlocks the Hakkar summoning ritual at Zul'Gurub.",
+     "Refuse: Vol'jin Warchief",
+     "Reject the Old Gods! Vol'jin is empowered as Warchief and rallies the Horde.",
+     "Old Gods' whispers received (90s)", "BTNFacelessOne", "BTNShadowHunter"),
+    ("D21Forsaken", "RZam", "RZan", "RZao",
+     "Accept: Varimathras' Coup",
+     "Join the Burning Legion under Varimathras while Sylvanas flees into exile (restored if a good power liberates your seat).",
+     "Refuse: Purge the Dreadlord",
+     "Reject the coup and drive Varimathras back to the Burning Legion.",
+     "Varimathras' ultimatum received (90s)", "BTNHeroDreadLord", "BTNBanshee"),
+    ("D22Scarlet", "RZap", "RZaq", "RZar",
+     "Accept: Embrace Balnazzar",
+     "Saiden Dathrohan sheds his disguise as Balnazzar and brings the Scarlet Crusade into the Burning Legion.",
+     "Refuse: Purge the Impostor",
+     "Expose and slay Saiden Dathrohan permanently, keeping the Crusade free.",
+     "Balnazzar's revelation received (90s)", "BTNHeroDreadLord", "BTNDivine_Reckoning_Icon"),
+]
 ELITE = [
     ("Stormwind", ("Stormwind Champions", "BTNTheCaptain"), ("Conjurers", "BTNSorceress")),
     ("Lordaeron", ("Paladins", "BTNHeroPaladin"), ("Pegasus Knights", "BTNGryphonRider")),
@@ -117,43 +167,43 @@ TURNING_POINTS = [
      "Clessington, bandits that pillage what they strike, recruits every turn -- sworn to whoever broke Stormwind, then "
      "to whoever holds the Deadmines. Everything left in Stormwind is lost.", "Stormwind Keep lost",
      "BTNBanditLord"),
-    ("LordaeronGilneas", "Lordaeron", "RZdJ", "RZcJ", "Fallback: Gilneas",
-     "Lordaeron's survivors flee to Gilneas: you play the Kingdom of Gilneas behind the Greymane Wall, with Genn "
-     "Greymane, in the North Alliance -- whoever takes Gilneas City makes Gilneas bend the knee. Everything left in "
-     "Lordaeron is lost.", "Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed",
-     "BTNGreymane"),
-    # 0.80.5: the same fallback for the Scarlet Crusade (Lordaeron after WL's own turning point, R0XZ) -- a Lordaeron
-    # that became the Crusade never reached Gilneas
-    ("ScarletGilneas", "Scarlet Crusade", "RZdL", "RZcL", "Fallback: Gilneas",
-     "The last humans of the north flee to Gilneas: you play the Kingdom of Gilneas behind the Greymane Wall, with Genn "
-     "Greymane, in the North Alliance -- whoever takes Gilneas City makes Gilneas bend the knee. Everything left of the "
-     "Crusade is lost.", "Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed",
-     "BTNGreymane"),
+    # 0.84.0 (N62): Lordaeron keeps only the Scarlet Crusade -- guaranteed at Scarlet Harbour if Tyr's Hand fell before R0XZ
+    ("LordaeronScarletHarbour", "Lordaeron", "RZdP", "RZcP", "Fallback: Scarlet Crusade (Scarlet Harbour)",
+     "Tyr's Hand, Capital Palace, and Stratholme Castle have fallen before the Crusade could muster at Tyr's Hand. "
+     "The surviving zealots sail to Scarlet Harbour and raise the Crimson Cathedral under Grand Crusader Saiden "
+     "Dathrohan. Everything left in Lordaeron is lost.",
+     "Tyr's Hand, Capital Palace, and Stratholme Castle all lost without Scarlet Crusade research",
+     "BTNDivine_Reckoning_Icon"),
     ("Ironforge", "Ironforge", "RZd4", "RZc4", "Fallback: Dark Iron of Shadowforge",
      "A Dark Iron force tunnels up to claim the Great Anvil: you play the Dark Iron -- Anvilrage guards, bear riders, "
      "magma tanks and golems, Dagran Thaurissan on his throne, Shadowforge opens -- sworn to whoever holds the Throne "
      "Room; the Siege Foundry's holder gets the Mercenary Charter. They cannot be defeated.", "The Great Forge lost",
      "BTNHeroMountainKing"),
-    ("Kultiras", "Kul'tiras", "RZd5", "RZc5", "Fallback: Kezan Enterprise",
-     "Katherine Proudmoore rallies the survivors on Kezan, joined by the goblins: a mercenary faction on its own team. "
-     "Kul Tiras' old holdings go to Stormwind if it still fights on your team.", "Boralus Keep lost", "BTNHeroTinker"),
+    ("Kultiras", "Kul'tiras", "RZd5", "RZc5", "Fallback: Gilneas",
+     "When Boralus burns, King Genn Greymane opens his harbour to the Kul Tiran fleet: you play the Kingdom of Gilneas "
+     "behind the Greymane Wall on Kul Tiras's team until someone takes Gilneas City. Old holdings pass to Stormwind if "
+     "allied.", "Boralus Keep lost", "BTNGreymane"),
     ("Druids", "Druids", "RZd6", "RZc6", "Fallback: Furbolgs",
      "The furbolg tribes gather in Timbermaw Hold and drop the Claw of Ursoc near Nordrassil: you play the Furbolgs "
      "-- Nafien, Timbermaw Hold, warriors every turn, more and stronger for every world tree your side holds -- sworn "
      "to whoever conquered Nordrassil and whoever bears the Claw of Ursoc. They cannot be defeated.",
      "Nordrassil and Cenarion Hold lost", "BTNFurbolgElder"),
-    ("Sentinels", "Sentinels", "RZd7", "RZc7", "Fallback: Naga of Nazjatar",
-     "Queen Azshara's naga rise in Nazjatar beneath the Maelstrom: you play the Naga of Nazjatar, sworn to whoever "
-     "broke the Sentinels -- then to whoever holds the Eternal Palace. Everything else of the Sentinels is lost.",
-     "Auberdine and Feathermoon Stronghold lost", "BTNNagaSummoner"),
+    ("Sentinels", "Sentinels", "RZd7", "RZc7", "Fallback: Satyrs of Satyrnaar",
+     "With the Sentinels broken, Xavius and the satyrs surge out of Satyrnaar: you play the Satyrs of Satyrnaar, "
+     "sworn to whoever holds the control point before Satyrnaar. Corrupt forests for lumber and reach Shaladrassil.",
+     "Auberdine and Feathermoon Stronghold lost", "BTNHeroXaviusSatyr"),
     # 0.82.0 (N10): Twilight's Hammer one-time Hour of Madness decision (reuses free RZd8 / RZc8)
     ("HourOfMadness", "Twillight", "RZd8", "RZc8", "The Hour of Madness",
      "Unleash a wave of madness from the Twilight Citadel: 10% of all non-hero units within range (out to Dalaran / "
      "the Dark Portal) turn Neutral Hostile for good -- including your own. One-time.",
      "Deathwing awake, Grim Batol held, 3 Whispering Obelisks charged", "BTNFacelessOne"),
-    ("OrcishHorde", "Orcish Horde", "RZd9", "RZc9", "Fallback: Zandalari",
-     "King Rastakhan swears the Zandalari trolls to your conqueror -- you play them at Zuldazar, sworn to whoever holds "
-     "it.", "Orgrimmar lost", "BTNHeadHunterBerserker"),
+    ("OrcishHorde", "Orcish Horde", "RZd9", "RZc9", "Fallback: Bilgewater Cartel",
+     "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel cut a deal at Ratchet: you play the Bilgewater Cartel, "
+     "sworn to Orgrimmar's conqueror -- then to whoever holds Kezan. Reclaim Kezan and amass 20,000 gold.",
+     "Orgrimmar lost", "BTNHeroTinker"),
+    ("Trolls", "Darkspear Tribe", "RZdQ", "RZcQ", "Fallback: Zandalar",
+     "If your mainland halls fall, regroup across the South Seas in Zuldazar. You keep your Troll faction and hold "
+     "Zandalar as your last seat.", "Mainland troll halls lost", "BTNHeadHunterBerserker"),
     ("Tauren", "Tauren Tribes", "RZdA", "RZcA", "Fallback: Centaur Khans",
      "Whoever broke the Tauren is the Apex Predator of the plains: the centaur swear the Blood-Oath of the Hunt. You "
      "play the Centaur Khans -- warriors every turn at the camp by Thunder Bluff, four more khans to win -- sworn to "
@@ -183,13 +233,10 @@ TURNING_POINTS = [
      "The Black Temple has fallen and Illidan is gone. Akama and the Ashtongue Deathsworn rise from its ruins, sworn "
      "to whoever holds the Black Temple's CP: purify Telredor, Halaar, Shattrath and Oshu'gun and restore Karabor to "
      "the Light.", "Black Temple destroyed", "BTNDranaiAkama"),
-    ("Skywall", "Skywall", "RZdF", "RZcF", "Conquered, not defeated",
-     "Skywall cannot lose: whoever takes the Vortex Pinnacle gains its service. Its halls cannot be destroyed.",
-     "Not available", "BTNHeroAvatarOfFlame"),
-    ("BlackEmpire", "Black Empire", "RZdG", "RZcG", "Fallback: Harpies",
-     "With N'Zoth's tether severed the harpies of Stonetalon imprint on the banner of his slayer: you play the Harpies "
-     "-- their nests, a few harpy kinds and two matriarchs -- sworn to whoever holds the caged Broodmother by the "
-     "nests. They cannot be defeated.", "N'Zoth lost", "BTNHarpyQueen"),
+    ("BlackEmpire", "Black Empire", "RZdG", "RZcG", "Fallback: Naga of Azshara",
+     "With N'Zoth broken, Queen Azshara looks for new ways and new allies: you play the Naga of Azshara in Nazjatar, "
+     "sworn to N'Zoth's slayer -- then to whoever holds the Eternal Palace. Everything else of the Black Empire is lost.",
+     "N'Zoth lost", "BTNNagaSummoner"),
     ("Ahnqiraj", "Ahn'qiraj", "RZdH", "RZcH", "Fallback: Skywall",
      "With C'Thun fallen the storm lords claim the Lost City and the Vortex Pinnacle: you play Skywall, sworn to "
      "C'Thun's slayer, then to whoever holds the Vortex Pinnacle. Skywall cannot be defeated. Ahn'Qiraj is lost.",
@@ -218,8 +265,10 @@ def write(path, data):
 
 
 def building():
+    tempt_ids = [o[1] for o in TEMPT_OFFERS] + [c[1] for c in TEMPT_CHOICES] + [c[2] for c in TEMPT_CHOICES]
     ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
                     + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0]]
+                    + tempt_ids
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
             mod("uhrt", "always", typ=3), mod("utyp", "ancient,sapper", typ=3), mod("ua1b", -1), mod("ua1d", 1),
@@ -254,6 +303,30 @@ def accord_research(spec):
               mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", text, 1, 3)]
     c_mods = [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", cond, 1, 3)]
     return ({"OldId": "Roch", "NewId": rid, "Unk": [0], "Modifications": d_mods},
+            {"OldId": "Roch", "NewId": cid, "Unk": [0], "Modifications": c_mods})
+
+
+def tempt_offer_research(spec):
+    _, rid, cid, (bx, by), gold, title, text, cond, icon = spec
+    d_mods = [mod("gglb", gold), mod("glmb", 0), mod("gtib", 2), mod("gbpx", bx), mod("gbpy", by),
+              mod("greq", cid, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3), mod("gnsf", "(Temptation)", 1, 3),
+              mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", text, 1, 3)]
+    c_mods = [mod("gnsf", "(Temptation condition)", 1, 3), mod("gnam", cond, 1, 3)]
+    return ({"OldId": "Roch", "NewId": rid, "Unk": [0], "Modifications": d_mods},
+            {"OldId": "Roch", "NewId": cid, "Unk": [0], "Modifications": c_mods})
+
+
+def tempt_choice_researches(spec):
+    _, acc_id, ref_id, cid, acc_title, acc_text, ref_title, ref_text, cond, acc_icon, ref_icon = spec
+    a_mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 2), mod("gbpx", 0), mod("gbpy", 1),
+              mod("greq", cid, 1, 3), mod("gar1", ICONS + acc_icon + ".blp", 1, 3), mod("gnsf", "(Temptation)", 1, 3),
+              mod("gnam", acc_title, 1, 3), mod("gtp1", acc_title, 1, 3), mod("gub1", acc_text, 1, 3)]
+    r_mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 2), mod("gbpx", 1), mod("gbpy", 1),
+              mod("greq", cid, 1, 3), mod("gar1", ICONS + ref_icon + ".blp", 1, 3), mod("gnsf", "(Temptation)", 1, 3),
+              mod("gnam", ref_title, 1, 3), mod("gtp1", ref_title, 1, 3), mod("gub1", ref_text, 1, 3)]
+    c_mods = [mod("gnsf", "(Temptation condition)", 1, 3), mod("gnam", cond, 1, 3)]
+    return ({"OldId": "Roch", "NewId": acc_id, "Unk": [0], "Modifications": a_mods},
+            {"OldId": "Roch", "NewId": ref_id, "Unk": [0], "Modifications": r_mods},
             {"OldId": "Roch", "NewId": cid, "Unk": [0], "Modifications": c_mods})
 
 
@@ -293,6 +366,17 @@ def constants():
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
+    lines.append("")
+    lines.append("    // 0.84.0 (N67/N68/N69): Legion temptation offers & target Accept/Refuse pairs")
+    for key, rid, cid, *_ in TEMPT_OFFERS:
+        lines.append(f"    internal const int Tempt{key} = {be(rid)}; // {rid}")
+        lines.append(f"    internal const int Tempt{key}Cond = {be(cid)}; // {cid}")
+    for key, acc_id, ref_id, cid, *_ in TEMPT_CHOICES:
+        lines.append(f"    internal const int Tempt{key}Accept = {be(acc_id)}; // {acc_id}")
+        lines.append(f"    internal const int Tempt{key}Refuse = {be(ref_id)}; // {ref_id}")
+        lines.append(f"    internal const int Tempt{key}Cond = {be(cid)}; // {cid}")
+    all_tempt = [o[1] for o in TEMPT_OFFERS] + [c[1] for c in TEMPT_CHOICES] + [c[2] for c in TEMPT_CHOICES]
+    lines.append("    internal static int[] TemptResearches = { " + ", ".join(str(be(x)) for x in all_tempt) + " };")
     lines += ["  }", "}", ""]
     with open(CS, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
@@ -311,6 +395,15 @@ def main():
         d_json, c_json = accord_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[0] + ".json"), d_json)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), c_json)
+    for spec in TEMPT_OFFERS:
+        d_json, c_json = tempt_offer_research(spec)
+        write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), d_json)
+        write(os.path.join(MAP, "UpgradeData", spec[2] + ".json"), c_json)
+    for spec in TEMPT_CHOICES:
+        a_json, r_json, c_json = tempt_choice_researches(spec)
+        write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), a_json)
+        write(os.path.join(MAP, "UpgradeData", spec[2] + ".json"), r_json)
+        write(os.path.join(MAP, "UpgradeData", spec[3] + ".json"), c_json)
     write(os.path.join(MAP, "UpgradeData", ELITE_CONDITION + ".json"),
           {"OldId": "Roch", "NewId": ELITE_CONDITION, "Unk": [0],
            "Modifications": [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", "Turn 10", 1, 3)]})

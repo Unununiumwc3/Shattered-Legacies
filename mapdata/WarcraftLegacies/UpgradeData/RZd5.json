@@ -35,7 +35,7 @@
       "Level": 1,
       "Id": "gar1",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGreymane.blp"
     },
     {
       "Level": 1,
@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Fallback: Kezan Enterprise"
+      "Value": "Fallback: Gilneas"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Fallback: Kezan Enterprise"
+      "Value": "Fallback: Gilneas"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Katherine Proudmoore rallies the survivors on Kezan, joined by the goblins: a mercenary faction on its own team. Kul Tiras' old holdings go to Stormwind if it still fights on your team."
+      "Value": "When Boralus burns, King Genn Greymane opens his harbour to the Kul Tiran fleet: you play the Kingdom of Gilneas behind the Greymane Wall on Kul Tiras's team until someone takes Gilneas City. Old holdings pass to Stormwind if allied."
     }
   ]
 }

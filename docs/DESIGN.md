@@ -347,35 +347,34 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
 #### P12 Druids
 
 - **Fallback: Furbolgs** (0.86): Timbermaw Hold (void den), sworn to whoever holds Nordrassil (undefeatable).
-- **0.84.0**: stays. Good master: the **Timbermaw**; evil master: the **Deadwood** (Felwood's fel-corrupted furbolgs) --
-  the chieftain renamed (name only) and the units tinted. Names *open* (proposal: Chieftain Bloodmaw for the Deadwood,
-  to be verified).
+- **0.84.0**: stays (built). Good master: the **Timbermaw** (`Nafien`); evil master: the **Deadwood** (Felwood's
+  fel-corrupted furbolgs -- renamed **Chieftain Bloodmaw** + unit tint).
 
 #### P19 Sentinels
 
 - **Fallback: the naga of Azshara** (0.84): Nazjatar (void dungeon), sworn to whoever holds the Eternal Palace.
 - Maiev (fallback / D8 The River) is on hold (0.87.0); the announcements are kept in section 14.
-- **0.84.0 (maintainer): the Sentinels' fallback becomes the Satyrs of Satyrnaar** (a new small faction); the naga go
-  to the Black Empire (P13). Lore anchor: Xavius and the Highborne who became satyrs; Satyrnaar stands in Ashenvale,
+- **0.84.0 (maintainer): the Sentinels' fallback becomes the Satyrs of Satyrnaar** (built; new small faction); the naga
+  go to the Black Empire (P13). Lore anchor: Xavius and the Highborne who became satyrs; Satyrnaar stands in Ashenvale,
   the Sentinels' own land -- the Sentinels were the wall that kept the satyrs in, and when they fall the satyrs fill
-  the room. TODO N61.
-  - **Satyrnaar** (the built event, `Events/SatyrnaarEvent.cs`): keeps working for the Legion / the Black Empire, but
-    belongs to **whoever holds the CP in front of it**; the main building **cannot be destroyed**. When the satyrs
-    spawn they get Satyrnaar and serve that CP's holder (their conquest seat) -- an early claim picks their future
+  the room.
+  - **Satyrnaar** (`Events/SatyrnaarEvent.cs`): keeps working for the Legion / the Black Empire, but belongs to
+    **whoever holds Felwood (`n07C`, `SatyrConfig.SeatCp`)**; the main building **cannot be destroyed**. When the satyrs
+    spawn they get Satyrnaar and serve Felwood's holder (their conquest seat) -- an early claim picks their future
     master.
-  - **Buildings** (stock WC3, no import): Corrupted Tree of Life -> Tree of Ages -> Tree of Eternity (`nctl`, `ncta`,
-    `ncte`), Corrupted Moon Well (`ncmw`, food), Corrupted Ancient of War (`ncaw`, production), Corrupted Ancient
-    Protector (`ncap`, tower); altar: Satyrnaar itself (no stock corrupted altar exists); worker: Corrupted Ent (`nenc`)
-    or a tinted wisp. No lumber cost.
+  - **Buildings** (`?Za?` copies of stock WC3 corrupted Night Elf buildings, no import): Corrupted Tree of Life -> Tree of
+    Ages -> Tree of Eternity (`eZa0`-`eZa2`), Corrupted Moon Well (`eZa3`, food), Corrupted Ancient of War (`eZa4`,
+    production), Corrupted Ancient Protector (`eZa5`, tower); altar: Satyrnaar itself; worker: Corrupted Wisp (`nZa1`).
+    No lumber cost.
   - **Units / heroes**: the five satyrs of the event (Trickster, Shadowdancer, Soulstealer, Hellcaller, Shadowmancer),
-    Xavius (`HZn0`, from the 24p map's "Lord of the Satyrs (Legion Vassal)"), two more heroes (*open*; candidates: the
-    satyr lords of Dire Maul, to be verified).
-  - **Core loop "Corrupt the Forest"**: ONE carrier, **Xavius** ("Corrupting Presence", a pseudo-autocast with a long
-    cooldown: while on, the trees around him turn into corrupted trees every N seconds; bots: always on). Every **100
-    corrupted trees give 10 lumber** (lumber = tech points; nothing else in the map harvests lumber). No purification.
-    The ground turns demonic too -- NOT with WC3 blight (one texture per tileset: it would recolour the Scourge's
-    blight, and blight is a game mechanic -- the Scourge builds on it, undead regenerate on it), but with a tile change
-    (`SetTerrainType`) to a tile already in the map: Outland Dirt (`Odrt`) or Outland stones (`Olgb`).
+    Xavius (`HZn0`), and the two Dire Maul satyr lords **Alzzin the Wildshaper (`OZa1`)** and **Zevrim Thornhoof (`UZa6`)**
+    (no Peroth'arn -- not a satyr and already `nZq1`).
+  - **Core loop "Corrupt the Forest"**: ONE carrier, **Xavius** ("Corrupting Presence" `AZa1`, a code-driven toggle on
+    `ACim`: while on, living trees around him are corrupted in small batches; bots: always on). Every **100 corrupted
+    trees give 10 lumber** (lumber = tech points; nothing else in the map harvests lumber). No purification. Trees in this
+    map are **destructables** (pre-indexed in `SatyrTrees.g.cs`); each corrupted tree paints the ground (`SetTerrainType`)
+    to a tile already in the map -- Outland Dirt (`Odtr`) or Outland stones (`Olgb`) -- plus a short burst effect only (no
+    permanent effect per tree, and NOT WC3 blight).
   - **Quest** (master-neutral): reach **Shaladrassil** (Val'sharah, the Broken Isles) -- reward: Corrupted Ents as
     fighting units (lore: the Nightmare corrupted Shaladrassil). **Teldrassil**: no quest (too easy to reach); a channel
     ability that corrupts many of its trees at once (a one-time lumber burst; *default*).
@@ -405,8 +404,10 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
     later. Roster swap: Gazlowe (good master) / Gallywix (evil master) -- name + model. Seat: Kezan (*open*: if the orcs
     still hold Kezan when they fall, it passes to Orgrimmar's conqueror -- no accidental liberation).
   - **D18 the Burning Blade** -- the orcs' one alternative, a Legion temptation (lore: the Burning Blade cult in
-    Durotar; Grom and Mannoroth's blood). Accept: the orcs join the Legion's team. It opens the **Horde chain**
-    (section 17): the Tauren (D19) and the trolls (D20) react. If the orcs are conquered instead, the chain stays shut.
+    Durotar; Grom and Mannoroth's blood). Accept: the orcs join the Legion's team, **Thrall** is permanently replaced by
+    **Neeru Fireblade (`OZa3`)** (Burning Blade warlock, no exile, `"The World-Shaman"` fails if incomplete), and the
+    **Horde chain** opens (section 17): the Tauren (D19) and the trolls (D20) react. If the orcs are conquered instead,
+    the chain stays shut.
 - **P6 Tauren**: Centaur stay their fallback. **D19**: only as a reaction to D18, they may join the **Night Elves**
   (Elune; lore: tauren and night elves stood together at Hyjal) -- never at the start, so they do not leave the orcs
   at once. They get an **ogre hero instead of Rokhan** (Rokhan goes to the trolls; candidate: Mok'Morokk, a Stonemaul
@@ -692,25 +693,25 @@ different play), **universal** (plausible under any master and after a reconques
 
 | P | Start faction | Team | Fallback | State | Hook before the fall | Good / evil master (16) | TODO |
 |---|---|---|---|---|---|---|---|
-| 1 | Orcish Horde | Horde | **Bilgewater Cartel** (Kezan renamed) | to change | Ratchet: Gazlowe + outpost; Kezan trade zeppelin | Gazlowe / Gallywix (name + model) | N58 |
+| 1 | Orcish Horde | Horde | **Bilgewater Cartel** (Kezan renamed) | built | Ratchet: Gazlowe + outpost; Kezan trade zeppelin | Gazlowe / Gallywix (name + model) | -- |
 | 2 | Stormwind | Great Alliance -> South | Defias | built | -- | no swap | -- |
-| 3 | Quel'thalas | Great Alliance -> North | Sunfury | built | -- | no swap; Kil'jaeden only on its starting team | N67 |
-| 4 | Scourge | Burning Legion | Ebon Blade (hero-only) | built | Acherus + a death knight early | no swap | N71 |
-| 5 | Ironforge | Great Alliance -> South | Dark Iron | built | -- | no swap | N64 (Ragnaros reward) |
-| 6 | Tauren Tribes | Horde | Centaur Khans | built | -- | no swap | N72 (ogre hero) |
-| 7 | Fel Horde | Outland | Ethereals | built | the Consortium's Contract (neutral quest) | no swap | N65 |
-| 8 | Dalaran | Great Alliance -> North | Theramore (soft) | built | WL's "Theramore" quest | Jaina's court / dreadlords (built) | N66 |
-| 9 | **Trolls** (new start) | Horde | Zandalar (soft, to itself) | new | -- | Vol'jin / Zul + Hakkar (exile) | N59 |
-| 10 | Lordaeron | Great Alliance -> North | Scarlet Crusade (only) | to change | WL's research; Scarlet Harbour | today's heroes / Balnazzar (real) | N62 |
-| 12 | Druids | Night Elves | Furbolgs | built | the Claw of Ursoc | Timbermaw / Deadwood (name + tint) | N66 |
-| 13 | Black Empire | Old Gods | **Naga of Azshara** | to change | -- | no swap | N60 |
-| 16 | Illidari | Outland | Ashtongue | built | -- | no swap | N19, N70 |
-| 17 | Ahn'qiraj | Old Gods | Skywall | to change | Vortex Pinnacle / Lost City levy seats; the Fireland Invasion | no swap | N63, N64 |
-| 19 | Sentinels | Night Elves | **Satyrs of Satyrnaar** (new) | new | Satyrnaar (held through its CP) | bound / unleashed (name + tint) | N61 |
+| 3 | Quel'thalas | Great Alliance -> North | Sunfury | built | -- | no swap; Kil'jaeden only while unconquered | -- |
+| 4 | Scourge | Burning Legion | Ebon Blade (hero-only) | built | Acherus + Thassarian early (`QuestLichKingsKnights`) | no swap | -- |
+| 5 | Ironforge | Great Alliance -> South | Dark Iron | built | -- | no swap | -- |
+| 6 | Tauren Tribes | Horde | Centaur Khans | built | Stonemaul ogre hero Mok'Morokk (`OZa0`) | no swap | -- |
+| 7 | Fel Horde | Outland | Ethereals | built | the Consortium's Contract (neutral quest + lv12 Dimensius) | no swap | -- |
+| 8 | Dalaran | Great Alliance -> North | Theramore (soft) | built | WL's "Theramore" quest | Jaina's court / dreadlords (`Alignment`) | -- |
+| 9 | **Darkspear Tribe** (Trolls) | Horde | Zandalar (soft, to itself) | built | Echo Isles -> Zandalari Envoy -> Troll Empire | Vol'jin / Zul + Hakkar (exile) | -- |
+| 10 | Lordaeron | Great Alliance -> North | Scarlet Crusade (only) | built | WL's research; guaranteed Scarlet Harbour fallback | Saiden / Balnazzar (`UZa4`, real) | -- |
+| 12 | Druids | Night Elves | Furbolgs | built | the Claw of Ursoc | Timbermaw / Deadwood (Bloodmaw + tint) | -- |
+| 13 | Black Empire | Old Gods | **Naga of Azshara** | built | -- | no swap | -- |
+| 16 | Illidari | Outland | Ashtongue | built | Chained Magtheridon at Black Citadel (`n055`) | no swap | N19 |
+| 17 | Ahn'qiraj | Old Gods | Skywall | built | Vortex Pinnacle / Lost City levy seats; Old Gods Fireland Invasion | no swap | -- |
+| 19 | Sentinels | Night Elves | **Satyrs of Satyrnaar** | built | Satyrnaar (invulnerable, held through Felwood `n07C`) | bound / unleashed (name + tint) | -- |
 | 20 | Twilight's Hammer | Old Gods | Dragonmaw | built | -- | no swap | -- |
-| 23 | Kul Tiras | Great Alliance -> South | **Gilneas** | to change | -- | Genn / Godfrey (name only) | N57 |
-| 24 | Burning Legion | Burning Legion | Draenei | built | -- | "The Naaru" darkens (real); Velen stays | N66 |
-| -- | Forsaken (split from P3) | Scourge's, later own | -- (the liberation exception) | to change | -- | Sylvanas / Varimathras (exile) | N69 |
+| 23 | Kul Tiras | Great Alliance -> South | **Gilneas** | built | -- | Genn / Godfrey (name only) | -- |
+| 24 | Burning Legion | Burning Legion | Draenei | built | Immovable Argus Kil'jaeden + Temptation slot | "The Naaru" darkens (`HZa0`, real); Velen stays | -- |
+| -- | Forsaken (split from P3) | Scourge's, later own | -- (the liberation exception) | built | Howling Fjord seat; Varimathras (`UZa8`) | Sylvanas / Varimathras (exile) | -- |
 
 Teams at the start afterwards: Great Alliance 6, Horde 3, Burning Legion 2, Night Elves 2, Outland 2, Old Gods 3 (18
 start factions).

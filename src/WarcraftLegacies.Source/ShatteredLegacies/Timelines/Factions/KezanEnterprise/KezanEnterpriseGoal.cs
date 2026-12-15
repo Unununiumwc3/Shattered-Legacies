@@ -41,18 +41,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
       if (Quest.Progress == QuestProgress.Complete)
       {
-        return "|cffffcc00Kezan goal: reached|r";
+        return "|cffffcc00Cartel goal: reached|r";
       }
 
-      return "Kezan goal: |cffffcc00" + I2S(Quest.Gold.Gold()) + "|r / " + I2S(Quest.Gold.Amount);
+      return "Cartel goal: |cffffcc00" + I2S(Quest.Gold.Gold()) + "|r / " + I2S(Quest.Gold.Amount);
     }
 
     private static string TradeLine() =>
-      Playing() ? "Kezan trade: |cffffcc00" + I2S(KezanEnterpriseTrade.Earned) + "|r gold" : "";
+      Playing() ? "Cartel trade: |cffffcc00" + I2S(KezanEnterpriseTrade.Earned) + "|r gold" : "";
 
     private static string OilLine() =>
       Playing()
-        ? "Kezan oil: |cffffcc00" + I2S(KezanEnterpriseOil.Oil()) + "|r (rigs +" + I2S(KezanEnterpriseOil.OilRate)
+        ? "Cartel oil: |cffffcc00" + I2S(KezanEnterpriseOil.Oil()) + "|r (rigs +" + I2S(KezanEnterpriseOil.OilRate)
           + "/min)"
         : "";
   }

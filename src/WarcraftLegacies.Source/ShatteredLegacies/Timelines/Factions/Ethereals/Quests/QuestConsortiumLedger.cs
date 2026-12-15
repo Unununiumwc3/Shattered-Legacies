@@ -19,7 +19,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
     }
 
     protected override string RewardDescription =>
-      "Crystal caravan payouts rise (80g -> 140g base, 140g -> 200g when Oshu'gun is purified) and Ethereal "
+      "Crystal caravan payouts rise (45g -> 75g base, 80g -> 115g when Oshu'gun is purified) and Ethereal "
       + "Soul-Traders harvest 20% more gold from fallen enemies";
 
     internal static void RecordDelivery()

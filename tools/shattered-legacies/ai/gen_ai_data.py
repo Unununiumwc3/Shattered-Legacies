@@ -27,10 +27,11 @@ SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "hZk1", 
                 "oZm0", "oZm1", "oZm2", "oZm3", "oZm4", "oZm5", "oZm6",  # 0.80.0 Dragonmaw Clan (no dock oZm7)
                 "oZx0", "oZx1", "oZx2", "oZx3", "oZx4", "oZx5", "oZx6", "oZx7",  # 0.80.0 Zandalari (no dock oZxc)
                 "nZb0", "nZb1", "nZb2", "nZb3", "nZb4", "nZb6", "hZb0", "nZb7", "nZb8", "nZb9",  # 0.84.0 Nazjatar
-                "nZj4", "nZj5",  # 0.85.0 the Harpies' nests
                 "hZi4", "hZi5", "hZi7", "hZi8", "hZi9",  # 0.86.0 Dark Iron (no buildable halls since 0.83.0 I18, no shipyard hZid)
                 "hZiy", "oZu2",  # 0.87.0 the Throne of Thaurissan, the Shrine of Ursoc
-                "uZe0", "oZc0", "oZs0", "oZs3", "nZd0"]  # 0.80.0 Acherus, 0.83.0 Aeris Nexus (N13), Satyrnaar (N18/N27), Grizzlemaw (N37), Void Well (N25)
+                "uZe0", "oZc0", "oZs0", "oZs3", "nZd0", "swSS",
+                "eZa0", "eZa1", "eZa2", "eZa4",  # 0.84.0 (N61/N64) Satyrs of Satyrnaar + Sulfuron Spire
+                "obar", "obea", "osld", "oalt", "otal", "o02V", "u01N"]  # 0.84.0 WL buildings extended with fork units/heroes
 ABIL = os.path.join(us.ROOT, "mapdata", "WarcraftLegacies", "AbilityData")
 BUILDING_CATS = {"TownHall", "Keep", "Castle", "GilneasManor", "Shipyard", "Lighthouse", "Farm", "Altar", "Specialist",
                  "SiegeWorkshop", "Barracks", "Research", "Magic", "Tower", "Shop", "Teleport", "FlyingBuilding"}

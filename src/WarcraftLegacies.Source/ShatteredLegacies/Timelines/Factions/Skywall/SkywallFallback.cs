@@ -7,126 +7,209 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WCSharp.Shared.Data;
 
-namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall;
-
-// 0.76.0 (maintainer): Skywall is CONQUERED, never defeated. It serves the team of whoever holds the Vortex Pinnacle
-// CP (Core/Conquest.cs, seat nVXP; at the start: Thunder Bluff's conqueror -- 0.85.0: C'Thun's slayer, Skywall is
-// Ahn'Qiraj's fallback now) and switches sides when someone else takes
-// it. Its HQ buildings -- the halls, the Vortex Pinnacle, the Sulfuron
-// Spire -- are indestructible while Skywall owns them (also ones built or upgraded later).
-internal static class SkywallFallback
+namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
 {
-  private static readonly int[] HqTypes =
+  // 0.76.0 (maintainer): Skywall is CONQUERED, never defeated. It serves the team of whoever holds the Vortex Pinnacle
+  // CP (Core/Conquest.cs, seat nVXP) and switches sides when someone else takes it.
+  // 0.84.0 (N63): Before Ahn'Qiraj falls, both nVXP (Vortex Pinnacle) and n0BK (Lost City of the Tol'vir) are
+  // conquerable and act as periodic levy seats every 3 minutes. On Ahn'Qiraj's fall, Skywall spawns serving the
+  // current holder of nVXP (or C'Thun's slayer if nVXP is unheld). Sulfuron Spire left Skywall for Fireland Invasion.
+  internal static class SkywallFallback
   {
-    UNIT_N05Q_HOLDFAST_SKYWALL_T1, UNIT_N05W_FORTIFIED_BURG_SKYWALL_T2, UNIT_N06R_GREAT_ALCAZAR_SKYWALL_T3,
-    UNIT_NELC_VORTEX_PINNACLE_SKYWALL_T3, UNIT_SWSS_SULFURON_SPIRE_SCOURGE_T3
-  };
-
-  private static readonly Point Start = new(-12352f, -19520f);
-  internal static readonly ExclusivePath Path = new("Skywall", Prepare, Run, Start.X, Start.Y);
-  private static List<unit> _camp = new();
-  private static List<unit> _vortex = new();
-
-  private static void Prepare()
-  {
-    var camp = new Rectangle(-12544f, -19712f, -11904f, -18752f);
-    _camp = camp.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures,
-      u => u.UnitType == UNIT_N05Q_HOLDFAST_SKYWALL_T1 || u.UnitType == UNIT_ELFA_BAYT_SKYWALL_FARM
-        || u.UnitType == UNIT_LS05_SHAPER_SKYWALL_WORKER);
-    _vortex = Regions.Tempest_Rain.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
-      u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT);
-    Regions.ThroneoftheFourWind.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
-      u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT);
-
-    // 0.85.0 (maintainer): Skywall is Ahn'Qiraj's fallback now (the Tauren get the Centaur): C'Thun's slayer
-    LastConqueror.Watch(UNIT_U00R_OLD_GOD_CTHUN, "Ahn'qiraj");
-  }
-
-  private static void Run(player p, TurningPointDef offer)
-  {
-    var keep = new List<unit>();
-    var glass = Hourglass.Get(GetPlayerId(p));
-    if (glass != null)
+    private static readonly int[] HqTypes =
     {
-      keep.Add(glass);
-    }
-    LeaveBehind.RemoveHeroes(p, keep);
-    LeaveBehind.ToNeutralHostile(p, keep);
-    SwapFaction.Run(p, new SkywallFaction());
-    foreach (var u in _camp)
+      UNIT_N05Q_HOLDFAST_SKYWALL_T1, UNIT_N05W_FORTIFIED_BURG_SKYWALL_T2, UNIT_N06R_GREAT_ALCAZAR_SKYWALL_T3,
+      UNIT_NELC_VORTEX_PINNACLE_SKYWALL_T3
+    };
+
+    private static readonly int[] PinnacleLevyPool =
     {
-      if (u.Alive && u.Owner == player.NeutralPassive)
+      UNIT_N08Z_WHIPPING_WIND_SKYWALL,
+      UNIT_SFH5_AIR_REVENANT_SKYWALL,
+      UNIT_O05E_LURKING_TEMPEST_SKYWALL
+    };
+
+    private static readonly Point Start = new(-12352f, -19520f);
+    internal static readonly ExclusivePath Path = new("Skywall", Prepare, Run, Start.X, Start.Y);
+    private static List<unit> _camp = new();
+    private static List<unit> _vortex = new();
+    private static AiRepeat _prefallLevy;
+    private static bool _spawned;
+
+    private static void Prepare()
+    {
+      var camp = new Rectangle(-12544f, -19712f, -11904f, -18752f);
+      _camp = camp.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures,
+        u => u.UnitType == UNIT_N05Q_HOLDFAST_SKYWALL_T1 || u.UnitType == UNIT_ELFA_BAYT_SKYWALL_FARM
+          || u.UnitType == UNIT_LS05_SHAPER_SKYWALL_WORKER);
+      _vortex = Regions.Tempest_Rain.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
+        u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT && u.UnitType != UNIT_NVXP_THE_VORTEX_PINNACLE);
+      Regions.ThroneoftheFourWind.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
+        u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT);
+
+      // 0.85.0: Skywall is Ahn'Qiraj's fallback -- watch C'Thun's slayer.
+      LastConqueror.Watch(UNIT_U00R_OLD_GOD_CTHUN, "Ahn'qiraj");
+
+      // 0.84.0 (N63): make The Vortex Pinnacle CP immediately conquerable before Ahn'Qiraj falls and start levy seats.
+      TimelineSystem.Later(() =>
       {
-        u.Rescue(p);
+        if (_spawned)
+        {
+          return;
+        }
+
+        var vp = AiApi.SafeCp(UNIT_NVXP_THE_VORTEX_PINNACLE);
+        if (vp != null)
+        {
+          if (GetPlayerId(vp.Unit.Owner) >= 24)
+          {
+            AiApi.GiveUnit(vp.Unit, player.NeutralAggressive);
+          }
+
+          vp.Unit.IsVisible = true;
+          vp.Unit.IsInvulnerable = false;
+          vp.Unit.SetPausedEx(false);
+        }
+
+        _prefallLevy = AiApi.Every("skywall prefall levy", 180f, TickPrefallLevy);
+      });
+    }
+
+    private static void TickPrefallLevy()
+    {
+      if (_spawned)
+      {
+        _prefallLevy?.Stop();
+        _prefallLevy = null;
+        return;
       }
-    }
-    foreach (var u in _vortex)
-    {
-      if (u.Alive && u.Owner == player.NeutralPassive)
+
+      var vp = AiApi.SafeCp(UNIT_NVXP_THE_VORTEX_PINNACLE);
+      if (vp != null && vp.Owner != null && GetPlayerId(vp.Owner) < 24)
       {
-        u.Rescue(p);
+        var x = GetUnitX(vp.Unit);
+        var y = GetUnitY(vp.Unit);
+        for (var i = 0; i < 2; i++)
+        {
+          var pick = PinnacleLevyPool[GetRandomInt(0, PinnacleLevyPool.Length - 1)];
+          CreateUnit(vp.Owner, pick, x, y, 270f);
+        }
       }
-    }
 
-    // Lost City is the maintainer's explicit exception to preserving already captured CPs.
-    foreach (var type in new[] { UNIT_N0BK_LOST_CITY_OF_THE_TOL_VIR, FourCC("nVXP") })
-    {
-      var cp = AiApi.SafeCp(type);
-      if (cp != null)
+      var lc = AiApi.SafeCp(UNIT_N0BK_LOST_CITY_OF_THE_TOL_VIR);
+      if (lc != null && lc.Owner != null && GetPlayerId(lc.Owner) < 24)
       {
-        AiApi.GiveUnit(cp.Unit, p);
-        cp.Unit.IsVisible = true;
-        cp.Unit.IsInvulnerable = false;
-        cp.Unit.SetPausedEx(false);
-      }
-    }
-    // 0.76.0: the Vortex Pinnacle CP is the seat -- given above, so Skywall holds it at registration
-    var conqueror = LastConqueror.Of("Ahn'qiraj");
-    Conquest.Register(p, UNIT_NVXP_THE_VORTEX_PINNACLE, conqueror != p ? conqueror : null);
-    ProtectHq(p);
-    p.RepositionCamera(Start);
-  }
-
-  private static bool IsHq(unit u)
-  {
-    var t = GetUnitTypeId(u);
-    for (var i = 0; i < HqTypes.Length; i++)
-    {
-      if (HqTypes[i] == t)
-      {
-        return true;
-      }
-    }
-
-    return false;
-  }
-
-  private static void ProtectHq(player p)
-  {
-    var g = CreateGroup();
-    GroupEnumUnitsOfPlayer(g, p, null);
-    unit u;
-    while ((u = FirstOfGroup(g)) != null)
-    {
-      GroupRemoveUnit(g, u);
-      if (IsHq(u))
-      {
-        SetUnitInvulnerable(u, true);
+        var x = GetUnitX(lc.Unit);
+        var y = GetUnitY(lc.Unit);
+        CreateUnit(lc.Owner, UNIT_U02P_DJINN_SKYWALL, x, y, 270f);
+        CreateUnit(lc.Owner, UNIT_O01I_ANIMATED_ARMOR_SKYWALL, x, y, 270f);
       }
     }
 
-    DestroyGroup(g);
-    var t = CreateTrigger();
-    TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CONSTRUCT_FINISH, null);
-    TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_UPGRADE_FINISH, null);
-    TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CHANGE_OWNER, null);
-    TriggerAddAction(t, () =>
+    private static void Run(player p, TurningPointDef offer)
     {
-      var unit = GetTriggerEventId() == EVENT_PLAYER_UNIT_CONSTRUCT_FINISH ? GetConstructedStructure() : GetTriggerUnit();
-      if (unit != null && GetOwningPlayer(unit) == p && IsHq(unit))
+      _spawned = true;
+      _prefallLevy?.Stop();
+      _prefallLevy = null;
+
+      // Read who currently holds the Vortex Pinnacle before taking it over for Skywall.
+      var vpCp = AiApi.SafeCp(UNIT_NVXP_THE_VORTEX_PINNACLE);
+      var vpHolder = vpCp != null && vpCp.Owner != null && GetPlayerId(vpCp.Owner) < 24 && vpCp.Owner != p
+        ? vpCp.Owner
+        : null;
+      var conqueror = vpHolder ?? LastConqueror.Of("Ahn'qiraj");
+      if (conqueror == p)
       {
-        SetUnitInvulnerable(unit, true);
+        conqueror = null;
       }
-    });
+
+      var keep = new List<unit>();
+      var glass = Hourglass.Get(GetPlayerId(p));
+      if (glass != null)
+      {
+        keep.Add(glass);
+      }
+
+      LeaveBehind.RemoveHeroes(p, keep);
+      LeaveBehind.ToNeutralHostile(p, keep);
+      SwapFaction.Run(p, new SkywallFaction());
+      foreach (var u in _camp)
+      {
+        if (u.Alive && u.Owner == player.NeutralPassive)
+        {
+          u.Rescue(p);
+        }
+      }
+
+      foreach (var u in _vortex)
+      {
+        if (u.Alive && u.Owner == player.NeutralPassive)
+        {
+          u.Rescue(p);
+        }
+      }
+
+      // Lost City and Vortex Pinnacle are handed to Skywall (Vortex Pinnacle is the conquest seat).
+      foreach (var type in new[] { UNIT_N0BK_LOST_CITY_OF_THE_TOL_VIR, UNIT_NVXP_THE_VORTEX_PINNACLE })
+      {
+        var cp = AiApi.SafeCp(type);
+        if (cp != null)
+        {
+          AiApi.GiveUnit(cp.Unit, p);
+          cp.Unit.IsVisible = true;
+          cp.Unit.IsInvulnerable = false;
+          cp.Unit.SetPausedEx(false);
+        }
+      }
+
+      Conquest.Register(p, UNIT_NVXP_THE_VORTEX_PINNACLE, conqueror);
+      ProtectHq(p);
+      RosterSwap.Announce(
+        "|cff88d8ffThe elemental lords were the Old Gods' lieutenants -- when C'Thun falls, the bond passes to whoever broke the master.|r");
+      p.RepositionCamera(Start);
+    }
+
+    private static bool IsHq(unit u)
+    {
+      var t = GetUnitTypeId(u);
+      for (var i = 0; i < HqTypes.Length; i++)
+      {
+        if (HqTypes[i] == t)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    private static void ProtectHq(player p)
+    {
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (IsHq(u))
+        {
+          SetUnitInvulnerable(u, true);
+        }
+      }
+
+      DestroyGroup(g);
+      var t = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CONSTRUCT_FINISH, null);
+      TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_UPGRADE_FINISH, null);
+      TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CHANGE_OWNER, null);
+      TriggerAddAction(t, () =>
+      {
+        var unit = GetTriggerEventId() == EVENT_PLAYER_UNIT_CONSTRUCT_FINISH ? GetConstructedStructure() : GetTriggerUnit();
+        if (unit != null && GetOwningPlayer(unit) == p && IsHq(unit))
+        {
+          SetUnitInvulnerable(unit, true);
+        }
+      });
+    }
   }
 }

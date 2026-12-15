@@ -11,9 +11,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   internal sealed class QuestWhispersOfXavius : QuestData
   {
     internal QuestWhispersOfXavius() : base("Whispers of Xavius",
-      "Deep in eastern Ashenvale, Lord Xavius and his satyr covens await the return of their demonic masters. "
-      + "Bring a Legion hero to Satyrnaar while holding a foothold in Kalimdor -- or complete the Burning Legion's "
-      + "summon -- to open a Kalimdor front.",
+      "Deep in eastern Ashenvale, Lord Xavius and his satyr covens await the return of their demonic masters.\n"
+      + "Hold the control point before Satyrnaar or summon the Burning Legion to claim the stronghold.",
       @"ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp")
     {
       Global = true;
@@ -21,7 +20,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     }
 
     protected override string RewardDescription =>
-      "Gain Satyrnaar in Ashenvale (trains Legion Heralds, Satyrs, and demi-hero Xavius; serves as a recall anchor in Kalimdor)";
+      "Control Satyrnaar in Ashenvale.\nUnlocks Legion Heralds, Satyrs and demi-hero Xavius while you hold its control point.";
 
     protected override void OnComplete(Faction completingFaction)
     {

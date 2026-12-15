@@ -20,17 +20,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
     internal ObjectiveHoldGold Gold { get; }
 
-    protected override string RewardDescription => "The Kezan Enterprise reaches its end goal";
+    protected override string RewardDescription => "The Bilgewater Cartel reaches its end goal";
 
     protected override void OnComplete(Faction whichFaction)
     {
       for (var i = 0; i < 24; i++)
       {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, "|cffffcc00The Kezan Enterprise has amassed "
+        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, "|cffffcc00The Bilgewater Cartel has amassed "
           + I2S(KezanEnterpriseConfig.GoalGold) + " gold.|r The Trade Prince's fortune is made -- its end goal is reached.");
       }
 
-      AiApi.LogPin("END GOAL: Kezan Enterprise holds " + I2S(KezanEnterpriseConfig.GoalGold) + " gold");
+      AiApi.LogPin("END GOAL: Bilgewater Cartel holds " + I2S(KezanEnterpriseConfig.GoalGold) + " gold");
     }
   }
 }

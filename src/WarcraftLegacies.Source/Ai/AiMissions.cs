@@ -118,7 +118,7 @@ namespace WarcraftLegacies.Source.Ai
       if (_ragPedestal == null)
       {
         _ragPedestal = SimpleBot.FindUnitOfType(AiConfig.RagnarosPedestalId, AiConfig.RagnarosX, AiConfig.RagnarosY, 800f);
-        if (_ragPedestal == null)
+        if (_ragPedestal == null || IsUnitHidden(_ragPedestal))
         {
           RagnarosEnd("pedestal not found -> mission off");
           return;

@@ -114,19 +114,7 @@ public sealed class TaurenTribesFaction : Faction
           }
         }));
 
-    TriggeredDialogueManager.Add(
-      new TriggeredDialogue(new Dialogue(
-          @"Sound\Dialogue\OrcExpCamp\OrcQuest04ax\D04ARokhan02",
-          "How you doin', mon?",
-          "Rokhan"),
-        new[] { this },
-        new[]
-        {
-          new ObjectiveControlLegend(AllLegends.Tauren.Rokhan, false)
-          {
-            EligibleFactions = new List<Faction> { this }
-          }
-        }));
+    // [SL] 0.84.0 (N72): Rokhan moved to P9 Trolls (N59); Tauren get Mok'Morokk via QuestStonemaulChampion.
   }
 
   private void RegisterQuests()
@@ -162,7 +150,7 @@ public sealed class TaurenTribesFaction : Faction
 
   private void RegisterOrcishHordeQuests(OrcishHordeFaction orcishHorde)
   {
-    AddQuest(new QuestDarkspearChampion(orcishHorde.GetQuestByType<QuestOrgrimmar>(), orcishHorde));
+    // [SL] 0.84.0 (N72): QuestDarkspearChampion (Rokhan) moved to P9 Trolls; Tauren receive Mok'Morokk quest in TrollStart.
   }
 
   private void RegisterOrcishHordeResearches(OrcishHordeFaction orcishHorde)

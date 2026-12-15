@@ -1,0 +1,74 @@
+{
+  "OldId": "ewsp",
+  "NewId": "nZa1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Corrupted Wisp"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs Worker)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\CorruptedEnt\\CorruptedEnt"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCorruptedEnt.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.65
+    },
+    {
+      "Id": "ubui",
+      "Type": 3,
+      "Value": "eZa0,eZa3,eZa4,eZa5"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Aren,Awha"
+    },
+    {
+      "Id": "ugol",
+      "Value": 12
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "uhpm",
+      "Value": 180
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Corrupted Wisp"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Twisted forest spirit that grows corrupted satyr buildings."
+    }
+  ]
+}

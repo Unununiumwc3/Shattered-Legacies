@@ -1,0 +1,90 @@
+{
+  "OldId": "nbal",
+  "NewId": "nZa5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Chained Magtheridon"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Black Citadel)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The Pit Lord Magtheridon lies bound in fel chains beneath the Black Citadel. A Legion hero may channel beside him to shatter his chains and free him."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\demon\\HeroPitLord\\HeroPitLord"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNPitLord.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.25
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 2.4
+    },
+    {
+      "Id": "uclr",
+      "Value": 160
+    },
+    {
+      "Id": "uclg",
+      "Value": 110
+    },
+    {
+      "Id": "uclb",
+      "Value": 110
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 5000
+    }
+  ]
+}

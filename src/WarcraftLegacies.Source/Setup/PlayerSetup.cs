@@ -29,6 +29,8 @@ public static class PlayerSetup
     player.Create(7).GetPlayerData().SetTeam(TeamSetup.NorthAlliance);
     SetupPlayer(player.Create(0), new OrcishHordeFaction());
     SetupPlayer(player.Create(5), new TaurenTribesFaction());
+    // [SL] (0.84.0, N59): Trolls start faction on P9 (Sen'jin Village, TrollStart.cs)
+    SetupPlayer(player.Create(8), new WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari.ZandalariFaction());
     SetupPlayer(player.Create(9), new LordaeronFaction());
     SetupPlayer(player.Create(11), new DruidsFaction());
     SetupPlayer(player.Create(12), new BlackEmpireFaction());

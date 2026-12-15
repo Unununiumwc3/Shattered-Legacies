@@ -30,7 +30,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static List<bool> WaitForCapture = new();
     // 0.87.0: a vassal's own line when its seat is taken (Gilneas' mercy text); none = the plain "now serve" line
     internal static Dictionary<player, string> ConquestTexts = new();
+    // 0.84.0 (N66): track alignment per vassal so roster swaps fire ONLY when good <-> evil flips.
+    internal static List<bool> LastEvil = new();
+    // 3-arg delegate avoids CSharp.lua prefix collision with Action<player> / Func<player, player> (LESSONS.md rule 9).
+    internal static Dictionary<player, System.Action<player, bool, int>> AlignmentHandlers = new();
+    internal static int AlignmentSeq;
     internal static bool Running;
+
+    // 0.84.0 (N67/N73): true when p is a registered vassal already conquered by a foreign master.
+    internal static bool IsVassal(player p)
+    {
+      var i = Vassals.IndexOf(p);
+      return i >= 0 && !WaitForCapture[i];
+    }
+
+    internal static void OnAlignmentChanged(player vassal, System.Action<player, bool, int> handler, bool fireIfEvilNow = true)
+    {
+      AlignmentHandlers[vassal] = handler;
+      var i = Vassals.IndexOf(vassal);
+      var evil = Alignment.IsEvil(vassal);
+      if (i >= 0)
+      {
+        LastEvil[i] = evil;
+      }
+
+      if (fireIfEvilNow && evil)
+      {
+        AlignmentSeq++;
+        handler(vassal, true, AlignmentSeq);
+      }
+    }
 
     // 0.81.0: keepTeam -- the vassal stays in its team now; only a LATER conquest of its seat moves it (Kezan)
     internal static void Register(player vassal, int seatCp, player overlord,
@@ -47,7 +76,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       var cp = AiApi.SafeCp(seatCp);
       Holders.Add(cp != null && cp.Unit != null ? GetOwningPlayer(cp.Unit) : null);
       WaitForCapture.Add(keepTeam);
+      LastEvil.Add(Alignment.IsEvil(vassal));
       Start(vassal, overlord, keepTeam);
+      SyncAlignment(Vassals.Count - 1);
     }
 
     // 0.88.0: the seat is whatever holder(vassal) says (a captured unit, an artifact's carrier); null = nobody
@@ -64,7 +95,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       SeatHolders.Add(holder);
       Holders.Add(holder(vassal));
       WaitForCapture.Add(keepTeam);
+      LastEvil.Add(Alignment.IsEvil(vassal));
       Start(vassal, overlord, keepTeam);
+      SyncAlignment(Vassals.Count - 1);
     }
 
     // 0.88.0: a vassal that is its own master again (the Furbolgs while the Claw is theirs): no seat any more
@@ -81,6 +114,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       SeatHolders.RemoveAt(i);
       Holders.RemoveAt(i);
       WaitForCapture.RemoveAt(i);
+      LastEvil.RemoveAt(i);
+      AlignmentHandlers.Remove(vassal);
     }
 
     private static void Start(player vassal, player overlord, bool keepTeam)
@@ -156,6 +191,40 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
           Join(vassal, holder);
         }
+
+        // 0.84.0 (N66): also detect alignment flips caused by overlord team changes (Accords, Temptations, Great Alliance).
+        SyncAlignment(i);
+      }
+    }
+
+    private static void SyncAlignment(int i)
+    {
+      if (i < 0 || i >= Vassals.Count)
+      {
+        return;
+      }
+
+      var vassal = Vassals[i];
+      var nowEvil = Alignment.IsEvil(vassal);
+      if (nowEvil == LastEvil[i])
+      {
+        return;
+      }
+
+      LastEvil[i] = nowEvil;
+      if (AlignmentHandlers.TryGetValue(vassal, out var handler))
+      {
+        AlignmentSeq++;
+        handler(vassal, nowEvil, AlignmentSeq);
+      }
+      else if (Alignment.IsOldGods(vassal))
+      {
+        // Default subtle void tint for vassals serving the Old Gods without a custom roster swap (DESIGN 16).
+        RosterSwap.TintUnits(vassal, 175, 130, 225, 255);
+      }
+      else
+      {
+        RosterSwap.TintUnits(vassal, 255, 255, 255, 255);
       }
     }
 

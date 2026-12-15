@@ -13,7 +13,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Kezan Enterprise)"
+      "Value": "(Bilgewater Cartel)"
     },
     {
       "Level": 1,
@@ -25,7 +25,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Pays 10 times the target enemy unit's gold cost to buy its allegiance permanently. Cannot target heroes, demi-heroes, tax mules, structures, summons, or illusions.|n|n|cffffcc00Cooldown:|r 25 seconds."
+      "Value": "Pays 10 times the target enemy unit's gold cost to buy its allegiance permanently. Cannot target heroes, structures, summons, or illusions.|n|n|cffffcc00Cooldown:|r 25 seconds."
     },
     {
       "Id": "aart",

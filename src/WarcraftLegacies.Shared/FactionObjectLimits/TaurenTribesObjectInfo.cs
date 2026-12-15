@@ -56,7 +56,8 @@ public static class TaurenTribesObjectInfo
 
     yield return new(UNIT_OCBH_CHIEFTAIN_OF_THE_BLOODHOOF_TAUREN_TRIBES, 1, new List<UnitCategory> { Destroyer, Tank });
     yield return new(UNIT_OREX_BEASTMASTER_TAUREN_TRIBES, 1, new List<UnitCategory> { Fighter, Summoner });
-    yield return new(UNIT_MD25_DARKSPEAR_CHAMPION_TAUREN_TRIBES, 1, Support);
+    // [SL] 0.84.0 (N72): Mok'Morokk replaces Rokhan (Rokhan moves to P9 Trolls)
+    yield return new(ShatteredLegacies.SlObjects.UNIT_OZA0_MOK_MOROKK_TAUREN, 1, new List<UnitCategory> { Fighter, Tank });
     yield return new(UNIT_TP83_GRIMTOTEM_MATRIARCH_TAUREN_TRIBES, 1, new List<UnitCategory> { Destroyer, Support });
 
     yield return new(UNIT_VP50_OGRE_STONE_THROWER_TAUREN_TRIBES, 8, Siege);

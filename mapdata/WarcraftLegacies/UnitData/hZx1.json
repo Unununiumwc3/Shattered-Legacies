@@ -1,6 +1,5 @@
 {
   "OldId": "hkni",
-  "NewId": "hZx1",
   "Unk": [
     0
   ],
@@ -62,11 +61,6 @@
     {
       "Id": "urtm",
       "Value": 5
-    },
-    {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": ""
     },
     {
       "Id": "umvs",
@@ -144,6 +138,12 @@
       "Id": "usnd",
       "Type": 3,
       "Value": "TrollBatrider"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "RZa3"
     }
-  ]
+  ],
+  "NewId": "hZx1"
 }

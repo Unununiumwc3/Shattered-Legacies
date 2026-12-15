@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZa8",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Temptation condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Orcish Horde weakened & Legion temptation slot free"
+    }
+  ]
+}

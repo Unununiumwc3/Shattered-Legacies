@@ -59,8 +59,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
     NOTE: with all three southern kingdoms as bots the alliance breaks at about 1:05 -- then there is no tax at all
     (see "Next round").
   - Recall: during the truce no bot of the other side sends help (Dalaran's troops no longer go to Ironforge).
-  - Scarlet Crusade: Tyr's Hand, Capital Palace and Stratholme Castle lost -> its Hourglass offers "Fallback:
-    Gilneas" (a bot takes it).
   - Twilight's Hammer: Grim Batol never taken, the Great Hall lost, Cho'gall dead or never trained -> "Fallback:
     Dragonmaw" (also when Cho'gall was never trained).
 - [you] **0.80.5 -- food cap and difficulty (C4)**:
@@ -184,13 +182,6 @@ Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
   ritual), marked on the minimap from the start, each one in a CP area; or one stasis quest with three objectives that
   show their positions.
 
-### N44 -- Ethereals: gold, the idle worker, Dimensius
-- The fallback has far too much gold -- the crystal traders need a nerf (measure with T2 first: income per minute).
-- Their worker does nothing and cannot be destroyed -- give it a use (build the Nexus' add-ons) or remove it.
-- Dimensius is too weak and needs abilities (a kit of 4 like the other demi-heroes). 0.84.0: Dimensius becomes a
-  stronger neutral boss spawn with a level 12 requirement -- part of N65 (the caravan nerf too: the same caravans run
-  for the contract holder before the fall).
-
 ### N45 -- Fallback factions need food
 - Some fallbacks cannot build food buildings. [ai] a bot production rule: build food while the cap is below what the
   CPs allow (`Rules/FoodCap.cs`); fallbacks without a food building get one indestructible food giver at their HQ.
@@ -231,9 +222,6 @@ Answers to the questions about the paper notes. Fixed in 0.83.3: the build, hero
 - **Capital Palace / Undercity**: check again whether the Undercity spawns reliably.
 - Stasis chamber "breached": already N43 / N44.
 
-### I30 -- Whispers of Xavius: the F9 (quest log) text is badly formatted
-- [ai] rewrite the quest's description and objectives in short lines (see N51).
-
 ### I31 -- Spider Throne: centre it horizontally
 - Vertically right. Horizontally it must sit on the axis of the gap between the two walls in front of it; the CP goes
   into that gap. [ai] measure the gap from the doodads, move the throne and the CP.
@@ -267,17 +255,6 @@ Answers to the questions about the paper notes. Fixed in 0.83.3: the build, hero
 - Worth 20 gold. Given early, as the reward of a quest: beat the creeps next to it (make them stronger). The tech and
   Archimonde stay the reward of the summoning.
 
-### N53 -- Temptation: Kil'jaeden, the Legion's immovable hero
-- The Legion holds Kil'jaeden from the start as an immovable, indestructible hero ("soft control"); Kil'jaeden himself
-  is the Sunstriders' (Sunfury's) reward. 0.84.0: designed in `docs/DESIGN.md`, "Timelines" 17 -- the Legion may tempt
-  only while it controls him; the work is N67. His corruption spells beyond the temptations: *open* (later).
-
-### N54 -- Forsaken: liberation from the Scourge (part of N69 since 0.84.0)
-- While not free, the Forsaken stay with the Scourge. Two ways out: (1) someone conquers Howling Fjord -> the
-  Forsaken are liberated, with a lore announcement; (2) they free themselves when the Scourge is weak (too few CPs).
-  [ai] the announcement text for (1); (2) exists, check it is only used for the weak-Scourge case. 0.84.0: Howling Fjord
-  becomes their seat while they do not hold the Undercity -- N69.
-
 ### N55 -- An alliance of desperation
 - North Alliance and South Alliance: when the two teams together miss two factions, they merge like the Great
   Alliance, but out of desperation, putting their differences aside. Not called "Great Alliance" -- [you] a name
@@ -291,329 +268,21 @@ Answers to the questions about the paper notes. Fixed in 0.83.3: the build, hero
   with the Eye, Archimonde with the Sigil; the Crest is held by a boss: a tinted naaru / L'ura hero. The combined
   item gives "Light's Judgment" (beams of light falling like Starfall).
 
-## Timeline direction 0.84.0 (2026-12-15)
+## Timeline direction 0.84.0 -- playtest checks
 
-Decided in the maintainer's roster discussion of 2026-12-15. The design (WHAT and WHY) is in `docs/DESIGN.md`,
-"Timelines" 2, 3, 4 (D18 - D24), 8 and 15 - 18; `docs/FEATURES.md`, "Timelines" 0 lists the built rows that change.
-Every item below says what EXISTING code, data and docs must change -- nothing of it is built. Each item ends with a
-"Bot" line (what the bot must do) and its checks; when an item is built, its rows in `docs/FEATURES.md`, "Timelines" 0
-and `docs/WARCRAFT_LEGACIES_UPSTREAM.md` are updated in the same drop.
+All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transport, N57 - N74, N44, N53, N54, I30, Satyrnaar = Felwood `n07C`, and D18 Thrall -> Neeru Fireblade `OZa3`) are built. Required in-game checks:
 
-**Suggested order** (each step leaves a playable map): N66 (alignment helper; the swaps need it) -> N57, N62 (Gilneas
-moves, the Crusade guaranteed: the same files) -> N60 (Naga to the Black Empire, Harpies out) -> N58 (Bilgewater) ->
-N59 (trolls, needs the map slot first) -> N61 (satyrs) -> N63, N64 (Skywall, the invasion) -> N65 (Ethereals) -> N70,
-N71, N72 -> N67, N68, N69 (temptations; they need N58, N59, N62, N69's hero) -> N73, N74. N75 is thinking, not building.
-
-### N57 -- Kul Tiras -> Gilneas; Lordaeron / Scarlet -> Gilneas removed
-- *Decided*: Gilneas becomes Kul Tiras' fallback (South Alliance); Lordaeron and the Scarlet Crusade lose it.
-- Existing things that change:
-  - `Timelines/TimelineCatalog.cs`: delete the definitions `("Lordaeron", "Gilneas")` (around line 58) and
-    `("Scarlet Crusade", "Gilneas")` (around line 81); replace `("Kul'tiras", "Kezan Enterprise")` (around line 167) by
-    `("Kul'tiras", "Gilneas")` -- trigger "Boralus Keep is lost" (`h046`), `Prepare` / `Run` from `GilneasFallback`.
-  - `Timelines/Factions/Gilneas/GilneasFallback.cs`: the team (`ChangeTeam.JoinOrAlone(..., NorthAlliance)` ->
-    Kul Tiras' team at the moment of the fall: South, or the Great Alliance / the alliance of desperation if it still
-    stands); the arrival text and mercy text (Kul Tiras' survivors, not Lordaeron's); what is left behind of Kul Tiras
-    (`LeaveBehind`, today Kezan's `KultirasFallback` decides it).
-  - `tools/shattered-legacies/timelines/gen_hourglass.py`: rows `LordaeronGilneas` (`RZdJ` / `RZcJ`) and
-    `ScarletGilneas` (`RZdL` / `RZcL`) go, the row `Kultiras` (`RZd5` / `RZc5`) becomes "Fallback: Gilneas" with a new
-    text; `BUTTONS` loses `LordaeronGilneas`; re-run; delete the stale generated files by hand (the generator does not).
-  - `Timelines/Factions/Kultiras/KultirasFallback.cs`: no longer the Kezan start (that moves to N58).
-  - Roster swap (N66): Genn Greymane / Lord Godfrey -- name only (`Hhkl` "King of Gilneas").
-- Docs: `docs/FEATURES.md` "Timelines" 0 (three rows), `docs/DESIGN.md` "Timelines" 8 P10 / P23 (mark built), this
-  file's "Check now" (the 0.80.5 check "Scarlet Crusade ... Fallback: Gilneas" goes).
-- Bot: none new (the bot takes the Hourglass decision as for every fallback). Check: Kul Tiras bot loses Boralus Keep ->
-  Gilneas, team South, Greymane's Gate works for it (I29).
-
-### N58 -- Orcish Horde -> Bilgewater Cartel (Kezan); Ratchet; the Kezan trade; goblins for trolls
-- *Decided*: Kezan Enterprise is renamed **Bilgewater Cartel** and becomes the orcs' fallback; Kezan itself is won
-  through a quest; the 20,000-gold goal stays; special abilities later. Before the fall: Ratchet (Gazlowe + a small
-  outpost), then "Trade with Kezan" (a zeppelin trader Ratchet <-> Kezan, gold per finished run while the orcs hold
-  Kezan). The orcs' troll units are replaced function for function by goblins; no healer replacement for now.
-- Existing things that change:
-  - `TimelineCatalog.cs`: the orcs' fallback becomes the Bilgewater Cartel (trigger Orgrimmar `o01B`, as today);
-    `TwilightHammer/TwilightHammerFallback.HordeRoute` and `Zandalari/ZandalariFallback.FromHorde` go (the Zandalari
-    become the trolls', N59); the Hourglass row `OrcishHorde` (`RZd9` / `RZc9`) gets the new text.
-  - `KezanEnterprise/KezanEnterpriseConfig.Name` (the faction name), `KezanEnterpriseFaction` (colour: today
-    `playercolor.Peanut` -- a successor keeps its player's colour, so Red; leader: Katherine Proudmoore goes,
-    Gazlowe / Gallywix lead -- `NZk3` / `OZki` exist), the intro text; `KezanEnterpriseSlaveCamps.g.cs` lists factions
-    by name (`Kul'tiras`, `Frostwolf|Warsong` ...) -- check its generator.
-  - Kezan's team: today **own team until Kezan is taken** (`keepTeam`). New: a conquered vassal; its seat Kezan; if the
-    orcs still hold Kezan when they fall, Kezan passes to Orgrimmar's conqueror (*default*, no accidental liberation).
-  - Where the Cartel starts now: not on Kezan (it is won by quest). *Default*: at the Ratchet outpost; [you] confirm.
-  - **The bot's data is keyed by faction name** (`docs/FEATURES.md`, "Timelines" 5): `AiApi.RegisterHeroes`,
-    `Bot/SlBotSetup.cs`, `SlAiData.g.cs` -- re-register under the new name.
-  - **Orcs (WL files, `[SL]` markers + rows in `docs/WARCRAFT_LEGACIES_UPSTREAM.md`)**: `Factions/OrcishHorde/
-    OrcishHordeFaction.cs` (`QuestSenjinIsles` "The Darkspear Trolls" -> a Ratchet event at `Regions.Ratchet_Unlock_1`,
-    then the Kezan trade quest; Vol'jin no longer the orcs'); `WarcraftLegacies.Shared/FactionObjectLimits/
-    OrcishHordeObjectInfo.cs`: remove Headhunter `ohun`, Witch Doctor `odoc`, Batrider `otbr`, Vol'jin `Orkn`, Voodoo
-    Lounge `ovln`, Envenomed Spears `Rovs`, Witch Doctor Adept Training `Rowd`, Airborne Toxins `RZ05` (check it is the
-    Batrider's); add Gunner `hZk2`, Alchemist `oZkg`, a War Zeppelin copy without "Oil Consumer" (`A0MN`, new `?Za?`
-    id), Gazlowe `NZk3`, Alchemist Training `RZk1`, a shop (`oZkb` or `oZkj`). Which building trains the goblins
-    (War Camp / Beastiary / a goblin building at the outpost) -- [ai] decide with the train lists.
-  - The Kezan trade: reuse `KezanEnterpriseTrade` and the Trading Zeppelin (`nZk5`; it already flies sky lanes,
-    `Terrain/SkyLanes.cs`); a zeppelin can be shot down.
-  - `Ai/AiConfig.cs` `EarlyQuest("The Darkspear Trolls", 15)` -- a bot file: replace by the Ratchet event's name (a Bot
-    line in the changelog).
-- Docs: FEATURES "Timelines" 0 (Kul Tiras / Orcs rows), DESIGN "Timelines" 8 P1 (built), the Hourglass row text.
-- Bot: the orc bot takes Ratchet and the Kezan trade early (an early quest), keeps the zeppelin's route; the Cartel bot
-  works for the quest on Kezan. Checks: an orc bot game -- Gazlowe at the outpost, zeppelin gold in the dump; orcs fall
-  -> Cartel serves Orgrimmar's conqueror.
-
-### N59 -- The trolls: a new start faction (P9)
-- *Decided*: a third Horde start. Start beside the Echo Isles (candidate Sen'jin Village, *open*); start quest: retake
-  the Echo Isles from Zalazane; "The Zandalari Envoy" (text only) -> reach Zandalar -> Rastakhan, dinosaurs, golden
-  buildings; the existing troll-city quests -> "The Empire Reborn". The Zandalari tree; the Echo Isles' buildings are
-  replaced by Zandalari ones. Soft fallback to itself (Zandalar). Rokhan joins them. Hakkar on Zul's path (N68).
-- **First, the map slot** (`docs/DESIGN.md`, "Timelines" 3): P9 is not a player slot of the main map. [ai] add it in
-  `mapdata/WarcraftLegacies/Info.json` (player, Horde force -- today players 0 and 5 --, colour, start location; the
-  lobby names there are stale anyway, DESIGN 13); check `GameModes/GreatWar.cs` (puts P9 on the Legion team) is not
-  offered or is updated. [you] test the lobby with the slot before any faction code.
-- Existing things that change:
-  - `Setup/PlayerSetup.cs` (WL file, `[SL]`): `SetupPlayer(player.Create(8), new <Troll faction>())`.
-  - `Timelines/Factions/Zandalari/`: `ZandalariFaction` becomes the trolls' start faction (name before / after
-    Zandalar *open*: proposal "Darkspear Tribe" -> "Zandalari Empire" -> "Troll Empire"); its quests stay
-    (`QuestTrollCity` x4, `QuestEmpireReborn`) plus the start quest and the envoy quest; `ZandalariFallback` becomes the
-    soft fallback (lose the mainland -> Zandalar); Atal'Dazar (`oZs1`, today a recall world seat in
-    `Events/RecallCapitalsEvent.cs`) becomes their last seat -- conquerable, so N68's "Hakkar lost" can happen.
-  - The Echo Isles today are the orcs' rescue region (`Regions.EchoUnlock`, `QuestSenjinIsles`); they become hostile
-    (Zalazane's camp) at the start; their preplaced buildings get Zandalari counterparts (id pairs like
-    `KezanEnterpriseObjects`' "main-map id -> faction copy").
-  - Object limits: a new `...ObjectInfo` for the trolls (Vol'jin `Orkn`, Headhunter `ohun`, Witch Doctor `odoc`,
-    Batrider `otbr`, Voodoo Lounge `ovln` and their upgrades + `ZandalariObjects`); dinosaurs behind the Zandalar quest.
-  - Tauren: `QuestDarkspearChampion` (Rokhan) leaves the Tauren (N72); Rokhan's quest moves to the trolls.
-  - Hakkar: copy the 24p hero "The Soulflayer" (`U023`; its model `war3mapImported\Hero_Executus.mdl` is already
-    imported) with a new `?Za?` id, scale up; [you] look at the model first.
-- Docs: DESIGN 3 (P9 colour), FEATURES "Timelines" 0 (a row for the trolls), `docs/TESTING.md` (a troll check).
-- Bot: a full new start bot -- builder data (`gen_ai_data.py` `SL_BUILDINGS` for the Zandalari buildings), routes from
-  Sen'jin (`gen_routes.py`), missions to the troll cities, the start quest as an early quest. Checks: a bot-only game
-  with the trolls to minute 30 (builds, quests, joins Horde fights).
-
-### N60 -- Black Empire -> Naga; the Harpies removed; the Broodmother as a quest reward
-- *Decided*: the naga of Azshara become the Black Empire's fallback (Azshara is N'Zoth's queen); the Harpy faction goes;
-  the Broodmother stays as a quest reward.
-- Existing things that change:
-  - `TimelineCatalog.cs`: `("Sentinels", NazjatarFallback.Path)` (around line 199) moves to the Black Empire (trigger:
-    N'Zoth `U01Z`, as the Harpies' today); `("Black Empire", HarpyFallback.Path)` (around line 334) goes.
-  - `Timelines/Factions/Nazjatar/NazjatarFallback.cs`: the trigger and the arrival / conquest texts (N'Zoth's queen,
-    not the Sentinels' foe); the seat (the Eternal Palace) stays.
-  - `Timelines/Factions/Harpy/`: the faction, fallback and objects go; `HarpyBroodmother.cs` stays and gets a new owner
-    rule (whoever completes the quest; "Production pauses at 60 food" -> the holder's food rules).
-  - `Rules/FoodCap.cs` (60 for the Harpies) and every other Harpy reference (`grep -rn Harpy src tools`); the
-    generator that writes the Harpy objects (`minor_factions.py` or the 24p import) -- [ai] check before deleting.
-  - `gen_hourglass.py`: rows `BlackEmpire` ("Fallback: Harpies" -> "Fallback: Naga of Azshara") and `Sentinels`
-    (N61).
-  - The Broodmother quest: *open* where -- proposal: a neutral quest in Stonetalon ("The Brood of Stonetalon": kill
-    the harpy matriarchs -> the wagon), the Tauren closest.
-- Bot: the Naga bot as today; the Broodmother quest as a neutral bot quest (`AiApi`). Check: N'Zoth dies -> the naga
-  serve his slayer.
-
-### N61 -- Sentinels -> the Satyrs of Satyrnaar (a new small faction)
-- *Decided*: see `docs/DESIGN.md`, "Timelines" 8 P19. Seat: Satyrnaar, held through the CP in front of it; buildings
-  stock (corrupted night elf buildings); Xavius the one corruption carrier; 100 corrupted trees = 10 lumber; quest
-  "reach Shaladrassil"; Teldrassil as a channel; bound / unleashed.
-- Existing things that change:
-  - `Events/SatyrnaarEvent.cs`: today Neutral Passive and invulnerable until the Legion (`QuestWhispersOfXavius`) or --
-    after the Legion's fallback -- the Black Empire (`QuestXaviusNewMaster`) claims it, then destructible. New: owned by
-    whoever holds the CP in front of it (the nearest CP is Felwood `n07C` at -14080 / 8448, about 1,400 north of the
-    building -- [you] confirm which CP is meant), **never destructible**; the Legion's / Black Empire's satyr limits
-    stay a benefit of holding it; the two quests' texts and conditions change (I30 rewrites one of them anyway).
-  - `TimelineCatalog.cs`: the Sentinels' definition gets the satyrs (trigger: Auberdine `e00J` + Feathermoon `e00M`, as
-    today); `gen_hourglass.py` row `Sentinels` (`RZd7` / `RZc7`).
-  - New faction: `Timelines/Factions/Satyrs/` (Faction class, fallback, quests, the corruption mechanic),
-    `WarcraftLegacies.Shared/ShatteredLegacies/FactionObjectLimits/SatyrObjectInfo.cs` + one `[SL]` line in
-    `ObjectInfoRepository.cs`. Buildings: copies of `nctl` / `ncta` / `ncte` / `ncmw` / `ncaw` / `ncap` / `nenc` with
-    `?Za?` ids (`ncap` / `ncaw` are already preplaced as creeps -- the satyr camp next to Satyrnaar), no lumber cost
-    (`AiBuilder` checks lumber), Satyrnaar trains the heroes.
-  - "Corrupting Presence" on Xavius (`HZn0`): a code-driven toggle (WC3 cannot autocast on trees): catch the on / off
-    orders, every N seconds swap living normal trees around him for corrupted ones in small batches (type check with
-    `GetDestructableTypeId` like `Terrain/ForestLine.cs`; skip the Forest Line's invulnerable trees, Barrens / dead
-    trees, doodad trees), change the ground tile (`SetTerrainType`, Outland Dirt `Odrt` / Outland stones `Olgb` -- both
-    in `Environment.json`), count the trees, +10 lumber per 100; show the cooldown (`BlzStartUnitAbilityCooldown`).
-    Not WC3 blight (`Factions/Scourge/Mechanics/Blight/BlightSystem.cs` is only the template for the placement logic).
-  - Quests: "reach Shaladrassil" (Broken Isles, `Regions.BrokenIslesA/B`) -> Corrupted Ents; the Teldrassil channel
-    (`Regions.TeldrassilUnlock` / `TeldrassilAmbient` exist).
-  - Roster swap (N66): bound / unleashed (name + tint).
-  - Two more heroes: *open* ([you] confirm the Dire Maul satyr lords or other candidates).
-- Bot: builder data (`gen_ai_data.py`), the toggle always on, the Shaladrassil quest as a mission (a ferry to the
-  Broken Isles?). Checks: Sentinels fall -> satyrs at Satyrnaar serving the CP holder; trees turn, lumber counts.
-
-### N62 -- The Scarlet Crusade: guaranteed, a conquered vassal, Balnazzar
-- *Decided*: Lordaeron keeps only the Crusade; if Tyr's Hand is lost before WL's research, the Crusade rises at
-  Scarlet Harbour (the Crimson Cathedral, N7). It becomes a conquered vassal. Evil master: Balnazzar (real hero change).
-  Temptation while free: D22 (N67).
-- Existing things that change:
-  - A new turning point in `TimelineCatalog.cs` for Lordaeron: trigger proposal -- the old `ScarletGilneas` trigger
-    (Tyr's Hand, Capital Palace, Stratholme Castle lost) while WL's `R0XZ` is not researched; `Run` creates WL's
-    `ScarletCrusadeFaction` at the Crimson Cathedral (the WL quest `QuestScarletCrusade` does the swap at Tyr's Hand
-    today -- reuse its effect list).
-  - The conquest registration for WL's Crusade (through `FactionManager.FactionRegistered`, no WL edit): seat Tyr's Hand
-    or the Crimson Cathedral (*open*).
-  - Balnazzar: a new hero type (a dreadlord copy) for Saidan Dathrohan's unmasking (the `TheramoreJaina.SyncLegend`
-    pattern, N66).
-  - `docs/FEATURES.md` "Timelines" 0: the row says the Crusade starts on its "own" team; WL's quest keeps Lordaeron's
-    team -- [ai] check in code and correct the row.
-- Bot: Lordaeron bot takes the Scarlet Harbour path when the trigger holds. Check: lose Tyr's Hand early, then the
-  palace -> Crusade at the Cathedral.
-
-### N63 -- Skywall: Firelands content out, a new emissary, the southern bases as levy seats
-- *Decided*: Ragnaros, the Core Hound, the Fire Wyrm and their techs leave Skywall; the Efreet stays; "Emissary of the
-  Firelands" becomes the emissary of something else; the Vortex Pinnacle and the Lost City can be conquered before the
-  fall and pay free units; the hook "the master's bond passes on".
-- Existing things that change (WL files, `[SL]` markers):
-  - `WarcraftLegacies.Shared/FactionObjectLimits/SkywallObjectInfo.cs`: remove `U02K` (Lord of the Firelands), `n0CG`
-    (Core Hound), `n0CF` (Fire Wyrm), `RELD` (Magma Fire Elemental) and `RELS` (Magma Heart) -- [ai] check what the two
-    upgrades affect first; keep `ls06` (Efreet).
-  - `Factions/Skywall/SkywallLegends.cs`: the `Ragnaros` legend goes (the neutral one stays, N64);
-    `Factions/Skywall/SkywallFaction.cs`: `QuestEmissary` (line 64) is replaced, `QuestFirelandInvasion` (line 95)
-    moves (N64); the invasion's army list there uses Core Hounds.
-  - `Factions/Skywall/Quests/QuestEmissary.cs`: "Take control of Un'Goro Crater ... Ragnaros ... Magma Complex" -> the
-    emissary of something else -- [you] decide (proposals: the Stonemother (Therazane, earth), or Uldum's tol'vir).
-  - `Timelines/Factions/Skywall/SkywallFallback.cs`: the pre-fall seats -- the Vortex Pinnacle (seat `nVXP`) and the
-    Lost City conquerable before Ahn'qiraj falls, a `TurnLevy` per base every 3 minutes (Vortex: Whipping Wind `n08Z`,
-    Air Revenant `sfh5`, Lurking Tempest `o05E` -- 2 units; Lost City: proposal Djinn `u02P`, Animated Armor `o01I`);
-    when Ahn'qiraj falls Skywall serves the Pinnacle's holder (today: C'Thun's slayer first).
-  - The hook text (arrival / conquest): "the elemental lords were the Old Gods' lieutenants; the bond passes to whoever
-    broke the master".
-- Bot: the levy bases as capture targets (`AiApi`). Check: Skywall's roster has no fire units but the Efreet.
-
-### N64 -- The Fireland Invasion (Old Gods) and Ragnaros
-- *Decided*: the invasion always comes -- from turn 8 if researched, at turn 15 at the latest; Ragnaros comes with it
-  as an uncontrollable hero walking from the Sulfuron Spire to the World Tree; permanent death for his controller (text:
-  he is driven back into the Firelands); the Sulfuron Spire trains Core Hounds and Fire Wyrms for the invader; slaying
-  him drops Sulfuras (everyone's reward); the Dark Iron also get Core Hounds and Fire Wyrms.
-- Existing things that change:
-  - `Factions/Skywall/Quests/QuestFirelandInvasion.cs` (WL; objectives today: research `RSW5` at the Vortex Pinnacle
-    OR turn 10, AND turn 8; victim the Druids, secondary faction Ahn'qiraj): a fork copy for the Old Gods' owner --
-    *open*: Ahn'qiraj (already the secondary faction) or Twilight's Hammer; objectives "turn 8 + research" OR "turn
-    15"; the army list without Skywall's worker.
-  - Ragnaros: the neutral legend `AllLegends.Neutral.Ragnaros` (`N00D`, carries Sulfuras `I00H`) spawned for the
-    invader at the Sulfuron Spire; "not controllable" = the code re-issues attack-move along
-    `InvasionParameters.AttackTargets` every 1-2 s (`AiApi.Every`); NOT Locust (he must stay attackable); no revive.
-  - The Sulfuron Spire's train list (map data): Core Hound `n0CG`, Fire Wyrm `n0CF` (they leave Skywall, N63).
-  - The Dark Iron reward: on Ragnaros' death by a Dark Iron unit, Core Hounds and Fire Wyrms become trainable for them
-    (limits).
-  - WL's neutral "Lord of the Firelands" (`Shared/Quests/QuestRagnaros.cs`, created in `Setup/SharedQuestSetup.cs`,
-    the pedestal `n02B` at Blackrock Depths): *open* -- remove it (*default*: the invasion always brings Ragnaros). The
-    **bot** uses it: `Ai/AiMissions.cs` (`RagSummonX`) and `Ai/AiConfig.cs` (`RagnarosPedestalId`,
-    `RagnarosTriggerCps`) -- a bot change (Bot line in the changelog).
-- Bot: the owner bot researches at turn 8; nobody orders Ragnaros. Check: Ragnaros walks to Nordrassil; kill him ->
-  Sulfuras drops, the text shows, he does not revive.
-
-### N65 -- Ethereals: the Consortium's Contract (neutral) and Dimensius as a boss
-- *Decided*: Fel Horde -> Ethereals stays. Before the fall, any faction can complete "The Consortium's Contract":
-  slay Dimensius, hold Halaa, bring a hero to Aeris Landing -> the crystal caravans run for the holder; raidable;
-  losing Halaa suspends it; it ends when the Fel Horde falls. Dimensius: a stronger boss spawn like Yogg-Saron
-  (`Factions/Ahnqiraj/Quests/QuestFiendThousandFaces.cs`), a level 12 hero required.
-- Existing things that change: `Timelines/Factions/Ethereals/Quests/QuestDimensius.cs` (an Ethereal quest today) ->
-  the neutral boss; `EtherealFallback.cs` / the caravan code (routes to Halaa and Shattrath) run before the fall for
-  the contract holder; the caravan gold nerf of N44; Aeris Landing must exist before the fall -- today the Aeris
-  Nexus (`oZc0`) is created by code at the fallback (`EtherealFallback`, `CreateUnit`), so a neutral trading post (the
-  caravans' start) is needed from the map start.
-- Bot: the contract as a neutral quest (level-12 hero to Dimensius). Check: income per minute with T2 before / after.
-
-### N66 -- Conquest framing: the alignment rule, roster swaps, exile, announcements
-- *Decided*: `docs/DESIGN.md`, "Timelines" 16 (two alignments by team; name-only / name + model / real swaps; exile;
-  tints; the announcement drafts).
-- Existing things that change: `Events/TheramoreJaina.cs` (`IsEvil`, line 216: its own evil list -- the Legion's and the
-  Old Gods' teams and their vassals, plus the Fel Horde and the Dragonmaw) -> one shared helper `Alignment.IsEvil(team)`
-  (Outland evil, a fixed flag per faction for own teams); Theramore uses it.
-- New: a small swap library in `Timelines/Core/` -- `NameSwap` (`BlzSetHeroProperName`), `SkinSwap`
-  (`BlzSetUnitSkin`; never on 8x8 structures, never inside a damage event -- see the `[SL]` comments in
-  `QuestReplenishSunwell.cs`, `TheFrozenThrone.cs`, `VengeanceBuff.cs`), `HeroSwap` (the `TheramoreJaina.SyncLegend`
-  pattern), `Exile` (store XP, items, skills; restore revived), all called from `Core/Conquest` when a vassal's master
-  changes alignment, each with its announcement (DESIGN 16).
-- Per fallback (built when its item is built): Gilneas (N57), Bilgewater (N58), Furbolgs (Timbermaw / Deadwood: rename
-  the chieftain -- [you] names --, tint), Satyrs (N61), Scarlet (N62), Draenei ("The Naaru" `H09M` -> a darkened naaru
-  type), Forsaken (N69), trolls (N68).
-- Bot: none (swaps keep units). Check: `-testkit` a conquest by an evil then a good team: names, models, texts.
-
-### N67 -- The Legion's temptation slot (absorbs N53)
-- *Decided*: `docs/DESIGN.md`, "Timelines" 17 -- targets the orcs (D18), the Forsaken (D21), the Scarlet Crusade (D22);
-  one target at a time (the slot frees when the target is beaten; a refusal frees it at once, *default*); no turn limit;
-  only while the Legion controls Kil'jaeden; Sunfury summoning Kil'jaeden ends it.
-- New: Kil'jaeden as the Legion's immovable, indestructible hero at the start (N53); a slot manager in
-  `Timelines/Core/` (who is tempted, frees on defeat); `gen_hourglass.py` rows: three Legion offers (D24: names
-  proposals "Whispers to the Horde", "Varimathras' Envoy", "The Grand Crusader's Mask") and for each target an Accept /
-  Refuse pair as an incompatible set (`ResearchManager.RegisterIncompatibleSet`) with a timer (no choice = Refuse).
-- Existing things that change: Sunfury's "The Deceiver" quest (`QuestSummonKil`, summons Kil'jaeden) -- only while
-  Sunfury is on its starting team (Outland / alone), not as a vassal; on completion the Legion's Kil'jaeden is removed
-  and its offers close (N73).
-- Open: what the Legion pays per offer (DESIGN 18); the offer conditions per target (*default*: the target is losing --
-  fewer CPs than at its peak, or its capital under attack).
-- Bot: the Legion bot offers when a condition holds; a target bot rolls once (bot rules 1-3). Check: the slot blocks a
-  second offer; Sunfury's summon closes the Legion's offers.
-
-### N68 -- The Horde chain: Burning Blade, the Tauren's and the trolls' reactions, Hakkar
-- *Decided*: D18 -> the orcs join the Legion's team; then D19 (Tauren may join the Night Elves) and D20 (trolls: stay
-  -- Vol'jin Warchief -- or Zul's path to the Old Gods, offered by the Black Empire). On Zul's path: Vol'jin into exile,
-  Zul leads, Hakkar can be summoned (a ritual at Zul'Gurub, strong like Arthas, one per game; lost when a good team
-  conquers the trolls, Vol'jin returns).
-- Existing things that change: `ChangeTeam` for the three; `Events/DiplomaticAccords.cs` ("The Horde" accord counts
-  living orcs and Tauren -- check it with the orcs on the Legion's team and a third Horde member); what the orcs lose
-  with D18 (*open*: Thrall leaves? to whom?).
-- Open: what "Vol'jin Warchief" gives (*proposal*: the Horde accord's leadership and a hero buff); Hakkar's ritual
-  numbers.
-- Bot: reactions by one roll; the Hakkar ritual as a channel mission. Check: a game with D18 accepted -- both reactions
-  appear, the teams change, Hakkar never with Vol'jin.
-
-### N69 -- Forsaken: Howling Fjord, Varimathras, the coup (absorbs N54)
-- *Decided*: the Forsaken's seat while they do not hold the Undercity is Howling Fjord; Varimathras joins their roster;
-  D21: Accept -> Varimathras overthrows Sylvanas, the Forsaken join the Legion's team, Sylvanas in exile (returns when a
-  good team conquers them); Refuse -> Varimathras defects to the Legion. Only after "Free Will".
-- Existing things that change: `Timelines/Factions/Forsaken/ForsakenBetrayal.cs` (`SetupForsakenBase`:
-  `Conquest.Register(..., UNIT_N04R_ICECROWN_CITADEL, keepTeam: true)` -> the Howling Fjord CP); N54's announcement;
-  `ForsakenObjects` / `forsaken_heroes.py` (Varimathras: a dreadlord copy, new `?Za?` id, his skills learned to level 2
-  by hand before long games -- AGENTS code rule 9); the exile helper (N66) must store **Sylvanas' current phase hero**
-  (`ForsakenConfig.PhaseHeroes`) -- "Free Will" is done by then, so her phase quests are not touched.
-- Bot: none special beyond N67. Check: Accept -> Sylvanas gone, Varimathras rules; a good team conquers Howling Fjord
-  -> Sylvanas back.
-
-### N70 -- Magtheridon chained at the Black Citadel; the Fel Horde's new hero
-- *Decided*: Magtheridon is chained at the Black Citadel next to the chained Illidan (N19), cannot be slain, stays
-  chained unless the Legion frees him (-> a Legion hero). The Fel Horde's "The Citadel" keeps its mechanics but gives a
-  tanky hero of another race.
-- Existing things that change (WL files, `[SL]`): `Factions/FelHorde/FelHordeLegends.cs` (`Magtheridon`, `Nmag`) and
-  `Factions/FelHorde/Quests/QuestHellfireCitadel.cs` ("Magtheridon is being kept alive by Illidan, if we break him, he
-  could serve us well" -> the new hero and text); the Fel Horde's object limits; the chained decor at the Black Citadel
-  (invulnerable, like Alexstrasza's chained decor over Grim Batol).
-- New hero: *proposal* **Warbringer O'mrogg** (the two-headed ogre of the Shattered Halls), stock two-headed Ogre Magi
-  model scaled up and tinted, a melee / tank kit; text draft: "The clans in Hellfire Citadel still do not bow to Kargath.
-  In the Shattered Halls Warbringer O'mrogg rules the ogres and the outcasts. Break him, and the Citadel's champion
-  fights for the Fel Horde." [you] confirm.
-- The Legion's quest to free Magtheridon: *open* (condition, place, channel).
-- Bot: the Legion quest as a mission. Check: Magtheridon invulnerable in chains; the Fel Horde gets the new hero.
-
-### N71 -- The Ebon Blade before the Scourge falls
-- *Decided*: the Scourge gets Acherus and one death knight before the fall. *Proposal*: Thassarian through a Scourge
-  quest "The Lich King's Knights".
-- Existing things that change: `Timelines/Factions/EbonBlade/EbonBladeFallback.cs` (the four heroes `UZe1` - `UZe4`,
-  Acherus) -- one of them and Acherus exist earlier for the Scourge and pass to the Ebon Blade at the fall; the
-  Scourge's object limits.
-- Bot: the quest as an early quest. Check: the fall hands the existing death knight over, no duplicate.
-
-### N72 -- Tauren: an ogre hero instead of Rokhan
-- *Decided*. Existing things that change (WL files, `[SL]`): `Factions/TaurenTribes/TaurenTribesFaction.cs` (line 165:
-  `QuestDarkspearChampion`) -> an ogre quest (the Tauren already have "Stonemaul Diplomacy" with Rexxar and "The
-  Dunemaul Ogres"); the Tauren's object limits. Candidate: Mok'Morokk (a Stonemaul ogre leader, Classic -- [you] verify
-  / choose).
-- Bot: the quest as an early quest.
-
-### N73 -- Sunfury: Kil'jaeden only on its starting team
-- *Decided*: "The Deceiver" (Kil'jaeden) can be summoned only while Sunfury is on its own starting team; a conquered
-  Sunfury cannot. Summoning him ends the Legion's temptations (N67).
-- Existing things that change: WL's Sunfury quest "The Deceiver" (`Factions/Sunfury/Quests/QuestSummonKil.cs`) -- an
-  extra objective "not a vassal" (through `FactionManager.FactionRegistered` / a fork objective, no WL edit if
-  possible); its completion removes the Legion's Kil'jaeden (N67).
-
-### N74 -- Docs and data left over by the direction
-- `TimelineCatalog.cs`: the leftover entry `("Skywall", "not decided yet")` (Skywall has no slot); the Druids'
-  description still names Xavius (he moved to Satyrnaar in N18).
-- `DraeneiFaction.TraditionalTeam` (Night Elves) and `SkywallFaction.TraditionalTeam` (Horde) are WL leftovers -- they
-  serve their conqueror; harmless, but confusing in the code.
-- `TeamSetup.Kalimdor` exists and is unused (a possible home for a rogue faction later).
-- `mapdata/WarcraftLegacies/Info.json`: stale lobby names (DESIGN 13) -- with N59's new slot.
-- `Timelines/FACTION_UNITS.md` (generated) lists the orcs' roster as "Frostwolf" -- fix the generator's naming when it
-  is re-run.
+- [you] **C6 / N48 (`-testkit flyers`)**: load `hgry` (Gryphon Rider), `n065` (Green Dragon), `EZn1` (Kalecgos Dragon Form), and `UZwx` (Deathwing) into the friendly `hbot` Transport Ship at a coast, sail across water, unload via `Unload Flyers [E]` (`AZa4`) or `Sdro`, and sink a loaded ship over deep water to confirm passenger drowning.
+- [you] **N59 (P9 Trolls lobby & multiplayer check)**: verify the new P9 slot (`Darkspear Tribe`, `sloc` at Sen'jin) in the
+  lobby and run a 2-client minute-2 multiplayer test (`docs/LESSONS.md` rule 21). Also look at Hakkar's model (`UZa5`,
+  scaled 3.2x `Hero_Executus.mdl`).
+- [you] **New hero skills check (`AGENTS.md` rule 9)**: hand-learn every new 0.84.0 hero's skills to level 2 before long
+  games (`HZa0` Darkened Naaru, `UZa4` Balnazzar, `NZa0` Orc Gazlowe, `UZa5` Hakkar, `OZa0` Mok'Morokk, `OZa1` Alzzin,
+  `UZa6` Zevrim, `OZa2` Warbringer O'mrogg, `OZa3` Neeru Fireblade, `UZa8` Varimathras).
+- [you] **N63 - N73 playtest spots**: verify Skywall pre-fall levy seats (`nVXP`/`n0BK`), marching Ragnaros (`N00D`) +
+  Sulfuras drop + Dark Iron kill reward, level-12 Dimensius + Consortium's Contract caravans, chained Magtheridon at Black
+  Citadel (`n055`) + Legion unchain channel, Scourge early Acherus + Thassarian carryover, Sunfury Kil'jaeden vassal guard,
+  Legion's 500g temptation slot + D18-D22 timers (including Thrall -> Neeru Fireblade `OZa3` + failing `"The World-Shaman"`).
 
 ### N75 -- Concept gaps (needs more thought, [you])
 - `docs/DESIGN.md`, "Timelines" 18: what the Legion pays per offer; bots for every new mechanic; one seat list; an
@@ -641,16 +310,14 @@ N71, N72 -> N67, N68, N69 (temptations; they need N58, N59, N62, N69's hero) -> 
   list (Guardian's Banishment, Scrying of Karazhan, Path of the Magus, Echo of the Last Guardian) stays a pool *if* a
   third spell is wanted -- *open*.
 
-### C6 -- Flying units: "walking flyers" (0.83.2: solved by unflyable terrain instead -- N48)
-- *Decided* (maintainer, 0.81.4 discussion): flyers must **NOT** fly over hills and water -- they follow the ground's
-  paths (chokepoints, Deepholm's lanes, the defence lines on the hills) -- but **combat stays exactly as today**: they
-  are air units with their flying height; ground melee cannot hit them, anti-air can; a net or a web (Ensnare, Web)
-  pulls them down so that melee can hit them, as now.
-- *Result* (maintainer, 2026-12-12): the 0.82.0 `-testkit flyers` test on `hgry` **FAILED** -- the Gryphon Rider stands
-  on the ground and cannot move (`umvt=foot` + `utar=air` does not work as intended). Needs another engine solution later.
-- 0.83.0: `hgry.json` reverted to stock flying (`walking_flyers.py` kept as an unapplied tool, `ENABLED_UNITS = []`).
-- [you] **Decide when revisited**: should hero/boss flyers (`UZwx` Deathwing, `EZn1` Kalecgos Dragon Form, Harpy heroes)
-  and morph forms (`edtm`, `ugrm`) be included or left as true flyers? (Not included by default.)
+### C6 -- Flying units (BUILT 0.83.2 - 0.84.0)
+- *Decided* (maintainer): flyers follow the ground's paths (`unflyable.py` in 0.83.2) while combat stays air; airships
+  fly `SkyLanes`; combat flyers including Deathwing (`UZwx`) and Kalecgos Dragon Form (`EZn1`) cross water via transport
+  for both bots (`AiFerries`) and humans (`flyer_transport.py` + `Terrain/AirTransport.cs` + `AZa4` Unload Flyers).
+- 0.84.0: built bot recall cliff-check (`AiRecall`), ferry `LandBatch` ring check (`AiFerries`), `SkyLanes` airships +
+  same-landmass raycast, `flyer_transport.py` (`ucar` on all combat flyers + `UZwx`/`EZn1`, `EZn1` `utar=air`, `Slo3`/
+  `S000` range `225`), `Terrain/AirTransport.cs` fallback (handles unflyable coastlines and Spell-Immune Deathwing), and
+  extended `-testkit flyers` (`hgry`, `n065`, `EZn1`, `UZwx`, `hbot`). Check in game with `-testkit flyers`.
 
 ### C9 -- Twilight's Hammer starts in Deepholm (open: Ny'alotha passage event & hills' bosses)
 - Built through 0.83.0: Deepholm snake start, ritual circle (no heroes), Turn 45 Deathwing (drains -10 HP/s, 15%

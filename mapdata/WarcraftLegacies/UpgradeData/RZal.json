@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZal",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Temptation condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Old Gods' whispers received (90s)"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ def main():
             i("gbpx", 0), i("gbpy", 0), s("gef1", ""), s("gcls", ""), s("grac", "orc")]
     for lvl in range(1, 3):
         mods += [s("gnam", NAMES[lvl - 1], lvl), s("gtp1", "Research " + NAMES[lvl - 1], lvl),
-                 s("gnsf", "(Kezan Enterprise)", lvl), s("ghk1", "R", lvl), s("gar1", BTN + "BTNOilStation.blp", lvl),
+                 s("gnsf", "(Bilgewater Cartel)", lvl), s("ghk1", "R", lvl), s("gar1", BTN + "BTNOilStation.blp", lvl),
                  s("greq", "" if lvl == 1 else TIER4, lvl),
                  s("gub1", f"The Oil Refinery turns {OIL} oil into {GOLD[lvl]} gold every 60 seconds "
                            f"(was {GOLD[lvl - 1]}).", lvl)]
@@ -115,7 +115,7 @@ def bribe():
     Added to OZki, NZk3, NZk4; Katherine (H05L) receives it dynamically in KezanEnterpriseBribe.cs so Kul Tiras
     is untouched."""
     write("AbilityData", "AZq7", {"OldId": "Afae", "NewId": "AZq7", "Unk": [0], "Modifications": [
-        s("anam", "Bribe"), s("ansf", "(Kezan Enterprise)"),
+        s("anam", "Bribe"), s("ansf", "(Bilgewater Cartel)"),
         s("atp1", "Bribe", 1),
         s("aub1", "Pays 10 times the target enemy unit's gold cost to buy its allegiance permanently. Cannot target "
                   "heroes, structures, summons, or illusions.|n|n|cffffcc00Cooldown:|r 25 seconds.", 1),
@@ -162,7 +162,7 @@ CAMPS = [
 REFUGEES = [
     ("Stormwind", "h00A", 0), ("Kul'tiras", "h06J", 0), ("Fel Horde", "nchg", 0), ("Illidan", "nmyr", 0),
     ("Sunfury", "h0CF", 0), None,                                   # 5: The Exodar -> row 20 (Sentinels / The Exodar)
-    ("Black Empire", "o04V", 2), ("Frostwolf|Warsong", "ogru", 1), None,  # 6: to Gadgetzan (maintainer); 8: Warsong -> 7
+    ("Black Empire", "o04V", 2), ("Orcish Horde|Frostwolf|Warsong", "ogru", 1), None,  # 6: to Gadgetzan; 7: Orcs
     ("Tauren Tribes", "otau", 2), ("Ahn'qiraj", "o00L", 2),
     ("Lordaeron", "h01C", 3), ("Scourge", "h02G", 3), ("Dalaran|Gilneas", "h032", 3), None,  # 14: Gilneas -> 13
     ("Scarlet Crusade", "h09P", 3),
@@ -250,7 +250,7 @@ def camps():
                  {"Id": "utub", "Type": 3,
                   "Value": "|cffffcc00Refugees from " + shown + "|r, sold at the Refugee Slave Camp of " + town
                            + " at half the price. Only once " + shown + " has fallen (defeated, or its fallback); the "
-                           "camp's stock refills over time. Every sale pays the Kezan Enterprise."}]
+                           "camp's stock refills over time. Every sale pays the Bilgewater Cartel."}]
         write("UnitData", code, {"OldId": base, "NewId": code, "Unk": [0], "Modifications": mods})
         write("UpgradeData", res, {"OldId": "Roch", "NewId": res, "Unk": [0], "Modifications": [
             {"Level": 1, "Id": "gnam", "Type": 3, "Value": "No refugees from " + shown + " yet"},
@@ -271,7 +271,7 @@ def camps():
             {"Id": "ugol", "Value": 0}, {"Id": "ulum", "Value": 0}, {"Id": "ufma", "Value": 0},
             {"Id": "urac", "Type": 3, "Value": "other"},
             {"Id": "utub", "Type": 3, "Value": "Survivors of fallen kingdoms, bound by Kezan contracts. Whoever "
-             "rules " + town + " buys them here; every sale pays the Kezan Enterprise."}]})
+             "rules " + town + " buys them here; every sale pays the Bilgewater Cartel."}]})
         camp_codes.append(code)
     write_cs(units, camp_codes)
     write_object_info(info, camp_codes)

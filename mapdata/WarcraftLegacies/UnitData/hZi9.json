@@ -1,6 +1,5 @@
 {
   "OldId": "harm",
-  "NewId": "hZi9",
   "Unk": [
     0
   ],
@@ -49,11 +48,6 @@
       "Id": "ures",
       "Type": 3,
       "Value": "TP38,R00T,R010"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "nZi2,nZi1,hZz3,hZz5"
     },
     {
       "Id": "ulum",
@@ -124,6 +118,12 @@
     {
       "Id": "uclb",
       "Value": 130
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "nZi2,nZi1,hZz3,hZz5,n0CG,n0CF"
     }
-  ]
+  ],
+  "NewId": "hZi9"
 }

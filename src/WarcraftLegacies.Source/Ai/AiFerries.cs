@@ -483,10 +483,19 @@ namespace WarcraftLegacies.Source.Ai
           continue; // removed while at sea
         }
 
-        // fixed offsets around the pier (8 directions, two rings) -- the engine moves each to a free spot
+        // fixed offsets around the pier (8 directions, two rings) -- fall back to the pier if an offset is over water/cliff
         var ring = i % 16 < 8 ? 120f : 240f;
         var a = (i % 8) * 0.785398f;
-        SetUnitPosition(u, lx + ring * Cos(a), ly + ring * Sin(a));
+        var rx = lx + ring * Cos(a);
+        var ry = ly + ring * Sin(a);
+        if (IsTerrainPathable(rx, ry, PATHING_TYPE_WALKABILITY) || IsTerrainPathable(rx, ry, PATHING_TYPE_FLYABILITY)
+            || GetTerrainCliffLevel(rx, ry) != GetTerrainCliffLevel(lx, ly))
+        {
+          rx = lx;
+          ry = ly;
+        }
+
+        SetUnitPosition(u, rx, ry);
         PauseUnit(u, false);
         ShowUnit(u, true);
         Landed++;

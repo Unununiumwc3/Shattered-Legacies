@@ -1,6 +1,5 @@
 {
   "OldId": "obar",
-  "NewId": "oZs0",
   "Unk": [
     0
   ],
@@ -39,11 +38,6 @@
       "Id": "uabi",
       "Type": 3,
       "Value": "Avul"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "u00D,n0B5,nZs0,nZs1,nZs2,nZs3,nZs4,nZq0"
     },
     {
       "Id": "ures",
@@ -89,6 +83,12 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Ancient satyr stronghold in eastern Ashenvale. Claimed by the Burning Legion (or the Black Empire if the Legion falls) to muster satyrs, workers, and Lord Xavius."
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "u00D,n0B5,nZs0,nZs1,nZs2,nZs3,nZs4,nZq0,HZn0,OZa1,UZa6"
     }
-  ]
+  ],
+  "NewId": "oZs0"
 }

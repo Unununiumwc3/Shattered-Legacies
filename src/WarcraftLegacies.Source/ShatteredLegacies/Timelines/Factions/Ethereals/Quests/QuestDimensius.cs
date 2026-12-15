@@ -1,20 +1,20 @@
 using MacroTools.Factions;
 using MacroTools.Quests;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals.Quests
 {
   /// <summary>
-  /// 0.83.0 (N13): Neutral Hostile Void Lord boss Dimensius at (1900, -21200). Slaying him drops the Heart of
-  /// Dimensius (IZc0), empowers Haramad & Ameer (+10 all stats), and awards +2500 gold.
+  /// 0.83.0 (N13) / 0.84.0 (N65): Links into ConsortiumContractEvent's world boss Dimensius at (1900, -21200)
+  /// without spawning a duplicate. Slaying him (or arriving after he was already slain) empowers Haramad & Ameer
+  /// (+10 all stats) and awards +2500 gold.
   /// </summary>
   internal sealed class QuestDimensius : QuestData
   {
-    private const float BossX = 1900f;
-    private const float BossY = -21200f;
     private const int GoldReward = 2500;
 
     internal QuestDimensius() : base("Dimensius the All-Devouring",
-      "The Void Lord that devoured K'aresh has manifested in the eastern reaches of Netherstorm. Destroy Dimensius "
+      "The Void Lord that devoured K'aresh looms behind the Void Rift in eastern Netherstorm. Destroy Dimensius "
       + "to avenge your homeworld and claim his volatile void core.",
       @"ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp")
     {
@@ -66,30 +66,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       internal ObjectiveSlayDimensius()
       {
         SetDescription("Slay Dimensius the All-Devouring in Netherstorm");
-        Position = new(BossX, BossY);
+        Position = new(ConsortiumContractEvent.BossX, ConsortiumContractEvent.BossY);
         DisplaysPosition = true;
       }
 
       public override void OnAdd(Faction faction)
       {
-        var boss = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), EtherealObjects.Dimensius, BossX, BossY, 270f);
-        SetUnitVertexColor(boss, 150, 90, 255, 220);
-
-        var trig = CreateTrigger();
-        TriggerRegisterUnitEvent(trig, boss, EVENT_UNIT_DEATH);
-        TriggerAddAction(trig, () =>
+        if (ConsortiumContractEvent.DimensiusSlain)
         {
-          DisableTrigger(trig);
-          CreateItem(EtherealObjects.HeartOfDimensius, GetUnitX(boss), GetUnitY(boss));
           Progress = QuestProgress.Complete;
-          var cleanup = CreateTimer();
-          TimerStart(cleanup, 0f, false, () =>
-          {
-            PauseTimer(cleanup);
-            DestroyTimer(cleanup);
-            DestroyTrigger(trig);
-          });
-        });
+          return;
+        }
+
+        ConsortiumContractEvent.RegisterDeathObjective(this);
       }
     }
   }

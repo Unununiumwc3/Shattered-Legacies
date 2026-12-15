@@ -1,6 +1,5 @@
 {
   "OldId": "Huth",
-  "NewId": "HZn0",
   "Unk": [
     0
   ],
@@ -199,6 +198,12 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZa1,AZa2"
     }
-  ]
+  ],
+  "NewId": "HZn0"
 }

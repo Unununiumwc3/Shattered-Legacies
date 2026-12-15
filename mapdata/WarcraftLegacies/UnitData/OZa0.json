@@ -1,0 +1,129 @@
+{
+  "OldId": "Otch",
+  "NewId": "OZa0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Stonemaul Warlord"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Mok'Morokk"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Tauren Tribes)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Stonemaul Warlord"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A towering ogre warlord of the Stonemaul clan who fights beside the Tauren. Can learn Shockwave, Thunder Clap, Endurance Aura and Reincarnation."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\OgreOneHeadedArmored\\OgreOneHeadedArmored"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNArmoredOge.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.3
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.6
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "STR"
+    },
+    {
+      "Id": "ustr",
+      "Value": 28
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 3.4
+    },
+    {
+      "Id": "uagi",
+      "Value": 12
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.2
+    },
+    {
+      "Id": "uint",
+      "Value": 14
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 1.4
+    },
+    {
+      "Id": "uhpm",
+      "Value": 450
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "umvs",
+      "Value": 290
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "RZa4"
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AOsh,AHtc,AOae,AOre,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

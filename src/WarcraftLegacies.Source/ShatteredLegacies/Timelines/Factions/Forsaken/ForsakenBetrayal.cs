@@ -200,9 +200,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       Spawn.Units(forsakenPlayer, ForsakenConfig.StartX, ForsakenConfig.StartY - 220f, ForsakenConfig.StartUnits);
       ForsakenSylvanas.Spawn(forsakenPlayer, ForsakenConfig.StartX + 140f, ForsakenConfig.StartY - 220f);
       ChangeTeam.JoinOrAlone(forsakenPlayer, scourgeTeam);
-      // 0.82.0 (N14): while enslaved without Undercity, Icecrown Citadel is their conquest seat so if Scourge /
-      // Icecrown falls they join the conqueror and can rebuild from indestructible Vengeance Landing.
-      Conquest.Register(forsakenPlayer, UNIT_N04R_ICECROWN_CITADEL, null, keepTeam: true);
+      // 0.84.0 (N69): before taking Undercity, Howling Fjord (n02J) is their conquest seat (was Icecrown Citadel).
+      Conquest.Register(forsakenPlayer, UNIT_N02J_HOWLING_FJORDS, null, keepTeam: true,
+        conquestText: "|cffffcc00Howling Fjord has fallen!|r Freed from the Lich King's hold, the Forsaken pledge themselves to their liberators.");
     }
 
     private static Team TeamOf(string factionName)

@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZar",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Temptation condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Balnazzar's revelation received (90s)"
+    }
+  ]
+}

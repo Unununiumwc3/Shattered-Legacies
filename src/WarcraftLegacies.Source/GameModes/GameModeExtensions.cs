@@ -23,7 +23,8 @@ public static class GameModeExtensions
     player.Create(7).GetPlayerData().SetTeam(TeamSetup.Legion);
     player.Create(12).GetPlayerData().SetTeam(TeamSetup.Legion);
     player.Create(16).GetPlayerData().SetTeam(TeamSetup.Legion);
-    player.Create(8).GetPlayerData().SetTeam(TeamSetup.Legion);
+    // [SL] 0.84.0 (N59): P9 is the Trolls start faction (Horde)
+    player.Create(8).GetPlayerData().SetTeam(TeamSetup.Horde);
 
     player.Create(3).GetPlayerData().SetTeam(TeamSetup.Alliance);
     player.Create(23).GetPlayerData().SetTeam(TeamSetup.Alliance);

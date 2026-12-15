@@ -1,6 +1,5 @@
 {
   "OldId": "obea",
-  "NewId": "oZx7",
   "Unk": [
     0
   ],
@@ -44,16 +43,6 @@
       "Id": "ureq",
       "Type": 3,
       "Value": "oZx1"
-    },
-    {
-      "Id": "ures",
-      "Type": 3,
-      "Value": "RZx3,Rers"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "hZx1,eZx0"
     },
     {
       "Id": "ulum",
@@ -117,6 +106,17 @@
       "Id": "upor",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "hZx1,eZx0,otbr"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "RZx3,Rers,Rovs,RZ05"
     }
-  ]
+  ],
+  "NewId": "oZx7"
 }

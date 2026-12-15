@@ -1,6 +1,5 @@
 {
   "OldId": "uaod",
-  "NewId": "uZf0",
   "Unk": [
     0
   ],
@@ -41,11 +40,6 @@
       "Id": "upar",
       "Type": 3,
       "Value": ""
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "UZfd,UZfe"
     },
     {
       "Id": "ulum",
@@ -104,6 +98,12 @@
       "Id": "upor",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "UZfd,UZfe,UZa8"
     }
-  ]
+  ],
+  "NewId": "uZf0"
 }

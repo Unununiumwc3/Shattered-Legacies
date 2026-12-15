@@ -70,12 +70,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
 
     private static readonly int[] ArmyCounts = { 12, 4, 4, 2 };
     private static readonly List<unit> _base = new();
-    private static player _conqueror;
 
     internal const string ArrivalText =
-      "|cffffcc00The Sentinels are broken.|r For ten thousand years Queen Azshara waited beneath the Maelstrom for "
-      + "Tyrande's kin to fall. Now the gates of Nazjatar open -- and the naga swear themselves to those who broke "
-      + "the Sentinels, for whoever holds the Eternal Palace holds the Empress's favour.";
+      "|cffffcc00N'Zoth has fallen.|r Queen Azshara was the Old God's chosen consort -- with her master broken, she "
+      + "looks for new ways and new allies. The gates of Nazjatar open, and the naga swear themselves to N'Zoth's "
+      + "slayer -- then to whoever holds the Eternal Palace.";
 
     private static readonly List<unit> _beachhead = new();
     private static readonly List<unit> _towers = new();
@@ -155,43 +154,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
           }
         }
       });
-      Watch(UNIT_E00J_AUBERDINE_SENTINELS_OTHER);
-      Watch(UNIT_E00M_FEATHERMOON_STRONGHOLD_SENTINELS_OTHER);
-    }
-
-    // the LAST player to destroy or take a Sentinels HQ is the conqueror
-    private static void Watch(int hqType)
-    {
-      if (!AllPreplacedWidgets.Units.TryGetAll(hqType, out var hqs))
-      {
-        return;
-      }
-
-      for (var i = 0; i < hqs.Count; i++)
-      {
-        var hq = hqs[i];
-        var death = CreateTrigger();
-        TriggerRegisterUnitEvent(death, hq, EVENT_UNIT_DEATH);
-        TriggerAddAction(death, () =>
-        {
-          var killer = GetKillingUnit();
-          if (killer != null && GetPlayerId(GetOwningPlayer(killer)) < 24
-              && GetOwningPlayer(hq).GetPlayerData().Faction?.Name == "Sentinels")
-          {
-            _conqueror = GetOwningPlayer(killer);
-          }
-        });
-        var capture = CreateTrigger();
-        TriggerRegisterUnitEvent(capture, hq, EVENT_UNIT_CHANGE_OWNER);
-        TriggerAddAction(capture, () =>
-        {
-          var owner = GetOwningPlayer(hq);
-          if (GetPlayerId(owner) < 24 && GetChangingUnitPrevOwner().GetPlayerData().Faction?.Name == "Sentinels")
-          {
-            _conqueror = owner;
-          }
-        });
-      }
+      LastConqueror.Watch(UNIT_U01Z_OLD_GOD_NZOTH, "Black Empire");
     }
 
     private static void Run(player p, TurningPointDef def)
@@ -236,7 +199,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       }
 
       Spawn.Units(p, 11040f, -30824f, army.ToArray());
-      var overlord = _conqueror != null && _conqueror != p ? _conqueror : null;
+      var slayer = LastConqueror.Of("Black Empire");
+      var overlord = slayer != null && slayer != p ? slayer : null;
       Conquest.Register(p, DungeonObjects.EternalPalace, overlord);
       ProtectHalls(p);
       for (var i = 0; i < 24; i++)
@@ -245,8 +209,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       }
 
       p.RepositionCamera(new Point(10840f, -30624f));
-      AiApi.LogPin("Sentinels fallback -> Nazjatar" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))
-        : ", no conqueror"));
+      AiApi.LogPin("Black Empire fallback -> Nazjatar" + (overlord != null ? ", slayer P" + I2S(GetPlayerId(overlord))
+        : ", no slayer"));
     }
 
     private static void WatchDistrictCp(player p, int cpType, string districtName)

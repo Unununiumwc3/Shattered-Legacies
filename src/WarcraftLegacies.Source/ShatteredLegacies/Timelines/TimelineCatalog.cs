@@ -1,11 +1,11 @@
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnterprise;
-using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Kultiras;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.ScarletCrusade;
 using System.Collections.Generic;
 using MacroTools.Extensions;
 using WarcraftLegacies.Source.Objectives.LegendBased;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar;
-using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Harpy;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron;
@@ -54,49 +54,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
       // WL runs it (research at Tyr's Hand); the Hourglass lists WL's research too
       new TurningPointDef("Lordaeron", "Scarlet Crusade", TurningPointKind.Fallback, TurningPointSource.Wl)
         { WlResearch = 1378900058 },          // R0XZ The Scarlet Crusade
-      // 0.85.0 (maintainer): Tyr's Hand, Capital Palace, and Stratholme Castle all destroyed -> GILNEAS
-      new TurningPointDef("Lordaeron", "Gilneas", TurningPointKind.Fallback, TurningPointSource.Timeline)
+      // 0.84.0 (N62): guaranteed Scarlet Crusade fallback at Scarlet Harbour (Crimson Cathedral) if Tyr's Hand fell before R0XZ
+      new TurningPointDef("Lordaeron", "Scarlet Crusade (Scarlet Harbour)", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
-        Trigger = "Tyr's Hand, Capital Palace, and Stratholme Castle are all destroyed",
-        Description = "If Tyr's Hand, Capital Palace, and Stratholme Castle all fall, Lordaeron's survivors flee to Gilneas: "
-                      + "you play the Kingdom of Gilneas behind the Greymane Wall, led by Genn Greymane, in the North Alliance "
-                      + "-- until someone takes Gilneas City. Everything left in Lordaeron is lost.",
-        Decision = HourglassData.DecisionLordaeronGilneas, Condition = HourglassData.ConditionLordaeronGilneas,
+        Trigger = "Tyr's Hand, Capital Palace, and Stratholme Castle are all lost before the Scarlet Crusade is researched",
+        Description = "If Tyr's Hand, Capital Palace, and Stratholme Castle all fall before the Crusade musters at Tyr's Hand, "
+                      + "the surviving zealots sail to Scarlet Harbour and raise the Crimson Cathedral under Grand Crusader "
+                      + "Saiden Dathrohan. Everything left in Lordaeron is lost.",
+        Decision = HourglassData.DecisionLordaeronScarletHarbour, Condition = HourglassData.ConditionLordaeronScarletHarbour,
         Hq = new[]
         {
           UNIT_H000_CAPITAL_PALACE_LORDAERON,
           UNIT_H01G_STRATHOLME_CASTLE_LORDAERON_OTHER,
           UNIT_H030_TYR_S_HAND_CITADEL_LORDAERON_OTHER
         },
-        X = 7168f, Y = 512f,                   // Gilneas City
-        HeroType = 0,                          // Genn Greymane leads them (GilneasFallback)
-        Prepare = () => GilneasFallback.Prepare(),
-        Run = (p, def) => GilneasFallback.Run(p, def),
-        Announcement = "|cffffcc00Lordaeron has fallen.|r The last humans of the north seek shelter at the Greymane "
-                       + "Wall. Moved by their plight, King Genn Greymane is finally persuaded to open the gates -- "
-                       + "|cffffcc00Gilneas joins the war effort|r of the North Alliance.",
-      },
-      // 0.80.5 (playtest: a Lordaeron that became the Scarlet Crusade lost Tyr's Hand and never reached Gilneas) -- the
-      // same fallback for the Crusade, the same three HQs (the Crusade holds Tyr's Hand)
-      new TurningPointDef("Scarlet Crusade", "Gilneas", TurningPointKind.Fallback, TurningPointSource.Timeline)
-      {
-        Trigger = "Tyr's Hand, Capital Palace, and Stratholme Castle are all destroyed",
-        Description = "If Tyr's Hand, Capital Palace, and Stratholme Castle all fall, the last humans of the north flee "
-                      + "to Gilneas: you play the Kingdom of Gilneas behind the Greymane Wall, led by Genn Greymane, in "
-                      + "the North Alliance -- until someone takes Gilneas City. Everything left of the Crusade is lost.",
-        Decision = HourglassData.DecisionScarletGilneas, Condition = HourglassData.ConditionScarletGilneas,
-        Hq = new[]
-        {
-          UNIT_H000_CAPITAL_PALACE_LORDAERON,
-          UNIT_H01G_STRATHOLME_CASTLE_LORDAERON_OTHER,
-          UNIT_H030_TYR_S_HAND_CITADEL_LORDAERON_OTHER
-        },
-        X = 7168f, Y = 512f,                   // Gilneas City
-        HeroType = 0,                          // Genn Greymane leads them (GilneasFallback)
-        Prepare = () => GilneasFallback.Prepare(),
-        Run = (p, def) => GilneasFallback.Run(p, def),
-        Announcement = "|cffffcc00The Scarlet Crusade has fallen.|r The last humans of the north seek shelter at the "
-                       + "Greymane Wall -- |cffffcc00Gilneas joins the war effort|r of the North Alliance.",
+        Prerequisite = ScarletFallback.CanUseHarbourFallback,
+        X = ScarletFallback.CathedralX, Y = ScarletFallback.CathedralY,
+        HeroType = 0,
+        Prepare = () => ScarletFallback.Prepare(),
+        Run = (p, def) => ScarletFallback.Run(p, def),
+        Announcement = "|cffffcc00Lordaeron has fallen.|r Refusing to surrender, the surviving zealots sail north to "
+                       + "|cffffcc00Scarlet Harbour|r -- the Crimson Cathedral opens its gates and the Scarlet Crusade rises!",
       },
       // 0.53: WL's Sunfury faction as Quel'thalas' fallback (no longer an Illidari pick); Forsaken = the betrayal (D3)
       new TurningPointDef("Quel'thalas", "Sunfury", TurningPointKind.Fallback, TurningPointSource.Timeline)
@@ -161,62 +139,75 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Decision = HourglassData.DecisionIronforge, Condition = HourglassData.ConditionIronforge,
         Hq = new[] { UNIT_H001_THE_GREAT_FORGE_IRONFORGE_OTHER },
 },
-      // 0.39.5 (maintainer): Kul Tiras keeps Katherine and becomes a mercenary faction on Kezan. 0.58: rebuilt -- a
-      // faction of its own (KezanEnterpriseFaction, the 24p goblin tree), the base on Kezan hidden until then
-      // (Timelines/Factions/Kultiras/KultirasFallback.cs).
-      new TurningPointDef("Kul'tiras", "Kezan Enterprise", TurningPointKind.Fallback, TurningPointSource.Timeline)
+      // 0.84.0 (N57): Kul Tiras -> Gilneas (replaces Kezan, which moves to the Orcish Horde as Bilgewater Cartel in N58)
+      new TurningPointDef("Kul'tiras", "Gilneas", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
         Trigger = "Boralus Keep is lost",
-        Description = "If Boralus falls, Katherine Proudmoore rallies the survivors on Kezan and the goblins join her: "
-                      + "the Kezan Enterprise, on its own team.",
+        Description = "When Boralus burns, King Genn Greymane opens his harbour to the Kul Tiran navy: you play the "
+                      + "Kingdom of Gilneas behind the Greymane Wall on Kul Tiras's team until someone takes Gilneas City. "
+                      + "Old Kul Tiran holdings pass to Stormwind if allied.",
         Decision = HourglassData.DecisionKultiras, Condition = HourglassData.ConditionKultiras,
         Hq = new[] { 1747989558 },             // h046 Boralus Keep
-        X = KezanEnterpriseConfig.StartX, Y = KezanEnterpriseConfig.StartY, // Kezan (maintainer: the right spot)
-        HeroType = 0,                          // no placeholder hero: Katherine leads them
-        Run = (p, def) => KultirasFallback.Run(p, def),
-        Prepare = () => KultirasFallback.Prepare(),
-        Announcement = "|cffffcc00The Proudmoore dynasty is shattered.|r Driven to piracy by tragedy, Katherine rallies the "
-                       + "survivors under the skull and crossbones -- while the opportunistic Goblins of Kezan join the global "
-                       + "conflict for gold and glory!",
+        X = 7168f, Y = 512f,                   // Gilneas City
+        HeroType = 0,                          // Genn Greymane leads them (GilneasFallback)
+        Run = (p, def) => GilneasFallback.Run(p, def),
+        Prepare = () => GilneasFallback.Prepare(),
+        Announcement = "|cffffcc00Boralus has burned.|r Genn Greymane kept Lordaeron's refugees out, but when the sea "
+                       + "kingdom falls he opens his harbour to a navy -- |cffffcc00Gilneas joins the war effort!|r",
       },
-      // concepts: Dream trees -> South Alliance, trigger = the World Tree consumed / Nordrassil falls (P12)
-      // 0.86.0 (maintainer): Nordrassil and Cenarion Hold lost -> the Furbolgs (Factions/Furbolg); was "Dream trees
-      // (placeholder)". 0.88.0: the Claw of Ursoc decides their master, not Nordrassil (FurbolgClaw)
+      // 0.86.0 (maintainer): Nordrassil and Cenarion Hold lost -> the Furbolgs (Factions/Furbolg)
       new TurningPointDef("Druids", TurningPointKind.Fallback, FurbolgFallback.Path)
       {
         Trigger = "Nordrassil and Cenarion Hold are lost",
-        Description = "The furbolg tribes follow whoever proves worthy of holding their Sacred Ancestral Totem: you "
-                      + "play the Furbolgs -- Nafien and their den, Timbermaw Hold, warriors every turn, more and "
-                      + "stronger for every world tree your side holds -- with Xavius and Peroth'arn: your own "
-                      + "masters while Xavius lives or the Claw of Ursoc is yours, whoever takes the Claw takes you. "
+        Description = "The furbolg tribes gather in Timbermaw Hold and drop the Claw of Ursoc near Nordrassil: you play "
+                      + "the Furbolgs -- Nafien and their den, warriors every turn, more and stronger for every world tree "
+                      + "your side holds -- sworn to whoever conquered Nordrassil and whoever bears the Claw of Ursoc. "
                       + "Everything else of the druids is lost.",
         Decision = HourglassData.DecisionDruids, Condition = HourglassData.ConditionDruids,
         Hq = new[] { UNIT_N002_NORDRASSIL_DRUIDS_OTHER, UNIT_N06D_CENARION_HOLD_SENTINELS_OTHER },
 },
-      // 0.84.0 (maintainer): both Sentinels HQs lost -> the naga of Azshara in the Nazjatar dungeon, sworn to whoever
-      // holds the Eternal Palace (Factions/Nazjatar). Maiev's "Chase Illidan to Outland" (the fallback until 0.83)
-      // becomes a sub-path without losing the Sentinels (TODO.md).
-      new TurningPointDef("Sentinels", TurningPointKind.Fallback, NazjatarFallback.Path)
+      // 0.84.0 (N61): Sentinels -> Satyrs of Satyrnaar (seat = CP in front of Satyrnaar)
+      new TurningPointDef("Sentinels", TurningPointKind.Fallback, SatyrFallback.Path)
       {
         Trigger = "Auberdine and Feathermoon Stronghold are lost",
-        Description = "With the Sentinels broken Queen Azshara's naga rise in Nazjatar: you play the Naga of "
-                      + "Nazjatar, sworn to whoever broke the Sentinels -- then to whoever holds the Eternal Palace. "
-                      + "Everything else of the Sentinels is lost.",
+        Description = "With the Sentinels broken, Xavius and the satyrs surge out of Satyrnaar: you play the Satyrs "
+                      + "of Satyrnaar, sworn to whoever holds the control point before Satyrnaar. Corrupt living "
+                      + "forests for lumber and reach Shaladrassil to awaken Corrupted Ents.",
         Decision = HourglassData.DecisionSentinels, Condition = HourglassData.ConditionSentinels,
         Hq = new[] { UNIT_E00J_AUBERDINE_SENTINELS_OTHER, UNIT_E00M_FEATHERMOON_STRONGHOLD_SENTINELS_OTHER },
-},
+      },
       // superseded: the Draenei pick takes Maiev's Watchers too (P19)
       // 0.87.1 (maintainer): no second fallback for the Draenei -- they are themselves the Legion's fallback and are
       // conquered through the Exodar's bridge (the "Draenei of Shattrath" placeholder is gone)
-      // 0.81.0 (maintainer): Old God conqueror -> Twilight, anyone else -> the Zandalari (no Dragonmaw for the Horde)
-      // 0.87.0 (maintainer): trolls only -- always the Zandalari
-      new TurningPointDef("Orcish Horde", TurningPointKind.Fallback, TwilightHammerFallback.HordeRoute)
+      // 0.84.0 (N58): Orgrimmar lost -> Bilgewater Cartel (Kezan Enterprise renamed) at Ratchet; Zandalari moved to P9 Trolls
+      new TurningPointDef("Orcish Horde", "Bilgewater Cartel", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
         Trigger = "Orgrimmar is lost",
-        Description = TwilightHammerFallback.HordeOfferDescription,
+        Description = "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel cut a deal at Ratchet: you play the "
+                      + "Bilgewater Cartel, sworn to Orgrimmar's conqueror -- then to whoever holds Kezan. Reclaim Kezan "
+                      + "to unlock its refineries and trade fleet, and amass 20,000 gold.",
         Decision = HourglassData.DecisionOrcishHorde, Condition = HourglassData.ConditionOrcishHorde,
         Hq = new[] { UNIT_O01B_ORGRIMMAR_WARSONG },
-        Announcement = "|cffffcc00The Horde of Kalimdor is broken.|r",
+        X = BilgewaterFallback.RatchetStartX, Y = BilgewaterFallback.RatchetStartY,
+        HeroType = 0,
+        Prepare = () => BilgewaterFallback.Prepare(),
+        Run = (p, def) => BilgewaterFallback.Run(p, def),
+        Announcement = "|cffffcc00Orgrimmar has fallen.|r Gazlowe rallies the surviving goblins at Ratchet -- the "
+                       + "|cffffcc00Bilgewater Cartel|r enters the war!",
+      },
+      // 0.84.0 (N59): Trolls (P9 start faction) soft fallback to Zandalar if mainland halls fall
+      new TurningPointDef(ZandalariFaction.FactionName, "Zandalar", TurningPointKind.Fallback, TurningPointSource.Timeline)
+      {
+        Trigger = "All mainland troll halls are lost",
+        Description = "If the Darkspear lose their foothold on Kalimdor, they regroup across the sea in Zuldazar: "
+                      + "you keep your Troll faction, claim Zandalar, and defend it as your last seat.",
+        Decision = HourglassData.DecisionTrolls, Condition = HourglassData.ConditionTrolls,
+        Hq = new[] { ZandalariObjects.GreatHall, ZandalariObjects.Stronghold, ZandalariObjects.Fortress },
+        X = ZandalariFallback.StartX, Y = ZandalariFallback.StartY,
+        HeroType = 0,
+        Prepare = () => ZandalariFallback.PrepareZandalar(),
+        Run = (p, def) => ZandalariFallback.RunSoftFallback(p, def),
+        Announcement = "|cffffcc00The Darkspear mainland is lost.|r Vol'jin's survivors rally across the South Seas at |cffffcc00Zuldazar|r!",
       },
       // 0.85.0 (maintainer): Thunder Bluff lost -> the Centaur Khans (Factions/Centaur); Skywall moved to Ahn'Qiraj
       new TurningPointDef("Tauren Tribes", TurningPointKind.Fallback, CentaurFallback.Path)
@@ -323,21 +314,13 @@ Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is brok
         Announcement = "|cffffcc00The Black Temple has fallen.|r From its ruins Akama and the Ashtongue Deathsworn "
                        + "rise -- sworn to those who hold the temple, bent on restoring Karabor to the Light.",
       },
-      new TurningPointDef("Skywall", "not decided yet", TurningPointKind.Fallback, TurningPointSource.NotYet)
-      {
-        Decision = HourglassData.DecisionSkywall, Condition = HourglassData.ConditionSkywall,
-        // 0.62: was 1852140643 ("nelc", lowercase -- no such unit: Skywall's trigger never armed); the Vortex Pinnacle
-        // is nELC, and the Sulfuron Spire (swSS) counts too (maintainer): both lost or not Skywall's
-        Hq = new[] { UNIT_NELC_VORTEX_PINNACLE_SKYWALL_T3, UNIT_SWSS_SULFURON_SPIRE_SCOURGE_T3 },
-      },
-      // 0.85.0 (maintainer): N'Zoth lost -> the Harpies of Stonetalon, sworn to his slayer (Factions/Harpy)
-      new TurningPointDef("Black Empire", TurningPointKind.Fallback, HarpyFallback.Path)
+      // 0.84.0 (N60): N'Zoth lost -> the Naga of Azshara in Nazjatar (moved from Sentinels; replaces Harpies)
+      new TurningPointDef("Black Empire", TurningPointKind.Fallback, NazjatarFallback.Path)
       {
         Trigger = "N'Zoth is lost",
-        Description = "With N'Zoth's tether severed the harpies of Stonetalon imprint on the banner of whoever slew "
-                      + "him: you play the Harpies -- their nests, ethereal casters, four matriarchs and autonomous "
-                      + "scavengers that feed corpses from nearby battles to the caged Broodmother -- sworn to "
-                      + "whoever holds her. Everything else of the Black Empire is lost.",
+        Description = "With N'Zoth broken, Queen Azshara looks for new ways and new allies: you play the Naga of "
+                      + "Azshara in Nazjatar, sworn to N'Zoth's slayer -- then to whoever holds the Eternal Palace. "
+                      + "Everything else of the Black Empire is lost.",
         Decision = HourglassData.DecisionBlackEmpire, Condition = HourglassData.ConditionBlackEmpire,
         Hq = new[] { UNIT_U01Z_OLD_GOD_NZOTH },
 },

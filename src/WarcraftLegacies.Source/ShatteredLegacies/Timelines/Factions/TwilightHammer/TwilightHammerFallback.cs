@@ -26,25 +26,6 @@ internal static class TwilightHammerFallback
                                            + "sworn to whoever holds the port. Everything else of the cult is lost.";
   internal static List<unit> Port => _port!;
 
-  // 0.81.0 (maintainer): the ORCISH HORDE has its own route -- beaten by an Old God: Twilight (this path); by anyone
-  // else: the Zandalari Empire (Factions/Zandalari, "Rastakhan swears allegiance to the destroyers of the Horde").
-  // No Dragonmaw for the Horde any more (the Fel Horde keeps Twilight / Dragonmaw). Each destination is claimed
-  // (one faction each); when the wanted one is taken the other one is used.
-  // 0.85.0: Ahn'Qiraj has Skywall now -- the Zandalari base waits for the Horde alone (its Prepare runs here)
-  // 0.87.0 (maintainer): TROLLS ONLY -- whoever beat the Horde (an Old God too) gets the Zandalari; no Twilight
-  internal static readonly ExclusivePath HordeRoute = new("Zandalari",
-    () => Zandalari.ZandalariFallback.Path.Prepare(), RunHorde, StartX, StartY);
-  internal const string HordeOfferDescription = "King Rastakhan swears the Zandalari trolls to your conqueror -- you "
-                                                + "play them at Zuldazar.";
-
-  private static void RunHorde(player p, TurningPointDef def)
-  {
-    if (Zandalari.ZandalariFallback.Path.TryClaim())
-    {
-      Zandalari.ZandalariFallback.FromHorde(p, Dragonmaw.Conquerors.Of(def.Faction));
-    }
-  }
-
   // Only these neutral buildings belong to the start. The portal, the capital and player holdings stay in play.
   private static readonly int[] PortBuildings =
   {

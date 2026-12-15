@@ -3,8 +3,6 @@ using MacroTools.Factions;
 using MacroTools.Localization;
 using MacroTools.Researches;
 using WarcraftLegacies.Shared.FactionObjectLimits;
-using WarcraftLegacies.Source.Factions.Ahnqiraj;
-using WarcraftLegacies.Source.Factions.Druids;
 using WarcraftLegacies.Source.Factions.Skywall.Powers;
 using WarcraftLegacies.Source.Factions.Skywall.Quests;
 using WarcraftLegacies.Source.Setup;
@@ -21,7 +19,8 @@ public sealed class SkywallFaction : Faction
     @"ReplaceableTextures\CommandButtons\BTNFrostRevenant2.blp")
   {
     ControlPointDefenderUnitTypeId = UNIT_NECP_CONTROL_POINT_DEFENDER_SKYWALL_TOWER;
-    TraditionalTeam = TeamSetup.Horde;
+    // [SL] (0.84.0, N74): Skywall is Ahn'Qiraj's conquered fallback, not a Horde start faction.
+    TraditionalTeam = null;
     StartingGold = new StartingGold
     {
       Instant = 200,
@@ -29,7 +28,8 @@ public sealed class SkywallFaction : Faction
       Turns = 10
     };
     IntroText = () => Loc.Format(
-      "You are playing as the {faction}.\n\nYou hold the Lost City of the Tol'vir and the Vortex Pinnacle. Secure Uldum to unlock Al-Akir. Your Hourglass arrival joins the conqueror of Thunder Bluff when there is one.",
+      // [SL] (0.84.0, N74): updated from stale Thunder Bluff text to Vortex Pinnacle / Ahn'Qiraj fallback.
+      "You are playing as the {faction}.\n\nYou hold the Lost City of the Tol'vir and the Vortex Pinnacle. Secure Uldum to unlock Al'Akir. You serve whoever holds the Vortex Pinnacle.",
       ("{faction}", $"{PrefixCol}{Loc.Get("Elementals of Skywall")}|r"));
 
     Nicknames = new List<string>
@@ -39,9 +39,8 @@ public sealed class SkywallFaction : Faction
       "ele",
       "eles",
       "elemental",
-      "elementals",
-      "rag",
-      "ragnaros"
+      "elementals"
+      // [SL] 0.84.0 (N63): Ragnaros nicknames removed with Firelands split.
     };
     ProcessObjectInfo(SkywallObjectInfo.GetAllObjectLimits());
   }
@@ -68,32 +67,7 @@ public sealed class SkywallFaction : Faction
     AddQuest(new QuestKillDruids(AllLegends.Druids.Nordrassil));
   }
 
-  private void RegisterInvasionRelatedQuests(DruidsFaction druids, AhnqirajFaction ahnqiraj)
-  {
-    var invasionParameters = new InvasionParameters();
-    invasionParameters.InvasionRects = new List<Rectangle>
-    {
-      Regions.Invasion1,
-      Regions.Invasion2,
-      Regions.Invasion3,
-      Regions.Invasion4,
-      Regions.Invasion5,
-      Regions.Invasion6,
-    };
-    invasionParameters.InvasionArmySummonParameters = new List<InvasionArmySummonParameter>
-    {
-      new(1, UNIT_LS05_SHAPER_SKYWALL_WORKER),
-      new(3, UNIT_N0CG_CORE_HOUND_RAGNAROS),
-      new(3, UNIT_VSW0_FIRE_ELEMENTAL_SKYWALL),
-    };
-    invasionParameters.AttackTargets = new List<Point>
-    {
-      new Point(-9788, 11040),
-
-    };
-
-    AddQuest(new QuestFirelandInvasion(invasionParameters, druids, ahnqiraj, Regions.SulfuronSpire));
-  }
+  // [SL] 0.84.0 (N64): Fireland Invasion moved to Events/FirelandInvasionEvent (owned by Ahn'Qiraj).
 
   private static void RegisterResearches()
   {

@@ -35,7 +35,7 @@
       "Level": 1,
       "Id": "gar1",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNNagaSummoner.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroXaviusSatyr.blp"
     },
     {
       "Level": 1,
@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Fallback: Naga of Nazjatar"
+      "Value": "Fallback: Satyrs of Satyrnaar"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Fallback: Naga of Nazjatar"
+      "Value": "Fallback: Satyrs of Satyrnaar"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Queen Azshara's naga rise in Nazjatar beneath the Maelstrom: you play the Naga of Nazjatar, sworn to whoever broke the Sentinels -- then to whoever holds the Eternal Palace. Everything else of the Sentinels is lost."
+      "Value": "With the Sentinels broken, Xavius and the satyrs surge out of Satyrnaar: you play the Satyrs of Satyrnaar, sworn to whoever holds the control point before Satyrnaar. Corrupt forests for lumber and reach Shaladrassil."
     }
   ]
 }

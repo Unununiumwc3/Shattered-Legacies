@@ -15,22 +15,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionDalaran = 1381655346; // RZc2
     internal const int DecisionStormwind = 1381655603; // RZd3 Fallback: Defias Brotherhood
     internal const int ConditionStormwind = 1381655347; // RZc3
-    internal const int DecisionLordaeronGilneas = 1381655626; // RZdJ Fallback: Gilneas
-    internal const int ConditionLordaeronGilneas = 1381655370; // RZcJ
-    internal const int DecisionScarletGilneas = 1381655628; // RZdL Fallback: Gilneas
-    internal const int ConditionScarletGilneas = 1381655372; // RZcL
+    internal const int DecisionLordaeronScarletHarbour = 1381655632; // RZdP Fallback: Scarlet Crusade (Scarlet Harbour)
+    internal const int ConditionLordaeronScarletHarbour = 1381655376; // RZcP
     internal const int DecisionIronforge = 1381655604; // RZd4 Fallback: Dark Iron of Shadowforge
     internal const int ConditionIronforge = 1381655348; // RZc4
-    internal const int DecisionKultiras = 1381655605; // RZd5 Fallback: Kezan Enterprise
+    internal const int DecisionKultiras = 1381655605; // RZd5 Fallback: Gilneas
     internal const int ConditionKultiras = 1381655349; // RZc5
     internal const int DecisionDruids = 1381655606; // RZd6 Fallback: Furbolgs
     internal const int ConditionDruids = 1381655350; // RZc6
-    internal const int DecisionSentinels = 1381655607; // RZd7 Fallback: Naga of Nazjatar
+    internal const int DecisionSentinels = 1381655607; // RZd7 Fallback: Satyrs of Satyrnaar
     internal const int ConditionSentinels = 1381655351; // RZc7
     internal const int DecisionHourOfMadness = 1381655608; // RZd8 The Hour of Madness
     internal const int ConditionHourOfMadness = 1381655352; // RZc8
-    internal const int DecisionOrcishHorde = 1381655609; // RZd9 Fallback: Zandalari
+    internal const int DecisionOrcishHorde = 1381655609; // RZd9 Fallback: Bilgewater Cartel
     internal const int ConditionOrcishHorde = 1381655353; // RZc9
+    internal const int DecisionTrolls = 1381655633; // RZdQ Fallback: Zandalar
+    internal const int ConditionTrolls = 1381655377; // RZcQ
     internal const int DecisionTauren = 1381655617; // RZdA Fallback: Centaur Khans
     internal const int ConditionTauren = 1381655361; // RZcA
     internal const int DecisionScourge = 1381655618; // RZdB Fallback: Knights of the Ebon Blade
@@ -43,15 +43,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionTwilight = 1381655371; // RZcK
     internal const int DecisionIllidari = 1381655621; // RZdE Fallback: Ashtongue Deathsworn
     internal const int ConditionIllidari = 1381655365; // RZcE
-    internal const int DecisionSkywall = 1381655622; // RZdF Conquered, not defeated
-    internal const int ConditionSkywall = 1381655366; // RZcF
-    internal const int DecisionBlackEmpire = 1381655623; // RZdG Fallback: Harpies
+    internal const int DecisionBlackEmpire = 1381655623; // RZdG Fallback: Naga of Azshara
     internal const int ConditionBlackEmpire = 1381655367; // RZcG
     internal const int DecisionAhnqiraj = 1381655624; // RZdH Fallback: Skywall
     internal const int ConditionAhnqiraj = 1381655368; // RZcH
 
     // every research the Hourglass lists (decisions + WL's own), for the per-player limits
-    internal static int[] Decisions = { 1381655601, 1381655625, 1381655602, 1381655603, 1381655626, 1381655628, 1381655604, 1381655605, 1381655606, 1381655607, 1381655608, 1381655609, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655622, 1381655623, 1381655624 };
+    internal static int[] Decisions = { 1381655601, 1381655625, 1381655602, 1381655603, 1381655632, 1381655604, 1381655605, 1381655606, 1381655607, 1381655608, 1381655609, 1381655633, 1381655617, 1381655618, 1381655619, 1381655620, 1381655627, 1381655621, 1381655623, 1381655624 };
     internal static int[] WlResearches = { 1378900058 }; // R0XZ
 
     // 0.88.0: the elite choices (choice A, choice B per faction key) and their condition (turn 10)
@@ -103,5 +101,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int EliteTwilightB = 1381656427; // RZgk Orcish Death Knights
     internal const int EliteDarkIronA = 1381655916; // RZel Iron Constructs (Tanky Mech)
     internal const int EliteDarkIronB = 1381656428; // RZgl Anvilrage Might (Stronger Living)
+
+    // 0.84.0 (N67/N68/N69): Legion temptation offers & target Accept/Refuse pairs
+    internal const int TemptOfferOrcs = 1381654839; // RZa7
+    internal const int TemptOfferOrcsCond = 1381654840; // RZa8
+    internal const int TemptOfferForsaken = 1381654841; // RZa9
+    internal const int TemptOfferForsakenCond = 1381654881; // RZaa
+    internal const int TemptOfferScarlet = 1381654882; // RZab
+    internal const int TemptOfferScarletCond = 1381654883; // RZac
+    internal const int TemptD18OrcsAccept = 1381654884; // RZad
+    internal const int TemptD18OrcsRefuse = 1381654885; // RZae
+    internal const int TemptD18OrcsCond = 1381654886; // RZaf
+    internal const int TemptD19TaurenAccept = 1381654887; // RZag
+    internal const int TemptD19TaurenRefuse = 1381654888; // RZah
+    internal const int TemptD19TaurenCond = 1381654889; // RZai
+    internal const int TemptD20TrollsAccept = 1381654890; // RZaj
+    internal const int TemptD20TrollsRefuse = 1381654891; // RZak
+    internal const int TemptD20TrollsCond = 1381654892; // RZal
+    internal const int TemptD21ForsakenAccept = 1381654893; // RZam
+    internal const int TemptD21ForsakenRefuse = 1381654894; // RZan
+    internal const int TemptD21ForsakenCond = 1381654895; // RZao
+    internal const int TemptD22ScarletAccept = 1381654896; // RZap
+    internal const int TemptD22ScarletRefuse = 1381654897; // RZaq
+    internal const int TemptD22ScarletCond = 1381654898; // RZar
+    internal static int[] TemptResearches = { 1381654839, 1381654841, 1381654882, 1381654884, 1381654887, 1381654890, 1381654893, 1381654896, 1381654885, 1381654888, 1381654891, 1381654894, 1381654897 };
   }
 }

@@ -1,0 +1,60 @@
+{
+  "OldId": "ncap",
+  "NewId": "eZa5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Corrupted Ancient Protector"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs Tower)"
+    },
+    {
+      "Id": "uupt",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Aeat,Aro2"
+    },
+    {
+      "Id": "ugol",
+      "Value": 25
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 900
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCorruptedAncientProtector.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Build Corrupted Ancient Protector"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Defensive corrupted ancient that hurls boulders at approaching enemies."
+    }
+  ]
+}

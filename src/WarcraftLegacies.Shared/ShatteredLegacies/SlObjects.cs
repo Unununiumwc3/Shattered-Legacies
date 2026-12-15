@@ -16,5 +16,23 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies
     // 0.74.0: WL 5.0.4's R05A ("Quest Completed: Wrath of the Wild", Siege Ancients +150 life / +10 damage); R05A here
     // is "Quest Completed: The War of the Shifting Sands" (the Druids' C'Thun quest)
     public const int UPGRADE_RZN0_QUEST_COMPLETED_WRATH_OF_THE_WILD_DRUIDS = 1381658160; // RZn0
+    // 0.84.0 (N58): Orcish Horde goblin replacements for trolls
+    public const int UNIT_HZA0_GOBLIN_GUNNER_ORCISH_HORDE = 1750753584; // hZa0
+    public const int UNIT_HZA1_WAR_ZEPPELIN_ORCISH_HORDE = 1750753585; // hZa1
+    public const int UNIT_OZKG_ALCHEMIST_KEZAN = 1868196711; // oZkg
+    public const int UNIT_NZA0_GAZLOWE_ORCISH_HORDE = 1314545968; // NZa0
+    public const int UNIT_OZA0_GOBLIN_MARKET_ORCISH_HORDE = 1868194096; // oZa0
+    public const int UPGRADE_RZK1_ALCHEMIST_TRAINING_KEZAN = 1381657393; // RZk1
+    // 0.84.0 (N72): Tauren Tribes ogre hero Mok'Morokk
+    public const int UNIT_OZA0_MOK_MOROKK_TAUREN = 1331323184; // OZa0
+    // 0.84.0 (N70): Fel Horde Citadel hero Warbringer O'mrogg
+    public const int UNIT_OZA2_WARBRINGER_OMROGG_FEL = 1331323186; // OZa2
+    // 0.84.0 (N71): Scourge early Ebon Blade (Acherus + Thassarian)
+    public const int UNIT_UZE0_ACHERUS_EBON_BLADE = 1968858416; // uZe0
+    public const int UNIT_UZE1_THASSARIAN_EBON_BLADE = 1431987505; // UZe1
+    // 0.84.0 (N69): Varimathras (Forsaken hero / Legion defector)
+    public const int UNIT_UZA8_VARIMATHRAS_FORSAKEN = 1431986488; // UZa8
+    // 0.84.0 (N68): Neeru Fireblade (Orcish Horde D18 Burning Blade replacement for Thrall)
+    public const int UNIT_OZA3_NEERU_FIREBLADE_ORCISH_HORDE = 1331323187; // OZa3
   }
 }

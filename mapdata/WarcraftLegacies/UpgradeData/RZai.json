@@ -1,0 +1,21 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZai",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Level": 1,
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Temptation condition)"
+    },
+    {
+      "Level": 1,
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Cenarius' call received (90s)"
+    }
+  ]
+}

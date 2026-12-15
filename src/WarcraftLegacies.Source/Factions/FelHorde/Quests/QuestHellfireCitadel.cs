@@ -22,7 +22,8 @@ public sealed class QuestHellfireCitadel : QuestData
   /// </summary>
   /// <param name="rescueRect">Units in this area start invulnerable then get rescued when the quest is complete.</param>
   public QuestHellfireCitadel(Rectangle rescueRect) : base("The Citadel",
-    "The clans holding Hellfire Citadel do not respect Kargath's authority yet, Magtheridon is being kept alive by Illidan, if we break him, he could serve us well.",
+    // [SL] 0.84.0 (N70): Warbringer O'mrogg replaces Magtheridon as Fel Horde's Citadel hero.
+    "The clans holding Hellfire Citadel do not respect Kargath's authority yet. Break their grip on the Shattered Halls to bring the Citadel and Warbringer O'mrogg under our banner.",
     @"ReplaceableTextures\CommandButtons\BTNFelOrcFortress.blp")
   {
     AddObjective(new ObjectiveControlPoint(UNIT_MD01_WEST_ZANGARMARSH));
@@ -38,7 +39,8 @@ public sealed class QuestHellfireCitadel : QuestData
 
   /// <inheritdoc/>
   protected override string RewardDescription =>
-    "Control of all units in Hellfire Citadel and enable Magtheridon to be trained at the altar";
+    // [SL] 0.84.0 (N70): Warbringer O'mrogg replaces Magtheridon.
+    "Control of all units in Hellfire Citadel and enable Warbringer O'mrogg to be trained at the altar";
 
   /// <inheritdoc/>
   protected override void OnComplete(Faction completingFaction)

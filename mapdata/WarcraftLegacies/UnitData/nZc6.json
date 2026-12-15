@@ -1,6 +1,5 @@
 {
   "OldId": "nvde",
-  "NewId": "nZc6",
   "Unk": [
     0
   ],
@@ -26,11 +25,6 @@
       "Value": "ReplaceableTextures\\CommandButtons\\BTNEtherealFormOn.blp"
     },
     {
-      "Id": "usca",
-      "Type": 1,
-      "Value": 2.0
-    },
-    {
       "Id": "uclr",
       "Value": 140
     },
@@ -41,10 +35,6 @@
     {
       "Id": "uclb",
       "Value": 255
-    },
-    {
-      "Id": "uhpm",
-      "Value": 12000
     },
     {
       "Id": "umpm",
@@ -60,27 +50,6 @@
       "Value": 4.0
     },
     {
-      "Id": "ua1b",
-      "Value": 95
-    },
-    {
-      "Id": "ua1d",
-      "Value": 2
-    },
-    {
-      "Id": "ua1s",
-      "Value": 12
-    },
-    {
-      "Id": "ua1c",
-      "Type": 2,
-      "Value": 1.7
-    },
-    {
-      "Id": "ua1r",
-      "Value": 500
-    },
-    {
       "Id": "ua1t",
       "Type": 3,
       "Value": "chaos"
@@ -91,10 +60,6 @@
       "Value": "air,debris,ground,item,structure,ward"
     },
     {
-      "Id": "udef",
-      "Value": 10
-    },
-    {
       "Id": "udty",
       "Type": 3,
       "Value": "hero"
@@ -102,10 +67,6 @@
     {
       "Id": "umvs",
       "Value": 240
-    },
-    {
-      "Id": "ulev",
-      "Value": 10
     },
     {
       "Id": "ufoo",
@@ -124,14 +85,63 @@
       "Value": 0
     },
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "ACrk,ACcl,ACfr"
-    },
-    {
       "Id": "utub",
       "Type": 3,
       "Value": "The Void Lord who consumed K'aresh. Slay him to claim the Heart of Dimensius and avenge the Ethereal homeworld."
+    },
+    {
+      "Id": "uhpm",
+      "Value": 22000
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 20.0
+    },
+    {
+      "Id": "uhrt",
+      "Type": 3,
+      "Value": "always"
+    },
+    {
+      "Id": "udef",
+      "Value": 16
+    },
+    {
+      "Id": "ua1b",
+      "Value": 220
+    },
+    {
+      "Id": "ua1d",
+      "Value": 4
+    },
+    {
+      "Id": "ua1s",
+      "Value": 25
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.6
+    },
+    {
+      "Id": "ua1r",
+      "Value": 550
+    },
+    {
+      "Id": "ulev",
+      "Value": 15
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 2.4
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACrk,ACcl,ACca,A0OL,A0XL"
     }
-  ]
+  ],
+  "NewId": "nZc6"
 }

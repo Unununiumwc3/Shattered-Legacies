@@ -21,7 +21,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
     // per refugee unit: the factions of its slot (Faction.Name, "A|B"), the unit, its condition research, its camp
     internal static string[] Factions = {
-      "Stormwind", "Kul'tiras", "Fel Horde", "Illidan", "Sunfury", "Black Empire", "Frostwolf|Warsong",
+      "Stormwind", "Kul'tiras", "Fel Horde", "Illidan", "Sunfury", "Black Empire", "Orcish Horde|Frostwolf|Warsong",
       "Tauren Tribes", "Ahn'qiraj", "Lordaeron", "Scourge", "Dalaran|Gilneas", "Scarlet Crusade", "Ironforge",
       "Quel'thalas", "Legion", "Druids", "Sentinels|The Exodar",
     };

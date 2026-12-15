@@ -1,6 +1,5 @@
 {
   "OldId": "obar",
-  "NewId": "oZx4",
   "Unk": [
     0
   ],
@@ -45,11 +44,6 @@
       "Id": "ures",
       "Type": 3,
       "Value": "RZx2"
-    },
-    {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "hZx0,oZxe"
     },
     {
       "Id": "ulum",
@@ -112,6 +106,12 @@
       "Id": "upor",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "hZx0,oZxe,ohun"
     }
-  ]
+  ],
+  "NewId": "oZx4"
 }

@@ -1,0 +1,124 @@
+{
+  "OldId": "Obla",
+  "NewId": "OZa1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Wildshaper of Dire Maul"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Alzzin the Wildshaper"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs)"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Alzzin the Wildshaper"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A satyr lord of Dire Maul who twists druidic magic into corruption. Can learn Entangling Roots, Force of Nature, Critical Strike and Inferno."
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\SatyrShadowmancer_V3_5.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSatyrTrickster.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.35
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.5
+    },
+    {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "AGI"
+    },
+    {
+      "Id": "ustr",
+      "Value": 20
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 2.2
+    },
+    {
+      "Id": "uagi",
+      "Value": 26
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 3.1
+    },
+    {
+      "Id": "uint",
+      "Value": 20
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 2.1
+    },
+    {
+      "Id": "uhpm",
+      "Value": 350
+    },
+    {
+      "Id": "ua1b",
+      "Value": 24
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "umvs",
+      "Value": 310
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AEer,AEfn,AOcr,AUin,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    }
+  ]
+}

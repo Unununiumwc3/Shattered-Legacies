@@ -1,0 +1,74 @@
+{
+  "OldId": "nctl",
+  "NewId": "eZa0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Corrupted Tree of Life"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Satyrs T1)"
+    },
+    {
+      "Id": "uupt",
+      "Type": 3,
+      "Value": "eZa1"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "nZa1"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Aeat,Aro1,Atol"
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ufma",
+      "Value": 15
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1600
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCorruptedTreeOfLife.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Build Corrupted Tree of Life"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Primary satyr hall. Trains Corrupted Wisps and upgrades to Corrupted Tree of Ages."
+    }
+  ]
+}

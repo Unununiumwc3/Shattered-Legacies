@@ -91,22 +91,12 @@
       "Value": 100
     },
     {
-      "Id": "ureq",
-      "Type": 3,
-      "Value": "R00P"
-    },
-    {
       "Id": "ulum",
       "Value": 0
     },
     {
       "Id": "ulur",
       "Value": 0
-    },
-    {
-      "Id": "unsf",
-      "Type": 3,
-      "Value": "(Fel)"
     },
     {
       "Id": "uhot",
@@ -139,10 +129,6 @@
       "Value": "Summon Magtheridon"
     },
     {
-      "Id": "ubpx",
-      "Value": 1
-    },
-    {
       "Id": "ufoo",
       "Value": 0
     },
@@ -150,6 +136,24 @@
       "Id": "upgr",
       "Type": 3,
       "Value": "RZo4"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Legion)"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 3
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
     }
   ]
 }

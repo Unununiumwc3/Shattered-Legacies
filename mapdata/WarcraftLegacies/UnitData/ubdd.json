@@ -173,6 +173,10 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Flying demi-hero, adept at dealing area of effect damage and disabling buildings."
+    },
+    {
+      "Id": "ucar",
+      "Value": 5
     }
   ]
 }

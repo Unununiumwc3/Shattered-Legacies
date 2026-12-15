@@ -144,6 +144,15 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "ucar",
+      "Value": 5
+    },
+    {
+      "Id": "utar",
+      "Type": 3,
+      "Value": "air"
     }
   ]
 }

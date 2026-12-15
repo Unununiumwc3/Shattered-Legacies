@@ -35,7 +35,7 @@
       "Level": 1,
       "Id": "gar1",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHarpyQueen.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNagaSummoner.blp"
     },
     {
       "Level": 1,
@@ -47,19 +47,19 @@
       "Level": 1,
       "Id": "gnam",
       "Type": 3,
-      "Value": "Fallback: Harpies"
+      "Value": "Fallback: Naga of Azshara"
     },
     {
       "Level": 1,
       "Id": "gtp1",
       "Type": 3,
-      "Value": "Fallback: Harpies"
+      "Value": "Fallback: Naga of Azshara"
     },
     {
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "With N'Zoth's tether severed the harpies of Stonetalon imprint on the banner of his slayer: you play the Harpies -- their nests, a few harpy kinds and two matriarchs -- sworn to whoever holds the caged Broodmother by the nests. They cannot be defeated."
+      "Value": "With N'Zoth broken, Queen Azshara looks for new ways and new allies: you play the Naga of Azshara in Nazjatar, sworn to N'Zoth's slayer -- then to whoever holds the Eternal Palace. Everything else of the Black Empire is lost."
     }
   ]
 }
