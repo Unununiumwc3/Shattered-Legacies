@@ -292,6 +292,8 @@ internal static class AiDump
           + "(ceil=" + I2S(GetPlayerState(pl, PLAYER_STATE_FOOD_CAP_CEILING))
           + ",bgt=" + I2S(AiBudget.Budget[pid]) + ")"
           + " altars=" + I2S(AiAltars.AltarCount[pid])
+          + " prod=" + I2S(AiProduction.Trainers[pid]) + "/" + I2S(AiProduction.Queued[pid])
+          + (AiProduction.Why[pid] != null && AiProduction.Why[pid] != "" ? "(" + AiProduction.Why[pid] + ")" : "")
           + (buildInfo != "" ? " " + buildInfo : "")
           + " anchor=" + (d.AnchorIsBase ? "base" : "army") + "@" + I2S(R2I(d.AnchorX)) + "," + I2S(R2I(d.AnchorY))
           + "(" + I2S(d.AnchorUnits) + "u)"

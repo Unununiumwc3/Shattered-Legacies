@@ -60,6 +60,7 @@ namespace WarcraftLegacies.Source.Ai
         var p = SimpleBot.Bots[b];
         if (SimpleBot.HasPerks(p))
         {
+          AiAltars.Prune(p);
           Check(p);
         }
       }
@@ -116,6 +117,14 @@ namespace WarcraftLegacies.Source.Ai
         float y;
         if (!Spot(p, out x, out y))
         {
+          continue;
+        }
+
+        // 0.83.3: the altar may have brought it back earlier in this tick (54:13 in the 0.83.1 game: "finished" and
+        // "back for free" in the same second)
+        if (GetUnitState(hero, UNIT_STATE_LIFE) > 0.405f)
+        {
+          DeadSince.Remove(hero);
           continue;
         }
 

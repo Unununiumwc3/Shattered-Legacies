@@ -43,3 +43,6 @@ mk WarcraftLegacies.Source "<RootNamespace>WarcraftLegacies.Source</RootNamespac
 
 cd "$H/WarcraftLegacies.Source"
 dotnet build -nologo -v q 2>&1 | grep -E " error |Build succeeded|Build FAILED" | sed "s#$R/##; s# \[$H.*##" | sort -u
+# 0.83.3: the map build (War3Net, json -> w3x) is not run here; it refused the 0.83.2 PathingMap.json for a bit WC3 does not
+# know ("Value '0b01011110' is not defined for enum of type PathingType"). unflyable.py --check counts such bits.
+python3 "$ROOT/tools/shattered-legacies/terrain/unflyable.py" --check

@@ -5,6 +5,41 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.83.3 - The map builds again; bot heroes learn their skills, summoners summon
+
+### Map
+
+- **Build fix**: 0.83.2 could not be built -- War3Net refused the pathing map ("Value '0b01011110' is not defined for
+  enum of type PathingType"). The pathing map takes only the bits WC3 knows, and 0.83.2's marker for unflyable cells
+  (0x10) is not one of them. `unflyable.py` now sets the unflyable bit alone (and drops any unknown bit); the terrain
+  is the same as in 0.83.2. A cliff cell is 206 now, the void's value: `render_map.py` tells the void by the terrain
+  (a boundary tile), `copy_area.py` by 206 / 238. `compile_check.sh` ends with `unflyable.py --check`, which counts
+  unknown bits, because it does not run the map build itself.
+
+### Bot
+
+- **Heroes learn their skills**: the skill table only held heroes trained at an altar of a WL faction or a listed fork
+  building, so fallback and quest heroes kept every skill point and never cast -- in the 0.83.1 game the Defias'
+  Kingpin and Patron (level 6 / 8), the Centaur Khans, the Ethereals' Nexus-Prince and Protectorate Commander, the
+  Aldor High Priestess and both Old Gods (9 points each). `gen_ai_data.py` now gives every hero of the map with
+  skills a learning order (52 more heroes).
+- **Summoners summon**: spells of ordinary units built on stock summons (Feral Spirit, Water Elemental, Summon Bear,
+  their creep versions) are cast by the bot now -- the engine casts them for bot heroes (Jaina's Summon Water
+  Elemental: 24 casts) but not for units. The Eredar Summoner's Summon Minion and 28 more ("Summon ..." / "Call ..."
+  / companions), cast as soon as 2 enemy worth stand within 900 of the caster (`gen_spells.py`, `SUMMON_BASES`;
+  a "skip" row in `spell_rules.txt` leaves one out).
+- **Hero revives**: heroes cost no food, and a revive never needs food -- the altar no longer reserves food for a
+  refused revive, nor for a 0-food hero (a bot over its food cap read "waiting for food"). Altar jobs of a dead or
+  lost altar are dropped every 5 s (the Defias "revived" the King of Stormwind at no altar for 2732 s, the Centaur two
+  heroes for 2500 s). The free revive skips a hero that an altar brought back in the same tick.
+- Dump: the BOTS line shows `prod=<trainer buildings>/<units queued>(why none)` -- for bots that sit on their gold
+  (the Sunfury: 13,500 gold, army 1, never a unit from their Training Quarter or Lyceum).
+
+### Docs
+
+- `docs/LESSONS.md`: only known pathing bits. `docs/TODO.md`: the maintainer's notes of 2026-12-14 (N49 - N56,
+  I30 - I33). `docs/TESTING.md`: 0.83.3 checks.
+
 ## 0.83.2 - Flyers follow the ground
 
 ### Map

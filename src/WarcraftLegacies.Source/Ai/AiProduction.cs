@@ -15,6 +15,11 @@ namespace WarcraftLegacies.Source.Ai
   // shipyard rule, altars and the hero gold reserve, heroes picking up items.
   internal static class AiProduction
   {
+    // 0.83.3: the last production pass per bot -- trainer buildings, units queued, why none (dump: BOTS "prod=")
+    internal static readonly int[] Trainers = new int[24];
+    internal static readonly int[] Queued = new int[24];
+    internal static readonly string[] Why = new string[24];
+
     // 0.82.0: flat BotGoldBonus removed; bot CP income share is applied directly in AiIncome via AiDifficulty.GoldShareFor.
 
     internal static bool IsShipyardType(int typeId)
@@ -126,6 +131,11 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
+      if (avail.Count == 0 && pid >= 0 && pid < 24 && Why[pid] == "")
+      {
+        Why[pid] = "nothing trainable at " + GetUnitName(building); // object limit 0 or requirements missing
+      }
+
       var queued = 0;
       var tries = 0;
       while (queued < SimpleBot.QueuePerBuilding && avail.Count > 0 && tries < 6)
@@ -180,6 +190,7 @@ namespace WarcraftLegacies.Source.Ai
         if (canBuy && IssueImmediateOrderById(building, t))
         {
           queued++;
+          Queued[pid]++;
           AiStats.Planned(pid, building, t);
           counts[t] = bestN + 1;
         }
@@ -442,8 +453,17 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         SimpleBot.GetDiag(pid0).Saving = saving;
+        // 0.83.3: why a bot with a full bank trains nothing (the Sunfury, 0.83.1 game: 13 500 gold, army 1) -- dump only
+        Trainers[pid0] = trainers.Count;
+        Queued[pid0] = 0;
+        Why[pid0] = saving ? "saving for a hero" : AiAltars.FoodNeeded[pid0] > 0 ? "food for a hero"
+          : trainers.Count == 0 ? "no trainer building" : "";
         // 0.46: unit budget per CP (AiBudget) -- bots only; heroes above are not affected
         var capped = perks && !AiBudget.Allows(p, pid0, faction, armyFood);
+        if (capped && Why[pid0] == "")
+        {
+          Why[pid0] = "army budget reached";
+        }
         for (var ti = 0; ti < trainers.Count && !saving && AiAltars.FoodNeeded[pid0] == 0; ti++)
         {
           var tu = trainers[ti];

@@ -26,9 +26,17 @@ namespace WarcraftLegacies.Source.Ai
     internal static readonly int[] AltarCount = new int[24];
     internal static readonly int[] FoodNeeded = new int[24];
 
+    // only for TRAINING a hero that costs food: a revive needs none (the dead hero's food stays counted), and the
+    // heroes of this map cost none (0.83.3: a bot over its food cap -- the Defias at 60/12 -- read "waiting for food"
+    // for its 0-food heroes)
     private static void ReserveMissingFood(player p, int type)
     {
       var needed = GetFoodUsed(type);
+      if (needed <= 0)
+      {
+        return;
+      }
+
       var free = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP) - GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_USED);
       if (free >= needed)
       {
@@ -115,6 +123,18 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
       return reserved;
+    }
+
+    // 0.83.3: drop the jobs of dead / lost altars and expired ones. Only TrainHeroes (a LIVING altar) pruned them, so a
+    // bot whose altar fell kept "reviving" for the rest of the game (Defias 2732 s, Centaur 2506 s in the 0.83.1 dump).
+    // AiHeroRevive calls it every 5 s.
+    internal static void Prune(player p)
+    {
+      var pid = GetPlayerId(p);
+      if (pid >= 0 && pid < 24 && HeroJobs[pid] != null && HeroJobs[pid].Count > 0)
+      {
+        AltarReserved(p, null, 0);
+      }
     }
 
     // 0.83.1: an altar is reviving (or about to start reviving) this hero type -- AiHeroRevive waits for it
@@ -449,7 +469,6 @@ namespace WarcraftLegacies.Source.Ai
           ReviveCursor[pid] = i + 1;
           return true;
         }
-        ReserveMissingFood(p, hut);
       }
 
       // 0.81.0: dead heroes that are no legends (the fork's factions): revived from per-tick cached scan
@@ -474,8 +493,6 @@ namespace WarcraftLegacies.Source.Ai
         {
           return true;
         }
-
-        ReserveMissingFood(p, GetUnitTypeId(dead));
       }
 
       return false;

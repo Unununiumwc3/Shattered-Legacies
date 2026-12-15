@@ -181,6 +181,20 @@ If a freeze comes back and the dead stack does not name the cause, halve the sus
 A freeze that comes with a cast of Deathwing in the heartbeat's "cast" lines: say so (his Searing Breath had a 0-s
 interval once; `check_ability_levels.py` finds no other case).
 
+## 0.83.3 checks
+
+- **Build**: the map builds again (the War3Net PathingType error of 0.83.2 is gone). Flyers still follow the ground
+  (the 0.83.2 checks below).
+- **Hero skills**: in a long game with fallbacks, the dump's HERO_SKILLS section: no bot hero sits on unspent points
+  (`pts=` above 0 with no skills listed) -- the Defias, Centaur, Ethereals, Aldor and Old God heroes have skills.
+- **Summons**: an Eredar Summoner (Legion) or another summoner of a bot in a fight: it summons (`-spells` dump: the
+  SPELLS section lists "Summon Minion" with casts). `-trace` counts every cast.
+- **Revives**: the dump's TRAINED block: no "altar job ... age=" above about 210 s; a bot without an altar (Defias,
+  Centaur) gets its heroes back for free ("hero revive: ... back for free" in the event log).
+- **Production**: the BOTS line's `prod=` -- a bot with a big bank and a small army shows why it trains nothing (send
+  the dump if it is the Sunfury again).
+- Offline: `tools/shattered-legacies/compile_check.sh` ends with the unflyable check: "0 with unknown bits".
+
 ## 0.83.2 checks
 
 - **Flyers follow the ground**: `-testkit flyers` beside a coast or a cliff. Order the Gryphon Rider across the water

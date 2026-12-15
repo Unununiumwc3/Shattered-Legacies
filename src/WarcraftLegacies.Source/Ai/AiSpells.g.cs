@@ -53,6 +53,32 @@ namespace WarcraftLegacies.Source.Ai
   //   44 ZBIM Inspire Madness -- point enemy; on U00R
   //   45 ZBST Spawn Tentacle -- point enemy; on U00R
   //   46 ZBUE Unstable Evolution -- point ally; on U00R
+  //   47 A027 Summon Grunts -- summon (AOsf); on o01B
+  //   48 A02C Summon Fire Elemental -- summon (AHwe); on hsor
+  //   49 A030 Call Treants -- summon (AOsf); on n006
+  //   50 A095 Summon Fel Stalker -- summon (ACsf); on nbal
+  //   51 A0BV Summon Marauder -- summon (AOsf); on o02H
+  //   52 A0G2 Summon Sea Elemental -- summon (AHwe); on h05K
+  //   53 A0GA Summon Garrison -- summon (AOsf); on h000 h01G h030 h06M ...
+  //   54 A0GD Summon Garrison -- summon (AHwe); on h00N h00X h02V h03X ...
+  //   55 A0JV Summon Initiate Mage -- summon (AOsf); on h010 h058 h068
+  //   56 A0RO Summon Queen of Suffering -- summon (AOsf); on n02F n0E3
+  //   57 A0TL Summon Earth Elemental -- summon (AHwe); on o05D oZy2 oZy5
+  //   58 A0TO Summon Garrison -- summon (AOsf); on h046 h06I
+  //   59 A0ZU Summon Mud Golem -- summon (AOsf); on h02D
+  //   60 A0ZW Animal Companion -- summon (ACsf); on h0CF hZr4
+  //   61 A12I Call to Battle -- summon (AOsf); on n03F
+  //   62 A133 Wolf Companion -- summon (AOsf); on o06P
+  //   63 A13O Summon Mystic Defenders  -- summon (AOsf); on h00D
+  //   64 ACsf Animal Companion -- summon (ACsf); on o04D
+  //   65 ACwe Summon Scorpions -- summon (ACwe); on n05L
+  //   66 AEKS Summon Elekks -- summon (AHwe); on h09U
+  //   67 AELE Summon Water Elementals -- summon (AHwe); on o079 oETL
+  //   68 ASWB Summon Swarm Beetle -- summon (ACsf); on n06I
+  //   69 SLS9 Summon Treants -- summon (AOsf); on etoa etoe
+  //   70 YBMM Summon Minion -- summon (AOsf); on n04P
+  //   71 YBRE Summon Reef Elementals -- summon (AOsf); on n05L
+  //   72 YBSB Summon Bear -- summon (AOsf); on edoc
   internal static class AiSpellData
   {
     // ability id
@@ -62,7 +88,10 @@ namespace WarcraftLegacies.Source.Ai
       1093687640, 1093742644, 1093742668, 1093742669, 1093742670, 1093743442, 1093743685, 1093743686, 1093743687, 1093743691,
       1093743692, 1093743697, 1093743699, 1093743705, 1093743706, 1093743921, 1093743926, 1093743929, 1093743951, 1093743954,
       1093744200, 1093744203, 1093744213, 1098475366, 1296314931, 1296314932, 1296314936, 1296314937, 1414541616, 1414542393,
-      1497514579, 1514287154, 1514287158, 1514292045, 1514293581, 1514296148, 1514296645,
+      1497514579, 1514287154, 1514287158, 1514292045, 1514293581, 1514296148, 1514296645, 1093677623, 1093677635, 1093677872,
+      1093679413, 1093681750, 1093682994, 1093683009, 1093683012, 1093683798, 1093685839, 1093686348, 1093686351, 1093687893,
+      1093687895, 1093743177, 1093743411, 1093743439, 1094939494, 1094940517, 1095060307, 1095060549, 1095980866, 1397510969,
+      1497517389, 1497518661, 1497518914,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
@@ -72,7 +101,10 @@ namespace WarcraftLegacies.Source.Ai
       2, 2, 2, 2, 2, 2, 1, 2, 3, 2,
       3, 2, 2, 1, 2, 3, 2, 2, 1, 2,
       1, 3, 1, 1, 1, 2, 2, 2, 3, 2,
-      1, 3, 2, 1, 2, 2, 2,
+      1, 3, 2, 1, 2, 2, 2, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
@@ -82,7 +114,10 @@ namespace WarcraftLegacies.Source.Ai
       3, 1, 1, 1, 1, 2, 2, 1, 2, 1,
       3, 1, 1, 2, 2, 1, 2, 1, 1, 2,
       2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
-      1, 1, 1, 1, 1, 1, 2,
+      1, 1, 1, 1, 1, 1, 2, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
@@ -92,7 +127,10 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
       0, 1, 0, 0, 0, 0, 3, 5, 0, 3,
       0, 3, 0, 0, 0, 0, 0, 0, 0, 1,
-      0, 0, 0, 0, 0, 1, 0,
+      0, 0, 0, 0, 0, 1, 0, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      2, 2, 2,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
@@ -102,7 +140,10 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 300, 0, 0, 0, 500, 0,
       600, 150, 0, 0, 0, 450, 0, 0, 0, 0,
       0, 600, 0, 0, 0, 0, 0, 0, 450, 150,
-      0, 400, 0, 0, 0, 300, 0,
+      0, 400, 0, 0, 0, 300, 0, 900, 900, 900,
+      900, 900, 900, 900, 900, 900, 900, 900, 900, 900,
+      900, 900, 900, 900, 900, 900, 900, 900, 900, 900,
+      900, 900, 900,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
@@ -113,7 +154,10 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
       0, 0, 0, 2, 0, 0, 0, 0, 8, 0,
       10, 0, 8, 9, 9, 0, 0, 0, 0, 0,
-      12, 0, 0, 9, 0, 0, 0,
+      12, 0, 0, 9, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
@@ -126,7 +170,12 @@ namespace WarcraftLegacies.Source.Ai
       "healingward", "tranquility", "healingward", "earthquake", "doom", "monsoon",
       "holybolt", "thunderclap", "firebolt", "chainlightning", "chainlightning", "forceofnature",
       "stampede", "deathanddecay", "channel", "shockwave", "chainlightning", "howlofterror",
-      "flamestrike", "chainlightning", "stampede", "clusterrockets", "blizzard",
+      "flamestrike", "chainlightning", "stampede", "clusterrockets", "blizzard", "spiritwolf",
+      "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
+      "waterelemental", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf", "spiritwolf",
+      "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "waterelemental",
+      "waterelemental", "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf",
+      "spiritwolf",
     };
 
     // who carries what: unit type -> row (one entry per pair)
@@ -138,7 +187,12 @@ namespace WarcraftLegacies.Source.Ai
       1429221441, 1414543411, 1414543411, 1414543411, 1160785992, 1164141934, 1160785992, 1164141934, 1164342642, 1697657672,
       1747989580, 1747989580, 1984967990, 1164277353, 1164277357, 1160786244, 1429221456, 1296314933, 1160786244, 1211118136,
       1215128178, 1852076654, 1311781427, 1432707442, 1311781427, 1429221956, 1432707442, 1211118662, 1429221458, 1429221458,
-      1429221458,
+      1429221458, 1865429314, 1752395634, 1848651830, 1851941228, 1865429576, 1747989835, 1747988528, 1747988807, 1747989296,
+      1747990093, 1747990343, 1750754865, 1751343475, 1751868773, 1747988558, 1747988568, 1747989078, 1747989336, 1747989337,
+      1747989552, 1747989831, 1747989850, 1747990093, 1747990094, 1747990343, 1747988784, 1747989816, 1747990072, 1848652358,
+      1848657203, 1865430340, 1868200242, 1868200245, 1747989558, 1747990089, 1747989060, 1747993414, 1750757940, 1848652614,
+      1865430608, 1747988548, 1865430084, 1848653132, 1747990869, 1865430841, 1866814540, 1848653385, 1702129505, 1702129509,
+      1848652880, 1848653132, 1701080931,
     };
 
     internal static int[] CarrierRow = new int[]
@@ -149,7 +203,12 @@ namespace WarcraftLegacies.Source.Ai
       22, 23, 24, 25, 26, 26, 27, 27, 28, 29,
       30, 31, 32, 33, 33, 34, 35, 36, 37, 38,
       39, 40, 41, 41, 42, 42, 42, 43, 44, 45,
-      46,
+      46, 47, 48, 49, 50, 51, 52, 53, 53, 53,
+      53, 53, 53, 53, 53, 54, 54, 54, 54, 54,
+      54, 54, 54, 54, 54, 54, 55, 55, 55, 56,
+      56, 57, 57, 57, 58, 58, 59, 60, 60, 61,
+      62, 63, 64, 65, 66, 67, 67, 68, 69, 69,
+      70, 71, 72,
     };
   }
 }

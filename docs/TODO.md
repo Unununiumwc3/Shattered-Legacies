@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.83.2.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.83.3.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -213,6 +213,76 @@ Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
   chain of stone that stuns), E Granite Skin, R Shatter (Reincarnation based, 120 s cooldown: he breaks into
   fragments that reform), Reform (autocast, so bots use it), Z Earthmeld. Fragments younger than 10 s do not split
   again and have no Earthmeld.
+
+## The maintainer's notes (2026-12-14) and the 0.83.1 long game
+
+Answers to the questions about the paper notes. Fixed in 0.83.3: the build, hero skills, summons, revives (see
+`CHANGELOG.md`). Open:
+
+### Checks [you]
+- **Twilight fallback**: the 0.83.1 game's heartbeat shows it fired (P19 Twilight's Hammer -> Dragonmaw at 56:40).
+  Check in game that the fallback rule holds (only after Cho'gall died or the Twilight Citadel was lost).
+- **Marin Noggenfogger** must not come with the Ethereals (Fel Horde -> Ethereals at 66:53 in that game): check
+  whether he still spawns.
+- **Capital Palace / Undercity**: check again whether the Undercity spawns reliably.
+- Stasis chamber "breached": already N43 / N44.
+
+### I30 -- Whispers of Xavius: the F9 (quest log) text is badly formatted
+- [ai] rewrite the quest's description and objectives in short lines (see N51).
+
+### I31 -- Spider Throne: centre it horizontally
+- Vertically right. Horizontally it must sit on the axis of the gap between the two walls in front of it; the CP goes
+  into that gap. [ai] measure the gap from the doodads, move the throne and the CP.
+
+### I32 -- Hourglass: "Portal to Orgrimmar" / "Fel Ashenvale" shown to every faction
+- The techs appear in other factions' Hourglass although only the orcs can use them. [ai] orc only (the Hourglass
+  data per faction, `Timelines/Core/HourglassData.g.cs` and its generator).
+
+### I33 -- Sunfury (and other bots) sit on their gold
+- 0.83.1 game, 70 min: the Sunfury had 13,520 gold, army 1, food 2 / 113; they never trained a unit of the Training
+  Quarter or the Lyceum (Centurion, Bowman, Astromancer ...), only Scorpions and Ancients from the Ancient Pool; the
+  builder said "production satisfied". The Mastermind was ordered at the Altar of Blood 10 times and started once.
+  Others with big banks and small armies: Forsaken 8,300 / 2, Centaur 12,000 / 25, Furbolgs 12,400 / 3, Ashtongue
+  16,100 / 22, Nazjatar 11,700 / 5 (the Defias 54,600 at food 60 / 12: N45).
+- Suspect: the builder counts a producer by WC3's dependency equivalents (`FamilyCount`, "loose" count), so a
+  building of another faction can stand in for the Training Quarter while it trains nothing for them.
+- 0.83.3 dumps `prod=<trainers>/<queued>(why)` on the BOTS line. [you] one more game with `-autodump`.
+
+### N49 -- Autopilot modes
+- `-autopilot -noheroes` (the bot plays the army, the human his heroes) and `-autopilot full` (everything, as now).
+
+### N50 -- Difficulty: Easy = half the bot income
+- Easy: bots get 50 % income, the rest unchanged. The hardest level stays as it is; the levels between are spaced
+  evenly between the two (`AiDifficulty`).
+
+### N51 -- Text structure: no semicolons
+- Tooltips, buttons, quest lore and objectives use short sentences and line breaks instead of semicolons. [ai] a
+  check over the map data and the quest strings, then rewrite (both languages).
+
+### N52 -- Legion Stronghold CP
+- Worth 20 gold. Given early, as the reward of a quest: beat the creeps next to it (make them stronger). The tech and
+  Archimonde stay the reward of the summoning.
+
+### N53 -- Temptation (soft control; very vague)
+- The Legion holds Kil'jaeden from the start as an immovable, indestructible object with corruption spells; it can
+  tempt enemy heroes and factions. "Soft": Kil'jaeden himself is the Sunstriders' reward. Pitches: see the 0.83.3
+  answer (to be written into `docs/DESIGN.md` once chosen).
+
+### N54 -- Forsaken: liberation from the Scourge
+- While not free, the Forsaken stay with the Scourge. Two ways out: (1) someone conquers Howling Fjord -> the
+  Forsaken are liberated, with a lore announcement; (2) they free themselves when the Scourge is weak (too few CPs).
+  [ai] the announcement text for (1); (2) exists, check it is only used for the weak-Scourge case.
+
+### N55 -- An alliance of desperation
+- North Alliance and South Alliance: when the two teams together miss two factions, they merge like the Great
+  Alliance, but out of desperation, putting their differences aside. Not called "Great Alliance" -- [you] a name
+  (proposals: "The Last Bastion", "The Desperate Alliance", "The Remnant Alliance").
+
+### N56 -- Crown of the Triumvirate: a hunt quest
+- Replaces the current quest (no "Velen alive" condition). Three parts, one combined artifact: Kil'jaeden's Crest of
+  Knowledge (fuchsia), Archimonde's Sigil of Awakening (purple), Velen's Eye of Prophecy (light pink). Velen starts
+  with the Eye, Archimonde with the Sigil; the Crest is held by a boss: a tinted naaru / L'ura hero. The combined
+  item gives "Light's Judgment" (beams of light falling like Starfall).
 
 ## Bugs, to investigate
 

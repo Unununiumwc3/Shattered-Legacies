@@ -6,17 +6,17 @@ bridges, shores) while combat stays as it is (they are still air units: ground m
 Ensnare / Web pull them down). Forests stay open to flyers: trees are destructables, not pathing-map cells. Bridges
 stay open: the map bakes them walkable.
 
-The cells this tool marks carry the otherwise unused bit 0x10 as well, so they stay apart from the void (0xce = 206,
-unwalkable + unflyable + unbuildable + 0x80) -- a cliff cell 0xca would otherwise become 0xce, the void's value.
-  void           0xce (206)      cliff / hill 0xca -> 0xde (222)    baked doodad 0x4a (74) -> 0x5e (94)
-  deep water     0x0a -> 0x1e    blighted cliff 0xea -> 0xfe
-Tools that look for the void test `v & 0x16 == 0x06` (unwalkable + unflyable, no marker); `base(v)` gives a cell's
-value without this tool's bits. terrain_081.save() applies the rule to every PathingMap.json a terrain tool writes.
+0.83.3: only the unflyable bit 0x04 is set. 0.83.2 also set the unused bit 0x10 as a marker, and War3Net's
+json-to-w3x refused the map ("Value '0b01011110' is not defined for enum of type PathingType") -- the pathing map
+takes ONLY the bits WC3 knows (0x02 walk, 0x04 fly, 0x08 build, 0x20 blight, 0x40 water, 0x80). So a cliff cell 0xca
+becomes 0xce, the void's value: offline tools tell the void apart by the terrain (`is_void`: 0xce / 0xee on a tile
+with a boundary corner). terrain_081.save() applies the rule to every PathingMap.json a terrain tool writes.
+  cliff / hill 0xca -> 0xce    baked doodad 0x4a (74) -> 0x4e (78)    deep water 0x0a -> 0x0e    blight 0xea -> 0xee
 
 Usage (repo root):
   python3 tools/shattered-legacies/terrain/unflyable.py           # apply (idempotent)
-  python3 tools/shattered-legacies/terrain/unflyable.py --check   # every unwalkable cell is unflyable (exit 1 if not)
-  python3 tools/shattered-legacies/terrain/unflyable.py --revert  # flyers fly everywhere again (removes the marks)
+  python3 tools/shattered-legacies/terrain/unflyable.py --check   # every unwalkable cell is unflyable, no unknown bits
+  (to undo it, restore PathingMap.json from git: the original 0x04 cells cannot be told apart afterwards)
 
 EXCEPTIONS: rectangles (x0, y0, x1, y1) where unwalkable cells stay flyable -- none yet. Add one only where flyers must
 cross something ground units cannot (a scripted flight path, a flyer-only landing).
@@ -28,21 +28,18 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 PATH = os.path.join(ROOT, "mapdata", "WarcraftLegacies", "PathingMap.json")
 MINX, MINY, CELL = -28672, -32256, 32
-MARK = 0x14            # unflyable (0x04) + this tool's marker (0x10)
+MARK = 0x04            # unflyable
+KNOWN = 0x02 | 0x04 | 0x08 | 0x20 | 0x40 | 0x80  # the bits War3Net's PathingType accepts
 EXCEPTIONS = []        # (x0, y0, x1, y1) in map coordinates
 
 
-def base(v):
-    """the cell's value without this tool's bits"""
-    return v & ~MARK if v & 0x10 else v
-
-
-def is_void(v):
-    return v & 0x16 == 0x06
+def is_void(v, boundary=True):
+    """the void: 0xce / 0xee on a tile with a boundary corner (a cliff cell 0xca is 0xce too since 0.83.2)"""
+    return v in (0xce, 0xee) and boundary
 
 
 def wants(v):
-    """an unwalkable cell that is still flyable (and not the void)"""
+    """an unwalkable cell that is still flyable"""
     return bool(v & 0x02) and not v & 0x04
 
 
@@ -56,20 +53,15 @@ def excepted(w):
 
 
 def apply_cells(cells, width):
-    """mark every unwalkable, flyable cell (outside the exceptions); returns how many changed"""
+    """mark every unwalkable, flyable cell (outside the exceptions); drop unknown bits; returns how many changed"""
     skip = excepted(width)
     n = 0
     for i, v in enumerate(cells):
-        if i in skip:
-            if v & 0x10:
-                cells[i] = base(v)
-                n += 1
-            continue
-        if wants(v):
-            cells[i] = v | MARK
-            n += 1
-        elif v & 0x10 and not v & 0x02:
-            cells[i] = base(v)  # walkable again (a tool reset the cell): flyable again
+        nv = v & KNOWN  # 0.83.2's marker 0x10 (and any other unknown bit) goes
+        if i not in skip and wants(nv):
+            nv |= MARK
+        if nv != v:
+            cells[i] = nv
             n += 1
     return n
 
@@ -86,11 +78,11 @@ def save(d):
 
 
 def stats(cells):
-    marked = sum(1 for v in cells if v & 0x10)
+    marked = sum(1 for v in cells if v & 0x02 and v & 0x04)
     left = sum(1 for v in cells if wants(v))
-    void = sum(1 for v in cells if is_void(v))
-    deep = sum(1 for v in cells if v & 0x10 and not base(v) & 0x40)
-    return marked, left, void, deep
+    unknown = sum(1 for v in cells if v & ~KNOWN & 0xff)
+    deep = sum(1 for v in cells if v & 0x02 and v & 0x04 and not v & 0x40)
+    return marked, left, unknown, deep
 
 
 def main(argv):
@@ -99,30 +91,22 @@ def main(argv):
     if "--check" in argv:
         skip = excepted(d["Width"])
         bad = [i for i, v in enumerate(cells) if wants(v) and i not in skip]
-        marked, _, void, deep = stats(cells)
-        print("unflyable: %d cells marked (%d deep water), %d void, %d unwalkable cells still flyable"
-              % (marked, deep, void, len(bad)))
-        if bad:
+        marked, _, unknown, deep = stats(cells)
+        print("unflyable: %d unwalkable cells unflyable (%d deep water), %d still flyable, %d with unknown bits"
+              % (marked, deep, len(bad), unknown))
+        if bad or unknown:
             w = d["Width"]
             for i in bad[:10]:
                 print("  flyable unwalkable cell at %d, %d (value %d)"
                       % (MINX + (i % w) * CELL + 16, MINY + (i // w) * CELL + 16, cells[i]))
             return 1
         return 0
-    if "--revert" in argv:
-        n = 0
-        for i, v in enumerate(cells):
-            if v & 0x10:
-                cells[i] = base(v)
-                n += 1
-        save(d)
-        print("unflyable: reverted %d cells" % n)
-        return 0
     n = apply_cells(cells, d["Width"])
     if n:
         save(d)
-    marked, left, void, deep = stats(cells)
-    print("unflyable: %d cells changed; %d marked (%d deep water), %d void, %d left" % (n, marked, deep, void, left))
+    marked, left, unknown, deep = stats(cells)
+    print("unflyable: %d cells changed; %d unwalkable cells unflyable (%d deep water), %d left, %d unknown bits"
+          % (n, marked, deep, left, unknown))
     return 0
 
 

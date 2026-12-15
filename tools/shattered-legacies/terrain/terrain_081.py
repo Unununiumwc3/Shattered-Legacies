@@ -60,7 +60,7 @@ def save(path, data):
     # the exact layout of the map-data files (round trip checked, no trailing newline): indent 2 -- except the files
     # that are kept on one line (Environment.json, PathingMap.json: 0.81.0, keep the layout a file already has)
     if os.path.basename(path) == "PathingMap.json" and isinstance(data, dict) and "Cells" in data:
-        # 0.83.2: flyers follow the ground -- every unwalkable cell is unflyable (unflyable.py; the void stays 206)
+        # 0.83.2: flyers follow the ground -- every unwalkable cell is unflyable (unflyable.py)
         here = os.path.dirname(os.path.abspath(__file__))
         if here not in sys.path:
             sys.path.insert(0, here)

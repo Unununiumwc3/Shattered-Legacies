@@ -20,6 +20,9 @@ needs a row; unlisted ones are never cast).
   python3 tools/shattered-legacies/ai/gen_spells.py --check   only report, write nothing (exit 1 on a problem)"""
 import glob, json, os, re, struct, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import unit_scan  # noqa: E402 (is_hero)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(ROOT, "src")
@@ -62,6 +65,17 @@ AUTOCAST = {
     "Ablo": "bloodluston", "ACbl": "bloodluston", "ACbb": "bloodluston",
     "Afae": "faeriefireon", "Afa2": "faeriefireon", "ACff": "faeriefireon",
 }
+
+# 0.83.3: summon spells of army units (not heroes) built on stock summons -- "Summon Minion" of the Eredar Summoner
+# (YBMM, Feral Spirit) was never cast in the 0.83.1 game: the engine's unit AI casts these for bot HEROES (Jaina's
+# Summon Water Elemental 24 casts) but not for ordinary units. Rows are made without a spell_rules.txt entry for
+# every carried ability with one of these bases whose name starts with Summon / Call or names a companion; cast with
+# the stock order once 2+ enemy worth is within SUMMON_RADIUS of the caster. A "skip" row in spell_rules.txt
+# leaves one out.
+SUMMON_BASES = {"AOsf", "ACsf", "Arsg", "AHwe", "ACwe", "ANsg"}
+SUMMON_WORDS = ("summon", "call ")
+SUMMON_RADIUS = 900
+SUMMON_MIN = 2
 
 KINDS = {"unit": 1, "point": 2, "instant": 3}
 WHO = {"enemy": 1, "ally": 2, "self": 3}
@@ -298,6 +312,8 @@ def main():
     # no-target ones only (Storming Brew, Emergency Repairs, ...)
     items = sorted(a for a in rules if a in ab and ab[a].get("OldId", "").startswith("AI") and a in carry)
     for a in sorted(rules):
+        if a in ab and ab[a].get("OldId") in SUMMON_BASES and rules[a]["kind"] == "skip":
+            continue  # 0.83.3: a summon spell left out on purpose
         if a not in ab or (ab[a].get("OldId") != "ANcl" and not ab[a].get("OldId", "").startswith("AI")):
             problems.append(f"spell_rules.txt lists {a}, which is not a Channel or item-based ability of the map")
         elif a not in carry:
@@ -365,12 +381,40 @@ def main():
                units)
         (sl if fork_only else wl).append(row)
 
+    # 0.83.3: summon spells of army units (see SUMMON_BASES)
+    summons = 0
+    for a in sorted(ab):
+        d = ab[a]
+        base = d.get("OldId", a)
+        if base not in SUMMON_BASES or a not in carry or rules.get(a, {}).get("kind") == "skip":
+            continue
+        name = str(field(d, "anam") or "")
+        low = name.lower()
+        if not (low.startswith(SUMMON_WORDS) or "companion" in low or "minion" in low):
+            continue
+        units = [u for u, _ in carry[a] if not unit_scan.is_hero(u)]
+        if not units:
+            continue
+        order = stock.get(base, "")
+        if not order:
+            problems.append(f"{a} {name}: no stock order for its base {base} -- not cast")
+            continue
+        clash = [f"{uid}:{other}" for uid in units for other in per_unit.get(uid, []) if other != a and order_of(other) == order]
+        if clash:
+            notes.append(f"{a} {name}: order \"{order}\" also used by {', '.join(clash)} -- not cast")
+            continue
+        fork_only = all(u in sl_units and u not in wl_units for u in units)
+        row = (a, KINDS["instant"], WHO["self"], SUMMON_MIN, SUMMON_RADIUS, 0, order,
+               f"{name} -- summon ({base}); on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}", units)
+        (sl if fork_only else wl).append(row)
+        summons += 1
+
     for n in notes:
         print("note:", n)
     for p in problems:
         print("PROBLEM:", p)
     print(f"{len(channel)} carried Channel abilities + {len(items)} item-based: {len(wl)} cast by the bot (WL), {len(sl)} (fork), "
-          f"{sum(1 for a in channel if rules.get(a, {}).get('kind') == 'skip')} skipped by rule")
+          f"{sum(1 for a in channel if rules.get(a, {}).get('kind') == 'skip')} skipped by rule; {summons} summon spells of units")
     if check_only:
         sys.exit(1 if problems else 0)
 

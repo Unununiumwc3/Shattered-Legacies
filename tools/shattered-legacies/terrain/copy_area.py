@@ -250,8 +250,9 @@ def main(argv):
     ocx, ocy = dx // CELL, dy // CELL
     cells = [(cy * pw + cx, (cy + ocy) * pw + cx + ocx) for cy in range(cy0, cy1) for cx in range(cx0, cx1)]
     already = all(dp["Cells"][d] == sp["Cells"][s] for s, d in cells)
-    # 0.83: the void is UNFLYABLE (deep sea is not void); 0.83.2: unflyable.py marks its unflyable cells with 0x10
-    void = all(dp["Cells"][d] & 0x16 == 0x06 for _, d in cells)
+    # 0.83: the void is UNFLYABLE (deep sea is not void); 0.83.2: so is every cliff (0xca -> 0xce) -- the target is
+    # void when all its cells are 0xce / 0xee (a target that is only cliff would pass too: none is)
+    void = all(dp["Cells"][d] in (0xce, 0xee) for _, d in cells)
 
     # --- doodads
     known, theirs = custom_types(DST), custom_types(src)

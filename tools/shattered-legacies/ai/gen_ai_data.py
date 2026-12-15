@@ -3,7 +3,7 @@
   AltarHeroes  altar type    -> the hero types it trains
   Requires     unit/hero type -> its requirements ("ureq": researches like "Quest completed: X" or building types)
   HeroSkills   hero type     -> its skills in learning order: auras/passives first, then the rest in map order,
-                                the attribute bonus (Aamk) last
+                                the attribute bonus (Aamk) last. 0.83.3: every hero of the map with skills (SL part)
 Sources: WL's FactionObjectLimits/*ObjectInfo.cs (who owns what, categories) and mapdata UnitData/AbilityData.
 At runtime the AI only checks what is possible NOW (requirements met via GetPlayerTechCount, gold).
 0.39.10: the bot's file holds WL's factions only. Buildings of Shattered Legacies factions (SL_BUILDINGS, the Kezan
@@ -125,13 +125,28 @@ def build(infos, extra_buildings):
         if us.is_hero(c):
             h = us.udata(c).get("uhab")
             if isinstance(h, str) and h.strip():
-                abil = [a.strip() for a in h.split(",") if len(a.strip()) == 4]
-                first = [a for a in abil if base_of(a) in FIRST]
-                last = [a for a in abil if base_of(a) in LAST]
-                mid = [a for a in abil if a not in first and a not in last]
-                skills[c] = first + mid + last
+                skills[c] = order_skills(h)
+
+    # 0.83.3: every other hero of the map with skills (fallback and quest heroes nobody trains at an altar: the
+    # Defias, Centaur, Ethereals, Aldor and Old God heroes kept all their skill points in the 0.83.1 game and never cast)
+    if extra_buildings:
+        for f in sorted(os.listdir(us.MAP)):
+            c = f[:-5]
+            if not f.endswith(".json") or c in skills or not us.is_hero(c):
+                continue
+            h = us.udata(c).get("uhab")
+            if isinstance(h, str) and h.strip():
+                skills[c] = order_skills(h)
 
     return trains, altars, requires, skills
+
+
+def order_skills(h):
+    abil = [a.strip() for a in h.split(",") if len(a.strip()) == 4]
+    first = [a for a in abil if base_of(a) in FIRST]
+    last = [a for a in abil if base_of(a) in LAST]
+    mid = [a for a in abil if a not in first and a not in last]
+    return first + mid + last
 
 
 def block(name, comment, d):

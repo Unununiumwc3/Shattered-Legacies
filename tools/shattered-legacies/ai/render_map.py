@@ -53,6 +53,14 @@ def font(size, bold=False):
 def terrain():
     d = g.load(os.path.join(g.MAP, "PathingMap.json"))
     w, h, cells = d["Width"], d["Height"], d["Cells"]
+    # 0.83.2: cliffs are unflyable too (0xca -> 0xce, the void's value) -- the void is where the terrain is boundary
+    env = g.load(os.path.join(g.MAP, "Environment.json"))
+    ew, tiles = env["Width"], env["TerrainTiles"]
+    edge = bytearray(1 if t["IsBoundary"] else 0 for t in tiles)
+
+    def boundary(cx, cy):
+        i, j = cx // 4, cy // 4
+        return edge[j * ew + i] or edge[j * ew + i + 1] or edge[(j + 1) * ew + i] or edge[(j + 1) * ew + i + 1]
     img = Image.new("RGB", (w, h))
     px = img.load()
     for r in range(h):
@@ -60,7 +68,7 @@ def terrain():
         y = h - 1 - r  # map y grows upwards, image y downwards
         for c in range(w):
             f = cells[row + c]
-            if f & 0x16 == 0x06:  # 0.83.2: the void (unflyable.py marks the other unflyable cells with 0x10)
+            if f in (0xce, 0xee) and boundary(c, r):  # the void (0.83.2: a cliff is 0xce too)
                 col = EDGE_OF_MAP
             elif not f & 0x40:  # water
                 col = DEEP if f & 0x02 else SHALLOW
