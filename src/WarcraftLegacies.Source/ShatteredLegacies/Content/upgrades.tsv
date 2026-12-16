@@ -554,9 +554,9 @@ RZy4	main	used	Spiritual Infusion	(Warsong-Frostwolf-Fel Horde)	Rhan	orc	Replace
 RZy5	main	used	Needs to be Made	-	Rnsb	naga	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 RZy6	main	used	Portal to Orgrimmar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNPortal.blp	nZh0
 RZy7	main	used	Dragonmaw Port held	(condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZy8	main	used	Thick Hide	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThickFur.blp	-
-RZy9	main	used	Ursine Fury	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBerserkForTrolls.blp	-
-RZya	main	used	Ancestral Vigor	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	-
+RZy8	main	used	Thick Hide	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThickFur.blp	oZu1
+RZy9	main	used	Ursine Fury	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNBerserkForTrolls.blp	oZu1
+RZya	main	used	Ancestral Vigor	(Totem Lodge of Ursoc)	Roch	demon	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	oZu1
 Redc	main	used	Druid of the Claw Adept Training	(Druids)	Redc	nightelf	ReplaceableTextures\CommandButtons\BTNDOCAdeptTraining.blp	eaoe
 Redt	main	used	Druid of the Talon Advanced Training	(Druids)	Redt	nightelf	ReplaceableTextures\CommandButtons\BTNDOTAdeptTraining.blp	eaow
 Reib	main	used	Improved Bows	(Light Blue Research)	Reib	nightelf	ReplaceableTextures\CommandButtons\BTNImprovedBows.blp	e00L

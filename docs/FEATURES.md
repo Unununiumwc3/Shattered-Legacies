@@ -44,6 +44,9 @@ ShatteredLegacies/
   Terrain/
     ForestLine.cs, Seals.cs     invulnerable Ashenvale forest line; Deepholm <-> Ny'alotha & AQ <-> Nerubian Tunnels seals
     SkyLanes.cs, AirTransport.cs  airship straight-flight sky lanes; human naval transport fallback for flyers, Deathwing & Kalecgos (`AZa4`)
+    AqirTunnel.cs               0.85.1: the aqir tunnel -- a portal pair through the hill Ahn'Qiraj <-> Uldum (`nZvu`)
+    UngoroCrater.cs             0.85.1: Un'Goro's three sealed passes, the volcano's eruption, turn 12 opening + hazard
+    UldumVeil.cs                0.85.1: the Veil of Uldum (`BZv0` blockers Un'Goro -> sea), fails at turn 18
   Events/                       Theramore / Jaina, Kalecgos (The Nexus), creep bosses, elite choices, Kalimdor <->
                                 Northrend crossing, quilboar plague, Garithos campaign, Portal to Orgrimmar,
                                 TeamVictory (11 members), Satyrnaar (Legion / Black Empire), RecallCapitals (Zuldazar /
@@ -55,6 +58,9 @@ ShatteredLegacies/
   Testing/
     TestKit.cs                  "-testkit": spawns a port bundle's heroes / artifacts for a short check (debug only, 0.72.0;
                                 "council": Wise Council heroes, 0.80.0)
+    TemptationTest.cs           "-testtempt": forces the Legion's temptation offers, the Horde chain, Hakkar and
+                                Kil'jaeden's departure through the real Open / Resolve code (debug only, 0.85.0)
+    LayoutTest.cs               "-testlayout": opens Un'Goro / fails the Veil of Uldum at once (debug only, 0.85.1)
   Rules/
     ScoreboardLines.cs          the fork's lines on WL's scoreboard (end goals, 0.59; [SL] FactionMultiboard.ExtraLines)
     FoodCap.cs                  0.80.5: the food cap from control points, for everyone (50 + 5 per CP, at most the
@@ -192,10 +198,11 @@ awarded by the neutral Stonetalon quest `Events/BroodmotherQuest.cs`.
   free Forsaken D21, or free Scarlet Crusade D22; 90s Accept/Refuse timer; closes permanently if Sunfury summons
   Kil'jaeden). D18 Orcs accepting permanently replaces Thrall with **Neeru Fireblade (`OZa3`)** (fails `"The World-Shaman"`)
   and triggers D19 Tauren (Cenarius' Call -> Night Elves) and D20 Trolls (Vol'jin Warchief vs N'Zoth's Call -> Old Gods
-  + Zul'Gurub Hakkar summoning ritual).
+  + Zul'Gurub Hakkar summoning ritual). 0.85.0: the Scarlet offer (D22) matched the faction name "Scarlet" (the faction is
+  "Scarlet Crusade") and never opened -- fixed; `-testtempt` tests the whole slot (`docs/TESTING.md`).
 - **Fireland Invasion (`Events/FirelandInvasionEvent.cs`)**: Old Gods (Ahn'Qiraj) quest (Turn 8 research `RZa6` on
   `n05A`, or Turn 15 guaranteed even if C'Thun fell early) unleashes Sulfuron Spire (`swSS`), Hyjal fire waves, and an
-  uncontrollable marching Ragnaros (`N00D` carrying Sulfuras). Dark Iron slaying Ragnaros unlocks Core Hounds & Fire
+  uncontrollable marching Ragnaros (`N00D` carrying Sulfuras); with Ahn'qiraj defeated it comes for Neutral Aggressive. Dark Iron slaying Ragnaros unlocks Core Hounds & Fire
   Wyrms (`hZi9`). WL's Blackrock pedestal `QuestRagnaros` is removed (bot skips cleanly when pedestal is absent).
 - **Chained Magtheridon (`Events/ChainedMagtheridonEvent.cs`)**: Magtheridon (`nZa5`) starts chained at the Black
   Citadel (`n055`); Fel Horde gets Warbringer O'mrogg (`OZa2`) from `QuestHellfireCitadel`, while Legion channels 60s
@@ -483,6 +490,35 @@ After the 0.81.1-0.83.0 layouts (including Azjol-Nerub's expanded gate hall to `
 is along the southern edge between the Undercity (`x = -10624`) and Nazjatar (`x = 9472`), plus smaller pockets along
 the north-east void edge east of Shadowforge.
 
+## The new layout (0.85.1, `terrain/layout_0851.py`)
+
+The maintainer's direction of 2026-12-16 (`docs/DESIGN.md`, "Map layout 0.85.1"): first a complete new layout, then
+the gameplay layer on top. Round 2 (same day) added the south's seals -- Un'Goro's rim and rocks, the Veil of Uldum;
+the Scarab Wall, labels and dungeons are still to come (`docs/TODO.md` N77 - N83). The north and the middle of Kalimdor
+are unchanged. One-shot script (refuses a second run: `Doodads/Terrain_Layout_0851.json` marks it done); it ends with
+walk checks (who reaches whom, with the seals standing and gone); render before / after with `ai/render_map.py`.
+
+| Part | What | Where |
+|---|---|---|
+| Zin-Azshari | WL's Nazjatar (the naga ruins east of Durotar) moved 6016 north onto WL's The Abyss: a 28 x 28 tile block (terrain, pathing, shadows, doodads, units, regions). Its CP `n04Y` is **Zin-Azshari** (`UNIT_N04Y_ZIN_AZSHARI`), the dungeon entrance stands there (`VoidDungeons.cs`); WL's `Regions.Nazjatar` (Quel'thalas' channel) sits on it. A shallow channel joins it to the Maelstrom's ring; deep water keeps it off the Azshara coast -- ships and flyers only | -5632,128 .. -2048,3712 |
+| The Abyss | no area any more: its CP `n00P` (the Black Empire's and Skywall's quests), its hydras, smog, `Regions.TheAbyss` and Xal'atath's spot moved (+1792, -4288) into the Maelstrom's shallow ring, south-west of the Maelstrom; the Echo Isles ferry docks there | CP -2112, -2368 |
+| Zandalar | moved 2048 east, 512 south with the sea around it; the void it moved into is sea now, a void rim stays round Outland (no ships into Outland) | block -6016,-17792 .. -640,-11264 -> +2048, -512 |
+| Tel'Abim | a jungle island, the hub of the strait (CP `nZvy`, 10 gold): shallow fords to Alcaz Isle, Kezan and Zandalar; none to Tanaris. Zandalar and Kezan are part of Kalimdor's landmass now (`AiGeography`) | -4288, -10304 |
+| Echo Isles cluster | spread over the old Nazjatar sea (deep now): Darkspear Isle (the Echo Isles grown east), Bloodtalon Shore (east, no CP), Spitescale Cove (north-east, CP `nZvx`, 10 gold); fords Echo -> Bloodtalon -> Spitescale; Zalazane's Fall = the land south of the Echo Isles | -7424,-5376 / -5000,-5250 / -5496,-3288 |
+| Ahn'Qiraj | new land south of the Tunnels of Ahn'Qiraj (two ways down from the terrace): Hive'Regal (`nZvv`, 15) and Hive'Zora (`nZvw`, 15). NOT joined to the Throne of the Four Winds or the Vortex Pinnacle | -24192,-24192 .. -18944,-19712 |
+| Black Empire | its land grows south until it meets the Nerubian Tunnels' north end (one way in, open terrain -- the tunnels' seals are unchanged); CP Vault of Y'Shaarj (`nZvz`, 10). South of Twilight Landing: Twilight Base Camp (`nZh9`, 10) | -28416,-14336 .. -24576,-9600; CPs -25600,-11550 / -22416,-13712 |
+| Un'Goro Crater | a rock rim (cliff level 3, 330 wide, inward from an ellipse round the crater; it passes inside Ahn'Qiraj's preplaced C'Thun buildings) -- the floor is unchanged, creeps on the rim stepped onto it. Three passes (north to Spinebark Grove, south-east to Tanaris, south to Uldum; the south pass cut through the tree wall), five invulnerable `LTrc` each. `Terrain/UngoroCrater.cs`: the volcano doodad (`D05Q`, -13691,-13710) erupts while closed (boulders, spread growing to the floor); turn 12 the rocks die, a boulder every 4 s hurts everyone there (120) | ellipse -13760,-13580, radii 1300 x 1700 |
+| Veil of Uldum | 26 blockers `BZv0` ("Veil of Uldum", based on `LTrc`, the Divine Shield model; the script writes the type) from Un'Goro's rim to the sea between Uldum and Tanaris. Uldum and the Lost City are closed: in through the veil when it fails (turn 18, `Terrain/UldumVeil.cs`), Un'Goro's south pass (turn 12), the aqir tunnel (always). Flyers pass | -13095,-15156 -> -11464,-17787 |
+| Aqir tunnel | a portal pair (`nZvu`, cave model, like WL's Grim Batol Tunnels) through the hill between Ahn'Qiraj's outer terrace and Uldum; the hill is unchanged. Open, invulnerable; the bots use it (every active waygate is a portal edge) | -17408,-17536 <-> -14720,-17408 (`Terrain/AqirTunnel.cs`) |
+
+Moved with it in code: the Eldarath / Echo Isles / Nazmir ferries (`AiConfig.Portals`, lanes regenerated), the
+Zandalari fallback's seat (`ZandalariFallback`), the Atal'Dazar recall point (`RecallCapitalsEvent`), WL's Zuldazar /
+Vol'dun shores (`ShoreSetup`, `[SL]`) and Xal'atath's spot at The Abyss (`QuestBladeoftheBlackEmpire`, `[SL]`).
+Regenerated: `AiRoutes.g.cs` / `ROUTES.md` (198 CPs; Un'Goro's passes and the veil are rock groups -- `gen_routes.py`
+counts `BZv0` as removable), `AiLanes.g.cs`, the content index, the satyrs' tree list. Test command: `-testlayout`
+(`Testing/LayoutTest.cs`). NOT regenerated: the minimap (`war3mapMap.blp`, a format the tools cannot write -- open and
+save the map in the World Editor once, TODO N83).
+
 ## The Great Alliance (0.80.4 - 0.82.0)
 
 The concept is TODO C1 / C12. Code in `Events/`:
@@ -505,7 +541,7 @@ The bot needs nothing of its own: allied players are not attacked, its route gra
 | `ai/` | bot checks, generators & measurements: `check_refs.py`, `using_check.py`, `scope_check.py`, `lua_check.py`, `delegate_check.py`, `gen_ai_data.py`, `gen_build_data.py`, `gen_spells.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`, `unit_scan.py`, `map_query.py`, `render_map.py`, `dump_summary.py`, `game_stats.py` + `measurements.csv` (T2), `back_forth.py`, `freeze_stackdump.py` |
 | `timelines/` | `gen_hourglass.py` -- the Hourglass of Fate's map data (turning points, elite choices, Leave Great Alliance, Kaldorei Accord, Form the Horde) + `Timelines/Core/HourglassData.g.cs` |
 | `content/` | `content_index.py`, `import_24p.py`, `forsaken_heroes.py`, `kezan_objects.py`, `ethereals_objects.py`, `dark_iron.py`, `minor_factions.py`, `content_088.py`, `content_0812.py`, `content_0813.py`, `content_0830.py`, `content_0840.py`, `void_dungeons.py`, `dungeon_content.py`, `food_rules.py`, `walking_flyers.py`, `check_json.py`, `check_hero_buttons.py` (T1) |
-| `terrain/` | `copy_area.py`, `terrain_081.py`, `void_layout_0811..0814.py`, `void_layout_0822.py`, `audit_dungeon_pathing.py` (I27) |
+| `terrain/` | `copy_area.py`, `terrain_081.py`, `void_layout_0811..0814.py`, `void_layout_0822.py`, `layout_0851.py`, `audit_dungeon_pathing.py` (I27) |
 | `localization/` | `publish.py`, `build_overlays.py` -- `docs/LOCALIZATION.md` |
 | `upstream/` | `audit.py` -- three-way audit against WL 4.8.2 and 5.0.4, `docs/WARCRAFT_LEGACIES_UPSTREAM.md` |
 

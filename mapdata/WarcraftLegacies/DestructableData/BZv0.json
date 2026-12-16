@@ -1,0 +1,43 @@
+{
+  "OldId": "LTrc",
+  "NewId": "BZv0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "bnam",
+      "Type": 3,
+      "Value": "Veil of Uldum"
+    },
+    {
+      "Id": "bsuf",
+      "Type": 3,
+      "Value": "(the titans' cloak)"
+    },
+    {
+      "Id": "bfil",
+      "Type": 3,
+      "Value": "Abilities\\Spells\\Human\\DivineShield\\DivineShieldTarget.mdl"
+    },
+    {
+      "Id": "bvar",
+      "Value": 1
+    },
+    {
+      "Id": "bshd",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "bmis",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "bmas",
+      "Type": 2,
+      "Value": 1.5
+    }
+  ]
+}

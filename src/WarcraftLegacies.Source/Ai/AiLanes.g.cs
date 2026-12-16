@@ -3,32 +3,30 @@ namespace WarcraftLegacies.Source.Ai
 {
   // One lane per ship link (AiConfig: PortalLink entries with phase "ship", in their order): points
   // LaneStart[k] .. LaneStart[k] + LaneCount[k] - 1 of LaneX / LaneY, from pier A's water to pier B's water.
-  //   0: Ship to Azshara Coast <-> Ship to Azsuna: 3 points, 2542 long, from -2368,3648 to -4416,4928
-  //   1: Ship to The Abyss <-> Ship to Eldarath: 4 points, 1885 long, from -6080,2496 to -4288,2112
-  //   2: Ship to Nazjatar <-> Ship to Echo Isles: 3 points, 2572 long, from -7616,-4544 to -5056,-4416
-  //   3: Ship to Gadgetzan <-> Ship to Nazmir: 3 points, 3385 long, from -5184,-11712 to -7488,-14144
+  //   0: Ship to Azshara Coast <-> Ship to Azsuna: 3 points, 2511 long, from -2368,3648 to -4416,4928
+  //   1: Ship to Zin-Azshari <-> Ship to Eldarath: 3 points, 1404 long, from -6080,2496 to -5056,1600
+  //   2: Ship to The Abyss <-> Ship to Echo Isles: 3 points, 5681 long, from -7616,-4544 to -2240,-2752
+  //   3: Ship to Gadgetzan <-> Ship to Nazmir: 2 points, 4756 long, from -3136,-12224 to -7488,-14144
   //   4: Ship to Stormwind <-> Ship to Kul Tiras: 3 points, 3203 long, from 6592,-12352 to 7616,-10048
   //   5: Ship to Stranglethorn <-> Ship to Balor: 4 points, 5705 long, from 4800,-14528 to 8256,-18880
-  //   6: Ship to Kezan <-> Ship to Nazmir: 2 points, 2083 long, from -1600,-11968 to -1216,-9920
+  //   6: Ship to Kezan <-> Ship to Nazmir: 3 points, 3068 long, from 448,-12480 to -1216,-9920
   //   7: Ship to Menethil <-> Ship to Tol Barad: 4 points, 1717 long, from 11328,-2112 to 12992,-2240
   //   8: Ship to Kezan <-> Ship to Kul Tiras: 2 points, 778 long, from 1088,-6080 to 320,-6208
   //   9: Ship to Northrend <-> Ship to Azshara Coast: 5 points, 11476 long, from -4416,4928 to -8768,15424
   internal static class AiLaneData
   {
     internal static int Lanes = 10;
-    internal static int[] LaneStart = { 0, 3, 7, 10, 13, 16, 20, 22, 26, 28 };
-    internal static int[] LaneCount = { 3, 4, 3, 3, 3, 4, 2, 4, 2, 5 };
+    internal static int[] LaneStart = { 0, 3, 6, 9, 11, 14, 18, 21, 25, 27 };
+    internal static int[] LaneCount = { 3, 3, 3, 2, 3, 4, 3, 4, 2, 5 };
     internal static float[] LaneX =
     {
-      -2368f, -3008f, -4416f, -6080f, -5568f, -5184f, -4288f, -7616f, -6976f, -5056f, -5184f, -5824f, -7488f, 6592f, 6720f, 7616f,
-      4800f, 5824f, 7872f, 8256f, -1600f, -1216f, 11328f, 12736f, 12864f, 12992f, 1088f, 320f, -4416f, -6848f, -8256f, -8768f,
-      -8768f
+      -2368f, -2880f, -4416f, -6080f, -5696f, -5056f, -7616f, -3264f, -2240f, -3136f, -7488f, 6592f, 6720f, 7616f, 4800f, 5824f,
+      7872f, 8256f, 448f, 320f, -1216f, 11328f, 12736f, 12864f, 12992f, 1088f, 320f, -4416f, -6848f, -8256f, -8768f, -8768f
     };
     internal static float[] LaneY =
     {
-      3648f, 3648f, 4928f, 2496f, 2368f, 2112f, 2112f, -4544f, -4416f, -4416f, -11712f, -12096f, -14144f, -12352f, -10048f, -10048f,
-      -14528f, -16704f, -18752f, -18880f, -11968f, -9920f, -2112f, -2112f, -2240f, -2240f, -6080f, -6208f, 4928f, 12224f, 14016f, 15296f,
-      15424f
+      3648f, 3648f, 4928f, 2496f, 2368f, 1600f, -4544f, -3264f, -2752f, -12224f, -14144f, -12352f, -10048f, -10048f, -14528f, -16704f,
+      -18752f, -18880f, -12480f, -12096f, -9920f, -2112f, -2112f, -2240f, -2240f, -6080f, -6208f, 4928f, 12224f, 14016f, 15296f, 15424f
     };
   }
 }

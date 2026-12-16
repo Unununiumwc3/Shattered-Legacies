@@ -33,7 +33,8 @@ public sealed class QuestBladeoftheBlackEmpire : QuestData
 
   protected override void OnComplete(Faction whichFaction)
   {
-    var xalatath = new Artifact(item.Create(ITEM_I015_XAL_ATATH_BLADE_OF_THE_BLACK_EMPIRE, -3986, 2100));
+    // [SL] 0.85.1: The Abyss moved into the Maelstrom's shallow ring (terrain/layout_0851.py): WL's spot + (1792, -4288)
+    var xalatath = new Artifact(item.Create(ITEM_I015_XAL_ATATH_BLADE_OF_THE_BLACK_EMPIRE, -2194, -2188));
     ArtifactManager.Register(xalatath);
 
     _anyUnitInRect.CompletingUnit?.AddItemSafe(xalatath.Item);

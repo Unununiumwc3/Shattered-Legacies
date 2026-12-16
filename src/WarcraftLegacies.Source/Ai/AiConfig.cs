@@ -643,14 +643,18 @@ public static class AiGraph
   public static readonly List<PortalLink> Portals = new()
   {
     new PortalLink(-2391f, 3837f, -4476f, 4880f, "hbot", "Ship to Azshara Coast", "Ship to Azsuna", "ship"),
-    new PortalLink(-6362f, 2171f, -4256f, 2144f, "hbot", "Ship to The Abyss", "Ship to Eldarath", "ship"),
-    new PortalLink(-7617f, -4539f, -4998f, -4379f, "hbot", "Ship to Nazjatar", "Ship to Echo Isles", "ship"),
-    new PortalLink(-4931f, -12031f, -7726f, -14142f, "hbot", "Ship to Gadgetzan", "Ship to Nazmir", "ship"),
+    // 0.85.1 (terrain/layout_0851.py): WL's Nazjatar moved 6016 north onto The Abyss's spot (Zin-Azshari) -- the
+    // Eldarath ferry sails to Zin-Azshari (WL's Nazjatar pier, moved); The Abyss (CP, hydras) moved into the
+    // Maelstrom's shallow ring, the Echo Isles ferry docks there (-2250, -2700: map_query area +-64 walkable);
+    // Zandalar moved 2048 east, 512 south (the Nazmir piers with it)
+    new PortalLink(-6362f, 2171f, -4998f, 1637f, "hbot", "Ship to Zin-Azshari", "Ship to Eldarath", "ship"),
+    new PortalLink(-7617f, -4539f, -2250f, -2700f, "hbot", "Ship to The Abyss", "Ship to Echo Isles", "ship"),
+    new PortalLink(-2883f, -12543f, -7726f, -14142f, "hbot", "Ship to Gadgetzan", "Ship to Nazmir", "ship"),
     new PortalLink(6507f, -12298f, 7869f, -10014f, "hbot", "Ship to Stormwind", "Ship to Kul Tiras", "ship"),
     // v34.1: Balor <-> Western Stranglethorn. Given as x-4853 y-14342; that point is open sea near Zandalar,
     // while x+4853 y-14342 is walkable on the Kul Tiras island 2000 from Balor -> sign typo assumed.
     new PortalLink(4853f, -14342f, 8447f, -18608f, "hbot", "Ship to Stranglethorn", "Ship to Balor", "ship"),
-    new PortalLink(-1843f, -11951f, -1201f, -9903f, "hbot", "Ship to Kezan", "Ship to Nazmir", "ship"),
+    new PortalLink(205f, -12463f, -1201f, -9903f, "hbot", "Ship to Kezan", "Ship to Nazmir", "ship"),
     // 0.35.3: Tol Barad <-> Menethil Harbour (both ends checked: island / mainland ground)
     // 0.39.1: mainland end moved to 13007,-2039 (maintainer: the old end was bugged)
     new PortalLink(11356f, -2009f, 13007f, -2039f, "hbot", "Ship to Menethil", "Ship to Tol Barad", "ship"),

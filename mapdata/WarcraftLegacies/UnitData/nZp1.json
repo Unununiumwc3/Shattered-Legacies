@@ -20,6 +20,10 @@
       "Value": 25
     },
     {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
       "Id": "uhpm",
       "Value": 475
     },
@@ -54,11 +58,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "A0P0,Ashm,Asal"
-    },
-    {
-      "Id": "ufoo",
-      "Value": 1
+      "Value": "A0P0,Ashm,AZt1"
     }
   ]
 }

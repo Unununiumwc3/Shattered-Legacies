@@ -123,12 +123,13 @@ From `PlayerSetup.cs` and each faction's `playercolor`. P = WC3 player number (P
 | P5  | Ironforge                            | Yellow     | | P19 | Sentinels                   | Mint     |
 | P6  | Tauren Tribes                        | Orange     | | P23 | Kul Tiras                   | Emerald  |
 | P7  | Fel Horde                            | Green      | | P24 | Burning Legion              | Peanut   |
-| P8  | Dalaran                              | Pink       | | P9  | **Trolls (0.84.0, planned: N59)** | *open* |
+| P8  | Dalaran                              | Pink       | | P9  | **Darkspear Tribe** (trolls, 0.84.0) | Aqua |
 | P10 | Lordaeron (Arthas / Garithos pick: *open*) | Light Blue | | P20 | Twilight's Hammer (0.89) | Red      |
 
 0.87.1: from `Setup/PlayerSetup.cs`. The picks are gone: Sunfury (0.53, Quel'thalas' fallback), Gilneas (0.76, now
 Lordaeron's fallback), the Draenei (0.80, the Legion's fallback); Frostwolf / Warsong and Skywall have no slot of their
-own (Skywall is Ahn'qiraj's fallback since 0.85; P9 has no start faction). A fallback plays in its old faction's slot.
+own (Skywall is Ahn'qiraj's fallback since 0.85). P9 plays the trolls (the Darkspear Tribe) since the 0.84.0 code. A
+fallback plays in its old faction's slot.
 
 New colours: **Forsaken = Lavender** (the P3 human after defecting); the Quel'thalas bot keeps Teal. **Sunfury = Teal**
 (Quel'thalas' fallback, same player; WL's Violet now belongs to the Illidari only).
@@ -139,20 +140,18 @@ New colours: **Forsaken = Lavender** (the P3 human after defecting); the Quel'th
 |------|--------------------------------------------------------------|-----------------------------|
 | P11, P14 | nothing preplaced, not used in code (0.89: P20 plays Twilight's Hammer) | **defections, in this order** |
 | P22  | start location only                                          | free                        |
-| P9   | no start faction (0.85); WL's game modes give it a team      | reserved until checked      |
 | P15  | Ny'alotha content (tentacles, N'Zoth buildings, "Old God" hero), although Black Empire plays on P13 | reserved until checked |
 | P18  | Zandalari creep camp                                         | reserved until checked      |
 | P21  | `NeutralHostileSetup` hands its units to Neutral Aggressive  | avoid                       |
 
 - Checked (0.52): WL's `CleanupUnoccupiedPlayerSlots` only defeats empty slots that HAVE a faction, so the preplaced
   units of P15 / P18 stay in the game. *Open*: remove them at start (then the slots are free too)?
-- **Checked against the MAIN map (0.84.0)**: `mapdata/WarcraftLegacies/Info.json` defines **19 player slots** -- the 17
-  start factions plus P11 and P14 (computer "NPC" slots, the defections). **P9, P15, P18, P21 and P22 are not player
-  slots of the main map** (the table above was checked against the 24p map). Preplaced units in the main map: P9 0,
-  P15 0, P18 0, **P21 187** (`NeutralHostileSetup`), P22 0. In code only WL's "Great War" game mode
-  (`GameModes/GameModeExtensions.SetupGreatWarTeams`) puts P9 on a team. So the trolls' slot (P9, *decided*) needs a
-  new player slot in the map's player settings, a place in the Horde force (today P1 + P6) and a start location
-  (TODO N59).
+- **Checked against the MAIN map (0.84.0 docs, updated 0.85.0)**: `mapdata/WarcraftLegacies/Info.json` now defines
+  **20 player slots** -- the 18 start factions (P9 added by the 0.84.0 code: "Darkspear Tribe", start location at
+  Sen'jin Village, -8832 / -4928, an `sloc` unit, the Horde force) plus P11 and P14 (computer "NPC" slots, the
+  defections); `RecommendedPlayers` "18 Players". **P15, P18, P21 and P22 are not player slots of the main map** (the
+  table above was checked against the 24p map). Preplaced units in the main map: P15 0, P18 0, **P21 187**
+  (`NeutralHostileSetup`), P22 0.
 - The lobby names in `Info.json` are stale (old WL 24p layout: index 9 "Forsaken", 19 "Twilight Hammer", 21 "Nazjatar" ...) -> rename to the Shattered Legacies layout.
 - WL still has Twilight's Hammer creep assets (Grim Batol, Enforcer, Champion, dragonspawn, Altar of Visions) -> reused by the Dragonmaw (0.80) and, *open*, by a Twilight sub path of the Black Empire (`docs/history/TODO-archive.md`).
 
@@ -371,10 +370,14 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
     (no Peroth'arn -- not a satyr and already `nZq1`).
   - **Core loop "Corrupt the Forest"**: ONE carrier, **Xavius** ("Corrupting Presence" `AZa1`, a code-driven toggle on
     `ACim`: while on, living trees around him are corrupted in small batches; bots: always on). Every **100 corrupted
-    trees give 10 lumber** (lumber = tech points; nothing else in the map harvests lumber). No purification. Trees in this
-    map are **destructables** (pre-indexed in `SatyrTrees.g.cs`); each corrupted tree paints the ground (`SetTerrainType`)
-    to a tile already in the map -- Outland Dirt (`Odtr`) or Outland stones (`Olgb`) -- plus a short burst effect only (no
-    permanent effect per tree, and NOT WC3 blight).
+    trees give 10 lumber** (lumber = tech points; nothing else in the map harvests lumber). No purification. Most trees in
+    this map are **doodads** (about 4,700 living forest trees, pre-indexed by `tools/shattered-legacies/content/
+    gen_satyr_trees.py` into `SatyrTrees.g.cs`, Teldrassil's 65 first): a doodad cannot be removed or swapped at
+    runtime, so a corrupted doodad tree **stays green** -- only the ground under it turns to a tile already in the map,
+    Outland Dirt (`Odtr`) or Outland stones (`Olgb`) (`SetTerrainType`), plus a short burst effect (no permanent effect
+    per tree, and NOT WC3 blight). The few real **destructable** trees (`ATtr`, `LTlt`, `VTlt`, `FTtw`, `ZTtw`, `NTtw`)
+    are replaced by a corrupted tree. *Open* (0.85.0, `docs/TODO.md` N61b): whether green trees on fel ground look
+    acceptable; the cheap test is `SetDoodadAnimationRect` with one of the tree model's animations.
   - **Quest** (master-neutral): reach **Shaladrassil** (Val'sharah, the Broken Isles) -- reward: Corrupted Ents as
     fighting units (lore: the Nightmare corrupted Shaladrassil). **Teldrassil**: no quest (too easy to reach); a channel
     ability that corrupts many of its trees at once (a one-time lumber burst; *default*).
@@ -414,13 +417,13 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
   ogre leader -- to be verified). TODO N72.
 - **No Pact of Hyjal** for now (a Horde / Night Elves truce at the start was discussed and set aside).
 
-#### P9 Trolls (0.84.0, new start -- planned)
+#### P9 Trolls (0.84.0, new start -- built; the start area needs a new concept, 0.85.0)
 
 - **Lore anchor**: the Zandalari tried to unite all troll tribes (Cataclysm, Mists of Pandaria); Vol'jin refused.
   **Divergence**: what if Vol'jin answered the call -- the Darkspear become the heart of a reunited troll empire that
   stays in the Horde. Big goal: reunite all trolls (the existing quests). TODO N59.
-- **Team**: Horde (the third member -- the Horde's two-front problem). **Slot**: P9 (not a player slot in the main map
-  yet, section 3).
+- **Team**: Horde (the third member -- the Horde's two-front problem). **Slot**: P9 (a player slot since the 0.84.0
+  code, section 3).
 - **Start**: retaking the Echo Isles from **Zalazane** (Vol'jin's canon fight) is the start quest, so the trolls start
   beside them -- candidate: **Sen'jin Village** on the Durotar coast (the map has the unused region
   `Zandalari_Echo_Unlock`; *open*: room for a start base).
@@ -439,6 +442,55 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
   N'Zoth), and **Hakkar** can be **summoned** (a ritual at Zul'Gurub; a strong hero, like Arthas; never together with
   Vol'jin). Conquered by a good team: Hakkar is bound again (lost), Vol'jin returns. Model: the 24p hero "The Soulflayer"
   (`U023`, its model `Hero_Executus.mdl` is already imported), made bigger.
+
+- **Built (0.84.0 code, `Timelines/Factions/Zandalari/TrollStart.cs`)**: the trolls start at **Sen'jin Village**
+  (-8832 / -4928): a Great Hall, 4 gatherers and Vol'jin; Sen'jin's preplaced buildings become Zandalari ones; the
+  **Echo Isles** (CP, 15 gold, the island just east) are Zalazane's hostile camp -- the start quest "Retake the Echo
+  Isles".
+- **0.85.0 (maintainer's first playtest)**: the start works, but the concept does not yet:
+  1. **No room for CPs.** Distances from the start: Echo Isles 1,480, Durotar 1,660 (orcs), Ratchet 2,030 (the orcs'
+     Bilgewater quest), Dustwallow Marsh 2,390 (the Tauren's Stonemaul quest), Alcaz Isle 3,820, Nazjatar 3,840. Every
+     CP within reach belongs to someone else's start or quest. The map's CPs stand about 2,500 apart (median nearest
+     neighbour of 195 CPs; 10 % are closer than 1,800, the closest pair 1,300), so **no new CP fits on the Sen'jin
+     peninsula** -- it would sit within 1,700 of two others.
+  2. **Too little terrain**: the peninsula holds one base; the trolls meet the orcs' and the Tauren's ground at once.
+  3. **The start quest is next door** (Zalazane's island is 1,500 away): it is done in the first minute and opens
+     nothing to explore.
+  4. The start area's units were not paused during the opening cinematic (`StartArea.Take` -> `Rescue` unpauses):
+     **fixed 0.85.0**.
+- **Free space (measured 0.85.0)**: the open South Sea between Alcaz Isle, Kezan, Theramore and Zandalar's north tip
+  (no CP there) is the largest CP-free water near the Horde: around -5250 / -11000 every CP is at least 3,600 away.
+  Two island CPs fit with at least 3,300 to every CP, to Theramore's city and to each other -- e.g. **-5400 / -11500**
+  and **-2200 / -10300** (`map_query.py`, the 195 CPs of the main map). Room for **two, at most three CPs**. Both spots
+  are first candidates: the first lies just north of Zandalar's empty north tip, the second off Kezan's south-west
+  coast -- the real layout keeps deep water to both (unless the chain is meant to reach Zandalar on foot). Zandalar's
+  north tip itself is land without a CP (around -4500 / -12000; Nazmir 2,700 away): one CP could go there with no
+  terrain work at all.
+- **0.85.1**: option A built as part of the new layout ("Map layout 0.85.1" below; the start stays at Sen'jin for now,
+  Zalazane still holds the Echo Isles CP -- moving him to the outer island is TODO N77). The options as discussed:
+  - **A -- the Echo Isles become an island chain (proposal, recommended).** Sculpt two or three islands into that sea
+    (a terrain script like `terrain_081.py`'s Scarlet Harbour: hills, a beach, shallow fords), linked to the Echo
+    Isles by **shallow water east of Alcaz Isle** (through the open sea, away from the Dustwallow coast); **deep water
+    stays** between the chain and Zandalar, Kezan and Theramore (ships stay the way there, so no early land clash). The trolls **start on the Echo Isles** -- lore: after
+    the Third War the Darkspear lived on the Echo Isles (the preplaced Darkspear Hold already stands there); Sen'jin
+    Village is their mainland village (kept, no CP). **Zalazane holds the outermost new island**, so the start quest
+    is a march over the fords, not a minute's walk; retaking it gives the first new CP, the second island the other.
+    Lore names for the new islands -- *to verify*, I am not certain of the exact WoW names: the Cataclysm Echo Isles had
+    the Darkspear Training Grounds, Zalazane's Fall, Bloodtalon Shore (raptors) and Spitescale Cavern (naga --
+    fits the naga next door at Nazjatar); Reign of Chaos calls the trolls' old home in the South Seas the Darkspear
+    Isles. Work: the terrain script, regions, the CP units, the start moved, `gen_routes.py` / `gen_lanes.py` /
+    `gen_ai_data.py` again, the ship lanes and `ShipyardBanZonesSetup` checked, `AiConfig` early quests.
+  - **B -- a gated dungeon** (like Deepholm or Azjol-Nerub in the map's void): adds CPs but no room at the front, and
+    no troll dungeon fits Durotar's lore. Only as an extra (e.g. Spitescale Cavern as a small naga cave on option A's
+    chain).
+  - **C -- a bigger map**: the playable area is 410 x 446 tiles of WC3's 480 x 480 maximum. New room only appears at the
+    map's outer edges, far from Durotar; room in the middle means moving every coordinate (`Regions.g.cs`, `AiConfig`,
+    the route graph, hundreds of positions in code). Not worth it.
+  - **D -- scale everything down so the map looks bigger**: no. The engine fixes the tile size (128), the cliff steps
+    and the pathing footprints of buildings, trees and doodads; only models, speeds, ranges and areas could shrink, for
+    thousands of objects, and units would still collide at their old size.
+  - **E -- later first contact (cheap, combines with A)**: WL's removable rocks (`RockGroups`, "edges closed while
+    rocks stand") on the new fords, opened at a turn.
 
 #### P4 Scourge
 
@@ -567,8 +619,12 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
     the World Tree. Permanent death for his controller; on death: "Ragnaros is driven back into the Firelands".
   - The **Sulfuron Spire trains Core Hounds and Fire Wyrms** for the invader.
   - Slaying Ragnaros drops **Sulfuras** -- everyone's reward. The **Dark Iron** also get Core Hounds and Fire Wyrms.
-  - No "who comes first" with WL's Blackrock summon ("Lord of the Firelands"): the invasion always brings him (*open*:
-    remove that pedestal quest).
+  - No "who comes first" with WL's Blackrock summon ("Lord of the Firelands"): the invasion always brings him (built:
+    WL's pedestal quest is no longer registered; the bot's Ragnaros mission tolerates the missing pedestal).
+  - **Built (0.84.0 code, `Events/FirelandInvasionEvent.cs`)**: the owner is **Ahn'qiraj** (research at the Temple of
+    Ahn'Qiraj from turn 8, a bot researches at once; turn 15 launches it anyway). **If Ahn'qiraj is defeated by then, the
+    invasion still comes at turn 15 for Neutral Aggressive** -- Ragnaros and the Spire's units march on Nordrassil
+    without an owner (*decided* 0.85.0: fine).
 - **P20 Twilight's Hammer -> Dragonmaw stays** (*decided*: no better pairing exists, not even with a new faction).
 
 ---
@@ -624,8 +680,8 @@ Open for most factions. Known so far:
 - Rename lobby slots in `Info.json`.
 - Sudden death numbers.
 - Source / sound for "Die, mongrel!".
-- 0.84.0 open points (details in `docs/TODO.md`, N57 - N75): the trolls' start spot and the P9 slot; the owner of the
-  Fireland Invasion; the Scarlet Crusade's seat; Skywall's new emissary quest; the Lost City's levy units; the satyrs'
+- 0.84.0 open points (details in `docs/TODO.md`, N57 - N76): the trolls' start area (P9 section, 0.85.0 options; the
+  slot itself is built); the owner of the Fireland Invasion; the Scarlet Crusade's seat; Skywall's new emissary quest; the Lost City's levy units; the satyrs'
   two heroes; the Tauren's ogre hero; the furbolg names; the Fel Horde's new hero (O'mrogg?); what the Legion pays for
   an offer (section 18); the Broodmother's quest; the name of the alliance of desperation (TODO N55).
 
@@ -803,6 +859,57 @@ and Void exploit it. The orcs pay with their neighbour; the Tauren stay good.
 | Exile details | the exiled leader dead at the time; items; hero limits while two leaders "exist" | stored with XP and items, returns revived; the dark leader's items drop |
 | Pacing | the invasion (turn 8 - 15), temptations, Zandalar, the troll cities, Dimensius (level 12) can pile up | one turn timeline of all events |
 | Cosmic powers | Light (only the naaru), Order (nothing), Death (only the deferred schism) barely appear | DEFERRED -- keep slots in mind (Death: Dalaran / Kel'Thuzad; the Scourge schism) |
+
+## Map layout 0.85.1 (maintainer, 2026-12-16)
+
+**Goal**: more distance between the Old Gods and the Horde (above all the Tauren) without taking the Old Gods out of
+the fight, and real room for the trolls -- in the spirit of the lore, not to scale (the map may scale areas as it
+likes). The north and the middle of Kalimdor stay: the Horde vs the Night Elves in Ashenvale (the forest line works)
+and the Night Elves vs the Black Empire are fine (a team member weaker in CPs is acceptable). Allies start close; the
+temptation can break the Horde into an instant Orcs-vs-Tauren war -- accepted, playtests decide.
+
+**Order (maintainer)**: one complete new layout first (`docs/FEATURES.md`, "The new layout"), played open; then the
+gameplay layer: rocks, walls, seals, the eruption, labels, the route graph's tuning, dungeons last.
+
+Built in 0.85.1, round 1 (terrain): Zandalar 2048 east / 512 south, Ahn'Qiraj's new land south of its Tunnels
+(Hive'Regal, Hive'Zora; NOT joined to Skywall's islands), the Black Empire's land grown to the Nerubian Tunnels, the
+aqir tunnel (portal pair AQ <-> Uldum). Round 2 (the maintainer's review of round 1, same day):
+- **Nazjatar's ruins moved onto The Abyss** (Zin-Azshari, north-west of the Maelstrom); **The Abyss removed as an area**
+  -- its CP stays (the Black Empire's and Skywall's quests need it), moved with its hydras into the Maelstrom's shallow
+  ring.
+- **The Echo Isles spread out** over the old Nazjatar sea (Darkspear, Bloodtalon, Spitescale -- fords in a chain).
+- **Tel'Abim moved north, the hub of the strait**: fords to Alcaz Isle, Kezan and Zandalar, none to Gadgetzan.
+  Consequence: Kezan and Zandalar are walkable from Kalimdor (through Alcaz Isle -> Dustwallow).
+- **Two graph nodes got CPs**: the Black Empire's new land (node 267, moved west: Vault of Y'Shaarj) and the plateau
+  south of Twilight Landing (node 745: Twilight Base Camp). Names in the lore's spirit -- [you] rename freely.
+- **Un'Goro closed** (decided earlier, built now): a rock rim with three sealed passes; the eruption starts at the
+  crater's own volcano doodad (reuse the map's assets: the volcano's size unchanged) and spreads over the floor; turn
+  12 the passes open and a hazard stays. Damage only, no stun yet (no fitting dummy ability without new data).
+- **The Veil of Uldum** (the maintainer's line, screenshot): Uldum is closed off from the Tanaris side -- the titans'
+  cloak. In only when the cloak fails (turn 18), when Un'Goro is open (its south pass), or through the aqir tunnel.
+  The hill west of Uldum and Un'Goro's rim close the rest; no blocker was needed on the Silithus side. The veil's look
+  is WC3's Divine Shield (golden, titan-like) -- [you] check it in game.
+- Turns 12 / 18 are proposals ([you]): constants `UngoroCrater.OpenTurn`, `UldumVeil.FailTurn`.
+- Walking distance Silithus -> Tanaris while sealed: 15,000 (9,000 before). Earlier "Old Gods meet the Horde through
+  Uldum - Tanaris" no longer holds until turn 12 / 18: until then the Old Gods' way to the Horde is the north (Spinebark
+  Grove -> Thousand Needles), the Black Empire's Desolace front (F2) and the aqir tunnel into Uldum (a dead end until
+  the veil fails or Un'Goro opens).
+
+Still to decide / build (`docs/TODO.md` N77 - N83):
+- **The Feralas highlands** (Feralas <-> Thousand Needles) closed early -- with Un'Goro and the veil closed too, check
+  that the Old Gods still reach the Horde at all early (playtest) before closing this one.
+- **The Scarab Wall**: an attackable wall Ahn'Qiraj must destroy to get out north (WL has gate units for it:
+  `h02S` / `h02T` / `h02U` "Gates of Ahn'Qiraj").
+- **The aqir tunnel**: a shortcut for now; if it brings Ahn'Qiraj to the Tauren too early, it closes or opens mid-game.
+- **The Nerubian Tunnels** open early (the Black Empire <-> Ahn'Qiraj road), only the way into Azjol-Nerub (the Gilded
+  Gate) stays sealed or half-open.
+- **Area labels**: yellow floating text above portals and area entrances saying where they lead (and "sealed until
+  ..."), also for places like the Nerubian Tunnels -- WC3 text tags; a fixed budget (the engine limits how many exist).
+- **The bot and the hazard**: the bot does not avoid Un'Goro's boulders yet.
+- **Dungeons last**: only for CPs and creep XP inside a faction's home area where it needs a buff -- never as
+  passages between areas.
+- Rejected: a bigger map (new room only at the edges), shrinking everything (pathing footprints are fixed), Throne /
+  Vortex joined to Ahn'Qiraj.
 
 ## Map ideas (brainstorm)
 

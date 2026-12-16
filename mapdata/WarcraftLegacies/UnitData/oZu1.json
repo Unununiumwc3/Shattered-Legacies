@@ -16,16 +16,6 @@
       "Value": "(Furbolg)"
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": ""
-    },
-    {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "Awrp"
-    },
-    {
       "Id": "ufma",
       "Value": 30
     },
@@ -36,11 +26,6 @@
     {
       "Id": "ulum",
       "Value": 0
-    },
-    {
-      "Id": "usca",
-      "Type": 1,
-      "Value": 1.6
     },
     {
       "Id": "umdl",
@@ -58,9 +43,29 @@
       "Value": "ReplaceableTextures\\CommandButtons\\BTNFurbolgElder.blp"
     },
     {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "nZy3"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": "RZy8,RZy9,RZya"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.3
+    },
+    {
       "Id": "utub",
       "Type": 3,
-      "Value": "The way down into Timbermaw Hold, the furbolgs' den. It cannot be destroyed."
+      "Value": "The Totem Lodge of Ursoc, deep in Timbermaw Hold. Trains wisps (at most 3) that gather lumber, and researches the furbolgs' crafts with it. It cannot be destroyed."
     }
   ]
 }

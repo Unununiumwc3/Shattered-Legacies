@@ -14,8 +14,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   /// </summary>
   internal static class RecallCapitalsEvent
   {
-    private const float AtalDazarX = -5015.2f;
-    private const float AtalDazarY = -15083.2f;
+    private const float AtalDazarX = -2967.2f;   // 0.85.1: Zandalar moved 2048 east, 512 south (terrain/layout_0851.py)
+    private const float AtalDazarY = -15595.2f;
     private const float KajamiteX = -2110.2f;
     private const float KajamiteY = -7326.3f;
     private const float AtalDazarFacing = 3.97f;   // the doodad's 0.0692 rad

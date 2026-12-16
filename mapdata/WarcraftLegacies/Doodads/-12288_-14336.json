@@ -42,33 +42,12 @@
     "CreationNumber": 37048
   },
   {
-    "TypeId": 2003193946,
-    "Variation": 4,
-    "Position": {
-      "X": -12786.601,
-      "Y": -14600.678,
-      "Z": 56.69558
-    },
-    "Rotation": 0.3141593,
-    "Scale": {
-      "X": 0.99999994,
-      "Y": 0.99999994,
-      "Z": 0.99999994
-    },
-    "SkinId": 2003193946,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17755
-  },
-  {
     "TypeId": 1295396932,
     "Variation": 0,
     "Position": {
       "X": -12640,
       "Y": -14432,
-      "Z": 105.21875
+      "Z": 133.351
     },
     "Rotation": 4.712389,
     "Scale": {
@@ -82,27 +61,6 @@
     "MapItemTableId": -1,
     "ItemTableSets": [],
     "CreationNumber": 17759
-  },
-  {
-    "TypeId": 1295396932,
-    "Variation": 0,
-    "Position": {
-      "X": -12704,
-      "Y": -14624,
-      "Z": 71.703125
-    },
-    "Rotation": 4.712389,
-    "Scale": {
-      "X": 0.99999994,
-      "Y": 0.99999994,
-      "Z": 0.99999994
-    },
-    "SkinId": 1295396932,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17773
   },
   {
     "TypeId": 1936872003,
@@ -126,27 +84,6 @@
     "CreationNumber": 17781
   },
   {
-    "TypeId": 1936543809,
-    "Variation": 2,
-    "Position": {
-      "X": -12700.948,
-      "Y": -14699.496,
-      "Z": 85.72167
-    },
-    "Rotation": 3.5953786,
-    "Scale": {
-      "X": 0.99999994,
-      "Y": 0.99999994,
-      "Z": 0.99999994
-    },
-    "SkinId": 1936543809,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17851
-  },
-  {
     "TypeId": 1752387674,
     "Variation": 2,
     "Position": {
@@ -166,27 +103,6 @@
     "MapItemTableId": -1,
     "ItemTableSets": [],
     "CreationNumber": 17868
-  },
-  {
-    "TypeId": 1752387674,
-    "Variation": 2,
-    "Position": {
-      "X": -12576.723,
-      "Y": -14663.922,
-      "Z": 159.02136
-    },
-    "Rotation": 5.2010818,
-    "Scale": {
-      "X": 0.95,
-      "Y": 0.95,
-      "Z": 0.95
-    },
-    "SkinId": 1752387674,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17869
   },
   {
     "TypeId": 1668052057,

@@ -199,7 +199,7 @@ public static class Regions
   public static Rectangle Moonglade { get; set; } = new Rectangle(-12992f, 10176f, -12416f, 10656f);
   public static Rectangle MoongladeVillage { get; set; } = new Rectangle(-14688f, 10048f, -12288f, 12192f);
   public static Rectangle MountHyjal { get; set; } = new Rectangle(-11328f, 9856f, -8832f, 11264f);
-  public static Rectangle Nazjatar { get; set; } = new Rectangle(-5792f, -3680f, -5024f, -2752f);
+  public static Rectangle Nazjatar { get; set; } = new Rectangle(-4224f, 1536f, -3456f, 2464f);
   public static Rectangle NethergardeUnlock { get; set; } = new Rectangle(16576f, -18400f, 18688f, -16960f);
   public static Rectangle Netherstorm { get; set; } = new Rectangle(-736f, -23616f, 3488f, -18432f);
   public static Rectangle Northern_Kali_Ships { get; set; } = new Rectangle(-17760f, -800f, -9120f, 9376f);
@@ -314,7 +314,7 @@ public static class Regions
   public static Rectangle Terenas { get; set; } = new Rectangle(8096f, 7648f, 9984f, 9568f);
   public static Rectangle Terrordale { get; set; } = new Rectangle(14656f, 10336f, 15968f, 10880f);
   public static Rectangle The_Basin { get; set; } = new Rectangle(-8288f, 16256f, -4096f, 22336f);
-  public static Rectangle TheAbyss { get; set; } = new Rectangle(-4512f, 1312f, -3360f, 2624f);
+  public static Rectangle TheAbyss { get; set; } = new Rectangle(-2720f, -2976f, -1568f, -1664f);
   public static Rectangle TheAthenaeum { get; set; } = new Rectangle(-17408f, -8768f, -16576f, -7968f);
   public static Rectangle ThelUnlock { get; set; } = new Rectangle(14432f, -6752f, 15648f, -4768f);
   public static Rectangle Theramore { get; set; } = new Rectangle(-8480f, -10304f, -6016f, -7776f);
@@ -365,7 +365,7 @@ public static class Regions
   public static Rectangle WorldTunnelExit { get; set; } = new Rectangle(17472f, -11584f, 17792f, -11040f);
   public static Rectangle WyrmrestTemple { get; set; } = new Rectangle(-960f, 16928f, -320f, 17696f);
   public static Rectangle YoggSaronPrison { get; set; } = new Rectangle(3712f, 23104f, 4448f, 23712f);
-  public static Rectangle ZandalarUnlock { get; set; } = new Rectangle(-5440f, -17152f, -2400f, -14656f);
+  public static Rectangle ZandalarUnlock { get; set; } = new Rectangle(-3392f, -17664f, -352f, -15168f);
   public static Rectangle Zandalari_Echo_Unlock { get; set; } = new Rectangle(-9280f, -5440f, -8384f, -4512f);
   public static Rectangle ZeppelinReturn { get; set; } = new Rectangle(-960f, -5824f, -320f, -5216f);
   public static Rectangle ZulAman_trolls { get; set; } = new Rectangle(20288f, 11648f, 22848f, 17440f);

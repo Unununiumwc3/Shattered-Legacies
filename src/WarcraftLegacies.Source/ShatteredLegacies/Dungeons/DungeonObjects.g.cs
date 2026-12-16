@@ -30,6 +30,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int HadronoxsLair = 1851422320; // nZvp "Hadronox's Lair", 15 gold, -17520, -30252
     internal const int ScarletHarbour = 1851422321; // nZvq "Scarlet Harbour", 15 gold, -10116, 21912
     internal const int LegionStronghold = 1851422324; // nZvt "Legion Stronghold", 10 gold, 19904, -24000
+    internal const int HiveRegal = 1851422326; // nZvv "Hive'Regal", 15 gold, -23040, -21632
+    internal const int HiveZora = 1851422327; // nZvw "Hive'Zora", 15 gold, -21120, -22528
+    internal const int SpitescaleCove = 1851422328; // nZvx "Spitescale Cove", 10 gold, -5496, -3288
+    internal const int TelAbim = 1851422329; // nZvy "Tel'Abim", 10 gold, -4288, -10304
+    internal const int VaultOfYShaarj = 1851422330; // nZvz "Vault of Y'Shaarj", 10 gold, -25600, -11550
+    internal const int TwilightBaseCamp = 1851418681; // nZh9 "Twilight Base Camp", 10 gold, -22416, -13712
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0
@@ -41,5 +47,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int ExodarShip = 1851422310; // nZvf "The Exodar"
     internal const int RuneDoor = 1851422322; // nZvr "Door"
     internal const int TimbermawCave = 1851422323; // nZvs "Timbermaw Hold"
+    internal const int AqirTunnel = 1851422325; // nZvu "Aqir Tunnel"
   }
 }

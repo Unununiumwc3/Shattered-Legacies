@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MacroTools.Cinematics;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Utils;
@@ -49,6 +50,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
         }
 
         replaced.Rescue(p);
+        // 0.85.0: Rescue unpauses -- a start area taken during the opening cinematic (the P9 trolls at 1 s) stays paused
+        // like every preplaced start until the cinematic ends (no-op afterwards, e.g. a mid-game fallback).
+        if (GetUnitTypeId(replaced) != 0)
+        {
+          CinematicMode.AddPausedUnit(replaced); // Rescue removes a unit over its limit
+        }
+
         taken++;
       }
 

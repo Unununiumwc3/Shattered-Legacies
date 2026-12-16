@@ -138,7 +138,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       protected override string RewardDescription =>
         "Free Magtheridon beneath the Black Citadel and unlock him at the Altar of Destruction";
 
-      protected override void OnComplete(Faction completingFaction) => FreeMagtheridon(completingFaction);
+      protected override void OnComplete(Faction completingFaction) => ChainedMagtheridonEvent.FreeMagtheridon(completingFaction);
     }
   }
 }

@@ -80,7 +80,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
       Conquest.Register(p, SatyrConfig.SeatCp, overlord);
       RosterSwap.RegisterNameSwap(p, SatyrConfig.XaviusHero, "Xavius (Bound)", "Xavius, Nightmare Lord");
       ApplyVisuals(p, Alignment.IsEvil(p));
-      Conquest.OnAlignmentChanged(p, (vassal, evil, _) =>
+      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
       {
         RosterSwap.ApplyAlignment(vassal, evil);
         ApplyVisuals(vassal, evil);

@@ -125,6 +125,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       BlzSetUnitMaxHP(zalazane, 1400);
       SetUnitState(zalazane, UNIT_STATE_LIFE, 1400f);
       SetUnitScale(zalazane, 1.45f, 1.45f, 1.45f);
+      CinematicMode.AddPausedUnit(zalazane); // 0.85.0: created at 1 s, so paused with the rest until the cinematic ends
 
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Trolls start on P9 at Sen'jin Village (Echo Isles hostile under Zalazane)");

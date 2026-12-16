@@ -89,7 +89,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
       protected override string RewardDescription =>
         "Raise Acherus: The Ebon Hold beside Icecrown Citadel and awaken Thassarian (both carry over if the Scourge later becomes the Knights of the Ebon Blade)";
 
-      protected override void OnComplete(Faction completingFaction) => GrantEarlyEbonBlade(completingFaction);
+      protected override void OnComplete(Faction completingFaction) => ScourgeEbonBladeQuest.GrantEarlyEbonBlade(completingFaction);
     }
   }
 }

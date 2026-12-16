@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.84.0.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -270,6 +270,24 @@ Answers to the questions about the paper notes. Fixed in 0.83.3: the build, hero
 
 ## Timeline direction 0.84.0 -- playtest checks
 
+**0.85.0 state**: the maintainer's first run of the 0.84.0 code (2026-12-15) loaded with the scoreboard and ran the
+first 3 minutes without visible errors. 0.85.0 fixes what the review found (`CHANGELOG.md`). Next checks, in this order:
+
+- [you] **Temptations (`-testtempt`, 10 min)**: the suggested session in `docs/TESTING.md`, "Temptation test" -- the
+  offer appears after `weaken orcs`; accept -> Neeru replaces Thrall, D19 / D20 open; trolls accept -> Vol'jin exiled,
+  "Blood of the Soulflayer"; `kj` closes the slot. Then once with `offer scarlet` (it never opened before 0.85.0).
+- [you] **The quest rewards that were unreachable in 0.84.0** (each now qualified): Unchain Magtheridon (the Legion
+  gets him), Blood of the Soulflayer (Hakkar appears), The Lich King's Knights (the early Ebon Blade), Ratchet Outpost
+  and Trade with Kezan (Gazlowe's outpost, the zeppelin starts).
+- [you] **The troll start**: the Sen'jin units (the converted buildings too) stay paused until the opening cinematic
+  ends, like every other start; Zalazane stands still until then.
+- [you] **Furbolgs, Defias, Centaur**: their heroes and buildings are back to the 0.83.3 data (the 0.84.0 code had
+  re-run `minor_factions.py` and reset them) -- Nafien's custom skills, Ratsbon's and Clessington's pillage
+  replacement, the Centaur khans, the Totem Lodge and the Shrine of Ursoc.
+- [you] **A long game** after these: the alignment handlers (`Conquest.OnAlignmentChanged`) run first when a vassal's
+  master changes sides -- the 0.84.0 delegate shape could break exactly there, not at map start.
+
+
 All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transport, N57 - N74, N44, N53, N54, I30, Satyrnaar = Felwood `n07C`, and D18 Thrall -> Neeru Fireblade `OZa3`) are built. Required in-game checks:
 
 - [you] **C6 / N48 (`-testkit flyers`)**: load `hgry` (Gryphon Rider), `n065` (Green Dragon), `EZn1` (Kalecgos Dragon Form), and `UZwx` (Deathwing) into the friendly `hbot` Transport Ship at a coast, sail across water, unload via `Unload Flyers [E]` (`AZa4`) or `Sdro`, and sink a loaded ship over deep water to confirm passenger drowning.
@@ -283,6 +301,70 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
   Sulfuras drop + Dark Iron kill reward, level-12 Dimensius + Consortium's Contract caravans, chained Magtheridon at Black
   Citadel (`n055`) + Legion unchain channel, Scourge early Acherus + Thassarian carryover, Sunfury Kil'jaeden vassal guard,
   Legion's 500g temptation slot + D18-D22 timers (including Thrall -> Neeru Fireblade `OZa3` + failing `"The World-Shaman"`).
+
+### N76 -- The trolls' start area: the Echo Isles cluster (layout built 0.85.1)
+- Done in 0.85.1 (`terrain/layout_0851.py`, `docs/FEATURES.md` "The new layout"): round 2 spread the cluster over the
+  old Nazjatar sea -- Darkspear Isle (Echo Isles grown east), Bloodtalon Shore east, Spitescale Cove (CP 10) north-east,
+  fords Echo -> Bloodtalon -> Spitescale; The Abyss is no area any more (its CP moved into the Maelstrom's ring).
+  Tel'Abim (CP 10) is the hub to Alcaz Isle, Kezan and Zandalar.
+- [you] playtest: does the trolls' area feel big enough, do the fords make the islands one place, is the Horde's
+  first contact with others still too early (then option E: rocks on a ford, opened at a turn). Kezan and Zandalar
+  can be walked to from Kalimdor now (Alcaz Isle -> Tel'Abim): does that hurt Kezan or Zandalar?
+
+## The new layout -- next steps (maintainer's order: the layout first, then this; `docs/DESIGN.md` "Map layout 0.85.1")
+
+### N77 -- The trolls' start quest on the outer island
+- [ai] Zalazane moves from the Echo Isles CP to Zalazane's Fall (the land south of the Echo Isles) or to Spitescale
+  Cove; "Retake the Echo Isles" becomes a short campaign (Darkspear Isle -> Zalazane -> Spitescale's naga). Start
+  units stay at Sen'jin unless [you] decide to start on Darkspear Isle.
+
+### N78 -- Un'Goro: the closed crater and the eruption (BUILT 0.85.1)
+- Built: the rim, three passes with five rocks each, the eruption from the volcano doodad while closed, turn 12
+  opening + hazard (`Terrain/UngoroCrater.cs`, `-testlayout ungoro`).
+- [you] playtest: the eruption's look (boulder size, how often), turn 12, the hazard's 120 damage every 4 s.
+- [ai] open: a short stun with the hazard (needs a dummy stun ability -- new object data); the bot avoiding the crater
+  while the hazard runs (no parking armies there).
+
+### N79 -- The Feralas highlands and the Veil of Uldum (veil BUILT 0.85.1)
+- Built: the Veil of Uldum (`Terrain/UldumVeil.cs`, `BZv0`, fails at turn 18, `-testlayout veil`). Uldum is reached
+  only through the veil, Un'Goro's south pass and the aqir tunnel.
+- Measured (walking over the pathing map, the seals as walls): Ahn'Qiraj's Temple -> Thousand Needles
+  19,456 and -> Thunder Bluff 26,112 -- UNCHANGED by the seals (that way runs north of Un'Goro); -> Tanaris 20,960
+  before, 26,976 sealed, 22,368 open. Silithus -> Tanaris 9,056 before, 15,072 sealed. Ny'alotha -> Thousand Needles
+  22,688 (unchanged). So the seals keep the Old Gods off Tanaris / the Horde's south, not off the Tauren.
+- [you] the lever for the Tauren is still the north: the Feralas highlands / Spinebark - Thousand Needles passes
+  (rocks, opened at a turn). Decide after a playtest of the seals.
+
+### N80 -- The Scarab Wall and the aqir tunnel
+- [ai] an attackable wall (WL's Gates of Ahn'Qiraj units `h02S` / `h02T` / `h02U`) between Ahn'Qiraj's realm and
+  Silithus: Ahn'Qiraj breaks it to get out north. The aqir tunnel (`Terrain/AqirTunnel.cs`) stays a shortcut; if it
+  brings Ahn'Qiraj to the Tauren too early it closes or opens mid-game ([you] after a playtest).
+
+### N81 -- The Nerubian Tunnels open early
+- [ai] the Black Empire <-> Ahn'Qiraj road through the tunnels open from the start (today: Kith'ix's Delve sealed until
+  "The Sundered Tunnels", `Terrain/Seals.cs`); only the Gilded Gate (Azjol-Nerub) stays sealed -- or half the tunnels
+  open early, the rest with the research ([you]).
+
+### N82 -- Area labels
+- [ai] yellow floating text (text tags) above every portal / dungeon entrance and some areas: where it leads, "sealed
+  until ...". One table in code; a fixed budget (the engine limits text tags -- check the number), shown through fog
+  (test in game).
+
+### N83 -- Layout leftovers
+- [you] the minimap (`war3mapMap.blp`) still shows the old layout: open the map in the World Editor and save once (or
+  [ai] find a BLP writer for its format).
+- [ai] home dungeons last, only where an area needs CPs / creep XP (never passages).
+- [ai] Azjol-Nerub wider and flatter (more room for Ahn'Qiraj) -- only if Ahn'Qiraj still lacks room after a playtest.
+- [you] playtest the layout: Zin-Azshari and The Abyss (in the Maelstrom's ring) reachable by ship, the Eldarath and
+  Echo Isles ferries, Nazjatar's gate at Zin-Azshari (Black Empire fallback), Quel'thalas' Rommath channel at
+  Zin-Azshari, the Black Empire's Xal'atath at The Abyss, Zandalar's buildings / Zandalari start after the move, the
+  troll recall to Atal'Dazar, Tel'Abim's three fords (Alcaz Isle, Kezan, Zandalar), the Echo Isles' fords, the aqir
+  tunnel (both ways, bots too), Hive'Regal / Hive'Zora, Vault of Y'Shaarj, Twilight Base Camp, the Black Empire's way
+  into the Nerubian Tunnels, Un'Goro's rim / passes / eruption, the Veil of Uldum (`docs/TESTING.md` "Layout test").
+
+### N61b -- Satyrs: corrupted trees stay green (needs a look, [you])
+- Most trees are doodads; "Corrupt the Forest" only paints the ground under them (`docs/DESIGN.md`, P19). [you] look at
+  it in game: acceptable, or [ai] try `SetDoodadAnimationRect` with an animation of the tree model (no new assets).
 
 ### N75 -- Concept gaps (needs more thought, [you])
 - `docs/DESIGN.md`, "Timelines" 18: what the Legion pays per offer; bots for every new mechanic; one seat list; an

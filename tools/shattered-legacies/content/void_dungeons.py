@@ -1,4 +1,6 @@
-"""Control points of the void-area dungeons (0.83.0, FEATURES.md "Void dungeons").
+"""Control points of the void-area dungeons (0.83.0, FEATURES.md "Void dungeons") -- and, since 0.85.1, the CPs of
+the new layout (terrain/layout_0851.py: Ahn'Qiraj's hives, Spitescale Cove, Tel'Abim, Vault of Y'Shaarj, Twilight Base
+Camp).
 
   python3 tools/shattered-legacies/content/void_dungeons.py          writes the files below
   python3 tools/shattered-legacies/content/void_dungeons.py --check  reports only
@@ -44,6 +46,9 @@ GATES = [
     ("nZvr", "RuneDoor", "Door", "门", "Doodads\\Cinematic\\GlowingRunes\\GlowingRunes6.mdl", 1.2),
     # 0.81.3: Timbermaw Hold's way in -- a cave in Kalimdor (the Totem Lodge went inside)
     ("nZvs", "TimbermawCave", "Timbermaw Hold", "木喉要塞", "war3mapImported\\Prop_Cave 2.mdl", 1.3),
+    # 0.85.1 (maintainer): the aqir tunnel -- a short portal pair through the hill between Ahn'Qiraj and Uldum
+    # (Terrain/AqirTunnel.cs places both ends; the hill itself is unchanged)
+    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "war3mapImported\\Prop_Cave 2.mdl", 1.0),
 ]
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)
@@ -83,6 +88,17 @@ CPS = [
     ("nZvq", "ScarletHarbour", "Scarlet Harbour", "血色港口", 15, -10116, 21912),
     # 0.83.0 (N41): Legion Stronghold CP on Argus (watched by ObjectiveLegionBroken before summon)
     ("nZvt", "LegionStronghold", "Legion Stronghold", "军团要塞", 10, 19904, -24000),
+    # 0.85.1 (maintainer): the new layout (terrain/layout_0851.py) -- Ahn'Qiraj's new land south of the Temple, the
+    # Echo Isles cluster, Tel'Abim (not dungeons, but one list of the fork's CPs is simpler)
+    ("nZvv", "HiveRegal", "Hive'Regal", "雷戈虫巢", 15, -23040, -21632),
+    ("nZvw", "HiveZora", "Hive'Zora", "佐拉虫巢", 15, -21120, -22528),
+    # round 2 (maintainer): the Echo Isles spread out, Tel'Abim moved north (the hub to Alcaz Isle / Kezan / Zandalar)
+    ("nZvx", "SpitescaleCove", "Spitescale Cove", "碎鳞海湾", 10, -5496, -3288),
+    ("nZvy", "TelAbim", "Tel'Abim", "泰拉比姆", 10, -4288, -10304),
+    # round 2 (maintainer): two area nodes of the graph get their own CP -- the Black Empire's new land (node 267,
+    # moved west) and the plateau south of Twilight Landing (node 745). Names: lore spirit, not lore places.
+    ("nZvz", "VaultOfYShaarj", "Vault of Y'Shaarj", "亚煞极宝库", 10, -25600, -11550),
+    ("nZh9", "TwilightBaseCamp", "Twilight Base Camp", "暮光营地", 10, -22416, -13712),
 ]
 
 

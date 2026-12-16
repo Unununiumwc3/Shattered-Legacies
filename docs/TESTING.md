@@ -79,6 +79,8 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
 | `-testkit [kits\|items\|foes\|flyers\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
+| `-testtempt [status\|weaken\|offer\|chain\|accept\|refuse\|hakkar\|kj\|reset] [who]` | control | Debug builds only (0.85.0): drives the Legion's temptation slot and the Horde chain (see "Temptation test") |
+| `-testlayout [status\|ungoro\|veil]` | control | Debug builds only (0.85.1): opens Un'Goro (turn 12) or fails the Veil of Uldum (turn 18) at once (see "Layout test") |
 | `-taxconvoy` | control | Debug builds only (0.82.0): sends a 5-mule Imperial Tax convoy of 500 gold now (Great Alliance standing, Stormwind in it) and starts the delivery window |
 | `-autopilot` | always | Hands your faction to the bot and back (`src/WarcraftLegacies.Source/Ai/README.md`, "Playing with bots") |
 
@@ -98,6 +100,57 @@ every port bundle):
   `-autopilot off` first, or the bot spends the points. Learn Wise Council by hand, level 1, then level 2 -- the
   0.80.0 freeze was the engine stuck on Wise Council of The Dark Prophet (`docs/LESSONS.md`). One hero per session:
   a freeze ends the session.
+
+## Temptation test (`-testtempt`, debug builds only, 0.85.0)
+
+`-testtempt <what> [who]` skips the waiting of the Legion's temptation slot (a weakened target, 500 gold, the 5 s
+tick) and then runs the same Open / Resolve code as a real game
+(`src/WarcraftLegacies.Source/ShatteredLegacies/Testing/TemptationTest.cs`). `who` = `orcs`, `tauren`, `trolls`,
+`forsaken` or `scarlet`. Every answer is also written to the bot log.
+- `status` (default): Kil'jaeden (on Argus / departed), the slot (free / offer pending / held by whom), each choice
+  (closed / open / resolved) with its target, CPs and peak CPs, and the chain flags (orcs -> Legion, Tauren -> Night
+  Elves, trolls -> Old Gods, Hakkar).
+- `weaken <who>`: the target counts as weakened for 10 minutes. Within 5 s the offer button appears on the Legion's
+  Hourglass (human Legion) or the Legion bot buys it with 500 gold -- this checks the real unlock path.
+- `offer <who>` (orcs, forsaken, scarlet): opens the offer at once -- the target gets the Hourglass, the 90 s timer
+  and Accept / Refuse; a bot target rolls after 6 s (35 %, 65 % when it has lost CPs). The Forsaken need Free Will.
+- `chain`: opens D19 (Cenarius' Call, Tauren) and D20 (N'Zoth's Call, trolls) without the orcs accepting.
+- `accept <who>` / `refuse <who>`: answers an open choice as if the target clicked it.
+- `hakkar`: gives the trolls the reward of "Blood of the Soulflayer" without the ritual (Hakkar at Zul'Gurub, level 10;
+  the quest itself stays open).
+- `kj`: Kil'jaeden leaves Argus (as after Sunfury's "The Deceiver") -- the slot closes for good.
+- `reset`: forgets the choices (NOT their effects: teams, heroes and exiles stay), so the same session can test again.
+
+Suggested session (with the Legion, the orcs, the Tauren and the trolls in the game, `-autopilot off` on yours):
+1. `-testtempt weaken orcs` -> the offer appears on the Legion's Hourglass within 5 s (or the Legion bot buys it).
+2. `-testtempt accept orcs` -> Thrall becomes Neeru Fireblade where he stands, "The World-Shaman" fails, the orcs join
+   the Legion's team, D19 and D20 open (timer dialogs).
+3. `-testtempt refuse tauren`, `-testtempt accept trolls` -> Vol'jin into exile, the trolls on the Old Gods' team, the
+   quest "Blood of the Soulflayer" appears; `-testtempt hakkar` -> Hakkar at Zul'Gurub.
+4. `-testtempt status` -> the slot is held by the orcs; `-testtempt offer scarlet` must say "not free".
+5. `-testtempt kj` -> Kil'jaeden gone, the slot closed; `-testtempt status` agrees.
+6. In another session: `-testtempt offer scarlet` -> accept = Balnazzar replaces Saiden, Legion team; refuse = Saiden
+   dies for good.
+
+## Layout test (`-testlayout`, debug builds only, 0.85.1)
+
+`-testlayout <what>` runs the south's two timed openings at once, through the code a real game runs
+(`src/WarcraftLegacies.Source/ShatteredLegacies/Testing/LayoutTest.cs`); every answer also goes to the bot log.
+- `status` (default): Un'Goro open / closed, the Veil of Uldum standing / gone.
+- `ungoro`: Un'Goro's eruption weakens (`UngoroCrater.Open`): the 15 rocks of its three passes die, the announcement
+  shows, a boulder hits the crater every 4 s from then on.
+- `veil`: the Veil of Uldum fails (`UldumVeil.Fail`): its 26 blockers die, the announcement shows.
+
+Look at (first session, any faction near the south, `-autopilot off`):
+1. At the start: Un'Goro's volcano throws boulders from its cone; within about two minutes they land all over the
+   crater floor; nobody gets hurt. The rim is unbroken except the three passes, each closed by five rocks.
+2. The veil: a line of golden shields from Un'Goro's rim to the sea between Uldum and Tanaris -- does it read as a
+   titan barrier? (If not: another model for `BZv0`, `terrain/layout_0851.py` VEIL_MODEL.) Units cannot pass.
+3. The aqir tunnel brings units from Ahn'Qiraj's terrace into Uldum; Uldum's other ways are closed.
+4. `-testlayout ungoro` -> rocks die, boulders now hurt units in the crater (120 per hit), structures are spared.
+5. `-testlayout veil` -> the shields die; units walk Uldum <-> Tanaris.
+6. With `-autodump` before / after: the bot's rock groups for Un'Goro and the veil switch to open (routes through them
+   appear in ROUTES' "Edges behind rocks").
 
 ## Testing a build
 

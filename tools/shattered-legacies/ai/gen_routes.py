@@ -117,6 +117,7 @@ def rock_types():
     B01L outside-Kalimdor blockade): {code: half size}, from their pathing texture; none = no pathing (B000).
     Before 0.46.3 all LTrc-based customs counted as trees (OldId 'LTrc' has 'T' as second letter)."""
     removable = {"LTrc", "BZf0"}  # 0.81.2: BZf0 = the forest line's logging trees (Terrain/ForestLine.cs fells them)
+    removable.add("BZv0")  # 0.85.1: the Veil of Uldum (Terrain/UldumVeil.cs kills it when the titans' cloak fails)
     files = []
     for base, dirs, names in os.walk(os.path.join(ROOT, "src", "WarcraftLegacies.Source")):
         dirs[:] = [d for d in dirs if d not in ("bin", "obj")]

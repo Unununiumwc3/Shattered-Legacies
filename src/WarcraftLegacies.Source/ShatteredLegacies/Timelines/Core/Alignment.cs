@@ -2,6 +2,10 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 {
@@ -39,10 +43,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         return false;
       }
 
+      // 0.85.0: the fork factions by their name constants -- 0.84.0 checked "Twilight's Hammer" (the faction is named
+      // "Twillight"), "Illidari" and "Satyrs", which no faction carries, so those never matched.
       return factionName == "Scourge" || factionName == "Legion" || factionName == "Black Empire"
-             || factionName == "Ahn'qiraj" || factionName == "Twilight's Hammer" || factionName == "Fel Horde"
-             || factionName == "Illidan" || factionName == "Illidari" || factionName == "Dragonmaw"
-             || factionName == "Nazjatar" || factionName == "Satyrs" || factionName == "Satyrs of Satyrnaar"
+             || factionName == "Ahn'qiraj" || factionName == TwilightHammerFaction.FactionName
+             || factionName == "Fel Horde" || factionName == "Illidan" || factionName == DragonmawFaction.FactionName
+             || factionName == NazjatarFaction.FactionName || factionName == SatyrConfig.Name
              || factionName == "Sunfury";
     }
 

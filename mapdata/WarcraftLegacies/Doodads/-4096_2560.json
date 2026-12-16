@@ -3,8 +3,8 @@
     "TypeId": 1496461380,
     "Variation": 1,
     "Position": {
-      "X": -4520.6562,
-      "Y": 2731.9531,
+      "X": -2728.6562,
+      "Y": -1556.0469,
       "Z": 65.42215
     },
     "Rotation": 4.072809,
@@ -24,8 +24,8 @@
     "TypeId": 1496461380,
     "Variation": 1,
     "Position": {
-      "X": -4112.51,
-      "Y": 2474.7422,
+      "X": -2320.51,
+      "Y": -1813.2578,
       "Z": 65.42215
     },
     "Rotation": 4.072809,
@@ -40,68 +40,5 @@
     "MapItemTableId": -1,
     "ItemTableSets": [],
     "CreationNumber": 16895
-  },
-  {
-    "TypeId": 1752387418,
-    "Variation": 7,
-    "Position": {
-      "X": -4419.301,
-      "Y": 2773.8203,
-      "Z": -268.5
-    },
-    "Rotation": 2.7052605,
-    "Scale": {
-      "X": 0.99999994,
-      "Y": 0.99999994,
-      "Z": 0.99999994
-    },
-    "SkinId": 1752387418,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17125
-  },
-  {
-    "TypeId": 1752387418,
-    "Variation": 7,
-    "Position": {
-      "X": -4267.176,
-      "Y": 2666.8828,
-      "Z": -268.5
-    },
-    "Rotation": 2.8972466,
-    "Scale": {
-      "X": 1,
-      "Y": 1,
-      "Z": 1
-    },
-    "SkinId": 1752387418,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17126
-  },
-  {
-    "TypeId": 1752387418,
-    "Variation": 4,
-    "Position": {
-      "X": -4334.629,
-      "Y": 2598.5508,
-      "Z": -268.5
-    },
-    "Rotation": 1.1868238,
-    "Scale": {
-      "X": 1,
-      "Y": 1,
-      "Z": 1
-    },
-    "SkinId": 1752387418,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17127
   }
 ]

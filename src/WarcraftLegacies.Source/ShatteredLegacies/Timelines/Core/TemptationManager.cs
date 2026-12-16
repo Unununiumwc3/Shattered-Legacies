@@ -4,6 +4,7 @@ using MacroTools.Factions;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Factions.OrcishHorde.Quests;
+using WarcraftLegacies.Source.Factions.ScarletCrusade;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.Shared;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
@@ -19,7 +20,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
   // - Targets become eligible when alive, free (Forsaken after Free Will, Scarlet unconquered), and weakened
   //   (lost >= 1 CP from peak or capital/major structure attacked recently).
   // - If Sunfury completes "The Deceiver" (N73), immovable Argus Kil'jaeden vanishes and closes Legion's slot forever.
-  // - Note (D18): Thrall's fate (leaves for Tauren vs removed) is intentionally left out per user instruction (TODO.md).
+  // - D18 accepted: Thrall is replaced by Neeru Fireblade (OZa3) for good (ReplaceThrallWithNeeru).
+  // - 0.85.0: D22 matched the faction name "Scarlet" (it is "Scarlet Crusade"), so Balnazzar's Mask never opened.
+  // - Testing: "-testtempt" (Testing/TemptationTest.cs) forces the offers, choices and Kil'jaeden's departure.
   internal static class TemptationManager
   {
     internal const float ArgusKilX = 19208f;
@@ -212,7 +215,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           return p;
         }
 
-        if (index == 4 && fac.Name == "Scarlet" && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion && IsWeakened(p))
+        if (index == 4 && fac is ScarletCrusadeFaction && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion && IsWeakened(p))
         {
           return p;
         }
@@ -490,7 +493,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         if (accepted)
         {
           _slotRecruit = target;
-          _slotRecruitFaction = "Scarlet";
+          _slotRecruitFaction = target.GetPlayerData().Faction?.Name; // 0.85.0: was "Scarlet" (faction: "Scarlet Crusade")
           RosterSwap.ApplyAlignment(target, true);
           RosterSwap.SyncLegend(AllLegends.Scarlet.Saiden, UNIT_H08G_GRAND_CRUSADER_SCARLET, Objects084.Balnazzar, true);
           target.GetPlayerData().SetTeam(TeamSetup.Legion);
@@ -542,6 +545,154 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       {
         AllLegends.Orc.Thrall.UnitType = Objects084.NeeruFireblade;
       }
+    }
+
+    // ---------------------------------------------------------------- 0.85.0: "-testtempt" (Testing/TemptationTest.cs)
+    // Debug hooks only -- they skip the waiting (weakened target, gold, the 5 s tick) but run the same Open / Resolve
+    // code as a real game, so what they show is what players get.
+    internal static string[] DebugNames = { "orcs", "tauren", "trolls", "forsaken", "scarlet" };
+
+    internal static int DebugIndex(string name)
+    {
+      for (var i = 0; i < DebugNames.Length; i++)
+      {
+        if (DebugNames[i] == name)
+        {
+          return i;
+        }
+      }
+
+      return -1;
+    }
+
+    internal static string DebugStatus()
+    {
+      var text = "Temptation: Kil'jaeden " + (_kiljaedenLost ? "|cffff4444departed|r" : "on Argus")
+                 + ", slot " + (_kiljaedenLost ? "closed" : _slotPending ? "|cffffcc00offer pending|r"
+                   : _slotRecruit != null ? "held by P" + I2S(GetPlayerId(_slotRecruit)) + " (" + _slotRecruitFaction + ")"
+                   : "|cff66ff66free|r");
+      for (var i = 0; i < DebugNames.Length; i++)
+      {
+        var target = PendingTarget[i] ?? (i == 0 || i == 3 || i == 4 ? FindTargetIgnoringWeakness(i) : null);
+        text += "\n  " + DebugNames[i] + ": " + (Resolved[i] ? "resolved" : Opened[i] ? "|cffffcc00open|r" : "closed")
+                + (target != null ? " -> P" + I2S(GetPlayerId(target)) + (i == 0 || i == 3 || i == 4
+                  ? (IsWeakened(target) ? " weakened" : " not weakened") + " (CPs "
+                    + I2S(target.GetPlayerData().ControlPoints.Count) + ", peak " + I2S(PeakCps[GetPlayerId(target)]) + ")"
+                  : "") : " (no target)");
+      }
+
+      return text + "\n  flags: orcs->Legion " + (OrcsJoinedLegion ? "yes" : "no") + ", tauren->NE "
+             + (TaurenJoinedNightElves ? "yes" : "no") + ", trolls->Old Gods " + (TrollsJoinedOldGods ? "yes" : "no")
+             + ", Hakkar " + (TemptationChains.HakkarSummoned ? "summoned" : "no");
+    }
+
+    // the Legion offer's target without the "weakened" test (status / weaken)
+    internal static player FindTargetIgnoringWeakness(int index)
+    {
+      for (var pid = 0; pid < 24; pid++)
+      {
+        var p = Player(pid);
+        var fac = p.GetPlayerData().Faction;
+        if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated)
+        {
+          continue;
+        }
+
+        if ((index == 0 && fac.Name == "Orcish Horde") || (index == 3 && fac.Name == ForsakenConfig.Name)
+            || (index == 4 && fac is ScarletCrusadeFaction))
+        {
+          return p;
+        }
+      }
+
+      return null;
+    }
+
+    // marks the target as weakened (as if its capital had just been attacked): the next tick unlocks the offer
+    internal static player DebugWeaken(int index)
+    {
+      var p = FindTargetIgnoringWeakness(index);
+      if (p != null)
+      {
+        CapitalAttackedUntil[GetPlayerId(p)] = _clock + 600f;
+      }
+
+      return p;
+    }
+
+    // the Legion research completes the offer: same path as the Hourglass button (target, 90 s timer, bot roll)
+    internal static string DebugOffer(int index)
+    {
+      if (index != 0 && index != 3 && index != 4)
+      {
+        return "only orcs, forsaken and scarlet are Legion offers (tauren / trolls open with \"chain\")";
+      }
+
+      if (!SlotFree())
+      {
+        return "the Legion's slot is not free (see status) -- \"-testtempt reset\" clears it";
+      }
+
+      if (DebugWeaken(index) == null)
+      {
+        return "no living " + DebugNames[index] + " faction in this game";
+      }
+
+      var target = FindEligibleTarget(index);
+      if (target == null)
+      {
+        return DebugNames[index] + " is not eligible: conquered, already on the Legion's team, already offered"
+               + (index == 3 ? " or Free Will not researched yet" : "");
+      }
+
+      if (index == 0)
+      {
+        StartLegionOffer(0, "Burning Blade Offer", HourglassData.TemptD18OrcsAccept,
+          HourglassData.TemptD18OrcsRefuse, HourglassData.TemptD18OrcsCond);
+      }
+      else if (index == 3)
+      {
+        StartLegionOffer(3, "Varimathras' Coup", HourglassData.TemptD21ForsakenAccept,
+          HourglassData.TemptD21ForsakenRefuse, HourglassData.TemptD21ForsakenCond);
+      }
+      else
+      {
+        StartLegionOffer(4, "Balnazzar's Mask", HourglassData.TemptD22ScarletAccept,
+          HourglassData.TemptD22ScarletRefuse, HourglassData.TemptD22ScarletCond);
+      }
+
+      return "offer opened for P" + I2S(GetPlayerId(target)) + " (90 s; a bot target rolls after 6 s)";
+    }
+
+    // opens D19 + D20 without the orcs accepting (TriggerHordeFallout)
+    internal static void DebugOpenHordeChain() => TriggerHordeFallout();
+
+    // answers an open choice as if the target clicked Accept / Refuse on its Hourglass
+    internal static string DebugResolve(int index, bool accept)
+    {
+      if (!Opened[index] || Resolved[index])
+      {
+        return DebugNames[index] + " has no open choice (offer it first, or \"chain\" for tauren / trolls)";
+      }
+
+      ResolveChoice(index, PendingTarget[index], accept);
+      return DebugNames[index] + (accept ? " accepted" : " refused");
+    }
+
+    // forgets the offers' state (not their effects: teams, heroes and exiles stay) so a session can test again
+    internal static void DebugReset()
+    {
+      for (var i = 0; i < DebugNames.Length; i++)
+      {
+        CloseDecisionUi(i, PendingTarget[i]);
+        Opened[i] = false;
+        Resolved[i] = false;
+        PendingTarget[i] = null;
+      }
+
+      _slotPending = false;
+      _slotRecruit = null;
+      _slotRecruitFaction = null;
     }
 
     private static void TriggerHordeFallout()

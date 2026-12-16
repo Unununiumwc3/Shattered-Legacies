@@ -132,7 +132,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.ScarletCr
       var seat = HarbourFallbacks.Contains(p) ? DungeonObjects.ScarletHarbour : UNIT_N02W_TYR_S_HAND;
       Conquest.Register(p, seat, null, true, ConquestText);
       RosterSwap.RegisterHeroSwap(p, AllLegends.Scarlet.Saiden, UNIT_H08G_GRAND_CRUSADER_SCARLET, Objects084.Balnazzar);
-      Conquest.OnAlignmentChanged(p, (vassal, evil, _) =>
+      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
       {
         RosterSwap.ApplyAlignment(vassal, evil);
         RosterSwap.Announce(evil ? BalnazzarText : CastOutText);

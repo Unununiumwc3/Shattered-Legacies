@@ -80,7 +80,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       // 0.84.0 (N57/N66): conquered through Gilneas City; Genn Greymane (good) <-> Lord Godfrey (evil, name-only swap)
       Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
       RosterSwap.RegisterNameSwap(p, UNIT_HHKL_KING_OF_GILNEAS_GILNEAS, "Genn Greymane", "Lord Godfrey");
-      Conquest.OnAlignmentChanged(p, (vassal, evil, _) =>
+      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
       {
         RosterSwap.ApplyAlignment(vassal, evil);
         RosterSwap.Announce(evil ? GodfreyText : GennReturnText);

@@ -32,8 +32,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static Dictionary<player, string> ConquestTexts = new();
     // 0.84.0 (N66): track alignment per vassal so roster swaps fire ONLY when good <-> evil flips.
     internal static List<bool> LastEvil = new();
-    // 3-arg delegate avoids CSharp.lua prefix collision with Action<player> / Func<player, player> (LESSONS.md rule 9).
-    internal static Dictionary<player, System.Action<player, bool, int>> AlignmentHandlers = new();
+    // 0.85.0: (int seq, player vassal, bool evil) -- the int comes FIRST: the 0.84.0 (player, bool, int) form had
+    // Func<player, bool> (ObjectiveHqLost, TurningPointDef) as a prefix (LESSONS.md rule 9, delegate_source_check.py).
+    internal static Dictionary<player, System.Action<int, player, bool>> AlignmentHandlers = new();
     internal static int AlignmentSeq;
     internal static bool Running;
 
@@ -44,7 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       return i >= 0 && !WaitForCapture[i];
     }
 
-    internal static void OnAlignmentChanged(player vassal, System.Action<player, bool, int> handler, bool fireIfEvilNow = true)
+    internal static void OnAlignmentChanged(player vassal, System.Action<int, player, bool> handler, bool fireIfEvilNow = true)
     {
       AlignmentHandlers[vassal] = handler;
       var i = Vassals.IndexOf(vassal);
@@ -57,7 +58,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       if (fireIfEvilNow && evil)
       {
         AlignmentSeq++;
-        handler(vassal, true, AlignmentSeq);
+        handler(AlignmentSeq, vassal, true);
       }
     }
 
@@ -215,7 +216,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       if (AlignmentHandlers.TryGetValue(vassal, out var handler))
       {
         AlignmentSeq++;
-        handler(vassal, nowEvil, AlignmentSeq);
+        handler(AlignmentSeq, vassal, nowEvil);
       }
       else if (Alignment.IsOldGods(vassal))
       {

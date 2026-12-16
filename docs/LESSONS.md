@@ -23,7 +23,8 @@ C# to Lua (CSharp.lua)
 7. Small classes: at most ~200 Lua locals and ~55 initialized static fields per class; shared state `internal static`
    without `readonly`; `partial` does not help -- split.
 8. No compound assignment to an array element with a ternary / comparison on the right; compute into a local first.
-9. Callbacks get a distinctive delegate signature (`Func<unit>` next to `Action<unit>` broke map init).
+9. Callbacks get a distinctive delegate signature (`Func<unit>` next to `Action<unit>` broke map init); a shorter
+   `Func<A, B>` is a prefix of `Action<A, B, C>` too -- run `delegate_source_check.py` (0.85.0).
 10. A local named like a type (`timer timer`) hides the type in its whole block -- never add code to such a method.
 11. No `string.Replace` with text that may contain `%`.
 12. `dotnet build` of the CLI proves nothing: `compile_check.sh`, `check_refs.py`, `using_check.py`, `scope_check.py`.
@@ -43,6 +44,25 @@ Bot movement
 Process
 20. One change per build while hunting a bug; never an unversioned drop.
 21. After a change to code that runs in the first minute: one multiplayer game with two clients.
+
+Review (0.85.0)
+22. Never re-run one content generator alone: later passes edit its objects. Re-run it and every later pass, or make
+    the change in the newest pass (0.85.0: `minor_factions.py` reset 16 Defias / Centaur / furbolg objects).
+23. Compare factions by their type or name constant, never by a literal name (0.85.0: "Scarlet" and "Twilight's
+    Hammer" never matched -- the Scarlet temptation could not open).
+
+Terrain (0.85.1)
+24. Moving a block of terrain: re-path only the strip it leaves. Recomputing the pasted tiles from their corners drops
+    the doodads' baked pathing (the first run took Zandalar's mountains away).
+25. Water depth per cell = WaterHeight - Height (bilinear): deep from about 1.12, shallow from about 0.7. Some seas use
+    WaterHeight -1 (Nazjatar's shallows); `terrain_081.cell_value` assumes 1.
+26. After moving or sculpting sea, test who walks where (`layout_0851.py` prints it): one shallow edge joins a
+    sea-walk area to a continent (the first run joined Zin-Azshari to the Azshara coast).
+27. Closing an area with a rim: check the walls the area already has (often doodads with baked pathing, not cliffs --
+    Un'Goro's south wall is a tree line) and the preplaced units on the rim's line before choosing its shape. A pass
+    walkable along one line can still be shut by the wall beside it: scan the whole pass footprint (round 2's first
+    try sat Un'Goro's south pass in the tree wall; the first ellipse would have walled Spinebark Grove's CP and
+    Ahn'Qiraj's C'Thun buildings into the crater).
 
 ## Engine freezes
 
@@ -229,6 +249,16 @@ playtests. Details: `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md`; how to 
   turns -- always register arriving factions through `SwapFaction.RegisterArriving` (deadline shift + turn clamp).
 - Successors keep the player's colour (`Faction.SetPlayerColor`, set before the swap); WL deadlines of arriving
   factions count from the arrival (`ObjectiveExpire.ExpirationOffset`).
+
+- **Re-running an old generator reverts the later passes** (0.84.0 code, found in the 0.85.0 review): to drop the
+  Harpy faction, `minor_factions.py` was changed and run again. It rewrote every minor-faction object from its 0.7x
+  base -- Nafien's custom skills (`content_0813.py`), the Defias' pillage replacement (`content_0814.py`), the Centaur
+  khans and the furbolg buildings -- so the furbolg upgrades had no building left and two heroes had colliding
+  buttons. `check_hero_buttons.py` showed it only because the new collisions differed from the old ones. Rule: never
+  re-run one generator alone; diff `mapdata/` against the base and explain every changed object before a drop.
+- **Faction names in code** (0.85.0): the temptations compared `fac.Name == "Scarlet"` (the faction is "Scarlet
+  Crusade"), the alignment list `"Twilight's Hammer"` (the faction is "Twillight") -- neither ever matched, and no check
+  catches it. Compare with `is ScarletCrusadeFaction` or the faction's name constant.
 
 ## Map data files (offline, no game needed)
 

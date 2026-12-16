@@ -215,7 +215,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       {
         if (completingFaction.Player != null)
         {
-          OnRatchetRescued(completingFaction.Player);
+          OrcishHordeRatchet.OnRatchetRescued(completingFaction.Player);
         }
       }
     }
@@ -241,7 +241,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       {
         if (completingFaction.Player != null)
         {
-          StartTrade(completingFaction.Player);
+          OrcishHordeRatchet.StartTrade(completingFaction.Player);
         }
       }
     }

@@ -523,7 +523,7 @@ A0LE	main	used	Rejuvenation	(Druid of the Claw)	ACr2	-	-	nightelf	ReplaceableTex
 A0LG	main	used	Rain of Meteors(damage spell level 3)	-	AUin	yes	-	undead	ReplaceableTextures\CommandButtons\BTNInfernal.blp	-
 A0LI	main	used	Dragon form	(Nexus Dummy attack)	ACac	-	-	creeps	ReplaceableTextures\CommandButtons\BTNAzureDragon.blp	n0AC,nadw
 A0LM	main	used	Open Ship	-	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNLoad.blp	-
-A0LO	main	used	Income 10 gold per minute	-	ACav	-	-	creeps	ReplaceableTextures\CommandButtons\PASGoldPile.blp	n00M,n00P,n00Q,n00V,n011,n013,+77
+A0LO	main	used	Income 10 gold per minute	-	ACav	-	-	creeps	ReplaceableTextures\CommandButtons\PASGoldPile.blp	n00M,n00P,n00Q,n00V,n011,n013,+81
 A0LP	main	used	Frost Nova	(Kel'thuzad - Necromancer)	AUfn	yes	-	undead	ReplaceableTextures\CommandButtons\BTNGlacier.blp	E021,U026
 A0LQ	main	used	Demolish	(Raider, Outrider)	ANde	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNDemolish.blp	h01B,h054,nchr,o00S,o05K,orai
 A0LR	main	used	Ascend	(Arthas)	ANcl	-	-	undead	ReplaceableTextures\CommandButtons\BTNHelmofdomination.blp	Uear
@@ -547,7 +547,7 @@ A0MQ	main	used	Pulverize	(Alexandros)	Awar	-	-	human	ReplaceableTextures\Passive
 A0MR	main	used	Blood of Hakkar	(Sunken Temple)	ACua	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNUnholyAura.blp	vP31
 A0MU	main	used	Build Oil Rig	(Goblin - Oil Rig Constructor)	AIbg	-	-	orc	ReplaceableTextures\CommandButtons\BTNOilStation.blp	o06G
 A0MV	main	used	Heal	(gilneas)	Ahea	-	-	human	ReplaceableTextures\CommandButtons\BTNHealOn.blp	h04M
-A0MW	main	used	Income 15 gold per minute	-	ACav	-	-	creeps	ReplaceableTextures\CommandButtons\PASGoldPile.blp	md01,md02,md03,md04,n00B,n00F,+51
+A0MW	main	used	Income 15 gold per minute	-	ACav	-	-	creeps	ReplaceableTextures\CommandButtons\PASGoldPile.blp	md01,md02,md03,md04,n00B,n00F,+53
 A0MX	main	used	Resurrection	(Gilneas-Cleric)	AHre	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNResurrection.blp	h04M
 A0N2	main	used	Grasping Vines	(Treants)	AUau	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASGrasping_Vines.blp	n05H
 A0N4	main	used	Prescience	(Creep - Ethel Rethor)	AOfs	-	-	orc	ReplaceableTextures\CommandButtons\BTNStaffOfTeleportation.blp	h05I
@@ -1111,7 +1111,7 @@ AESC	main	used	Storm Cloud	(lurking tempest)	ANto	-	-	creeps	ReplaceableTextures
 AEah	main	used	Thorns Aura	(Brown - Cenarius)	AEah	yes	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNThorns.blp	E00P,Hhkl
 AEar	main	used	Trueshot Aura	(Green - Sylvanas. Light Blue - Tyrande)	AEar	yes	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNTrueShot.blp	E023,Etyr,Hvwd,o06Z
 AEbl	main	used	Blink	(Lor'themar)	AEbl	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNBlink.blp	H02E
-AEer	main	used	Entangling Roots	(Druids - Cenarius(Ghost))	AEer	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	E00P,OZa1,OZl4,OZu0
+AEer	main	used	Entangling Roots	(Druids - Cenarius(Ghost))	AEer	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	E00P,OZa1,OZl4
 AEev	main	used	Evasion	(Hero Skill) (Green / Light Blue - Illidan)	AEev	yes	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNEvasion.blp	OZg1,OZg2,OZg3,OZl1,OZp7,ZB88,+1
 AEfk	main	used	Fan of Knives	(Light Blue - Maiev)	AEfk	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNFanOfKnives.blp	EZn0,Ewrd,OZl1,OZp5
 AEim	main	used	Divine Storm	(velen)	AEim	yes	-	human	ReplaceableTextures\CommandButtons\BTNDH_Holy_Shields.blp	H09S,ZB88,ZF4B
@@ -1122,7 +1122,7 @@ AEsb	main	used	Skyfall	(Khaz Modan-Aerie Peak)	AEsb	-	-	human	ReplaceableTexture
 AEsf	main	used	Starfall	(Tyrande)	AEsf	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNStarfall.blp	Etyr,HZb4
 AEsh	main	used	Shadow Strike	(Gilneas - Tess)	AEsh	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNShadowStrike.blp	TGGN
 AEst	main	used	Scout	(Light Blue Elites)	AEst	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNScout.blp	h04L
-AEtq	main	used	Tranquility	(Brown - Cenarius)	AEtq	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNTranquility.blp	E00P,OZu0
+AEtq	main	used	Tranquility	(Brown - Cenarius)	AEtq	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNTranquility.blp	E00P
 AEvi	main	used	Metamorphosis	(Illidan)	AEvi	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNMetamorphosis.blp	Eevi,ZB88,ZF4B
 AFTF	main	used	Vampiric Attack	(CthunReward-Real)	AIva	-	yes	other	ReplaceableTextures\CommandButtons\BTNMaskOfDeath.blp	n06I,u013
 AFTI	main	used	Vampiric Attack	(CthunRewardIcon)	ACvp	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNVampiricAura.blp	n06I,u013
@@ -1196,7 +1196,7 @@ ANrc	main	used	Rain of Chaos	(Legion, Archimonde, Mannoroth)	ANrc	yes	-	undead	R
 ANrf	main	used	Rain of Fire	(Cho'gall, Varimathras)	ANrf	yes	-	orc	ReplaceableTextures\CommandButtons\BTNSpell_Shadow_RainOfFire.blp	OZa3,OZwh,U004,n0D1
 ANrg	main	used	Robo-Goblin	-	ANrg	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNROBOGOBLIN.blp	Nrob
 ANs1	main	used	Pocket Factory	(Shredders)	ANs1	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPocketFactory.blp	o04Q,oZkh
-ANsg	main	used	Tornado	(Al'Akir)	ANsg	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNTornado.blp	OZu0,U01S
+ANsg	main	used	Tornado	(Al'Akir)	ANsg	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNTornado.blp	U01S
 ANsy	main	used	Pocket Factory	-	ANsy	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNPocketFactory.blp	NZa0,NZk3,Nrob,Ntin
 ANtr	main	used	Troll Regeneration	(Orcish Horde)	ANtr	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNRegenerate.blp	n08E,nftk,o071,odoc,ohun,otbk,+1
 ANwk	main	used	Wind Walk	(Sentinels)	ANwk	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWindWalkOn.blp	-
@@ -1380,8 +1380,8 @@ AZl3	main	used	Command Aura	(Centaur Khan)	ACac	-	-	orc	ReplaceableTextures\Pass
 AZl4	main	used	Thorns Aura	(Centaur Khan)	ACah	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNThorns.blp	OZl4
 AZl5	main	used	Healing Ward	(Centaur Shaman)	Ahwd	-	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	nZl5
 AZl6	main	used	Gale Winds	(Centaur Shaman)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNTornado.blp	nZl5
-AZl7	main	unused	Centaur Stampede	(Khan Ablinh)	ANst	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCentaur.blp	-
-AZl8	main	unused	Mirror Image	(Khan Shodo)	AOmi	yes	-	orc	ReplaceableTextures\CommandButtons\BTNMirrorImage.blp	-
+AZl7	main	used	Centaur Stampede	(Khan Ablinh)	ANst	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCentaur.blp	OZl1
+AZl8	main	used	Mirror Image	(Khan Shodo)	AOmi	yes	-	orc	ReplaceableTextures\CommandButtons\BTNMirrorImage.blp	OZl4
 AZm0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZm0,oZm1,oZm2
 AZm1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZma
 AZm2	main	used	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	oZmb
@@ -1427,19 +1427,19 @@ AZs8	main	used	Kaja'mite Rush	(Kaja'mite Works)	SCae	-	-	creeps	ReplaceableTextu
 AZs9	main	used	Ursoc's Den (Armor)	(Furbolg)	AId1	-	yes	other	-	-
 AZsa	main	used	Ursoc's Den (Frost Hardened)	(Furbolg)	ACrk	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNThickFur.blp	-
 AZt0	main	used	Purify	-	Afae	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNSpell_Holy_Renew.blp	HZy4,HZya
-AZt1	main	used	Plunder	(Defias)	ACev	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPillage.blp	EZn0,nZt0,nZt1
-AZt2	main	used	Throw Net	(Shattered Legacies 0.81.4)	ACen	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	-
-AZt3	main	used	Brutal Stomp	(Shattered Legacies 0.81.4)	Awrs	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWarStomp.blp	-
-AZt4	main	used	Hamstring	(Shattered Legacies 0.81.4)	ACcr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCripple.blp	-
-AZt5	main	used	Poisoned Blade	(Shattered Legacies 0.81.4)	ACss	-	-	creeps	ReplaceableTextures\CommandButtons\BTNShadowStrike.blp	-
+AZt1	main	used	Plunder	(Defias)	ACev	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPillage.blp	EZn0,HZp6,OZp5,nZp0,nZp1,nZp2,+4
+AZt2	main	used	Throw Net	(Shattered Legacies 0.81.4)	ACen	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	nZp4
+AZt3	main	used	Brutal Stomp	(Shattered Legacies 0.81.4)	Awrs	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWarStomp.blp	nZp4
+AZt4	main	used	Hamstring	(Shattered Legacies 0.81.4)	ACcr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCripple.blp	nZp3
+AZt5	main	used	Poisoned Blade	(Shattered Legacies 0.81.4)	ACss	-	-	creeps	ReplaceableTextures\CommandButtons\BTNShadowStrike.blp	nZp3
 AZt6	main	used	Shackle	(Shattered Legacies 0.81.4)	ACsw	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSlowOn.blp	nZt0
 AZt7	main	used	Fire Bolt	(Shattered Legacies 0.81.4)	ACfb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFireBolt.blp	nZt0
 AZt8	main	used	Smoke Bomb	(Shattered Legacies 0.81.4)	ACtc	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemThunderclap.blp	nZt1
 AZt9	main	used	Kaboom!	(Shattered Legacies 0.81.4)	Asds	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	nZt1
 AZta	main	used	Loot the Dead	(Forsaken Undertaker)	ACev	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCannibalize.blp	uZt0
-AZu0	main	used	Ancestral Totem	(Nafien)	ANcl	yes	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	-
-AZu1	main	used	Bear's Charge	(Nafien)	ANcl	yes	-	orc	ReplaceableTextures\CommandButtons\BTNAbility_Warrior_Charge.blp	-
-AZu2	main	used	Avatar of Ursoc	(Nafien)	ANav	yes	-	other	ReplaceableTextures\CommandButtons\BTNAvatarOn.blp	-
+AZu0	main	used	Ancestral Totem	(Nafien)	ANcl	yes	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	OZu0
+AZu1	main	used	Bear's Charge	(Nafien)	ANcl	yes	-	orc	ReplaceableTextures\CommandButtons\BTNAbility_Warrior_Charge.blp	OZu0
+AZu2	main	used	Avatar of Ursoc	(Nafien)	ANav	yes	-	other	ReplaceableTextures\CommandButtons\BTNAvatarOn.blp	OZu0
 AZu3	main	used	Ancestral Healing Aura	(Ancestral Totem)	Aoar	-	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	oZu3
 AZu4	main	used	Ancestral Protection Aura	(Ancestral Totem)	AHad	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNDevotion.blp	oZu3
 AZu5	main	used	Ancestral Ferocity Aura	(Ancestral Totem)	AOae	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNCommand.blp	oZu3
@@ -1517,7 +1517,7 @@ AZyo	main	used	ClawUrsocsBlessingArmor	(Furbolg)	AId1	-	yes	other	-	-
 AZyp	main	used	ClawUrsocsBlessingRegen	(Furbolg)	Arel	-	yes	other	ReplaceableTextures\CommandButtons\BTNRingSkull.blp	-
 AZyq	main	used	ClawDeadwoodCorruption	(Furbolg)	AItg	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	-
 AZyr	main	used	ClawTribalHaste	(Furbolg)	AIsx	-	yes	other	ReplaceableTextures\CommandButtons\BTNGlove.blp	-
-AZys	main	used	Entangling Roots	(Nafien)	AEer	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	-
+AZys	main	used	Entangling Roots	(Nafien)	AEer	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	OZu0
 AZyt	main	used	Entangling Roots (spread)	(dummy)	AEer	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	-
 AZz0	main	used	Will of the Emperor	(Statue of Thaurissan)	AHad	yes	-	human	ReplaceableTextures\PassiveButtons\PASBTNImmolation.blp	-
 AZz1	main	used	Titanforged	(Permanent Immolation)	Apig	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNImmolation.blp	IZi2
@@ -3665,7 +3665,7 @@ ANsl	stock	used	Soul Preservation	(Malganis)	ANsl	yes	-	creeps	ReplaceableTextur
 ANso	stock	used	Soul Burn	-	ANso	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNSoulBurn.blp	-
 ANsq	stock	unused	Summon Quilbeast	-	ANsq	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNQuillBeast.blp	-
 ANss	stock	used	Spell Shield	(Amulet)	ANss	-	yes	other	ReplaceableTextures\CommandButtons\BTNSpellShieldAmulet.blp	spsh
-ANst	stock	used	Stampede	-	ANst	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNStampede.blp	OZl1
+ANst	stock	used	Stampede	-	ANst	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNStampede.blp	-
 ANsw	stock	unused	Summon Hawk	-	ANsw	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNWarEagle.blp	-
 ANt2	stock	used	Spiked Shell	(2,2 Button Pos)	ANt2	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNThornShield.blp	ntrd
 ANta	stock	used	Taunt	(Neutral Hostile)	ANta	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPandaTaunt.blp	-
@@ -3675,9 +3675,9 @@ ANto	stock	used	Tornado	-	ANto	yes	-	creeps	ReplaceableTextures\CommandButtons\B
 ANvc	stock	used	Volcano	-	ANvc	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNVolcano.blp	-
 ANwm	stock	unused	Watery Minion	-	ANwm	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNMurgulTideWarrior.blp	-
 AObu	stock	unused	Build (Orc)	-	AObu	-	-	orc	ReplaceableTextures\CommandButtons\BTNBasicStruct.blp	-
-AOeq	stock	used	Earthquake	-	AOeq	yes	-	orc	ReplaceableTextures\CommandButtons\BTNEarthquake.blp	OZl4
+AOeq	stock	used	Earthquake	-	AOeq	yes	-	orc	ReplaceableTextures\CommandButtons\BTNEarthquake.blp	-
 AOfs	stock	used	Far Sight	-	AOfs	yes	-	orc	ReplaceableTextures\CommandButtons\BTNFarSight.blp	-
-AOhw	stock	used	Healing Wave	-	AOhw	yes	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWave.blp	OZl4,OZu0
+AOhw	stock	used	Healing Wave	-	AOhw	yes	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWave.blp	OZl4
 AOhx	stock	used	Hex	-	AOhx	yes	-	orc	ReplaceableTextures\CommandButtons\BTNHex.blp	HZp6,OZl2,o06X
 AOls	stock	used	Voodoo Spirits	-	AOls	yes	-	orc	ReplaceableTextures\CommandButtons\BTNLocustSwarm.blp	-
 AOs2	stock	unused	Shockwave	(Cairne)	AOs2	yes	-	orc	-	-
@@ -3817,7 +3817,7 @@ Arsp	stock	used	Stampede	(Rexxar)	Arsp	yes	-	creeps	ReplaceableTextures\CommandB
 Arsq	stock	used	Summon Quilbeast	(Rexxar)	Arsq	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNQuillBeast.blp	-
 Arsw	stock	used	Serpent Ward	(Rokhan)	Arsw	yes	-	orc	ReplaceableTextures\CommandButtons\BTNSerpentWard.blp	o06X
 Asac	stock	used	Sacrifice	(Sacrificial Pit)	Asac	-	-	undead	ReplaceableTextures\CommandButtons\BTNSacrifice.blp	-
-Asal	stock	used	Pillage	-	Asal	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNPillage.blp	HZp6,OZp5,nZp0,nZp1,nZp2,nZp3,+1
+Asal	stock	used	Pillage	-	Asal	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNPillage.blp	-
 Asb1	stock	used	Submerge	(Myrmidon)	Asb1	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 Asb2	stock	used	Submerge	(Royal Guard)	Asb2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 Asb3	stock	used	Submerge	(Snap Dragon)	Asb3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
@@ -3853,7 +3853,7 @@ Augh	stock	used	Shade	(Icon)	Augh	-	-	undead	ReplaceableTextures\PassiveButtons\
 Ausm	stock	used	Skeletal Mastery	(Icon)	Ausm	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNSkeletonMage.blp	-
 Auuf	stock	used	Incite Unholy Frenzy	-	Auuf	-	-	undead	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 Avng	stock	used	Spirit of Vengeance	-	Avng	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAvengingWatcherOn.blp	-
-Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,el06,even,h00O,h01O,h02W,+84
+Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,el06,even,h00O,h01O,h02W,+85
 Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	-
 Awh2	stock	unused	Gather	(Wisp Gold and Lumber - Ancient Spirits)	Awh2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZa1,nZy3

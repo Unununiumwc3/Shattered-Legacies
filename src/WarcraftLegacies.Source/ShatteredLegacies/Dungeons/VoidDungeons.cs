@@ -7,7 +7,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
 {
   // 0.83.0, void-area dungeons (FEATURES.md "Void dungeons"): three 24p dungeons copied into the void
   // (tools/shattered-legacies/terrain/copy_area.py), each reached through one waygate pair:
-  //   - Nazjatar     (24p Nazjatar)                         circle by WL's Nazjatar CP beside the Maelstrom
+  //   - Nazjatar     (24p Nazjatar)                         circle at Zin-Azshari (0.85.1: WL's Nazjatar CP, moved north-west of the Maelstrom)
   //   - Shadowforge  (24p Blackrock Depths / Molten Core)   WL's Shadowforge City building (Awrp since 0.84)
   //   - Deadmines    (24p Temple of Ahn'Qiraj, redecorated as a mine in 0.84)   a gold mine in Westfall
   // Their CPs are preplaced (DungeonObjects, Neutral Hostile, tools/shattered-legacies/content/void_dungeons.py).
@@ -49,7 +49,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       // 0.81.1 (the void rearranged, tools/shattered-legacies/terrain/void_layout_0811.py): between Outland and Argus
       Nazjatar = Make("Nazjatar", new Rectangle(9472f, -32000f, 17280f, -26624f), circle, 14144f, -30080f,
         14144f, -30336f);
-      Nazjatar.PlaceEntrance(circle, -3744f, -3552f, -3744f, -3808f);
+      Nazjatar.PlaceEntrance(circle, -3744f, 2464f, -3744f, 2208f); // 0.85.1: at Zin-Azshari (layout_0851.py, +6016)
 
       Shadowforge = Make("Shadowforge", new Rectangle(-20736f, 21120f, -14208f, 24832f), circle, -16928f, 23230f,
         -16928f, 22980f); // 0.81.1: 3712 east

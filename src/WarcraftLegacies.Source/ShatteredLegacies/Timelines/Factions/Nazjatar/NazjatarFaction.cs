@@ -58,7 +58,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         "The Heart of Azeroth pulses beneath the Eternal Palace, and the old outpost of Nazjatar beside the "
         + "Maelstrom guards the way down. Hold both and the deep sends its immortal guardians.",
         "BTNFacelessMadness", "Immortal Guardians can be trained at the Depth Void Portal",
-        NazjatarObjects.QuestGuardians, UNIT_N04Y_NAZJATAR, DungeonObjects.HeartOfAzeroth));
+        NazjatarObjects.QuestGuardians, UNIT_N04Y_ZIN_AZSHARI, DungeonObjects.HeartOfAzeroth));
     }
   }
 

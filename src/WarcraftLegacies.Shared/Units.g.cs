@@ -723,7 +723,7 @@ public static class Units
   public const int UNIT_N04V_NORTHERN_HIGHLANDS = 1848652886;
   public const int UNIT_N04W_HAVENSHIRE = 1848652887;
   public const int UNIT_N04X_YSONDRE = 1848652888;
-  public const int UNIT_N04Y_NAZJATAR = 1848652889;
+  public const int UNIT_N04Y_ZIN_AZSHARI = 1848652889;
   public const int UNIT_N04Z_KEZAN = 1848652890;
   public const int UNIT_N050_ZULDAZAR = 1848653104;
   public const int UNIT_N051_NETHER_DRAGON_CREEP = 1848653105;

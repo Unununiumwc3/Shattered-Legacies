@@ -3,8 +3,8 @@
     "TypeId": 1496461380,
     "Variation": 1,
     "Position": {
-      "X": -4292.0645,
-      "Y": 1241.8828,
+      "X": -2500.0645,
+      "Y": -3046.1172,
       "Z": 65.42215
     },
     "Rotation": 4.072726,
@@ -19,26 +19,5 @@
     "MapItemTableId": -1,
     "ItemTableSets": [],
     "CreationNumber": 16400
-  },
-  {
-    "TypeId": 1868713806,
-    "Variation": 5,
-    "Position": {
-      "X": -4336.2207,
-      "Y": 1177.6797,
-      "Z": -176.3404
-    },
-    "Rotation": 3.2463124,
-    "Scale": {
-      "X": 0.86153644,
-      "Y": 0.86153644,
-      "Z": 0.86153644
-    },
-    "SkinId": 1868713806,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 17047
   }
 ]

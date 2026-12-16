@@ -12,9 +12,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
   // can be conquered as their last seat (enabling N68's "Hakkar lost / Vol'jin returns").
   internal static class ZandalariFallback
   {
-    internal const float StartX = -3776f;
-    internal const float StartY = -15104f;
-    private static readonly Rectangle Base = new(-6400f, -17920f, -2400f, -14656f);
+    // 0.85.1: Zandalar moved 2048 east, 512 south (terrain/layout_0851.py)
+    internal const float StartX = -1728f;
+    internal const float StartY = -15616f;
+    private static readonly Rectangle Base = new(-4352f, -18432f, -352f, -15168f);
 
     private static readonly int[] ArmyTypes =
     {

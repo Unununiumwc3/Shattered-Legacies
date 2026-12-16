@@ -20,7 +20,7 @@ public sealed class QuestSubduing : QuestData
   {
     AddObjective(new ObjectiveControlLevel(UNIT_N00P_THE_ABYSS, 5));
     AddObjective(new ObjectiveControlLevel(UNIT_N028_MAELSTROM, 5));
-    AddObjective(new ObjectiveControlLevel(UNIT_N04Y_NAZJATAR, 5));
+    AddObjective(new ObjectiveControlLevel(UNIT_N04Y_ZIN_AZSHARI, 5)); // [SL] 0.85.1: WL's Nazjatar CP is Zin-Azshari
     AddObjective(new ObjectiveSelfExists());
     ResearchId = UPGRADE_RSW3_QUEST_COMPLETED_SUBDUING_NEPTULON;
   }

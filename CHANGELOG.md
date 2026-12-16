@@ -5,6 +5,139 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.85.1 - The new layout: the south and the Great Sea, Un'Goro closed, the Veil of Uldum
+
+The maintainer's direction (2026-12-16, `docs/DESIGN.md` "Map layout 0.85.1"): more distance between the Old Gods
+and the Horde, real room for the trolls, in the spirit of the lore -- a complete new layout first; round 2 (same day)
+adds the south's seals: Un'Goro closed by its eruption, Uldum hidden behind the titans' veil. The Scarab Wall, labels
+and dungeons follow (`docs/TODO.md` N77 - N83). The north and the middle of Kalimdor are unchanged.
+
+### Map
+
+- **The new layout** (`tools/shattered-legacies/terrain/layout_0851.py`, one-shot; `docs/FEATURES.md` "The new
+  layout"):
+  - **Nazjatar -> Zin-Azshari**: WL's naga ruins (east of Durotar) stand north-west of the Maelstrom now, on WL's
+    The Abyss; their CP is renamed **Zin-Azshari** (`n04Y`, `UNIT_N04Y_ZIN_AZSHARI`; Azshara's sunken capital --
+    Nazjatar itself is the city on the sea floor, the dungeon), with Nazjatar's gate (`VoidDungeons.cs`) and WL's
+    `Regions.Nazjatar` (Quel'thalas' channel). A shallow channel joins it to the Maelstrom's ring; ships and flyers
+    only.
+  - **The Abyss is no area any more**: its CP (`n00P` -- the Black Empire's and Skywall's quests need it), hydras,
+    `Regions.TheAbyss` and Xal'atath's spot moved into the Maelstrom's shallow ring (south-west of the Maelstrom).
+  - **The Echo Isles cluster, spread out** over the old Nazjatar sea: Darkspear Isle (the Echo Isles grown east),
+    **Bloodtalon Shore** to the east, **Spitescale Cove** (new CP, 10) to the north-east; a chain of shallow fords
+    Echo Isles -> Bloodtalon -> Spitescale.
+  - **Zandalar** moved 2048 east and 512 south. **Tel'Abim** (new CP, 10) is the hub of the strait: shallow fords to
+    **Alcaz Isle** (and so Dustwallow Marsh), to **Kezan** and to **Zandalar** -- none to Tanaris / Gadgetzan (22,500
+    walking from Gadgetzan). Kezan and Zandalar can be walked to from Kalimdor now. The void south-east of Zandalar is
+    sea; a void rim stays round Outland (ships cannot reach it).
+  - **Ahn'Qiraj grows south**: new land below the Tunnels of Ahn'Qiraj, **Hive'Regal** and **Hive'Zora** (new CPs,
+    15 each); not joined to the Throne of the Four Winds or the Vortex Pinnacle.
+  - **The Black Empire grows south** until it meets the Nerubian Tunnels' north end (the tunnels' seals unchanged);
+    its new land has its own CP, **Vault of Y'Shaarj** (10). The plateau south of Twilight Landing gets **Twilight
+    Base Camp** (10). (Both names are lore spirit, not lore places.)
+- **Un'Goro Crater is closed** (`Terrain/UngoroCrater.cs`): a rock rim (cliff level 3) round the crater, the crater's
+  floor unchanged; three passes -- north (Spinebark Grove), south-east (Tanaris), south (Uldum) -- sealed by five
+  invulnerable rocks each. The crater's own volcano (the doodad `D05Q`, unchanged) erupts while it is closed: lava
+  boulders (WC3's Volcano missile) fly from the cone, spreading until they cover the floor (show only). **Turn 12**:
+  "the eruption is weakening" -- the rocks die, and a boulder hits a random spot of the crater every 4 s (120 damage,
+  everyone there, no structures). Creeps that stood where the rim rises stepped onto the floor.
+- **The Veil of Uldum** (`Terrain/UldumVeil.cs`, blocker type `BZv0` "Veil of Uldum", a golden shield based on
+  `LTrc`): 26 blockers from Un'Goro's rim to the sea between Uldum and Tanaris. Uldum (with the Lost City) is closed:
+  in only through the veil when **the titans' cloak fails (turn 18)**, through Un'Goro's south pass (turn 12) and
+  through the aqir tunnel (always). Flyers are not stopped (as at every seal). Silithus -> Tanaris is 15,000 walking
+  while the south is sealed (9,000 before).
+- **The aqir tunnel** (`Terrain/AqirTunnel.cs`, gate type `nZvu`): a short portal pair through the hill between
+  Ahn'Qiraj's outer terrace and Uldum (like WL's Grim Batol Tunnels; the hill is unchanged), open and invulnerable.
+- Moved with the layout: the ferries Eldarath <-> Zin-Azshari and Echo Isles <-> The Abyss (`AiConfig.Portals`), the
+  Nazmir piers, the Zandalari fallback's seat, the Atal'Dazar recall point, WL's Zuldazar / Vol'dun shores
+  (`ShoreSetup`, `[SL]`), Xal'atath's spot (`QuestBladeoftheBlackEmpire`, `[SL]`), WL's Nazjatar CP's name in
+  `QuestQueensArchive` / `QuestSubduing` (`[SL]`, the constant only). The satyrs' tree list is regenerated.
+- The new CPs are in `content/void_dungeons.py` (one list of the fork's CPs). The minimap still shows the old layout
+  (TODO N83).
+- Test: `-testlayout status | ungoro | veil` opens Un'Goro / the veil at once (`docs/TESTING.md`).
+- Docs: `docs/DESIGN.md` "Map layout 0.85.1", `docs/FEATURES.md` "The new layout", `docs/TODO.md` N76 - N83,
+  `docs/LESSONS.md` rules 24 - 27.
+
+### Bot
+
+- Regenerated for the layout: the route graph (`AiRoutes.g.cs`, `ROUTES.md`: 198 CPs, 1011 edges, 18 rock groups --
+  Un'Goro's passes and the veil are rock groups, `gen_routes.py` counts `BZv0` as removable), the ferries' lanes
+  (`AiLanes.g.cs`), the landmass grid (`AiGeography.cs`: Zandalar, Tel'Abim and Kezan belong to Kalimdor's landmass
+  now, the Zin-Azshari / Maelstrom / Abyss chain stays its own). The aqir tunnel needs nothing: every active waygate
+  is a portal edge. The bot does not avoid the crater's hazard yet.
+
+## 0.85.0 - The timeline direction built (N57 - N74, C6), and the review's fixes
+
+The maintainer's unversioned commit `22d27b79` ("Timeline direction (N57-N74) and naval flyer transport (C6)") built
+the 0.84.0 direction in one go; this version gives it its number and its changelog, and fixes what the review found.
+First playtest of `22d27b79`: the map loads with the scoreboard and ran 3 minutes without visible errors.
+
+### Map
+
+Built in `22d27b79` (the details: `docs/FEATURES.md`, "Diplomatic Accords, Temptations & Faction Interactions"; the
+designs: `docs/DESIGN.md`, "Timelines" 8 and 15 - 17):
+- **The trolls (P9, Darkspear Tribe)**: a new player slot in `Info.json` (Horde force, `sloc` at Sen'jin Village,
+  "18 Players"); `TrollStart.cs` (Sen'jin's buildings become Zandalari ones, a Great Hall, gatherers, Vol'jin; Zalazane
+  holds the Echo Isles -- "Retake the Echo Isles"); Zandalar as their soft fallback; the Tauren get Mok'Morokk
+  ("Stonemaul Champion") instead of Rokhan.
+- **Pairings**: the Orcish Horde's fallback is the **Bilgewater Cartel** (Kezan renamed; Ratchet Outpost and the Kezan
+  trade zeppelin quests); the Sentinels' fallback the **Satyrs of Satyrnaar** (Xavius, Alzzin, Zevrim; corrupted Night
+  Elf buildings; "Corrupt the Forest", Shaladrassil, the Teldrassil channel); the Harpy faction removed (the
+  Broodmother stays, a quest); Kul Tiras' fallback file removed (Gilneas); the Scarlet Crusade's fallback with
+  Balnazzar; the furbolgs' Deadwood names.
+- **Alignment, roster swaps, exile** (`Timelines/Core/Alignment.cs`, `RosterSwap.cs`, `Exile.cs`, `Conquest.cs`):
+  good / evil by team; a vassal's roster changes when its master changes sides.
+- **The Legion's temptation slot and the Horde chain** (`TemptationManager.cs`, `TemptationChains.cs`): Kil'jaeden on
+  Argus, 500-gold offers to weakened orcs (D18), Forsaken (D21) and Scarlet Crusade (D22), 90 s to answer; the orcs'
+  acceptance replaces Thrall with Neeru Fireblade and opens D19 (Tauren -> Night Elves) and D20 (trolls: Vol'jin
+  Warchief, or Zul, the Old Gods and Hakkar); Sunfury summoning Kil'jaeden closes the slot for good.
+- **Events**: the Fireland Invasion for Ahn'qiraj (turn 8 research, turn 15 at the latest; with Ahn'qiraj defeated it
+  comes for Neutral Aggressive -- *decided* fine); Magtheridon chained at the Black Citadel ("Unchain the Pit Lord" for
+  the Legion; the Fel Horde gets O'mrogg); the Consortium's Contract and a stronger Dimensius; the Scourge's early
+  Ebon Blade ("The Lich King's Knights"); Skywall without its Firelands content.
+- **C6 flyers by ship** (`Terrain/AirTransport.cs`): when the engine's Load refuses a flyer (Deathwing, Kalecgos'
+  dragon form, unflyable coasts), the ship takes it anyway ("Unload Flyers").
+
+Fixed in 0.85.0 (the review of `22d27b79`):
+- **Five quest rewards could never run**: the nested quest classes called their outer class's methods unqualified
+  (`check_refs.py`) -- Unchain Magtheridon, Blood of the Soulflayer (Hakkar), The Lich King's Knights (early Ebon
+  Blade), Ratchet Outpost and Trade with Kezan. Now qualified.
+- **A delegate shape that can break the map** (`docs/LESSONS.md` rule 9): `Conquest`'s alignment handlers were
+  `Action<player, bool, int>`, and `Func<player, bool>` is a prefix of it. Now `Action<int, player, bool>` (sequence
+  first); `delegate_source_check.py` passes again.
+- **The Scarlet temptation (D22) never opened**: it looked for the faction name "Scarlet" (the faction is "Scarlet
+  Crusade"). Now `is ScarletCrusadeFaction`; the slot remembers the real name.
+- **Alignment by faction name**: "Twilight's Hammer", "Illidari" and "Satyrs" matched no faction -- now the factions'
+  name constants (Twilight's Hammer, Dragonmaw, Nazjatar, the Satyrs).
+- **16 Defias, Centaur and furbolg objects were reset to their old data** (re-running `minor_factions.py` for the
+  Harpies undid `content_0813.py` / `content_0814.py`): Nafien's skills (and his button collisions), the pillage
+  replacement of Ratsbon, Clessington and the Defias units, the Centaur khans and the Great Chieftain's War Tent, the
+  Totem Lodge and the Shrine of Ursoc (the furbolg upgrades had no building). Restored from 0.84.0; the content index
+  is regenerated.
+- **The trolls' start units were not paused** during the opening cinematic: `StartArea.Take` -> `Rescue` unpauses;
+  now every unit a start area hands over joins the cinematic's paused units (no effect after the cinematic), and
+  Zalazane too.
+- **`-testtempt`** (debug builds, `Testing/TemptationTest.cs`): status, weaken, offer, chain, accept / refuse, Hakkar,
+  Kil'jaeden's departure and reset -- the temptations without waiting (`docs/TESTING.md`, "Temptation test").
+- Docs: `docs/DESIGN.md` -- the main map's 20 player slots, the satyrs' trees are doodads (they stay green, only the
+  ground changes), the invasion's Neutral Aggressive case, the trolls' start-area problem with measurements and
+  options (new TODO N76); `docs/TODO.md` -- the 0.85.0 checks, N76, N61b; `docs/LESSONS.md` rules 22 and 23.
+
+### Bot
+
+From `22d27b79`:
+- `AiConfig`: early quests "Ratchet Outpost" (was "The Darkspear Trolls"), "Retake the Echo Isles", "Stonemaul
+  Champion".
+- `AiQuestAutoComplete`: the trolls' start quests (Darkspear Tribe, Zandalari Empire, Troll Empire) are exempt.
+- `AiMissions`: the Ragnaros mission is skipped when the pedestal is missing or hidden (WL's pedestal quest is gone).
+- `AiRecall`: the cliff check now applies to flyers too.
+- `AiFerries`: unloads beside the pier fall back to the pier when an offset lies over water, an unflyable cell or
+  another cliff level.
+- `AiApi`: goal-kind constants for the fork (`GoalAttackPoint` ... `GoalHoldPoint`); generated data
+  (`AiData.g.cs`, `AiBuildData.g.cs`, `AiAutocast.g.cs`) for the new objects.
+- Bots answer temptations with one roll (35 % accept, 65 % after losing CPs) and the Legion bot buys an offer as soon
+  as one is open; the Ahn'qiraj bot researches the Fireland Invasion at turn 8.
+
 ## 0.84.0 - The timeline direction: new pairings, the troll start, the first temptations (docs only)
 
 ### Map

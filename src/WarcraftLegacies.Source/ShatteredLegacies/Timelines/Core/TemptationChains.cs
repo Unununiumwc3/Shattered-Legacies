@@ -78,7 +78,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       AiApi.LogPin("D20 Trolls accepted -> Old Gods, Vol'jin exiled, Hakkar quest added (P" + I2S(GetPlayerId(p)) + ")");
     }
 
-    private static void OnTrollAlignmentChanged(player p, bool evil, int seq)
+    private static void OnTrollAlignmentChanged(int seq, player p, bool evil)
     {
       if (evil)
       {
@@ -205,7 +205,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       AiApi.LogPin("D21 Forsaken accepted -> Legion, Sylvanas phase " + I2S(phase) + " exiled (P" + I2S(GetPlayerId(p)) + ")");
     }
 
-    private static void OnForsakenAlignmentChanged(player p, bool evil, int seq)
+    private static void OnForsakenAlignmentChanged(int seq, player p, bool evil)
     {
       if (evil)
       {
@@ -322,7 +322,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       protected override string RewardDescription =>
         "Summon Hakkar the Soulflayer (once per game; lost permanently if a good power conquers Zuldazar)";
 
-      protected override void OnComplete(Faction completingFaction) => SummonHakkar(completingFaction);
+      protected override void OnComplete(Faction completingFaction) => TemptationChains.SummonHakkar(completingFaction);
     }
   }
 }

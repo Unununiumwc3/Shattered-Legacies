@@ -18,7 +18,7 @@ public sealed class QuestQueensArchive : QuestData
     "Queen Azshara studied many forms of arcane knowledge, some darker than others. With access to her library and enough time, the highborn scholares could uncover her secrets",
     @"ReplaceableTextures\CommandButtons\BTNBloodElfWizard.blp")
   {
-    AddObjective(new ObjectiveControlLevel(UNIT_N04Y_NAZJATAR, 8));
+    AddObjective(new ObjectiveControlLevel(UNIT_N04Y_ZIN_AZSHARI, 8)); // [SL] 0.85.1: WL's Nazjatar CP is Zin-Azshari
     AddObjective(new ObjectiveChannelRect(Regions.Nazjatar, "Nazjatar", rommath, 80, 270));
     ResearchId = UPGRADE_R075_QUEST_COMPLETED_THE_QUEEN_S_ARCHIVE;
   }
