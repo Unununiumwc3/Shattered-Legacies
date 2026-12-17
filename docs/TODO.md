@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.3.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.4.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --

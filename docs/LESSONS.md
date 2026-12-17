@@ -74,6 +74,9 @@ Terrain (0.85.1)
 30. Python's `json.dumps` does not write the map's JSON style (War3Net escapes `'`, `<`, `>`, `&`, `+` as `\uXXXX` and
     writes floats like `4.7683716E-07`): rewrite only the files whose content changes, with the map's escapes
     (`content/fixes_0853.py`: `dumps`), or every touched file shows a noisy diff.
+31. Object data fields can be stored per level -- a research's name (`gnam`) has `"Level": 1`. Setting a field means
+    changing the entry it already has, at every level; an extra entry without a level is ignored by the game while
+    the JSON checks pass (0.85.4: "The Empire Reborn" kept "City of Gold"). Read the file back after a data fix.
 
 ## Engine freezes
 

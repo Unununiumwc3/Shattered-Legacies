@@ -60,10 +60,19 @@ def rewrite(path, fn):
 
 
 def set_mod(d, fid, value, typ=None, level=None):
-    for m in d["Modifications"]:
-        if m["Id"] == fid and m.get("Level") == level:
-            m["Value"] = value
-            return
+    """Set a field. With level None it sets the field at EVERY level it has -- a name like gnam is stored with
+    "Level": 1 on researches, and a second entry without a level does not win in game (0.85.4: RZx0 kept "City of
+    Gold"). Entries without a level that duplicate a leveled one are dropped."""
+    mods = d["Modifications"]
+    same = [m for m in mods if m["Id"] == fid and (level is None or m.get("Level") == level)]
+    if level is None and any(m.get("Level") is not None for m in same):
+        for m in [m for m in same if m.get("Level") is None]:
+            mods.remove(m)
+        same = [m for m in same if m.get("Level") is not None]
+    for m in same:
+        m["Value"] = value
+    if same:
+        return
     m = {}
     if level is not None:
         m["Level"] = level
@@ -71,7 +80,7 @@ def set_mod(d, fid, value, typ=None, level=None):
     if typ is not None:
         m["Type"] = typ
     m["Value"] = value
-    d["Modifications"].append(m)
+    mods.append(m)
 
 
 def write_new(kind_dir, oid, base, mods, zh_name=None):

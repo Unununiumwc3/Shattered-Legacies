@@ -89,7 +89,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       }
 
       AllLegends.Orc.Voljin.ForceCreate(p, new Point(StartX + 260f, StartY + 160f), 270f);
-      StartCps.Force(p, DungeonObjects.SpitescaleCove);
+      GiveCove(p, "start");
+      KeepCove(p);
       if (AllLegends.Orc.Voljin.Unit != null)
       {
         CinematicMode.AddPausedUnit(AllLegends.Orc.Voljin.Unit);
@@ -131,6 +132,49 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Trolls start on P9 at Spitescale Cove (Echo Isles under Zalazane, Sen'jin waits)");
+    }
+
+    // 0.85.4 (maintainer's dump 0:14): the Cove's CP was still Neutral Hostile after the start -- the bot then thought
+    // its home unsafe (an enemy within 650) and built its first War Camp on Durotar. Given here, logged (pinned) with
+    // what happened, and kept for the first minute: whoever takes it back from the trolls in that time (logged with
+    // the owner) loses it again.
+    private const float CoveWatch = 60f;
+
+    private static void GiveCove(player p, string why)
+    {
+      var cp = AiApi.SafeCp(DungeonObjects.SpitescaleCove);
+      if (cp == null || cp.Unit == null)
+      {
+        AiApi.LogPin("trolls: Spitescale CP not found (" + why + ")");
+        return;
+      }
+
+      var owner = GetOwningPlayer(cp.Unit);
+      if (owner == p)
+      {
+        return;
+      }
+
+      AiApi.LogPin("trolls: Spitescale CP given (" + why + ", was " + GetPlayerName(owner) + " #" + I2S(GetPlayerId(owner)) + ")");
+      StartCps.Force(p, DungeonObjects.SpitescaleCove);
+    }
+
+    private static void KeepCove(player p)
+    {
+      var t = CreateTimer();
+      var elapsed = 0f;
+      TimerStart(t, 2f, true, () =>
+      {
+        elapsed += 2f;
+        if (elapsed > CoveWatch || p.GetPlayerData().Faction is not ZandalariFaction)
+        {
+          PauseTimer(t);
+          DestroyTimer(t);
+          return;
+        }
+
+        AiApi.Safe("troll cove", () => GiveCove(p, "kept at " + I2S(R2I(elapsed)) + " s"));
+      });
     }
 
     internal static void OnEchoIslesRetaken(player p)

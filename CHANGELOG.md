@@ -5,6 +5,24 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.85.4 - Two fixes from the first 0.85.3 test
+
+### Map
+
+- **The start-up SYSTEM WARNING is really gone now**: the research of "The Empire Reborn" stores its name per level
+  ("Level": 1); 0.85.3 added a second name without a level, and the game kept "Quest Completed: City of Gold".
+  `content/fixes_0853.py` now sets a field at every level it has and drops the duplicate.
+- **The trolls' Spitescale Cove CP**: the dump at 0:14 still showed it Neutral Hostile. The bot then took its own home
+  for unsafe (an enemy within 650) and built its first War Camp on Durotar. The start gives it again, logs (pinned)
+  who held it, and keeps it for the trolls for the first minute -- each hand-over is logged with the previous owner,
+  so the next dump shows what took it.
+- Docs: `docs/LESSONS.md` rule 31.
+
+### Bot
+
+- Dump notes (no change): the landmass grid gives -1 to Spinebark Grove, Ahn'Qiraj, the Black Empire, the Throne and
+  Twilight Landing -- the same since 0.84.0, not from the new layout.
+
 ## 0.85.3 - The maintainer's notes: trolls in exile, labels, fixes
 
 The maintainer's handwritten notes and answers (2026-12-16). Includes 0.85.2 (not released on its own). One-shot
