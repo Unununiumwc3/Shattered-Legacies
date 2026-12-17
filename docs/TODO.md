@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.4.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.5.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -383,6 +383,33 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 - [ai] when built: one-shot `terrain/layout_08xx.py` with the crater's own wall assets (cliff + trees, rule 28), the
   new pass as a rock group opened by `UngoroCrater.Open`, re-measure the walks, regenerate routes / geography.
 
+### N86 -- The maintainer's 0.85.4 playtest (2026-12-17): open points
+- [ai] **The Nexus needs a CP** (maintainer).
+- [ai] **The Throne of the Four Winds and the Vortex Pinnacle attackable from the beginning** (maintainer) -- today
+  they are invulnerable until the Skywall fallback hands them over (SkywallFallback / UldumVeil).
+- [you] decide **the Death Knights (Acherus / Ebon Blade) for the Scourge**: today a building's research list where
+  the hero buttons can be spammed (the maintainer's screenshot: Koltira and others trainable over and over). Proposal:
+  a quest reward with a much higher requirement; the Death Knights as demi-heroes -- their own unit objects, no
+  levelling, limit 1 each.
+- [you] decide **the Echo Isles as the trolls' quest reward** (orcs rush the hostile CP today; an ally's CP completes
+  "Free the Echo Isles" but the trolls get nothing of the CP). Options: the CP uncapturable (invulnerable) until the
+  quest, the objective "kill Zalazane" (a boss in the camp) instead of the CP, the CP handed to the trolls by the quest.
+- [you] decide **the Zandalari and the orcs' CPs** (the trolls expand into Durotar's / the Barrens' CPs; the Tauren
+  hold their ground): give the trolls their own expansion line (Echo Isles -> Tel'Abim -> Zandalar) and the bot a
+  "don't take an ally's home CPs" rule, or leave it.
+- [you] decide **Bilgewater's start** (Ratchet: the Druids beat Orgrimmar, the Old Gods take it; the early alliance
+  swap does not save it). Options: start in Orgrimmar (the Horde's capital as a goblin trade city), on Kezan with the
+  oil refinery there instead of Durotar, or Ratchet with a guaranteed ally swap.
+- [ai] bot: **the ferry refuses an enemy pier** (12,273 refusals in 37 min) but the route planner keeps planning the
+  ship -- the army waits at the shore. 0.85.5 only limited the Legion's Nordrassil goal (SatyrnaarEvent); the planner
+  should drop a ship link whose pier is not friendly.
+- [ai] bot: **Ironforge's start**: Menethil Harbour has no room for a Mustering Hall ("no open placement"); 0.85.5
+  moved the three early quests forward (AiConfig). Better: a second build anchor (Wetlands / Dun Morogh) when the home
+  pocket is full.
+- [you] playtest: the early lag (the first 10 minutes). The dumps show it is not the bot's scheduler (its cost per
+  minute is flat from 5 to 37 min) -- the map has 4,600 units then (1,300 creeps, 18 armies clearing camps, 3,000
+  orders per minute) and 2,900 later. Check with -botbreak (every bot task paused) whether the first minutes still lag.
+
 ### N83 -- Layout leftovers
 - [you] the minimap (`war3mapMap.blp`) still shows the old layout: open the map in the World Editor and save once (or
   [ai] find a BLP writer for its format).
@@ -512,7 +539,11 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 - Arthas gives Garithos a quest reward: an item that summons two murlocs.
 - Garithos' path gets a new hero from a quest in Northrend. Open: which hero, which quest.
 
-### N19 -- Illidan's cage: Maiev or Malfurion (READY, postponed)
+### N19 -- Illidan's cage: Maiev or Malfurion (chained Illidan BUILT 0.85.5, the race postponed)
+- 0.85.5 (maintainer: "I can't find chained Illidan when the Black Temple falls -- there is room south of the CP"):
+  Events/ChainedIllidanEvent.cs -- when the Black Temple falls, Illidan appears (nZh4, invulnerable) pinned between
+  four pillars by shackle lightning in the room south of the Black Temple's CP (7116, -30624). Still open: the race
+  below (who frees him and how).
 - *Decided* (maintainer, 0.81.4): when the Black Temple (`o00F`) is destroyed -- by anyone -- an **immovable cage**
   appears next to it with Illidan in it (the Broodmother's model, tinted). Then a race:
   - **Maiev near the cage** -> she extracts his powers: Illidan dies in the process, and Maiev becomes a half-demon --

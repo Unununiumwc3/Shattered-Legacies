@@ -8,7 +8,7 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTo.mdl"
+      "Value": "Doodads\\Barrens\\Rocks\\Crator\\Crator1.mdl"
     },
     {
       "Id": "unam",
@@ -18,7 +18,7 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 0.8
+      "Value": 4.2
     }
   ]
 }

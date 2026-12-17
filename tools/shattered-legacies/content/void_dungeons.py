@@ -48,8 +48,11 @@ GATES = [
     ("nZvs", "TimbermawCave", "Timbermaw Hold", "木喉要塞", "war3mapImported\\Prop_Cave 2.mdl", 1.3),
     # 0.85.1 (maintainer): the aqir tunnel -- a short portal pair through the hill between Ahn'Qiraj and Uldum
     # (Terrain/AqirTunnel.cs places both ends; the hill itself is unchanged)
-    # 0.85.2: the ends are the map's own archway and cave (doodads) -- the gate is a small portal glow in them
-    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTo.mdl", 0.8),
+    # 0.85.5 (maintainer): the ends ARE the map's own assets, like WL's Grim Batol Tunnels -- the crater ramp on the
+    # hill's west face (Silithus; stock BRcr variation 1) and the cave in its east face (Uldum; doodad D02O). The two
+    # doodads go (terrain/layout_0855.py) and the gates take their models, spots and facings.
+    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "Doodads\\Barrens\\Rocks\\Crator\\Crator1.mdl", 4.2),
+    ("nZu1", "AqirTunnelCave", "Aqir Tunnel", "阿基尔隧道", "war3mapImported\\Prop_Cave 2.mdl", 1.4),
 ]
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)

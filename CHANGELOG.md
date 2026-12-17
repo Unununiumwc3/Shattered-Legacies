@@ -5,6 +5,40 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.85.5 - The maintainer's 0.85.4 playtest
+
+The maintainer's 37-minute game on 0.85.4 (dumps, stats, screenshots, 2026-12-17). One-shot placement script
+`tools/shattered-legacies/terrain/layout_0855.py`; object data `tools/shattered-legacies/content/fixes_0855.py`.
+
+### Map
+
+- **Magtheridon** moves off the Betrayer's Citadel: his spot (and his four pillars) stands 600 north of it on open
+  ground -- before, the pillars stood in the citadel's buildings.
+- **Chained Illidan** (was never built -- TODO N19): when the Black Temple falls, Illidan appears in the room south of
+  its CP, pinned between four pillars by shackle lightning like Magtheridon. Freeing him (the Druids / Maiev race)
+  stays N19.
+- **The aqir tunnel's ends are the map's own assets**: the crater ramp on the hill's west face (Silithus) and the cave
+  in its east face (Uldum) ARE the two gates now -- the gates took their models, spots and facings (like WL's Grim
+  Batol Tunnels); the portal glows of 0.85.2 and the archway end are gone.
+- **The Nazjatar gate** stands on shallow ground again: 0.85.2's rounding of Zin-Azshari cut the corner under it; a disc
+  of the ring's shallows round the gate, the sea-floor doodads of that disc back.
+- **Ragnaros**: the invasion's Ragnaros carries no items; WL's Blackrock pedestal stays, so the level-12 boss can be
+  summoned again (Ragnaros twice is fine -- the invasion comes first).
+- **Kaja'mite Works and Atal'Dazar**: created on the build grid -- their click circle and model drifted apart when
+  they were pushed off the grid (the pin log now says how far CreateUnit moved them).
+
+### Bot
+
+- **Ironforge's start**: the bot sat at Menethil Harbour without an army until turn 7 (no room for a Mustering Hall,
+  its first army comes from quest rewards). "Murloc Menace", "The City of Invention" and "Mountain Village" are now
+  completed for the bot at turns 2, 3 and 4 (were 9, 7, 10).
+- **The Legion and Nordrassil**: when the Legion claims Satyrnaar, the order to take Nordrassil goes out only when it
+  already has an army on Kalimdor, and for 10 minutes -- the whole army waited at Borean Tundra's shore for a ship
+  that refuses an enemy pier.
+- Regenerated: the route graph, lanes, landmass grid (Nazjatar's gate), bot data, the content index.
+- Docs: `docs/TODO.md` N19, N86 (the playtest's open points and discussion items); `docs/FEATURES.md`;
+  `docs/WARCRAFT_LEGACIES_UPSTREAM.md`.
+
 ## 0.85.4 - Two fixes from the first 0.85.3 test
 
 ### Map

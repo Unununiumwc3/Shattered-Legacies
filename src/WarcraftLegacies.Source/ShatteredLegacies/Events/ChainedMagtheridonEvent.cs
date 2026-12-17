@@ -13,13 +13,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   // Burning Legion receives "Unchain the Pit Lord": channel any Legion hero beside chained Magtheridon for 60s to
   // shatter his chains, gain Magtheridon (Nmag, limit 1, revivable at Altar of Destruction), and spawn him immediately.
   // 0.85.3 (maintainer: "the chaining simply looks stupid"): he is pinned between four dark pillars (Doodads/
-  // Terrain_Layout_0853.json, terrain/layout_0853.py: PILLARS) by the Aerial Shackles' lightning (LEAS, the vanilla
+  // Terrain_Layout_0855.json since 0.85.5) by the Aerial Shackles' lightning (LEAS, the vanilla
   // gryphon / dragonhawk shackles) -- one shackle from each pillar's top to the Pit Lord; they break when he is freed.
   internal static class ChainedMagtheridonEvent
   {
-    internal const float SpotX = 5064f;
-    internal const float SpotY = -30968f;
-    private const float PillarOffset = 240f;    // terrain/layout_0853.py: the pillars stand at the spot +-240, +-240
+    // 0.85.5 (maintainer: "the placement is awful -- clashes with the buildings"): 600 north of the Betrayer's Citadel,
+    // on open ground (was 5064, -30968, between the citadel and its archive); terrain/layout_0855.py moved the pillars
+    internal const float SpotX = 5236f;
+    internal const float SpotY = -30152f;
+    private const float PillarOffset = 200f;    // terrain/layout_0855.py: the pillars stand at the spot +-200, +-200
     private const float PillarTopZ = 250f;      // above the ground: the shackle leaves the pillar's upper half
     private const float BodyZ = 140f;           // above the ground: the Pit Lord's chest
     private static readonly System.Collections.Generic.List<lightning> Shackles = new();

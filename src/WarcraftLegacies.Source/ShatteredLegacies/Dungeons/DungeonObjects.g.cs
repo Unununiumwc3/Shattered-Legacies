@@ -49,5 +49,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int RuneDoor = 1851422322; // nZvr "Door"
     internal const int TimbermawCave = 1851422323; // nZvs "Timbermaw Hold"
     internal const int AqirTunnel = 1851422325; // nZvu "Aqir Tunnel"
+    internal const int AqirTunnelCave = 1851422001; // nZu1 "Aqir Tunnel"
   }
 }

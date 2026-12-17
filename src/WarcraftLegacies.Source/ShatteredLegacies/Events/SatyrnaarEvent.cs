@@ -174,9 +174,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       CreateUnit(p, Objects0830.SatyrShadowdancer, SatyrX + 120f, SatyrY - 340f, 270f);
 
       AiApi.InvalidateRecallCache(p);
-      if (winner.Name == "Legion" && AiApi.IsBot(p))
+      // 0.85.5 (maintainer's screenshot: the Legion's whole army at Borean Tundra's shore): the order went to the
+      // whole army wherever it stood -- from the Eastern Kingdoms the only way to Nordrassil is the Northrend ship,
+      // which refuses an enemy pier, so the army waited at the shore for good. Now only while the Legion already has
+      // an army on Kalimdor (landmass 1), and for 10 minutes.
+      if (winner.Name == "Legion" && AiApi.IsBot(p) && UnitsOnKalimdor(p) >= MinKalimdorArmy)
       {
-        AiApi.SetCpGoal(p, "legion-nordrassil", UNIT_N01P_NORDRASSIL, AiApi.PriorityHigh, wholeArmy: true);
+        AiApi.SetCpGoal(p, "legion-nordrassil", UNIT_N01P_NORDRASSIL, AiApi.PriorityHigh, 600f, wholeArmy: true);
       }
 
       if (_legionQuest != null && _legionQuest.Progress == QuestProgress.Incomplete && winner.Name != "Legion")
@@ -197,6 +201,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       AiApi.LogPin("Satyrnaar claimed by " + winner.Name + " (P" + I2S(GetPlayerId(p)) + ")");
+    }
+
+    private const int MinKalimdorArmy = 12;
+    private const int Kalimdor = 1;   // AiGeography: landmass 1 ('B')
+
+    private static int UnitsOnKalimdor(player p)
+    {
+      var n = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!IsUnitType(u, UNIT_TYPE_STRUCTURE) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
+            && AiApi.Landmass(GetUnitX(u), GetUnitY(u)) == Kalimdor)
+        {
+          n++;
+        }
+      }
+
+      DestroyGroup(g);
+      return n;
     }
 
     private static void GrantSatyrLimits(Faction fac)

@@ -495,7 +495,7 @@ After the 0.81.1-0.83.0 layouts (including Azjol-Nerub's expanded gate hall to `
 is along the southern edge between the Undercity (`x = -10624`) and Nazjatar (`x = 9472`), plus smaller pockets along
 the north-east void edge east of Shadowforge.
 
-## The new layout (0.85.1, `terrain/layout_0851.py`; fixes 0.85.2, `terrain/layout_0852.py`; 0.85.3, `terrain/layout_0853.py`)
+## The new layout (0.85.1, `terrain/layout_0851.py`; fixes 0.85.2, `terrain/layout_0852.py`; 0.85.3, `terrain/layout_0853.py`; 0.85.5, `terrain/layout_0855.py`)
 
 The maintainer's direction of 2026-12-16 (`docs/DESIGN.md`, "Map layout 0.85.1"): first a complete new layout, then
 the gameplay layer on top. Round 2 (same day) added the south's seals -- Un'Goro's rocks, the Veil of Uldum; 0.85.2
@@ -516,6 +516,10 @@ walk checks (who reaches whom, with the seals standing and gone); render before 
 | Un'Goro Crater | closed by the crater's own wall: 0.85.2 (`terrain/layout_0852.py`) filled the gaps of its tree and rock wall with its own trees (Ashenvale canopy, ruins canopy, Ashenvale trees) and Felwood rocks -- the 0.85.1 rock rim is gone, the floor unchanged. Three passes (north to Spinebark Grove, south-east to Tanaris, south to Uldum; the south pass cut through the tree wall), five invulnerable `LTrc` each. `Terrain/UngoroCrater.cs`: the volcano doodad (`D05Q`, -13691,-13710) erupts while closed (boulders, spread growing to the floor); **turn 20** the rocks die, a boulder every 4 s hits anywhere. 0.85.3: the boulders hurt from the start (120, every unit that is not magic immune, no structures; the bot does not avoid them); the crater's creeps are magic immune fire elementals (`nZh5` Ember, `nZh6` Fire, `nZh7` Magma Elemental -- the imported fire elemental model in three sizes, `content/fixes_0853.py`) | ellipse -13760,-13580, radii 1300 x 1700 |
 | Veil of Uldum | 26 blockers `BZv0` ("Veil of Uldum", based on `LTrc`, the Divine Shield model) from Un'Goro's wall to the sea between Uldum and Tanaris. Uldum and the Lost City are closed: in through the veil when it fails, Un'Goro's south pass (turn 20), the aqir tunnel (always). 0.85.2: the veil fails when **Ahn'Qiraj holds both the Throne of the Four Winds and the Vortex Pinnacle** (each guarded by titan constructs: a Siege Golem and three Arcane Golems, `Units/Uldum_TitanGuards.json`) or **Ahn'Qiraj falls** (`Terrain/UldumVeil.cs`, Skywall's fallback). Flyers pass | -13095,-15156 -> -11464,-17787 |
 | Aqir tunnel | a portal pair (`nZvu`, a small portal glow -- 0.85.2) in the map's own assets: the silithid archway on Ahn'Qiraj's side and the cave in the hill's east face on Uldum's side (both unmoved); the hill is unchanged. Open, invulnerable; the bots use it (every active waygate is a portal edge) | -17263,-17544 <-> -15000,-17478 (`Terrain/AqirTunnel.cs`) |
+
+0.85.5: the aqir tunnel's gates ARE the crater ramp (nZvu) and the cave (nZu1) of the hill between Silithus and Uldum;
+the Nazjatar gate on shallows again; Magtheridon 600 north of the Betrayer's Citadel; chained Illidan
+(`Events/ChainedIllidanEvent.cs`, nZh4) south of the Black Temple's CP when the temple falls.
 
 0.85.3 added (`Terrain/AreaLabels.cs`) yellow labels at the dungeons' ways in and out and at the passages ("Name" and
 "(Closed)" while shut), the Theramore Isle CP (`nZh8`, 10 gold, -7036,-9308, `content/void_dungeons.py`) and four dark
@@ -550,8 +554,8 @@ The bot needs nothing of its own: allied players are not attacked, its route gra
 |---|---|
 | `ai/` | bot checks, generators & measurements: `check_refs.py`, `using_check.py`, `scope_check.py`, `lua_check.py`, `delegate_check.py`, `gen_ai_data.py`, `gen_build_data.py`, `gen_spells.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`, `unit_scan.py`, `map_query.py`, `render_map.py`, `dump_summary.py`, `game_stats.py` + `measurements.csv` (T2), `back_forth.py`, `freeze_stackdump.py` |
 | `timelines/` | `gen_hourglass.py` -- the Hourglass of Fate's map data (turning points, elite choices, Leave Great Alliance, Kaldorei Accord, Form the Horde) + `Timelines/Core/HourglassData.g.cs` |
-| `content/` | `content_index.py`, `import_24p.py`, `forsaken_heroes.py`, `kezan_objects.py`, `ethereals_objects.py`, `dark_iron.py`, `minor_factions.py`, `content_088.py`, `content_0812.py`, `content_0813.py`, `content_0830.py`, `content_0840.py`, `void_dungeons.py`, `dungeon_content.py`, `fixes_0853.py`, `food_rules.py`, `walking_flyers.py`, `check_json.py`, `check_hero_buttons.py` (T1) |
-| `terrain/` | `copy_area.py`, `terrain_081.py`, `void_layout_0811..0814.py`, `void_layout_0822.py`, `layout_0851.py`, `layout_0852.py`, `layout_0853.py`, `audit_dungeon_pathing.py` (I27) |
+| `content/` | `content_index.py`, `import_24p.py`, `forsaken_heroes.py`, `kezan_objects.py`, `ethereals_objects.py`, `dark_iron.py`, `minor_factions.py`, `content_088.py`, `content_0812.py`, `content_0813.py`, `content_0830.py`, `content_0840.py`, `void_dungeons.py`, `dungeon_content.py`, `fixes_0853.py`, `fixes_0855.py`, `food_rules.py`, `walking_flyers.py`, `check_json.py`, `check_hero_buttons.py` (T1) |
+| `terrain/` | `copy_area.py`, `terrain_081.py`, `void_layout_0811..0814.py`, `void_layout_0822.py`, `layout_0851.py`, `layout_0852.py`, `layout_0853.py`, `layout_0855.py`, `audit_dungeon_pathing.py` (I27) |
 | `localization/` | `publish.py`, `build_overlays.py` -- `docs/LOCALIZATION.md` |
 | `upstream/` | `audit.py` -- three-way audit against WL 4.8.2 and 5.0.4, `docs/WARCRAFT_LEGACIES_UPSTREAM.md` |
 

@@ -36,6 +36,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       FirelandInvasionEvent.Setup(); // 0.84.0 (N64): Old Gods Fireland Invasion + uncontrollable marching Ragnaros
       ConsortiumContractEvent.Setup(); // 0.84.0 (N65): Aeris Trading Post, Void Rift Dimensius boss & Consortium's Contract
       ChainedMagtheridonEvent.Setup(); // 0.84.0 (N70): Chained Magtheridon at Black Citadel (Legion unchain quest)
+      ChainedIllidanEvent.Setup();     // 0.85.5: chained Illidan south of the Black Temple's CP when the temple falls
       Timelines.Factions.EbonBlade.ScourgeEbonBladeQuest.Setup(); // 0.84.0 (N71): Early Acherus + Thassarian for Scourge
       Timelines.Factions.Quelthalas.SunfuryKiljaedenGuard.Setup(); // 0.84.0 (N73): Sunfury Kil'jaeden only while unconquered
       Timelines.Core.TemptationManager.Setup(); // 0.84.0 (N67/N68/N69): Legion temptation slot, Horde chain & Forsaken coup

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using MacroTools.Artifacts;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.GameTime;
@@ -17,10 +16,11 @@ using WCSharp.Shared.Data;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
   // 0.84.0 (N64): Fireland Invasion owned by Ahn'Qiraj (Turn 8 research on Temple of Ahn'Qiraj or Turn 15 guaranteed).
-  // Removes WL's Blackrock Ragnaros summoning pedestal (AiMissions skips cleanly when absent). Always launches at
+  // 0.85.5 (maintainer): WL's Blackrock Ragnaros summoning pedestal stays -- the level-12 boss is back (Ragnaros twice
+  // is fine: the invasion comes before anyone reaches level 12). Always launches at
   // Turn 15 even if C'Thun fell earlier, bringing Sulfuron Spire, fire invasion waves, and an uncontrollable marching
   // Ragnaros (0.85.2: the HERO U02K "Lord of the Firelands", Skywall's Ragnaros before 0.84 -- not WL's creep boss N00D;
-  // he carries Sulfuras) that attack-moves toward Nordrassil. If Dark Iron deals the killing blow to
+  // no items since 0.85.5) that attack-moves toward Nordrassil. If Dark Iron deals the killing blow to
   // Ragnaros, Shadowforge unlocks Core Hounds (n0CG) and Fire Wyrms (n0CF) at the Forge (hZi9).
   internal static class FirelandInvasionEvent
   {
@@ -51,8 +51,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private static void Init()
     {
-      RemoveBlackrockPedestal();
-
       if (FactionManager.TryGetFactionByName("Ahn'qiraj", out var aq))
       {
         aq.AddQuest(new QuestOldGodsFirelandInvasion());
@@ -60,23 +58,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       GameTimeManager.RegisterOnTurn(8, () => AiApi.Safe("fireland turn 8", UnlockEarlyResearch), null, "fireland_turn8");
       GameTimeManager.RegisterOnTurn(15, () => AiApi.Safe("fireland turn 15", EnsureLaunched), null, "fireland_turn15");
-    }
-
-    private static void RemoveBlackrockPedestal()
-    {
-      var g = CreateGroup();
-      GroupEnumUnitsInRange(g, 12352f, -10624f, 1200f, null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, u);
-        if (GetUnitTypeId(u) == UNIT_N02B_RAGNAROS_SUMMONING_PEDESTAL_NEUTRAL)
-        {
-          RemoveUnit(u);
-        }
-      }
-
-      DestroyGroup(g);
     }
 
     private static void UnlockEarlyResearch()
@@ -199,8 +180,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     }
 
     // 0.85.2 (maintainer): the invasion's Ragnaros is the HERO that belonged to Skywall (U02K), not the creep boss of WL's
-    // pedestal (N00D, AllLegends.Neutral.Ragnaros). He takes the boss's Sulfuras and its experience (the boss is never
-    // summoned: the event removes the pedestal).
+    // pedestal (N00D, AllLegends.Neutral.Ragnaros). 0.85.5: he carries no items and the boss keeps its Sulfuras -- the
+    // pedestal stays, so the boss can still be summoned at level 12. His own legend name, so the two never mix.
     private static LegendaryHero? _ragnarosHero;
 
     private static LegendaryHero RagnarosHero()
@@ -210,15 +191,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return _ragnarosHero;
       }
 
-      var boss = AllLegends.Neutral.Ragnaros;
-      _ragnarosHero = new LegendaryHero("Ragnaros")
+      _ragnarosHero = new LegendaryHero("Ragnaros, Lord of the Firelands")
       {
         UnitType = UNIT_U02K_LORD_OF_THE_FIRELANDS_SKYWALL,
         DeathMessage = "Ragnaros, the King of Fire and Lord of the Firelands, has been extinguished.",
-        StartingArtifacts = new List<Artifact>(boss.StartingArtifacts),
-        StartingXp = boss.StartingXp
+        StartingXp = AllLegends.Neutral.Ragnaros.StartingXp
       };
-      boss.StartingArtifacts.Clear();
       LegendaryHeroManager.Register(_ragnarosHero);
       return _ragnarosHero;
     }

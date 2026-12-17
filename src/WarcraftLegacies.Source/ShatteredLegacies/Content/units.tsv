@@ -1186,6 +1186,7 @@ nZf3	main	used	unit	Elder Banshee	(Forsaken)	nmed	undead	war3mapImported\LichFem
 nZf4	main	used	unit	Lesser Dark Minion	-	ndr1	other	units\undead\Skeleton\Skeleton	stock	ReplaceableTextures\CommandButtons\BTNSkeletonWarrior.blp	-	-	-	-	-	-	-	-
 nZg0	main	used	unit	Imperial Tax Convoy	-	hpea	human	units\critters\PackHorse\PackHorse.mdl	stock	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-	-	halt,harm,hars,hbar,hbla,hgra,hhou,hlum,htow,hvlt,hwtw	-	-	-	-
 nZh0	main	used	building	Hourglass of Fate	(Shattered Legacies)	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	R0XZ,RK01,RK02,RT01,RT02,RV01,RV02,RZ03,RZa1,RZa7,RZa9,RZab,+86	-	Avul	-
+nZh4	main	used	unit	Chained Illidan	(Black Temple)	nbal	demon	units\nightelf\EvilIllidan\EvilIllidan	stock	ReplaceableTextures\CommandButtons\BTNEvilIllidan.blp	-	-	-	-	-	-	Avul	-
 nZh5	main	used	unit	Ember Elemental	(Un'Goro)	nlv3	other	war3mapImported\FireElemental.mdl	main	ReplaceableTextures\CommandButtons\BTNFireDragonElemental.blp	-	-	-	-	-	-	ACmi	-
 nZh6	main	used	unit	Fire Elemental	(Un'Goro)	nlv1	creeps	war3mapImported\FireElemental.mdl	main	ReplaceableTextures\CommandButtons\BTNFireDragonElemental.blp	-	-	-	-	-	-	A089,A0HU,ACmi	-
 nZh7	main	used	unit	Magma Elemental	(Un'Goro)	nlv2	other	war3mapImported\FireElemental.mdl	main	ReplaceableTextures\CommandButtons\BTNFireDragonElemental.blp	-	-	-	-	-	-	A089,ACmi	-
@@ -1237,6 +1238,7 @@ nZt1	main	used	unit	Defias Demolitionist	(Defias)	ngsp	creeps	units\creeps\Gobli
 nZt2	main	used	building	Defias Hideout	(Defias)	nmer	other	buildings\other\Mercenary\Mercenary	stock	ReplaceableTextures\CommandButtons\BTNMercenaryCamp.blp	-	-	-	-	-	-	Avul	-
 nZt3	main	used	building	Smugglers' Den	(Defias)	hvlt	human	war3mapImported\MerchantGoblinAlternateV1_02.mdl	main	ReplaceableTextures\CommandButtons\BTNArcaneVault.blp	-	-	-	-	-	-	Aall,Apit	-
 nZu0	main	used	unit	Replacement Tax Mule	(Great Alliance)	hpea	human	units\critters\PackHorse\PackHorse.mdl	stock	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	h00X,h06N	-	halt,harm,hars,hbar,hbla,hgra,hhou,hlum,htow,hvlt,hwtw	-	-	-	-
+nZu1	main	used	building	Aqir Tunnel	-	nwgt	other	war3mapImported\Prop_Cave 2.mdl	main	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-
 nZv0	main	used	building	Undercity	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NR	-
 nZv1	main	used	building	Eternal Palace	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NU	-
 nZv2	main	used	building	Heart of Azeroth	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NS	-
@@ -1267,7 +1269,7 @@ nZvq	main	used	building	Scarlet Harbour	-	ncop	creeps	buildings\other\CircleOfPo
 nZvr	main	used	building	Door	-	nwgt	other	Doodads\Cinematic\GlowingRunes\GlowingRunes6.mdl	stock	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-
 nZvs	main	used	building	Timbermaw Hold	-	nwgt	other	war3mapImported\Prop_Cave 2.mdl	main	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-
 nZvt	main	used	building	Legion Stronghold	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0LO	-
-nZvu	main	used	building	Aqir Tunnel	-	nwgt	other	Abilities\Spells\Human\MassTeleport\MassTeleportTo.mdl	stock	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-
+nZvu	main	used	building	Aqir Tunnel	-	nwgt	other	Doodads\Barrens\Rocks\Crator\Crator1.mdl	stock	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	Avul,Awrp	-
 nZvv	main	used	building	Hive'Regal	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0MW	-
 nZvw	main	used	building	Hive'Zora	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0MW	-
 nZvx	main	used	building	Spitescale Cove	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0LO	-

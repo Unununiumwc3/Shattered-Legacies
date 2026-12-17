@@ -95,12 +95,15 @@ public static class AiConfig
     new EarlyQuest("Daughters of the Moon", 8),        // Sentinels
     new EarlyQuest("Hyjal's Rest", 8),                 // Druids
     new EarlyQuest("The Admiralty of Kul Tiras", 8),   // Kul Tiras -> Katherine Proudmoore (chain to Booty Bay)
-    new EarlyQuest("The City of Invention", 8),        // Ironforge
+    // 0.85.5 (maintainer: "the dwarfs have an early-game problem -- they didn't even take the Wetlands"): the Ironforge
+    // bot starts at Menethil Harbour with five Masons, no army and no room for a Mustering Hall (no open placement);
+    // its first army is these three quests' rewards, which it got only at turns 7-10. Now at turns 2, 3 and 4.
+    new EarlyQuest("The City of Invention", 4),        // Ironforge (was 8)
     new EarlyQuest("The Crossroads", 8),               // Frostwolf (8) / Warsong (10) -- earliest used
     new EarlyQuest("The Druid's Rise", 8),             // Druids
     new EarlyQuest("Clear the Outskirts", 10),         // Stormwind
     new EarlyQuest("Gnoll Troubles", 10),              // Stormwind
-    new EarlyQuest("Murloc Menace", 10),               // Ironforge
+    new EarlyQuest("Murloc Menace", 3),                // Ironforge (was 10)
     new EarlyQuest("Nethergarde Relief", 10),          // Stormwind
     new EarlyQuest("The Citadel", 10),                 // Fel Horde
     new EarlyQuest("The Scourge of Elwynn", 10),       // Stormwind
@@ -111,7 +114,7 @@ public static class AiConfig
     new EarlyQuest("Hearthglen", 11),                  // Lordaeron
     new EarlyQuest("Hearthlands", 11),                 // Lordaeron
     new EarlyQuest("Marauding Ogres", 11),             // Stormwind
-    new EarlyQuest("Mountain Village", 11),            // Ironforge
+    new EarlyQuest("Mountain Village", 5),             // Ironforge (was 11)
     new EarlyQuest("Murloc Troubles", 11),             // Dalaran
     new EarlyQuest("Outskirts", 11),                   // Dalaran
     new EarlyQuest("Return to Outland", 11),           // Illidan

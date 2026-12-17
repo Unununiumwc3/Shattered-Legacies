@@ -187,5 +187,47 @@
     "MapItemTableId": -1,
     "ItemTableSets": [],
     "CreationNumber": 15542
+  },
+  {
+    "TypeId": 1345335364,
+    "Variation": 0,
+    "Position": {
+      "X": -4555.6875,
+      "Y": 1158.9844,
+      "Z": -268.5
+    },
+    "Rotation": 0,
+    "Scale": {
+      "X": 0.9139,
+      "Y": 0.9139,
+      "Z": 0.9139
+    },
+    "SkinId": 1345335364,
+    "State": 6,
+    "Life": 255,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "CreationNumber": 15270
+  },
+  {
+    "TypeId": 1935823450,
+    "Variation": 0,
+    "Position": {
+      "X": -4340.676,
+      "Y": 941.9004,
+      "Z": -297.6859
+    },
+    "Rotation": 0.072175294,
+    "Scale": {
+      "X": 0.84419996,
+      "Y": 0.84419996,
+      "Z": 0.84419996
+    },
+    "SkinId": 1935823450,
+    "State": 6,
+    "Life": 255,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "CreationNumber": 17230
   }
 ]

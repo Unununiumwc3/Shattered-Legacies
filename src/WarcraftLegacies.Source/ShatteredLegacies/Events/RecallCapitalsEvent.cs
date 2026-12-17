@@ -11,6 +11,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   /// 0.83.1 (maintainer): both start Neutral Hostile and stand EXACTLY where the map's own models stood (the doodads
   /// 0.83.0 removed: ZSrb variation 1 on Zuldazar, D038 on Kezan) with their facing -- a building is moved to the
   /// nearest free spot by CreateUnit, so SetUnitX/Y put it back; no pathing texture (upat ""), like the doodads.
+  /// 0.85.5 (maintainer: "the click circle and the asset of Kaja'mite Works are not centred, Atal'Dazar the same"): a
+  /// structure moved by SetUnitX/Y off the build grid draws its model on the grid and its selection circle where it was
+  /// put. Both are now created on the grid spot nearest the doodad's (32-unit cells) and only put back when CreateUnit
+  /// moved them further than one cell; the pin log says how far it moved them.
   /// </summary>
   internal static class RecallCapitalsEvent
   {
@@ -54,11 +58,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       });
     }
 
+    private const float Grid = 32f;
+
+    private static float Snap(float v) => R2I(v / Grid + (v >= 0 ? 0.5f : -0.5f)) * Grid;
+
     private static unit Place(player owner, int type, float x, float y, float facing)
     {
-      var u = CreateUnit(owner, type, x, y, facing);
-      SetUnitX(u, x);
-      SetUnitY(u, y);
+      var sx = Snap(x);
+      var sy = Snap(y);
+      var u = CreateUnit(owner, type, sx, sy, facing);
+      var dx = GetUnitX(u) - sx;
+      var dy = GetUnitY(u) - sy;
+      var moved = SquareRoot(dx * dx + dy * dy);
+      if (moved > Grid)
+      {
+        SetUnitX(u, sx);
+        SetUnitY(u, sy);
+      }
+
+      AiApi.LogPin("recall capital " + GetUnitName(u) + " at " + I2S(R2I(sx)) + "," + I2S(R2I(sy)) + " (CreateUnit moved it "
+                   + I2S(R2I(moved)) + ")");
       return u;
     }
   }
