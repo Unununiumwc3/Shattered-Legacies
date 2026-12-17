@@ -565,26 +565,5 @@
     "MapItemTableId": -1,
     "ItemTableSets": [],
     "CreationNumber": 45054
-  },
-  {
-    "TypeId": 1144336452,
-    "Variation": 0,
-    "Position": {
-      "X": -26511.737,
-      "Y": -9582.328,
-      "Z": 150.432
-    },
-    "Rotation": 3.480826,
-    "Scale": {
-      "X": 1.1114479518787002,
-      "Y": 1.1114479518787002,
-      "Z": 1.1114479518787002
-    },
-    "SkinId": 1144336452,
-    "State": 2,
-    "Life": 100,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 45055
   }
 ]

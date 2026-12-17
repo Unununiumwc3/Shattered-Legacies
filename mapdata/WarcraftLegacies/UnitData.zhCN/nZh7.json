@@ -1,0 +1,14 @@
+{
+  "OldId": "nlv2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "熔岩元素"
+    }
+  ],
+  "NewId": "nZh7"
+}

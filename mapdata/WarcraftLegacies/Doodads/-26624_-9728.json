@@ -1,47 +1,5 @@
 [
   {
-    "TypeId": 1177890884,
-    "Variation": 1,
-    "Position": {
-      "X": -26792.922,
-      "Y": -9996.75,
-      "Z": 346
-    },
-    "Rotation": 0.13907719,
-    "Scale": {
-      "X": 2.4499996,
-      "Y": 2.4499996,
-      "Z": 2.6499996
-    },
-    "SkinId": 1177890884,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 32696
-  },
-  {
-    "TypeId": 859254852,
-    "Variation": 0,
-    "Position": {
-      "X": -26688,
-      "Y": -9856,
-      "Z": 346
-    },
-    "Rotation": 4.712389,
-    "Scale": {
-      "X": 1,
-      "Y": 1,
-      "Z": 1
-    },
-    "SkinId": 859254852,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 33612
-  },
-  {
     "TypeId": 926167108,
     "Variation": 1,
     "Position": {

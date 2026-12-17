@@ -80,7 +80,7 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
 | `-testkit [kits\|items\|foes\|flyers\|dalaran\|council]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
 | `-testtempt [status\|weaken\|offer\|chain\|accept\|refuse\|hakkar\|kj\|reset] [who]` | control | Debug builds only (0.85.0): drives the Legion's temptation slot and the Horde chain (see "Temptation test") |
-| `-testlayout [status\|ungoro\|veil]` | control | Debug builds only (0.85.1): opens Un'Goro (turn 12) or fails the Veil of Uldum (turn 18) at once (see "Layout test") |
+| `-testlayout [status\|ungoro\|veil]` | control | Debug builds only (0.85.1): opens Un'Goro (turn 20) or fails the Veil of Uldum (Ahn'Qiraj holds the Throne + the Pinnacle, or falls) at once (see "Layout test") |
 | `-taxconvoy` | control | Debug builds only (0.82.0): sends a 5-mule Imperial Tax convoy of 500 gold now (Great Alliance standing, Stormwind in it) and starts the delivery window |
 | `-autopilot` | always | Hands your faction to the bot and back (`src/WarcraftLegacies.Source/Ai/README.md`, "Playing with bots") |
 
@@ -136,18 +136,26 @@ Suggested session (with the Legion, the orcs, the Tauren and the trolls in the g
 
 `-testlayout <what>` runs the south's two timed openings at once, through the code a real game runs
 (`src/WarcraftLegacies.Source/ShatteredLegacies/Testing/LayoutTest.cs`); every answer also goes to the bot log.
-- `status` (default): Un'Goro open / closed, the Veil of Uldum standing / gone.
+- `status` (default): Un'Goro open / closed, the Veil of Uldum standing / gone, and whether Ahn'Qiraj holds both
+  the Throne of the Four Winds and the Vortex Pinnacle (that breaks the veil, 0.85.2).
 - `ungoro`: Un'Goro's eruption weakens (`UngoroCrater.Open`): the 15 rocks of its three passes die, the announcement
   shows, a boulder hits the crater every 4 s from then on.
 - `veil`: the Veil of Uldum fails (`UldumVeil.Fail`): its 26 blockers die, the announcement shows.
 
 Look at (first session, any faction near the south, `-autopilot off`):
 1. At the start: Un'Goro's volcano throws boulders from its cone; within about two minutes they land all over the
-   crater floor; nobody gets hurt. The rim is unbroken except the three passes, each closed by five rocks.
+   crater floor; they hurt every unit that is not magic immune (0.85.3) -- the crater's fire elementals are spared. The crater's tree wall is unbroken except the three passes, each closed by five
+   rocks.
 2. The veil: a line of golden shields from Un'Goro's rim to the sea between Uldum and Tanaris -- does it read as a
    titan barrier? (If not: another model for `BZv0`, `terrain/layout_0851.py` VEIL_MODEL.) Units cannot pass.
-3. The aqir tunnel brings units from Ahn'Qiraj's terrace into Uldum; Uldum's other ways are closed.
-4. `-testlayout ungoro` -> rocks die, boulders now hurt units in the crater (120 per hit), structures are spared.
+3. The aqir tunnel (the silithid archway <-> the cave in the hill) brings units from Ahn'Qiraj's terrace into Uldum;
+   Uldum's other ways are closed. Ahn'Qiraj taking the Throne of the Four Winds and the Vortex Pinnacle (titan
+   constructs guard both) breaks the veil.
+4. `-testlayout ungoro` -> rocks die, a boulder hits anywhere in the crater every 4 s (120 per hit), structures and
+   magic immune units are spared.
+7. The yellow labels (0.85.3, `Terrain/AreaLabels.cs`): "Un'Goro Crater (Closed)" turns into "Un'Goro Crater" with
+   `-testlayout ungoro`, "Uldum (Closed)" into "Uldum" with `-testlayout veil`; the dungeon gates read "(Closed)" until
+   their fallback arrives; inside Azjol-Nerub the gate reads "Northrend".
 5. `-testlayout veil` -> the shields die; units walk Uldum <-> Tanaris.
 6. With `-autodump` before / after: the bot's rock groups for Un'Goro and the veil switch to open (routes through them
    appear in ROUTES' "Edges behind rocks").

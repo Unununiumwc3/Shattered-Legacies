@@ -21,27 +21,6 @@
     "CreationNumber": 15629
   },
   {
-    "TypeId": 1936872026,
-    "Variation": 4,
-    "Position": {
-      "X": -5248,
-      "Y": 1024,
-      "Z": -277.49988
-    },
-    "Rotation": 2.373648,
-    "Scale": {
-      "X": 0.99999994,
-      "Y": 0.99999994,
-      "Z": 0.99999994
-    },
-    "SkinId": 1936872026,
-    "State": 6,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 16093
-  },
-  {
     "TypeId": 1818449754,
     "Variation": 3,
     "Position": {

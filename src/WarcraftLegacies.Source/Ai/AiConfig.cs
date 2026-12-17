@@ -138,7 +138,7 @@ public static class AiConfig
     new EarlyQuest("To Tame a Land", 13),              // Frostwolf
     new EarlyQuest("Blackrock Unification", 15),       // Fel Horde
     new EarlyQuest("Ratchet Outpost", 15),              // Orcish Horde (0.84.0 N58)
-    new EarlyQuest("Retake the Echo Isles", 10),        // Darkspear Tribe (0.84.0 N59)
+    new EarlyQuest("Free the Echo Isles", 10),          // Darkspear Tribe (0.84.0 N59; 0.85.3 renamed)
     new EarlyQuest("Stonemaul Champion", 12),           // Tauren Tribes (0.84.0 N72)
   };
 

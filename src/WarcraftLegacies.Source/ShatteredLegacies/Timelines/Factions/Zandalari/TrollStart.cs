@@ -5,6 +5,7 @@ using MacroTools.Factions;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.Shared;
@@ -12,16 +13,19 @@ using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 {
-  // 0.84.0 (N59): Trolls start faction on P9 (Sen'jin Village, Regions.Zandalari_Echo_Unlock).
-  // - Converts Sen'jin Village's 8 preplaced passive troll units/buildings to P9 and spawns Great Hall + Gatherers + Vol'jin.
-  // - Turns Echo Isles (Regions.EchoUnlock) into Zalazane's hostile camp; retaking Echo Isles replaces its Orc buildings
-  //   with Zandalari counterparts.
+  // 0.84.0 (N59): Trolls start faction on P9.
+  // 0.85.3 (maintainer N77): the Darkspear start in exile at Spitescale Cove (the islet of the 0.85.1 layout, CP nZvx):
+  //   Great Hall + Gatherers + Vol'jin there, the Cove's CP is theirs (the P9 start location moved there too:
+  //   terrain/layout_0853.py). Sen'jin Village (Regions.Zandalari_Echo_Unlock) and the Echo Isles' buildings
+  //   (Regions.EchoUnlock) stay Neutral Passive and invulnerable -- the towers do not shoot anyone; only Zalazane's
+  //   witch doctors and headhunters turn hostile, and the Echo Isles CP with them. "Free the Echo Isles" (its CP) gives
+  //   the Darkspear all of it: Sen'jin's and the Isles' buildings become Zandalari ones (EchoEquivalents).
   // - Also attaches Tauren Tribes' N72 early ogre hero quest ("Stonemaul Champion" -> Mok'Morokk, replacing Rokhan).
   internal static class TrollStart
   {
     internal const int Slot = 8; // P9
-    internal const float StartX = -8832f;
-    internal const float StartY = -4928f;
+    internal const float StartX = -5880f;  // 0.85.3: Spitescale Cove (was Sen'jin Village, -8832, -4928)
+    internal const float StartY = -3430f;
     internal const float EchoX = -7424f;
     internal const float EchoY = -5376f;
 
@@ -41,19 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       FourCC("o04D"), ZandalariObjects.Scout,
     };
 
-    private static int TryEquivalent(int tid)
-    {
-      for (var i = 0; i + 1 < EchoEquivalents.Length; i += 2)
-      {
-        if (EchoEquivalents[i] == tid)
-        {
-          return EchoEquivalents[i + 1];
-        }
-      }
-
-      return 0;
-    }
-
+    private static List<unit> _senjin = new();
     private static List<unit> _echoUnits = new();
     private static bool _echoConverted;
 
@@ -87,23 +79,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
       ZandalariFallback.PrepareZandalar();
 
-      // Convert preplaced Sen'jin Village units in Regions.Zandalari_Echo_Unlock to P9 with Zandalari counterparts
-      var senjin = StartArea.Prepare(Regions.Zandalari_Echo_Unlock, RescuePreparationMode.Invulnerable);
-      StartArea.Take(p, senjin, p.GetPlayerData().Faction, EchoEquivalents);
+      // 0.85.3: Sen'jin Village waits, neutral and invulnerable, for "Free the Echo Isles"
+      _senjin = StartArea.Prepare(Regions.Zandalari_Echo_Unlock, RescuePreparationMode.Invulnerable);
 
       Place(p, ZandalariObjects.GreatHall, StartX, StartY);
       for (var i = 0; i < 4; i++)
       {
-        Place(p, ZandalariObjects.Gatherer, StartX + 140f + 48f * (i % 2), StartY - 120f - 48f * (i / 2));
+        Place(p, ZandalariObjects.Gatherer, StartX + 300f + 48f * (i % 2), StartY - 140f - 48f * (i / 2));
       }
 
-      AllLegends.Orc.Voljin.ForceCreate(p, new Point(StartX + 180f, StartY + 60f), 270f);
+      AllLegends.Orc.Voljin.ForceCreate(p, new Point(StartX + 260f, StartY + 160f), 270f);
+      StartCps.Force(p, DungeonObjects.SpitescaleCove);
       if (AllLegends.Orc.Voljin.Unit != null)
       {
         CinematicMode.AddPausedUnit(AllLegends.Orc.Voljin.Unit);
       }
 
-      // Turn Echo Isles (Regions.EchoUnlock) into Zalazane's hostile camp
+      // Zalazane's camp on the Echo Isles (Regions.EchoUnlock): his followers and the CP are hostile, the buildings stay
+      // neutral and invulnerable (0.85.3 -- before, the towers shot at everyone)
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       var g = CreateGroup();
       GroupEnumUnitsInRect(g, Regions.EchoUnlock.Rect, null);
@@ -111,11 +104,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (GetOwningPlayer(u) == Player(PLAYER_NEUTRAL_PASSIVE))
+        if (GetOwningPlayer(u) != Player(PLAYER_NEUTRAL_PASSIVE))
+        {
+          continue;
+        }
+
+        if (IsUnitType(u, UNIT_TYPE_STRUCTURE) && GetUnitTypeId(u) != UNIT_N02V_ECHO_ISLES)
+        {
+          SetUnitInvulnerable(u, true);
+          _echoUnits.Add(u);
+        }
+        else
         {
           SetUnitOwner(u, hostile, true);
           SetUnitInvulnerable(u, false);
-          _echoUnits.Add(u);
         }
       }
 
@@ -128,7 +130,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       CinematicMode.AddPausedUnit(zalazane); // 0.85.0: created at 1 s, so paused with the rest until the cinematic ends
 
       p.RepositionCamera(new Point(StartX, StartY));
-      AiApi.LogPin("Trolls start on P9 at Sen'jin Village (Echo Isles hostile under Zalazane)");
+      AiApi.LogPin("Trolls start on P9 at Spitescale Cove (Echo Isles under Zalazane, Sen'jin waits)");
     }
 
     internal static void OnEchoIslesRetaken(player p)
@@ -145,37 +147,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
         return;
       }
 
-      // Replace surviving Echo Isles buildings with Zandalari counterparts owned by P9
-      for (var i = 0; i < _echoUnits.Count; i++)
-      {
-        var u = _echoUnits[i];
-        if (u == null || GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
-        {
-          continue;
-        }
-
-        var tid = GetUnitTypeId(u);
-        if (tid == UNIT_N02V_ECHO_ISLES)
-        {
-          continue;
-        }
-
-        var rep = TryEquivalent(tid);
-        if (rep != 0)
-        {
-          var x = GetUnitX(u);
-          var y = GetUnitY(u);
-          var face = GetUnitFacing(u);
-          RemoveUnit(u);
-          CreateUnit(p, rep, x, y, face);
-        }
-        else if (IsUnitType(u, UNIT_TYPE_STRUCTURE))
-        {
-          SetUnitOwner(u, p, true);
-        }
-      }
-
-      AiApi.LogPin("Trolls retook Echo Isles -- buildings converted to Zandalari counterparts");
+      // 0.85.3: Sen'jin Village and the Isles' buildings (still Neutral Passive) become the Darkspear's -- Zandalari
+      // counterparts where there are some (EchoEquivalents), WL's faction equivalents otherwise
+      var taken = StartArea.Take(p, _senjin, fac, EchoEquivalents) + StartArea.Take(p, _echoUnits, fac, EchoEquivalents);
+      AiApi.Log("trolls: Echo Isles freed, " + taken + " buildings and units taken");
+      AiApi.LogPin("Trolls freed the Echo Isles -- Sen'jin and the Isles' buildings are theirs");
     }
 
     private static void Place(player p, int type, float x, float y)

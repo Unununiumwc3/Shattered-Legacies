@@ -18,7 +18,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AZt6,AZt7,AZt1"
+      "Value": "AZt1,AZt6,AZt7,ACff,ACbl,ACif,Anh1,ACpu,ACpy,ACrj,ACfn"
     },
     {
       "Id": "ufoo",
@@ -48,7 +48,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "A bandit-mage of the Brotherhood. Slows and burns the enemy. Musters at the Smugglers' Den."
+      "Value": "A bandit-mage of the Brotherhood. Slows and burns the enemy. Musters at the Smugglers\u0027 Den."
     }
   ]
 }

@@ -49,7 +49,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       // 0.81.1 (the void rearranged, tools/shattered-legacies/terrain/void_layout_0811.py): between Outland and Argus
       Nazjatar = Make("Nazjatar", new Rectangle(9472f, -32000f, 17280f, -26624f), circle, 14144f, -30080f,
         14144f, -30336f);
-      Nazjatar.PlaceEntrance(circle, -3744f, 2464f, -3744f, 2208f); // 0.85.1: at Zin-Azshari (layout_0851.py, +6016)
+      // 0.85.1: at Zin-Azshari (layout_0851.py, +6016); 0.85.2 (maintainer): on the ruins' big mosaic circle (doodad
+      // D00P at -4556, 1159), the way out 240 north of it
+      Nazjatar.PlaceEntrance(circle, -4556f, 1159f, -4556f, 1400f);
 
       Shadowforge = Make("Shadowforge", new Rectangle(-20736f, 21120f, -14208f, 24832f), circle, -16928f, 23230f,
         -16928f, 22980f); // 0.81.1: 3712 east

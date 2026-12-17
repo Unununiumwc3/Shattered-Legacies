@@ -571,7 +571,9 @@ def build_n67_n69(ids):
 
     # Trainable at Forsaken Altar of the Queen (uZf0) and Legion Altar of Destruction (u01N; limit 0 on Legion until defection)
     set_csv_field("uZf0", "utra", lambda parts: parts if "UZa8" in parts else parts + ["UZa8"])
-    set_csv_field("u01N", "utra", lambda parts: parts if "UZa8" in parts else parts + ["UZa8"])
+    # 0.85.3 (maintainer): Varimathras is the Forsaken's -- NOT on the Legion's Altar of Destruction (he reaches the
+    # Legion only when the Forsaken refuse D21: TemptationChains.ApplyForsakenRefuse creates him there)
+    set_csv_field("u01N", "utra", lambda parts: [p for p in parts if p != "UZa8"])
 
 
 def build_followup(ids):

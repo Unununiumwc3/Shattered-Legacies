@@ -14,7 +14,9 @@ namespace WarcraftLegacies.Source.Factions.TaurenTribes.Mechanics;
 /// </summary>
 public sealed class LongMarchDeparture
 {
-  private const int KodoControllerSlot = 8;
+  // [SL] 0.85.3: WL's slot 8 (P9) is the Darkspear Tribe's since 0.84.0 -- the caravan renamed the trolls "Kodo Caravan",
+  // made them non-capturing and rewrote their alliances. P22 (index 21) is unused: no lobby slot, a start location only.
+  private const int KodoControllerSlot = 21;
   private const float PackUpAnimationSeconds = 1.50f;
   private const int GuardCount = 4;
   private const float GuardSpawnSpacing = 60f;

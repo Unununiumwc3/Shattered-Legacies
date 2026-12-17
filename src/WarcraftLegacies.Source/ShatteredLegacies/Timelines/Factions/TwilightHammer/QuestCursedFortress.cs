@@ -16,7 +16,7 @@ internal sealed class QuestCursedFortress : QuestData
   }
 
   protected override string RewardDescription =>
-    "Claim Grim Batol, its workshops and towers. Train Orcish Death Knights at the Grim Totem and tier-four Battlemasters at Grim Batol.";
+    "Claim Grim Batol, its workshops and towers. Train Orcish Death Knights at the Grim Totem and tier-four Battlemasters at Grim Batol. While you hold Grim Batol (Alexstrasza in chains), 10 Dragonspawn instead of 6.";
 
   protected override void OnComplete(Faction faction)
   {

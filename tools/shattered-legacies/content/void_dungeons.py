@@ -48,7 +48,8 @@ GATES = [
     ("nZvs", "TimbermawCave", "Timbermaw Hold", "木喉要塞", "war3mapImported\\Prop_Cave 2.mdl", 1.3),
     # 0.85.1 (maintainer): the aqir tunnel -- a short portal pair through the hill between Ahn'Qiraj and Uldum
     # (Terrain/AqirTunnel.cs places both ends; the hill itself is unchanged)
-    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "war3mapImported\\Prop_Cave 2.mdl", 1.0),
+    # 0.85.2: the ends are the map's own archway and cave (doodads) -- the gate is a small portal glow in them
+    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTo.mdl", 0.8),
 ]
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)
@@ -99,6 +100,8 @@ CPS = [
     # moved west) and the plateau south of Twilight Landing (node 745). Names: lore spirit, not lore places.
     ("nZvz", "VaultOfYShaarj", "Vault of Y'Shaarj", "亚煞极宝库", 10, -25600, -11550),
     ("nZh9", "TwilightBaseCamp", "Twilight Base Camp", "暮光营地", 10, -22416, -13712),
+    # 0.85.3 (maintainer): Theramore needs a CP -- in the town, clear of its preplaced buildings
+    ("nZh8", "TheramoreIsle", "Theramore Isle", "塞拉摩岛", 10, -7036, -9308),
 ]
 
 

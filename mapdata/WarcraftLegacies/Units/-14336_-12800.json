@@ -1,6 +1,6 @@
 [
   {
-    "TypeId": 1634167406,
+    "TypeId": 929585774,
     "Variation": 0,
     "Position": {
       "X": -14443.7,
@@ -13,7 +13,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1634167406,
+    "SkinId": 929585774,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -36,7 +36,7 @@
     "CreationNumber": 3171
   },
   {
-    "TypeId": 828861038,
+    "TypeId": 896031342,
     "Variation": 0,
     "Position": {
       "X": -14494.6,
@@ -49,7 +49,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 828861038,
+    "SkinId": 896031342,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -72,7 +72,7 @@
     "CreationNumber": 3173
   },
   {
-    "TypeId": 828861038,
+    "TypeId": 896031342,
     "Variation": 0,
     "Position": {
       "X": -14496.3,
@@ -85,7 +85,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 828861038,
+    "SkinId": 896031342,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,

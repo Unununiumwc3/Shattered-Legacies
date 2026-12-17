@@ -8,7 +8,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
   // same code a real game runs.
   //   status : Un'Goro open / closed, the Veil of Uldum standing / failed (default)
   //   ungoro : Un'Goro's eruption weakens now (UngoroCrater.Open: the rocks die, the hazard starts)
-  //   veil   : the Veil of Uldum fails now (UldumVeil.Fail)
+  //   veil   : the Veil of Uldum fails now (UldumVeil.Fail; 0.85.2: in a game when Ahn'Qiraj holds the Throne of the
+  //            Four Winds and the Vortex Pinnacle, or falls)
   public static class LayoutTest
   {
     private const string Command = "-testlayout";
@@ -40,7 +41,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       else if (what == "status")
       {
         reply = "Un'Goro " + (UngoroCrater.IsOpen ? "open" : "closed until turn " + I2S(UngoroCrater.OpenTurn)) +
-                ", Veil of Uldum " + (UldumVeil.IsOpen ? "gone" : "standing until turn " + I2S(UldumVeil.FailTurn));
+                ", Veil of Uldum " + (UldumVeil.IsOpen
+                  ? "gone"
+                  : "standing (Ahn'Qiraj holds the Throne + the Pinnacle: " +
+                    (UldumVeil.ConstructsBroken() ? "yes" : "no") + ")");
       }
       else
       {

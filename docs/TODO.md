@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.1.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.3.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -313,42 +313,75 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 
 ## The new layout -- next steps (maintainer's order: the layout first, then this; `docs/DESIGN.md` "Map layout 0.85.1")
 
-### N77 -- The trolls' start quest on the outer island
-- [ai] Zalazane moves from the Echo Isles CP to Zalazane's Fall (the land south of the Echo Isles) or to Spitescale
-  Cove; "Retake the Echo Isles" becomes a short campaign (Darkspear Isle -> Zalazane -> Spitescale's naga). Start
-  units stay at Sen'jin unless [you] decide to start on Darkspear Isle.
+### N77 -- The trolls' start quest on the outer island (DONE 0.85.3)
+- Done 0.85.3 (`Timelines/Factions/Zandalari/TrollStart.cs`): the Darkspear start in exile at Spitescale Cove (Great
+  Hall, Gatherers, Vol'jin, the Cove's CP; the P9 start location moved: `terrain/layout_0853.py`). Sen'jin Village and
+  the Echo Isles' buildings stay Neutral Passive and invulnerable (the towers shoot nobody); Zalazane's witch doctors
+  and headhunters and the Echo Isles CP are hostile. "Free the Echo Isles" (the CP) gives the Darkspear Sen'jin and
+  every building of the Isles (as Zandalari buildings), then Rokhan.
+- [you] playtest: is Spitescale big enough for the first base (the Great Hall stands west of the CP), is the walk over
+  the fords to the Echo Isles right, does the bot free the Isles in time?
 
-### N78 -- Un'Goro: the closed crater and the eruption (BUILT 0.85.1)
-- Built: the rim, three passes with five rocks each, the eruption from the volcano doodad while closed, turn 12
-  opening + hazard (`Terrain/UngoroCrater.cs`, `-testlayout ungoro`).
-- [you] playtest: the eruption's look (boulder size, how often), turn 12, the hazard's 120 damage every 4 s.
-- [ai] open: a short stun with the hazard (needs a dummy stun ability -- new object data); the bot avoiding the crater
-  while the hazard runs (no parking armies there).
+### N78 -- Un'Goro: the closed crater and the eruption (BUILT 0.85.1, fixed 0.85.2, hurts from the start 0.85.3)
+- Built: the crater's own wall (0.85.2: gaps filled with its own trees and rocks, the 0.85.1 rock rim removed), three
+  passes with five rocks each, the eruption from the volcano doodad while closed, **turn 20** opening + hazard
+  (`Terrain/UngoroCrater.cs`, `-testlayout ungoro`).
+- 0.85.3 (maintainer): the boulders hurt from the beginning (120 each, every unit that is not magic immune, no
+  structures) -- a natural defence both ways; the bot does NOT avoid it (decided). The crater's creeps are magic immune
+  fire elementals (Ember / Fire / Magma Elemental, `content/fixes_0853.py`) the boulders spare.
+- [you] playtest: the tree wall's look, the eruption's look (boulder size, how often), the damage (closed: ~2.7
+  boulders a second spreading from the cone; open: one every 4 s anywhere), the new elementals' strength.
+- [ai] open: a short stun with the hazard (needs a dummy stun ability -- new object data).
 
-### N79 -- The Feralas highlands and the Veil of Uldum (veil BUILT 0.85.1)
-- Built: the Veil of Uldum (`Terrain/UldumVeil.cs`, `BZv0`, fails at turn 18, `-testlayout veil`). Uldum is reached
-  only through the veil, Un'Goro's south pass and the aqir tunnel.
-- Measured (walking over the pathing map, the seals as walls): Ahn'Qiraj's Temple -> Thousand Needles
-  19,456 and -> Thunder Bluff 26,112 -- UNCHANGED by the seals (that way runs north of Un'Goro); -> Tanaris 20,960
-  before, 26,976 sealed, 22,368 open. Silithus -> Tanaris 9,056 before, 15,072 sealed. Ny'alotha -> Thousand Needles
-  22,688 (unchanged). So the seals keep the Old Gods off Tanaris / the Horde's south, not off the Tauren.
+### N79 -- The Feralas highlands and the Veil of Uldum (veil BUILT 0.85.1, trigger 0.85.2)
+- Built: the Veil of Uldum (`Terrain/UldumVeil.cs`, `BZv0`). 0.85.2: it fails when Ahn'Qiraj holds the Throne of the
+  Four Winds AND the Vortex Pinnacle (titan constructs guard both: `Units/Uldum_TitanGuards.json`) or Ahn'Qiraj falls
+  (`-testlayout veil` forces it). Uldum is reached only through the veil, Un'Goro's south pass and the aqir tunnel.
+- Measured (walking over the pathing map, the seals as walls): Ahn'Qiraj's Temple -> Thousand Needles 19,456 and ->
+  Thunder Bluff 26,112 -- UNCHANGED by the seals (that way runs north of Un'Goro); -> Tanaris 20,960 before, 26,976
+  sealed, 22,368 open. Silithus -> Tanaris 9,056 before, 15,072 sealed. So the seals keep the Old Gods off Tanaris /
+  the Horde's south, not off the Tauren.
 - [you] the lever for the Tauren is still the north: the Feralas highlands / Spinebark - Thousand Needles passes
   (rocks, opened at a turn). Decide after a playtest of the seals.
+- [you] the constructs' strength (a Siege Golem + three Arcane Golems per CP) -- enough to keep Ahn'Qiraj busy?
 
 ### N80 -- The Scarab Wall and the aqir tunnel
 - [ai] an attackable wall (WL's Gates of Ahn'Qiraj units `h02S` / `h02T` / `h02U`) between Ahn'Qiraj's realm and
   Silithus: Ahn'Qiraj breaks it to get out north. The aqir tunnel (`Terrain/AqirTunnel.cs`) stays a shortcut; if it
   brings Ahn'Qiraj to the Tauren too early it closes or opens mid-game ([you] after a playtest).
 
-### N81 -- The Nerubian Tunnels open early
-- [ai] the Black Empire <-> Ahn'Qiraj road through the tunnels open from the start (today: Kith'ix's Delve sealed until
-  "The Sundered Tunnels", `Terrain/Seals.cs`); only the Gilded Gate (Azjol-Nerub) stays sealed -- or half the tunnels
-  open early, the rest with the research ([you]).
+### N81 -- The Nerubian Tunnels open early (north half DONE 0.85.2)
+- Done 0.85.2: the seal sits behind the Ruins of Azj'Aqir (`Terrain/Seals.cs`, six rocks at y -26000): Ahn'Qiraj,
+  Kith'ix's Delve, the Ruins and the Black Empire's way in meet from the start; the road to the Gilded Gate (and the
+  Azjol-Nerub mouth) opens with "The Sundered Tunnels".
+- [you] playtest: is the early Black Empire <-> Ahn'Qiraj road good for the Old Gods' team, does the Black Empire need
+  the tunnels' CPs?
 
-### N82 -- Area labels
-- [ai] yellow floating text (text tags) above every portal / dungeon entrance and some areas: where it leads, "sealed
-  until ...". One table in code; a fixed budget (the engine limits text tags -- check the number), shown through fog
-  (test in game).
+### N82 -- Area labels (BUILT 0.85.3)
+- Built (`Terrain/AreaLabels.cs`): yellow text tags at the ways in to Nazjatar, Shadowforge City, the Deadmines,
+  Timbermaw Hold, Deepholm (once its rift exists), Azjol-Nerub (both doors), the Nerubian Tunnels (Kith'ix's mouth, the
+  seal before the Gilded Gate, the mouth into Azjol-Nerub), Ny'alotha's seal, Un'Goro, Uldum (the veil) and both ends
+  of the aqir tunnel; inside each dungeon at its way out, named after where it leads ("Northrend", "Westfall" ...).
+  "Name" + "(Closed)" while shut; the line goes when it opens. 22 tags of WC3's 100 per player.
+- [you] playtest: size and height of the text, the spots (some are guessed from the gates' coordinates), seen through
+  the fog / black mask -- keep or hide there?
+
+### N84 -- The bots massing at Uldum (playtest 0.85.1)
+- [you] saw big bot groups standing at the Uldum CP while the veil stood. Checked (0.85.2): the route graph has no edge
+  from Uldum to Tanaris / Silithus / the Ruins / Un'Goro while the veil and Un'Goro's rocks stand (only the aqir
+  tunnel's live portal edge), the veil's rock group counts its own type (`BZv0`), refreshed every 15 s. Not found yet.
+  Suspects: Ahn'Qiraj's bot keeps a theatre group in the closed Uldum component (it reached it through the tunnel)
+  and has nothing to do there; or a target behind the veil gets the plain-order fallback (`AiRouteChains.Chain`:
+  no chain -> plain order) and the units stop at the nearest reachable spot.
+- [you] next game: `-autodump` while they stand there (BOTS: who, state, target; ROUTES / theatres) and send the log.
+
+### N85 -- Silithus closed to Spinebark Grove, a sealed pass into Un'Goro (discussed 0.85.3, not built)
+- [you] screenshot (2026-12-16): close the open land between Silithus and Spinebark Grove (pink) with the hill /
+  mountain of the Feralas highlands, longer; add a closed pass from Silithus west into Un'Goro (green) that opens with
+  Un'Goro; Spinebark Grove becomes a smaller hub. Goal: the Old Gods walk longer to the Tauren (N79: Ahn'Qiraj ->
+  Thousand Needles 19,456 / Thunder Bluff 26,112 run through that gap today).
+- [ai] when built: one-shot `terrain/layout_08xx.py` with the crater's own wall assets (cliff + trees, rule 28), the
+  new pass as a rock group opened by `UngoroCrater.Open`, re-measure the walks, regenerate routes / geography.
 
 ### N83 -- Layout leftovers
 - [you] the minimap (`war3mapMap.blp`) still shows the old layout: open the map in the World Editor and save once (or
@@ -361,6 +394,18 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
   troll recall to Atal'Dazar, Tel'Abim's three fords (Alcaz Isle, Kezan, Zandalar), the Echo Isles' fords, the aqir
   tunnel (both ways, bots too), Hive'Regal / Hive'Zora, Vault of Y'Shaarj, Twilight Base Camp, the Black Empire's way
   into the Nerubian Tunnels, Un'Goro's rim / passes / eruption, the Veil of Uldum (`docs/TESTING.md` "Layout test").
+- [you] playtest 0.85.2: Un'Goro's tree wall, Zin-Azshari's round shallows and channel, Nazjatar's gate on the mosaic
+  circle, Tel'Abim's yard and shallows, the Vault's way and tomb, the aqir tunnel in its archway / cave (both ways),
+  the titan constructs and the veil failing when Ahn'Qiraj takes both CPs, the hero Ragnaros in the invasion, the
+  tunnels' seal behind the Ruins of Azj'Aqir.
+- [you] playtest 0.85.3: the trolls at Spitescale and "Free the Echo Isles" (Sen'jin and the Isles' buildings handed
+  over, the towers peaceful before), the Kodo Caravan no longer touching P9 (the trolls deal damage and capture again),
+  Grim Batol's Dragonspawn limit (6 / 10 with Grim Batol) and the four freed red dragons for Alexstrasza's liberator
+  (once), "The Empire Reborn" needing the four troll cities at the same time and no start-up warning, the Sandfury's
+  buildings for Zul'Farrak, one Zul / Rastakhan only, the Theramore Isle CP, Kil'jaeden by the Legion Stronghold and
+  the three temptation buttons on the Legion's Hourglass (greyed until a target is weak), Varimathras only for the
+  Forsaken, Mal'Ganis' Inferno at level 10, Magtheridon pinned to four pillars, Earth + Crystal Golems capped at 6,
+  the Conjurers' two random spells, the area labels, Un'Goro's boulders hurting from the start.
 
 ### N61b -- Satyrs: corrupted trees stay green (needs a look, [you])
 - Most trees are doodads; "Corrupt the Forest" only paints the ground under them (`docs/DESIGN.md`, P19). [you] look at

@@ -12,10 +12,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   // leaving space beside n055 for N19 chained Illidan later. Fel Horde gets Warbringer O'mrogg (OZa2) instead.
   // Burning Legion receives "Unchain the Pit Lord": channel any Legion hero beside chained Magtheridon for 60s to
   // shatter his chains, gain Magtheridon (Nmag, limit 1, revivable at Altar of Destruction), and spawn him immediately.
+  // 0.85.3 (maintainer: "the chaining simply looks stupid"): he is pinned between four dark pillars (Doodads/
+  // Terrain_Layout_0853.json, terrain/layout_0853.py: PILLARS) by the Aerial Shackles' lightning (LEAS, the vanilla
+  // gryphon / dragonhawk shackles) -- one shackle from each pillar's top to the Pit Lord; they break when he is freed.
   internal static class ChainedMagtheridonEvent
   {
     internal const float SpotX = 5064f;
     internal const float SpotY = -30968f;
+    private const float PillarOffset = 240f;    // terrain/layout_0853.py: the pillars stand at the spot +-240, +-240
+    private const float PillarTopZ = 250f;      // above the ground: the shackle leaves the pillar's upper half
+    private const float BodyZ = 140f;           // above the ground: the Pit Lord's chest
+    private static readonly System.Collections.Generic.List<lightning> Shackles = new();
 
     private static unit _chained;
     private static bool _freed;
@@ -37,6 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       _chained = CreateUnit(player.NeutralPassive, Objects084.ChainedMagtheridon, SpotX, SpotY, 315f);
       SetUnitInvulnerable(_chained, true);
       PauseUnit(_chained, true);
+      Shackle();
 
       if (FactionManager.TryGetFactionByName("Legion", out var legion))
       {
@@ -45,6 +53,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       _botGuide = AiApi.Every("magtheridon bot guide", 6f, TickBotGuide);
+    }
+
+    private static float GroundZ(float x, float y)
+    {
+      var loc = Location(x, y);
+      var z = GetLocationZ(loc);
+      RemoveLocation(loc);
+      return z;
+    }
+
+    private static void Shackle()
+    {
+      var body = GroundZ(SpotX, SpotY) + BodyZ;
+      for (var i = 0; i < 4; i++)
+      {
+        var px = SpotX + (i % 2 == 0 ? -PillarOffset : PillarOffset);
+        var py = SpotY + (i < 2 ? -PillarOffset : PillarOffset);
+        Shackles.Add(AddLightningEx("LEAS", true, px, py, GroundZ(px, py) + PillarTopZ, SpotX, SpotY, body));
+      }
     }
 
     private static void TickBotGuide()
@@ -106,6 +133,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         RemoveUnit(_chained);
         _chained = null;
       }
+
+      foreach (var bolt in Shackles)
+      {
+        DestroyLightning(bolt);
+      }
+
+      Shackles.Clear();
 
       if (legion == null || p == null)
       {

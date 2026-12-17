@@ -1,0 +1,56 @@
+{
+  "OldId": "nlv2",
+  "NewId": "nZh7",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Magma Elemental"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Un\u0027Goro)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\FireElemental.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFireDragonElemental.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.4
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACmi,A089"
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1600
+    },
+    {
+      "Id": "ua1b",
+      "Value": 45
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 16
+    }
+  ]
+}

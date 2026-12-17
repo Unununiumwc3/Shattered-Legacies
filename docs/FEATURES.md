@@ -42,11 +42,14 @@ ShatteredLegacies/
     AzjolNerub.cs               the Spider Throne, Queen Nezar'Azret, Aqir Waystones, 90s AQ tunnel dig research (0.83.0)
     DungeonObjects.g.cs         GENERATED (tools/shattered-legacies/content/void_dungeons.py): CP & gate types
   Terrain/
-    ForestLine.cs, Seals.cs     invulnerable Ashenvale forest line; Deepholm <-> Ny'alotha & AQ <-> Nerubian Tunnels seals
+    ForestLine.cs, Seals.cs     invulnerable Ashenvale forest line; Deepholm <-> Ny'alotha & Nerubian Tunnels seals (0.85.2:
+                                behind the Ruins of Azj'Aqir)
     SkyLanes.cs, AirTransport.cs  airship straight-flight sky lanes; human naval transport fallback for flyers, Deathwing & Kalecgos (`AZa4`)
     AqirTunnel.cs               0.85.1: the aqir tunnel -- a portal pair through the hill Ahn'Qiraj <-> Uldum (`nZvu`)
-    UngoroCrater.cs             0.85.1: Un'Goro's three sealed passes, the volcano's eruption, turn 12 opening + hazard
-    UldumVeil.cs                0.85.1: the Veil of Uldum (`BZv0` blockers Un'Goro -> sea), fails at turn 18
+    UngoroCrater.cs             0.85.1: Un'Goro's three sealed passes, the volcano's eruption, turn 20 opening + hazard
+    UldumVeil.cs                0.85.1: the Veil of Uldum (`BZv0` blockers Un'Goro -> sea); fails when Ahn'Qiraj holds the
+                                Throne of the Four Winds + the Vortex Pinnacle, or falls (0.85.2)
+    AreaLabels.cs               0.85.3: yellow labels at the dungeons' ways in / out and the passages, "(Closed)"
   Events/                       Theramore / Jaina, Kalecgos (The Nexus), creep bosses, elite choices, Kalimdor <->
                                 Northrend crossing, quilboar plague, Garithos campaign, Portal to Orgrimmar,
                                 TeamVictory (11 members), Satyrnaar (Legion / Black Empire), RecallCapitals (Zuldazar /
@@ -65,6 +68,7 @@ ShatteredLegacies/
     ScoreboardLines.cs          the fork's lines on WL's scoreboard (end goals, 0.59; [SL] FactionMultiboard.ExtraLines)
     FoodCap.cs                  0.80.5: the food cap from control points, for everyone (50 + 5 per CP, at most the
                                 faction's food maximum; scoreboard food column; map data: content/food_rules.py)
+    GolemCap.cs                 0.85.3: Earth + Crystal Golems share one cap of 6 (Hard Crystal Constructs' Chaos morph)
   Timelines/
     TimelineSetup.cs            entry point of the timelines
     TimelineCatalog.cs          one turning-point definition per WL faction (overview: "Timelines" 0 below; no
@@ -99,7 +103,8 @@ ShatteredLegacies/
       Zandalari/                P9 start faction Darkspear Tribe -> Zandalari Empire -> Troll Empire (`TrollStart`, soft Zandalar fallback, Hakkar)
       Nazjatar/                 the Naga of Azshara (Black Empire fallback in Nazjatar void dungeon)
       Satyrs/                   the Satyrs of Satyrnaar (Sentinels fallback; Xavius forest corruption, Shaladrassil, Dire Maul lords)
-      Defias/, Centaur/         Defias Brotherhood (Deadmines + Brutus arena + Plunder + Stromgarde handover), Centaur Khans
+      Defias/, Centaur/         Defias Brotherhood (Deadmines + Brutus arena + Plunder + Stromgarde handover; 0.85.3:
+                                ConjurerSpells -- two random spells of ten per Conjurer), Centaur Khans
       Harpy/                    `HarpyBroodmother.cs` only (Harpy faction removed; Broodmother awarded by neutral `Events/BroodmotherQuest.cs`)
       DarkIron/, DarkIronForces/  Dark Iron of Shadowforge (Ironforge fallback, town-hall-free tech tree; Firelands reward on Ragnaros kill)
       Furbolg/                  Furbolg Tribes (Druids fallback in Timbermaw Hold, Nordrassil Claw drop, Timbermaw / Deadwood Bloodmaw swap)
@@ -490,26 +495,31 @@ After the 0.81.1-0.83.0 layouts (including Azjol-Nerub's expanded gate hall to `
 is along the southern edge between the Undercity (`x = -10624`) and Nazjatar (`x = 9472`), plus smaller pockets along
 the north-east void edge east of Shadowforge.
 
-## The new layout (0.85.1, `terrain/layout_0851.py`)
+## The new layout (0.85.1, `terrain/layout_0851.py`; fixes 0.85.2, `terrain/layout_0852.py`; 0.85.3, `terrain/layout_0853.py`)
 
 The maintainer's direction of 2026-12-16 (`docs/DESIGN.md`, "Map layout 0.85.1"): first a complete new layout, then
-the gameplay layer on top. Round 2 (same day) added the south's seals -- Un'Goro's rim and rocks, the Veil of Uldum;
+the gameplay layer on top. Round 2 (same day) added the south's seals -- Un'Goro's rocks, the Veil of Uldum; 0.85.2
+fixed what the first playtest showed (both scripts are one-shot and end with walk checks);
 the Scarab Wall, labels and dungeons are still to come (`docs/TODO.md` N77 - N83). The north and the middle of Kalimdor
 are unchanged. One-shot script (refuses a second run: `Doodads/Terrain_Layout_0851.json` marks it done); it ends with
 walk checks (who reaches whom, with the seals standing and gone); render before / after with `ai/render_map.py`.
 
 | Part | What | Where |
 |---|---|---|
-| Zin-Azshari | WL's Nazjatar (the naga ruins east of Durotar) moved 6016 north onto WL's The Abyss: a 28 x 28 tile block (terrain, pathing, shadows, doodads, units, regions). Its CP `n04Y` is **Zin-Azshari** (`UNIT_N04Y_ZIN_AZSHARI`), the dungeon entrance stands there (`VoidDungeons.cs`); WL's `Regions.Nazjatar` (Quel'thalas' channel) sits on it. A shallow channel joins it to the Maelstrom's ring; deep water keeps it off the Azshara coast -- ships and flyers only | -5632,128 .. -2048,3712 |
+| Zin-Azshari | WL's Nazjatar (the naga ruins east of Durotar) moved 6016 north onto WL's The Abyss: a 28 x 28 tile block (terrain, pathing, shadows, doodads, units, regions). Its CP `n04Y` is **Zin-Azshari** (`UNIT_N04Y_ZIN_AZSHARI`), the dungeon entrance stands on the ruins' big mosaic circle (`VoidDungeons.cs`, 0.85.2); 0.85.2 rounded its shallows and gave the channel the Maelstrom's look (water level -1, the ring's ground mix, sea-floor doodads); WL's `Regions.Nazjatar` (Quel'thalas' channel) sits on it. A shallow channel joins it to the Maelstrom's ring; deep water keeps it off the Azshara coast -- ships and flyers only | -5632,128 .. -2048,3712 |
 | The Abyss | no area any more: its CP `n00P` (the Black Empire's and Skywall's quests), its hydras, smog, `Regions.TheAbyss` and Xal'atath's spot moved (+1792, -4288) into the Maelstrom's shallow ring, south-west of the Maelstrom; the Echo Isles ferry docks there | CP -2112, -2368 |
 | Zandalar | moved 2048 east, 512 south with the sea around it; the void it moved into is sea now, a void rim stays round Outland (no ships into Outland) | block -6016,-17792 .. -640,-11264 -> +2048, -512 |
-| Tel'Abim | a jungle island, the hub of the strait (CP `nZvy`, 10 gold): shallow fords to Alcaz Isle, Kezan and Zandalar; none to Tanaris. Zandalar and Kezan are part of Kalimdor's landmass now (`AiGeography`) | -4288, -10304 |
-| Echo Isles cluster | spread over the old Nazjatar sea (deep now): Darkspear Isle (the Echo Isles grown east), Bloodtalon Shore (east, no CP), Spitescale Cove (north-east, CP `nZvx`, 10 gold); fords Echo -> Bloodtalon -> Spitescale; Zalazane's Fall = the land south of the Echo Isles | -7424,-5376 / -5000,-5250 / -5496,-3288 |
+| Tel'Abim | a jungle island, the hub of the strait (CP `nZvy`, 10 gold): shallow fords to Alcaz Isle, Kezan and Zandalar; none to Tanaris. 0.85.2: rocks off the CP, a banana export yard (crates, barrels), the coast's ground mix in its shallows. Zandalar and Kezan are part of Kalimdor's landmass now (`AiGeography`) | -4288, -10304 |
+| Echo Isles cluster | spread over the old Nazjatar sea (deep now): Darkspear Isle (the Echo Isles grown east), Bloodtalon Shore (east, no CP), Spitescale Cove (north-east, CP `nZvx`, 10 gold); fords Echo -> Bloodtalon -> Spitescale; Zalazane's Fall = the land south of the Echo Isles. 0.85.3: the Darkspear start at Spitescale Cove (`TrollStart.cs`, the P9 start location moved by `layout_0853.py`); Sen'jin and the Isles' buildings are neutral until "Free the Echo Isles" | -7424,-5376 / -5000,-5250 / -5496,-3288 |
 | Ahn'Qiraj | new land south of the Tunnels of Ahn'Qiraj (two ways down from the terrace): Hive'Regal (`nZvv`, 15) and Hive'Zora (`nZvw`, 15). NOT joined to the Throne of the Four Winds or the Vortex Pinnacle | -24192,-24192 .. -18944,-19712 |
-| Black Empire | its land grows south until it meets the Nerubian Tunnels' north end (one way in, open terrain -- the tunnels' seals are unchanged); CP Vault of Y'Shaarj (`nZvz`, 10). South of Twilight Landing: Twilight Base Camp (`nZh9`, 10) | -28416,-14336 .. -24576,-9600; CPs -25600,-11550 / -22416,-13712 |
-| Un'Goro Crater | a rock rim (cliff level 3, 330 wide, inward from an ellipse round the crater; it passes inside Ahn'Qiraj's preplaced C'Thun buildings) -- the floor is unchanged, creeps on the rim stepped onto it. Three passes (north to Spinebark Grove, south-east to Tanaris, south to Uldum; the south pass cut through the tree wall), five invulnerable `LTrc` each. `Terrain/UngoroCrater.cs`: the volcano doodad (`D05Q`, -13691,-13710) erupts while closed (boulders, spread growing to the floor); turn 12 the rocks die, a boulder every 4 s hurts everyone there (120) | ellipse -13760,-13580, radii 1300 x 1700 |
-| Veil of Uldum | 26 blockers `BZv0` ("Veil of Uldum", based on `LTrc`, the Divine Shield model; the script writes the type) from Un'Goro's rim to the sea between Uldum and Tanaris. Uldum and the Lost City are closed: in through the veil when it fails (turn 18, `Terrain/UldumVeil.cs`), Un'Goro's south pass (turn 12), the aqir tunnel (always). Flyers pass | -13095,-15156 -> -11464,-17787 |
-| Aqir tunnel | a portal pair (`nZvu`, cave model, like WL's Grim Batol Tunnels) through the hill between Ahn'Qiraj's outer terrace and Uldum; the hill is unchanged. Open, invulnerable; the bots use it (every active waygate is a portal edge) | -17408,-17536 <-> -14720,-17408 (`Terrain/AqirTunnel.cs`) |
+| Black Empire | its land grows south until it meets the Nerubian Tunnels' north end (one way in, open terrain -- the tunnels' seals are unchanged); CP Vault of Y'Shaarj (`nZvz`, 10) -- 0.85.2: its way in cleared and marked by an archway, the Vault an Old God's tomb (Maw of Madness, silithid circle, obelisks, pillars, ruins, glow / smog / mist). South of Twilight Landing: Twilight Base Camp (`nZh9`, 10) | -28416,-14336 .. -24576,-9600; CPs -25600,-11550 / -22416,-13712 |
+| Un'Goro Crater | closed by the crater's own wall: 0.85.2 (`terrain/layout_0852.py`) filled the gaps of its tree and rock wall with its own trees (Ashenvale canopy, ruins canopy, Ashenvale trees) and Felwood rocks -- the 0.85.1 rock rim is gone, the floor unchanged. Three passes (north to Spinebark Grove, south-east to Tanaris, south to Uldum; the south pass cut through the tree wall), five invulnerable `LTrc` each. `Terrain/UngoroCrater.cs`: the volcano doodad (`D05Q`, -13691,-13710) erupts while closed (boulders, spread growing to the floor); **turn 20** the rocks die, a boulder every 4 s hits anywhere. 0.85.3: the boulders hurt from the start (120, every unit that is not magic immune, no structures; the bot does not avoid them); the crater's creeps are magic immune fire elementals (`nZh5` Ember, `nZh6` Fire, `nZh7` Magma Elemental -- the imported fire elemental model in three sizes, `content/fixes_0853.py`) | ellipse -13760,-13580, radii 1300 x 1700 |
+| Veil of Uldum | 26 blockers `BZv0` ("Veil of Uldum", based on `LTrc`, the Divine Shield model) from Un'Goro's wall to the sea between Uldum and Tanaris. Uldum and the Lost City are closed: in through the veil when it fails, Un'Goro's south pass (turn 20), the aqir tunnel (always). 0.85.2: the veil fails when **Ahn'Qiraj holds both the Throne of the Four Winds and the Vortex Pinnacle** (each guarded by titan constructs: a Siege Golem and three Arcane Golems, `Units/Uldum_TitanGuards.json`) or **Ahn'Qiraj falls** (`Terrain/UldumVeil.cs`, Skywall's fallback). Flyers pass | -13095,-15156 -> -11464,-17787 |
+| Aqir tunnel | a portal pair (`nZvu`, a small portal glow -- 0.85.2) in the map's own assets: the silithid archway on Ahn'Qiraj's side and the cave in the hill's east face on Uldum's side (both unmoved); the hill is unchanged. Open, invulnerable; the bots use it (every active waygate is a portal edge) | -17263,-17544 <-> -15000,-17478 (`Terrain/AqirTunnel.cs`) |
+
+0.85.3 added (`Terrain/AreaLabels.cs`) yellow labels at the dungeons' ways in and out and at the passages ("Name" and
+"(Closed)" while shut), the Theramore Isle CP (`nZh8`, 10 gold, -7036,-9308, `content/void_dungeons.py`) and four dark
+pillars round chained Magtheridon (`layout_0853.py`; `ChainedMagtheridonEvent.cs` shackles him to them).
 
 Moved with it in code: the Eldarath / Echo Isles / Nazmir ferries (`AiConfig.Portals`, lanes regenerated), the
 Zandalari fallback's seat (`ZandalariFallback`), the Atal'Dazar recall point (`RecallCapitalsEvent`), WL's Zuldazar /
@@ -540,8 +550,8 @@ The bot needs nothing of its own: allied players are not attacked, its route gra
 |---|---|
 | `ai/` | bot checks, generators & measurements: `check_refs.py`, `using_check.py`, `scope_check.py`, `lua_check.py`, `delegate_check.py`, `gen_ai_data.py`, `gen_build_data.py`, `gen_spells.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`, `unit_scan.py`, `map_query.py`, `render_map.py`, `dump_summary.py`, `game_stats.py` + `measurements.csv` (T2), `back_forth.py`, `freeze_stackdump.py` |
 | `timelines/` | `gen_hourglass.py` -- the Hourglass of Fate's map data (turning points, elite choices, Leave Great Alliance, Kaldorei Accord, Form the Horde) + `Timelines/Core/HourglassData.g.cs` |
-| `content/` | `content_index.py`, `import_24p.py`, `forsaken_heroes.py`, `kezan_objects.py`, `ethereals_objects.py`, `dark_iron.py`, `minor_factions.py`, `content_088.py`, `content_0812.py`, `content_0813.py`, `content_0830.py`, `content_0840.py`, `void_dungeons.py`, `dungeon_content.py`, `food_rules.py`, `walking_flyers.py`, `check_json.py`, `check_hero_buttons.py` (T1) |
-| `terrain/` | `copy_area.py`, `terrain_081.py`, `void_layout_0811..0814.py`, `void_layout_0822.py`, `layout_0851.py`, `audit_dungeon_pathing.py` (I27) |
+| `content/` | `content_index.py`, `import_24p.py`, `forsaken_heroes.py`, `kezan_objects.py`, `ethereals_objects.py`, `dark_iron.py`, `minor_factions.py`, `content_088.py`, `content_0812.py`, `content_0813.py`, `content_0830.py`, `content_0840.py`, `void_dungeons.py`, `dungeon_content.py`, `fixes_0853.py`, `food_rules.py`, `walking_flyers.py`, `check_json.py`, `check_hero_buttons.py` (T1) |
+| `terrain/` | `copy_area.py`, `terrain_081.py`, `void_layout_0811..0814.py`, `void_layout_0822.py`, `layout_0851.py`, `layout_0852.py`, `layout_0853.py`, `audit_dungeon_pathing.py` (I27) |
 | `localization/` | `publish.py`, `build_overlays.py` -- `docs/LOCALIZATION.md` |
 | `upstream/` | `audit.py` -- three-way audit against WL 4.8.2 and 5.0.4, `docs/WARCRAFT_LEGACIES_UPSTREAM.md` |
 

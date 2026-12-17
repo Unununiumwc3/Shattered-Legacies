@@ -434,7 +434,8 @@ ZANDALAR = {
         ("e00Z", "Direhorn", ["Tank"], 6),
         ("O026", "Rastakhan", ["Support"], 1),
         ("O01J", "Zul", ["Support"], 1),
-        ("R04W", "QuestCityOfGold", None, 0),  # "Quest Completed: City of Gold" -> the Direhorns (QuestEmpireReborn)
+        ("R04W", "QuestCityOfGold", None, 0),  # "Quest Completed: City of Gold" -> the Direhorns (QuestEmpireReborn);
+        # 0.85.3: content/fixes_0853.py renames it "Quest Completed: The Empire Reborn" (start-up name check) -- re-run it
     ],
     "zero_lumber": True,
     "exclude": ["H06Q", "n09E", "o021", "o02K", "nftk", "o04X", "R02F", "odes", "obot", "ojgn", "R006", "R00C",

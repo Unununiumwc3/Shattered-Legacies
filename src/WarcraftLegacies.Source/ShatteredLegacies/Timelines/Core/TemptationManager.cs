@@ -25,8 +25,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
   // - Testing: "-testtempt" (Testing/TemptationTest.cs) forces the offers, choices and Kil'jaeden's departure.
   internal static class TemptationManager
   {
-    internal const float ArgusKilX = 19208f;
-    internal const float ArgusKilY = -30842f;
+    // 0.85.3 (maintainer): beside the Legion Stronghold CP (19904, -24000) -- was 19208, -30842
+    internal const float ArgusKilX = 20300f;
+    internal const float ArgusKilY = -24000f;
     private const float DecisionSeconds = 90f;
     private const int OfferGoldCost = 500;
 
@@ -81,6 +82,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       {
         _argusKil = CreateUnit(legion.Player, Objects084.ArgusKiljaeden, ArgusKilX, ArgusKilY, 270f);
         SetUnitInvulnerable(_argusKil, true);
+        // 0.85.3: the offers live on the Hourglass -- the Legion gets one even without a turning point of its own
+        Hourglass.Give(legion.Player);
       }
 
       // Listen for capital / stronghold attacks to detect weakened targets.
@@ -249,9 +252,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       var eligForsaken = free && FindEligibleTarget(3) != null;
       var eligScarlet = free && FindEligibleTarget(4) != null;
 
-      SyncOffer(lp, HourglassData.TemptOfferOrcs, HourglassData.TemptOfferOrcsCond, eligOrcs);
-      SyncOffer(lp, HourglassData.TemptOfferForsaken, HourglassData.TemptOfferForsakenCond, eligForsaken);
-      SyncOffer(lp, HourglassData.TemptOfferScarlet, HourglassData.TemptOfferScarletCond, eligScarlet);
+      SyncOffer(lp, HourglassData.TemptOfferOrcs, HourglassData.TemptOfferOrcsCond, free, eligOrcs);
+      SyncOffer(lp, HourglassData.TemptOfferForsaken, HourglassData.TemptOfferForsakenCond, free, eligForsaken);
+      SyncOffer(lp, HourglassData.TemptOfferScarlet, HourglassData.TemptOfferScarletCond, free, eligScarlet);
 
       // Legion bot offers immediately when slot is free, target is eligible, and it has >= 500 gold.
       if (free && AiApi.IsBot(lp) && GetPlayerState(lp, PLAYER_STATE_RESOURCE_GOLD) >= OfferGoldCost)
@@ -276,12 +279,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }
     }
 
-    private static void SyncOffer(player lp, int offerId, int condId, bool eligible)
+    // 0.85.3 (maintainer: "I don't see the buttons"): while the slot is free the three offers stand on the Legion's
+    // Hourglass all the time -- greyed out with their requirement (the condition research, "a weakened target") until
+    // a target is eligible; hidden only while an offer runs or the slot is closed.
+    private static void SyncOffer(player lp, int offerId, int condId, bool slotFree, bool eligible)
     {
-      SetPlayerTechMaxAllowed(lp, offerId, eligible ? 1 : 0);
-      if (eligible && GetPlayerTechCount(lp, condId, true) == 0)
+      SetPlayerTechMaxAllowed(lp, offerId, slotFree ? 1 : 0);
+      var has = GetPlayerTechCount(lp, condId, true) > 0;
+      if (eligible && !has)
       {
         SetPlayerTechResearched(lp, condId, 1);
+      }
+      else if (!eligible && has)
+      {
+        BlzDecPlayerTechResearched(lp, condId, 1); // SetPlayerTechResearched never lowers a level
       }
     }
 

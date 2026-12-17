@@ -46,6 +46,10 @@ class Ids:
             f.write(json.dumps(self.ids, indent=2, sort_keys=True) + "\n")
 
 
+# 0.85.3 (maintainer): the Conjurer's spells are random -- Plunder plus a pool of ten (Shackle, Fire Bolt and these
+# eight stock creep spells); ConjurerSpells.cs keeps two of the ten per Conjurer (fixes_0853.py writes the same list)
+CONJURER_EXTRA = ["ACff", "ACbl", "ACif", "Anh1", "ACpu", "ACpy", "ACrj", "ACfn"]
+
 def lvl(fid, value, typ=None, ptr=1):
     m = {"Level": 1, "Pointer": ptr, "Id": fid}
     if typ is not None:
@@ -110,7 +114,7 @@ def main():
 
     conjurer = I.get("DefiasConjurer", "n", "unit")
     write("unit", conjurer, "nwzr", [
-        s("unam", "Defias Conjurer"), s("unsf", "(Defias)"), s("uabi", ",".join([shackle, firebolt, plunder])),
+        s("unam", "Defias Conjurer"), s("unsf", "(Defias)"), s("uabi", ",".join([plunder, shackle, firebolt] + CONJURER_EXTRA)),
         n("ufoo", 2), n("ugol", 0), n("ulum", 0), s("ureq", ""), n("umpm", 300), n("umpi", 200),
         s("utub", "A bandit-mage of the Brotherhood. Slows and burns the enemy. Musters at the Smugglers' Den.")])
     demo = I.get("DefiasDemolitionist", "n", "unit")

@@ -36,6 +36,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int TelAbim = 1851422329; // nZvy "Tel'Abim", 10 gold, -4288, -10304
     internal const int VaultOfYShaarj = 1851422330; // nZvz "Vault of Y'Shaarj", 10 gold, -25600, -11550
     internal const int TwilightBaseCamp = 1851418681; // nZh9 "Twilight Base Camp", 10 gold, -22416, -13712
+    internal const int TheramoreIsle = 1851418680; // nZh8 "Theramore Isle", 10 gold, -7036, -9308
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

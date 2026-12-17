@@ -14,6 +14,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
   // 0.84.0 (N63): Before Ahn'Qiraj falls, both nVXP (Vortex Pinnacle) and n0BK (Lost City of the Tol'vir) are
   // conquerable and act as periodic levy seats every 3 minutes. On Ahn'Qiraj's fall, Skywall spawns serving the
   // current holder of nVXP (or C'Thun's slayer if nVXP is unheld). Sulfuron Spire left Skywall for Fireland Invasion.
+  // 0.85.2 (maintainer): the Throne of the Four Winds (nTFW) is conquerable from the start too. Both it and the Vortex
+  // Pinnacle are guarded by titan constructs (terrain/layout_0852.py); Ahn'Qiraj holding both breaks the Veil of Uldum
+  // (Terrain/UldumVeil.cs). Ahn'Qiraj's fall breaks it as well, and Skywall gets the Throne back with the other two.
   internal static class SkywallFallback
   {
     private static readonly int[] HqTypes =
@@ -45,7 +48,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
       _vortex = Regions.Tempest_Rain.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
         u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT && u.UnitType != UNIT_NVXP_THE_VORTEX_PINNACLE);
       Regions.ThroneoftheFourWind.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
-        u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT);
+        u => u.UnitType != UNIT_NGME_GOBLIN_MERCHANT && u.UnitType != UNIT_NTFW_THRONE_OF_THE_FOUR_WINDS);
 
       // 0.85.0: Skywall is Ahn'Qiraj's fallback -- watch C'Thun's slayer.
       LastConqueror.Watch(UNIT_U00R_OLD_GOD_CTHUN, "Ahn'qiraj");
@@ -58,17 +61,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
           return;
         }
 
-        var vp = AiApi.SafeCp(UNIT_NVXP_THE_VORTEX_PINNACLE);
-        if (vp != null)
+        foreach (var type in new[] { UNIT_NVXP_THE_VORTEX_PINNACLE, UNIT_NTFW_THRONE_OF_THE_FOUR_WINDS })
         {
-          if (GetPlayerId(vp.Unit.Owner) >= 24)
+          var cp = AiApi.SafeCp(type);
+          if (cp == null)
           {
-            AiApi.GiveUnit(vp.Unit, player.NeutralAggressive);
+            continue;
           }
 
-          vp.Unit.IsVisible = true;
-          vp.Unit.IsInvulnerable = false;
-          vp.Unit.SetPausedEx(false);
+          if (GetPlayerId(cp.Unit.Owner) >= 24)
+          {
+            AiApi.GiveUnit(cp.Unit, player.NeutralAggressive);
+          }
+
+          cp.Unit.IsVisible = true;
+          cp.Unit.IsInvulnerable = false;
+          cp.Unit.SetPausedEx(false);
         }
 
         _prefallLevy = AiApi.Every("skywall prefall levy", 180f, TickPrefallLevy);
@@ -149,8 +157,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
         }
       }
 
-      // Lost City and Vortex Pinnacle are handed to Skywall (Vortex Pinnacle is the conquest seat).
-      foreach (var type in new[] { UNIT_N0BK_LOST_CITY_OF_THE_TOL_VIR, UNIT_NVXP_THE_VORTEX_PINNACLE })
+      // Lost City, Vortex Pinnacle (the conquest seat) and -- 0.85.2 -- the Throne of the Four Winds go to Skywall.
+      foreach (var type in new[]
+               {
+                 UNIT_N0BK_LOST_CITY_OF_THE_TOL_VIR, UNIT_NVXP_THE_VORTEX_PINNACLE, UNIT_NTFW_THRONE_OF_THE_FOUR_WINDS
+               })
       {
         var cp = AiApi.SafeCp(type);
         if (cp != null)
@@ -163,6 +174,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
       }
 
       Conquest.Register(p, UNIT_NVXP_THE_VORTEX_PINNACLE, conqueror);
+      // 0.85.2: Ahn'Qiraj's fall breaks the titans' cloak over Uldum
+      WarcraftLegacies.Source.ShatteredLegacies.Terrain.UldumVeil.Fail("|cffffcc00The Veil of Uldum fails.|r With Ahn'Qiraj fallen, the titans' cloak over " +
+                             "Uldum breaks -- its gates to Tanaris lie open.");
       ProtectHq(p);
       RosterSwap.Announce(
         "|cff88d8ffThe elemental lords were the Old Gods' lieutenants -- when C'Thun falls, the bond passes to whoever broke the master.|r");

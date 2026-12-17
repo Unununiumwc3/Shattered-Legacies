@@ -12,6 +12,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
   // 0.83.1 (maintainer): the tunnels' other end -- four rocks across the mouth into Azjol-Nerub (x -23936,
   // y -31072..-31456, void_layout_0831.py); the tunnels were open from the Spider Kingdom. Opening the Nerubian
   // Tunnels opens both ends.
+  // 0.85.2 (maintainer): the Ahn'Qiraj seal moved from Ahn'Qiraj's west wall (Kith'ix's Delve's mouth) to the tunnel
+  // behind the Ruins of Azj'Aqir (six rocks at y -26000, terrain/layout_0852.py): Ahn'Qiraj, Kith'ix's Delve, the Ruins
+  // and the Black Empire's way in meet from the start; the road on to the Gilded Gate stays sealed.
   internal static class Seals
   {
     internal const int Nyalotha = 0;
@@ -19,10 +22,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     private const int NerubianTunnelsAzjol = 2; // opens with NerubianTunnels
 
     // per seal: the rocks' bounding box (centres) + a margin
-    private static readonly float[] MinX = { -24448f, -24576f, -23936f };
-    private static readonly float[] MinY = { -4096f, -18304f, -31456f };
-    private static readonly float[] MaxX = { -23680f, -24576f, -23936f };
-    private static readonly float[] MaxY = { -4096f, -17536f, -31072f };
+    private static readonly float[] MinX = { -24448f, -25432f, -23936f };
+    private static readonly float[] MinY = { -4096f, -26000f, -31456f };
+    private static readonly float[] MaxX = { -23680f, -24792f, -23936f };
+    private static readonly float[] MaxY = { -4096f, -26000f, -31072f };
     private const float Margin = 64f;
     private static readonly int Rock = FourCC("LTrc");
 

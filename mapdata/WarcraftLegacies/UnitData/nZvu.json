@@ -8,7 +8,7 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "war3mapImported\\Prop_Cave 2.mdl"
+      "Value": "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTo.mdl"
     },
     {
       "Id": "unam",
@@ -18,7 +18,7 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.0
+      "Value": 0.8
     }
   ]
 }

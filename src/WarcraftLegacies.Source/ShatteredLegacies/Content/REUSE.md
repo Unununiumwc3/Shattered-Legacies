@@ -10,8 +10,8 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2132 | 26 | 491 | 1045 | 391 | 64 | 279 |
-| abilities | 1863 | 45 | 709 | 505 | 243 | 252 | 259 |
+| units | 2135 | 27 | 491 | 1045 | 391 | 64 | 279 |
+| abilities | 1863 | 45 | 709 | 505 | 243 | 251 | 260 |
 | upgrades | 624 | 0 | 147 | 133 | 72 | 35 | 11 |
 | items | 119 | 14 | 80 | 28 | 3 | 18 | 209 |
 
@@ -19,11 +19,12 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 Objects of the main map that nothing uses (no faction limit, not preplaced, not in the code, not made or referenced by anything used). Free to reuse under their id.
 
-### creeps (3)
+### creeps (4)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
 | `nZe3` | Arcane Golem (Ethereals) | unit | stock |  |  | unused |
+| `nepl` | Plague Treant | unit | stock |  |  | unused |
 | `nsko` | Skeletal Orc | unit | stock |  |  | unused |
 | `nsog` | Skeletal Orc Grunt | unit | stock |  |  | unused |
 

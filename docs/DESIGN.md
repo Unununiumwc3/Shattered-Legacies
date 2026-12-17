@@ -889,23 +889,43 @@ aqir tunnel (portal pair AQ <-> Uldum). Round 2 (the maintainer's review of roun
   cloak. In only when the cloak fails (turn 18), when Un'Goro is open (its south pass), or through the aqir tunnel.
   The hill west of Uldum and Un'Goro's rim close the rest; no blocker was needed on the Silithus side. The veil's look
   is WC3's Divine Shield (golden, titan-like) -- [you] check it in game.
-- Turns 12 / 18 are proposals ([you]): constants `UngoroCrater.OpenTurn`, `UldumVeil.FailTurn`.
+- Turns 12 / 18 were proposals; 0.85.2: Un'Goro turn 20, the veil by the titan constructs (below).
 - Walking distance Silithus -> Tanaris while sealed: 15,000 (9,000 before). Earlier "Old Gods meet the Horde through
   Uldum - Tanaris" no longer holds until turn 12 / 18: until then the Old Gods' way to the Horde is the north (Spinebark
   Grove -> Thousand Needles), the Black Empire's Desolace front (F2) and the aqir tunnel into Uldum (a dead end until
   the veil fails or Un'Goro opens).
 
-Still to decide / build (`docs/TODO.md` N77 - N83):
+0.85.2 (the maintainer's playtest of 0.85.1, same day):
+- **Reuse the map's assets** (a rule for every layout step): Un'Goro's gaps close with the crater's own trees and
+  rocks, not a new rock rim; the aqir tunnel's ends are the existing archway and cave (not moved, no second cave);
+  Nazjatar's gate stands on the ruins' mosaic circle; the Vault of Y'Shaarj is dressed with Ny'alotha's assets; new
+  shallows copy the look of the sea next to them (the Maelstrom's water level and ground mix at Zin-Azshari).
+- **Un'Goro opens at turn 20** at the earliest.
+- **The Veil of Uldum** fails when Ahn'Qiraj holds the Throne of the Four Winds AND the Vortex Pinnacle -- lore spin:
+  the Old Gods' servants destroy the titan constructs that keep the cloak (both CPs guarded by constructs) -- or when
+  Ahn'Qiraj falls. Skywall's fallback gets both CPs back.
+- **The Nerubian Tunnels' seal** sits behind the Ruins of Azj'Aqir: the north half (Kith'ix's Delve, the Ruins) is the
+  Black Empire <-> Ahn'Qiraj road from the start (N81's first half), the Gilded Gate stays sealed.
+- **The Fireland Invasion** uses the hero Ragnaros (Skywall's old `U02K`), not WL's creep boss.
+
+0.85.3 (the maintainer's notes, same day):
+- **The trolls start in exile at Spitescale Cove**; Sen'jin and the Echo Isles stay neutral (the towers shoot nobody)
+  until "Free the Echo Isles" hands all of it over -- Zalazane's followers are the only hostiles.
+- **Un'Goro's boulders hurt from the start** -- a natural defence both ways; the bot does NOT avoid them (decided).
+  The crater's creeps are magic immune fire elementals the boulders spare.
+- **Area labels** built: "Name" + "(Closed)" at the dungeons' ways in and out (named after where they lead) and the
+  passages.
+- **Discussed, not built (screenshot)**: close the open land between Silithus and Spinebark Grove with the highlands'
+  hill, a sealed pass Silithus -> Un'Goro that opens with Un'Goro, Spinebark Grove a smaller hub (TODO N85).
+
+Still to decide / build (`docs/TODO.md` N77 - N85):
 - **The Feralas highlands** (Feralas <-> Thousand Needles) closed early -- with Un'Goro and the veil closed too, check
   that the Old Gods still reach the Horde at all early (playtest) before closing this one.
 - **The Scarab Wall**: an attackable wall Ahn'Qiraj must destroy to get out north (WL has gate units for it:
   `h02S` / `h02T` / `h02U` "Gates of Ahn'Qiraj").
 - **The aqir tunnel**: a shortcut for now; if it brings Ahn'Qiraj to the Tauren too early, it closes or opens mid-game.
-- **The Nerubian Tunnels** open early (the Black Empire <-> Ahn'Qiraj road), only the way into Azjol-Nerub (the Gilded
-  Gate) stays sealed or half-open.
-- **Area labels**: yellow floating text above portals and area entrances saying where they lead (and "sealed until
-  ..."), also for places like the Nerubian Tunnels -- WC3 text tags; a fixed budget (the engine limits how many exist).
-- **The bot and the hazard**: the bot does not avoid Un'Goro's boulders yet.
+- **The Nerubian Tunnels**: 0.85.2 opened the north half (the seal moved behind the Ruins of Azj'Aqir); the rest is a
+  playtest question.
 - **Dungeons last**: only for CPs and creep XP inside a faction's home area where it needs a buff -- never as
   passages between areas.
 - Rejected: a bigger map (new room only at the edges), shrinking everything (pathing footprints are fixed), Throne /

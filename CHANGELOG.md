@@ -5,6 +5,105 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.85.3 - The maintainer's notes: trolls in exile, labels, fixes
+
+The maintainer's handwritten notes and answers (2026-12-16). Includes 0.85.2 (not released on its own). One-shot
+placement script `tools/shattered-legacies/terrain/layout_0853.py`; object data `tools/shattered-legacies/content/
+fixes_0853.py` (idempotent).
+
+### Map
+
+- **The trolls start in exile at Spitescale Cove** (Great Hall, Gatherers, Vol'jin, the Cove's CP; the P9 start
+  location moved there). Sen'jin Village and the Echo Isles' buildings stay Neutral Passive and invulnerable -- the
+  towers no longer shoot anyone; only Zalazane's followers and the Echo Isles CP are hostile. **"Free the Echo
+  Isles"** (was "Retake the Echo Isles": take the CP) gives the Darkspear Sen'jin and every building of the Isles as
+  Zandalari buildings, then Rokhan's quest.
+- **The Kodo Caravan no longer takes over the trolls**: the Long March's caravan used player slot 9 (WL's empty slot)
+  -- the Darkspear's since 0.84.0. It renamed them "Kodo Caravan", made them unable to capture and changed their
+  alliances ("the trolls deal no damage"). It uses the unused slot 22 now (`[SL]`).
+- **Zul and Rastakhan only once**: the Zandalari envoy spawned them even when the trolls had already trained them at
+  their altar; it brings only the heroes the player does not have.
+- **"The Empire Reborn"** needs Zul'Aman, Zul'Drak, Zul'Farrak and Zul'Gurub held **at the same time**. Its research
+  is renamed "Quest Completed: The Empire Reborn" -- the start-up SYSTEM WARNING (a quest research named "City of
+  Gold") is gone. **"The Sandfury"** (Zul'Farrak) also gives the troll buildings round the pyramid.
+- **Grim Batol and the red dragons**: no endless red dragons any more. The Twilight's Hammer's Dragonspawn have a limit
+  of **6, 10 while they hold Grim Batol** (Alexstrasza in chains); whoever else takes Grim Batol after the Twilight's
+  Hammer held it frees Alexstrasza and gets **four red dragons once**.
+- **Theramore Isle** has a CP (10 gold).
+- **Kil'jaeden** stands beside the Legion Stronghold. **The temptations' three offers** stand on the Legion's
+  Hourglass all the time while the slot is free -- greyed out with their requirement until a target is weak (before
+  they were hidden, so they looked missing); the Legion always gets an Hourglass.
+- **Varimathras** is the Forsaken's only (off the Legion's Altar of Destruction). **Mal'Ganis' Inferno** was not
+  flagged as a hero ability, so its level requirement (10) did not hold -- fixed (WL data).
+- **Magtheridon** is pinned between four dark pillars by the Aerial Shackles' lightning instead of standing there
+  chained; the shackles break when the Legion frees him.
+- **Golems: Earth and Crystal Golems share one cap of 6.** "Hard Crystal Constructs" morphs every new Earth Golem into
+  a Crystal Golem (Chaos), which freed its Earth Golem slot -- with an Earth limit back (a queued golem, a successor
+  faction) the cap could be trained past again and again.
+- **Defias Conjurers** know Plunder and **two random spells of ten** (Shackle, Fire Bolt, Faerie Fire, Bloodlust,
+  Inner Fire, Heal, Purge, Polymorph, Rejuvenation, Frost Nova) -- each Conjurer rolls his own.
+- **Area labels**: yellow text at every dungeon's way in and way out (the way out named after where it leads --
+  "Northrend" inside Azjol-Nerub), the Nerubian Tunnels, Ny'alotha's seal, Un'Goro, Uldum and the aqir tunnel; a shut
+  way reads "Name" and "(Closed)" until it opens.
+- **Un'Goro's boulders hurt from the start** (every unit that is not magic immune; structures spared) -- a natural
+  defence both ways. The crater's creeps are new **magic immune fire elementals** (Ember, Fire and Magma Elemental --
+  the imported fire elemental model in three sizes) whom the boulders spare.
+- Fixed in the 0.85.2 layout script: it saved its "done" marker over its own doodad file -- the new wall trees,
+  rocks, sea doodads, Tel'Abim's yard and the Vault's tomb were missing while their pathing stayed. They are back
+  (`docs/LESSONS.md` rule 29).
+- Docs: `docs/TODO.md` N77, N78, N82 (built), N85 (Silithus / Spinebark, discussed), the 0.85.3 playtest list;
+  `docs/DESIGN.md` "Map layout 0.85.1" (0.85.3 notes); `docs/FEATURES.md`; `docs/TESTING.md` "Layout test";
+  `docs/LESSONS.md` rules 29, 30; `docs/WARCRAFT_LEGACIES_UPSTREAM.md`.
+
+### Bot
+
+- "Free the Echo Isles" keeps the Darkspear's early-quest entry (`AiConfig.EarlyQuests`, renamed).
+- Regenerated: the route graph (199 CPs: Theramore Isle; node numbers shifted), the ferries' lanes, the bot's unit,
+  build and spell data (the Conjurers' ten spells, the Legion's altar without Varimathras), the content index.
+
+## 0.85.2 - Layout fixes from the first playtest
+
+The maintainer's playtest of 0.85.1 (2026-12-16). One-shot fix script `tools/shattered-legacies/terrain/layout_0852.py`
+(it compares with the map before 0.85.1, so it needs git).
+
+### Map
+
+- **Un'Goro's wall**: the 0.85.1 rock rim (cliff level 3, paved textures) is gone -- its terrain, pathing, shadows and
+  the doodads' heights are back as before 0.85.1. The gaps in the crater's own wall are closed with the crater's own
+  trees (Ashenvale canopy, ruins canopy, Ashenvale trees) and Felwood rocks. The three passes and their rocks stay.
+  **Un'Goro opens at turn 20** (was 12).
+- **The Veil of Uldum** has no turn any more: it fails when **Ahn'Qiraj holds both the Throne of the Four Winds and
+  the Vortex Pinnacle** (lore spin: the Old Gods' servants break the titan constructs that keep the cloak) or when
+  **Ahn'Qiraj falls**. Both CPs are guarded by titan constructs (a Siege Golem and three Arcane Golems each, Neutral
+  Hostile -- the constructs of Ahn'Qiraj's Temple). The Throne of the Four Winds is conquerable from the start (it was
+  hidden until Skywall's fallback); Skywall's fallback gets it back with the Pinnacle and the Lost City.
+- **The aqir tunnel** uses the map's own assets: its ends are the silithid archway on Ahn'Qiraj's side and the cave in
+  the hill's east face on Uldum's side (both unmoved); the gates are a small portal glow instead of a second cave.
+- **Zin-Azshari**: the shallows are a rounded area round the ruins instead of a 28 x 28 block with straight edges; the
+  channel to the Maelstrom looks like the Maelstrom's own shallows (its water level, its ground mix, seaweed, shells,
+  clams, coral) instead of a raised sand ridge. **Nazjatar's gate** stands on the ruins' big mosaic circle.
+- **The new shallows** of Tel'Abim and the Echo Isles: the coast's ground mix and a gentler depth instead of bare
+  sand, some seaweed and shells.
+- **Tel'Abim**: the rocks on the CP moved off it; a small banana export yard (crates, barrels) beside it.
+- **The Vault of Y'Shaarj**: the way in from the Black Empire's old land is cleared (chain fences, mushroom trees and
+  walls had left a 64-wide gap) and marked by a silithid archway; the Vault is an Old God's tomb now (a Maw of Madness
+  behind a silithid circle, obelisks, pillars, ruins, glow, smog and mist -- Ny'alotha's own assets).
+- **Kith'ix's Delve**: the Nerubian Tunnels' seal moved from Ahn'Qiraj's west wall to the tunnel behind the Ruins of
+  Azj'Aqir -- Ahn'Qiraj, Kith'ix's Delve, the Ruins and the Black Empire's way in meet from the start; the road on to
+  the Gilded Gate stays sealed until "The Sundered Tunnels".
+- **The Fireland Invasion's Ragnaros** is the hero that belonged to Skywall (`U02K` "Lord of the Firelands") instead
+  of WL's creep boss (`N00D`); he carries Sulfuras and keeps the boss's experience.
+- Test: `-testlayout status` shows whether Ahn'Qiraj holds both titan CPs.
+- Docs: `docs/DESIGN.md` "Map layout 0.85.1" (0.85.2 notes), `docs/FEATURES.md` "The new layout", `docs/TODO.md`
+  N78, N79, N81, N84, `docs/TESTING.md` "Layout test", `docs/LESSONS.md` rule 28.
+
+### Bot
+
+- Regenerated: the route graph (the tunnels' seal is a rock group in its new place), the ferries' lanes, the landmass
+  grid for the changed areas, the content index. Checked the Veil of Uldum's edges in the graph: with the veil and
+  Un'Goro's rocks standing, no edge joins Uldum to Tanaris, Silithus, the Ruins of Ahn'Qiraj or Un'Goro (only the aqir
+  tunnel's live portal edge); the masses at Uldum seen in the playtest are not explained by the graph yet (TODO N84).
+
 ## 0.85.1 - The new layout: the south and the Great Sea, Un'Goro closed, the Veil of Uldum
 
 The maintainer's direction (2026-12-16, `docs/DESIGN.md` "Map layout 0.85.1"): more distance between the Old Gods

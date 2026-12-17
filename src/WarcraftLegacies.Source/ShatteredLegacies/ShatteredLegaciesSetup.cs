@@ -19,10 +19,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
       Terrain.SkyLanes.Setup(); // 0.83.2: airships (Acherus, zeppelins) fly straight where flyers cannot
       Terrain.AirTransport.Setup(); // 0.84.0 (C6/N48): human naval transport for flyers, Deathwing & Kalecgos
       Terrain.AqirTunnel.Setup(); // 0.85.1: the aqir tunnel -- a portal pair through the hill Ahn'Qiraj <-> Uldum
-      Terrain.UngoroCrater.Setup(); // 0.85.1: Un'Goro closed until turn 12, the volcano's eruption, then a hazard
-      Terrain.UldumVeil.Setup(); // 0.85.1: the Veil of Uldum (titans' cloak) between Uldum and Tanaris until turn 18
+      Terrain.UngoroCrater.Setup(); // 0.85.1: Un'Goro closed (0.85.2: until turn 20), the volcano's eruption, then a hazard
+      Terrain.UldumVeil.Setup(); // 0.85.1: the Veil of Uldum (titans' cloak) between Uldum and Tanaris -- 0.85.2: fails
+                                 // when Ahn'Qiraj holds the Throne of the Four Winds + the Vortex Pinnacle, or falls
+      Terrain.AreaLabels.Setup(); // 0.85.3: yellow labels at the dungeons' ways in / out and the passages, "(Closed)"
+      Timelines.Factions.Defias.ConjurerSpells.Setup(); // 0.85.3: every Defias Conjurer keeps 2 random spells of 10
       ScoreboardLines.Setup(); // 0.58: the fork's lines on the scoreboard (end goals)
       FoodCap.Setup();         // 0.80.5: the food cap from control points, for everyone (TODO C4)
+      GolemCap.Setup();        // 0.85.3: Earth + Crystal Golems share one cap of 6 (the Chaos morph freed slots)
       Testing.TestKit.Setup(); // 0.72.0: "-testkit" -- spawns the heroes / artifacts of a port for a quick check
       Testing.TemptationTest.Setup(); // 0.85.0: "-testtempt" -- forces the Legion's temptations and the Horde chain
       Testing.LayoutTest.Setup(); // 0.85.1: "-testlayout" -- opens Un'Goro / the Veil of Uldum early

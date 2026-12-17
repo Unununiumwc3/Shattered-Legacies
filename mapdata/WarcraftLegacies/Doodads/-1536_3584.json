@@ -1,26 +1,5 @@
 [
   {
-    "TypeId": 1496461380,
-    "Variation": 1,
-    "Position": {
-      "X": -1893.6445,
-      "Y": 3474.879,
-      "Z": 38.399994
-    },
-    "Rotation": 4.072726,
-    "Scale": {
-      "X": 2.401,
-      "Y": 2.401,
-      "Z": 2.7009997
-    },
-    "SkinId": 1496461380,
-    "State": 2,
-    "Life": 255,
-    "MapItemTableId": -1,
-    "ItemTableSets": [],
-    "CreationNumber": 23804
-  },
-  {
     "TypeId": 1818449754,
     "Variation": 8,
     "Position": {

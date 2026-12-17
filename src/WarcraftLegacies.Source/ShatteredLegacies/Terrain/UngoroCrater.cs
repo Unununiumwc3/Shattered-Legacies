@@ -8,18 +8,22 @@ using WCSharp.Missiles;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
 {
   /// <summary>
-  /// 0.85.1 (maintainer, the new layout, docs/TODO.md N78): Un'Goro Crater is closed at the start. A rock rim
-  /// (terrain/layout_0851.py, cliff level 3) runs round the crater; its three passes -- north (Spinebark Grove),
+  /// 0.85.1 (maintainer, the new layout, docs/TODO.md N78): Un'Goro Crater is closed at the start. Its own wall of
+  /// trees and rocks runs round it (0.85.2: terrain/layout_0852.py closed the wall's gaps with the crater's trees --
+  /// the 0.85.1 rock rim is gone); its three passes -- north (Spinebark Grove),
   /// south-east (Tanaris) and south (Uldum) -- are sealed by five invulnerable rocks (LTrc) each. While it is closed the
   /// crater's own volcano (the doodad D05Q "Blackrock Volcano", the map's asset, size unchanged) erupts: lava boulders
-  /// fly from it to random spots, the spread growing from the cone until it covers the crater floor (show only, no
-  /// damage -- the crater's creeps wait for the first visitors). At <see cref="OpenTurn"/> the eruption weakens: the
-  /// rocks die (the bot's routes follow them: gen_routes.py makes them rock groups) and a lasting hazard stays -- every
-  /// few seconds one boulder hits a random spot of the crater and hurts everyone there (creeps too, no structures).
+  /// fly from it to random spots, the spread growing from the cone until it covers the crater floor. At
+  /// <see cref="OpenTurn"/> the eruption weakens: the rocks die (the bot's routes follow them: gen_routes.py makes them
+  /// rock groups) and a lasting hazard stays -- every few seconds one boulder hits a random spot of the crater.
+  /// 0.85.3 (maintainer N78): the boulders hurt from the beginning (before: show only while closed) -- a natural
+  /// defence both ways, which the bot does NOT avoid. They hurt every unit that is not magic immune (no structures):
+  /// the crater's own creeps are magic immune fire elementals since 0.85.3 (content/fixes_0853.py: Ember, Fire and
+  /// Magma Elementals, the imported fire elemental model in three sizes), so the volcano spares its guards.
   /// </summary>
   internal static class UngoroCrater
   {
-    internal const int OpenTurn = 12;
+    internal const int OpenTurn = 20; // 0.85.2 (maintainer): not before turn 20 (0.85.1: 12)
 
     // the volcano doodad's spot (Doodads/-13312_-13312.json) -- the eruption starts here
     internal const float VolcanoX = -13690.764f;
@@ -111,10 +115,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
           _spread += SpreadGrowth;
         }
 
-        Launch(false);
+        Launch(true);
         if (_ticks % 3 == 0)
         {
-          Launch(false);
+          Launch(true);
         }
 
         return;
@@ -129,7 +133,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     // one boulder from the cone to a random spot on the floor within the current spread
     private static void Launch(bool harmful)
     {
-      var reach = harmful ? SpreadFull : _spread;
+      var reach = IsOpen ? SpreadFull : _spread;
       float x = VolcanoX, y = VolcanoY;
       for (var attempt = 0; attempt < 6; attempt++)
       {
@@ -151,7 +155,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       {
         Harmful = harmful,
         EffectString = BoulderModel,
-        EffectScale = harmful ? 1.4f : 1.0f,
+        EffectScale = IsOpen ? 1.4f : 1.0f,
         Speed = 700f,
         Arc = 0.35f,
         CasterLaunchZ = 350f,
@@ -181,7 +185,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
         foreach (var u in GlobalGroup.EnumUnitsInRange(MissileX, MissileY, HazardRadius))
         {
           if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || IsUnitType(u, UNIT_TYPE_STRUCTURE) ||
-              BlzIsUnitInvulnerable(u))
+              BlzIsUnitInvulnerable(u) || IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE))
           {
             continue;
           }

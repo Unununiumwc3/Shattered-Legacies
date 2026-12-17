@@ -63,6 +63,17 @@ Terrain (0.85.1)
     walkable along one line can still be shut by the wall beside it: scan the whole pass footprint (round 2's first
     try sat Un'Goro's south pass in the tree wall; the first ellipse would have walled Spinebark Grove's CP and
     Ahn'Qiraj's C'Thun buildings into the crater).
+28. Reuse the map's own assets before making new ones, and copy the look of the area next door (0.85.2): a new rim,
+    cave or shallow channel that the map already has in its own style reads as foreign in game. Seas differ in their
+    water level (the Maelstrom's ring uses -1 with its ground near -2; most coasts use 1): new shallows take the level
+    and the ground mix of the water they join, or they show as a raised sand ridge.
+29. A one-shot script's "done" marker must not be the same file as one of its outputs (0.85.3): layout_0852.py wrote
+    its new doodads into `Doodads/Terrain_Layout_0852.json` and then saved an empty list over that same file as the
+    marker -- the pathing bakes stayed, the 244 trees, rocks and tomb pieces were gone. Write the marker only if the
+    file does not exist yet, and check a script's output files (count of objects) before shipping.
+30. Python's `json.dumps` does not write the map's JSON style (War3Net escapes `'`, `<`, `>`, `&`, `+` as `\uXXXX` and
+    writes floats like `4.7683716E-07`): rewrite only the files whose content changes, with the map's escapes
+    (`content/fixes_0853.py`: `dumps`), or every touched file shows a noisy diff.
 
 ## Engine freezes
 
