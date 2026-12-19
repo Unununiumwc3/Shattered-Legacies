@@ -85,10 +85,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
       var oldTeam = p.GetPlayerData().Team;
       var overlord = LastConqueror.ResolveMaster(p, "Stormwind", oldTeam, DungeonObjects.Deadmines);
       Conquest.Register(p, DungeonObjects.Deadmines, overlord);
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
-      }
+      RosterSwap.Announce(ArrivalText);
 
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Stormwind fallback -> Defias" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))

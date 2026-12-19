@@ -1,6 +1,6 @@
 [
   {
-    "TypeId": 1734833006,
+    "TypeId": 963992174,
     "Variation": 0,
     "Position": {
       "X": -16611.097,
@@ -13,7 +13,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1734833006,
+    "SkinId": 963992174,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -36,7 +36,7 @@
     "CreationNumber": 900818
   },
   {
-    "TypeId": 1735549294,
+    "TypeId": 1635080814,
     "Variation": 0,
     "Position": {
       "X": -16437.426,
@@ -49,7 +49,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735549294,
+    "SkinId": 1635080814,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -72,7 +72,7 @@
     "CreationNumber": 900819
   },
   {
-    "TypeId": 1735549294,
+    "TypeId": 1635080814,
     "Variation": 0,
     "Position": {
       "X": -16228.07,
@@ -85,7 +85,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735549294,
+    "SkinId": 1635080814,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -108,7 +108,7 @@
     "CreationNumber": 900820
   },
   {
-    "TypeId": 1735549294,
+    "TypeId": 1635080814,
     "Variation": 0,
     "Position": {
       "X": -15940.926,
@@ -121,7 +121,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735549294,
+    "SkinId": 1635080814,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -144,7 +144,7 @@
     "CreationNumber": 900821
   },
   {
-    "TypeId": 1734833006,
+    "TypeId": 963992174,
     "Variation": 0,
     "Position": {
       "X": -10230.91,
@@ -157,7 +157,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1734833006,
+    "SkinId": 963992174,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -180,7 +180,7 @@
     "CreationNumber": 900822
   },
   {
-    "TypeId": 1735549294,
+    "TypeId": 1635080814,
     "Variation": 0,
     "Position": {
       "X": -10405.074,
@@ -193,7 +193,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735549294,
+    "SkinId": 1635080814,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -216,7 +216,7 @@
     "CreationNumber": 900823
   },
   {
-    "TypeId": 1735549294,
+    "TypeId": 1635080814,
     "Variation": 0,
     "Position": {
       "X": -10689.968,
@@ -229,7 +229,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735549294,
+    "SkinId": 1635080814,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -252,7 +252,7 @@
     "CreationNumber": 900824
   },
   {
-    "TypeId": 1735549294,
+    "TypeId": 1635080814,
     "Variation": 0,
     "Position": {
       "X": -10859.444,
@@ -265,7 +265,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735549294,
+    "SkinId": 1635080814,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,

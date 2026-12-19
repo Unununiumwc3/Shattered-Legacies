@@ -3,6 +3,7 @@ using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Factions.Sunfury;
 using WarcraftLegacies.Source.Setup;
+using WarcraftLegacies.Source.ShatteredLegacies.Events;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.Shared;
@@ -23,6 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
   internal static class QuelthalasFallback
   {
     private static List<unit> _startUnits = new();
+    internal static float ArrivedAt = -1f; // 0.88.1: synced arrival clock so DiplomaticAccords delays any Horde pivot
 
     // map setup: Sunfury's start area hidden (taken over by the fallback), the areas of its quests (Tempest Keep, Area
     // 52, Upper Netherstorm) invulnerable and paused until Sunfury's quests take them over (they hide them, like WL).
@@ -82,19 +84,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
         kael.ForceCreate(p, area.Center, 270f);
       }
 
-      // 0.88.0 (Item A): start on the conqueror's team if an enemy broke Quel'thalas (never an ally on old team).
-      var overlord = LastConqueror.ResolveMaster(p, "Quel'thalas", oldTeam, UNIT_N02O_NETHERSTORM);
-      if (overlord != null)
-      {
-        Conquest.Register(p, UNIT_N02O_NETHERSTORM, overlord, false, ConquestText);
-      }
-      else
-      {
-        ChangeTeam.JoinOrAlone(p, TeamSetup.Outland);
-        Conquest.Register(p, UNIT_N02O_NETHERSTORM, null, true, ConquestText);
-      }
+      // 0.88.1: Sunfury is an explicit exception to breaker conquest -- Kael'thas always pledges to Outland
+      // (Illidari / Fel Horde) on arrival, and only becomes conquered if Netherstorm (n02O) itself falls later.
+      ArrivedAt = GreatAlliance.Now;
+      ChangeTeam.JoinOrAlone(p, TeamSetup.Outland);
+      Conquest.Register(p, UNIT_N02O_NETHERSTORM, null, true, ConquestText);
       p.RepositionCamera(area.Center);
-      AiApi.LogPin("Quel'thalas fallback -> Sunfury: " + I2S(taken) + " start units, " + I2S(cps) + " CPs, team "
+      AiApi.LogPin("Quel'thalas fallback -> Sunfury on Outland: " + I2S(taken) + " start units, " + I2S(cps) + " CPs, team "
                    + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name : "-"));
     }
   }

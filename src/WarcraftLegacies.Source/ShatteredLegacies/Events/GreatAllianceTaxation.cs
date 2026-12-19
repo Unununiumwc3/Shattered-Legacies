@@ -635,14 +635,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         SetTextTagPermanent(tag, false);
         SetTextTagLifespan(tag, 2.5f);
         SetTextTagFadepoint(tag, 1.5f);
-        GreatAlliance.Tell("|cffff6666An Imperial Tax mule has been raided!|r "
+        GreatAlliance.TellInvolved(killerPlayer, "|cffff6666An Imperial Tax mule has been raided!|r "
                            + (killerPlayer.GetPlayerData().Faction?.ColoredName ?? GetPlayerName(killerPlayer))
-                           + "|r plunders " + I2S(horse.Gold) + " gold.", 10f);
+                           + "|r plunders " + I2S(horse.Gold) + " gold.", 8f);
         return;
       }
 
-      GreatAlliance.Tell("|cffff6666A mule of the Imperial Tax Convoy has fallen!|r Its "
-                         + I2S(horse.Gold) + " gold are lost.", 10f);
+      GreatAlliance.TellInvolved(null, "|cffff6666A mule of the Imperial Tax Convoy has fallen!|r Its "
+                         + I2S(horse.Gold) + " gold are lost.", 8f);
     }
 
     private static void TickConvoys()

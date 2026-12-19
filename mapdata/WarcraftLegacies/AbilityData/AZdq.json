@@ -30,7 +30,7 @@
     },
     {
       "Id": "abpx",
-      "Value": 3
+      "Value": 1
     },
     {
       "Id": "abpy",
@@ -72,6 +72,17 @@
       "Id": "atar",
       "Type": 3,
       "Value": "self",
+      "Level": 1
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BZp0",
       "Level": 1
     }
   ]

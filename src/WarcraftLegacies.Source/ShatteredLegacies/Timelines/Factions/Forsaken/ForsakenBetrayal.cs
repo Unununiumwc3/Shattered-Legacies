@@ -179,9 +179,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
         DestroyTimer(starterTimer);
         AiApi.Safe("forsaken bot starter", () => AiApi.GiveStarterProduction(slot));
       });
-      for (var i = 0; i < 24; i++)
+      if (!string.IsNullOrEmpty(def.Announcement))
       {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, def.Announcement);
+        RosterSwap.Announce(def.Announcement);
       }
 
       PingMinimap(ForsakenConfig.StartX, ForsakenConfig.StartY, 5f);

@@ -1,0 +1,39 @@
+{
+  "OldId": "BUav",
+  "NewId": "BZp6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "fnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar"
+    },
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Pact of Hakkar"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "Blessed by Hakkar: 8% melee lifesteal."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp"
+    },
+    {
+      "Id": "ftat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "fsat",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

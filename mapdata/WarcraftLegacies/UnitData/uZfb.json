@@ -173,17 +173,17 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon Val'kyr"
+      "Value": "Summon Val\u0027kyr"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Powerful Flying caster Unit.|n|cfff5962dAbilities:|R Resurrection, Mass Animate Dead, Resistant Skin|n|n|cff99b4d1Can only train 2 (4) (9).|r|n|cffffcc00Attacks land and air units.|r"
+      "Value": "Powerful Flying caster Unit.|n|cfff5962dAbilities:|R Resurrection, Mass Animate Dead, Resistant Skin|n|n|cff99b4d1Can only train 6.|r|n|cffffcc00Attacks land and air units.|r"
     },
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Val'kyr"
+      "Value": "Val\u0027kyr"
     },
     {
       "Id": "umdl",
@@ -237,7 +237,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZf0,hZf2"
     },
     {
       "Id": "ucar",

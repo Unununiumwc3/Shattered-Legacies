@@ -1,0 +1,14 @@
+{
+  "OldId": "nwgs",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "变异毒蛇"
+    }
+  ],
+  "NewId": "nZue"
+}

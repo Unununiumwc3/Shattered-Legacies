@@ -36,20 +36,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     internal static void Setup()
     {
       var n = Each(false);
-      AiApi.LogPin("veil of uldum: " + I2S(n) + " blockers until Ahn'Qiraj holds the Throne and the Pinnacle");
+      AiApi.LogPin("veil of uldum: " + I2S(n) + " blockers until the Old Gods hold the Throne and the Pinnacle");
       _watch = AiApi.Every("veil of uldum", CheckEvery, Watch);
     }
 
-    /// <summary>Ahn'Qiraj's players hold both CPs of the titan constructs</summary>
+    /// <summary>0.88.1: Any Old Gods team faction holds both CPs of the titan constructs (not only Ahn'Qiraj)</summary>
     internal static bool ConstructsBroken()
     {
       var throne = AiApi.SafeCp(UNIT_NTFW_THRONE_OF_THE_FOUR_WINDS);
       var pinnacle = AiApi.SafeCp(UNIT_NVXP_THE_VORTEX_PINNACLE);
-      return throne != null && pinnacle != null && IsAhnqiraj(throne.Owner) && IsAhnqiraj(pinnacle.Owner);
+      return throne != null && pinnacle != null && IsOldGods(throne.Owner) && IsOldGods(pinnacle.Owner);
     }
 
-    private static bool IsAhnqiraj(player? p) =>
-      p != null && GetPlayerId(p) < 24 && p.GetPlayerData().Faction is AhnqirajFaction;
+    private static bool IsOldGods(player? p) =>
+      p != null && GetPlayerId(p) < 24
+      && (Alignment.IsOldGods(p) || p.GetPlayerData().Faction is AhnqirajFaction);
 
     private static void Watch()
     {
@@ -70,7 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
 
       if (ConstructsBroken())
       {
-        Fail("|cffffcc00The Veil of Uldum fails.|r Ahn'Qiraj has broken the titan constructs of the Throne of the " +
+        Fail("|cffffcc00The Veil of Uldum fails.|r The Old Gods have broken the titan constructs of the Throne of the " +
              "Four Winds and the Vortex Pinnacle -- the titans' cloak no longer hides Uldum, its gates to Tanaris " +
              "lie open.");
       }

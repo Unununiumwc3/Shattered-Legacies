@@ -339,9 +339,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         }
       }
 
-      for (var i = 0; i < 24; i++)
+      if (!string.IsNullOrEmpty(def.Announcement))
       {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, def.Announcement);
+        RosterSwap.Announce(def.Announcement);
       }
 
       PingMinimap(def.X, def.Y, 5f);

@@ -1,0 +1,118 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZp1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Pact of the Bear"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Hourglass Loa Pact)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBearForm.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "orc"
+    },
+    {
+      "Id": "amcs",
+      "Value": 0,
+      "Level": 1
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 300.0,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 99999.0,
+      "Level": 1
+    },
+    {
+      "Id": "Ncl1",
+      "Type": 2,
+      "Value": 0.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Ncl2",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Ncl3",
+      "Value": 1,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "Ncl4",
+      "Type": 2,
+      "Value": 0.0,
+      "Level": 1,
+      "Pointer": 4
+    },
+    {
+      "Id": "Ncl5",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 5
+    },
+    {
+      "Id": "Ncl6",
+      "Type": 3,
+      "Value": "roar",
+      "Level": 1,
+      "Pointer": 6
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Pact of the Bear",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 hit points per second regeneration. Unlocked by conquering Zul\u0027Aman. 5-minute shared switch cooldown.",
+      "Level": 1
+    }
+  ]
+}

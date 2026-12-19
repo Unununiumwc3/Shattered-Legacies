@@ -271,9 +271,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     internal static void Tell(string text, float seconds)
     {
+      Timelines.Core.Announcer.Story(text, null, seconds > 12f ? 12f : seconds);
+    }
+
+    // 0.88.1: Scope routine tactical notices (e.g. individual Tax mule deaths) to involved teams only
+    internal static void TellInvolved(player extra, string text, float seconds)
+    {
+      if (string.IsNullOrEmpty(text))
+      {
+        return;
+      }
+
+      var extraTeam = extra != null && GetPlayerId(extra) < 24 ? extra.GetPlayerData().Team : null;
       for (var i = 0; i < 24; i++)
       {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, seconds, text);
+        var q = Player(i);
+        var qt = q.GetPlayerData().Team;
+        if ((Alliance != null && qt == Alliance) || (extraTeam != null && qt == extraTeam))
+        {
+          DisplayTimedTextToPlayer(q, 0, 0, seconds, text);
+        }
       }
     }
   }

@@ -73,10 +73,11 @@ public sealed class QuestScarletCrusade : QuestData
   {
     var scarletCrusade = new ScarletCrusadeFaction();
     scarletCrusade.CopyObjectLevelsFrom(completingFaction);
-    if (completingFaction.Player != null)
+    var slotPlayer = completingFaction.Player; // [SL] 0.88.1: capture before Faction setter clears completingFaction.Player
+    if (slotPlayer != null)
     {
-      completingFaction.Player.GetPlayerData().Faction = scarletCrusade;
-      ShatteredLegacies.Timelines.Core.Effects.SwapFaction.NameSlot(completingFaction.Player, scarletCrusade); // [SL] 0.78.0: a bot slot carries the new name
+      slotPlayer.GetPlayerData().Faction = scarletCrusade;
+      ShatteredLegacies.Timelines.Core.Effects.SwapFaction.NameSlot(slotPlayer, scarletCrusade); // [SL] 0.78.0 / 0.88.1: fixes hover text staying "Lordaeron"
     }
     FactionManager.Register(scarletCrusade);
   }

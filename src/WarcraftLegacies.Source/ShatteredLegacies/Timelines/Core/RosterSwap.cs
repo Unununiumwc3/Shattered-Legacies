@@ -91,15 +91,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     internal static void Announce(string text)
     {
-      if (string.IsNullOrEmpty(text))
-      {
-        return;
-      }
-
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 18, text);
-      }
+      Announcer.Story(text);
     }
 
     internal static void RegisterNameSwap(player p, int heroType, string goodName, string evilName)

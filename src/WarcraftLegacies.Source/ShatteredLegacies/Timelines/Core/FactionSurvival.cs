@@ -52,6 +52,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         { "Ironforge", UNIT_N015_IRONFORGE },
         { "Kul'tiras", UNIT_N01W_BORALUS },
         { "Dalaran", UNIT_N01B_DALARAN },
+        { "Theramore", DungeonObjects.TheramoreIsle },
         { "Lordaeron", UNIT_N01G_LORDAERON_CITY },
         { "Quel'thalas", UNIT_N01O_SILVERMOON },
         { "Druids", UNIT_N01P_NORDRASSIL },
@@ -88,8 +89,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         "Defias Brotherhood",
         "Centaur Khans",
         "Furbolgs",
-        "Satyrnaar",
-        "Satyrs of Satyrnaar",
       };
 
       _extraHalls = new HashSet<int>

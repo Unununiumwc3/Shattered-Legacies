@@ -1050,7 +1050,7 @@ ACde	main	used	Devour Magic	(ravager	ACde	-	-	creeps	ReplaceableTextures\Command
 ACdm	main	used	Abolish Magic	(Legion)	ACdm	-	-	creeps	ReplaceableTextures\CommandButtons\BTNDryadDispelMagicOn.blp	ncks,nfps,nfsp,nkog,nmsn,ntkh
 ACds	main	used	Divine Shield	(All Paladin Heroes)	ACds	-	-	human	ReplaceableTextures\CommandButtons\BTNDivineIntervention.blp	H017,H02E,H08G,H09S,H0A2,Harf,+4
 ACdv	main	used	Devour	(Dragon Turtle)	ACdv	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRedDragonDevour.blp	nZbj,nahy,nhyc,nstw,ntrd
-ACen	main	used	Ensnare	(Sent, crusade)	ACen	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	h09P,hZrf,nftt,nitt,nmrr,nsgh,+3
+ACen	main	used	Ensnare	(Sent, crusade)	ACen	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	h09P,hZrf,nZub,nZuc,nftt,nitt,+5
 ACev	main	used	Evasion	(15%)(Light Blue - Shadowleaf Sentinel. Creep - Hexx)	ACev	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNEvasion.blp	n06E,n072,nZj0,nZp4,nbda,nbdo,+8
 ACf2	main	used	Frost Armor	(Red- Ice Revenant Gryphon DK)	ACf2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFrostArmorOn.blp	nfps,nith,nlrv,nltc,nrvi
 ACfb	main	used	Firebolt	(Teal - Fel Orc Warlock)	ACfb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFireBolt.blp	h0BD,nchw,nerd
@@ -1062,7 +1062,7 @@ AChx	main	used	Hex	(Frostwolf-Far Seer)	AChx	-	-	orc	ReplaceableTextures\Command
 ACif	main	used	Inner Fire	(Neutral Hostile)	ACif	-	-	creeps	ReplaceableTextures\CommandButtons\BTNInnerFireOn.blp	nZt0,nfsh,ntks
 ACls	main	used	Lightning Shield	(Neutral Hostile. Brown - Ysondre, Furbolg Shaman, Illidari seer)	ACls	-	-	creeps	ReplaceableTextures\CommandButtons\BTNLightningShield.blp	ndrs,nfre,nstw
 ACm2	main	used	Spell Immunity, Spell Immunity	(Divine Armor)	ACm2	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNGenericSpellImmunity.blp	Ecen,N023,U004,U00R,U01Z,U02C,+4
-ACmi	main	used	Spell Immunity	(Neutral Hostile)	ACmi	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNGenericSpellImmunity.blp	UZwx,h04D,h04Y,hphx,hpxe,n041,+27
+ACmi	main	used	Spell Immunity	(Neutral Hostile)	ACmi	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNGenericSpellImmunity.blp	UZwx,h04D,h04Y,hphx,hpxe,n041,+29
 ACmo	main	used	Monsoon	(Pink - drekthar. Creep - Drak'Thul, Dreinei Seer)	ACmo	-	-	orc	ReplaceableTextures\CommandButtons\BTNThunderStorm.blp	n03Y,nJTR,nnsu
 ACmp	main	used	Impale	(Silithis Collossus)	ACmp	-	-	creeps	ReplaceableTextures\CommandButtons\BTNImpale.blp	n074,o000
 ACnr	main	used	Life Regeneration Aura	(Neutral)	ACnr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHeal.blp	nfoh
@@ -1087,7 +1087,7 @@ ACtb	main	used	Hurl Boulder	(Orange - Earth Golem)	ACtb	-	-	creeps	ReplaceableTe
 ACua	main	used	Unholy Aura	(Creep - Queen Nezar'Azret)	ACua	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNUnholyAura.blp	nZs3,ndqs,nsth
 ACuf	main	used	Unholy Frenzy	(DUMMY)	ACuf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 ACvp	main	used	Vampiric Aura	(Neutral Hostile. Teal?)	ACvp	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNVampiricAura.blp	nfov,nrvi
-ACvs	main	used	Envenomed Weapons	(Neutral Hostile)	ACvs	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNEnvenomedSpear.blp	n067,n08J,nZp3,nass,nenp,ngns,+5
+ACvs	main	used	Envenomed Weapons	(Neutral Hostile)	ACvs	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNEnvenomedSpear.blp	n067,n08J,nZp3,nZuc,nZue,nass,+7
 ACwb	main	used	Web	(Neutral Hostile)	ACwb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWebOn.blp	n074,n08J,nnwl
 ACwe	main	used	Summon Scorpions	(Conjurer)	ACwe	-	-	human	ReplaceableTextures\CommandButtons\BTNArachnathidGreen.blp	n05L
 ADCS	main	used	Crystal Discharge	(Crystal Spire)	AHtb	-	-	human	ReplaceableTextures\CommandButtons\BTNDraenei Crystals.blp	o055
@@ -1330,12 +1330,14 @@ AZdn	main	used	Hex	(Jin'do)	AChx	-	-	creeps	ReplaceableTextures\CommandButtons\B
 AZdo	main	used	Healing Ward	(Jin'do)	AChw	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	oZxx
 AZdp	main	used	Shadow Bolt	(Jin'do)	ACcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNChainLightning.blp	oZxx
 AZdq	main	used	Pact of Gonk	(Loa Pact)	SCae	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRaider.blp	-
-AZdr	main	used	Pact of the Bear	(Loa Pact)	Arel	-	yes	other	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
-AZds	main	used	Pact of the Eagle	(Loa Pact)	AIsx	-	yes	other	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
+AZdr	main	used	Pact of the Bear	(Loa Pact)	AUau	-	-	undead	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
+AZds	main	used	Pact of the Eagle (Speed)	(Loa Pact)	AIsx	-	yes	other	ReplaceableTextures\CommandButtons\BTNGlove.blp	-
 AZdt	main	used	Pact of the Lynx	(Loa Pact)	ACct	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTiger.blp	-
 AZdu	main	used	Pact of the Drakkari	(Loa Pact)	Aspo	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNFrost.blp	-
-AZdv	main	used	Pact of the Sandfury	(Loa Pact)	AId1	-	yes	other	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
-AZdw	main	used	Pact of Hakkar	(Loa Pact)	AIva	-	yes	other	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
+AZdv	main	used	Pact of the Sandfury	(Loa Pact)	ACav	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
+AZdw	main	used	Pact of Hakkar	(Loa Pact)	ACvp	-	-	creeps	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
+AZdx	main	used	Pact of the Eagle	(Loa Pact)	Aakb	-	-	orc	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
+AZdz	main	used	Pact of Bwonsamdi	(Loa Pact)	AEar	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-
 AZe0	main	used	Ebon Warhorn	(Nazgrim)	ANbr	yes	-	human	ReplaceableTextures\CommandButtons\BTNLionHorn.blp	UZe3
 AZe1	main	used	Death Pact	(Koltira)	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	UZe2
 AZe2	main	used	Cargo Hold (Acherus)	(Goblin Zeppelin)	Sch3	-	-	other	-	uZq0
@@ -1452,6 +1454,15 @@ AZn6	main	used	Dark Grip	(Teal - Kargath)	Amls	yes	-	orc	ReplaceableTextures\Com
 AZo0	main	used	Frenzy	(Orcish Horde)	Afzy	-	-	orc	ReplaceableTextures\CommandButtons\ATCOrcFrenzy.blp	n03F,o00G,oZr7,ogru,orai
 AZo1	main	used	Teleport	(Sea Witch)	ANcl	-	-	other	ReplaceableTextures\CommandButtons\BTNTeleport.blp	o079
 AZo2	main	used	Fountain of Blood	(info)	ACrk	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPitLord.blp	nbfl
+AZp0	main	used	Pact of Gonk	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNRaider.blp	-
+AZp1	main	used	Pact of the Bear	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
+AZp2	main	used	Pact of the Eagle	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
+AZp3	main	used	Pact of the Lynx	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNTiger.blp	-
+AZp4	main	used	Pact of the Drakkari	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNFrost.blp	-
+AZp5	main	used	Pact of the Sandfury	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
+AZp6	main	used	Pact of Hakkar	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
+AZp7	main	used	Pact of Bwonsamdi	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-
+AZpx	main	used	Loa Pacts	(Troll Hourglass)	Aspb	-	-	orc	ReplaceableTextures\CommandButtons\BTNShadowHunter.blp	-
 AZq0	main	used	Detonate	-	Afae	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGoblinSapper.blp	uZk0
 AZq1	main	used	Refine Oil	-	Afae	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNOilStation.blp	hZq0
 AZq2	main	used	Dragon Form	(Kalecgos)	Abrf	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAzureDragon.blp	EZn1,UZn0
@@ -1623,7 +1634,7 @@ Adts	main	used	Magic Sentry	(Human Towers)	Adts	-	-	human	ReplaceableTextures\Pa
 Advc	main	used	Devour Cargo	(Pink - Kodo Beast. Teal - Black Drake)	Advc	-	-	orc	-	nZbj,nahy,nbdk,nhyc,nstw,o06Q,+1
 Advm	main	used	Devour Magic	(Destroyer)	Advm	-	-	undead	ReplaceableTextures\CommandButtons\BTNDevourMagic.blp	n051,n0AC,nZw0,u02H,ubsp
 Aegr	main	used	Elune's Grace	(Light Blue - Archer, Shadowleaf Sentinel, Acolyte, Nightblade, Huntress, Priestess. Brown - Dryad)	Aegr	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNElunesBlessing.blp	e006,eZrk,earc,esen,n034,n06C
-Aenr	main	used	Entangling Roots	(Brown - The Chosen One)	Aenr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	nepl
+Aenr	main	used	Entangling Roots	(Brown - The Chosen One)	Aenr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	nZud,nepl
 Aens	main	used	Ensnare	(Explorer,Longbowmen,Hunt,Raider)	Aens	-	-	orc	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	esen,h021,h06J,hZih,hZr1,hZrg,+8
 Aenw	main	used	Entangling Roots	(Brown - Druid of the Talon)	Aenw	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEntanglingRoots.blp	n06K,nlds
 Aetl	main	used	Ethereal	-	Aetl	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNTemp.blp	vP57
@@ -3428,7 +3439,7 @@ ACcn	stock	used	Cannibalize	(Neutral Hostile)	ACcn	-	-	creeps	ReplaceableTexture
 ACdr	stock	used	Life Drain	(Neutral Hostile)	ACdr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNLifeDrain.blp	oZxr
 ACes	stock	unused	Evasion	(Neutral Hostile 100%)	ACes	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNEvasion.blp	-
 ACf3	stock	used	Finger of Pain	(Neutral Hostile)	ACf3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	-
-ACfa	stock	used	Frost Armor	(Neutral Hostile)	ACfa	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFrostArmor.blp	nZs5
+ACfa	stock	used	Frost Armor	(Neutral Hostile)	ACfa	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFrostArmor.blp	nZs5,nZud
 ACfd	stock	used	Finger of Pain	(Neutral Hostile)	ACfd	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	-
 ACff	stock	used	Faerie Fire	(Neutral Hostile)	ACff	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFaerieFireOn.blp	nZj2,nZt0,nehy,nfrb,nhrw
 ACfr	stock	unused	Force of Nature	(Neutral Hostile)	ACfr	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEnt.blp	-
@@ -3449,7 +3460,7 @@ ACsp	stock	unused	Sleep	-	ACsp	-	-	creeps	ReplaceableTextures\CommandButtons\BTN
 ACst	stock	unused	Shockwave	(Trap)	ACst	-	-	creeps	ReplaceableTextures\CommandButtons\BTNShockWave.blp	-
 ACsw	stock	used	Slow	(Neutral Hostile)	ACsw	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSlowOn.blp	ngrk,nkog,nmsn,nslf,nslm,nsln
 ACt2	stock	used	Slam	(Thunder Lizard)	ACt2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemThunderclap.blp	-
-ACtc	stock	used	Slam	(Neutral Hostile)	ACtc	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemThunderclap.blp	nZu7
+ACtc	stock	used	Slam	(Neutral Hostile)	ACtc	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemThunderclap.blp	nZu7,nZu9,nZub
 ACtn	stock	unused	Spawn Tentacle	-	ACtn	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTentacle.blp	-
 AEIl	stock	used	Metamorphosis	(Illidan)	AEIl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNMetamorphosis.blp	-
 AEbu	stock	unused	Build (Night Elf)	-	AEbu	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNNightElfBuild.blp	-
@@ -3837,7 +3848,7 @@ Amnb	stock	unused	Mana Burn	(Neutral Hostile 2)	Amnb	-	-	creeps	ReplaceableTextu
 Amnz	stock	unused	AOE damage upon death	(Big Mine)	Amnz	-	-	other	-	-
 Amov	stock	used	Move	-	Amov	-	-	other	-	-
 Amrf	stock	used	Crow Form	-	Amrf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRavenForm.blp	-
-Andm	stock	unused	Abolish Magic	-	Andm	-	-	naga	ReplaceableTextures\CommandButtons\BTNDryadDispelMagicOn.blp	-
+Andm	stock	used	Abolish Magic	-	Andm	-	-	naga	ReplaceableTextures\CommandButtons\BTNDryadDispelMagicOn.blp	-
 Aneu	stock	used	Select Hero	-	Aneu	-	-	other	ReplaceableTextures\CommandButtons\BTNSelectHeroOn.blp	nZiy,ngme
 Anhe	stock	used	Heal	(Neutral Hostile 1)	Anhe	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHealOn.blp	-
 Ansp	stock	unused	-	-	Ansp	-	-	creeps	-	-

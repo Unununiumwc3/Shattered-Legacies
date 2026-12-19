@@ -84,7 +84,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1868198195, new[] { 1750757986, 1750757987, 1750757988, 1750757990 } }, // oZq3: hZrb hZrc hZrd hZrf
       { 1868198196, new[] { 1750757991, 1851421288, 1851421289 } }, // oZq4: hZrg nZrh nZri
       { 1868198197, new[] { 1700426346, 1700426347 } }, // oZq5: eZrj eZrk
-      { 1868198704, new[] { 1966092356, 1848656437, 1851421488, 1851421489, 1851421490, 1851421491, 1851421492, 1851420976, 1213886000, 1331323185, 1431986486 } }, // oZs0: u00D n0B5 nZs0 nZs1 nZs2 nZs3 nZs4 nZq0 HZn0 OZa1 UZa6
+      { 1868198704, new[] { 1966092356, 1848656437, 1851421488, 1851421489, 1851421490, 1851421491, 1851421492, 1851420976, 1213886000, 1331323185, 1431986486, 1851416881 } }, // oZs0: u00D n0B5 nZs0 nZs1 nZs2 nZs3 nZs4 nZq0 HZn0 OZa1 UZa6 nZa1
       { 1868198707, new[] { 1851421493 } }, // oZs3: nZs5
       { 1868198960, new[] { 1868200243, 1852076654, 1852076659 } }, // oZt0: oZy3 ndrn ndrs
       { 1868198961, new[] { 1868200243, 1852076654, 1852076659, 1213888825 } }, // oZt1: oZy3 ndrn ndrs HZy9
@@ -163,7 +163,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
     // Required from effective object data
     internal static readonly Dictionary<int, int[]> Required = new()
     {
-      { 1700421941, new[] { 1701080930 } }, // eZa5: edob
       { 1750754866, new[] { 1968858672 } }, // hZf2: uZf0
       { 1750754869, new[] { 1968858675 } }, // hZf5: uZf3
       { 1750754870, new[] { 1750754866 } }, // hZf6: hZf2
@@ -205,10 +204,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1968858676, new[] { 1750754865, 1381659441 } }, // uZf4: hZf1 RZs1
       { 1968858677, new[] { 1750754865, 1381659441 } }, // uZf5: hZf1 RZs1
       { 1968858679, new[] { 1381659441 } }, // uZf7: RZs1
+      { 1968858680, new[] { 1381656112 } }, // uZf8: RZf0
     };
 
     internal static readonly Dictionary<int, int> HalfWidth = new()
     {
+      { 1700421936, 192 }, // eZa0
+      { 1700421937, 192 }, // eZa1
+      { 1700421938, 192 }, // eZa2
       { 1700421940, 192 }, // eZa4
       { 1750754864, 128 }, // hZf0
       { 1750754865, 128 }, // hZf1

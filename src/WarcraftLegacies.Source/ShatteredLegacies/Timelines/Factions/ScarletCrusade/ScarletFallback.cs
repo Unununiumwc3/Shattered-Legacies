@@ -87,14 +87,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.ScarletCr
       }
 
       HarbourFallbacks.Add(p);
+      // 0.88.1: claim Scarlet Harbour CP before SwapFaction.Run fires OnFactionRegistered so Conquest snapshots p as holder (free first fallback)
+      ClearHostilesNear(HarbourX, HarbourY, 1200f);
+      StartCps.Force(p, DungeonObjects.ScarletHarbour);
+
       var scarlet = new ScarletCrusadeFaction();
       SwapFaction.Run(p, scarlet);
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
-
-      // Clear hostile murlocs around Scarlet Harbour and claim both the CP and the Crimson Cathedral
-      ClearHostilesNear(HarbourX, HarbourY, 1200f);
       StartCps.Force(p, DungeonObjects.ScarletHarbour);
+
       var cathedral = AllLegends.Scarlet.CrimsonCathedral.Unit;
       if (cathedral != null && GetUnitTypeId(cathedral) != 0)
       {
@@ -128,8 +130,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.ScarletCr
       }
 
       HookedPlayers.Add(p);
+      SwapFaction.NameSlot(p, faction); // 0.88.1: ensure hover text updates to "Scarlet Crusade" on every Scarlet path
       faction.ModObjectLimit(Objects084.Balnazzar, 1);
       var seat = HarbourFallbacks.Contains(p) ? DungeonObjects.ScarletHarbour : UNIT_N02W_TYR_S_HAND;
+      if (!HarbourFallbacks.Contains(p))
+      {
+        StartCps.Force(p, UNIT_N02W_TYR_S_HAND); // ensure first Tyr's Hand fallback owns seat before Conquest snapshots (free first fallback)
+      }
       Conquest.Register(p, seat, null, true, ConquestText);
       RosterSwap.RegisterHeroSwap(p, AllLegends.Scarlet.Saiden, UNIT_H08G_GRAND_CRUSADER_SCARLET, Objects084.Balnazzar);
       Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>

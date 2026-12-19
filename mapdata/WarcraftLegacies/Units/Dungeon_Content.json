@@ -3639,11 +3639,11 @@
     "TypeId": 1195585646,
     "Variation": 0,
     "Position": {
-      "X": -11049,
-      "Y": 4522,
+      "X": -11888,
+      "Y": 4556,
       "Z": 0
     },
-    "Rotation": -0.14048262839039768,
+    "Rotation": 0.6435011087932844,
     "Scale": {
       "X": 1.0,
       "Y": 1.0,
@@ -3675,11 +3675,11 @@
     "TypeId": 1195585646,
     "Variation": 0,
     "Position": {
-      "X": -11030,
-      "Y": 4368,
+      "X": -11766,
+      "Y": 4460,
       "Z": 0
     },
-    "Rotation": 0.3829846867843836,
+    "Rotation": 1.16677943092526,
     "Scale": {
       "X": 1.0,
       "Y": 1.0,
@@ -3711,11 +3711,11 @@
     "TypeId": 1178808430,
     "Variation": 0,
     "Position": {
-      "X": -10476,
-      "Y": 4362,
+      "X": -11612,
+      "Y": 4438,
       "Z": 0
     },
-    "Rotation": 2.7375757577201565,
+    "Rotation": 1.6910191134562056,
     "Scale": {
       "X": 1.0,
       "Y": 1.0,
@@ -3747,11 +3747,11 @@
     "TypeId": 1178808430,
     "Variation": 0,
     "Position": {
-      "X": -10634,
-      "Y": 4756,
+      "X": -11468,
+      "Y": 4496,
       "Z": 0
     },
-    "Rotation": -1.9748132226645334,
+    "Rotation": 2.214297435588181,
     "Scale": {
       "X": 1.0,
       "Y": 1.0,
@@ -3783,11 +3783,11 @@
     "TypeId": 829844590,
     "Variation": 0,
     "Position": {
-      "X": -10788,
-      "Y": 4778,
+      "X": -11372,
+      "Y": 4618,
       "Z": 0
     },
-    "Rotation": -1.4505735401335877,
+    "Rotation": 2.7375757577201565,
     "Scale": {
       "X": 1.0,
       "Y": 1.0,
@@ -3819,11 +3819,11 @@
     "TypeId": 829844590,
     "Variation": 0,
     "Position": {
-      "X": -10932,
-      "Y": 4720,
+      "X": -11350,
+      "Y": 4772,
       "Z": 0
     },
-    "Rotation": -0.9272952180016122,
+    "Rotation": -3.0213698669284845,
     "Scale": {
       "X": 1.0,
       "Y": 1.0,
@@ -3855,7 +3855,7 @@
     "TypeId": 1835823982,
     "Variation": 0,
     "Position": {
-      "X": -21929,
+      "X": -22569,
       "Y": 17450,
       "Z": 0
     },
@@ -3891,7 +3891,7 @@
     "TypeId": 1835823982,
     "Variation": 0,
     "Position": {
-      "X": -21910,
+      "X": -22550,
       "Y": 17296,
       "Z": 0
     },
@@ -3927,7 +3927,7 @@
     "TypeId": 1835823982,
     "Variation": 0,
     "Position": {
-      "X": -21817,
+      "X": -22457,
       "Y": 17172,
       "Z": 0
     },
@@ -3963,7 +3963,7 @@
     "TypeId": 1718383470,
     "Variation": 0,
     "Position": {
-      "X": -21674,
+      "X": -22314,
       "Y": 17111,
       "Z": 0
     },
@@ -3999,7 +3999,7 @@
     "TypeId": 1718383470,
     "Variation": 0,
     "Position": {
-      "X": -21520,
+      "X": -22160,
       "Y": 17130,
       "Z": 0
     },
@@ -4035,7 +4035,7 @@
     "TypeId": 1668900974,
     "Variation": 0,
     "Position": {
-      "X": -21396,
+      "X": -22036,
       "Y": 17223,
       "Z": 0
     },
@@ -4071,8 +4071,8 @@
     "TypeId": 1919970414,
     "Variation": 0,
     "Position": {
-      "X": -21673,
-      "Y": 18986,
+      "X": -22953,
+      "Y": 22954,
       "Z": 0
     },
     "Rotation": -0.14048262839039768,
@@ -4107,8 +4107,8 @@
     "TypeId": 1919970414,
     "Variation": 0,
     "Position": {
-      "X": -21654,
-      "Y": 18832,
+      "X": -22934,
+      "Y": 22800,
       "Z": 0
     },
     "Rotation": 0.3829846867843836,
@@ -4143,8 +4143,8 @@
     "TypeId": 1685089390,
     "Variation": 0,
     "Position": {
-      "X": -21561,
-      "Y": 18708,
+      "X": -22841,
+      "Y": 22676,
       "Z": 0
     },
     "Rotation": 0.9059508948988589,
@@ -4179,8 +4179,8 @@
     "TypeId": 1668900974,
     "Variation": 0,
     "Position": {
-      "X": -21418,
-      "Y": 18647,
+      "X": -22698,
+      "Y": 22615,
       "Z": 0
     },
     "Rotation": 1.4303136984044988,
@@ -4215,8 +4215,8 @@
     "TypeId": 1668900974,
     "Variation": 0,
     "Position": {
-      "X": -21264,
-      "Y": 18666,
+      "X": -22544,
+      "Y": 22634,
       "Z": 0
     },
     "Rotation": 1.9537810135792801,
@@ -4251,8 +4251,8 @@
     "TypeId": 1819438446,
     "Variation": 0,
     "Position": {
-      "X": -21140,
-      "Y": 18759,
+      "X": -22420,
+      "Y": 22727,
       "Z": 0
     },
     "Rotation": 2.4767472216937554,
@@ -4287,8 +4287,8 @@
     "TypeId": 1819438446,
     "Variation": 0,
     "Position": {
-      "X": -21079,
-      "Y": 18902,
+      "X": -22359,
+      "Y": 22870,
       "Z": 0
     },
     "Rotation": 3.0011100251993956,
@@ -4323,8 +4323,8 @@
     "TypeId": 1852601198,
     "Variation": 0,
     "Position": {
-      "X": -20393,
-      "Y": 18218,
+      "X": -20521,
+      "Y": 18602,
       "Z": 0
     },
     "Rotation": -0.14048262839039768,
@@ -4359,8 +4359,8 @@
     "TypeId": 1718383470,
     "Variation": 0,
     "Position": {
-      "X": -20374,
-      "Y": 18064,
+      "X": -20502,
+      "Y": 18448,
       "Z": 0
     },
     "Rotation": 0.3829846867843836,
@@ -4395,8 +4395,8 @@
     "TypeId": 1718383470,
     "Variation": 0,
     "Position": {
-      "X": -20281,
-      "Y": 17940,
+      "X": -20409,
+      "Y": 18324,
       "Z": 0
     },
     "Rotation": 0.9059508948988589,
@@ -4431,8 +4431,8 @@
     "TypeId": 1685678190,
     "Variation": 0,
     "Position": {
-      "X": -20138,
-      "Y": 17879,
+      "X": -20266,
+      "Y": 18263,
       "Z": 0
     },
     "Rotation": 1.4303136984044988,
@@ -4467,8 +4467,8 @@
     "TypeId": 1920101742,
     "Variation": 0,
     "Position": {
-      "X": -19984,
-      "Y": 17898,
+      "X": -20112,
+      "Y": 18282,
       "Z": 0
     },
     "Rotation": 1.9537810135792801,
@@ -4503,8 +4503,8 @@
     "TypeId": 1920101742,
     "Variation": 0,
     "Position": {
-      "X": -19860,
-      "Y": 17991,
+      "X": -19988,
+      "Y": 18375,
       "Z": 0
     },
     "Rotation": 2.4767472216937554,
@@ -4534,6 +4534,1014 @@
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
     "CreationNumber": 901124
+  },
+  {
+    "TypeId": 1651858030,
+    "Variation": 0,
+    "Position": {
+      "X": -23337,
+      "Y": -21590,
+      "Z": 0
+    },
+    "Rotation": -0.14048262839039768,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1651858030,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901125
+  },
+  {
+    "TypeId": 1228288110,
+    "Variation": 0,
+    "Position": {
+      "X": -23318,
+      "Y": -21744,
+      "Z": 0
+    },
+    "Rotation": 0.3829846867843836,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1228288110,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901126
+  },
+  {
+    "TypeId": 1228288110,
+    "Variation": 0,
+    "Position": {
+      "X": -23225,
+      "Y": -21868,
+      "Z": 0
+    },
+    "Rotation": 0.9059508948988589,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1228288110,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901127
+  },
+  {
+    "TypeId": 1228288110,
+    "Variation": 0,
+    "Position": {
+      "X": -23082,
+      "Y": -21929,
+      "Z": 0
+    },
+    "Rotation": 1.4303136984044988,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1228288110,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901128
+  },
+  {
+    "TypeId": 1278226543,
+    "Variation": 0,
+    "Position": {
+      "X": -22928,
+      "Y": -21910,
+      "Z": 0
+    },
+    "Rotation": 1.9537810135792801,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1278226543,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901129
+  },
+  {
+    "TypeId": 1278226543,
+    "Variation": 0,
+    "Position": {
+      "X": -22804,
+      "Y": -21817,
+      "Z": 0
+    },
+    "Rotation": 2.4767472216937554,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1278226543,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901130
+  },
+  {
+    "TypeId": 808857710,
+    "Variation": 0,
+    "Position": {
+      "X": -22743,
+      "Y": -21674,
+      "Z": 0
+    },
+    "Rotation": 3.0011100251993956,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 808857710,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901131
+  },
+  {
+    "TypeId": 808857710,
+    "Variation": 0,
+    "Position": {
+      "X": -22762,
+      "Y": -21520,
+      "Z": 0
+    },
+    "Rotation": -2.7586079668054095,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 808857710,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901132
+  },
+  {
+    "TypeId": 1668635246,
+    "Variation": 0,
+    "Position": {
+      "X": -21418,
+      "Y": -22564,
+      "Z": 0
+    },
+    "Rotation": 0.12022278666130888,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1668635246,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901133
+  },
+  {
+    "TypeId": 1311912047,
+    "Variation": 0,
+    "Position": {
+      "X": -21360,
+      "Y": -22708,
+      "Z": 0
+    },
+    "Rotation": 0.6435011087932844,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1311912047,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901134
+  },
+  {
+    "TypeId": 1311912047,
+    "Variation": 0,
+    "Position": {
+      "X": -21238,
+      "Y": -22804,
+      "Z": 0
+    },
+    "Rotation": 1.16677943092526,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1311912047,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901135
+  },
+  {
+    "TypeId": 1311912047,
+    "Variation": 0,
+    "Position": {
+      "X": -21084,
+      "Y": -22826,
+      "Z": 0
+    },
+    "Rotation": 1.6910191134562056,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1311912047,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901136
+  },
+  {
+    "TypeId": 1228288110,
+    "Variation": 0,
+    "Position": {
+      "X": -20940,
+      "Y": -22768,
+      "Z": 0
+    },
+    "Rotation": 2.214297435588181,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1228288110,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901137
+  },
+  {
+    "TypeId": 1228288110,
+    "Variation": 0,
+    "Position": {
+      "X": -20844,
+      "Y": -22646,
+      "Z": 0
+    },
+    "Rotation": 2.7375757577201565,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1228288110,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901138
+  },
+  {
+    "TypeId": 1278226543,
+    "Variation": 0,
+    "Position": {
+      "X": -20822,
+      "Y": -22492,
+      "Z": 0
+    },
+    "Rotation": -3.0213698669284845,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1278226543,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901139
+  },
+  {
+    "TypeId": 1278226543,
+    "Variation": 0,
+    "Position": {
+      "X": -20880,
+      "Y": -22348,
+      "Z": 0
+    },
+    "Rotation": -2.498091544796509,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1278226543,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901140
+  },
+  {
+    "TypeId": 1835823982,
+    "Variation": 0,
+    "Position": {
+      "X": -22313,
+      "Y": 19370,
+      "Z": 0
+    },
+    "Rotation": -0.14048262839039768,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1835823982,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901141
+  },
+  {
+    "TypeId": 1835823982,
+    "Variation": 0,
+    "Position": {
+      "X": -22294,
+      "Y": 19216,
+      "Z": 0
+    },
+    "Rotation": 0.3829846867843836,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1835823982,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901142
+  },
+  {
+    "TypeId": 1668900974,
+    "Variation": 0,
+    "Position": {
+      "X": -22201,
+      "Y": 19092,
+      "Z": 0
+    },
+    "Rotation": 0.9059508948988589,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1668900974,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901143
+  },
+  {
+    "TypeId": 1668900974,
+    "Variation": 0,
+    "Position": {
+      "X": -22058,
+      "Y": 19031,
+      "Z": 0
+    },
+    "Rotation": 1.4303136984044988,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1668900974,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901144
+  },
+  {
+    "TypeId": 1702189678,
+    "Variation": 0,
+    "Position": {
+      "X": -21904,
+      "Y": 19050,
+      "Z": 0
+    },
+    "Rotation": 1.9537810135792801,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1702189678,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901145
+  },
+  {
+    "TypeId": 1702189678,
+    "Variation": 0,
+    "Position": {
+      "X": -21780,
+      "Y": 19143,
+      "Z": 0
+    },
+    "Rotation": 2.4767472216937554,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1702189678,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901146
+  },
+  {
+    "TypeId": 1685412462,
+    "Variation": 0,
+    "Position": {
+      "X": -23081,
+      "Y": 21162,
+      "Z": 0
+    },
+    "Rotation": -0.14048262839039768,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1685412462,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901147
+  },
+  {
+    "TypeId": 1685412462,
+    "Variation": 0,
+    "Position": {
+      "X": -23062,
+      "Y": 21008,
+      "Z": 0
+    },
+    "Rotation": 0.3829846867843836,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1685412462,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901148
+  },
+  {
+    "TypeId": 1702189678,
+    "Variation": 0,
+    "Position": {
+      "X": -22969,
+      "Y": 20884,
+      "Z": 0
+    },
+    "Rotation": 0.9059508948988589,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1702189678,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901149
+  },
+  {
+    "TypeId": 1702189678,
+    "Variation": 0,
+    "Position": {
+      "X": -22826,
+      "Y": 20823,
+      "Z": 0
+    },
+    "Rotation": 1.4303136984044988,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1702189678,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901150
+  },
+  {
+    "TypeId": 1919970414,
+    "Variation": 0,
+    "Position": {
+      "X": -22672,
+      "Y": 20842,
+      "Z": 0
+    },
+    "Rotation": 1.9537810135792801,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1919970414,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901151
+  },
+  {
+    "TypeId": 1919970414,
+    "Variation": 0,
+    "Position": {
+      "X": -22548,
+      "Y": 20935,
+      "Z": 0
+    },
+    "Rotation": 2.4767472216937554,
+    "Scale": {
+      "X": 1.0,
+      "Y": 1.0,
+      "Z": 1.0
+    },
+    "SkinId": 1919970414,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 901152
   },
   {
     "TypeId": 1802659694,
@@ -4569,7 +5577,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901125
+    "CreationNumber": 901153
   },
   {
     "TypeId": 1802659694,
@@ -4605,7 +5613,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901126
+    "CreationNumber": 901154
   },
   {
     "TypeId": 1211248750,
@@ -4641,7 +5649,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901127
+    "CreationNumber": 901155
   },
   {
     "TypeId": 1953720174,
@@ -4677,7 +5685,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901128
+    "CreationNumber": 901156
   },
   {
     "TypeId": 1953720174,
@@ -4713,7 +5721,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901129
+    "CreationNumber": 901157
   },
   {
     "TypeId": 1953720174,
@@ -4749,7 +5757,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901130
+    "CreationNumber": 901158
   },
   {
     "TypeId": 1211248750,
@@ -4785,7 +5793,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901131
+    "CreationNumber": 901159
   },
   {
     "TypeId": 1211248750,
@@ -4821,7 +5829,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901132
+    "CreationNumber": 901160
   },
   {
     "TypeId": 1211248750,
@@ -4857,7 +5865,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901133
+    "CreationNumber": 901161
   },
   {
     "TypeId": 1802659694,
@@ -4893,7 +5901,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901134
+    "CreationNumber": 901162
   },
   {
     "TypeId": 1802659694,
@@ -4929,7 +5937,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901135
+    "CreationNumber": 901163
   },
   {
     "TypeId": 1802659694,
@@ -4965,7 +5973,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901136
+    "CreationNumber": 901164
   },
   {
     "TypeId": 1953720174,
@@ -5001,7 +6009,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901137
+    "CreationNumber": 901165
   },
   {
     "TypeId": 1211248750,
@@ -5037,7 +6045,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901138
+    "CreationNumber": 901166
   },
   {
     "TypeId": 1211248750,
@@ -5073,7 +6081,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901139
+    "CreationNumber": 901167
   },
   {
     "TypeId": 1701602670,
@@ -5109,7 +6117,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901140
+    "CreationNumber": 901168
   },
   {
     "TypeId": 1802659694,
@@ -5145,7 +6153,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901141
+    "CreationNumber": 901169
   },
   {
     "TypeId": 1802659694,
@@ -5181,7 +6189,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901142
+    "CreationNumber": 901170
   },
   {
     "TypeId": 1211248750,
@@ -5217,7 +6225,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901143
+    "CreationNumber": 901171
   },
   {
     "TypeId": 1211248750,
@@ -5253,7 +6261,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901144
+    "CreationNumber": 901172
   },
   {
     "TypeId": 1953720174,
@@ -5289,7 +6297,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901145
+    "CreationNumber": 901173
   },
   {
     "TypeId": 1953720174,
@@ -5325,7 +6333,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901146
+    "CreationNumber": 901174
   },
   {
     "TypeId": 1701602670,
@@ -5361,7 +6369,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901147
+    "CreationNumber": 901175
   },
   {
     "TypeId": 1211248750,
@@ -5397,7 +6405,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901148
+    "CreationNumber": 901176
   },
   {
     "TypeId": 1919379310,
@@ -5433,7 +6441,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901149
+    "CreationNumber": 901177
   },
   {
     "TypeId": 1802659694,
@@ -5469,7 +6477,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901150
+    "CreationNumber": 901178
   },
   {
     "TypeId": 1194471534,
@@ -5505,7 +6513,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901151
+    "CreationNumber": 901179
   },
   {
     "TypeId": 1953720174,
@@ -5541,7 +6549,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901152
+    "CreationNumber": 901180
   },
   {
     "TypeId": 1919972206,
@@ -5577,7 +6585,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901153
+    "CreationNumber": 901181
   },
   {
     "TypeId": 1919972206,
@@ -5613,7 +6621,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901154
+    "CreationNumber": 901182
   },
   {
     "TypeId": 1685091182,
@@ -5649,7 +6657,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901155
+    "CreationNumber": 901183
   },
   {
     "TypeId": 1685091182,
@@ -5685,7 +6693,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901156
+    "CreationNumber": 901184
   },
   {
     "TypeId": 1685091182,
@@ -5721,7 +6729,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901157
+    "CreationNumber": 901185
   },
   {
     "TypeId": 1869504878,
@@ -5757,7 +6765,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901158
+    "CreationNumber": 901186
   },
   {
     "TypeId": 1668178286,
@@ -5793,7 +6801,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901159
+    "CreationNumber": 901187
   },
   {
     "TypeId": 1651536750,
@@ -5829,7 +6837,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901160
+    "CreationNumber": 901188
   },
   {
     "TypeId": 1651536750,
@@ -5865,7 +6873,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901161
+    "CreationNumber": 901189
   },
   {
     "TypeId": 1635217006,
@@ -5901,7 +6909,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901162
+    "CreationNumber": 901190
   },
   {
     "TypeId": 1635217006,
@@ -5937,7 +6945,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901163
+    "CreationNumber": 901191
   },
   {
     "TypeId": 1651536750,
@@ -5973,7 +6981,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901164
+    "CreationNumber": 901192
   },
   {
     "TypeId": 1651536750,
@@ -6009,7 +7017,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901165
+    "CreationNumber": 901193
   },
   {
     "TypeId": 1819766382,
@@ -6045,7 +7053,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901166
+    "CreationNumber": 901194
   },
   {
     "TypeId": 1635217006,
@@ -6081,7 +7089,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901167
+    "CreationNumber": 901195
   },
   {
     "TypeId": 1635217006,
@@ -6117,7 +7125,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901168
+    "CreationNumber": 901196
   },
   {
     "TypeId": 1651536750,
@@ -6153,7 +7161,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901169
+    "CreationNumber": 901197
   },
   {
     "TypeId": 1651536750,
@@ -6189,7 +7197,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901170
+    "CreationNumber": 901198
   },
   {
     "TypeId": 1651536750,
@@ -6225,7 +7233,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901171
+    "CreationNumber": 901199
   },
   {
     "TypeId": 1819766382,
@@ -6261,7 +7269,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901172
+    "CreationNumber": 901200
   },
   {
     "TypeId": 2003722606,
@@ -6297,7 +7305,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901173
+    "CreationNumber": 901201
   },
   {
     "TypeId": 1651401070,
@@ -6333,7 +7341,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901174
+    "CreationNumber": 901202
   },
   {
     "TypeId": 1651401070,
@@ -6369,7 +7377,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901175
+    "CreationNumber": 901203
   },
   {
     "TypeId": 1635217006,
@@ -6405,7 +7413,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901176
+    "CreationNumber": 901204
   },
   {
     "TypeId": 1635217006,
@@ -6441,7 +7449,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901177
+    "CreationNumber": 901205
   },
   {
     "TypeId": 1919972206,
@@ -6477,7 +7485,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901178
+    "CreationNumber": 901206
   },
   {
     "TypeId": 813324885,
@@ -6513,7 +7521,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901179
+    "CreationNumber": 901207
   },
   {
     "TypeId": 1195585646,
@@ -6549,7 +7557,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901180
+    "CreationNumber": 901208
   },
   {
     "TypeId": 1195585646,
@@ -6585,7 +7593,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901181
+    "CreationNumber": 901209
   },
   {
     "TypeId": 2036947560,
@@ -6621,7 +7629,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901182
+    "CreationNumber": 901210
   },
   {
     "TypeId": 2020170344,
@@ -6657,7 +7665,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901183
+    "CreationNumber": 901211
   },
   {
     "TypeId": 2036947566,
@@ -6693,7 +7701,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901184
+    "CreationNumber": 901212
   },
   {
     "TypeId": 1668110959,
@@ -6729,7 +7737,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901185
+    "CreationNumber": 901213
   },
   {
     "TypeId": 1668110959,
@@ -6765,7 +7773,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901186
+    "CreationNumber": 901214
   },
   {
     "TypeId": 1668110959,
@@ -6801,7 +7809,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901187
+    "CreationNumber": 901215
   },
   {
     "TypeId": 1684888175,
@@ -6837,7 +7845,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901188
+    "CreationNumber": 901216
   },
   {
     "TypeId": 1684888175,
@@ -6873,7 +7881,7 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901189
+    "CreationNumber": 901217
   },
   {
     "TypeId": 812472942,
@@ -6909,6 +7917,6 @@
     "RandomDataMode": -1,
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
-    "CreationNumber": 901190
+    "CreationNumber": 901218
   }
 ]

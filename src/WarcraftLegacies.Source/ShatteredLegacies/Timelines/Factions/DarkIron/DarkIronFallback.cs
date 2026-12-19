@@ -149,10 +149,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
         SetUnitAbilityLevel(_statue, DarkIronForcesObjects.WillOfTheEmperor, 4);
         AiApi.Every("statue of thaurissan", 2f, StatueOwner);
       }
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
-      }
+      RosterSwap.Announce(ArrivalText);
 
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Ironforge fallback -> Dark Iron" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))

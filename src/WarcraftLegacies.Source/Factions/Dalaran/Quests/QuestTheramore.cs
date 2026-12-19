@@ -80,6 +80,7 @@ public sealed class QuestTheramore : QuestData
     if (completingFaction.Player != null)
     {
       completingFaction.Player.RescueGroup(_rescueUnits);
+      ShatteredLegacies.Events.TheramoreJaina.RegisterNow(completingFaction.Player); // [SL] 0.88.1: synchronous seat registration
     }
     else
     {

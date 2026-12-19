@@ -1,0 +1,39 @@
+{
+  "OldId": "BOae",
+  "NewId": "BZp0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "fnam",
+      "Type": 3,
+      "Value": "Pact of Gonk"
+    },
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Pact of Gonk"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "Blessed by Gonk: \u002B8% movement speed and \u002B5% attack speed."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRaider.blp"
+    },
+    {
+      "Id": "ftat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "fsat",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

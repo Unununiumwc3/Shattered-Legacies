@@ -16,37 +16,12 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Pact of the Eagle"
+      "Value": "Pact of the Eagle (Speed)"
     },
     {
       "Id": "ansf",
       "Type": 3,
       "Value": "(Loa Pact)"
-    },
-    {
-      "Id": "aart",
-      "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNWindSerpent.blp"
-    },
-    {
-      "Id": "abpx",
-      "Value": 3
-    },
-    {
-      "Id": "abpy",
-      "Value": 1
-    },
-    {
-      "Id": "atp1",
-      "Type": 3,
-      "Value": "Pact of the Eagle",
-      "Level": 1
-    },
-    {
-      "Id": "aub1",
-      "Type": 3,
-      "Value": "Amani Eagle Loa: increases attack speed by 10%.",
-      "Level": 1
     },
     {
       "Id": "Isx1",

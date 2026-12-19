@@ -49,6 +49,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Provides food and replenishes the life and mana of nearby satyrs."
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "nightelf"
     }
   ]
 }

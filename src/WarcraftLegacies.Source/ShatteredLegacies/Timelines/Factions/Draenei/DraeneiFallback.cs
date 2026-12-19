@@ -127,10 +127,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       var text = victor == null || !Alignment.IsEvil(victor)
         ? GoodText
         : victor.GetPlayerData().Faction?.Name == "Fel Horde" ? FelHordeText : EvilText;
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, text);
-      }
+      RosterSwap.Announce(text);
 
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Legion fallback -> Draenei, team " + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name

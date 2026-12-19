@@ -70,9 +70,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       var sandfury = AddQuest(new QuestTrollCity("The Sandfury", "Zul'Farrak's sand trolls guard their pyramid jealously. "
         + "Seize the city to claim its buildings, Ukorz Sandscalp, Sandfury warriors, and the Sandfury Earth Loa.",
         "BTNDarkTrollShadowPriest", UNIT_N092_ZUL_FARRAK, 250, Regions.Zulfarrak, TrollTribes.UnlockSandfury));
-      var gurubashi = AddQuest(new QuestTrollCity("The Soulflayer's Prison", "Hakkar's priests stir again in Zul'Gurub. "
-        + "Take the city to enlist Jin'do the Hexxer, Gurubashi warriors, the Pact of Hakkar, and open the Blood God's path.",
-        "BTNTrollBurrow", UNIT_N00W_ZUL_GURUB, 250, null, TrollTribes.UnlockGurubashi));
+      var gurubashi = AddQuest(new QuestTrollCity("The Gurubashi", "The Gurubashi hold fast within the jungles of "
+        + "Zul'Gurub. Claim the city to enlist Jin'do the Hexxer, Gurubashi warriors, and the Pact of Hakkar.",
+        "BTNForestTrollShadowPriest", UNIT_N00W_ZUL_GURUB, 250, null, TrollTribes.UnlockGurubashi));
       AddQuest(new QuestVisionsOfZul(envoy, new[] { amani, drakkari, sandfury, gurubashi }));
       AddQuest(new QuestCouncilOfTheLoa());
     }
@@ -236,7 +236,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       "King Rastakhan welcomes Vol'jin beneath the golden ziggurats of Zuldazar, granting Bwonsamdi's favour to the Darkspear.";
 
     protected override string RewardDescription =>
-      "Claim Zuldazar's buildings, unlock King Rastakhan at the Altar of the Loa, and unlock the Pact of Bwonsamdi at the Great Hall";
+      "Claim Zuldazar's buildings, unlock King Rastakhan at the Altar of the Loa, and unlock the Pact of Bwonsamdi at the Hourglass of Fate";
 
     protected override void OnComplete(Faction whichFaction)
     {
@@ -398,7 +398,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     }
   }
 
-  // 0.88.0: Replaces "The Empire Reborn" -> "Council of the Loa": 2 active Loa Pacts + Direhorns + "Zandalari Empire"
+  // 0.88.0 / 0.88.1: "Council of the Loa": 2 active Loa Pacts + +2 chosen elite cap + "Zandalari Empire"
   internal sealed class QuestCouncilOfTheLoa : QuestData
   {
     internal QuestCouncilOfTheLoa() : base("Council of the Loa",
@@ -414,20 +414,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     }
 
     protected override string RewardDescription =>
-      "Invoke 2 Loa Pacts simultaneously at the Great Hall, unlock Direhorns at the Dinosaur Pen, and become the Zandalari Empire";
+      "Invoke 2 Loa Pacts simultaneously at the Hourglass of Fate, gain +2 cap to your chosen elite unit, and become the Zandalari Empire";
 
     protected override void OnComplete(Faction whichFaction)
     {
       whichFaction.Name = ZandalariFaction.ZandalariName;
+      if (whichFaction.GetObjectLimit(ZandalariObjects.Boneseer) > 0)
+      {
+        whichFaction.ModObjectLimit(ZandalariObjects.Boneseer, 2);
+      }
+      else if (whichFaction.GetObjectLimit(ZandalariObjects.Direhorn) > 0)
+      {
+        whichFaction.ModObjectLimit(ZandalariObjects.Direhorn, 2);
+      }
+
       if (whichFaction.Player != null)
       {
         SwapFaction.NameSlot(whichFaction.Player, whichFaction);
         TrollLoaPacts.EnableCouncilOfTheLoa(whichFaction.Player);
-        for (var i = 0; i < 24; i++)
-        {
-          DisplayTimedTextToPlayer(Player(i), 0, 0, 18f,
-            "|cffffcc00The Council of the Loa convenes!|r All four tribes stand united as the |cffffcc00Zandalari Empire|r!");
-        }
+        RosterSwap.Announce(
+          "|cffffcc00The Council of the Loa convenes!|r All four tribes stand united as the |cffffcc00Zandalari Empire|r!");
       }
     }
   }

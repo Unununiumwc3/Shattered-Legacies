@@ -271,9 +271,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           continue;
         }
 
-        // Confirmed human & dwarven factions: Dalaran (rejoins if left), Stormwind, Defias, Kul Tiras, Ironforge (elves excluded)
+        // Confirmed human & dwarven factions: Dalaran/Theramore (rejoins if left), Stormwind, Defias, Kul Tiras, Ironforge (elves excluded)
         var fn = qFac.Name;
-        if (fn == "Dalaran" || fn == "Stormwind" || fn == "Kul'tiras" || fn == "Ironforge" || fn == "Defias")
+        if (fn == "Dalaran" || fn == "Theramore" || fn == "Stormwind" || fn == "Kul'tiras" || fn == "Ironforge" || fn == "Defias")
         {
           if (garithosTeam != null)
           {

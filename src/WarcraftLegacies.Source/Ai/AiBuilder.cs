@@ -285,6 +285,39 @@ namespace WarcraftLegacies.Source.Ai
       return s == null || !s.HasWorkers || AiBuildPlan.NextHallTier(p, hall) != 0;
     }
 
+    // 0.88.1: Any structure that trains a faction's builder (e.g. non-townhall strongholds) yields its queue when the bot has 0 workers.
+    internal static bool NeedsWorkerQueue(player p, int buildingType)
+    {
+      var s = States[GetPlayerId(p)];
+      if (s != null && s.HasWorkers)
+      {
+        return false;
+      }
+
+      if (!AiBuildData.Products.TryGetValue(buildingType, out var menu))
+      {
+        return false;
+      }
+
+      var fac = p.GetPlayerData().Faction;
+      if (fac == null)
+      {
+        return false;
+      }
+
+      var builders = new List<int>();
+      AiProduction.AddCategory(fac, UnitCategory.Builder, builders);
+      for (var i = 0; i < builders.Count; i++)
+      {
+        if (System.Array.IndexOf(menu, builders[i]) >= 0)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
     private static void CollectCancelRefund(AiBuildState s)
     {
       // The map refunds 100% on native construction cancellation. Collect on the

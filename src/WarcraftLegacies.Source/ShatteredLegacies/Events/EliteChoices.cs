@@ -4,6 +4,7 @@ using MacroTools.Factions;
 using MacroTools.GameTime;
 using MacroTools.Researches;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Factions.Dalaran;
 using WarcraftLegacies.Source.Factions.OrcishHorde;
 using WarcraftLegacies.Source.Shared.Researches;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
@@ -183,9 +184,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         SetPlayerTechMaxAllowed(p, HourglassData.ScourgeCitadels, 0);
       }
 
-      if (faction.Name != "Dalaran")
+      if (faction is not DalaranFaction)
       {
         SetPlayerTechMaxAllowed(p, HourglassData.HyjalCoalition, 0);
+        SetPlayerTechMaxAllowed(p, HourglassData.PactOfTheramore, 0);
       }
 
       // 0.85.6 (I32): Orc-only Hourglass researches hidden for every non-Orcish Horde faction (handles swaps every 5 s).

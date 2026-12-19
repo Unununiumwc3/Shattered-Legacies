@@ -2,8 +2,10 @@ using MacroTools.Extensions;
 using MacroTools.PreplacedWidgets;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Factions.Dalaran;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.Shared;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 
@@ -192,7 +194,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       SyncKalecgos(evil);
     }
 
-    // Dalaran in Theramore: its Sanctum becomes the seat
+    // Dalaran / Theramore: its Sanctum becomes the seat (called synchronously on fallback/quest rescue to prevent FactionSurvival race)
+    internal static void RegisterNow(player owner)
+    {
+      if (_seat != null || owner == null || GetPlayerId(owner) >= 24)
+      {
+        return;
+      }
+
+      if (owner.GetPlayerData().Faction is not DalaranFaction)
+      {
+        return;
+      }
+
+      var sanctum = AllPreplacedWidgets.Units.Get(UNIT_H010_JAINA_S_SANCTUM_DALARAN_OTHER);
+      if (sanctum == null || GetUnitTypeId(sanctum) == 0)
+      {
+        return;
+      }
+
+      SetUnitInvulnerable(sanctum, false);
+      _seat = new CaptureSeat(sanctum, owner);
+      Conquest.Register(owner, _ => _seat.Holder, null, true, ConquestText, DungeonObjects.TheramoreIsle);
+      AiApi.LogPin("Theramore conquerable (Jaina's Sanctum, P" + I2S(GetPlayerId(owner)) + ")");
+    }
+
     private static void TryRegister()
     {
       var sanctum = AllPreplacedWidgets.Units.Get(UNIT_H010_JAINA_S_SANCTUM_DALARAN_OTHER);
@@ -202,15 +228,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       var owner = GetOwningPlayer(sanctum);
-      if (GetPlayerId(owner) >= 24 || owner.GetPlayerData().Faction?.Name != "Dalaran")
+      if (GetPlayerId(owner) >= 24 || owner.GetPlayerData().Faction is not DalaranFaction)
       {
         return;
       }
 
-      SetUnitInvulnerable(sanctum, false);
-      _seat = new CaptureSeat(sanctum, owner);
-      Conquest.Register(owner, _ => _seat.Holder, null, true, ConquestText);
-      AiApi.LogPin("Theramore conquerable (Jaina's Sanctum, P" + I2S(GetPlayerId(owner)) + ")");
+      RegisterNow(owner);
     }
 
     internal static bool IsEvil(player p) => Alignment.IsEvil(p);

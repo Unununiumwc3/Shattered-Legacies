@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
@@ -82,7 +83,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
 
     private static string ScoreLine()
     {
-      if (_owner == null)
+      if (_owner == null || _owner.GetPlayerData().Faction is not SatyrFaction)
       {
         return "";
       }

@@ -61,6 +61,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
           && cities.Count > 0)
       {
         Shadowforge.UseEntrance(cities[0], 11400f, -9336f);
+        // 0.88.1: h01O has a solid 8x8Round.tga center -> set walkable portal approach so AiRouteLive adds surface->interior edge
+        AiApi.SetPortalApproach(Shadowforge.Entrance, 11400f, -9336f);
       }
 
       Deadmines = Make("Deadmines", new Rectangle(-28672f, 16512f, -24576f, 25088f), circle, -27936f, 24096f,
@@ -74,7 +76,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         new[] { FurbolgFallback.ShrineX, FurbolgFallback.LodgeInsideX },
         new[] { FurbolgFallback.ShrineY, FurbolgFallback.LodgeInsideY });
       Timbermaw.PlaceEntrance(DungeonObjects.TimbermawCave, FurbolgFallback.LodgeX, FurbolgFallback.LodgeY,
-        FurbolgFallback.LodgeX, FurbolgFallback.LodgeY - 260f);
+        FurbolgFallback.LodgeApproachX, FurbolgFallback.LodgeApproachY);
+      if (Timbermaw.Entrance != null)
+      {
+        AiApi.SetPortalApproach(Timbermaw.Entrance, FurbolgFallback.LodgeApproachX, FurbolgFallback.LodgeApproachY);
+      }
       SetUnitOwner(Timbermaw.Entrance, Player(26), true); // Neutral Extra like before (README): visible
 
       // the ship is placed when the Draenei arrive (ExodarShip.Land); exit airlock at (-25718, 14029) (0.81.1: 384 west;
@@ -105,17 +111,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       Open(AzjolNerub);
       AzjolNerubSeat.Setup();
 
-      // 0.88.0: Wailing Caverns void dungeon above Timbermaw Hold, entered from the Durotar cave (nZu2, open from start)
-      WailingCaverns = Make("Wailing Caverns", new Rectangle(-23040f, 16640f, -19456f, 19584f),
-        circle, -22400f, 17920f, -22144f, 17920f);
+      // 0.88.0 / 0.88.1: expanded Wailing Caverns void dungeon (north wing between Deadmines & Shadowforge).
+      // Starts sealed until Orcs complete "The Deviate Blight" (or Turn 15 / Orc fall safety valve in WailingCavernsEvent).
+      WailingCaverns = Make("Wailing Caverns", new Rectangle(-24192f, 16640f, -19456f, 24192f),
+        circle, -23296f, 17920f, -22976f, 17920f);
       WailingCaverns.PlaceEntrance(DungeonObjects.WailingCavernsCave, -9693f, -3002f, -9536f, -3200f);
       if (WailingCaverns.Entrance != null)
       {
         SetUnitFacing(WailingCaverns.Entrance, 285.6f);
         AiApi.SetPortalApproach(WailingCaverns.Entrance, -9536f, -3200f);
       }
-
-      Open(WailingCaverns);
     }
 
     private static Instance Make(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,

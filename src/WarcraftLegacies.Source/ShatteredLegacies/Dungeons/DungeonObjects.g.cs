@@ -38,10 +38,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int TwilightBaseCamp = 1851418681; // nZh9 "Twilight Base Camp", 10 gold, -22416, -13712
     internal const int TheramoreIsle = 1851418680; // nZh8 "Theramore Isle", 10 gold, -7036, -9308
     internal const int TheNexus = 1851418675; // nZh3 "The Nexus", 15 gold, -9600, 17408
-    internal const int SulfuronSpire = 1851422003; // nZu3 "Sulfuron Spire", 15 gold, -10752, 4480
-    internal const int CavernOfMists = 1851422004; // nZu4 "Cavern of Mists", 10 gold, -21632, 17408
-    internal const int CragOfTheEverliving = 1851422005; // nZu5 "Crag of the Everliving", 15 gold, -21376, 18944
-    internal const int NaralexsSanctum = 1851422006; // nZu6 "Naralex's Sanctum", 15 gold, -20096, 18176
+    internal const int SulfuronSpire = 1851422003; // nZu3 "Sulfuron Spire", 15 gold, -11648, 4736
+    internal const int CavernOfMists = 1851422004; // nZu4 "Cavern of Mists", 10 gold, -22272, 17408
+    internal const int CragOfTheEverliving = 1851422005; // nZu5 "Crag of the Everliving", 15 gold, -22656, 22912
+    internal const int NaralexsSanctum = 1851422006; // nZu6 "Naralex's Sanctum", 15 gold, -20224, 18560
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

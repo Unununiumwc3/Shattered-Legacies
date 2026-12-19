@@ -125,7 +125,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1431992114, new[] { 1381660513 } }, // UZw2: RZwa
       { 1700426346, new[] { 1381659242 } }, // eZrj: RZrj
       { 1700426347, new[] { 1381659243 } }, // eZrk: RZrk
-      { 1700427824, new[] { 1381660720 } }, // eZx0: RZx0
+      { 1700427824, new[] { 1868199986 } }, // eZx0: oZx2
       { 1750753584, new[] { 1868984178 } }, // hZa0: ofor
       { 1750753585, new[] { 1868984948, 1378892120 } }, // hZa1: ofrt R09X
       { 1750753841, new[] { 1851417138 } }, // hZb1: nZb2
@@ -177,6 +177,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1868200040, new[] { 1868199986 } }, // oZxh: oZx2
       { 1869898354, new[] { 1378892120 } }, // otbr: R09X
       { 1968857648, new[] { 1851417139 } }, // uZb0: nZb3
+      { 1968858722, new[] { 1381656112, 1750754866 } }, // uZfb: RZf0 hZf2
       { 1968859952, new[] { 1868196708 } }, // uZk0: oZkd
     };
 

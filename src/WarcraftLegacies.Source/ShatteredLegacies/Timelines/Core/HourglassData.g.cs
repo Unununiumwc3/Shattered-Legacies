@@ -63,6 +63,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ScourgeCitadelsCond = 1381654900; // RZat
     internal const int HyjalCoalition = 1381654901; // RZau (0.88.0)
     internal const int HyjalCoalitionCond = 1381654902; // RZav
+    internal const int PactOfTheramore = 1381654903; // RZaw (0.88.1)
+    internal const int PactOfTheramoreCond = 1381654904; // RZax
     internal const int EliteStormwindA = 1381655857; // RZe1 Stormwind Champions
     internal const int EliteStormwindB = 1381656369; // RZg1 Conjurers
     internal const int EliteLordaeronA = 1381655858; // RZe2 Paladins

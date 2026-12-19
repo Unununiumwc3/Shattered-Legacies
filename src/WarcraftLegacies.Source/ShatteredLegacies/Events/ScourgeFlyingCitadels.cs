@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Factions.Dalaran;
 using WarcraftLegacies.Source.Factions.ScarletCrusade;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dalaran;
@@ -79,7 +80,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return true;
       }
 
-      if (FactionManager.TryGetFactionByName("Dalaran", out var dal))
+      if (FactionManager.TryGetFactionByType<DalaranFaction>(out var dal))
       {
         if (dal.ScoreStatus == ScoreStatus.Defeated)
         {

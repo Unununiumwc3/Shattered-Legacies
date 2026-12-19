@@ -44,6 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     private static readonly int[] PeakCps = new int[24];
     private static readonly float[] CapitalAttackedUntil = new float[24];
+    private static readonly float[] SwapGraceUntil = new float[24]; // 0.88.1: 3-min grace after faction swap so Scarlet doesn't flip on tick 1
     private static float _clock;
 
     // 0 = D18 Orcs, 1 = D19 Tauren, 2 = D20 Trolls, 3 = D21 Forsaken, 4 = D22 Scarlet
@@ -85,6 +86,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         // 0.85.3: the offers live on the Hourglass -- the Legion gets one even without a turning point of its own
         Hourglass.Give(legion.Player);
       }
+
+      // 0.88.1: Reset peak CP history & grant a 3-minute grace window on faction swap (prevents instant D22 flip on Lordaeron -> Scarlet)
+      PlayerData.FactionChange += e =>
+      {
+        var pid = e.Player != null ? GetPlayerId(e.Player) : -1;
+        if (pid >= 0 && pid < 24)
+        {
+          PeakCps[pid] = 0;
+          CapitalAttackedUntil[pid] = 0f;
+          SwapGraceUntil[pid] = _clock + 180f;
+        }
+      };
 
       // Listen for capital / stronghold attacks to detect weakened targets.
       var atk = CreateTrigger();
@@ -182,6 +195,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     {
       var pid = GetPlayerId(p);
       if (pid < 0 || pid >= 24)
+      {
+        return false;
+      }
+
+      if (_clock < SwapGraceUntil[pid])
       {
         return false;
       }

@@ -138,11 +138,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       EnsureTradeLoop();
 
       p.RepositionCamera(new Point(CampX, CampY));
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20f,
-          "|cffaa88ffThe Ethereals raise the Aeris Nexus!|r Consortium forces muster beside Oshu'gun and take over the crystal routes to Halaa and Shattrath.");
-      }
+      RosterSwap.Announce(
+        "|cffaa88ffThe Ethereals raise the Aeris Nexus!|r Consortium forces muster beside Oshu'gun and take over the crystal routes to Halaa and Shattrath.");
 
       AiApi.LogPin("Fel Horde fallback -> Ethereals (P" + I2S(GetPlayerId(p)) + ")");
     }

@@ -315,12 +315,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         });
       });
 
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 22f,
-          "|cffff33ccThe Hour of Madness has come!|r Whispers from the Twilight Citadel sweep across Azeroth -- "
-          + I2S(total) + " warriors of every banner lose their minds and turn hostile for good!");
-      }
+      RosterSwap.Announce(
+        "|cffff33ccThe Hour of Madness has come!|r Whispers from the Twilight Citadel sweep across Azeroth -- "
+        + I2S(total) + " warriors of every banner lose their minds and turn hostile for good!");
 
       PingMinimapEx(cx, cy, 6f, 200, 60, 255, true);
       AiApi.LogPin("Hour of Madness triggered by P" + I2S(GetPlayerId(p)) + ": " + I2S(total)

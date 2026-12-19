@@ -21,6 +21,7 @@ internal sealed partial class ChineseTranslation
     Add(SlText.GuideHourglass, "命运沙漏：转折点会出现在命运沙漏中（右上角）。当某个转折点可用时，研究它即可走上这条道路。机器人会自行决定。");
     Add(SlText.GuideDefeat, "失败：只有当你超过 5 个回合未控制任何控制点时才会失败。失去英雄不会导致你失败。");
     Add(SlText.GuideBots, "机器人：机器人会接管空位以及离开游戏的玩家。");
+    Add(SlText.GuideChronicle, "世界编年史与聊天：所有重大剧情均记录在 F9《World Chronicle》中。输入 -questtext off（或 -text off）可将屏幕横幅精简为单行提示，打开 F9《Commands》查看全部聊天指令。");
     Add(SlText.GuideInDevelopment, "许多转折点仍在开发中。");
 
     Add(SlText.CreditsTitle, "致谢");

@@ -352,7 +352,9 @@ RZar	main	used	Balnazzar's revelation received (90s)	(Temptation condition)	Roch
 RZas	main	used	Launch the Flying Citadels	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNNecropolis.blp	nZh0
 RZat	main	used	Dalaran and Lordaeron have used their fallbacks	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZau	main	used	Hyjal Coalition	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNKeeperOfTheGrove.blp	nZh0
-RZav	main	used	Dalaran in Theramore and Druids still exist	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZav	main	used	Theramore unconquered and good Druids still exist	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZaw	main	used	Pact of Theramore	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThrall.blp	nZh0
+RZax	main	used	Theramore unconquered and good Orcs still exist	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZb0	main	used	Quest Completed: Nazjatar Empire	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb1	main	used	Quest Completed: The Bloodcursed Naga	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb2	main	used	Quest Completed: Reel them back	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
@@ -368,14 +370,14 @@ RZbb	main	used	Backpack	(Undead)	Rupm	undead	ReplaceableTextures\CommandButtons\
 RZbc	main	used	Needs to be Made	-	Rnsb	naga	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 RZbd	main	used	Malorne's Infusion	(Druids)	Rhan	nightelf	ReplaceableTextures\CommandButtons\BTNRegeneration.blp	-
 RZbe	main	used	Quest Completed: Green-Skinned Brutes	(Sentinels)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThoriumArmor.blp	-
-RZbf	main	used	Pact of Gonk	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNRaider.blp	oZx0,oZx1,oZx2
-RZbg	main	used	Pact of the Bear	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNBearForm.blp	oZx0,oZx1,oZx2
-RZbh	main	used	Pact of the Eagle	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	oZx0,oZx1,oZx2
-RZbi	main	used	Pact of the Lynx	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNTiger.blp	oZx0,oZx1,oZx2
-RZbj	main	used	Pact of the Drakkari	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNFrost.blp	oZx0,oZx1,oZx2
-RZbk	main	used	Pact of the Sandfury	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	oZx0,oZx1,oZx2
-RZbl	main	used	Pact of Hakkar	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	oZx0,oZx1,oZx2
-RZbm	main	used	Pact of Bwonsamdi	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	oZx0,oZx1,oZx2
+RZbf	main	used	Pact of Gonk	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNRaider.blp	-
+RZbg	main	used	Pact of the Bear	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
+RZbh	main	used	Pact of the Eagle	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
+RZbi	main	used	Pact of the Lynx	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNTiger.blp	-
+RZbj	main	used	Pact of the Drakkari	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNFrost.blp	-
+RZbk	main	used	Pact of the Sandfury	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
+RZbl	main	used	Pact of Hakkar	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
+RZbm	main	used	Pact of Bwonsamdi	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-
 RZbn	main	used	Quest Completed: Visions of the Dark Prophet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc1	main	used	Silvermoon Palace lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc2	main	used	The Violet Citadel is lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -1017,7 +1019,7 @@ Rnam	stock	used	Coral Scales	-	Rnam	naga	ReplaceableTextures\CommandButtons\BTNN
 Rnat	stock	used	Coral Blades	-	Rnat	naga	ReplaceableTextures\CommandButtons\BTNNagaWeaponUp1.blp	-
 Rnen	stock	used	Ensnare	-	Rnen	naga	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	-
 Rnsb	stock	used	Submerge	-	Rnsb	naga	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
-Rnsi	stock	unused	Abolish Magic	-	Rnsi	naga	ReplaceableTextures\CommandButtons\BTNDryadDispelMagic.blp	-
+Rnsi	stock	used	Abolish Magic	-	Rnsi	naga	ReplaceableTextures\CommandButtons\BTNDryadDispelMagic.blp	-
 Roch	stock	unused	Chaos	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 Rome	stock	used	Steel Melee Weapons	-	Rome	orc	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 Ropm	stock	used	Backpack	(Orc)	Ropm	orc	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	-

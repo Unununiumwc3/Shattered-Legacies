@@ -95,9 +95,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       SyncAlignment(Vassals.Count - 1);
     }
 
-    // 0.88.0: the seat is whatever holder(vassal) says (a captured unit, an artifact's carrier); null = nobody
+    // 0.88.0 / 0.88.1: the seat is whatever holder(vassal) says (a captured unit, an artifact's carrier); optional seatCpHint lets FactionSurvival know its CP
     internal static void Register(player vassal, System.Func<player, player> holder, player overlord,
-      bool keepTeam = false, string conquestText = null)
+      bool keepTeam = false, string conquestText = null, int seatCpHint = 0)
     {
       if (Vassals.IndexOf(vassal) >= 0)
       {
@@ -110,7 +110,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }
 
       Vassals.Add(vassal);
-      Seats.Add(0);
+      Seats.Add(seatCpHint);
       SeatHolders.Add(holder);
       Holders.Add(holder(vassal));
       WaitForCapture.Add(keepTeam);
@@ -200,15 +200,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         // 0.83.0 (N22): also follow an existing overlord when that overlord moves to a new team (e.g. Kaldorei Accord / Horde)
         if (holder.GetPlayerData().Team != vassal.GetPlayerData().Team)
         {
-          if (changed && ConquestTexts.TryGetValue(vassal, out var text))
+          var announced = false;
+          if (changed && ConquestTexts.TryGetValue(vassal, out var text) && !string.IsNullOrEmpty(text))
           {
-            for (var j = 0; j < 24; j++)
-            {
-              DisplayTimedTextToPlayer(Player(j), 0, 0, 20, text);
-            }
+            Announcer.Story(text);
+            announced = true;
           }
 
-          Join(vassal, holder);
+          Join(vassal, holder, announce: !announced);
         }
 
         // 0.84.0 (N66): also detect alignment flips caused by overlord team changes (Accords, Temptations, Great Alliance).
@@ -248,7 +247,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     }
 
     // the vassal joins the overlord's whole team, and only that
-    internal static void Join(player vassal, player overlord)
+    internal static void Join(player vassal, player overlord, bool announce = true)
     {
       var team = overlord.GetPlayerData().Team;
       if (team == null)
@@ -259,9 +258,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       vassal.GetPlayerData().SetTeam(team);
       SplitFaction.UnallyOutsideTeam(vassal);
       var name = vassal.GetPlayerData().Faction?.Name ?? GetPlayerName(vassal);
-      for (var j = 0; j < 24; j++)
+      if (announce)
       {
-        DisplayTimedTextToPlayer(Player(j), 0, 0, 15, "|cffffcc00" + name + "|r now serve " + team.Name + ".");
+        Announcer.Story("|cffffcc00" + name + "|r now serves " + team.Name + ".", null, 10f);
       }
 
       AiApi.LogPin("conquest: " + name + " -> " + team.Name);

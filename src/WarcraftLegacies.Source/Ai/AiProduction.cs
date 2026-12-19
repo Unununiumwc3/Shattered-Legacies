@@ -486,8 +486,8 @@ namespace WarcraftLegacies.Source.Ai
           {
             continue;
           }
-          if (perks && (hallTypes.Contains(ttid) || IsUnitType(tu, UNIT_TYPE_TOWNHALL))
-              && AiBuilder.NeedsHallQueue(p, tu))
+          if (perks && ((hallTypes.Contains(ttid) || IsUnitType(tu, UNIT_TYPE_TOWNHALL))
+              && AiBuilder.NeedsHallQueue(p, tu) || AiBuilder.NeedsWorkerQueue(p, ttid)))
           {
             continue;
           }

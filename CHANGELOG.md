@@ -5,6 +5,48 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.88.1 - Playtest fixes & reworks: Wailing Caverns expansion, Hourglass Loa Pacts + Powers UI, Fallback exceptions, Realm Trackers, World Chronicle, Recall & `-heroes`
+
+### Map
+
+- **Wailing Caverns expansion, visuals & Orc opening quest**:
+  - Halved left Aqir Tunnel crater (`nZvu` `usca` `2.2 -> 1.1`) and Wailing Caverns entrance cave (`nZu2` `usca` `1.0 -> 0.5`).
+  - Expanded Wailing Caverns (`layout_0881.py`, `void_dungeons.py`, `dungeon_content.py`, `VoidDungeons.cs`) into an L-shaped subterranean cavern growing north between Deadmines and Shadowforge City (all 14 connectivity/isolation checks passed), spreading the 3 CPs far apart (`nZu4` Cavern of Mists `-22272,17408`, `nZu5` Crag of the Everliving `-22656,22912`, `nZu6` Naralex's Sanctum `-20224,18560`), adding 2 roaming cavern packs, and replacing accidental invisible `Ytlc` blockers with 109 lush visible oasis/cave props (giant underground blue mushrooms, green waterfalls, lily pads, cattails, flower fields, stalagmites, mist, glow, oasis trees).
+  - Wailing Caverns now starts sealed until Orcish Horde completes **`"The Deviate Blight"`** (`WailingCavernsEvent.cs`: secure Northern Barrens `n01T` + clear a small Druids of the Fang vanguard `nZud`/`nZue` outside the Durotar cave, +150 g), with an automatic Turn-15 / Orc-fall safety valve.
+- **Hive'Regal & Hive'Zora**: dressed both southern Silithus dunes with 29 Silithid hive obelisks/columns/eggs/spires (`layout_0881.py`), added Neutral Hostile Silithid swarm guard camps + brood-queen mini-bosses (`nZub` Regal Broodmother, `nZuc` Zora Hive Queen), and added Ahn'Qiraj quest **`"The Southern Hives"`** (`Events/SouthernHivesQuest.cs`: hold both -> +300 g + Silithid brood reinforcements at both hives).
+- **Uldum Titan Constructs & Veil of Uldum**:
+  - Dedicated 2x-stronger Uldum guards (`nZu9` Titan Colossus 5,000 HP / 105 base dmg / `ACmi,ACtc`; `nZua` Uldum Battle Golem 1,400 HP / 44 base dmg / `ACmi`) replace only the 8 guards in `Units/Uldum_TitanGuards.json` (leaving Ahn'Qiraj's `nsgg`/`narg` untouched).
+  - Fixed `UldumVeil.cs`: `ConstructsBroken()` now checks `Alignment.IsOldGods(p)` (full Old Gods team) instead of only `AhnqirajFaction`, so Black Empire / Twilight's Hammer / Old Gods capturing Throne of the Four Winds & Vortex Pinnacle properly lifts the Veil of Uldum.
+- **Map & placement polish**:
+  - Replaced preplaced Scourge Boneyard at `(-3360, 22112)` (`Units/-3072_22016.json` CN `1600`) with a Spirit Tower (`uzg1`).
+  - Moved Sulfuron Spire CP (`nZu3`) and its fire guard camp to the left (west) of `swSS` at `(-11648, 4736)`.
+  - Halved Timbermaw Hold cave (`nZvs` `usca` `1.3 -> 0.65`) and tucked it north against Mount Hyjal's northern slope at `(-11136, 11220)` (walkable exit/approach `(-11136, 10944)`).
+  - Made Southern Ashenvale CP (`n08U`, `Units/-10240_2048.json` CN `2307`) Neutral Hostile (`OwnerId = 24`, attackable from minute 0); updated `QuestBreakBloodPact.cs` (`[SL]`) so Mannoroth's duel, `"Fell the Ashenvale Line"`, and bonus claim/+150 g keep working cleanly.
+- **Troll Loa Pacts, GUI Powers & Elite Choice overhaul**:
+  - Moved Loa Pact switching off Great Hall (`oZx0..oZx2` `ures` cleared) onto the Troll Hourglass via Spellbook **`AZpx`** (`Loa Pacts`, slot `(1, 2)`) with 8 instant Channel abilities (`AZp0..AZp7`), **5-minute shared cooldown**, dynamic live tooltips (`[ACTIVE]` / `[READY]` / `[LOCKED - reason]` / `[Wait Xm Ys]`), and bot support.
+  - Active Loa Pacts now appear as **`Power`s** on the GUI **"Powers"** button (`LoaPactPower`).
+  - Replaced hidden item bases and ringed auras with ring-free custom buffs (`BZp0..BZp7`, `ftat = ""`) and row-2 command-card icons at `(1, 1)` / `(2, 1)` (between Patrol and Hero Abilities — never bottom-left!). Fixed **Pact of the Sandfury** (`AZdv` -> ring-free `ACav` + `BZp5`, giving real +2 armor on every unit including Vol'jin).
+  - Renamed `"The Soulflayer's Prison"` -> **`"The Gurubashi"`** (removing the misleading Hakkar implication) and fixed the **Troll Elite Choice** bug: Direhorn (`eZx0`) now requires `oZx2` (Fortress, matching Boneseers) instead of `RZx0` (all 4 cities), tooltip fixed to `"Can only train 6."`, and `"Council of the Loa"` adds `+2` cap to the chosen elite unit.
+- **Fallback conquest exceptions & fixes**:
+  - Fixed **`"(null)"`** appearing after Satyrnaar and 6 other fallback announcements (`TimelineSystem.cs` & `ForsakenBetrayal.cs` now guard `!string.IsNullOrEmpty(def.Announcement)`).
+  - **Dalaran -> Theramore**: fixed the 0–2 s race with `FactionSurvival` (synchronous `TheramoreJaina.RegisterNow` + `seatCpHint = DungeonObjects.TheramoreIsle`) so Dalaran no longer joins Dalaran's destroyer; renamed `"Dalaran"` -> **`"Theramore"`** on Dalaran's fall (with `AiApi.AliasFaction("Theramore", "Dalaran")` and type-safe `DalaranFaction` checks); added mutually exclusive **`"Pact of Theramore"`** (`RZaw`/`RZax`, join good Orcs) alongside **`"Hyjal Coalition"`** (`RZau`/`RZav`, join good Druids) so Theramore never joins two teams and Horde + Night Elves never merge.
+  - **Scarlet Crusade**: fixed hover text staying `"Lordaeron"` (`QuestScarletCrusade.cs` `[SL]` captures `slotPlayer` before assigning `Faction`, plus `SwapFaction.NameSlot` in `ScarletFallback`); kept first Scarlet fallback free (`keepTeam: true`, seat forced before Conquest snapshot) and added `PeakCps` reset + 3-minute swap grace in `TemptationManager` so D22 `"Balnazzar's Mask"` never flips Scarlet on tick 1.
+  - **Sunfury**: always starts on **Outland (`TeamSetup.Outland`)** instead of Silvermoon's destroyer (`QuelthalasFallback.cs`) and blocks instant `"Form the Horde"` joining while any unconquered Illidari/Fel Horde ally stands on Outland or within 10 min of arrival (`DiplomaticAccords.cs`).
+- **Forsaken Val'kyr & Satyrnaar rebuilding**:
+  - Gated Forsaken **Val'kyr** (`uZfb`) behind **`RZf0,hZf2`** (Free Will + Haunted Castle, tooltip `"Can only train 6."`) and **Royal Sepulcrum** (`uZf8`) behind **`RZf0`** (Free Will).
+  - Added Corrupted Wisp (`nZa1`) to invulnerable `oZs0` (`Satyrnaar`), cleared broken `ureq = edob` on `eZa5` (Corrupted Ancient Protector), fixed `eZa3` `urac = nightelf`, emitted `12x12TreeOfLife` half-width `192` in `gen_build_data.py`, and let `AiBuilder`/`AiProduction` yield `oZs0` when Satyrnaar has 0 workers.
+- **Collapsible `Realm Trackers` UI & F9 `World Chronicle` / Announcer**:
+  - Added `Rules/TrackerDropdown.cs` (collapsible native `BlzFrame` `"Realm Trackers"` dropdown beside the scoreboard, per-client toggle with zero desync) holding Imperial Tax, Bilgewater oil/trade/goal, and Satyrnaar corrupted trees — keeping `FactionMultiboard` clean and flicker-free.
+  - Added `Timelines/Core/Announcer.cs`: optional F9 **`"World Chronicle"`** quest archiving full lore (newest first, `[Turn N]` headers), 3-second paced screen queue (11 s duration, respects `-questtext off` locally), eliminated all 4 duplicate fallback announcements, scoped individual Tax mule deaths to involved teams, and documented **`-questtext off`** prominently in both F9 `"Commands"` (`QuestText.cs` `[SL]`) and F9 Guide (`SlText.cs` / `InfoQuests.cs`).
+
+### Bot
+
+- **Shadowforge City portal route fixed**: added `AiApi.SetPortalApproach(Shadowforge.Entrance, 11400f, -9336f)` in `VoidDungeons.cs` (so `AiRouteLive.AddPortalEdgeCost` no longer drops `h01O`'s solid `8x8Round.tga` center as unwalkable) + `node @11400,-9336` in `route_exceptions.txt`.
+- **Emergency Recall buff (`AiRecall.cs`)**: raised `MaxOwn` `24 -> 48` (`MaxAllies = 24`), removed the `IsAttacking` filter on allied bot units so allies send help even while fighting, and scoped recall chat notices to the defending team + attacking enemies near the HQ.
+- **Compact `-heroes` command (`AiDebug.cs`)**: default `-heroes` clears local chat, scans ALL bot heroes (including fork heroes), uses short proper names, and packs 2 bots per line (`<= 10` lines, fitting on screen with no 60-ping flood); added `-heroes <pid|name>` and `-heroes stuck` for detailed view + 30 s tags/pings.
+- **Worker-trainer queue yield (`AiBuilder.cs` / `AiProduction.cs`)**: non-TownHall structures that train a faction's worker (`NeedsWorkerQueue`) now yield queue priority when the bot has 0 workers.
+- Regenerated `AiRoutes.g.cs`, `AiLanes.g.cs`, `AiData.g.cs`, `SlAiData.g.cs`, `AiBuildData.g.cs`, `SlBuildData.g.cs`, `AiSpells.g.cs`, `SlAiSpells.g.cs`, `AiAutocast.g.cs`, `AiUpgradeReqs.g.cs`, `war3mapMap.blp`, and `Content/`.
+
 ## 0.88.0 - Universal conquest, faction reworks (Scourge, Trolls, Bilgewater, Dalaran, Kul Tiras), Wailing Caverns, JPEG minimap & polish
 
 ### Map

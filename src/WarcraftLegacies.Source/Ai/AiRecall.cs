@@ -39,10 +39,9 @@ namespace WarcraftLegacies.Source.Ai
     private const float Hold = 45f;
     private const float Radius = 1500f;       // around the HQ: attackers / defenders
     private const float FarFrom = 3000f;      // nearer units walk (the normal defence)
-    private const float FightRadius = 800f;   // an enemy this close = the unit is fighting, stays
     private const float NeedFactor = 1.5f;
-    private const int MaxOwn = 24;            // 0.91.0: own units per recall
-    private const int MaxAllies = 24;         // 0.91.0: allied bots' units per recall, all allies together
+    private const int MaxOwn = 48;            // 0.88.1: own units per recall (was 24)
+    private const int MaxAllies = 24;         // 0.88.1: allied bots' units per recall, all allies together (no attacking filter)
     private const float Cell = 96f;           // 0.91.0: landing grid
     private const int MaxCells = 400;         // 0.91.0: flood-fill bound
     private const string FxGo = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl";
@@ -338,7 +337,7 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      // allied bots: only units that are not attacking, at most MaxAllies for all of them together (0.91.0)
+      // allied bots: up to MaxAllies total (0.88.1: no "is not attacking" filter for allies)
       var helpers = "";
       var alliesLeft = MaxAllies;
       for (var b = 0; b < SimpleBot.Bots.Count && got < need && alliesLeft > 0; b++)
@@ -385,9 +384,51 @@ namespace WarcraftLegacies.Source.Ai
       var name = p.GetPlayerData().Faction.ColoredName;
       var text = name + " |cffffcc00calls its troops home|r to defend " + GetUnitName(hq)
                  + (helpers.Length > 0 ? " -- " + helpers + " send help" : "") + ".";
+      // 0.88.1: notify the defending team and attacking enemies near the HQ (instead of spamming all 24 players)
+      var notify = new bool[24];
+      var defTeam = p.GetPlayerData().Team;
       for (var k = 0; k < 24; k++)
       {
-        DisplayTimedTextToPlayer(Player(k), 0, 0, 10f, text); // every player (also the attackers: a fair warning)
+        var kp = Player(k);
+        if (kp == p || (defTeam != null && kp.GetPlayerData().Team == defTeam))
+        {
+          notify[k] = true;
+        }
+      }
+
+      var eg = CreateGroup();
+      GroupEnumUnitsInRange(eg, hx, hy, Radius + 400f, null);
+      unit eu;
+      while ((eu = FirstOfGroup(eg)) != null)
+      {
+        GroupRemoveUnit(eg, eu);
+        if (!Alive(eu))
+        {
+          continue;
+        }
+
+        var ep = GetOwningPlayer(eu);
+        var epid = ep != null ? GetPlayerId(ep) : 28;
+        if (epid >= 0 && epid < 24 && IsPlayerEnemy(ep, p))
+        {
+          var et = ep.GetPlayerData().Team;
+          for (var k = 0; k < 24; k++)
+          {
+            if (k == epid || (et != null && Player(k).GetPlayerData().Team == et))
+            {
+              notify[k] = true;
+            }
+          }
+        }
+      }
+
+      DestroyGroup(eg);
+      for (var k = 0; k < 24; k++)
+      {
+        if (notify[k])
+        {
+          DisplayTimedTextToPlayer(Player(k), 0, 0, 10f, text);
+        }
       }
 
       PingMinimap(hx, hy, 3f);
@@ -397,19 +438,20 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.LogPin("recall: " + Last);
     }
 
-    // what an allied bot can give: half of its non-attacking, far units' food
+    // what an allied bot can give: half of its far units' food (at least enough to cover up to MaxAllies)
     private static int Spare(player q, float hx, float hy)
     {
       var tmp = new List<unit>();
-      return Pick(q, hx, hy, 100000, 100000, tmp, false, true) / 2;
+      var total = Pick(q, hx, hy, 100000, 100000, tmp, false, true);
+      var half = total / 2;
+      return half > 0 ? half : total;
     }
 
-    // 0.91.0: the eligible units of p, heroes first, then by food (most first), added until `need` food or `max`
-    // units; returns the food added (dryRun: counts only, all eligible units)
+    // 0.91.0 / 0.88.1: eligible units of p, heroes first, then by food (most first), added until `need` food or `max`
+    // units; returns the food added (dryRun: counts only, all eligible units). No attacking filter for allies.
     private static int Pick(player p, float hx, float hy, int need, int max, List<unit> into, bool own,
       bool dryRun = false)
     {
-      var pid = GetPlayerId(p);
       var minDist = own ? Radius : FarFrom;
       var cands = new List<unit>();
       var g = CreateGroup();
@@ -430,7 +472,7 @@ namespace WarcraftLegacies.Source.Ai
 
         var dx = GetUnitX(u) - hx;
         var dy = GetUnitY(u) - hy;
-        if (dx * dx + dy * dy < minDist * minDist || (!own && IsAttacking(pid, u)))
+        if (dx * dx + dy * dy < minDist * minDist)
         {
           continue;
         }
@@ -473,42 +515,6 @@ namespace WarcraftLegacies.Source.Ai
     }
 
     private static int Rank(unit u) => (IsUnitType(u, UNIT_TYPE_HERO) ? 1000 : 0) + Food(u);
-
-    private static bool IsAttacking(int pid, unit u)
-    {
-      if (AiArmy.IsInAttackGroup(pid, u))
-      {
-        return true;
-      }
-
-      var order = GetUnitCurrentOrder(u);
-      if (order == 851983 || order == 851984 || order == 851985) // attack, attackground, attackonce
-      {
-        return true;
-      }
-
-      return Fighting(u);
-    }
-
-    private static bool Fighting(unit u)
-    {
-      var p = GetOwningPlayer(u);
-      var g = CreateGroup();
-      GroupEnumUnitsInRange(g, GetUnitX(u), GetUnitY(u), FightRadius, null);
-      var fighting = false;
-      unit e;
-      while ((e = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, e);
-        if (!fighting && Alive(e) && GetPlayerId(GetOwningPlayer(e)) < 24 && IsPlayerEnemy(GetOwningPlayer(e), p))
-        {
-          fighting = true;
-        }
-      }
-
-      DestroyGroup(g);
-      return fighting;
-    }
 
     private static void Arrive(AiRecallCall call)
     {

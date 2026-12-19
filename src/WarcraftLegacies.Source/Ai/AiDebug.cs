@@ -86,7 +86,7 @@ public static class AiDebug
     Register("-ids", OnIds, Level.Heavy);
     Register("-id", OnId, Level.Read);
     Register("-portals", OnPortals, Level.Read);
-    Register("-heroes", OnHeroes, Level.Read);    // 0.36
+    RegisterLoose("-heroes", OnHeroes, Level.Read); // 0.88.1: compact overview or -heroes <pid|name|stuck>
     RegisterLoose("-tp", OnTp, Level.Heavy);      // 0.36: single-human games only (selection is not synced)
     RegisterLoose("-icontest", OnIconTest, Level.Heavy); // 0.39: "-icontest N" = one variant on your unit
     RegisterLoose("-budget", AiScheduler.OnBudgetCommand, Level.Control); // 0.40: -budget on|off (load budget)
@@ -356,63 +356,162 @@ public static class AiDebug
       + " AI portal ends labelled + pinged for 30s (" + I2S(AiLegion.PortalPairCount) + " pairs)");
   }
 
-  // 0.36: every bot hero -- label (name, level, owner, mission / stuck state) + ping for 30 s, and a chat list.
-  // 0.44.2: pings only heroes you can see on the map -- WL parks some heroes HIDDEN off the playable map ("lm-1"
-  // lines at -23657,-15923 etc.); they were listed and pinged as if alive. One line per bot (the one-line-per-hero
-  // list did not fit on screen with 16 bots); dead heroes are counted, not pinged.
+  // 0.36 / 0.88.1: compact screen-fitting bot hero overview (includes non-legend fork heroes too!).
+  //   -heroes             compact 2-bots-per-line table (<= 10 lines, clears local chat, no ping flood)
+  //   -heroes <pid|name>  detailed view + 30 s world tags & minimap pings for that faction
+  //   -heroes stuck       only heroes with still / walking-back status (+ pings)
   private static void OnHeroes()
   {
     var p = GetTriggerPlayer();
-    var all = LegendaryHeroManager.GetAll();
-    var lines = new string[24];
-    var dead = new int[24];
-    var n = 0;
-    for (var i = 0; i < all.Count; i++)
+    var raw = GetEventPlayerChatString() ?? "";
+    var arg = raw.Length > 7 ? raw.Substring(7).Trim().ToLower() : "";
+    var stuckOnly = arg == "stuck";
+    var filterPid = -1;
+    var filterName = "";
+    if (!stuckOnly && arg.Length > 0)
     {
-      var hu = all[i].Unit;
-      if (hu == null || GetUnitTypeId(hu) == 0 || !SimpleBot.IsBot(GetOwningPlayer(hu)))
+      var num = S2I(arg);
+      if ((num > 0 || arg == "0") && num < 24)
       {
-        continue;
+        filterPid = num;
       }
-
-      var pid = GetPlayerId(GetOwningPlayer(hu));
-      if (pid < 0 || pid >= 24)
+      else
       {
-        continue;
+        filterName = arg;
       }
-
-      if (GetUnitState(hu, UNIT_STATE_LIFE) <= 0.405f)
-      {
-        dead[pid]++;
-        continue;
-      }
-
-      if (IsUnitHidden(hu))
-      {
-        continue;
-      }
-
-      var st = AiState.MissionUnits.Contains(hu) ? "mission" : AiHeroCare.Status(hu);
-      var x = GetUnitX(hu);
-      var y = GetUnitY(hu);
-      Mark(GetUnitName(hu) + " L" + I2S(GetHeroLevel(hu)) + " P" + I2S(pid) + (st != "" ? " [" + st + "]" : ""), x, y);
-      lines[pid] = (lines[pid] == null ? "" : lines[pid] + ", ") + GetUnitName(hu) + " L" + I2S(GetHeroLevel(hu))
-                   + (st != "" ? " |cffffcc00" + st + "|r" : "");
-      n++;
     }
+
+    var detailed = stuckOnly || filterPid >= 0 || filterName.Length > 0;
+    var entries = new List<string>();
+    var totalAlive = 0;
+    var totalDead = 0;
+    var marked = 0;
 
     for (var pid = 0; pid < 24; pid++)
     {
-      if (lines[pid] == null && dead[pid] == 0)
+      var bp = Player(pid);
+      if (!SimpleBot.IsBot(bp))
       {
         continue;
       }
 
-      DisplayTimedTextToPlayer(p, 0, 0, 30, "P" + I2S(pid) + " " + AiDump.FacOf(Player(pid)) + ": "
-        + (lines[pid] ?? "-") + (dead[pid] > 0 ? "  |cffff4040dead " + I2S(dead[pid]) + "|r" : ""));
+      var facName = AiDump.FacOf(bp);
+      if (filterPid >= 0 && pid != filterPid)
+      {
+        continue;
+      }
+
+      if (filterName.Length > 0 && facName.ToLower().IndexOf(filterName) < 0)
+      {
+        continue;
+      }
+
+      var list = "";
+      var dead = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, bp, null);
+      unit hu;
+      while ((hu = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, hu);
+        if (GetUnitTypeId(hu) == 0 || !IsUnitType(hu, UNIT_TYPE_HERO) || IsUnitType(hu, UNIT_TYPE_SUMMONED))
+        {
+          continue;
+        }
+
+        if (GetUnitState(hu, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          dead++;
+          totalDead++;
+          continue;
+        }
+
+        if (IsUnitHidden(hu))
+        {
+          continue;
+        }
+
+        totalAlive++;
+        var st = AiState.MissionUnits.Contains(hu) ? "mission" : AiHeroCare.Status(hu);
+        if (stuckOnly && st == "")
+        {
+          continue;
+        }
+
+        var hname = ShortHeroName(hu, detailed);
+        var lvl = I2S(GetHeroLevel(hu));
+        if (detailed)
+        {
+          Mark(hname + " L" + lvl + " P" + I2S(pid) + (st != "" ? " [" + st + "]" : ""), GetUnitX(hu), GetUnitY(hu));
+          marked++;
+          list += (list.Length > 0 ? ", " : "") + hname + " L" + lvl + (st != "" ? " |cffffcc00" + st + "|r" : "");
+        }
+        else
+        {
+          var flag = st != "" ? "|cffffcc00*|r" : "";
+          list += (list.Length > 0 ? " " : "") + hname + ":" + lvl + flag;
+        }
+      }
+
+      DestroyGroup(g);
+      if (list.Length == 0 && (stuckOnly || dead == 0))
+      {
+        continue;
+      }
+
+      var shortFac = detailed ? facName : (facName.Length > 10 ? facName.Substring(0, 10) : facName);
+      var deadStr = dead > 0 ? " |cffff5050-" + I2S(dead) + "|r" : "";
+      entries.Add("|cffaaaaaaP" + I2S(pid) + "|r " + shortFac + ": " + (list.Length > 0 ? list : "-") + deadStr);
     }
 
-    DisplayTimedTextToPlayer(p, 0, 0, 10, "|cffffcc00-heroes|r: " + I2S(n) + " living bot heroes marked for 30 s");
+    if (GetLocalPlayer() == p)
+    {
+      ClearTextMessages();
+    }
+
+    if (detailed)
+    {
+      for (var i = 0; i < entries.Count; i++)
+      {
+        DisplayTimedTextToPlayer(p, 0, 0, 25, entries[i]);
+      }
+
+      DisplayTimedTextToPlayer(p, 0, 0, 15, "|cffffcc00-heroes|r: " + I2S(marked) + " hero(es) marked for 30 s");
+      return;
+    }
+
+    // Pack 2 bots per line so all 18-20 bots fit cleanly in <= 10 lines on screen
+    for (var i = 0; i < entries.Count; i += 2)
+    {
+      var row = i + 1 < entries.Count ? entries[i] + "  |cff666666/|r  " + entries[i + 1] : entries[i];
+      DisplayTimedTextToPlayer(p, 0, 0, 18, row);
+    }
+
+    DisplayTimedTextToPlayer(p, 0, 0, 15, "|cffffcc00-heroes|r: " + I2S(totalAlive) + " alive, " + I2S(totalDead)
+      + " dead (* = stuck/mission). Details + pings: -heroes <pid|name> or -heroes stuck");
+  }
+
+  private static string ShortHeroName(unit hu, bool detailed)
+  {
+    var name = GetHeroProperName(hu);
+    if (string.IsNullOrEmpty(name))
+    {
+      name = GetUnitName(hu) ?? "?";
+    }
+
+    if (detailed)
+    {
+      return name;
+    }
+
+    // First word, capped at 9 chars, so 2 bots fit cleanly on one screen line
+    var sp = name.IndexOf(' ');
+    if (sp > 2)
+    {
+      name = name.Substring(0, sp);
+    }
+
+    return name.Length > 9 ? name.Substring(0, 9) : name;
   }
 
   // 0.38.1: the AI portals' minimap icons did not show in the 0.38 test. Six variants in a row eastwards from your

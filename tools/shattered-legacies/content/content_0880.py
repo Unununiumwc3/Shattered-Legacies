@@ -658,12 +658,9 @@ def build_troll_rework():
             mods.append(s("greq", "", lv=lv))
         write_new("UpgradeData", rid, "Rhar", mods, zh)
 
-    # Wire all 8 Loa Pact researches onto Great Hall (oZx0), Stronghold (oZx1), and Fortress (oZx2)
-    pact_csv = ",".join(p[0] for p in pacts)
+    # 0.88.1: Loa Pacts moved onto the Hourglass Spellbook (content_0881.py); keep Great Hall ures clean for Boneseers & upgrades
     for hall in ("oZx0", "oZx1", "oZx2"):
-        def fn(d, csv=pact_csv):
-            set_mod(d, "ures", csv, typ=3)
-        rewrite(os.path.join(MAP, "UnitData", hall + ".json"), fn)
+        rewrite(os.path.join(MAP, "UnitData", hall + ".json"), lambda d: set_mod(d, "ures", "", typ=3))
 
     # Clear RZa3 requirement on Raptor Rider (hZx1) -- now unlocked early by Bloodtalon Shore in Rebuild the Echo Isles
     rewrite(os.path.join(MAP, "UnitData", "hZx1.json"), lambda d: set_mod(d, "ureq", "", typ=3))

@@ -3,6 +3,7 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.UnitTypes;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 {
@@ -93,6 +94,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       _building[GetPlayerId(p)] = u;
       _x[GetPlayerId(p)] = x;
       _y[GetPlayerId(p)] = y;
+      TrollLoaPacts.SyncHourglass(p);
     }
 
     // 0.55: a player who gets a faction mid-game (the free slot of a split) gets an Hourglass of his own, showing that
@@ -114,6 +116,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       if (_building.ContainsKey(GetPlayerId(p)))
       {
         RefreshChase(p);
+        TrollLoaPacts.SyncHourglass(p);
         SetLimits(p, fac == null ? new List<TurningPointDef>() : TimelineCatalog.FindAll(fac.Name));
       }
     }

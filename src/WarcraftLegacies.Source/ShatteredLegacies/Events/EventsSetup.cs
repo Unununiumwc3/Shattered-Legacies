@@ -45,7 +45,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       AvatarOfSargerasEvent.Setup();      // 0.87.0 (N30): 4-boss tracker, 50-min Deathwing fallback, Avatar of Sargeras quest
       ArchaedasEvent.Setup();             // 0.87.0 (N48): Ironforge Discs of Norgannon shrine & Archaedas hero unlock
       ArchaedasSpells.Setup();            // 0.87.0 (N48): Archaedas Q/W/R/Z spell handlers
-      WailingCavernsEvent.Setup();        // 0.88.0: Wailing Caverns Mutanus boss, Naralex & Orcish Horde quest
+      WailingCavernsEvent.Setup();        // 0.88.0 / 0.88.1: Wailing Caverns cave seal, Mutanus, Naralex & Orc quests
+      SouthernHivesQuest.Setup();         // 0.88.1: Ahn'Qiraj quest for Hive'Regal & Hive'Zora
       Timelines.Factions.EbonBlade.ScourgeEbonBladeQuest.Setup(); // 0.84.0 (N71): Early Acherus + Thassarian for Scourge
       Timelines.Factions.Quelthalas.SunfuryKiljaedenGuard.Setup(); // 0.84.0 (N73): Sunfury Kil'jaeden only while unconquered
       Timelines.Core.TemptationManager.Setup(); // 0.84.0 (N67/N68/N69): Legion temptation slot, Horde chain & Forsaken coup

@@ -259,7 +259,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Y = Factions.Ethereals.EtherealFallback.CampY,
         HeroType = 0,                          // 0.83.1: no placeholder hero (Marin Noggenfogger appeared)
         Run = (p, def) => Factions.Ethereals.EtherealFallback.Run(p, def),
-        Announcement = "|cffaa88ffThe Fel Horde has fallen.|r Rogue Ethereals establish Aeris Landing beside Oshu'gun!",
+        // 0.88.1: EtherealFallback.Run emits the arrival story (removed duplicate catalog Announcement)
       },
       // 0.82.0 (N10): Twilight's Hammer one-time Hour of Madness decision at the Hourglass of Fate
       new TurningPointDef(TwilightHammerFaction.FactionName, "The Hour of Madness", TurningPointKind.SubPath, TurningPointSource.Timeline)
@@ -274,7 +274,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         NoArrivalBonus = true,
         Prepare = () => HourOfMadness.Setup(),
         Run = (p, def) => HourOfMadness.Run(p, def),
-        Announcement = "|cffff33ccThe Hour of Madness has begun!|r The Twilight Citadel radiates the whispers of the Old Gods.",
+        // 0.88.1: HourOfMadness.Run emits its own story (removed duplicate catalog Announcement)
       },
       // 0.89.0 (maintainer): Twilight's Hammer is a start faction (P20, Factions/TwilightHammer/TwilightStart) -- its
       // fallback is the Dragonmaw Clan at Dragonmaw Port: Grim Batol lost while Cho'gall is dead
@@ -294,7 +294,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         // 0.83.1 (maintainer's playtest: a cult with Cho'gall alive but nothing else -- food 0/0 -- never fell back):
         // a living Cho'gall only holds the fallback off while the cult also holds the Twilight Citadel
         Prerequisite = TwilightHammerFallback.FallbackAllowed,
-        Announcement = "|cffffcc00The Twilight's Hammer is broken.|r",
+        // 0.88.1: DragonmawFallback emits the arrival story (removed duplicate catalog Announcement)
       },
       // 0.63 (maintainer): the Black Temple destroyed -> Akama's Ashtongue Deathsworn, sworn to whoever destroyed it, then
       // to whoever holds its CP (Timelines/Factions/Illidari/IllidariFallback.cs)
@@ -333,18 +333,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
                       + "left of Ahn'Qiraj is lost.",
         Decision = HourglassData.DecisionAhnqiraj, Condition = HourglassData.ConditionAhnqiraj,
         Hq = new[] { UNIT_U00R_OLD_GOD_CTHUN },
-Announcement = "|cffffcc00C'Thun has fallen.|r Al'Akir's storms sweep over the desert -- Skywall claims the "
-                       + "Lost City and serves the one who slew the Old God.",
+        // 0.88.1: SkywallFallback emits the arrival story (removed duplicate catalog Announcement)
       },
     };
 
-    // 0.54: all definitions of a WL faction name (a faction can have several turning points), in catalog order
+    // 0.54 / 0.88.1: all definitions of a faction name (also maps renamed display names back to their catalog key)
     internal static List<TurningPointDef> FindAll(string factionName)
     {
+      var key = factionName == "Zandalari Empire" ? "Darkspear Tribe"
+        : factionName == "Theramore" ? "Dalaran"
+        : factionName == "Corrupted Crusade" ? "Scarlet Crusade"
+        : factionName;
       var found = new List<TurningPointDef>();
       for (var i = 0; i < All.Count; i++)
       {
-        if (All[i].Faction == factionName)
+        if (All[i].Faction == key)
         {
           found.Add(All[i]);
         }

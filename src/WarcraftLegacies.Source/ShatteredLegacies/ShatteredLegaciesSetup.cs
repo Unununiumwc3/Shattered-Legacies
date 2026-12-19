@@ -21,6 +21,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
       }
 
       SlBotSetup.Setup();    // the fork's data for the bot (Bot/)
+      Timelines.Core.Announcer.Setup(); // 0.88.1: F9 World Chronicle archive + paced story banner queue
       TimelineSetup.Setup(); // turning points: fallbacks, sub paths, betrayals, picks (Timelines/)
       Dungeons.VoidDungeons.Setup(); // 0.83: Nazjatar, Shadowforge, Deadmines in the void (FEATURES.md "Void dungeons")
       Terrain.ForestLine.Setup(); // 0.81.0: the forest line south of Astranaar is invulnerable (terrain_081.py)

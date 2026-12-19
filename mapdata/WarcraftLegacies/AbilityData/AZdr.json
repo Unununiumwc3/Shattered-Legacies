@@ -1,5 +1,5 @@
 {
-  "OldId": "Arel",
+  "OldId": "AUau",
   "NewId": "AZdr",
   "Unk": [
     0
@@ -30,7 +30,7 @@
     },
     {
       "Id": "abpx",
-      "Value": 3
+      "Value": 1
     },
     {
       "Id": "abpy",
@@ -49,10 +49,47 @@
       "Level": 1
     },
     {
-      "Id": "Ihpr",
-      "Value": 2,
+      "Id": "Uau1",
+      "Type": 2,
+      "Value": 0.0,
       "Level": 1,
       "Pointer": 1
+    },
+    {
+      "Id": "Uau2",
+      "Type": 2,
+      "Value": 2.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Uau3",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 1.0,
+      "Level": 1
+    },
+    {
+      "Id": "atar",
+      "Type": 3,
+      "Value": "self",
+      "Level": 1
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "abuf",
+      "Type": 3,
+      "Value": "BZp1",
+      "Level": 1
     }
   ]
 }

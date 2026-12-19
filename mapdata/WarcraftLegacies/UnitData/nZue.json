@@ -1,0 +1,91 @@
+{
+  "OldId": "nwgs",
+  "NewId": "nZue",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Deviate Viper"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Wailing Caverns)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Unit_HydraOneHead.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSeaSerpent.blp"
+    },
+    {
+      "Id": "uclr",
+      "Value": 130
+    },
+    {
+      "Id": "uclg",
+      "Value": 245
+    },
+    {
+      "Id": "uclb",
+      "Value": 150
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.85
+    },
+    {
+      "Id": "uhpm",
+      "Value": 520
+    },
+    {
+      "Id": "udef",
+      "Value": 2
+    },
+    {
+      "Id": "ua1b",
+      "Value": 18
+    },
+    {
+      "Id": "ulev",
+      "Value": 3
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": "foot"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACvs"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Deviate Viper"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Mutated cavern serpent warped by the Emerald Nightmare inside Wailing Caverns."
+    }
+  ]
+}

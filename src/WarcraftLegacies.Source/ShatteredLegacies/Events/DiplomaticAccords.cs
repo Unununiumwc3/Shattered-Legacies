@@ -2,9 +2,12 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Factions.FelHorde;
+using WarcraftLegacies.Source.Factions.Illidari;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthalas;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
@@ -90,10 +93,61 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       return true;
     }
 
+    private const float SunfuryHordeDelaySeconds = 600f; // 0.88.1: 10-min minimum loyalty to Outland before any Horde pivot
+
+    private static bool OutlandAlliesStanding(player sunfuryPlayer)
+    {
+      var team = sunfuryPlayer.GetPlayerData().Team;
+      if (team == null)
+      {
+        return false;
+      }
+
+      for (var i = 0; i < 24; i++)
+      {
+        var q = Player(i);
+        if (q == sunfuryPlayer)
+        {
+          continue;
+        }
+
+        var qd = q.GetPlayerData();
+        var qf = qd.Faction;
+        if (qf == null || qf.ScoreStatus == ScoreStatus.Defeated || qd.Team != team)
+        {
+          continue;
+        }
+
+        if ((qf is IllidariFaction || qf is FelHordeFaction) && !Conquest.IsVassal(q))
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    // 0.88.1: Sunfury stays loyal to Outland (Illidari / Fel Horde) instead of jumping to Horde ASAP.
+    // Only eligible for The Horde if unconquered, >= 10 min after arrival, and no unconquered Illidari/Fel Horde ally remains on Outland.
     private static bool IsSunfury(player p)
     {
       var fac = p.GetPlayerData().Faction;
-      return fac != null && fac.ScoreStatus != ScoreStatus.Defeated && fac.Name == "Sunfury";
+      if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated || fac.Name != "Sunfury")
+      {
+        return false;
+      }
+
+      if (Conquest.IsVassal(p))
+      {
+        return false;
+      }
+
+      if (QuelthalasFallback.ArrivedAt >= 0f && GreatAlliance.Now < QuelthalasFallback.ArrivedAt + SunfuryHordeDelaySeconds)
+      {
+        return false;
+      }
+
+      return !OutlandAlliesStanding(p);
     }
 
     // 0.84.0 (N59/N68): Core Horde includes Trolls and excludes any faction that defected via D18/D19/D20.
@@ -316,9 +370,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       for (var i = 0; i < 24; i++)
       {
         SetPlayerTechMaxAllowed(Player(i), HourglassData.KaldoreiAccord, 0);
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 22f,
-          "|cff55ccffThe Kaldorei Accord is forged!|r The kingdoms of the South Alliance and the Night Elves unite as one team.");
       }
+
+      RosterSwap.Announce(
+        "|cff55ccffThe Kaldorei Accord is forged!|r The kingdoms of the South Alliance and the Night Elves unite as one team.");
 
       AiApi.LogPin("DiplomaticAccords: Kaldorei Accord formed (" + I2S(south.Count + ne.Count) + " factions)");
     }
@@ -334,11 +389,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         JoinHordeTeam(voters[i]);
       }
 
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 22f,
-          "|cffff4444THE HORDE IS FORMED!|r Under one banner, the peoples of the Horde unite across Azeroth and Outland.");
-      }
+      RosterSwap.Announce(
+        "|cffff4444THE HORDE IS FORMED!|r Under one banner, the peoples of the Horde unite across Azeroth and Outland.");
 
       AiApi.LogPin("DiplomaticAccords: The Horde formed (" + I2S(voters.Count) + " factions)");
     }

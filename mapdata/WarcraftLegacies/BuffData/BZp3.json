@@ -1,0 +1,39 @@
+{
+  "OldId": "BEar",
+  "NewId": "BZp3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "fnam",
+      "Type": 3,
+      "Value": "Pact of Bwonsamdi"
+    },
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Pact of Bwonsamdi"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "Blessed by Bwonsamdi: 30% chance to rise as a fleeting spirit on death."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp"
+    },
+    {
+      "Id": "ftat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "fsat",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

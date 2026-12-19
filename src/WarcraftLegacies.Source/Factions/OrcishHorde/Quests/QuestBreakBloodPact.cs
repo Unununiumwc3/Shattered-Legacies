@@ -13,7 +13,7 @@ namespace WarcraftLegacies.Source.Factions.OrcishHorde.Quests;
 public sealed class QuestBreakBloodPact : QuestData
 {
   public QuestBreakBloodPact(QuestData founding) : base("Break the Blood Pact",
-    "Bring Grom to the Fountain of Blood after founding Orgrimmar. Defeat Mannoroth with Grom nearby to cleanse the fountain and open Southern Ashenvale.",
+    "Bring Grom to the Fountain of Blood after founding Orgrimmar. Defeat Mannoroth with Grom nearby to cleanse the fountain and break the Horde's blood curse.",
     @"ReplaceableTextures\CommandButtons\BTNPitLord.blp")
   {
     AddObjective(new ObjectiveQuestResolved(founding));
@@ -21,8 +21,30 @@ public sealed class QuestBreakBloodPact : QuestData
     AddObjective(new ObjectiveSelfExists());
   }
 
+  // [SL] 0.88.1: Southern Ashenvale CP (n08U) is attackable from game start; completing Break the Blood Pact cleanses
+  // the fountain, unlocks Fell the Ashenvale Line, and claims n08U if still neutral (or grants 150 gold if already held).
   protected override string RewardDescription =>
-    "Cleanse the Fountain of Blood and open Southern Ashenvale to capture.";
+    "Cleanse the Fountain of Blood, unlock Fell the Ashenvale Line, and claim Southern Ashenvale (or 150 gold if already taken).";
+
+  protected override void OnComplete(Faction completingFaction)
+  {
+    var p = completingFaction.Player;
+    if (p == null)
+    {
+      return;
+    }
+
+    var cp = AiApi.SafeCp(FourCC("n08U"));
+    if (cp != null && (cp.Owner == player.NeutralPassive || cp.Owner == player.NeutralAggressive))
+    {
+      AiApi.GiveUnit(cp.Unit, p);
+      cp.Unit.IsInvulnerable = false;
+    }
+    else
+    {
+      SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + 150);
+    }
+  }
 
   private sealed class BloodPactChallenge : Objective
   {

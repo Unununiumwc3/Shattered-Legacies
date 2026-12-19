@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.0.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -13,6 +13,14 @@ keep their IDs (B1, I3, C4 ...).
 
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
+
+## Check now (0.88.1)
+
+- [you] **Wailing Caverns & terrain/visual polish**: verify halved left Aqir Tunnel (`nZvu` 1.1) & Wailing Caverns cave (`nZu2` 0.5); verify Wailing Caverns starts sealed until Orcs complete `"The Deviate Blight"` (`n01T` + Fang vanguard, or Turn-15/Orc-fall safety valve), expanded northern wing between Deadmines & Shadowforge, spread-out 3 CPs, and 109 oasis/cave props; verify Hive'Regal & Hive'Zora silithid hives + brood queens + AQ quest `"The Southern Hives"`; verify Sulfuron Spire CP on left of `swSS`, halved Timbermaw Hold tucked north into hill, Scourge Spirit Tower at `(-3360, 22112)`, and Southern Ashenvale CP (`n08U`) attackable from start with `"Break the Blood Pact"` intact.
+- [you] **Uldum Titan Constructs & Veil of Uldum**: confirm 2x-stronger Uldum guards (`nZu9` 5,000 HP, `nZua` 1,400 HP) at Throne & Vortex without altering AQ creeps, and confirm Black Empire / Twilight's Hammer / Old Gods taking both CPs removes the Veil of Uldum.
+- [you] **Troll Loa Pacts, Powers UI & Elite Choice**: invoke pacts from Troll Hourglass Spellbook `(1, 2)` -> verify 5-min shared cooldown + live tooltips (`Active` / `Ready` / `Locked` / `Wait Xm Ys`) + bot usage; confirm active pacts show in GUI **"Powers"** button, ring-free unit status buffs, row-2 `(1,1)/(2,1)` icons, working Pact of the Sandfury (`+2` armor), renamed `"The Gurubashi"` quest, and Turn-10 Elite Choice (`Direhorns` trainable with Fortress `oZx2`, no 4-city lock).
+- [you] **Fallback exceptions, Forsaken Val'kyr & Satyrnaar**: confirm zero `"(null)"` lines; Dalaran falls -> renamed `"Theramore"` keeping team until Theramore Isle falls + mutually exclusive `"Pact of Theramore"` (good Orcs) vs `"Hyjal Coalition"` (good Druids); Scarlet Crusade hover says `"Scarlet Crusade"` & first fallback keeps Alliance team (no tick-1 D22 flip); Sunfury joins Outland (Illidari/Fel Horde) without jumping to Horde ASAP; Forsaken Val'kyr requires Free Will + Haunted Castle; Satyrnaar trains wisps from `oZs0` and rebuilds destroyed buildings.
+- [you] **UI, World Chronicle, Recall, Shadowforge & `-heroes`**: test collapsible `"Realm Trackers"` dropdown beside scoreboard; inspect F9 `"World Chronicle"`, 3-sec paced banners, and `-questtext off` in F9 `"Commands"` & Guide; confirm bot Shadowforge route edge opens via `SetPortalApproach`; confirm Emergency Recall moves up to 48 own + 24 allied units even when allies are fighting; test `-heroes`, `-heroes <pid|name>`, and `-heroes stuck` fitting cleanly on screen.
 
 ## Check now (0.88.0)
 

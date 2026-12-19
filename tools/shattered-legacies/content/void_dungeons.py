@@ -44,17 +44,18 @@ GATES = [
     ("nZvf", "ExodarShip", "The Exodar", "埃索达", "war3mapImported\\Unit_Exodar.mdl", 0.32),
     # 0.81.3: a door's gate -- glowing runes on the ground in front of a door doodad (Azjol-Nerub's two doors)
     ("nZvr", "RuneDoor", "Door", "门", "Doodads\\Cinematic\\GlowingRunes\\GlowingRunes6.mdl", 1.2),
-    # 0.81.3: Timbermaw Hold's way in -- a cave in Kalimdor (the Totem Lodge went inside)
-    ("nZvs", "TimbermawCave", "Timbermaw Hold", "木喉要塞", "war3mapImported\\Prop_Cave 2.mdl", 1.3),
+    # 0.81.3 / 0.88.1: Timbermaw Hold's way in -- halved scale (0.65) and tucked north into the hill
+    ("nZvs", "TimbermawCave", "Timbermaw Hold", "木喉要塞", "war3mapImported\\Prop_Cave 2.mdl", 0.65),
     # 0.85.1 (maintainer): the aqir tunnel -- a short portal pair through the hill between Ahn'Qiraj and Uldum
     # (Terrain/AqirTunnel.cs places both ends; the hill itself is unchanged)
     # 0.85.5 (maintainer): the ends ARE the map's own assets, like WL's Grim Batol Tunnels -- the crater ramp on the
     # hill's west face (Silithus; stock BRcr variation 1) and the cave in its east face (Uldum; doodad D02O). The two
     # doodads go (terrain/layout_0855.py) and the gates take their models, spots and facings.
-    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "Doodads\\Barrens\\Rocks\\Crator\\Crator1.mdl", 2.2),
+    # 0.88.1: left Aqir Tunnel crater (nZvu) and Wailing Caverns cave (nZu2) halved in size
+    ("nZvu", "AqirTunnel", "Aqir Tunnel", "阿基尔隧道", "Doodads\\Barrens\\Rocks\\Crator\\Crator1.mdl", 1.1),
     ("nZu1", "AqirTunnelCave", "Aqir Tunnel", "阿基尔隧道", "war3mapImported\\Prop_Cave 2.mdl", 1.4),
-    # 0.88.0: Wailing Caverns entrance cave near Durotar CP (replaces D02O CN 15757 + D04M CN 3958)
-    ("nZu2", "WailingCavernsCave", "Wailing Caverns", "哀嚎洞穴", "war3mapImported\\Prop_Cave 2.mdl", 1.0),
+    # 0.88.0 / 0.88.1: Wailing Caverns entrance cave near Durotar CP (replaces D02O CN 15757 + D04M CN 3958)
+    ("nZu2", "WailingCavernsCave", "Wailing Caverns", "哀嚎洞穴", "war3mapImported\\Prop_Cave 2.mdl", 0.5),
 ]
 
 # id, constant, name, Chinese name, income, x, y (the 24p map's CP spots where it had one, moved with its dungeon)
@@ -109,11 +110,11 @@ CPS = [
     ("nZh8", "TheramoreIsle", "Theramore Isle", "塞拉摩岛", 10, -7036, -9308),
     # 0.86.0 (N86a): The Nexus CP (Coldarra, Northrend)
     ("nZh3", "TheNexus", "The Nexus", "魔枢", 15, -9600, 17408),
-    # 0.88.0: Sulfuron Spire CP + Wailing Caverns 3 CPs
-    ("nZu3", "SulfuronSpire", "Sulfuron Spire", "萨弗隆尖塔", 15, -10752, 4480),
-    ("nZu4", "CavernOfMists", "Cavern of Mists", "迷雾洞穴", 10, -21632, 17408),
-    ("nZu5", "CragOfTheEverliving", "Crag of the Everliving", "永生峭壁", 15, -21376, 18944),
-    ("nZu6", "NaralexsSanctum", "Naralex's Sanctum", "纳拉雷克斯圣所", 15, -20096, 18176),
+    # 0.88.0 / 0.88.1: Sulfuron Spire CP (west/left of swSS) + expanded Wailing Caverns 3 spread-out CPs
+    ("nZu3", "SulfuronSpire", "Sulfuron Spire", "萨弗隆尖塔", 15, -11648, 4736),
+    ("nZu4", "CavernOfMists", "Cavern of Mists", "迷雾洞穴", 10, -22272, 17408),
+    ("nZu5", "CragOfTheEverliving", "Crag of the Everliving", "永生峭壁", 15, -22656, 22912),
+    ("nZu6", "NaralexsSanctum", "Naralex's Sanctum", "纳拉雷克斯圣所", 15, -20224, 18560),
 ]
 
 

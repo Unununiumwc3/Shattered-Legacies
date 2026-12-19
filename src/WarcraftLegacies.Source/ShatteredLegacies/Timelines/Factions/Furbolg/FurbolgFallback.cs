@@ -30,8 +30,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
   // to stun); the crafts and the Claw of Ursoc's bonus are given to the furbolgs by code (Crafts, FurbolgClaw.Bonus).
   internal static class FurbolgFallback
   {
-    internal const float LodgeX = -11154f; // the cave by Nordrassil (maintainer; was the lodge)
-    internal const float LodgeY = 10970f;
+    internal const float LodgeX = -11136f; // 0.88.1: halved cave tucked north into Mount Hyjal's northern hill slope
+    internal const float LodgeY = 11220f;
+    internal const float LodgeApproachX = -11136f; // verified wide-open walkable ground south of the cave mouth
+    internal const float LodgeApproachY = 10944f;
     internal const float LodgeInsideX = -22804f; // void_layout_0813.py: the clearing north of the shrine
     internal const float LodgeInsideY = 14366f;
     internal const float SpawnX = -22788f; // the muster below the shrine
@@ -108,10 +110,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         Levy(p);
         Empower(p);
       }), 1, () => p.GetPlayerData().Faction == furbolgs, diagnosticName: "FurbolgFallback:89");
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
-      }
+      RosterSwap.Announce(ArrivalText);
 
       p.RepositionCamera(new Point(SpawnX, SpawnY));
       AiApi.LogPin("Druids fallback -> Furbolgs" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))

@@ -1,0 +1,90 @@
+{
+  "OldId": "nsgg",
+  "NewId": "nZu9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Titan Colossus"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Uldum Guard)"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 2.6
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 2.5
+    },
+    {
+      "Id": "uhpm",
+      "Value": 5000
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "udef",
+      "Value": 10
+    },
+    {
+      "Id": "ua1b",
+      "Value": 105
+    },
+    {
+      "Id": "ua1d",
+      "Value": 3
+    },
+    {
+      "Id": "ua1s",
+      "Value": 8
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ulev",
+      "Value": 10
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACmi,ACtc"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Titan Colossus"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "An ancient titan sentinel guarding the airways of Uldum. Immune to spells."
+    }
+  ]
+}

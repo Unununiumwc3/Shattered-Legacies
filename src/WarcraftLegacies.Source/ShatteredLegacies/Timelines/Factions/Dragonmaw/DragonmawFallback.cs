@@ -113,10 +113,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
 
     private static void Announce(string text)
     {
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, text);
-      }
+      RosterSwap.Announce(text);
 
       PingMinimap(TwilightHammerFallback.StartX, TwilightHammerFallback.StartY, 5f);
     }

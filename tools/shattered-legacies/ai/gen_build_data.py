@@ -84,7 +84,7 @@ def generate():
     # dimensions in the filename. Named or irregular masks use the runtime fallback.
     half = {}
     for c, data in objects.items():
-        size = re.search(r"(\d+)x(\d+)simple(?:solid)?\.tga$", str(data.get("upat", "")), re.I)
+        size = re.search(r"(\d+)x(\d+)(?:simple(?:solid)?|treeoflife)\.tga$", str(data.get("upat", "")), re.I)
         if size and size[1] == size[2] and int(size[1]) != 6:
             half[c] = int(size[1]) * 16
     for fork in (False, True):

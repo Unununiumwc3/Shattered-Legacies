@@ -46,3 +46,6 @@ node @-18480,13616
 
 # 0.88.0: Sulfuron Spire west canyon exit (verified map_query area +-128 walkable) so Sulfuron Spire CP routes cleanly
 node @-12544,4480
+
+# 0.88.1: Shadowforge City surface entrance approach (walkable spot outside h01O solid footprint)
+node @11400,-9336

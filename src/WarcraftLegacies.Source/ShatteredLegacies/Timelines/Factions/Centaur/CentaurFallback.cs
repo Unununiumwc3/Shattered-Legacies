@@ -230,10 +230,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       // 5. Add clan quests last so already-held CPs auto-complete cleanly against the initialized team, camps, and Levy.
       centaur.AddClanQuests();
 
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
-      }
+      RosterSwap.Announce(ArrivalText);
 
       p.RepositionCamera(new Point(_kolkarHutX, _kolkarHutY));
       AiApi.LogPin("Tauren fallback -> Centaur" + (overlord != null ? ", conqueror P" + I2S(GetPlayerId(overlord))

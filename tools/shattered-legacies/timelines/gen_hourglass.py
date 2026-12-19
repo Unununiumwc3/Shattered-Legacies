@@ -61,12 +61,17 @@ SCOURGE_CITADELS = ("RZas", "RZat", "Launch the Flying Citadels",
                     "Deploy Naxxramas over Duskwood, followed by Naxxanar over Loch Modan and Kolramas over Drustvar "
                     "8 minutes apart. Requires Dalaran and Lordaeron to have used their fallbacks.",
                     "Dalaran and Lordaeron have used their fallbacks", "BTNNecropolis")
-# 0.88.0: Dalaran soft fallback decision at button (1, 0) (DalaranFallback.cs; hidden for non-Dalaran in EliteChoices)
+# 0.88.0 / 0.88.1: Theramore mutually exclusive Hourglass pivots (DalaranFallback.cs; hidden for non-Dalaran in EliteChoices)
 HYJAL_COALITION = ("RZau", "RZav", "Hyjal Coalition",
                    "Leave North Alliance or the Great Alliance and join the Druids' team to prepare for the Battle of "
-                   "Mount Hyjal against the Burning Legion. Available after retreating to Theramore while the Druids "
-                   "still stand.",
-                   "Dalaran in Theramore and Druids still exist", "BTNKeeperOfTheGrove")
+                   "Mount Hyjal against the Burning Legion. Available for unconquered Theramore while the Druids stand "
+                   "with the good factions. Locks Pact of Theramore.",
+                   "Theramore unconquered and good Druids still exist", "BTNKeeperOfTheGrove")
+PACT_OF_THERAMORE = ("RZaw", "RZax", "Pact of Theramore",
+                     "Leave North Alliance or the Great Alliance and join the Orcish Horde's team to defend Kalimdor "
+                     "together. Available for unconquered Theramore while the Orcs remain unconquered and free of evil "
+                     "corruption. Locks Hyjal Coalition.",
+                     "Theramore unconquered and good Orcs still exist", "BTNThrall")
 
 # 0.84.0 (N67/N68/N69): Legion Temptation offers (buttons (0,1), (1,1), (2,1), cost 500g) & target Accept/Refuse pairs
 # (buttons (0,1) Accept, (1,1) Refuse). All use free RZa7..RZar ids.
@@ -161,17 +166,19 @@ def elite_research(i, b):
 # key (C# name), WL faction name, decision id, condition id, button title, extended tooltip, condition text, icon
 TURNING_POINTS = [
     ("Quelthalas", "Quel'thalas", "RZd1", "RZc1", "Fallback: Sunfury",
-     "Kael'thas leads the survivors of Quel'thalas to Netherstorm and the Sunfury rise: a second start as WL's Sunfury "
-     "faction, serving whoever takes the Netherstorm CP. Everything left in Quel'thalas is lost.",
+     "Kael'thas leads the survivors of Quel'thalas to Netherstorm and joins the Outland forces (Illidari and Fel Horde): "
+     "a second start as WL's Sunfury faction, bound to whoever later conquers Netherstorm. Everything left in "
+     "Quel'thalas is lost.",
      "Silvermoon Palace lost", "BTNHeroBloodElfPrince"),
     ("Forsaken", "Quel'thalas", "RZdI", "RZcI", "Betrayal: Forsaken",
      "Sylvanas' spirit rises as a banshee and breaks away: you play the Forsaken at Vengeance Landing in the Howling "
      "Fjord, enslaved to the Scourge, while Quel'thalas fights on in another slot under the AI.",
      "Sylvanas Windrunner slain by the Scourge", "BTNBanshee"),
-    # 0.82.0 (C11/I13): Dalaran soft fallback to Theramore when the Violet Citadel falls (reuses free RZd2 / RZc2)
+    # 0.82.0 (C11/I13) / 0.88.1: Dalaran soft fallback to Theramore when the Violet Citadel falls (renamed Theramore)
     ("Dalaran", "Dalaran", "RZd2", "RZc2", "Fallback: Theramore",
-     "Dalaran has fallen: the survivors regroup at Theramore in Kalimdor under Jaina Proudmoore. You keep your Dalaran "
-     "faction and current team until Jaina's Sanctum is captured, and unlock the Hyjal Coalition decision.",
+     "Dalaran has fallen: the survivors regroup at Theramore in Kalimdor under Jaina Proudmoore and become Theramore. "
+     "You keep your current team until Theramore Isle falls, and unlock the choice between Pact of Theramore (good "
+     "Orcs) or Hyjal Coalition (good Druids).",
      "The Violet Citadel is lost", "BTNJaina"),
     ("Stormwind", "Stormwind", "RZd3", "RZc3", "Fallback: Defias Brotherhood",
      "The red masks come out of the Deadmines: you play the Defias Brotherhood -- Dunco Ratsbon and Count "
@@ -278,7 +285,8 @@ def write(path, data):
 def building():
     tempt_ids = [o[1] for o in TEMPT_OFFERS] + [c[1] for c in TEMPT_CHOICES] + [c[2] for c in TEMPT_CHOICES]
     ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
-                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0], SCOURGE_CITADELS[0], HYJAL_COALITION[0]]
+                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0], SCOURGE_CITADELS[0],
+                       HYJAL_COALITION[0], PACT_OF_THERAMORE[0]]
                     + tempt_ids
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
@@ -378,6 +386,8 @@ def constants():
     lines.append(f"    internal const int ScourgeCitadelsCond = {be(SCOURGE_CITADELS[1])}; // {SCOURGE_CITADELS[1]}")
     lines.append(f"    internal const int HyjalCoalition = {be(HYJAL_COALITION[0])}; // {HYJAL_COALITION[0]} (0.88.0)")
     lines.append(f"    internal const int HyjalCoalitionCond = {be(HYJAL_COALITION[1])}; // {HYJAL_COALITION[1]}")
+    lines.append(f"    internal const int PactOfTheramore = {be(PACT_OF_THERAMORE[0])}; // {PACT_OF_THERAMORE[0]} (0.88.1)")
+    lines.append(f"    internal const int PactOfTheramoreCond = {be(PACT_OF_THERAMORE[1])}; // {PACT_OF_THERAMORE[1]}")
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
@@ -416,6 +426,9 @@ def main():
     d_hc, c_hc = accord_research(HYJAL_COALITION, bx=1, by=0)
     write(os.path.join(MAP, "UpgradeData", HYJAL_COALITION[0] + ".json"), d_hc)
     write(os.path.join(MAP, "UpgradeData", HYJAL_COALITION[1] + ".json"), c_hc)
+    d_pt, c_pt = accord_research(PACT_OF_THERAMORE, bx=2, by=0)
+    write(os.path.join(MAP, "UpgradeData", PACT_OF_THERAMORE[0] + ".json"), d_pt)
+    write(os.path.join(MAP, "UpgradeData", PACT_OF_THERAMORE[1] + ".json"), c_pt)
     for spec in TEMPT_OFFERS:
         d_json, c_json = tempt_offer_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), d_json)

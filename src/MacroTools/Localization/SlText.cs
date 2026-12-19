@@ -26,6 +26,8 @@ public static class SlText
   public const string GuideDefeat =
     "Defeat: you only lose if you hold no Control Point for more than 5 turns. Losing your heroes does not defeat you.";
   public const string GuideBots = "Bots: bots take over empty slots and players who leave.";
+  public const string GuideChronicle =
+    "World Chronicle & chat: full story events are archived in the F9 World Chronicle. Type -questtext off (or -text off) for short 1-line screen banners, or open F9 Commands for all chat commands.";
   public const string GuideInDevelopment = "Many turning points are still in development.";
 
   // F9: credits (InfoQuests)

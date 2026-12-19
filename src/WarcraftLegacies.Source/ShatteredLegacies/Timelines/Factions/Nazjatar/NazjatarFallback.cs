@@ -203,10 +203,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       var overlord = LastConqueror.ResolveMaster(p, "Black Empire", oldTeam, DungeonObjects.EternalPalace);
       Conquest.Register(p, DungeonObjects.EternalPalace, overlord);
       ProtectHalls(p);
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);
-      }
+      RosterSwap.Announce(ArrivalText);
 
       p.RepositionCamera(new Point(10840f, -30624f));
       AiApi.LogPin("Black Empire fallback -> Nazjatar" + (overlord != null ? ", slayer P" + I2S(GetPlayerId(overlord))

@@ -41,7 +41,8 @@ and to the artists who have created the swathe of custom icons and models that w
                               + Loc.Get(SlText.GuideBetrayals) + "\n"
                               + Loc.Get(SlText.GuideHourglass) + "\n"
                               + Loc.Get(SlText.GuideDefeat) + "\n"
-                              + Loc.Get(SlText.GuideBots) + "\n\n"
+                              + Loc.Get(SlText.GuideBots) + "\n"
+                              + Loc.Get(SlText.GuideChronicle) + "\n\n"
                               + Loc.Get(SlText.GuideInDevelopment));
 
     // [SL] (0.39.9): first paragraph = fork notice (requested by the original maintainer)

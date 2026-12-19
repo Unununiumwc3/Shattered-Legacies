@@ -1,0 +1,39 @@
+{
+  "OldId": "Bakb",
+  "NewId": "BZp2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "fnam",
+      "Type": 3,
+      "Value": "Pact of the Eagle"
+    },
+    {
+      "Id": "ftip",
+      "Type": 3,
+      "Value": "Pact of the Eagle"
+    },
+    {
+      "Id": "fube",
+      "Type": 3,
+      "Value": "Blessed by the Eagle Loa: \u002B10% attack speed."
+    },
+    {
+      "Id": "fart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNWindSerpent.blp"
+    },
+    {
+      "Id": "ftat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "fsat",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

@@ -19,7 +19,9 @@ public sealed class QuestText : Command
   public override CommandType Type => CommandType.Normal;
 
   /// <inheritdoc />
-  public override string Description => "Turns quest text on or off (accepts 'true', 'false', 'on', 'off').";
+  // [SL] 0.88.1: clarify that -questtext off shortens story/quest banners while F9 World Chronicle keeps full lore
+  public override string Description =>
+    "Turns long quest and story banners on or off ('-questtext off' shows 1-line headlines, full story stays in F9 World Chronicle).";
 
   /// <inheritdoc />
   public override string Execute(player commandUser, params string[] parameters)
