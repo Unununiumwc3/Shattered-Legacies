@@ -33,6 +33,7 @@ namespace WarcraftLegacies.Source.Ai
 
       var pid = GetPlayerId(p);
       AiState.Autopilot.Remove(pid); // a real bot now, not a (fair) autopilot -> full bot bonuses
+      AiState.AutopilotNoHeroes.Remove(pid);
       AiState.TakenOver.Add(pid);
       SimpleBot.AddBot(p);
       for (var i = 0; i < 24; i++)
@@ -49,7 +50,8 @@ namespace WarcraftLegacies.Source.Ai
       var tr = CreateTrigger();
       for (var i = 0; i < 24; i++)
       {
-        TriggerRegisterPlayerChatEvent(tr, Player(i), "-autopilot", true);
+        // 0.85.7 (N49): loose registration + strict token parsing in OnCommand for -autopilot [full|-noheroes|off]
+        TriggerRegisterPlayerChatEvent(tr, Player(i), "-autopilot", false);
       }
 
       TriggerAddAction(tr, OnCommand);
@@ -57,11 +59,55 @@ namespace WarcraftLegacies.Source.Ai
 
     private static bool Fair => AiDebug.Access == AiDebug.CommandAccess.Off;
 
+    private static void ReleaseHeroes(player p)
+    {
+      AiPortals.ReleasePlayerHeroes(p);
+      AiHeroVisits.ReleasePlayerHeroes(p);
+      AiQuestRunner.ReleasePlayerHeroes(p);
+      AiMissions.ReleasePlayerHeroes(p);
+      AiRitual.ReleasePlayerHeroes(p);
+    }
+
     private static void OnCommand()
     {
       var p = GetTriggerPlayer();
       var pid = GetPlayerId(p);
       if (GetPlayerController(p) != MAP_CONTROL_USER)
+      {
+        return;
+      }
+
+      var raw = GetEventPlayerChatString().Trim();
+      bool wantOn;
+      bool noHeroes;
+      if (raw == "-autopilot")
+      {
+        wantOn = !AiState.Autopilot.Contains(pid);
+        noHeroes = false;
+      }
+      else if (raw == "-autopilot full")
+      {
+        wantOn = true;
+        noHeroes = false;
+      }
+      else if (raw == "-autopilot -noheroes")
+      {
+        wantOn = true;
+        noHeroes = true;
+      }
+      else if (raw == "-autopilot off")
+      {
+        wantOn = false;
+        noHeroes = false;
+      }
+      else
+      {
+        return; // strict token parsing: ignore non-matching chat strings
+      }
+
+      var wasOn = AiState.Autopilot.Contains(pid);
+      var wasNoHeroes = AiState.AutopilotNoHeroes.Contains(pid);
+      if (wantOn == wasOn && (!wantOn || noHeroes == wasNoHeroes))
       {
         return;
       }
@@ -74,29 +120,41 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       AiState.AutopilotToggled[pid] = SimpleBot.Clock;
-      var on = !AiState.Autopilot.Contains(pid);
-      if (on)
+      if (wantOn)
       {
         AiState.Autopilot.Add(pid);
+        if (noHeroes)
+        {
+          AiState.AutopilotNoHeroes.Add(pid);
+          ReleaseHeroes(p);
+        }
+        else
+        {
+          AiState.AutopilotNoHeroes.Remove(pid);
+        }
+
         SimpleBot.AddBot(p);
       }
       else
       {
         AiState.Autopilot.Remove(pid);
+        AiState.AutopilotNoHeroes.Remove(pid);
+        ReleaseHeroes(p);
         SimpleBot.RemoveBot(p);
       }
 
-      var mode = Fair ? "fair: own resources only" : "test: full bot bonuses";
+      var mode = (Fair ? "fair" : "test") + (noHeroes ? ", army only (heroes manual)" : ", full");
       for (var i = 0; i < 24; i++)
       {
         var msg = i == pid
-          ? (on ? "|cff00ffffAutopilot ON|r (" + mode + ") -- the AI plays your faction. Type -autopilot to take over."
-                : "|cff00ffffAutopilot OFF|r -- you are in control again.")
-          : GetPlayerName(p) + (on ? " switched autopilot on (" + mode + ")." : " switched autopilot off.");
+          ? (wantOn
+            ? "|cff00ffffAutopilot ON|r (" + mode + "). Use -autopilot off, -autopilot full, or -autopilot -noheroes."
+            : "|cff00ffffAutopilot OFF|r -- you are in control again.")
+          : GetPlayerName(p) + (wantOn ? " switched autopilot on (" + mode + ")." : " switched autopilot off.");
         DisplayTimedTextToPlayer(Player(i), 0, 0, 10, msg);
       }
 
-      SimpleBot.LogPin("P" + I2S(pid) + " " + SimpleBot.FacName(p) + ": autopilot " + (on ? "ON (" + mode + ")" : "OFF"));
+      SimpleBot.LogPin("P" + I2S(pid) + " " + SimpleBot.FacName(p) + ": autopilot " + (wantOn ? "ON (" + mode + ")" : "OFF"));
     }
   }
 }

@@ -13,7 +13,7 @@
     {
       "Id": "fube",
       "Type": 3,
-      "Value": "This unit is affected by Death Domain; its movement speed temporarily reduced."
+      "Value": "This unit is affected by Death Domain. Its movement speed is temporarily reduced."
     },
     {
       "Id": "ftat",

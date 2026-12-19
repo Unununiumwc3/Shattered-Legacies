@@ -143,7 +143,7 @@ def main():
     # BZs2 + AZs7: Blessing of the Loa (ACua creep Unholy Aura: +10% move speed in 1000 AoE)
     write("buff", "BZs2", "BUau", [
         s("ftip", "Blessing of the Loa"),
-        s("fube", "This unit is blessed by Atal'Dazar; movement speed is increased by 10%."),
+        s("fube", "This unit is blessed by Atal'Dazar. Movement speed is increased by 10%."),
         s("fart", BTN + "BTNShadowHunter.blp"),
     ])
     write("ability", "AZs7", "ACua", [
@@ -172,7 +172,7 @@ def main():
     # BZs3 + AZs8: Kaja'mite Rush (SCae creep Endurance Aura: +10% attack speed in 1000 AoE)
     write("buff", "BZs3", "BOae", [
         s("ftip", "Kaja'mite Rush"),
-        s("fube", "This unit is energized by the Kaja'mite Works; attack speed is increased by 10%."),
+        s("fube", "This unit is energized by the Kaja'mite Works. Attack speed is increased by 10%."),
         s("fart", BTN + "BTNEngineeringUpgrade.blp"),
     ])
     write("ability", "AZs8", "SCae", [

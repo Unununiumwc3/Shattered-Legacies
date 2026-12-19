@@ -99,8 +99,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
           "Sylvanas Windrunner is slain by the Scourge (on Arthas's path, also after The Culling resolves)")
         { ResearchId = HourglassData.ConditionForsaken },
         Description = "If the Scourge slays Sylvanas, she is lost to Quel'thalas for good. Her spirit rises as a "
-                      + "banshee at Vengeance Landing in the Howling Fjord. Humans get 3 minutes to play the Forsaken; "
-                      + "otherwise the Forsaken break away under AI control while you remain Quel'thalas.",
+                      + "banshee at Vengeance Landing in the Howling Fjord. Humans get 3 minutes to play the Forsaken. "
+                      + "Otherwise, the Forsaken break away under AI control while you remain Quel'thalas.",
         Decision = HourglassData.DecisionForsaken, Condition = HourglassData.ConditionForsaken,
         X = ForsakenConfig.StartX, Y = ForsakenConfig.StartY,
         HeroType = 0,                          // Sylvanas the banshee leads them (ForsakenBetrayal)

@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.85.5.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.87.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -13,6 +13,38 @@ keep their IDs (B1, I3, C4 ...).
 
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
+
+## Check now (0.85.6+)
+
+- [you] **0.87.1 confirm default (N51)**: confirm fork-scope-only semicolon rewrite (`check_semicolons.py --fork-only` is now gating with 0 findings; WL upstream objects left untouched unless `--all` is requested).
+- [you] **0.87.0 hand-learn every new hero skill to level 2** (LESSONS rule 9): before long games, learn every new hero skill to level 2 by hand on `EZa1` (`AZaj` Penance), `UZa7` (`AZa7` Meteor Starfall, `AZa8` Cataclysmic Eruption, `AZaa` Super Rain of Chaos), `HZa2` (`AZac` Awaken the Watchers, `AZad` Bouncing Boulder, `AZae` Granite Skin, `AZaf` Shatter), and `UZa9` (`AZak` Tentacle Slam, `AZal` Nightmare, `AZam` Digestive Acid).
+- [you] **0.87.0 confirm defaults, BALANCE & future ideas**:
+  - **N19 default**: keep chained Illidan at `(7116, -30624)` (Black Temple) and Purged Illidan's `"Penance"` ultimate (`AZaj`). Confirm Half-Demon Maiev (`EZa0`) keeps levels/skills/items and `VengeanceTrait`.
+  - **N20 playtest**: verify Scourge Hourglass `RZas` unlocks after Dalaran + Lordaeron fallbacks, hides for non-Scourge, and spawns Naxxramas / Naxxanar / Kolramas 8 min apart with countdown dialog and HQ recall.
+  - **N30 default**: confirm Option A (`AZaa` Super Rain of Chaos) as Avatar of Sargeras's 3rd ultimate, 50-min Neutral Hostile Deathwing at `(17344, -3456)`, amphibious crossing from Tomb `(-64, 10560)`, and permanent death.
+  - **N48 Archaedas default**: confirm `GolemStatue` model and small Earthmeld (`AZah`: 4 s invulnerable stone burrow + heal without disabling pathing or crossing void). *Future idea*: full stone-walking Earthmeld (`VoidPushOut.SetExempt` + walking under terrain/void) if desired after playtest.
+  - **N8 Iso'rath BALANCE & default**: confirm 4100 attack/spell range, airborne Northern Highlands ogres (`nZaa`–`nZac`), Neutral Hostile auto-acquire guard, and `"Heart of Iso'rath"` (`IZa3`) 5 s attack-nearest-ally madness proc with NO ownership change. *Future idea*: temporary ownership-swap madness variant if desired after playtest.
+- [you] **0.86.1 confirm defaults & BALANCE**:
+  - **N52 BALANCE**: Legion Stronghold CP `nZvt` worth 20 gold with 9-demon guard camp (`npfl` x3, `nvdg` x3, `ners` x2, `nerw` x1) and early `QuestLegionStronghold`.
+  - **N55 default**: desperation merge named `"The Grand Alliance"`, counting only defeated-or-left initial North/South slots (team switches excluded).
+  - **N56 default**: Prophet Velen starts with the Eye of Prophecy (`IZa2`), Archimonde carries the Sigil of Awakening (`IZa1`) with fallback drop at `(19904, -24000)` if the Legion falls unsummoned, and L'ura (`HZa1`) guards the Crest of Knowledge (`IZa0`) at Eredath `(22354, -26944)`. Test Light's Judgment (`AZa5`) beam visuals (`HolyLightBeam.mdx`) on `I011`.
+  - **N43 playtest**: verify all 3 Netherstorm Stasis Chamber minimap markers, 20 s channel beam + countdown, and Ethereal bot hero visits.
+- [you] **0.86.0 confirm defaults & playtest**:
+  - **N7 default**: confirm Scarlet Harbour `(-9296, 21712)` <-> Borean Tundra `(-8600, 15400)` pier ferry.
+  - **N2 (`-edges` check)**: inspect Teldrassil (reconnected via south corridor `@-18480,13616` while keeping `remove Teldrassil | @-16464,14128`), Ironforge -> Loch Modan pass, and West Tirisfal with `-edges`.
+  - **I31 / N86a / N85 / N80 / N78 / N48 / N83**: check Azjol-Nerub throne + CP alignment, The Nexus CP `nZh3`, Feralas ridge visuals + Un'Goro west pass (`-testlayout ungoro`), Neutral Hostile Scarab Wall `h02U` (flanks sealed, AQ bot breaks it), Un'Goro boulder stun (`AZh0`), blinking into void triggers `VoidPushOut` cleanly, and updated minimap (`war3mapMap.blp`).
+- [you] **0.85.7 confirm defaults & playtest**:
+  - **N3 default**: confirm keeping bot ferries (`Ai/README.md`: bot-only asymmetry substituting for human transports) and scripted army moves (`MoveLegionArmyToAlterac`, `SulfuronToSkywall`), with Legion `n0BE` gated by `R01L` + 10 s cost and `KalimdorCrossing` log-only.
+  - **N49 (`-autopilot -noheroes` / `-autopilot full` / `-autopilot off`)**: test switching mid-game and confirm `orders_to_manual_heroes=0` in `-dump`.
+  - **N86c / N84 / N86d (`-autodump`)**: verify `FERRIES` refusals stay low, no shore stalls, `THEATRES` shows `sec closed` when Uldum clears, `PORTALS` lists both Aqir Tunnel edges, and Ironforge builds at Wetlands / Dun Morogh when Menethil Harbour is full.
+- [you] **2-client minute-2 multiplayer test** (LESSONS rule 21): 0.85.6 changed first-minute setup (`ShatteredLegaciesSetup` P26 alliance, `SafeCp`, `IllidariFallback.Prepare`, `SkywallFallback`, `RectangleExtensions` rescue guard).
+- [you] **0.85.6 regressions** (`-autodump` `## REGRESSIONS` section): verify `skywall@65s` shows `nVXP`/`nTFW` owned by `P24`, `inv=0`, `paused=0`; `rescued_still_paused=0`; `orc_hourglass` shows `RZx8`/`RZy6` = `0/0` for non-Orcs.
+- [you] **0.85.6 confirm defaults & BALANCE**:
+  - I24 default: global two-way passive alliance between Neutral Extra (`P26`) and `P0..P23` (shared vision off).
+  - I33 BALANCE: Nazjatar `nZb0` tagged `TownHall` with `ufma = 20`, `nZb2` `udep = "nZb0"`; Forsaken `hZu0` tagged `Specialist` instead of `TownHall`.
+  - N45 BALANCE: Defias `FoodMaximum = 60` and `nZt2` `ufma = 60`; Skywall `eLFA` Bayt farm limit Unlimited.
+  - N50 BALANCE: `GoldSharePct = { 100, 87.5, 75, 62.5, 50 }` (default Veteran dropped from 85% to 75%).
+- [you] **Missing imports check** (from `check_model_paths.py`): verify `h086` (`Building_SpawningGroundsWestfall.mdl`) and `nZk2` (`DUMMY.mdl`) in game -- left untouched in 0.85.6 because their imports are missing.
 
 ## Check now (0.80.1)
 
@@ -150,15 +182,6 @@ Read from a photo of handwritten notes (2026-12-11), answered by the maintainer 
   x matches; the offset is in y or in the gate model's own pivot / facing.
 - [you] which way it is off (a screenshot from above is enough) -- then move or turn it by that amount.
 
-### I24 -- Nazjatar: a hostile building at the start
-- `NazjatarFallback.cs`: the naga's base waits (visible, invulnerable) as **Neutral Extra** (player 26) -- WL clears
-  Neutral Passive units in its regions. Neutral Extra is hostile to players by default (red, attack-move targets it).
-- *Proposal*: passive alliance both ways between every player and Neutral Extra.
-- The maintainer's worry (0.82.1): does it clash with mechanics like the Kalimdor (Quilboar) plague? *Checked*: the
-  plague does not use player 26. Its users: the bot portals (`AiLegion`), Kezan's unruled slave camps, the waiting
-  units of Deepholm and Nazjatar, the Timbermaw entrance. With the passive alliance, players no longer auto-attack an
-  unruled slave camp (an explicit attack order still works). [you] fine, or only change the Nazjatar base?
-
 ### N39 -- Less gold overall (needs more thought)
 - Note: "reduce overall gold". Maintainer (0.82.1): extremely difficult, needs more thought; removing 5 gold from
   every CP could already help.
@@ -176,16 +199,6 @@ Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
   and the reverse. Not proven to be the cause; the dump does not say where the units stood.
 - [you] a screenshot (where they wait, which side) or `-trail on` + `-dump` while it happens.
 
-### N43 -- Stasis chambers (Ethereals): better than "go there" quests
-- Maintainer: badly placed, only "walk to it" quests, the third one cannot be found.
-- [ai] proposal for the next round: a chamber is a structure that must be held or channelled (like the Fountain's
-  ritual), marked on the minimap from the start, each one in a CP area; or one stasis quest with three objectives that
-  show their positions.
-
-### N45 -- Fallback factions need food
-- Some fallbacks cannot build food buildings. [ai] a bot production rule: build food while the cap is below what the
-  CPs allow (`Rules/FoodCap.cs`); fallbacks without a food building get one indestructible food giver at their HQ.
-
 ### N47 -- Azjol-Nerub: 179 of 376 objects gone in 0.83.0
 - 0.83.0's cleanup removed `B011` x40, `YTpc` / `YTpb`, `B009` x26 ... (the invisible 24p blockers) and some visible
   props; the audit says all landmarks are connected. [you] look at the kingdom in game: is anything missing that
@@ -199,15 +212,8 @@ Fixed in 0.83.1: the list in `CHANGELOG.md`. Open:
   in the tool)? Decide: island flyers (Teldrassil,
   Zandalar, Northrend's frost wyrms) can no longer leave by air, and WC3's transports cannot load flyers -- only the
   bots' ferries carry them. Keep it, give those factions a zeppelin, or open sea lanes as exceptions?
-- **Void push-out**: one push-out for every void area, its region generated offline from the terrain tile type (the
-  boundary tiles), instead of rectangles; units that end up in the void are moved to the nearest walkable cell.
-  The one exception: Archaedas while Earthmelded (he moves under stone).
-- **Archaedas** (Ironforge, quest at Uldaman): "The Discs of Norgannon" -- bring a hero to the Northern Badlands
-  (`n02M`, 16960 / -9216) and use Awaken; lore: the Titan watcher wakes, finds the dwarves (the earthen's heirs)
-  guarding the discs and joins Ironforge against the Old Gods. Kit: Q Awaken the Watchers, W Bouncing Boulder (a
-  chain of stone that stuns), E Granite Skin, R Shatter (Reincarnation based, 120 s cooldown: he breaks into
-  fragments that reform), Reform (autocast, so bots use it), Z Earthmeld. Fragments younger than 10 s do not split
-  again and have no Earthmeld.
+- **Void push-out**: BUILT 0.86.0 (`gen_void_pushout.py` + `Terrain/VoidPushOut.cs`, event-driven with `SetExempt`).
+- **Archaedas**: BUILT 0.87.0 (`Events/ArchaedasEvent.cs`, `ArchaedasSpells.cs`, `HZa2`). *Idea*: full stone-walking Earthmeld (crossing stone/void via `VoidPushOut.SetExempt`) remains a future option beyond the 0.87.0 small burrow default.
 
 ## The maintainer's notes (2026-12-14) and the 0.83.1 long game
 
@@ -221,52 +227,6 @@ Answers to the questions about the paper notes. Fixed in 0.83.3: the build, hero
   whether he still spawns.
 - **Capital Palace / Undercity**: check again whether the Undercity spawns reliably.
 - Stasis chamber "breached": already N43 / N44.
-
-### I31 -- Spider Throne: centre it horizontally
-- Vertically right. Horizontally it must sit on the axis of the gap between the two walls in front of it; the CP goes
-  into that gap. [ai] measure the gap from the doodads, move the throne and the CP.
-
-### I32 -- Hourglass: "Portal to Orgrimmar" / "Fel Ashenvale" shown to every faction
-- The techs appear in other factions' Hourglass although only the orcs can use them. [ai] orc only (the Hourglass
-  data per faction, `Timelines/Core/HourglassData.g.cs` and its generator).
-
-### I33 -- Sunfury (and other bots) sit on their gold
-- 0.83.1 game, 70 min: the Sunfury had 13,520 gold, army 1, food 2 / 113; they never trained a unit of the Training
-  Quarter or the Lyceum (Centurion, Bowman, Astromancer ...), only Scorpions and Ancients from the Ancient Pool; the
-  builder said "production satisfied". The Mastermind was ordered at the Altar of Blood 10 times and started once.
-  Others with big banks and small armies: Forsaken 8,300 / 2, Centaur 12,000 / 25, Furbolgs 12,400 / 3, Ashtongue
-  16,100 / 22, Nazjatar 11,700 / 5 (the Defias 54,600 at food 60 / 12: N45).
-- Suspect: the builder counts a producer by WC3's dependency equivalents (`FamilyCount`, "loose" count), so a
-  building of another faction can stand in for the Training Quarter while it trains nothing for them.
-- 0.83.3 dumps `prod=<trainers>/<queued>(why)` on the BOTS line. [you] one more game with `-autodump`.
-
-### N49 -- Autopilot modes
-- `-autopilot -noheroes` (the bot plays the army, the human his heroes) and `-autopilot full` (everything, as now).
-
-### N50 -- Difficulty: Easy = half the bot income
-- Easy: bots get 50 % income, the rest unchanged. The hardest level stays as it is; the levels between are spaced
-  evenly between the two (`AiDifficulty`).
-
-### N51 -- Text structure: no semicolons
-- Tooltips, buttons, quest lore and objectives use short sentences and line breaks instead of semicolons. [ai] a
-  check over the map data and the quest strings, then rewrite (both languages).
-
-### N52 -- Legion Stronghold CP
-- Worth 20 gold. Given early, as the reward of a quest: beat the creeps next to it (make them stronger). The tech and
-  Archimonde stay the reward of the summoning.
-
-### N55 -- An alliance of desperation
-- North Alliance and South Alliance: when the two teams together miss two factions, they merge like the Great
-  Alliance, but out of desperation, putting their differences aside. Not called "Great Alliance" -- [you] a name
-  (proposals: "The Last Bastion", "The Desperate Alliance", "The Remnant Alliance"; 0.84.0: "The Grand Alliance" -- a
-  lore name of the later Alliance --, "The Last Alliance", "The Concord of Kings"). 0.84.0: it is a GOOD team for the
-  alignment rule (`docs/DESIGN.md`, "Timelines" 16).
-
-### N56 -- Crown of the Triumvirate: a hunt quest
-- Replaces the current quest (no "Velen alive" condition). Three parts, one combined artifact: Kil'jaeden's Crest of
-  Knowledge (fuchsia), Archimonde's Sigil of Awakening (purple), Velen's Eye of Prophecy (light pink). Velen starts
-  with the Eye, Archimonde with the Sigil; the Crest is held by a boss: a tinted naaru / L'ura hero. The combined
-  item gives "Light's Judgment" (beams of light falling like Starfall).
 
 ## Timeline direction 0.84.0 -- playtest checks
 
@@ -330,8 +290,8 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
   structures) -- a natural defence both ways; the bot does NOT avoid it (decided). The crater's creeps are magic immune
   fire elementals (Ember / Fire / Magma Elemental, `content/fixes_0853.py`) the boulders spare.
 - [you] playtest: the tree wall's look, the eruption's look (boulder size, how often), the damage (closed: ~2.7
-  boulders a second spreading from the cone; open: one every 4 s anywhere), the new elementals' strength.
-- [ai] open: a short stun with the hazard (needs a dummy stun ability -- new object data).
+  boulders a second spreading from the cone; open: one every 4 s anywhere), the new elementals' strength, and the
+  0.86.0 `AZh0` boulder stun.
 
 ### N79 -- The Feralas highlands and the Veil of Uldum (veil BUILT 0.85.1, trigger 0.85.2)
 - Built: the Veil of Uldum (`Terrain/UldumVeil.cs`, `BZv0`). 0.85.2: it fails when Ahn'Qiraj holds the Throne of the
@@ -345,10 +305,10 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
   (rocks, opened at a turn). Decide after a playtest of the seals.
 - [you] the constructs' strength (a Siege Golem + three Arcane Golems per CP) -- enough to keep Ahn'Qiraj busy?
 
-### N80 -- The Scarab Wall and the aqir tunnel
-- [ai] an attackable wall (WL's Gates of Ahn'Qiraj units `h02S` / `h02T` / `h02U`) between Ahn'Qiraj's realm and
-  Silithus: Ahn'Qiraj breaks it to get out north. The aqir tunnel (`Terrain/AqirTunnel.cs`) stays a shortcut; if it
-  brings Ahn'Qiraj to the Tauren too early it closes or opens mid-game ([you] after a playtest).
+### N80 -- The Scarab Wall and the aqir tunnel (wall BUILT 0.86.0)
+- Built 0.86.0: `h02U` owned by Neutral Hostile (with 4 flanking `YTpb` blockers and `ScarabWallBotGoal` for AQ bots).
+- [you] playtest: if the aqir tunnel (`Terrain/AqirTunnel.cs`) brings Ahn'Qiraj to the Tauren too early it closes or
+  opens mid-game.
 
 ### N81 -- The Nerubian Tunnels open early (north half DONE 0.85.2)
 - Done 0.85.2: the seal sits behind the Ruins of Azj'Aqir (`Terrain/Seals.cs`, six rocks at y -26000): Ahn'Qiraj,
@@ -366,27 +326,7 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 - [you] playtest: size and height of the text, the spots (some are guessed from the gates' coordinates), seen through
   the fog / black mask -- keep or hide there?
 
-### N84 -- The bots massing at Uldum (playtest 0.85.1)
-- [you] saw big bot groups standing at the Uldum CP while the veil stood. Checked (0.85.2): the route graph has no edge
-  from Uldum to Tanaris / Silithus / the Ruins / Un'Goro while the veil and Un'Goro's rocks stand (only the aqir
-  tunnel's live portal edge), the veil's rock group counts its own type (`BZv0`), refreshed every 15 s. Not found yet.
-  Suspects: Ahn'Qiraj's bot keeps a theatre group in the closed Uldum component (it reached it through the tunnel)
-  and has nothing to do there; or a target behind the veil gets the plain-order fallback (`AiRouteChains.Chain`:
-  no chain -> plain order) and the units stop at the nearest reachable spot.
-- [you] next game: `-autodump` while they stand there (BOTS: who, state, target; ROUTES / theatres) and send the log.
-
-### N85 -- Silithus closed to Spinebark Grove, a sealed pass into Un'Goro (discussed 0.85.3, not built)
-- [you] screenshot (2026-12-16): close the open land between Silithus and Spinebark Grove (pink) with the hill /
-  mountain of the Feralas highlands, longer; add a closed pass from Silithus west into Un'Goro (green) that opens with
-  Un'Goro; Spinebark Grove becomes a smaller hub. Goal: the Old Gods walk longer to the Tauren (N79: Ahn'Qiraj ->
-  Thousand Needles 19,456 / Thunder Bluff 26,112 run through that gap today).
-- [ai] when built: one-shot `terrain/layout_08xx.py` with the crater's own wall assets (cliff + trees, rule 28), the
-  new pass as a rock group opened by `UngoroCrater.Open`, re-measure the walks, regenerate routes / geography.
-
 ### N86 -- The maintainer's 0.85.4 playtest (2026-12-17): open points
-- [ai] **The Nexus needs a CP** (maintainer).
-- [ai] **The Throne of the Four Winds and the Vortex Pinnacle attackable from the beginning** (maintainer) -- today
-  they are invulnerable until the Skywall fallback hands them over (SkywallFallback / UldumVeil).
 - [you] decide **the Death Knights (Acherus / Ebon Blade) for the Scourge**: today a building's research list where
   the hero buttons can be spammed (the maintainer's screenshot: Koltira and others trainable over and over). Proposal:
   a quest reward with a much higher requirement; the Death Knights as demi-heroes -- their own unit objects, no
@@ -400,19 +340,11 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 - [you] decide **Bilgewater's start** (Ratchet: the Druids beat Orgrimmar, the Old Gods take it; the early alliance
   swap does not save it). Options: start in Orgrimmar (the Horde's capital as a goblin trade city), on Kezan with the
   oil refinery there instead of Durotar, or Ratchet with a guaranteed ally swap.
-- [ai] bot: **the ferry refuses an enemy pier** (12,273 refusals in 37 min) but the route planner keeps planning the
-  ship -- the army waits at the shore. 0.85.5 only limited the Legion's Nordrassil goal (SatyrnaarEvent); the planner
-  should drop a ship link whose pier is not friendly.
-- [ai] bot: **Ironforge's start**: Menethil Harbour has no room for a Mustering Hall ("no open placement"); 0.85.5
-  moved the three early quests forward (AiConfig). Better: a second build anchor (Wetlands / Dun Morogh) when the home
-  pocket is full.
 - [you] playtest: the early lag (the first 10 minutes). The dumps show it is not the bot's scheduler (its cost per
   minute is flat from 5 to 37 min) -- the map has 4,600 units then (1,300 creeps, 18 armies clearing camps, 3,000
   orders per minute) and 2,900 later. Check with -botbreak (every bot task paused) whether the first minutes still lag.
 
 ### N83 -- Layout leftovers
-- [you] the minimap (`war3mapMap.blp`) still shows the old layout: open the map in the World Editor and save once (or
-  [ai] find a BLP writer for its format).
 - [ai] home dungeons last, only where an area needs CPs / creep XP (never passages).
 - [ai] Azjol-Nerub wider and flatter (more room for Ahn'Qiraj) -- only if Ahn'Qiraj still lacks room after a playtest.
 - [you] playtest the layout: Zin-Azshari and The Abyss (in the Maelstrom's ring) reachable by ship, the Eldarath and
@@ -447,7 +379,7 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 ## Bugs, to investigate
 
 ### I4 -- Recruit economy and free tech
-- 0.81.4: superseded by the difficulty rework (built in 0.82.0) -- measure again with T2 (`game_stats.py` / `measurements.csv`).
+- 0.81.4: superseded by the difficulty rework (built in 0.82.0; updated in 0.85.6 N50 to 100 / 87.5 / 75 / 62.5 / 50%) -- measure again with T2 (`game_stats.py` / `measurements.csv`) against the new 0.85.6 values.
 - [ai] Measure gross income, actual deductions, food used/cap and free tech at 5, 10 and 15 minutes on Recruit and
   Warlord with the same faction and bot count. Compare a small and a full lobby.
 
@@ -496,38 +428,9 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
   ferry cost in the route planner (300 + sailing time), not where the piers stand -- measure first (T2), then decide.
   Whether ship nodes should line up with land nodes: answer after the measurement.
 
-### N2 -- Route graph quality
-- No edge over ground that cannot be walked: more nodes where a straight line crosses cliffs or water (after I2).
-- Missing or wrong nodes: west Tirisfal (a Scourge base spawns there later), Teldrassil, Dun Morogh <-> Loch Modan,
-  Deepholm and the other dungeons.
-
-### N3 -- Portals only bots can use
-- List them (WL's waygates are fair; the Old Gods' rift is gone since 0.81.3; the Tomb of Sargeras <-> Argus portal is
-  visible for everyone since 0.81.4). *Default*: what bots can use, players get too, or it goes.
-
 ### N6 -- Mercenary hero tavern
 - Late game, hard: a shared quest every faction can complete -- also after another faction did. Open: where (lore),
   which heroes, the quest.
-
-### N7 -- Onslaught Harbor (Scarlet Harbour)
-- 0.81.0: the island stands (a crescent off Northrend's west coast, the ford at the Crimson Cathedral's height).
-  0.81.1: the sea around it has straight edges to the void.
-- 0.81.2: the Crimson Cathedral stands on the island; its CP Scarlet Harbour (15 gold, murlocs) is the cathedral
-  quest's objective instead of Sholazar Basin.
-- Open: a harbour for the bot ferries.
-
-### N8 -- The Maw near Grim Batol: Iso'rath (needs C6 first)
-- *Decided* (maintainer, 0.81.4): the Maw of Madness becomes **Iso'rath**, an immovable hero like N'Zoth, owned by the
-  **Twilight's Hammer**; a natural defence of the area -- his attack range and abilities reach at least to Grim Batol.
-  Killing him gives a **reward artifact**.
-- The creep problem: he would clear the creep camps around him for their bounty -- the creeps in his range become true
-  flyers he cannot attack (C6 keeps creeps flying).
-- *Proposal* (lore: in Cataclysm the Earthen Ring's shaman are swallowed by Iso'rath, survive its digestive juices and
-  kill him from within, striking at his heart): the artifact **Heart of Iso'rath** -- a still-beating heart of the
-  Old God's servant: +stats, and its bearer's attacks have a small chance to drive a non-hero enemy mad for a few
-  seconds (it attacks its own side). Alternative: **Iso'rath's Eye** (vision far around, sees invisible units).
-- *Open*: his abilities (*proposal*: a tentacle slam with very long range, a "Nightmare" that puts an area to sleep,
-  digestive acid -- damage over time in a large area), and what Twilight's Hammer loses when he dies (nothing, *default*).
 
 ### N11 -- The Tomb islands: a ferry for bots from the eastern continent
 - Probably only with requirements. Open: which (the Eye of Sargeras taken? a quest?).
@@ -539,86 +442,15 @@ All planned 0.84.0 items (C6 flyer transport + Deathwing/Kalecgos naval transpor
 - Arthas gives Garithos a quest reward: an item that summons two murlocs.
 - Garithos' path gets a new hero from a quest in Northrend. Open: which hero, which quest.
 
-### N19 -- Illidan's cage: Maiev or Malfurion (chained Illidan BUILT 0.85.5, the race postponed)
-- 0.85.5 (maintainer: "I can't find chained Illidan when the Black Temple falls -- there is room south of the CP"):
-  Events/ChainedIllidanEvent.cs -- when the Black Temple falls, Illidan appears (nZh4, invulnerable) pinned between
-  four pillars by shackle lightning in the room south of the Black Temple's CP (7116, -30624). Still open: the race
-  below (who frees him and how).
-- *Decided* (maintainer, 0.81.4): when the Black Temple (`o00F`) is destroyed -- by anyone -- an **immovable cage**
-  appears next to it with Illidan in it (the Broodmother's model, tinted). Then a race:
-  - **Maiev near the cage** -> she extracts his powers: Illidan dies in the process, and Maiev becomes a half-demon --
-    her hero is replaced by one with the **Avatar of Vengeance's model** (the Warden's ultimate in WC3), slightly bigger,
-    with **chaos damage** and better stats (level, skills and items kept);
-  - **a Druid hero near the cage** -> he purges the demonic infusions: **Illidan** joins the Druids as a hero with the
-    **unused pre-demon model** (the stock night elf Illidan); **no Metamorphosis** -- a new ultimate that shows he is good
-    now (*proposal*: "Penance" -- a channel that heals allies around him and burns demons; alternative: "Atonement" --
-    he takes the damage his allies would suffer for a few seconds).
-  - The extraction / purge has its own animation on the cage (beams into it, the cage glowing fel-green -> white for
-    the purge, red for Maiev's extraction), then the transformation.
-- *Default*: "near" = within 300 for 10 seconds without interruption; both near at once = nobody progresses; the cage
-  vanishes after the race; the Ashtongue fallback (Illidari) runs as today otherwise (Illidan "gone for good" =
-  in the cage).
-- *Open*: if nobody comes -- the cage stays for good (*default*) or opens after N minutes and Illidan returns Neutral
-  Hostile?
-- **0.84.0 (maintainer)**: Illidan is chained at the **Black Citadel** (not in a cage by the Black Temple), next to the
-  chained **Magtheridon** (N70) -- both prisoners side by side, both can be freed again. The race stays: the Druids
-  free him (he joins their roster), the Sentinels / Maiev extract his powers (Maiev becomes a demon). [you] confirm the
-  trigger stays "the Black Temple destroyed" now that the cage moves.
-
 ### Faction interactions (0.81.4+)
 Goal (maintainer): every start faction has a quest / objective / event with every other start faction -- directly or
-in its region; allies count as interacting. Built in 0.83.0: N21, N22, N23, N24, N25, N26, N27, N29, N33. Still open
-below: N20, N28, N30, N32, N34, N35. Rule (maintainer): **no new portals**.
-
-### N20 -- The Scourge Invasion: flying citadels (READY, postponed)
-- *Decided* (maintainer, 0.81.4): an **Hourglass research** for the Scourge, available once **Dalaran and Lordaeron have
-  both used their fallback**.
-- *Decided*: up to three citadels, **one at a time** -- copies of the Ebon Blade's risen Acherus (`AcherusFlight`, one
-  object for all three, not one per citadel). **Not movable, but in the air** (visually flying). They keep Acherus'
-  abilities and get **Summon Zombies**. Each gets a **unique name** (set at spawn) so the emergency HQ teleport
-  (`AiRecall`) can use it. A **countdown box** announces the next citadel.
-- *Default* (maintainer: "you decide the order"): **Naxxramas** over Duskwood (Stormwind) with the research,
-  **Naxxanar** over Loch Modan (Ironforge) 8 minutes later, **Kolramas** over Drustvar (Kul Tiras) 8 minutes after
-  that (real Scourge strongholds' names). Acherus' Land / Take Flight toggle goes (they cannot move). Summon Zombies:
-  autocast, 4 zombies with a 60-s life, 30-s cooldown (bots via `gen_spells.py`). A destroyed citadel does not come
-  back.
-- Pairs closed: Scourge with Stormwind, Ironforge, Kul Tiras.
+in its region; allies count as interacting. Built in 0.83.0: N21, N22, N23, N24, N25, N26, N27, N29, N33; built in
+0.87.0: N20, N30. Still open below: N28, N32, N34, N35. Rule (maintainer): **no new portals**.
 
 ### N28 -- Ner'zhul's Legacy (no concept yet)
 - A "what if" between the Scourge and the Fel Horde: the Lich King was once Ner'zhul, chieftain of the Shadowmoon.
   Seeds only: the Lich King pulls Shadowmoon orcs away from the Fel Horde, or the Fel Horde claims Ner'zhul's power.
 - Would close: the Scourge with the Fel Horde.
-
-### N30 -- The Avatar of Sargeras: the Legion against the Old Gods (READY, not coded in 0.83.0 -- awaiting 3rd ultimate choice)
-- *Decided* (maintainer, 0.81.4): the Legion can **create the Avatar of Sargeras** once **Deathwing, C'Thun, N'Zoth
-  and Yogg-Saron** (the boss in Northrend) are **destroyed** -- by anyone. Lore: Sargeras' crusade exists to stop the
-  void's corruption of the world-soul.
-- *Decided* (maintainer, 2026-12-12):
-  - The Deathwing kill requirement **stays**. **NEW**: if Twilight's Hammer is not played or used its fallback before
-    waking him, **Deathwing appears after 50 minutes as a Neutral Hostile unit** (default spot: Grim Batol / Twilight
-    Highlands, `17344, -3456`) so he can still be killed.
-  - *Default*: the Neutral Hostile Deathwing does **NOT** lose life by himself (`I25` drain applies only to player-owned
-    Deathwing, already guarded in `DeathwingHealth.Watch`), otherwise he would die alone.
-- *Decided* (maintainer, 0.82.1):
-  - **Model**: Kazzak's demon model (`units\demon\DoomGuard\DoomGuard`) at **5x** size (`usca = 6.0`, `ucol = 32` to
-    clear the Tomb's exit corridor), with the Ethereals' cosmetic look (`SetUnitVertexColor`) tinted darker, almost black.
-  - **Also needs the Eye of Sargeras** (`I003`), and a **ritual**: created at the **Tomb of Sargeras** (`-64, 10560`).
-  - **Walks over water**: note that WC3 `umvt = "hover"` only crosses *shallow* water and stops at deep ocean (so the
-    Avatar would be stranded on the Broken Isles); use **`umvt = "amph"`** (amphibious) to walk over both land and deep
-    ocean!
-  - **Three ultimates, no other abilities**, all with a big radius, each **3 levels** (`arlv = 1, alsk = 2`):
-    1. **Starfall** with meteors as the particles, **no channel** (instant `ANcl` starting a 30 s `AiApi.Every` storm
-       following the Avatar);
-    2. **Volcanic eruption** -- four volcanoes around him (north, south, west, east, 500 away); he channels, no target
-       (4 `u00X` dummies casting `ANvc`, cleaned up on `SPELL_ENDCAST`);
-    3. **another existing ultimate, "on crack"** -- [you] pick one of 3 options:
-       - **Option A — Super Rain of Chaos** (huge-area meteor barrage spawning 3 / 4 / 5 Fel Infernals);
-       - **Option B — Apocalypse / Mass Doom** (casts Doom on up to 3 / 5 / 7 enemy heroes or strong units within 1100);
-       - **Option C — World-Breaker Earthquake / Cataclysm** (massive 1400-radius ground/building shatter + heavy slow).
-- *Default*: the ritual = the Legion's hero holding the Eye of Sargeras channels 3 minutes at the Tomb
-  (`ObjectiveChannelAt`, as N21); one Avatar, a hero that does not revive (`EVENT_UNIT_HERO_REVIVABLE`); deaths of the
-  four before the summon count too.
-- Pairs closed: the Legion with Ahn'Qiraj and Twilight's Hammer (the Black Empire already via N27).
 
 ### N32 -- The Well of Eternity: more claimants (*open*)
 - Today a reward only for the blood elves (Sunfury, `QuestWellOfEternity`). Lore claimants: the **Legion** (the

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
@@ -60,8 +61,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     }
 
     // the Great Alliance's side of a team change (ChangeTeam.JoinOrAlone): North / South joins go to it while it stands
-    internal static Team Redirect(Team team) =>
-      Standing && Alliance != null && (team == TeamSetup.NorthAlliance || team == TeamSetup.SouthAlliance) ? Alliance : team;
+    // 0.86.1 (N55): also redirects to DesperationAlliance ("The Grand Alliance") once formed.
+    internal static Team Redirect(Team team)
+    {
+      if (team == TeamSetup.NorthAlliance || team == TeamSetup.SouthAlliance)
+      {
+        if (Standing && Alliance != null)
+        {
+          return Alliance;
+        }
+
+        if (DesperationAlliance.Formed && DesperationAlliance.Team != null)
+        {
+          return DesperationAlliance.Team;
+        }
+      }
+
+      return team;
+    }
 
     internal static bool IsSouth(string factionName) =>
       factionName == "Stormwind" || factionName == "Ironforge" || factionName == "Kul'tiras";
@@ -74,16 +91,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       Alliance = new Team(TeamName);
       FactionManager.Register(Alliance);
+      var northSlots = new List<int>();
+      var southSlots = new List<int>();
       var moved = 0;
       for (var i = 0; i < 24; i++)
       {
         var data = Player(i).GetPlayerData();
         if (data.Faction != null && (data.Team == TeamSetup.NorthAlliance || data.Team == TeamSetup.SouthAlliance))
         {
+          if (data.Team == TeamSetup.NorthAlliance)
+          {
+            northSlots.Add(i);
+          }
+          else
+          {
+            southSlots.Add(i);
+          }
+
           data.SetTeam(Alliance);
           moved++;
         }
       }
+
+      DesperationAlliance.RecordInitialSlots(northSlots, southSlots);
 
       Standing = true;
       ThandolBridge.IsOpen = true;
@@ -212,6 +242,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
            + "kingdoms of the north and the south march against each other. |cffff6666North and South are at war.|r",
         25f);
       AiApi.LogPin("great alliance: truce over at " + I2S(R2I(Now)) + " s -- North and South at war");
+    }
+
+    // 0.86.1 (N55): cancel any running truce and clear Thandol Span when DesperationAlliance merges North & South
+    internal static void CancelTruceForMerge()
+    {
+      if (InTruce)
+      {
+        InTruce = false;
+        if (_truceDialog != null)
+        {
+          TimerDialogDisplay(_truceDialog, false);
+          DestroyTimerDialog(_truceDialog);
+          _truceDialog = null;
+        }
+
+        if (_truceTimer != null)
+        {
+          PauseTimer(_truceTimer);
+          DestroyTimer(_truceTimer);
+          _truceTimer = null;
+        }
+      }
+
+      AtWar = false;
+      ThandolBridge.Open();
     }
 
     internal static void Tell(string text, float seconds)

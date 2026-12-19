@@ -106,7 +106,7 @@ def main():
     tint = [v("uclr", 255), v("uclg", 240), v("uclb", 190)]
     building("oZt0", "Temple of the Deathsworn", temple, trains=start, food=30,
              extra=[v("uabi", "Arev,Avul"), v("uhpm", 7000)],
-             text="Akama's temple, raised on the ruins of the Black Temple. Trains the Ashtongue; the purified draenei "
+             text="Akama's temple, raised on the ruins of the Black Temple. Trains the Ashtongue. The purified draenei "
                   "sites train more. Purified last of all, it becomes the Temple of Karabor.")
     building("oZt1", "Temple of Karabor", temple, trains=start + "," + copy_id("H0AK"), food=30,
              extra=[v("uabi", "Arev,Avul"), v("uhpm", 7000)] + tint,
@@ -123,14 +123,14 @@ def main():
              trains=",".join([copy_id("o05C"), copy_id("h09R")]),
              researches=",".join(["Rhme", "Rhar", "R07C", copy_id("R023")]),
              text="The city of light. Its pool of mana is the purification under way. Trains Luminarchs and "
-                  "Vindicators; researches weapons, armour and the Luminarchs' training.")
+                  "Vindicators. Researches weapons, armour and the Luminarchs' training.")
     building("oZt4", "Halaa (fel-tainted)", halaa, text=tainted)
     building("oZt5", "Halaa", halaa, trains=copy_id("h09U"), text="Nagrand's draenei town. Trains Elekk Knights.")
     building("oZt6", "Telredor (fel-tainted)", telredor, text=tainted)
     building("oZt7", "Telredor", telredor, trains=copy_id("h09T"), text="The refuge of Zangarmarsh. Trains Rangari.")
     building("oZt8", "Oshu'gun (fel-tainted)", oshugun, text=tainted)
     building("oZt9", "Oshu'gun", oshugun, trains=copy_id("o05D"), researches="R078",
-             text="The naaru's fallen vessel. Trains Elementalists; researches their training.")
+             text="The naaru's fallen vessel. Trains Elementalists and researches their training.")
 
     # food for the Outland CPs of the Ashtongue's team (AshtongueIncome places / removes one per CP): invisible
     write("UnitData", "oZta", {"OldId": "otrb", "NewId": "oZta", "Unk": [0], "Modifications": [

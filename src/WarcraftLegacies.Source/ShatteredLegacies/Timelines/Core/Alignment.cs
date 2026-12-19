@@ -32,8 +32,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
       return team == TeamSetup.Alliance || team == TeamSetup.NorthAlliance || team == TeamSetup.SouthAlliance
              || team == TeamSetup.Horde || team == TeamSetup.NightElves || team == TeamSetup.Kalimdor
-             || team == GreatAlliance.Alliance || team == DiplomaticAccords.KaldoreiTeam
-             || team == DiplomaticAccords.HordeTeam;
+             || team == GreatAlliance.Alliance || team == DesperationAlliance.Team
+             || team == DiplomaticAccords.KaldoreiTeam || team == DiplomaticAccords.HordeTeam;
     }
 
     internal static bool IsEvilFaction(string factionName)

@@ -31,3 +31,15 @@ remove @-13220,-8800 | @-11952,-6416
 
 # 0.82 (void-area dungeons): the Undercity was a fixed node (node @-27136,22600). 0.83: every void dungeon has CPs
 # (tools/shattered-legacies/content/void_dungeons.py), so their ground belongs to CP nodes; the gates are portal edges.
+
+# 0.86.0 (N2): West Tirisfal coastal waypoint (verified map_query area +-128 walkable)
+node @5150,9400
+
+# 0.86.0 (N2): Ironforge -> Dun Morogh -> Loch Modan pass waypoints (all verified map_query area +-128 walkable)
+node @10800,-5800
+node @13200,-6600
+node @14200,-6400
+
+# 0.86.0 (N2): Teldrassil south corridor waypoint (verified map_query area +-128 walkable) so east Teldrassil
+# reconnects around the south side while keeping the maintainer's 0.46.3 'remove Teldrassil | @-16464,14128'.
+node @-18480,13616

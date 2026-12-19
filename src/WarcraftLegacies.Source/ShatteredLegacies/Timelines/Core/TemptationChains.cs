@@ -320,7 +320,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         "Blood rains over Stranglethorn as Hakkar the Soulflayer bursts forth from the altar of Zul'Gurub!";
 
       protected override string RewardDescription =>
-        "Summon Hakkar the Soulflayer (once per game; lost permanently if a good power conquers Zuldazar)";
+        "Summon Hakkar the Soulflayer (once per game, lost permanently if a good power conquers Zuldazar)";
 
       protected override void OnComplete(Faction completingFaction) => TemptationChains.SummonHakkar(completingFaction);
     }

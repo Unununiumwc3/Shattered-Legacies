@@ -22,7 +22,7 @@ from content_088 import s, n, load, write, MAP, BTN  # noqa: E402
 FOUNTAIN_TIP = (
     "The spring Mannoroth's blood poisoned. Neutral Hostile until someone brings it down and takes it.|n"
     "|cffffcc00Fel Horde:|r a hero who drinks here gives every Fel Horde unit +4 attack damage (The Blood of "
-    "Mannoroth); afterwards a hero who channels here for 3 minutes raises Mannoroth for the Fel Horde (Awaken the "
+    "Mannoroth). Afterwards, a hero who channels here for 3 minutes raises Mannoroth for the Fel Horde (Awaken the "
     "Destroyer).|n"
     "|cffffcc00Warsong:|r holding the fountain completes The Blood of Mannoroth.|n"
     "|cffffcc00Orcish Horde:|r Grom, near the fountain, can slay Mannoroth here to break the blood pact."

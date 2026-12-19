@@ -52,12 +52,9 @@ public sealed class AhnqirajFaction : Faction
     AhnqirajTraits.Setup();
     SharedFactionConfigSetup.AddSharedFactionConfig(this);
     RegisterQuests();
-    // [SL] (0.78.0, maintainer): no "Rebuilding of Ahn'Qiraj" -- the Gates of Ahn'Qiraj belong to Ahn'Qiraj from the
-    // start (closed, attackable; a bot opens them, AiBotGates since 0.91.0). PlayerSetup sets the player first.
-    if (Player != null)
-    {
-      _gateAhnQiraj.SetOwner(Player);
-    }
+    // [SL] (0.86.0 N80, replaces 0.78.0): the Gates of Ahn'Qiraj belong to Neutral Hostile so Ahn'Qiraj must break
+    // them (humans attack them, bots get an attack goal in Events/ScarabWallBotGoal.cs) instead of walking out at t=0.
+    _gateAhnQiraj.SetOwner(player.NeutralAggressive);
   }
 
   private void RegisterQuests()

@@ -88,7 +88,7 @@ public sealed class DraeneiFaction : Faction
       .Where(x => x.UnitType == UNIT_U00U_CRYSTAL_PROTECTOR_DRAENEI_TOWER);
     var questRepairGenerator = new QuestRepairGenerator(AllLegends.Draenei.LegendExodarGenerator, questRepairHull, crystalProtectors);
     AddQuest(questRepairGenerator);
-    AddQuest(new QuestTriumvirate(AllLegends.Draenei.Velen));
+    // [SL] (0.86.1 N56): Crown of the Triumvirate is now a global three-relic hunt (Events/CrownOfTheTriumvirateEvent.cs)
     var questDimensionalShip = new QuestDimensionalShip(Regions.ExodarBaseUnlock, questRepairGenerator, AllLegends.Draenei.LegendExodarGenerator);
     AddQuest(questDimensionalShip);
     AddQuest(new QuestExtractSunwellVial(AllLegends.Quel.Sunwell, Artifacts.SunwellVial));

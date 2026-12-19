@@ -384,10 +384,14 @@ namespace WarcraftLegacies.Source.Ai
     internal static HashSet<int> _validCpIds;
     public static ControlPoint SafeCp(int id)
     {
-      if (_validCpIds == null)
+      if (_validCpIds == null || _validCpIds.Count == 0)
       {
-        _validCpIds = new HashSet<int>();
         var all = ControlPointManager.Instance.GetAllControlPoints();
+        if (all.Count == 0)
+        {
+          return null;
+        }
+        _validCpIds = new HashSet<int>();
         for (var i = 0; i < all.Count; i++)
         {
           _validCpIds.Add(all[i].UnitType);
@@ -437,6 +441,27 @@ namespace WarcraftLegacies.Source.Ai
     internal static bool HasPerks(player p)
     {
       return IsBot(p) && (!AiState.Autopilot.Contains(GetPlayerId(p)) || AiDebug.Access != AiDebug.CommandAccess.Off);
+    }
+
+    // 0.85.7 (N49): -autopilot -noheroes keeps hero control completely manual; counter audits 0 orders to manual heroes.
+    internal static int ManualHeroOrders;
+
+    internal static bool ControlsHeroes(player p)
+    {
+      return p == null || !AiState.AutopilotNoHeroes.Contains(GetPlayerId(p));
+    }
+
+    internal static bool SkipHero(player p, unit u)
+    {
+      return u != null && IsUnitType(u, UNIT_TYPE_HERO) && !ControlsHeroes(p);
+    }
+
+    internal static void AuditOrder(unit u)
+    {
+      if (u != null && SkipHero(GetOwningPlayer(u), u))
+      {
+        ManualHeroOrders++;
+      }
     }
 
     // 0.35: autopilot -- a human slot joins / leaves the bot list

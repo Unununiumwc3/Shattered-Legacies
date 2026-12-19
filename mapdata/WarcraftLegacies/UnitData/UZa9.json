@@ -1,0 +1,151 @@
+{
+  "OldId": "Uwar",
+  "NewId": "UZa9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Maw of Madness"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Iso\u0027rath"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Twilight\u0027s Hammer)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "Units\\Creeps\\ForgottenOne\\ForgottenOne"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNForgottenOne.blp"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNForgottenOne.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.8
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.0
+    },
+    {
+      "Id": "ubdg",
+      "Value": 0
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ua1r",
+      "Value": 4100
+    },
+    {
+      "Id": "uacq",
+      "Type": 2,
+      "Value": 4100
+    },
+    {
+      "Id": "ua1g",
+      "Type": 3,
+      "Value": "ground,enemy,nonancient"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 115
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 2.4
+    },
+    {
+      "Id": "ua1m",
+      "Type": 3,
+      "Value": "Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilMissile.mdl"
+    },
+    {
+      "Id": "ua1z",
+      "Value": 1400
+    },
+    {
+      "Id": "uhpm",
+      "Value": 7500
+    },
+    {
+      "Id": "umpm",
+      "Value": 1000
+    },
+    {
+      "Id": "umpi",
+      "Value": 1000
+    },
+    {
+      "Id": "udef",
+      "Value": 8
+    },
+    {
+      "Id": "ustr",
+      "Value": 80
+    },
+    {
+      "Id": "uagi",
+      "Value": 10
+    },
+    {
+      "Id": "uint",
+      "Value": 90
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZak,AZal,AZam,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Iso\u0027rath"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "An immense Old God maw anchored beneath the Twilight Highlands. Strikes ground foes across 4100 range with Tentacle Slam, Nightmare, and Digestive Acid. Drops the Heart of Iso\u0027rath when slain."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+using MacroTools.DummyCasters;
 using MacroTools.GameTime;
 using MacroTools.Utils;
 using WarcraftLegacies.Source.Ai;
@@ -35,11 +36,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     private const float FloorRX = 1300f - 330f;
     private const float FloorRY = 1700f - 330f;
 
-    // the three passes (rim_point(angle, -165)): five rocks each, 128 apart along the rim
-    private static readonly float[] PassX = { -14053.8f, -12890.5f, -13562.9f };
-    private static readonly float[] PassY = { -12146.3f, -14534.0f, -15041.7f };
+    // the four passes (rim_point(angle, -165)): north, south-east, south, and (0.86.0 N85) west -- five rocks each
+    private static readonly float[] PassX = { -14053.8f, -12890.5f, -13562.9f, -14895.0f };
+    private static readonly float[] PassY = { -12146.3f, -14534.0f, -15041.7f, -13580.0f };
     private const float PassReach = 360f;
     private static readonly int Rock = FourCC("LTrc");
+    private static readonly int VolcanoStunId = FourCC("AZh0"); // 0.86.0 (N78): base ACtb, order creepthunderbolt
 
     private const string BoulderModel = @"Abilities\Spells\Other\Volcano\VolcanoMissile.mdl";
     private const string ImpactModel = @"Abilities\Spells\Other\Volcano\VolcanoDeath.mdl";
@@ -54,13 +56,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     internal static bool IsOpen { get; private set; }
     private static float _spread = SpreadStart;
     private static int _ticks;
+    private static unit? _stunCaster;
 
     internal static void Setup()
     {
+      _stunCaster = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), DummyCasterManager.UnitTypeId, VolcanoX, VolcanoY, 0f);
+      SetUnitInvulnerable(_stunCaster, true);
+      ShowUnit(_stunCaster, false);
       var n = EachRock(false);
       AiApi.LogPin("un'goro: " + I2S(n) + " rocks seal the crater until turn " + I2S(OpenTurn));
-      var t = CreateTimer();
-      TimerStart(t, Tick, true, () => AiApi.Safe("un'goro eruption", OnTick));
+      AiApi.Every("un'goro eruption", Tick, OnTick);
       GameTimeManager.RegisterOnTurn(OpenTurn, () => AiApi.Safe("un'goro opens", Open), null, "ungoro_open");
     }
 
@@ -193,6 +198,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
           // life below 0.405 kills (no bounty: the volcano is nobody's)
           var life = GetUnitState(u, UNIT_STATE_LIFE) - HazardDamage;
           SetUnitState(u, UNIT_STATE_LIFE, life > 0f ? life : 0f);
+          // 0.86.0 (N78): stun surviving victims briefly (1.25 s unit / 0.75 s hero) via AZh0 dummy cast
+          if (life > 0.405f && _stunCaster != null)
+          {
+            DummyCasterManager.GetGlobalDummyCaster().CastUnit(
+              _stunCaster, VolcanoStunId, ORDER_CREEP_THUNDERBOLT, 1, u, DummyCastOriginType.Target);
+          }
         }
       }
     }

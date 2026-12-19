@@ -107,16 +107,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static void Open(string why)
     {
       _open = true;
-      // Harbor waygate portals removed; retain only the event-triggered bot transport ship from Azshara Coast to Northrend.
+      // 0.85.7 (N3): only the bot transport ferry opens here (humans already sail real ships), so log internally
+      // instead of announcing a non-existent human portal to all players.
       AiApi.OpenFerry("Ship to Northrend");
-      for (var i = 0; i < 24; i++)
-      {
-        DisplayTimedTextToPlayer(Player(i), 0, 0, 25, "|cffffcc00The sea route between Azshara Coast and Northrend is "
-          + "open!|r " + why);
-      }
-
-      PingMinimap(NorthX, NorthY, 6f);
-      AiApi.LogPin("Azshara Coast <-> Northrend bot transport open");
+      AiApi.LogPin("Azshara Coast <-> Northrend bot transport open (" + why + ")");
     }
   }
 }

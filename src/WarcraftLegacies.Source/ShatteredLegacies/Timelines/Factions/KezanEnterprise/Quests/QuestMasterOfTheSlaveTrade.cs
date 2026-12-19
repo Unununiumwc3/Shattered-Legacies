@@ -30,7 +30,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     }
 
     protected override string RewardDescription =>
-      "Gallywix becomes the Master of the Slave Trade; the Intercontinental Artillery can be built (Tier 4); +"
+      "Gallywix becomes the Master of the Slave Trade, unlocks the Intercontinental Artillery (Tier 4), and grants +"
       + I2S(KezanEnterpriseConfig.SlaveTradeKnowledge) + " knowledge";
 
     protected override void OnComplete(Faction whichFaction)

@@ -4,6 +4,7 @@ using MacroTools.Factions;
 using MacroTools.GameTime;
 using MacroTools.Researches;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Factions.OrcishHorde;
 using WarcraftLegacies.Source.Shared.Researches;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
@@ -178,6 +179,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       if (faction.Name != "Scourge")
       {
         SetPlayerTechMaxAllowed(p, Objects088.PlagueGoesSouth, 0);
+        SetPlayerTechMaxAllowed(p, HourglassData.ScourgeCitadels, 0);
+      }
+
+      // 0.85.6 (I32): Orc-only Hourglass researches hidden for every non-Orcish Horde faction (handles swaps every 5 s).
+      if (!(faction is OrcishHordeFaction))
+      {
+        SetPlayerTechMaxAllowed(p, Objects0812.FellTheAshenvaleLine, 0);
+        SetPlayerTechMaxAllowed(p, Objects0813.PortalToOrgrimmar, 0);
       }
     }
 

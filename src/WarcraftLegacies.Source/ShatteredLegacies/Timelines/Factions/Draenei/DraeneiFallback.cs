@@ -104,6 +104,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       draenei.ModObjectLimit(Objects084.DarkenedNaaru, 1); // 0.84.0 (N66): evil-master darkened naaru swap
       draenei.AddQuest(new QuestSurvivorsOfShattrath()); // 0.88.0: hold the bridge six turns -> Maraad
       AllLegends.Draenei.Velen.ForceCreate(p, new Point(StartX, StartY), 270f);
+      // 0.86.1 (N56): Velen enters with the Eye of Prophecy; if the Legion fell unsummoned, Sigil drops on Argus
+      Events.CrownOfTheTriumvirateEvent.OnVelenSpawned(AllLegends.Draenei.Velen.Unit);
+      Events.CrownOfTheTriumvirateEvent.OnLegionFell();
       Spawn.Units(p, StartX + 128f, StartY - 192f, Guard);
       var team = victor != null && GetPlayerId(victor) < 24 ? victor.GetPlayerData().Team : null;
       // 0.87.0: a vassal of the bridge -- the conqueror's team (none: their own), then whoever takes the Exodar's CP

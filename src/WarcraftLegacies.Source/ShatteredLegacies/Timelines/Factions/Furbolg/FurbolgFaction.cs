@@ -25,7 +25,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         "You are playing as {faction}.\n\nThe druids are gone and the tribes follow whoever proves worthy of holding "
         + "their Sacred Ancestral Totem -- whoever holds Nordrassil. You train only your Totem-Keeper and wisps: warriors "
         + "come every turn to Timbermaw Hold, more and stronger for every world tree your side holds. Your wisps gather "
-        + "lumber for the Totem Lodge's crafts; the Claw of Ursoc's holder decides its blessing.",
+        + "lumber for the Totem Lodge's crafts. The Claw of Ursoc's holder decides its blessing.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Furbolg tribes")}|r"));
       ProcessObjectInfo(FurbolgObjectInfo.GetAllObjectLimits());
       // 0.81.3 (maintainer): the Totem Lodge's wisps (3) and researches (content_0813.py)

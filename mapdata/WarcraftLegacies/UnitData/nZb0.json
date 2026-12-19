@@ -133,6 +133,10 @@
       "Id": "upor",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "ufma",
+      "Value": 20
     }
   ]
 }

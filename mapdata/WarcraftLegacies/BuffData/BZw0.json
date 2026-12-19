@@ -23,7 +23,7 @@
     {
       "Id": "fube",
       "Type": 3,
-      "Value": "This unit has Regeneration; it is healing hit points over time."
+      "Value": "This unit has Regeneration. It is healing hit points over time."
     },
     {
       "Id": "ftat",

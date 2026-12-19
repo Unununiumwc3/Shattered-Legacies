@@ -93,6 +93,11 @@ namespace WarcraftLegacies.Source.Ai
         }
         else if (!IsUnitType(u, UNIT_TYPE_PEON) && !AiFerries.InTransit(u) && !AiFerries.IsBoat(u)) // 0.50: at sea
         {
+          // 0.85.7 (N49): -autopilot -noheroes leaves heroes completely manual
+          if (SimpleBot.SkipHero(p, u))
+          {
+            continue;
+          }
           AiSpells.Note(u); // 0.70.0: casters of Channel spells (type lookup; checked by the "spells" task)
           AiAutocast.Note(u); // 0.71.0: autocast abilities (type lookup; switched on by the "autocast" task)
           if (AiState.NonArmyTypes.Contains(GetUnitTypeId(u)))
@@ -274,7 +279,7 @@ namespace WarcraftLegacies.Source.Ai
 
           // High-priority scripted goal (AiGoalPriority.High+) outranks kill targets and territorial expansion.
           var goal = AiGoals.Resolve(p, pid, tx, ty, AiGoalPriority.High);
-          if (goal != null)
+          if (goal != null && GoalReachable(p, tx, ty, goal))
           {
             state = ExecuteGoal(p, pid, goal);
             handled = true;
@@ -298,7 +303,7 @@ namespace WarcraftLegacies.Source.Ai
           if (!handled)
           {
             var stdGoal = AiGoals.Resolve(p, pid, tx, ty, 0);
-            if (stdGoal != null)
+            if (stdGoal != null && GoalReachable(p, tx, ty, stdGoal))
             {
               state = ExecuteGoal(p, pid, stdGoal);
               handled = true;
@@ -387,6 +392,13 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.BotLm[pid] = lm;
       SimpleBot.BotFac[pid] = hasFaction ? 1 : 0;
       SetState(p, pid, state);
+    }
+
+    // 0.85.7 (N86c): check unified route reachability (including friendly-pier ferry access) before executing a goal
+    private static bool GoalReachable(player p, float sx, float sy, AiGoal goal)
+    {
+      AiGoals.Coords(goal, out var gx, out var gy);
+      return AiRouteChains.ReachablePoint(p, sx, sy, gx, gy);
     }
 
     private static string ExecuteGoal(player p, int pid, AiGoal goal)
@@ -704,12 +716,14 @@ namespace WarcraftLegacies.Source.Ai
       var rt = AiRoutes.Pick(p, pid, fac, sx, sy, AiTheatres.Diag(pid, t));
       if (rt != null)
       {
+        AiTheatres.SecondaryFoundTarget(pid, t);
         AiTheatres.Note(p, pid, t, rt, GetPlayerId(GetOwningPlayer(rt)) < 24 ? "route-enemy" : "route-neutral");
         IssueAttackToPoint(p, pid, GetUnitX(rt), GetUnitY(rt), false, GetUnitX(rt), GetUnitY(rt));
         AiWake.Near(p, pid, GetUnitX(rt), GetUnitY(rt)); // 0.48.5
       }
       else
       {
+        AiTheatres.SecondaryFoundNothing(pid, t); // 0.85.7 (N84): close empty secondary theatre after NothingStreak
         AiTheatres.Note(p, pid, t, null, "hold-nothing-in-theatre");
       }
     }

@@ -8,7 +8,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": "A0BF,A0A1"
+      "Value": "AZa5,A0A1"
     },
     {
       "Id": "idrp",
@@ -34,7 +34,7 @@
     {
       "Id": "ides",
       "Type": 3,
-      "Value": "Increases Strength, Agility and Intelligence and can cast Crown Heal."
+      "Value": "Increases Strength, Agility and Intelligence and can cast Light\u0027s Judgment."
     },
     {
       "Id": "uhot",
@@ -54,7 +54,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffff8c00Artifact|r|nIncreases Strength, Agility and Intelligence by \u003CA0A1,DataA1\u003E. Can be used to cast Greater Crown Heal, healing all nearby friendly units by \u003CA0BF,DataB1\u003E, restoring their mana by \u003CA0BF,DataC1\u003E, and increasing their armor by \u003CA0BF,DataA1\u003E for \u003CA0BF,Dur1\u003E seconds.|n|cffffcc00Lore|r|n|cffffdeadForged from the 3 crystals of the Triumvirate"
+      "Value": "|cffff8c00Artifact|r|nIncreases Strength, Agility and Intelligence by \u003CA0A1,DataA1\u003E. Can be used to cast Light\u0027s Judgment, calling down beams of sacred light on nearby enemies for \u003CAZa5,Dur1\u003E seconds.|n|cffffcc00Lore|r|n|cffffdeadForged from the three relics of the Triumvirate: the Crest of Knowledge, the Sigil of Awakening, and the Eye of Prophecy.|r"
     }
   ]
 }

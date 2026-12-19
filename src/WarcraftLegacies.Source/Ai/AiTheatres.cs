@@ -40,6 +40,7 @@ namespace WarcraftLegacies.Source.Ai
     private static BotDiag[] _diag = new BotDiag[Agents];
     internal static int Opened;
     internal static int Closed;
+    internal static int SecClosed;
     internal static int MainSwitches;
     private static bool _init;
     private static bool[] _mainIdle = new bool[24];
@@ -53,6 +54,7 @@ namespace WarcraftLegacies.Source.Ai
     // "main moved" 36 times in 25 min, armies walking between fronts)
     private const int NothingStreak = 4;
     private static int[] _nothing = new int[24];
+    private static int[] _secNothing = new int[Agents];
     private const float SwitchAfter = 60f;
     private static int[] _switchTo = new int[24];       // the component the main theatre may switch to
     private static float[] _switchSince = new float[24];
@@ -88,6 +90,46 @@ namespace WarcraftLegacies.Source.Ai
           return;
         }
       }
+    }
+
+    // 0.85.7 (N84): mirror of MainFoundTarget / MainFoundNothing for secondary theatres -- prevents isolated
+    // components (e.g. Uldum while the Veil stands) from holding units forever with no targets left.
+    internal static void SecondaryFoundTarget(int pid, int t)
+    {
+      var s = pid + 24 * t;
+      if (s >= 0 && s < Agents)
+      {
+        _secNothing[s] = 0;
+      }
+    }
+
+    internal static void SecondaryFoundNothing(int pid, int t)
+    {
+      if (pid < 0 || pid >= 24 || t <= 0 || t >= MaxTheatres)
+      {
+        return;
+      }
+
+      var s = pid + 24 * t;
+      if (_slotComp[s] < 0)
+      {
+        return;
+      }
+
+      _secNothing[s]++;
+      if (_secNothing[s] < NothingStreak)
+      {
+        return;
+      }
+
+      _secNothing[s] = 0;
+      var comp = _slotComp[s];
+      _doneComp[pid] = comp;
+      _doneUntil[pid] = SimpleBot.Clock + DoneFor;
+      SecClosed++;
+      SimpleBot.Log("P" + I2S(pid) + ": theatre " + I2S(t + 1) + " closed (nothing left in "
+                    + AiRouteLive.CompName(comp) + ", cooldown " + I2S(R2I(DoneFor)) + "s)");
+      Release(pid, t);
     }
 
     internal static int S(int pid) => pid + Offset;
@@ -500,8 +542,8 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Lines(List<string> o)
     {
-      o.Add("theatres (0.47; opened " + I2S(Opened) + ", closed " + I2S(Closed) + ", main moved " + I2S(MainSwitches)
-            + "; one line per bot):");
+      o.Add("theatres (0.47; opened " + I2S(Opened) + ", closed " + I2S(Closed)
+            + ", sec closed " + I2S(SecClosed) + ", main moved " + I2S(MainSwitches) + "; one line per bot):");
       for (var pid = 0; pid < 24; pid++)
       {
         if (!_init || _slotComp[pid] < 0)

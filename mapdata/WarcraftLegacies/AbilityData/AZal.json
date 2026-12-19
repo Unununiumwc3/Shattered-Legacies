@@ -1,0 +1,341 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZal",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Nightmare"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Iso\u0027rath)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSleep.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSleep.blp"
+    },
+    {
+      "Id": "arpx",
+      "Value": 1
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Nightmare - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Puts enemy units in a distant target area (4100 range) to sleep.|n|n|cffffcc00Level 1|r - 4 seconds.|n|cffffcc00Level 2|r - 5 seconds.|n|cffffcc00Level 3|r - 6 seconds.|n|cffffcc00Level 4|r - 7 seconds."
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl6",
+      "Value": "monsoon",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl6",
+      "Value": "monsoon",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl6",
+      "Value": "monsoon",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl6",
+      "Value": "monsoon",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 24,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 22,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 20,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Value": 18,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 100
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 115
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 130
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 145
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 350,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 350,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 350,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Value": 350,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Nightmare - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Nightmare - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Nightmare - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atp1",
+      "Value": "Nightmare - [|cffffcc00Level 4|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Plunges enemy units within a 350 radius into a waking nightmare, putting them to sleep for 4 seconds (2.5 seconds on heroes).",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Plunges enemy units within a 350 radius into a waking nightmare, putting them to sleep for 5 seconds (3 seconds on heroes).",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Plunges enemy units within a 350 radius into a waking nightmare, putting them to sleep for 6 seconds (3.5 seconds on heroes).",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "aub1",
+      "Value": "Plunges enemy units within a 350 radius into a waking nightmare, putting them to sleep for 7 seconds (4 seconds on heroes).",
+      "Type": 3
+    }
+  ]
+}

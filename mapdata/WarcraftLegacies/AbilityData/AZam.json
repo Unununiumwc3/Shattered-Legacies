@@ -1,0 +1,341 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZam",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Digestive Acid"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Iso\u0027rath)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDoom.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDoom.blp"
+    },
+    {
+      "Id": "arpx",
+      "Value": 2
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Digestive Acid - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Bathes a distant area (4100 range) in corrosive digestive bile for 8 seconds.|n|n|cffffcc00Level 1|r - 30 damage per second.|n|cffffcc00Level 2|r - 45 damage per second.|n|cffffcc00Level 3|r - 60 damage per second.|n|cffffcc00Level 4|r - 75 damage per second."
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl2",
+      "Value": 2,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl6",
+      "Value": "blizzard",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl6",
+      "Value": "blizzard",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl6",
+      "Value": "blizzard",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl6",
+      "Value": "blizzard",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 22,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 20,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 18,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Value": 16,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 110
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 125
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 140
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 155
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Value": 4100,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 420,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 420,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 420,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Value": 420,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Digestive Acid - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Digestive Acid - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Digestive Acid - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atp1",
+      "Value": "Digestive Acid - [|cffffcc00Level 4|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Floods a 420-radius area within 4100 range with corrosive bile for 8 seconds, dealing 30 damage per second to enemy ground units.",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Floods a 420-radius area within 4100 range with corrosive bile for 8 seconds, dealing 45 damage per second to enemy ground units.",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Floods a 420-radius area within 4100 range with corrosive bile for 8 seconds, dealing 60 damage per second to enemy ground units.",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "aub1",
+      "Value": "Floods a 420-radius area within 4100 range with corrosive bile for 8 seconds, dealing 75 damage per second to enemy ground units.",
+      "Type": 3
+    }
+  ]
+}

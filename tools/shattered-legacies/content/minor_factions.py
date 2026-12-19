@@ -116,11 +116,11 @@ DEFIAS_HEROES = [
     ("OZp5", "Obla", "Kingpin of the Defias", "Dunco Ratsbon", "AEfk,AOwk,AOcr,AOmi",
      "units\\creeps\\BanditLord\\BanditLord", "BTNBanditLord.blp", "AGI", "Support",
      "A cutthroat who learned his trade in Westfall's ditches. He wants the loot -- every coin Stormwind's nobles ever "
-     "kept from honest men. Fan of Knives, Wind Walk, Critical Strike; ultimate Mirror Image."),
+     "kept from honest men. Fan of Knives, Wind Walk, Critical Strike. Ultimate: Mirror Image."),
     ("HZp6", "Hamg", "Patron of the Brotherhood", "Count Clessington", "ANsi,AHad,AOhx,ANch",
      "units\\creeps\\HumanMage\\HumanMage", "BTNBanditMage.blp", "INT", "Support",
-     "A count without a county. The House of Nobles took his lands; the Brotherhood will take them back -- and every "
-     "estate of the men who voted against him. Silence, Devotion Aura, Hex; ultimate Charm."),
+     "A count without a county. The House of Nobles took his lands. The Brotherhood will take them back -- and every "
+     "estate of the men who voted against him. Silence, Devotion Aura, Hex. Ultimate: Charm."),
 ]
 
 
@@ -146,20 +146,20 @@ def defias():
 KHANS = [
     ("OZl0", "Khan of the Kolkar", "Khan Leh'Prah", "AOsh,AOws,AOcr,AOre", "STR", "AZl0",
      "The Kolkar ride the Barrens around Thunder Bluff -- the first to swear the Blood-Oath of the Hunt. Innate "
-     "Endurance Aura (+10% movement speed, +5% attack speed). Shockwave, War Stomp, Critical Strike; ultimate "
+     "Endurance Aura (+10% movement speed, +5% attack speed). Shockwave, War Stomp, Critical Strike. Ultimate: "
      "Reincarnation."),
     ("OZl1", "Khan of the Galak", "Khan Ablinh", "AEfk,AEev,ANba,ANst", "AGI", "AZl1",
      "The Galak archers of the southern Barrens and the Needles. Innate Trueshot Aura (+10% ranged attack damage). "
-     "Fan of Knives, Evasion, Black Arrow; ultimate Stampede."),
+     "Fan of Knives, Evasion, Black Arrow. Ultimate: Stampede."),
     ("OZl2", "Khan of the Maraudine", "Khan Hratha", "AOcl,AOhx,ANht,AOvd", "INT", "AZl2",
      "The Maraudine, sons of Theradras, raid the coast of Durotar. Innate Brilliance Aura (+0.75 mana/sec). Chain "
-     "Lightning, Hex, Howl of Terror; ultimate Big Bad Voodoo."),
+     "Lightning, Hex, Howl of Terror. Ultimate: Big Bad Voodoo."),
     ("OZl3", "Khan of the Magram", "Khan Kammah", "AHbh,AHtc,ANca,AHav", "STR", "AZl3",
      "The Magram rule the wastes of Desolace -- the strongest clan, by their own word. Innate Command Aura (+8% "
-     "attack damage). Bash, Thunder Clap, Cleaving Attack; ultimate Avatar."),
+     "attack damage). Bash, Thunder Clap, Cleaving Attack. Ultimate: Avatar."),
     ("OZl4", "Khan of the Gelkis", "Khan Shodo", "AEer,AOhw,AOsw,AOeq", "INT", "AZl4",
      "The Gelkis earthcallers keep Theradras' old ways at the edge of Feralas. Innate Thorns Aura (10% melee damage "
-     "returned). Entangling Roots, Healing Wave, Serpent Ward; ultimate Earthquake."),
+     "returned). Entangling Roots, Healing Wave, Serpent Ward. Ultimate: Earthquake."),
 ]
 KHAN_AURAS = [
     ("AZl0", "SCae", "Endurance Aura",
@@ -293,7 +293,7 @@ def furbolgs():
     hero("OZu0", "Otch", "Totem-Keeper of the Timbermaw", "Nafien", "ANsg,AEer,AOhw,AEtq",
          "units\\creeps\\FurbolgElder\\FurbolgElder", "BTNFurbolgElder.blp", "STR", "(Furbolg)",
          "Keeper of the Sacred Ancestral Totem. The tribes follow whoever proves worthy of holding it. Summon Bear, "
-         "Entangling Roots, Healing Wave; ultimate Tranquility.", scale=1.3)
+         "Entangling Roots, Healing Wave. Ultimate: Tranquility.", scale=1.3)
     # 0.87.0 (maintainer): the lodge is the ENTRANCE of Timbermaw Hold, the furbolgs' den (Dungeons/VoidDungeons): a
     # waygate (Awrp, like Shadowforge City); the Shrine of Ursoc inside is their HQ and altar
     write("oZu1", "oalt", [s("unam", "Totem Lodge of Ursoc"), s("unsf", "(Furbolg)"), s("utra", ""),
@@ -306,7 +306,7 @@ def furbolgs():
                            s("umdl", "Doodads\\Ashenvale\\Props\\Totem\\Totem"),
                            s("upat", "PathTextures\\4x4SimpleSolid.tga"), s("uico", BTN + "BTNFurbolgElder.blp"),
                            s("utub", "The Sacred Ancestral Totem and the Claw of Ursoc, deep in Timbermaw Hold. "
-                                     "Revives the Totem-Keeper; it cannot be destroyed.")])
+                                     "Revives the Totem-Keeper. It cannot be destroyed.")])
     limits = [("OZu0", 1, "Support", "Nafien"), ("oZu1", 1, "Specialist", "Totem Lodge of Ursoc"),
               ("oZu2", 1, "Altar", "Shrine of Ursoc")]
     limits += [(u, 200, cat, u) for u, cat in FURBOLG_UNITS]

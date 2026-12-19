@@ -27,6 +27,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     public DefiasFaction()
       : base(FactionName, playercolor.Peanut, @"ReplaceableTextures\CommandButtons\BTNBanditLord.blp")
     {
+      FoodMaximum = 60; // 0.85.6 (N45): matches TurnLevy WithFoodCap(60) and DefiasHideout ufma 60
       ControlPointDefenderUnitTypeId = UNIT_H05X_CONTROL_POINT_DEFENDER_STORMWIND; // Stormwind's towers, turned
       Nicknames = new List<string> { "defias", "brotherhood", "bandits", "ratsbon", "clessington" };
       IntroText = () => Loc.Format(

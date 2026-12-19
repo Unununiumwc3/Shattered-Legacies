@@ -89,7 +89,7 @@ def main():
     # BZd0 + AZd0: Aura of the Destroyer (ACac Command Aura: +15% melee & ranged damage in 4000 AoE)
     write("buff", "BZd0", "BOac", [
         s("ftip", "Aura of the Destroyer"),
-        s("fube", "This unit is empowered by Mannoroth's presence; attack damage is increased by 15%."),
+        s("fube", "This unit is empowered by Mannoroth's presence. Attack damage is increased by 15%."),
         s("fart", BTN + "BTNPitLord.blp"),
     ])
     write("ability", "AZd0", "ACac", [
@@ -109,7 +109,7 @@ def main():
     # BZd1 + AZd1: Banner of Alterac (SCae Endurance Aura Creep: +15% AS in 900 AoE on o02H)
     write("buff", "BZd1", "BOae", [
         s("ftip", "Banner of Alterac"),
-        s("fube", "This unit rallies beneath the Blackrock Encampment; attack speed is increased by 15%."),
+        s("fube", "This unit rallies beneath the Blackrock Encampment. Attack speed is increased by 15%."),
         s("fart", BTN + "BTNTheDoomhammer.blp"),
     ])
     write("ability", "AZd1", "SCae", [

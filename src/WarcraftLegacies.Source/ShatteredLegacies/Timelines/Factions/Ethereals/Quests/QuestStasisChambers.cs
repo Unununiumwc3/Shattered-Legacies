@@ -1,25 +1,36 @@
 using MacroTools.Factions;
+using MacroTools.Legends;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Objectives;
+using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals.Quests
 {
   /// <summary>
-  /// 0.83.0 (N13): 3 Stasis Chambers in open Netherstorm pockets clear of Sunfury buildings; breaching each frees
-  /// an elite specimen, and all 3 raise Arcane Annihilator limit from 6 to 8.
+  /// 0.83.0 (N13) / 0.86.1 (N43): Three separate Stasis Chambers placed in Netherstorm's three CP areas
+  /// (Netherstorm n02O, Area 52 n07Q, Farahlon n0CW -- all verified map_query area +-128 walkable).
+  /// Each chamber is its own ObjectiveChannelChamber (20 s channel, persistent minimap marker, IObjectiveVisit
+  /// so bot Ethereal heroes visit and breach each chamber cleanly).
   /// </summary>
   internal sealed class QuestStasisChambers : QuestData
   {
     internal QuestStasisChambers() : base("Stasis Chambers of Netherstorm",
       "Before K'aresh shattered, the Ethereum sealed rare specimens inside three stasis vaults scattered across "
-      + "Netherstorm. Reach each vault with a hero to break its containment and claim what sleeps within.",
+      + "Netherstorm, Area 52, and Farahlon. Channel at each vault with a hero for 20 seconds to break its "
+      + "containment and claim what sleeps within.",
       @"ReplaceableTextures\CommandButtons\BTNBlackEmpireSiphoningCrystal.blp")
     {
-      AddObjective(new ObjectiveChambers());
+      AddObjective(new ObjectiveChannelChamber(
+        "Netherstorm", 536f, -19840f, EtherealObjects.ShardGolem, 2, "Crystal Shard Golems"));
+      AddObjective(new ObjectiveChannelChamber(
+        "Area 52", 1442f, -22306f, EtherealObjects.NetherDrake, 2, "Nether Drakes"));
+      AddObjective(new ObjectiveChannelChamber(
+        "Farahlon", 2494f, -19573f, EtherealObjects.ObsidianSphinx, 1, "an Obsidian Sphinx"));
     }
 
     protected override string RewardDescription =>
-      "Each Stasis Chamber frees an elite specimen (Shard Golems, Nether Drakes, Obsidian Sphinx); breaching all "
+      "Each Stasis Chamber frees an elite specimen (Shard Golems, Nether Drakes, Obsidian Sphinx). Breaching all "
       + "three increases your Arcane Annihilator limit from 6 to 8";
 
     protected override void OnComplete(Faction completingFaction)
@@ -33,102 +44,157 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       }
     }
 
-    private sealed class ObjectiveChambers : Objective
+    private sealed class ObjectiveChannelChamber : Objective, IObjectiveVisit
     {
-      private static float[] ChamberX = { -500f, 1500f, 2300f };
-      private static float[] ChamberY = { -20000f, -22400f, -21600f };
-      private static int[] RewardType = { EtherealObjects.ShardGolem, EtherealObjects.NetherDrake, EtherealObjects.ObsidianSphinx };
-      private static int[] RewardCount = { 2, 2, 1 };
-      private static string[] RewardLabel = { "Crystal Shard Golems", "Nether Drakes", "an Obsidian Sphinx" };
+      private const int ChannelSeconds = 20;
+      private const float ChannelRadius = 380f;
 
-      private readonly unit[] _chambers = new unit[3];
-      private readonly bool[] _opened = new bool[3];
-      private int _count;
+      private readonly string _areaName;
+      private readonly float _x;
+      private readonly float _y;
+      private readonly int _rewardType;
+      private readonly int _rewardCount;
+      private readonly string _rewardLabel;
+      private readonly rect _visitRect;
 
-      internal ObjectiveChambers()
+      private unit? _chamber;
+      private int _held;
+      private effect? _fx;
+      private lightning? _beam;
+      private texttag? _tag;
+      private AiRepeat? _poll;
+
+      public rect VisitRect => _visitRect;
+      public Legend? VisitLegend => null;
+      public int VisitUnitType => 0;
+      public int VisitMinLevel => 0;
+      public bool VisitHeroOnly => true;
+
+      internal ObjectiveChannelChamber(string areaName, float x, float y, int rewardType, int rewardCount, string rewardLabel)
       {
-        SetDescription("Breach the 3 Ethereum Stasis Chambers in Netherstorm with a hero (0/3)");
-        Position = new(ChamberX[0], ChamberY[0]);
+        _areaName = areaName;
+        _x = x;
+        _y = y;
+        _rewardType = rewardType;
+        _rewardCount = rewardCount;
+        _rewardLabel = rewardLabel;
+        _visitRect = Rect(x - 200f, y - 200f, x + 200f, y + 200f);
+        SetDescription("Channel at the " + areaName + " Stasis Chamber for 20 seconds (0/20 s)");
+        Position = new Point(x, y);
         DisplaysPosition = true;
       }
 
       public override void OnAdd(Faction faction)
       {
-        var passive = Player(PLAYER_NEUTRAL_PASSIVE);
-        for (var i = 0; i < 3; i++)
-        {
-          var c = CreateUnit(passive, EtherealObjects.StasisChamber, ChamberX[i], ChamberY[i], 270f);
-          SetUnitInvulnerable(c, true);
-          EtherealSoulTrader.ApplyTint(c);
-          _chambers[i] = c;
-        }
+        _chamber = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), EtherealObjects.StasisChamber, _x, _y, 270f);
+        SetUnitInvulnerable(_chamber, true);
+        EtherealSoulTrader.ApplyTint(_chamber);
 
-        AiRepeat poll = null;
-        poll = AiApi.Every("ethereal stasis", 1f, () =>
-        {
-          if (Progress == QuestProgress.Complete || faction.Player == null)
-          {
-            poll.Stop();
-            return;
-          }
-
-          var p = faction.Player;
-          var bot = AiApi.IsBot(p);
-          for (var i = 0; i < 3; i++)
-          {
-            if (_opened[i])
-            {
-              continue;
-            }
-
-            if (HasClaimerNear(p, ChamberX[i], ChamberY[i], bot))
-            {
-              _opened[i] = true;
-              _count++;
-              if (_chambers[i] != null && GetUnitTypeId(_chambers[i]) != 0)
-              {
-                SetUnitOwner(_chambers[i], p, true);
-              }
-
-              DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl",
-                ChamberX[i], ChamberY[i]));
-              for (var k = 0; k < RewardCount[i]; k++)
-              {
-                var u = CreateUnit(p, RewardType[i], ChamberX[i] + 90f * (k == 0 ? -1f : 1f), ChamberY[i] - 90f, 270f);
-                EtherealSoulTrader.ApplyTint(u);
-              }
-
-              DisplayTimedTextToPlayer(p, 0, 0, 12f,
-                "|cffaa88ffStasis Chamber breached!|r Freed " + RewardLabel[i] + " (" + I2S(_count) + "/3).");
-              SetDescription("Breach the 3 Ethereum Stasis Chambers in Netherstorm with a hero ({n}/3)",
-                ("{n}", I2S(_count)));
-
-              // Ping next unopened chamber for the player
-              for (var j = 0; j < 3; j++)
-              {
-                if (!_opened[j])
-                {
-                  PingMinimap(ChamberX[j], ChamberY[j], 4f);
-                  break;
-                }
-              }
-
-              if (_count >= 3)
-              {
-                Progress = QuestProgress.Complete;
-                poll.Stop();
-                return;
-              }
-            }
-          }
-        });
+        _poll = AiApi.Every("ethereal chamber " + _areaName, 1f, () => Tick(faction));
       }
 
-      private static bool HasClaimerNear(player p, float x, float y, bool allowNonHero)
+      private void ClearVisuals()
       {
+        if (_fx != null)
+        {
+          DestroyEffect(_fx);
+          _fx = null;
+        }
+
+        if (_beam != null)
+        {
+          DestroyLightning(_beam);
+          _beam = null;
+        }
+
+        if (_tag != null)
+        {
+          DestroyTextTag(_tag);
+          _tag = null;
+        }
+      }
+
+      private void Tick(Faction faction)
+      {
+        var p = faction.Player;
+        if (Progress == QuestProgress.Complete || p == null)
+        {
+          ClearVisuals();
+          _poll?.Stop();
+          _poll = null;
+          return;
+        }
+
+        var channeller = FindChanneller(p);
+        if (channeller == null)
+        {
+          if (_held > 0)
+          {
+            _held = 0;
+            SetDescription("Channel at the " + _areaName + " Stasis Chamber for 20 seconds (0/20 s)");
+          }
+
+          ClearVisuals();
+          return;
+        }
+
+        _held++;
+        var ux = GetUnitX(channeller);
+        var uy = GetUnitY(channeller);
+        if (_fx == null)
+        {
+          _fx = AddSpecialEffectTarget("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl", channeller, "origin");
+          _beam = AddLightningEx("DRAM", true, ux, uy, 90f, _x, _y, 160f);
+          SetUnitAnimation(channeller, "channel");
+        }
+        else if (_beam != null)
+        {
+          MoveLightningEx(_beam, true, ux, uy, 90f, _x, _y, 160f);
+        }
+
+        if (_tag == null)
+        {
+          _tag = CreateTextTag();
+          SetTextTagPermanent(_tag, true);
+        }
+
+        var rem = ChannelSeconds - _held;
+        SetTextTagText(_tag, "|cffaa88ffBreaching " + _areaName + ": " + I2S(rem > 0 ? rem : 0) + "s|r", 0.024f);
+        SetTextTagPos(_tag, _x - 80f, _y, 140f);
+        SetDescription("Channel at the " + _areaName + " Stasis Chamber for 20 seconds ({n}/20 s)", ("{n}", I2S(_held)));
+
+        if (_held < ChannelSeconds)
+        {
+          return;
+        }
+
+        ClearVisuals();
+        if (_chamber != null && GetUnitTypeId(_chamber) != 0)
+        {
+          SetUnitOwner(_chamber, p, true);
+        }
+
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\ManaBurn\\ManaBurnTarget.mdl", _x, _y));
+        for (var k = 0; k < _rewardCount; k++)
+        {
+          var ox = _rewardCount == 1 ? 0f : (k == 0 ? -96f : 96f);
+          var u = CreateUnit(p, _rewardType, _x + ox, _y - 96f, 270f);
+          EtherealSoulTrader.ApplyTint(u);
+        }
+
+        DisplayTimedTextToPlayer(p, 0, 0, 12f,
+          "|cffaa88ff" + _areaName + " Stasis Chamber breached!|r Freed " + _rewardLabel + ".");
+        Progress = QuestProgress.Complete;
+        _poll?.Stop();
+        _poll = null;
+      }
+
+      private unit? FindChanneller(player p)
+      {
+        var allowAny = AiApi.IsBot(p) && !HasLivingHero(p);
         var g = CreateGroup();
-        GroupEnumUnitsInRange(g, x, y, 360f, null);
-        var ok = false;
+        GroupEnumUnitsInRange(g, _x, _y, ChannelRadius, null);
+        unit? found = null;
         unit u;
         while ((u = FirstOfGroup(g)) != null)
         {
@@ -139,15 +205,40 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
             continue;
           }
 
-          if (allowNonHero || IsUnitType(u, UNIT_TYPE_HERO))
+          if (IsUnitType(u, UNIT_TYPE_HERO))
           {
-            ok = true;
+            found = u;
+            break;
+          }
+
+          if (allowAny && found == null)
+          {
+            found = u;
+          }
+        }
+
+        DestroyGroup(g);
+        return found;
+      }
+
+      private static bool HasLivingHero(player p)
+      {
+        var g = CreateGroup();
+        GroupEnumUnitsOfPlayer(g, p, null);
+        var has = false;
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (IsUnitType(u, UNIT_TYPE_HERO) && !IsUnitIllusion(u) && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+          {
+            has = true;
             break;
           }
         }
 
         DestroyGroup(g);
-        return ok;
+        return has;
       }
     }
   }

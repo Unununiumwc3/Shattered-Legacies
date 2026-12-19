@@ -1,0 +1,341 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZac",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Awaken the Watchers"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Archaedas)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "arpx",
+      "Value": 0
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Awaken the Watchers - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Calls ancient titan Stone Watchers from the earth to fight beside Archaedas for 45 seconds.|n|n|cffffcc00Level 1|r - 1 Stone Watcher.|n|cffffcc00Level 2|r - 2 Stone Watchers.|n|cffffcc00Level 3|r - 2 empowered Stone Watchers.|n|cffffcc00Level 4|r - 3 Stone Watchers."
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl6",
+      "Value": "spiritwolf",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl6",
+      "Value": "spiritwolf",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl6",
+      "Value": "spiritwolf",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl6",
+      "Value": "spiritwolf",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 35,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 35,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 35,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Value": 35,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 90
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 105
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 120
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 135
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 400,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 400,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 400,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Value": 400,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Awaken the Watchers - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Awaken the Watchers - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Awaken the Watchers - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atp1",
+      "Value": "Awaken the Watchers - [|cffffcc00Level 4|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Awakens 1 Stone Watcher beside Archaedas for 45 seconds.",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Awakens 2 Stone Watchers beside Archaedas for 45 seconds.",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Awakens 2 stronger Stone Watchers beside Archaedas for 45 seconds.",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "aub1",
+      "Value": "Awakens 3 Stone Watchers beside Archaedas for 45 seconds.",
+      "Type": 3
+    }
+  ]
+}

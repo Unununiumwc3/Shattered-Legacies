@@ -349,6 +349,8 @@ RZao	main	used	Varimathras' ultimatum received (90s)	(Temptation condition)	Roch
 RZap	main	used	Accept: Embrace Balnazzar	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	nZh0
 RZaq	main	used	Refuse: Purge the Impostor	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	nZh0
 RZar	main	used	Balnazzar's revelation received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZas	main	used	Launch the Flying Citadels	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNNecropolis.blp	nZh0
+RZat	main	used	Dalaran and Lordaeron have used their fallbacks	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZb0	main	used	Quest Completed: Nazjatar Empire	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb1	main	used	Quest Completed: The Bloodcursed Naga	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb2	main	used	Quest Completed: Reel them back	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-

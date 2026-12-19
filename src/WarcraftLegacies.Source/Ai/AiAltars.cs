@@ -250,6 +250,10 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static bool TrainHeroes(unit altar, Faction faction, player p)
     {
+      if (!SimpleBot.ControlsHeroes(p))
+      {
+        return false; // 0.85.7 (N49): -autopilot -noheroes keeps hero training & reviving manual
+      }
       // 0.74.0: no "altar busy" test any more -- an altar that also trains units or researches (the Ashtongue's
       // Temple of the Deathsworn / Karabor, capitals with a revive ability) was never idle, so its heroes were never
       // revived. WC3 queues the order behind what the altar is doing; one hero job per altar at a time (AltarReserved).

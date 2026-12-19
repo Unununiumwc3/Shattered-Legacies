@@ -1,0 +1,293 @@
+{
+  "OldId": "ANvc",
+  "NewId": "AZa9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 3
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Sargeras Volcano"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Dummy)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVolcano.blp"
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 550,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 600,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Value": 2.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "adur",
+      "Value": 2.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "adur",
+      "Value": 2.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Value": 1.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Value": 1.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "ahdu",
+      "Value": 1.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "abuf",
+      "Value": "BNvc,BNva",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "abuf",
+      "Value": "BNvc,BNva",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "abuf",
+      "Value": "BNvc,BNva",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aeff",
+      "Value": "XNvc",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aeff",
+      "Value": "XNvc",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aeff",
+      "Value": "XNvc",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Nvc1",
+      "Value": 3,
+      "Pointer": 1
+    },
+    {
+      "Level": 2,
+      "Id": "Nvc1",
+      "Value": 3,
+      "Pointer": 1
+    },
+    {
+      "Level": 3,
+      "Id": "Nvc1",
+      "Value": 3,
+      "Pointer": 1
+    },
+    {
+      "Level": 1,
+      "Id": "Nvc2",
+      "Value": 6,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Nvc2",
+      "Value": 6,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Nvc2",
+      "Value": 6,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Nvc3",
+      "Value": 2.0,
+      "Pointer": 3,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Nvc3",
+      "Value": 2.0,
+      "Pointer": 3,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Nvc3",
+      "Value": 2.0,
+      "Pointer": 3,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Nvc4",
+      "Value": 2.5,
+      "Pointer": 4,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Nvc4",
+      "Value": 2.5,
+      "Pointer": 4,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Nvc4",
+      "Value": 2.5,
+      "Pointer": 4,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Nvc5",
+      "Value": 100.0,
+      "Pointer": 5,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Nvc5",
+      "Value": 140.0,
+      "Pointer": 5,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Nvc5",
+      "Value": 180.0,
+      "Pointer": 5,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Nvc6",
+      "Value": 0.5,
+      "Pointer": 6,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Nvc6",
+      "Value": 0.5,
+      "Pointer": 6,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Nvc6",
+      "Value": 0.5,
+      "Pointer": 6,
+      "Type": 2
+    }
+  ]
+}

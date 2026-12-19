@@ -44,12 +44,12 @@
     {
       "Id": "ides",
       "Type": 3,
-      "Value": "The furbolgs' sacred totem. Increases Strength; attacks can bash."
+      "Value": "The furbolgs\u0027 sacred totem. Increases Strength, and attacks can bash."
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffff8c00Artifact|r|nThe Sacred Ancestral Totem of the furbolgs. Increases Strength by 10; attacks can bash.|n|n|cffffcc00Its holder is the master of the Furbolgs.|r"
+      "Value": "|cffff8c00Artifact|r|nThe Sacred Ancestral Totem of the furbolgs. Increases Strength by 10, and attacks can bash.|n|n|cffffcc00Its holder is the master of the Furbolgs.|r"
     }
   ]
 }

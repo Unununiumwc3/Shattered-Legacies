@@ -45,28 +45,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
       {
         Title = "The Galak", Cp = UNIT_N02A_SOUTHERN_BARRENS, Khan = CentaurObjects.Ablinh, X = -13200f, Y = -4736f,
         Text = "Khan Ablinh's archers hunt the southern Barrens. Take the land and he rides to the oath.",
-        Reward = "Khan Ablinh and the Galak camp join; an Archer more every turn",
+        Reward = "Khan Ablinh and the Galak camp join, plus one extra Archer every turn",
         Levy = new[] { CentaurObjects.Archer },
       },
       new()
       {
         Title = "The Maraudine", Cp = UNIT_N03Z_DUROTAR, Khan = CentaurObjects.Hratha, X = -9536f, Y = -3296f,
         Text = "Khan Hratha's raiders prowl the coast of Durotar. Take Durotar and the sons of Theradras follow.",
-        Reward = "Khan Hratha and the Maraudine camp join; an Impaler more every turn",
+        Reward = "Khan Hratha and the Maraudine camp join, plus one extra Impaler every turn",
         Levy = new[] { CentaurObjects.Impaler },
       },
       new()
       {
         Title = "The Magram", Cp = UNIT_N01Y_DESOLACE, Khan = CentaurObjects.Kammah, X = -20416f, Y = -4448f,
         Text = "The Magram bow to strength alone. Take Desolace and Khan Kammah swears the oath.",
-        Reward = "Khan Kammah and the Magram camp join; an Outrunner more every turn",
+        Reward = "Khan Kammah and the Magram camp join, plus one extra Outrunner every turn",
         Levy = new[] { CentaurObjects.Outrunner },
       },
       new()
       {
         Title = "The Gelkis", Cp = UNIT_N047_SILITHUS, Khan = CentaurObjects.Shodo, X = -18240f, Y = -11840f,
         Text = "Khan Shodo's earthcallers wait at the edge of the southern desert. Take Silithus and they join the hunt.",
-        Reward = "Khan Shodo and the Gelkis camp join; a Shaman more every turn",
+        Reward = "Khan Shodo and the Gelkis camp join, plus one extra Shaman every turn",
         Levy = new[] { CentaurObjects.Shaman },
       },
     };

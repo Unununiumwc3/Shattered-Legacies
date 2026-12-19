@@ -1,0 +1,127 @@
+{
+  "OldId": "Hmkg",
+  "NewId": "HZa2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ancient Stone Watcher"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Archaedas"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Ironforge)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\GolemStatue\\GolemStatue"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGolemStormBolt.blp"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGolemStormBolt.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.25
+    },
+    {
+      "Id": "uhpm",
+      "Value": 300
+    },
+    {
+      "Id": "ustr",
+      "Value": 32
+    },
+    {
+      "Id": "uagi",
+      "Value": 14
+    },
+    {
+      "Id": "uint",
+      "Value": 20
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 3.4
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 1.2
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 1.8
+    },
+    {
+      "Id": "ua1b",
+      "Value": 34
+    },
+    {
+      "Id": "udef",
+      "Value": 5
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZac,AZad,AZae,AZaf,Aamk"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv,AZah"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Archaedas"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Archaedas"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Archaedas"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Titan keeper of Uldaman who awakens to aid Ironforge against the Old Gods. Can learn Awaken the Watchers, Bouncing Boulder, Granite Skin, and Shatter, and sinks into stone with Earthmeld."
+    }
+  ]
+}

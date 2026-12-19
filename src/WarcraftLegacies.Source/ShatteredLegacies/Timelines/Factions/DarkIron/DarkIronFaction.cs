@@ -33,7 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
         "You are playing as {faction}.\n\nThe Bronzebeard throne is empty. Your only goal: seize the Great Anvil and "
         + "turn the mountain into a black-market arsenal that out-produces every empire on the map. You care for gold, "
         + "rare ore and survival. Whoever holds your Throne Room is your master and gets a Gatebreaker every five "
-        + "turns; whoever holds your Siege Foundry holds your Mercenary Charter: he pays tribute for your mortar teams.",
+        + "turns. Whoever holds your Siege Foundry holds your Mercenary Charter and pays tribute for your mortar teams.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Dark Iron of Shadowforge")}|r"));
       ProcessObjectInfo(DarkIronObjectInfo.GetAllObjectLimits());
       ProcessObjectInfo(DarkIronForcesObjectInfo.GetAllObjectLimits()); // 0.87.0: the 24p's Dark Iron units
@@ -64,7 +64,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
     }
 
     protected override string RewardDescription =>
-      "A War Golem and a Mortar Team every turn at the Great Forge; the next level of weapons and armour";
+      "A War Golem and a Mortar Team every turn at the Great Forge, plus the next level of weapons and armour";
 
     protected override void OnComplete(Faction whichFaction) => DarkIronFallback.Arsenal(whichFaction.Player);
   }

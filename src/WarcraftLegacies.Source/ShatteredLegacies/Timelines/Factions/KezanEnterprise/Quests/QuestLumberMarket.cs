@@ -18,7 +18,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     }
 
     protected override string RewardDescription =>
-      "Shredders gain 500 hit points; +" + I2S(KezanEnterpriseConfig.LumberMarketKnowledge) + " knowledge";
+      "Shredders gain 500 hit points, plus +" + I2S(KezanEnterpriseConfig.LumberMarketKnowledge) + " knowledge";
 
     protected override void OnComplete(Faction whichFaction)
     {

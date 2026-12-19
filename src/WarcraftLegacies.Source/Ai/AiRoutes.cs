@@ -228,14 +228,22 @@ namespace WarcraftLegacies.Source.Ai
     // 0.50.1: a unit on a mission (hero visit, Ragnaros, stranded hero) walks to (x, y) the way the army does -- along
     // the route graph, so it takes ferries and portals. A plain move order cannot cross the sea: 0.50.0 removed the AI
     // ship waygates, and Maiev ("Vault of the Wardens") stood at the coast. Falls back to the plain move.
+    internal static void ForceReplan(int slot)
+    {
+      if (slot >= 0 && slot < _planAt.Length)
+      {
+        _planAt[slot] = -1000f;
+      }
+    }
+
     internal static void MoveVia(unit u, float x, float y)
     {
-      if (u == null || AiFerries.InTransit(u))
+      if (u == null || AiFerries.InTransit(u) || SimpleBot.SkipHero(GetOwningPlayer(u), u))
       {
-        return; // at sea: it continues when it lands
+        return; // at sea or manual hero
       }
 
-      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, x, y))
+      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, x, y) && !AiRouteChains.LastChainUnreachable)
       {
         AiDiag.Point(u, "move", x, y);
       }
@@ -307,12 +315,10 @@ namespace WarcraftLegacies.Source.Ai
       if (tu == null || path == null || SimpleBot.Clock - _planAt[AiTheatres.S(pid)] >= ReplanEvery)
       {
         var planned = Plan(p, pid, fac, here, t, tu, d);
-        if (planned == null && tu != null && path != null)
+        if (planned == null && tu != null && path != null && AiRouteChains.ReachableNodes(p, here, t))
         {
           // 0.46: the periodic re-plan found nothing reachable from where the group stands -- keep the target that is
-          // still valid. 0.45.0: the Fel Horde's group stood in Outland (no edge out), the re-plan returned null, the
-          // OLD picker took over, 8 s later the planner chose the Maw again: 608 target switches, each one re-ordering
-          // the whole group.
+          // still valid AND reachable under current pier/portal access (0.85.7 N86c).
           KeptOnNull++;
           _planAt[AiTheatres.S(pid)] = SimpleBot.Clock;
         }

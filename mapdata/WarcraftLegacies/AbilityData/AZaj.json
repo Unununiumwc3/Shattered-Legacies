@@ -1,0 +1,282 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZaj",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 3
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Penance"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Purged Illidan)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp"
+    },
+    {
+      "Id": "arpx",
+      "Value": 1
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Penance - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Releases purified arcane light around Illidan, healing nearby allies and damaging nearby enemies.|n|n|cffffcc00Level 1|r - 200 heal, 150 damage.|n|cffffcc00Level 2|r - 350 heal, 250 damage.|n|cffffcc00Level 3|r - 500 heal, 350 damage."
+    },
+    {
+      "Id": "arlv",
+      "Value": 6
+    },
+    {
+      "Id": "alsk",
+      "Value": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl6",
+      "Value": "roar",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl6",
+      "Value": "roar",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl6",
+      "Value": "roar",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 60,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 55,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 50,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 125
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 140
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 155
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 500,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Penance - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Penance - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Penance - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Unleashes a wave of purified arcane light around Illidan, healing nearby allies for 200 hit points and dealing 150 damage to nearby enemies.",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Unleashes a wave of purified arcane light around Illidan, healing nearby allies for 350 hit points and dealing 250 damage to nearby enemies.",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Unleashes a wave of purified arcane light around Illidan, healing nearby allies for 500 hit points and dealing 350 damage to nearby enemies.",
+      "Type": 3
+    }
+  ]
+}

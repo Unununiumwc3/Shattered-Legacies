@@ -1,0 +1,63 @@
+{
+  "OldId": "ckng",
+  "NewId": "IZa3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AIx5"
+    },
+    {
+      "Id": "idrp",
+      "Value": 1
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ihtp",
+      "Value": 500000
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeartOfAszune.blp"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Heart of Iso\u0027rath"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Heart of Iso\u0027rath"
+    },
+    {
+      "Id": "ides",
+      "Type": 3,
+      "Value": "Increases all attributes by 5 and has a 15% chance on attack to drive non-hero enemies mad for 5 seconds."
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffff8c00Artifact|r|nIncreases Strength, Agility, and Intelligence by 5. Attacks have a 15% chance to drive a non-hero enemy mad for 5 seconds, forcing it to attack its nearest ally.|n|cffffcc00Lore|r|n|cffffdeadCarved from the still-beating core of the Maw of Madness beneath Twilight Highlands.|r"
+    }
+  ]
+}

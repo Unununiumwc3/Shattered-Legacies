@@ -59,6 +59,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int KaldoreiAccordCond = 1381655373; // RZcM
     internal const int FormTheHorde = 1381655630; // RZdN (0.83.0 N22)
     internal const int FormTheHordeCond = 1381655374; // RZcN
+    internal const int ScourgeCitadels = 1381654899; // RZas (0.87.0 N20)
+    internal const int ScourgeCitadelsCond = 1381654900; // RZat
     internal const int EliteStormwindA = 1381655857; // RZe1 Stormwind Champions
     internal const int EliteStormwindB = 1381656369; // RZg1 Conjurers
     internal const int EliteLordaeronA = 1381655858; // RZe2 Paladins

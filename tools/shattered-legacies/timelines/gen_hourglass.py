@@ -42,8 +42,8 @@ EXTRA = ["RZq2", "RZgX", "RZgY", "RZx8", "RZy6"]  # 0.81.2: RZx8 Fell the Ashenv
 # Stormwind, Ironforge and Kul Tiras while the alliance stands). Button (3, 0): free on their Hourglasses.
 LEAVE_ALLIANCE = "RZa1"
 LEAVE_ALLIANCE_TEXT = ("Your kingdom votes to leave the Great Alliance. It breaks only when every southern kingdom still "
-                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes before minute 30; "
-                       "10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
+                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes before minute 30, "
+                       "or 10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
                        "When it ends, North and South are at war. The vote cannot be taken back.")
 # 0.83.0 (N22): Late-game diplomatic accords at button (2, 1) (Events/DiplomaticAccords.cs)
 KALDOREI_ACCORD = ("RZdM", "RZcM", "Join the Kaldorei Accord",
@@ -56,21 +56,26 @@ FORM_THE_HORDE = ("RZdN", "RZcN", "Form the Horde",
                   "Forms once at least three eligible members (including all living core Horde) have voted. "
                   "Once joined, no member may leave.",
                   "Free Forsaken or Sunfury present", "BTNThrall")
+# 0.87.0 (N20): Scourge Flying Citadels research at button (2, 0) (Events/ScourgeFlyingCitadels.cs; hidden for non-Scourge in EliteChoices)
+SCOURGE_CITADELS = ("RZas", "RZat", "Launch the Flying Citadels",
+                    "Deploy Naxxramas over Duskwood, followed by Naxxanar over Loch Modan and Kolramas over Drustvar "
+                    "8 minutes apart. Requires Dalaran and Lordaeron to have used their fallbacks.",
+                    "Dalaran and Lordaeron have used their fallbacks", "BTNNecropolis")
 
 # 0.84.0 (N67/N68/N69): Legion Temptation offers (buttons (0,1), (1,1), (2,1), cost 500g) & target Accept/Refuse pairs
 # (buttons (0,1) Accept, (1,1) Refuse). All use free RZa7..RZar ids.
 TEMPT_OFFERS = [
     ("OfferOrcs", "RZa7", "RZa8", (0, 1), 500, "Tempt: Whispers to the Horde",
      "Spend 500 gold to offer the weakened Orcish Horde demonic power (Burning Blade). Uses the Burning Legion's "
-     "temptation slot while pending or accepted; if they refuse, the slot reopens.",
+     "temptation slot while pending or accepted. If they refuse, the slot reopens.",
      "Orcish Horde weakened & Legion temptation slot free", "BTNFelOrcGrunt"),
     ("OfferForsaken", "RZa9", "RZaa", (1, 1), 500, "Tempt: Varimathras' Envoy",
      "Spend 500 gold to activate Varimathras' coup inside the weakened free Forsaken. Uses the Burning Legion's "
-     "temptation slot while pending or accepted; if they refuse, Varimathras defects to the Legion.",
+     "temptation slot while pending or accepted. If they refuse, Varimathras defects to the Legion.",
      "Free Forsaken weakened & Legion temptation slot free", "BTNHeroDreadLord"),
     ("OfferScarlet", "RZab", "RZac", (2, 1), 500, "Tempt: The Grand Crusader's Mask",
      "Spend 500 gold to unmask Balnazzar inside the weakened free Scarlet Crusade. Uses the Burning Legion's "
-     "temptation slot while pending or accepted; if they refuse, Saiden Dathrohan is purged.",
+     "temptation slot while pending or accepted. If they refuse, Saiden Dathrohan is purged.",
      "Free Scarlet Crusade weakened & Legion temptation slot free", "BTNDivine_Reckoning_Icon"),
 ]
 
@@ -177,7 +182,7 @@ TURNING_POINTS = [
     ("Ironforge", "Ironforge", "RZd4", "RZc4", "Fallback: Dark Iron of Shadowforge",
      "A Dark Iron force tunnels up to claim the Great Anvil: you play the Dark Iron -- Anvilrage guards, bear riders, "
      "magma tanks and golems, Dagran Thaurissan on his throne, Shadowforge opens -- sworn to whoever holds the Throne "
-     "Room; the Siege Foundry's holder gets the Mercenary Charter. They cannot be defeated.", "The Great Forge lost",
+     "Room. The Siege Foundry's holder gets the Mercenary Charter. They cannot be defeated.", "The Great Forge lost",
      "BTNHeroMountainKing"),
     ("Kultiras", "Kul'tiras", "RZd5", "RZc5", "Fallback: Gilneas",
      "When Boralus burns, King Genn Greymane opens his harbour to the Kul Tiran fleet: you play the Kingdom of Gilneas "
@@ -217,7 +222,7 @@ TURNING_POINTS = [
      "Frozen Throne lost, Lich King dead", "BTNHeroDeathKnight"),
     ("Legion", "Legion", "RZdC", "RZcC", "Fallback: Draenei",
      "The Legion beaten on Azeroth: the Exodar wakes. You play the Draenei with Prophet Velen, sworn to whoever beat "
-     "the Legion -- even an old enemy -- then to whoever holds the Exodar's bridge. The ship lands near your conqueror; "
+     "the Legion -- even an old enemy -- then to whoever holds the Exodar's bridge. The ship lands near your conqueror. "
      "\"The Dimensional Ship\" makes it fly. The rest of the Legion is lost.", "Legion Stronghold lost",
      "BTNBOSSVelen"),
     # 0.89.0 (maintainer): the Dragonmaw are Twilight's fallback now; the Fel Horde gets the Consortium (later)
@@ -267,7 +272,7 @@ def write(path, data):
 def building():
     tempt_ids = [o[1] for o in TEMPT_OFFERS] + [c[1] for c in TEMPT_CHOICES] + [c[2] for c in TEMPT_CHOICES]
     ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
-                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0]]
+                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0], SCOURGE_CITADELS[0]]
                     + tempt_ids
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
@@ -296,9 +301,9 @@ def leave_alliance():
     return {"OldId": "Roch", "NewId": LEAVE_ALLIANCE, "Unk": [0], "Modifications": mods}
 
 
-def accord_research(spec):
+def accord_research(spec, bx=2, by=1):
     rid, cid, title, text, cond, icon = spec
-    d_mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", 2), mod("gbpy", 1),
+    d_mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", bx), mod("gbpy", by),
               mod("greq", cid, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
               mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", text, 1, 3)]
     c_mods = [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", cond, 1, 3)]
@@ -363,6 +368,8 @@ def constants():
     lines.append(f"    internal const int KaldoreiAccordCond = {be(KALDOREI_ACCORD[1])}; // {KALDOREI_ACCORD[1]}")
     lines.append(f"    internal const int FormTheHorde = {be(FORM_THE_HORDE[0])}; // {FORM_THE_HORDE[0]} (0.83.0 N22)")
     lines.append(f"    internal const int FormTheHordeCond = {be(FORM_THE_HORDE[1])}; // {FORM_THE_HORDE[1]}")
+    lines.append(f"    internal const int ScourgeCitadels = {be(SCOURGE_CITADELS[0])}; // {SCOURGE_CITADELS[0]} (0.87.0 N20)")
+    lines.append(f"    internal const int ScourgeCitadelsCond = {be(SCOURGE_CITADELS[1])}; // {SCOURGE_CITADELS[1]}")
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
@@ -395,6 +402,9 @@ def main():
         d_json, c_json = accord_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[0] + ".json"), d_json)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), c_json)
+    d_sc, c_sc = accord_research(SCOURGE_CITADELS, bx=2, by=0)
+    write(os.path.join(MAP, "UpgradeData", SCOURGE_CITADELS[0] + ".json"), d_sc)
+    write(os.path.join(MAP, "UpgradeData", SCOURGE_CITADELS[1] + ".json"), c_sc)
     for spec in TEMPT_OFFERS:
         d_json, c_json = tempt_offer_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), d_json)

@@ -8,12 +8,12 @@
     {
       "Id": "ftip",
       "Type": 3,
-      "Value": "Kaja'mite Rush"
+      "Value": "Kaja\u0027mite Rush"
     },
     {
       "Id": "fube",
       "Type": 3,
-      "Value": "This unit is energized by the Kaja'mite Works; attack speed is increased by 10%."
+      "Value": "This unit is energized by the Kaja\u0027mite Works. Attack speed is increased by 10%."
     },
     {
       "Id": "fart",

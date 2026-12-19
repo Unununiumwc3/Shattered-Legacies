@@ -1,6 +1,6 @@
 [
   {
-    "TypeId": 1919381358,
+    "TypeId": 1650547310,
     "Variation": 0,
     "Position": {
       "X": 20088.918,
@@ -13,7 +13,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1919381358,
+    "SkinId": 1650547310,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,
@@ -36,7 +36,7 @@
     "CreationNumber": 2444
   },
   {
-    "TypeId": 1735225198,
+    "TypeId": 1667324526,
     "Variation": 0,
     "Position": {
       "X": 19832.617,
@@ -49,7 +49,7 @@
       "Y": 1,
       "Z": 1
     },
-    "SkinId": 1735225198,
+    "SkinId": 1667324526,
     "Flags": 2,
     "OwnerId": 24,
     "Unk1": 0,

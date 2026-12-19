@@ -113,7 +113,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffffcc00Refugees from Sentinels / The Exodar|r, sold at the Refugee Slave Camp of Everlook at half the price. Only once Sentinels / The Exodar has fallen (defeated, or its fallback); the camp's stock refills over time. Every sale pays the Bilgewater Cartel."
+      "Value": "|cffffcc00Refugees from Sentinels / The Exodar|r, sold at the Refugee Slave Camp of Everlook at half the price. Available only once Sentinels / The Exodar has fallen (defeated or fallback). The camp\u0027s stock refills over time. Every sale pays the Bilgewater Cartel."
     }
   ]
 }

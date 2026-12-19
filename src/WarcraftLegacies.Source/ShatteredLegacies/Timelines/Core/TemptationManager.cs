@@ -672,7 +672,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           HourglassData.TemptD22ScarletRefuse, HourglassData.TemptD22ScarletCond);
       }
 
-      return "offer opened for P" + I2S(GetPlayerId(target)) + " (90 s; a bot target rolls after 6 s)";
+      return "offer opened for P" + I2S(GetPlayerId(target)) + " (90 s, a bot target rolls after 6 s)";
     }
 
     // opens D19 + D20 without the orcs accepting (TriggerHordeFallout)

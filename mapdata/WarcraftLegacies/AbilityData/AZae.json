@@ -1,0 +1,201 @@
+{
+  "OldId": "AUts",
+  "NewId": "AZae",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Granite Skin"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Archaedas)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 2
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Granite Skin - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Hardens Archaedas\u0027s stone carapace, granting bonus armor and reflecting melee attack damage.|n|n|cffffcc00Level 1|r - \u002B3 armor, 15% return.|n|cffffcc00Level 2|r - \u002B6 armor, 25% return.|n|cffffcc00Level 3|r - \u002B9 armor, 35% return.|n|cffffcc00Level 4|r - \u002B12 armor, 45% return."
+    },
+    {
+      "Level": 1,
+      "Id": "Uts1",
+      "Value": 0.15,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Uts1",
+      "Value": 0.25,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Uts1",
+      "Value": 0.35,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Uts1",
+      "Value": 0.45,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Uts2",
+      "Value": 0.0,
+      "Pointer": 2,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Uts2",
+      "Value": 0.0,
+      "Pointer": 2,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Uts2",
+      "Value": 0.0,
+      "Pointer": 2,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Uts2",
+      "Value": 0.0,
+      "Pointer": 2,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Uts3",
+      "Value": 3,
+      "Pointer": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Uts3",
+      "Value": 6,
+      "Pointer": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Uts3",
+      "Value": 9,
+      "Pointer": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Uts3",
+      "Value": 12,
+      "Pointer": 3
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Granite Skin - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Granite Skin - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Granite Skin - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atp1",
+      "Value": "Granite Skin - [|cffffcc00Level 4|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Hardens Archaedas\u0027s granite hide, granting 3 bonus armor and returning 15% of melee damage to attackers.",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Hardens Archaedas\u0027s granite hide, granting 6 bonus armor and returning 25% of melee damage to attackers.",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Hardens Archaedas\u0027s granite hide, granting 9 bonus armor and returning 35% of melee damage to attackers.",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "aub1",
+      "Value": "Hardens Archaedas\u0027s granite hide, granting 12 bonus armor and returning 45% of melee damage to attackers.",
+      "Type": 3
+    }
+  ]
+}

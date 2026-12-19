@@ -8,7 +8,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Oshu'gun"
+      "Value": "Oshu\u0027gun"
     },
     {
       "Id": "umdl",
@@ -61,7 +61,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "The naaru's fallen vessel. Trains Elementalists; researches their training."
+      "Value": "The naaru\u0027s fallen vessel. Trains Elementalists and researches their training."
     },
     {
       "Id": "urac",

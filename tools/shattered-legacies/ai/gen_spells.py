@@ -89,7 +89,8 @@ CHANNEL_DEFAULT = {"Ncl2": 0, "Ncl6": "channel", "aran": 500.0, "aare": 0.0}
 UNIT_ORDERS = {"thunderbolt", "creepthunderbolt", "slow", "darkconversion", "firebolt", "hex", "polymorph",
                "entanglingroots", "frostnova", "deathcoil", "manaburn", "holybolt", "drain", "charm",
                "chainlightning", "forkedlightning", "shadowstrike", "banish", "doom", "faeriefire", "cripple",
-               "curse", "purge", "sleep", "frostarmor", "innerfire", "bloodlust", "heal", "rejuvenation"}
+               "curse", "purge", "sleep", "frostarmor", "innerfire", "bloodlust", "heal", "rejuvenation",
+               "acidbomb"}
 # 0.72.0: order strings of stock NO-target spells -- a point Channel spell with one is treated the same (not proven
 # refused, but the unit-target case was; the 0.72.0 kits got point orders instead: blizzard, earthquake, monsoon)
 NOTARGET_ORDERS = {"tranquility", "roar", "thunderclap", "stomp", "starfall", "howlofterror", "berserk", "windwalk",
@@ -331,7 +332,7 @@ def main():
                 problems.append(f"{a} {name}: item-based abilities are no-target only (rule says {r['kind']}) -- not cast")
                 continue
             units = [u for u, _ in carry[a]]
-            fork_only = all(u in sl_units and u not in wl_units for u in units)
+            fork_only = all((u in sl_units or (len(u) == 4 and u[1] == "Z" and u[2].islower())) and u not in wl_units for u in units)
             row = (a, KINDS["instant"], WHO[r["who"]], r["min"], r["radius"], r["flags"], "",
                    f"{name} -- instant {r['who']} (item-based {d.get('OldId')}); on {' '.join(units[:4])}"
                    f"{' ...' if len(units) > 4 else ''}", units)
@@ -368,7 +369,7 @@ def main():
             problems.append(f"{a} {name}: order \"{order}\" also used by {', '.join(clash)} -- not cast")
             continue
         units = [u for u, _ in carry[a]]
-        fork_only = all(u in sl_units and u not in wl_units for u in units)
+        fork_only = all((u in sl_units or (len(u) == 4 and u[1] == "Z" and u[2].islower())) and u not in wl_units for u in units)
         flags = r["flags"]
         atar = [x.strip() for x in str(field(d, "atar") or "").split(",") if x.strip()]
         if r["kind"] == "unit" and atar:
@@ -403,7 +404,7 @@ def main():
         if clash:
             notes.append(f"{a} {name}: order \"{order}\" also used by {', '.join(clash)} -- not cast")
             continue
-        fork_only = all(u in sl_units and u not in wl_units for u in units)
+        fork_only = all((u in sl_units or (len(u) == 4 and u[1] == "Z" and u[2].islower())) and u not in wl_units for u in units)
         row = (a, KINDS["instant"], WHO["self"], SUMMON_MIN, SUMMON_RADIUS, 0, order,
                f"{name} -- summon ({base}); on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}", units)
         (sl if fork_only else wl).append(row)

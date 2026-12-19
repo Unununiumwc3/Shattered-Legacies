@@ -257,11 +257,40 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    // 0.85.7 (N84): distinguishes "no route across barriers/blocked piers" from "same node / -chain off"
+    internal static bool LastChainUnreachable;
+
+    // 0.85.7 (N86c): unified reachability predicate backed by TreeFor -> RefreshAccess -> PortalAllowed -> EntryAllowed
+    internal static bool ReachableNodes(player p, int from, int to)
+    {
+      if (from < 0 || to < 0)
+      {
+        return true;
+      }
+      if (from == to)
+      {
+        return true;
+      }
+
+      AiRoutes.Ready();
+      var tb = TreeFor(p, to) * AiRouteData.Nodes;
+      return AiRoutes._rdone[tb + from];
+    }
+
+    internal static bool ReachablePoint(player p, float sx, float sy, float gx, float gy)
+    {
+      AiRoutes.Ready();
+      var from = AiRoutes.StartNode(sx, sy);
+      var to = AiRoutes.StartNode(gx, gy);
+      return ReachableNodes(p, from, to);
+    }
+
     // Orders unit u (owner p) to (x, y) as a chain. False = no chain possible (same area, unknown ground, unreachable):
-    // the caller gives the plain order.
+    // the caller gives the plain order only when !LastChainUnreachable.
     internal static bool Chain(player p, unit u, float x, float y)
     {
-      if (!AiRoutes.Chains)
+      LastChainUnreachable = false;
+      if (!AiRoutes.Chains || SimpleBot.SkipHero(p, u))
       {
         return false;
       }
@@ -277,6 +306,7 @@ namespace WarcraftLegacies.Source.Ai
       AiRoutes._tb = TreeFor(p, to) * AiRouteData.Nodes;
       if (!AiRoutes._rdone[AiRoutes._tb + from])
       {
+        LastChainUnreachable = true;
         AiRoutes.ChainFallback++;
         return false;
       }
@@ -304,7 +334,7 @@ namespace WarcraftLegacies.Source.Ai
           }
 
           // c_01 in front of the waygate, c_02 = the click on it, c_03 = its exit
-          float gx = GetUnitX(gate), gy = GetUnitY(gate);
+          AiPortals.ApproachOf(gate, out var gx, out var gy);
           var bx = AiRouteData.NodeX[node] - gx;
           var by = AiRouteData.NodeY[node] - gy;
           var bl = SquareRoot(bx * bx + by * by);

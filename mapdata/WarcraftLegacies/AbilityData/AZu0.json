@@ -308,7 +308,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Places an Ancestral Totem that heals nearby allies. Only one totem can exist at a time; recasting relocates it. Higher levels add bonus armor and attack speed."
+      "Value": "Places an Ancestral Totem that heals nearby allies. Only one totem can exist at a time. Recasting relocates it. Higher levels add bonus armor and attack speed."
     },
     {
       "Id": "atat",
@@ -349,19 +349,19 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Places an Ancestral Totem healing nearby allies. Also grants +2 armor. Recasting relocates the totem."
+      "Value": "Places an Ancestral Totem healing nearby allies. Also grants \u002B2 armor. Recasting relocates the totem."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Places an Ancestral Totem healing nearby allies. Also grants +4 armor and +10% attack speed. Recasting relocates the totem."
+      "Value": "Places an Ancestral Totem healing nearby allies. Also grants \u002B4 armor and \u002B10% attack speed. Recasting relocates the totem."
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Places an Ancestral Totem healing nearby allies. Also grants +6 armor and +20% attack speed. Recasting relocates the totem."
+      "Value": "Places an Ancestral Totem healing nearby allies. Also grants \u002B6 armor and \u002B20% attack speed. Recasting relocates the totem."
     }
   ]
 }

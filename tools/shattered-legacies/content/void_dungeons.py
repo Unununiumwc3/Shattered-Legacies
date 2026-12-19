@@ -30,7 +30,7 @@ MAP = os.path.join(ROOT, "mapdata", "WarcraftLegacies")
 OUT_CS = os.path.join(ROOT, "src", "WarcraftLegacies.Source", "ShatteredLegacies", "Dungeons", "DungeonObjects.g.cs")
 UNITS = os.path.join(MAP, "Units", "Dungeon_ControlPoints.json")
 
-AZJOL_SEAT = (-19950, -26916)  # 0.81.2: in front of the Spider Kingdom's HQ (AzjolNerub.cs)
+AZJOL_SEAT = (-19968, -26432)  # 0.86.0 (I31): centered in front of the Spider Throne (AzjolNerub.cs)
 MARKER = {10: "A0LO", 15: "A0MW", 20: "A0NR", 25: "A0NU", 30: "A0NS", 50: "A0NT"}  # income -> marker ability
 
 # 0.84: the dungeons' waygates (stock Waygate with another model; the code places them, Core/Effects/Instance.cs):
@@ -90,8 +90,8 @@ CPS = [
     ("nZvp", "HadronoxsLair", "Hadronox's Lair", "哈多诺克斯之巢", 15, -17520, -30252),
     # 0.81.2: the Scarlet island off Northrend
     ("nZvq", "ScarletHarbour", "Scarlet Harbour", "血色港口", 15, -10116, 21912),
-    # 0.83.0 (N41): Legion Stronghold CP on Argus (watched by ObjectiveLegionBroken before summon)
-    ("nZvt", "LegionStronghold", "Legion Stronghold", "军团要塞", 10, 19904, -24000),
+    # 0.83.0 (N41): Legion Stronghold CP on Argus (0.86.1 N52: worth 20 gold, won early via QuestLegionStronghold)
+    ("nZvt", "LegionStronghold", "Legion Stronghold", "军团要塞", 20, 19904, -24000),
     # 0.85.1 (maintainer): the new layout (terrain/layout_0851.py) -- Ahn'Qiraj's new land south of the Temple, the
     # Echo Isles cluster, Tel'Abim (not dungeons, but one list of the fork's CPs is simpler)
     ("nZvv", "HiveRegal", "Hive'Regal", "雷戈虫巢", 15, -23040, -21632),
@@ -105,6 +105,8 @@ CPS = [
     ("nZh9", "TwilightBaseCamp", "Twilight Base Camp", "暮光营地", 10, -22416, -13712),
     # 0.85.3 (maintainer): Theramore needs a CP -- in the town, clear of its preplaced buildings
     ("nZh8", "TheramoreIsle", "Theramore Isle", "塞拉摩岛", 10, -7036, -9308),
+    # 0.86.0 (N86a): The Nexus CP (Coldarra, Northrend)
+    ("nZh3", "TheNexus", "The Nexus", "魔枢", 15, -9600, 17408),
 ]
 
 

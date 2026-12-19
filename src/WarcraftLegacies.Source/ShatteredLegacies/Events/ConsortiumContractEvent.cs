@@ -248,7 +248,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       protected override string RewardDescription =>
-        "Take control of the Void Rift to awaken Dimensius the All-Devouring; slaying him drops the Heart of Dimensius and unlocks the Consortium's Contract";
+        "Take control of the Void Rift to awaken Dimensius the All-Devouring. Slaying him drops the Heart of Dimensius and unlocks the Consortium's Contract";
 
       protected override void OnComplete(Faction completingFaction)
       {

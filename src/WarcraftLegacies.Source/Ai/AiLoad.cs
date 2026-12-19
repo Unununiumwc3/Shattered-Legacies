@@ -195,7 +195,8 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Apply(int pid, unit u)
     {
-      if (Mode == AiAb.Off || !AiAb.For(Mode, pid, AiAb.BitGuard) || _applied.Contains(u))
+      if (Mode == AiAb.Off || !AiAb.For(Mode, pid, AiAb.BitGuard) || _applied.Contains(u)
+          || SimpleBot.SkipHero(Player(pid), u))
       {
         return;
       }
@@ -216,7 +217,8 @@ namespace WarcraftLegacies.Source.Ai
         var u = GetTriggerUnit();
         var p = GetOwningPlayer(u);
         var pid = GetPlayerId(p);
-        if (pid < 24 && AiAb.For(Mode, pid, AiAb.BitGuard) && SimpleBot.IsBot(p) && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        if (pid < 24 && AiAb.For(Mode, pid, AiAb.BitGuard) && SimpleBot.IsBot(p)
+            && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !SimpleBot.SkipHero(p, u))
         {
           RemoveGuardPosition(u);
           Removed++;

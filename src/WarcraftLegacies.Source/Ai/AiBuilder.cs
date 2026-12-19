@@ -65,6 +65,9 @@ namespace WarcraftLegacies.Source.Ai
     internal float BadUntil;
     internal readonly List<AiBuildProject> Projects = new();
     internal readonly Dictionary<int, AiBuildCandidates> Anchors = new(); // walking component -> cached anchor per visit
+    // 0.85.7 (N86d): overflow anchor per component when the home pocket is full (120 s cooldown)
+    internal readonly Dictionary<int, AiBuildCandidates> OverflowAnchors = new();
+    internal readonly Dictionary<int, float> OverflowUntil = new();
     internal readonly List<AiBuildCandidates> Sites = new();
     internal float SitesAt = -1000f;
     internal int SearchPhase;
@@ -87,6 +90,7 @@ namespace WarcraftLegacies.Source.Ai
     private const float ProjectTimeout = 120f; // long journeys get a chance; cancelled idle orders fail early
     private const float ConstructionTimeout = 600f; // or to finish after start
     private const float RejectedCooldown = 30f;
+    private const float OverflowCooldown = 120f; // 0.85.7 (N86d): keep fallback anchor for 120 s when home pocket is full
     private const int WantedWorkers = 2;
     private const int TargetProducers = 2;
     private const int FarmHeadroom = 12;
@@ -780,10 +784,7 @@ namespace WarcraftLegacies.Source.Ai
           {
             return;
           }
-          if (wanted == 1)
-          {
-            missing++;
-          }
+          missing++;
           if (s.OrdersThisVisit >= 8)
           {
             return;
@@ -1045,7 +1046,8 @@ namespace WarcraftLegacies.Source.Ai
       for (var fi = 0; fi < farmTypes.Count; fi++)
       {
         var ftype = farmTypes[fi];
-        if (AiProduction.ListHas(towerTypes, ftype) || !AiBuildPlan.OnAnyMenu(workers, ftype))
+        // 0.85.6 (N45): allow Tower+Farm hybrids (e.g. Ahn'Qiraj Pillar of C'thun n071); OnAnyMenu already filters non-buildable upgraded towers.
+        if (!AiBuildPlan.OnAnyMenu(workers, ftype))
         {
           continue;
         }
@@ -1190,95 +1192,127 @@ namespace WarcraftLegacies.Source.Ai
           }
           ax = anchor.AnchorX;
           ay = anchor.AnchorY;
+          if (s.OverflowAnchors.ContainsKey(comp) && s.OverflowUntil.ContainsKey(comp)
+              && SimpleBot.Clock < s.OverflowUntil[comp] && !s.OverflowAnchors[comp].AnchorFailed)
+          {
+            ax = s.OverflowAnchors[comp].AnchorX;
+            ay = s.OverflowAnchors[comp].AnchorY;
+          }
         }
         sawAnchor = true;
         // Retry distinct sites immediately for a rejected worker order; do not require a second worker.
         var halfWidth = AiBuildSites.HalfWidth(type);
-        AiBuildCandidates sites = null;
-        for (var k = 0; k < s.Sites.Count; k++)
+        for (var pass = 0; pass < 2; pass++)
         {
-          var cached = s.Sites[k];
-          if (cached.AnchorX == ax && cached.AnchorY == ay && cached.Component == comp && cached.Shore == s.Shore
-              && cached.HalfWidth == halfWidth)
+          AiBuildCandidates sites = null;
+          for (var k = 0; k < s.Sites.Count; k++)
           {
-            sites = cached;
-            break;
+            var cached = s.Sites[k];
+            if (cached.AnchorX == ax && cached.AnchorY == ay && cached.Component == comp && cached.Shore == s.Shore
+                && cached.HalfWidth == halfWidth)
+            {
+              sites = cached;
+              break;
+            }
           }
-        }
-        if (sites == null)
-        {
-          sites = new AiBuildCandidates();
-          sites.AnchorX = ax;
-          sites.AnchorY = ay;
-          sites.Component = comp;
-          sites.Shore = s.Shore;
-          sites.HalfWidth = halfWidth;
-          AiBuildSites.FindSites(p, s, sites);
-          if (sites.X.Count > 0)
+          if (sites == null)
           {
-            s.Sites.Add(sites);
+            sites = new AiBuildCandidates();
+            sites.AnchorX = ax;
+            sites.AnchorY = ay;
+            sites.Component = comp;
+            sites.Shore = s.Shore;
+            sites.HalfWidth = halfWidth;
+            AiBuildSites.FindSites(p, s, sites);
+            if (sites.X.Count > 0)
+            {
+              s.Sites.Add(sites);
+            }
           }
-        }
-        for (var attempt = 0; attempt < sites.X.Count && s.OrdersThisVisit < 8; attempt++)
-        {
-          var x = sites.X[attempt];
-          var y = sites.Y[attempt];
-          if (!AiBuildSites.StructureClear(x, y, halfWidth))
+          for (var attempt = 0; attempt < sites.X.Count && s.OrdersThisVisit < 8; attempt++)
           {
-            sites.X.RemoveAt(attempt);
-            sites.Y.RemoveAt(attempt);
-            attempt--;
-            continue;
+            var x = sites.X[attempt];
+            var y = sites.Y[attempt];
+            if (!AiBuildSites.StructureClear(x, y, halfWidth))
+            {
+              sites.X.RemoveAt(attempt);
+              sites.Y.RemoveAt(attempt);
+              attempt--;
+              continue;
+            }
+            sawSite = true;
+            // The grant covers the order and any outstanding cost at the site.
+            var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD);
+            var lumber = GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER);
+            var bonus = SimpleBot.HasPerks(p);
+            var costGold = GetUnitGoldCost(type);
+            var costLumber = GetUnitWoodCost(type);
+            if (bonus)
+            {
+              SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold + costGold);
+              SetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER, lumber + costLumber);
+            }
+            s.OrdersThisVisit++;
+            BuildOrders++;
+            SimpleBot.ProdOps++;
+            var pr = new AiBuildProject();
+            pr.Worker = worker;
+            pr.Type = type;
+            pr.X = x;
+            pr.Y = y;
+            pr.OrderedAt = SimpleBot.Clock;
+            pr.NewBase = expansion;
+            pr.Subsidized = bonus;
+            s.Projects.Add(pr);
+            var accepted = IssueBuildOrderById(worker, type, x, y);
+            // For accepted orders keep exactly the uncharged subsidy until start.
+            // Observe gold and lumber independently (either cost can be zero).
+            var heldGold = bonus ? GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) - gold : 0;
+            var heldWood = bonus ? GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER) - lumber : 0;
+            if (bonus && !accepted)
+            {
+              SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold);
+              SetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER, lumber);
+            }
+            if (!accepted)
+            {
+              s.Projects.Remove(pr);
+              rejectedOrders++;
+              continue;
+            }
+            if (pr.Building == null)
+            {
+              pr.TravelGold = heldGold;
+              pr.TravelLumber = heldWood;
+            }
+            Request(p);
+            SimpleBot.Log("builder: " + SimpleBot.FacName(p) + " ordered " + GetObjectName(type)
+                             + (fixedAnchor ? " forward" : " local") + " at " + I2S(R2I(x)) + "," + I2S(R2I(y)));
+            return true;
           }
-          sawSite = true;
-          // The grant covers the order and any outstanding cost at the site.
-          var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD);
-          var lumber = GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER);
-          var bonus = SimpleBot.HasPerks(p);
-          var costGold = GetUnitGoldCost(type);
-          var costLumber = GetUnitWoodCost(type);
-          if (bonus)
+
+          // 0.85.7 (N86d): primary anchor pocket is full -> try a secondary reachable safe CP anchor (120 s cooldown).
+          if (pass == 0 && !fixedAnchor && s.OrdersThisVisit < 8
+              && (!s.OverflowUntil.ContainsKey(comp) || SimpleBot.Clock >= s.OverflowUntil[comp]))
           {
-            SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold + costGold);
-            SetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER, lumber + costLumber);
+            var ov = new AiBuildCandidates();
+            if (AiBuildSites.FallbackAnchor(p, comp, ax, ay, worker, out var fx, out var fy))
+            {
+              ov.AnchorX = fx;
+              ov.AnchorY = fy;
+              s.OverflowAnchors[comp] = ov;
+              s.OverflowUntil[comp] = SimpleBot.Clock + OverflowCooldown;
+              ax = fx;
+              ay = fy;
+              SimpleBot.Log("builder: " + SimpleBot.FacName(p) + " home pocket full -> overflow anchor "
+                            + I2S(R2I(ax)) + "," + I2S(R2I(ay)));
+              continue;
+            }
+            ov.AnchorFailed = true;
+            s.OverflowAnchors[comp] = ov;
+            s.OverflowUntil[comp] = SimpleBot.Clock + OverflowCooldown;
           }
-          s.OrdersThisVisit++;
-          BuildOrders++;
-          SimpleBot.ProdOps++;
-          var pr = new AiBuildProject();
-          pr.Worker = worker;
-          pr.Type = type;
-          pr.X = x;
-          pr.Y = y;
-          pr.OrderedAt = SimpleBot.Clock;
-          pr.NewBase = expansion;
-          pr.Subsidized = bonus;
-          s.Projects.Add(pr);
-          var accepted = IssueBuildOrderById(worker, type, x, y);
-          // For accepted orders keep exactly the uncharged subsidy until start.
-          // Observe gold and lumber independently (either cost can be zero).
-          var heldGold = bonus ? GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) - gold : 0;
-          var heldWood = bonus ? GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER) - lumber : 0;
-          if (bonus && !accepted)
-          {
-            SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold);
-            SetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER, lumber);
-          }
-          if (!accepted)
-          {
-            s.Projects.Remove(pr);
-            rejectedOrders++;
-            continue;
-          }
-          if (pr.Building == null)
-          {
-            pr.TravelGold = heldGold;
-            pr.TravelLumber = heldWood;
-          }
-          Request(p);
-          SimpleBot.Log("builder: " + SimpleBot.FacName(p) + " ordered " + GetObjectName(type)
-                           + (fixedAnchor ? " forward" : " local") + " at " + I2S(R2I(x)) + "," + I2S(R2I(y)));
-          return true;
+          break;
         }
       }
       // A map-owned neutral structure near the HQ used to make Safe() reject every site.

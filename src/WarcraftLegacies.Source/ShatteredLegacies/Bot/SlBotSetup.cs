@@ -119,6 +119,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
           UNIT_UANB_KING_OF_AZJOL_NERUB_SCOURGE, UNIT_U00A_SCOURGE_COMMANDER_SCOURGE, EbonBladeFallback.Heroes[0] });
       // 0.83.0 (N41): Legion Stronghold CP on Argus
       AiApi.AddArgusNode(DungeonObjects.LegionStronghold);
+      // 0.86.0 (N86a): The Nexus CP (Northrend)
+      AiApi.AddNorthernNode(DungeonObjects.TheNexus);
+      // 0.87.0 (N19/N20/N48/N8): Half-Demon Maiev family, Scourge Flying Citadels HQ+non-army, Archaedas Ironforge hero, Iso'rath non-army
+      AiApi.RegisterHeroFamily(UNIT_EWRD_LEADER_OF_THE_WATCHERS_SENTINELS, ChainedIllidanEvent.HalfDemonMaievId);
+      AiApi.AddHeadquarters("Scourge", ScourgeFlyingCitadels.CitadelTypeId);
+      AiApi.RegisterNonArmyUnitType(ScourgeFlyingCitadels.CitadelTypeId);
+      AiApi.RegisterNonArmyUnitType(MawOfMadness.IsorathId);
+      AiApi.RegisterHeroes("Ironforge", new List<int>
+      {
+        UNIT_HMBR_HIGH_THANE_OF_THE_BRONZEBEARDS_IRONFORGE,
+        UNIT_H00S_KING_OF_KHAZ_MODAN_IRONFORGE,
+        UNIT_H028_THANE_OF_AERIE_PEAK_IRONFORGE,
+        UNIT_H03G_EMPEROR_OF_BLACKROCK_IRONFORGE,
+        ArchaedasEvent.ArchaedasId
+      });
       AiApi.RegisterHeroes(DragonmawFaction.FactionName, new List<int> { DragonmawObjects.Nekrosh, DragonmawObjects.Zuluhed });
       AiApi.RegisterHeroes(KezanEnterpriseConfig.Name, new List<int>
         { KezanEnterpriseObjects.Gallywix, KezanEnterpriseObjects.Gazlowe, KezanEnterpriseObjects.Noggenfogger });

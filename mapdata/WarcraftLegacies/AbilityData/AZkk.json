@@ -102,7 +102,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Enhances other Tinker abilities with each level learned:|n|n|cffffcc00Cluster Rockets|r - Larger Area.|n|cffffcc00Pocket Factory|r - Builds Clockwerk Goblins more quickly.|n|cffffcc00Robo-Goblin|r - Increases armor and Strength; enhances Demolish.|n|nAlso gives bonus damage and increases the Tinker's movement speed.|n|n|cffffcc00Level 1|r - +<AZkk,DataB1> damage, +<AZkk,DataA1,%>% movement.|n|cffffcc00Level 2|r - +<AZkk,DataB2> damage, +<AZkk,DataA2,%>% movement.|n|cffffcc00Level 3|r - +<AZkk,DataB3> damage, +<AZkk,DataA3,%>% movement.|n|cffffcc00Level 4|r - +9 damage, +40% movement."
+      "Value": "Enhances other Tinker abilities with each level learned:|n|n|cffffcc00Cluster Rockets|r - Larger Area.|n|cffffcc00Pocket Factory|r - Builds Clockwerk Goblins more quickly.|n|cffffcc00Robo-Goblin|r - Increases armor and Strength, and enhances Demolish.|n|nAlso gives bonus damage and increases the Tinker\u0027s movement speed.|n|n|cffffcc00Level 1|r - \u002B\u003CAZkk,DataB1\u003E damage, \u002B\u003CAZkk,DataA1,%\u003E% movement.|n|cffffcc00Level 2|r - \u002B\u003CAZkk,DataB2\u003E damage, \u002B\u003CAZkk,DataA2,%\u003E% movement.|n|cffffcc00Level 3|r - \u002B\u003CAZkk,DataB3\u003E damage, \u002B\u003CAZkk,DataA3,%\u003E% movement.|n|cffffcc00Level 4|r - \u002B9 damage, \u002B40% movement."
     },
     {
       "Level": 4,
@@ -114,7 +114,7 @@
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Improves other Tinker abilities, gives <AZkk,DataB4> attack damage and increases Tinker movement speed by <AZkk,DataA4,%>%."
+      "Value": "Improves other Tinker abilities, gives \u003CAZkk,DataB4\u003E attack damage and increases Tinker movement speed by \u003CAZkk,DataA4,%\u003E%."
     }
   ],
   "NewId": "AZkk"

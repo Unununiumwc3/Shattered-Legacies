@@ -200,7 +200,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
         }
 
         UnitDamageTarget(caster, u, dmg, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
-        dummy.CastUnit(caster, NafienSpells.ChargeStunId, ORDER_FIREBOLT, level, u, DummyCastOriginType.Target);
+        // 0.85.6: AZu6 is based on ACtb (order "creepthunderbolt"), not firebolt.
+        dummy.CastUnit(caster, NafienSpells.ChargeStunId, ORDER_CREEP_THUNDERBOLT, level, u, DummyCastOriginType.Target);
       }
 
       DestroyGroup(g);

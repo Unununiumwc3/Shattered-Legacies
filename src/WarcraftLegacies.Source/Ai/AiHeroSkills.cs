@@ -70,7 +70,8 @@ namespace WarcraftLegacies.Source.Ai
     private static void OnLevel()
     {
       var u = GetLevelingUnit();
-      if (SimpleBot.IsBot(GetOwningPlayer(u)))
+      var owner = GetOwningPlayer(u);
+      if (SimpleBot.IsBot(owner) && SimpleBot.ControlsHeroes(owner))
       {
         Learn(u);
       }
@@ -83,6 +84,10 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < SimpleBot.Bots.Count; i++)
       {
         var p = SimpleBot.Bots[i];
+        if (!SimpleBot.ControlsHeroes(p))
+        {
+          continue;
+        }
         GroupEnumUnitsOfPlayer(g, p, null);
         unit u;
         while ((u = FirstOfGroup(g)) != null)
@@ -100,6 +105,10 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void Learn(unit u)
     {
+      if (SimpleBot.SkipHero(GetOwningPlayer(u), u))
+      {
+        return;
+      }
       var t = GetUnitTypeId(u);
       if (!AiData.HeroSkills.ContainsKey(t))
       {

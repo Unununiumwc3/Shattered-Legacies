@@ -13,6 +13,39 @@ namespace MacroTools.Extensions;
 /// </summary>
 public static class RectangleExtensions
 {
+  // [SL] 0.85.6 (I33): idempotent guard for PrepareUnitsForRescue / Rescue counting-pause (BlzPauseUnitEx).
+  // Only Add/Contains/Remove -- never iterate a HashSet<unit> (CSharp.lua next() order).
+  internal static HashSet<unit> PreparedForRescue = new();
+  private static bool _rescueDeathCleanupHooked;
+
+  private static void EnsureRescueCleanup()
+  {
+    if (_rescueDeathCleanupHooked)
+    {
+      return;
+    }
+
+    _rescueDeathCleanupHooked = true;
+    var trig = trigger.Create();
+    for (var i = 0; i < 28; i++)
+    {
+      trig.RegisterPlayerUnitEvent(player.Create(i), playerunitevent.Death, null);
+    }
+
+    trig.AddAction(() =>
+    {
+      var dead = GetTriggerUnit();
+      if (dead != null)
+      {
+        PreparedForRescue.Remove(dead);
+      }
+    });
+  }
+
+  internal static bool ConsumeRescuePause(unit whichUnit) => PreparedForRescue.Remove(whichUnit);
+
+  internal static void ClearRescuePause(unit whichUnit) => PreparedForRescue.Remove(whichUnit);
+
   /// <summary>
   /// Causes the provided sound to be played as ambience whenever a player has their camera near this <see cref="Rectangle"/>.
   /// </summary>
@@ -113,12 +146,19 @@ public static class RectangleExtensions
   private static List<unit> PrepareUnitsForRescue(this Rectangle rectangle, bool hideUnits, bool hideStructures,
     Func<unit, bool> filter)
   {
+    EnsureRescueCleanup();
     var group = GlobalGroup
       .EnumUnitsInRect(rectangle)
       .Where(x => x.Owner == player.NeutralPassive && filter.Invoke(x))
       .ToList();
     foreach (var unit in group)
     {
+      if (GetUnitState(unit, UNIT_STATE_LIFE) <= 0.405f || GetUnitTypeId(unit) == 0)
+      {
+        PreparedForRescue.Remove(unit);
+        continue;
+      }
+
       if (unit.IsUnitType(unittype.Structure) && hideStructures && !unit.IsUnitType(unittype.Ancient) ||
           !unit.IsUnitType(unittype.Structure) && hideUnits)
       {
@@ -126,7 +166,11 @@ public static class RectangleExtensions
       }
 
       unit.IsInvulnerable = true;
-      unit.SetPausedEx(true);
+      // [SL] 0.85.6 (I33): pause only once so overlapping PrepareUnitsForRescue calls do not double-pause
+      if (PreparedForRescue.Add(unit))
+      {
+        unit.SetPausedEx(true);
+      }
     }
 
     return group;

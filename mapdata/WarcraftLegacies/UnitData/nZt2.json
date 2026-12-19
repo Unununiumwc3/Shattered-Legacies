@@ -36,7 +36,7 @@
     },
     {
       "Id": "ufma",
-      "Value": 0
+      "Value": 60
     },
     {
       "Id": "usca",
@@ -46,7 +46,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "The Brotherhood's hideout in the Deadmines. The turn's bandits muster here."
+      "Value": "The Brotherhood\u0027s hideout in the Deadmines. The turn\u0027s bandits muster here."
     }
   ]
 }

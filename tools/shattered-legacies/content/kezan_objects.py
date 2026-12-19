@@ -249,8 +249,8 @@ def camps():
                  {"Id": "ubpy", "Value": slot // 3}, {"Id": "unsf", "Type": 3, "Value": "(Refugee, " + shown + ")"},
                  {"Id": "utub", "Type": 3,
                   "Value": "|cffffcc00Refugees from " + shown + "|r, sold at the Refugee Slave Camp of " + town
-                           + " at half the price. Only once " + shown + " has fallen (defeated, or its fallback); the "
-                           "camp's stock refills over time. Every sale pays the Bilgewater Cartel."}]
+                           + " at half the price. Available only once " + shown + " has fallen (defeated or fallback). "
+                           "The camp's stock refills over time. Every sale pays the Bilgewater Cartel."}]
         write("UnitData", code, {"OldId": base, "NewId": code, "Unk": [0], "Modifications": mods})
         write("UpgradeData", res, {"OldId": "Roch", "NewId": res, "Unk": [0], "Modifications": [
             {"Level": 1, "Id": "gnam", "Type": 3, "Value": "No refugees from " + shown + " yet"},
@@ -271,7 +271,7 @@ def camps():
             {"Id": "ugol", "Value": 0}, {"Id": "ulum", "Value": 0}, {"Id": "ufma", "Value": 0},
             {"Id": "urac", "Type": 3, "Value": "other"},
             {"Id": "utub", "Type": 3, "Value": "Survivors of fallen kingdoms, bound by Kezan contracts. Whoever "
-             "rules " + town + " buys them here; every sale pays the Bilgewater Cartel."}]})
+             "rules " + town + " buys them here. Every sale pays the Bilgewater Cartel."}]})
         camp_codes.append(code)
     write_cs(units, camp_codes)
     write_object_info(info, camp_codes)

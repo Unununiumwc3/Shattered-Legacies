@@ -51,7 +51,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private static bool IsKaldoreiEligible(player p)
     {
-      if (KaldoreiFormed || GreatAlliance.Standing || GreatAlliance.Now < KaldoreiUnlockSeconds)
+      if (KaldoreiFormed || GreatAlliance.Standing || DesperationAlliance.Formed || GreatAlliance.Now < KaldoreiUnlockSeconds)
       {
         return false;
       }

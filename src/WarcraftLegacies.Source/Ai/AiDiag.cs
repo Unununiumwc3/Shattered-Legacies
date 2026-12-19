@@ -592,6 +592,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static bool Point(unit u, string order, float x, float y)
     {
+      SimpleBot.AuditOrder(u);
       if (RuntimeTrace.NativeDetails) RuntimeTrace.Record("native begin point unit=" + I2S(GetHandleId(u)) + " type=" + I2S(GetUnitTypeId(u)) + " order=" + order + " x=" + R2S(x) + " y=" + R2S(y));
       var result = IssuePointOrder(u, order, x, y);
       if (RuntimeTrace.NativeDetails) RuntimeTrace.Record("native end point result=" + result);
@@ -600,6 +601,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static bool PointId(unit u, int order, float x, float y)
     {
+      SimpleBot.AuditOrder(u);
       if (RuntimeTrace.NativeDetails) RuntimeTrace.Record("native begin point unit=" + I2S(GetHandleId(u)) + " type=" + I2S(GetUnitTypeId(u)) + " order=" + I2S(order) + " x=" + R2S(x) + " y=" + R2S(y));
       var result = IssuePointOrderById(u, order, x, y);
       if (RuntimeTrace.NativeDetails) RuntimeTrace.Record("native end point result=" + result);
@@ -608,6 +610,7 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static bool TargetId(unit u, int order, widget target)
     {
+      SimpleBot.AuditOrder(u);
       if (RuntimeTrace.NativeDetails) RuntimeTrace.Record("native begin target unit=" + I2S(GetHandleId(u)) + " order=" + I2S(order) + " target=" + I2S(GetHandleId(target)));
       var result = IssueTargetOrderById(u, order, target);
       if (RuntimeTrace.NativeDetails) RuntimeTrace.Record("native end target result=" + result);

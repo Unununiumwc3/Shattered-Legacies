@@ -102,6 +102,15 @@ A0QK   point    ally   3    -       -      Mass Enrage (Hakkar, 0.84.0 N59/N68):
 AZa2   skip     -      -    -       -      Corrupt Teldrassil (Xavius, 0.84.0 N61): Teldrassil script event (SatyrCorruption)
 AZa3   skip     -      -    -       -      Awaken Dimensius (Void Rift, 0.84.0 N65): quest building spell (ConsortiumContractEvent)
 AZa4   skip     -      -    -       -      Unload Flyers (AirTransport, 0.84.0 C6): human naval transport unload spell
+AZaj   instant  enemy  3    500     -      Penance (Purged Illidan, 0.87.0 N19): AoE heal allies + arcane damage enemies
+AZa7   instant  enemy  3    1000    -      Meteor Starfall (Avatar of Sargeras, 0.87.0 N30): 30s unchanneled meteor storm
+AZa8   instant  enemy  4    900     -      Cataclysmic Eruption (Avatar of Sargeras, 0.87.0 N30): 4-volcano channel
+AZac   instant  enemy  2    500     -      Awaken the Watchers (Archaedas, 0.87.0 N48): summons Stone Watchers
+AZad   unit     enemy  -    -       -      Bouncing Boulder (Archaedas, 0.87.0 N48): chain stun boulder
+AZah   instant  self   -    400     hurt   Earthmeld (Archaedas, 0.87.0 N48): 4s invulnerable stone burrow + heal
+AZak   skip     -      -    -       -      Tentacle Slam (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
+AZal   skip     -      -    -       -      Nightmare (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
+AZam   skip     -      -    -       -      Digestive Acid (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

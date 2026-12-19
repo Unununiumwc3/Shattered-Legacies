@@ -75,6 +75,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       AiState.TakenOver.Remove(GetPlayerId(p));
       AiState.Autopilot.Remove(GetPlayerId(p));
+      AiState.AutopilotNoHeroes.Remove(GetPlayerId(p));
       if (SimpleBot.IsBot(p))
       {
         SimpleBot.RemoveBot(p);
@@ -281,6 +282,19 @@ namespace WarcraftLegacies.Source.Ai
     public static void SetBudgetBase(string factionName, int baseFood)
     {
       AiBudget.SetBase(factionName, baseFood);
+    }
+
+    // 0.85.7 (N84): register a walkable approach point for a waygate standing on an unwalkable ramp (e.g. Aqir Tunnel)
+    public static void SetPortalApproach(unit gate, float ax, float ay) => AiPortals.SetApproach(gate, ax, ay);
+
+    // 0.86.0 (N86a): register a fork CP id as a northern node (for Legion betrayal handover) without fork ids in AiConfig
+    public static void AddNorthernNode(int cpUnitTypeId) => AiGraph.NorthernNodes.Add(cpUnitTypeId);
+
+    // 0.85.6: register an extra -dump / -autodump section from fork code without Ai/ referencing fork types.
+    // Distinctive 2-arg delegate signature avoids CSharp.lua delegate-type prefix collisions (LESSONS rule 9).
+    public static void AddDumpSection(string name, System.Action<List<string>, int> writer)
+    {
+      AiDump.AddExtraSection(name, writer);
     }
 
     private static void Merge(Dictionary<int, int[]> into, Dictionary<int, int[]> from)

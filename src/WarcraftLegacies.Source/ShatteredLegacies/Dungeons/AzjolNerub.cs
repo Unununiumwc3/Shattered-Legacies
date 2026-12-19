@@ -35,7 +35,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
   //   - a second door in the gate hall: the Icecrown wall between two spider statues (Icecrown Glacier).
   internal static class AzjolNerubSeat
   {
-    internal const float ThroneX = -20060f; // the throne hall's middle (open ground +-256)
+    internal const float ThroneX = -19968f; // 0.86.0 (I31): centered on throne hall (open ground +-256)
     internal const float ThroneY = -25740f;
     private const string AhnqirajName = "Ahn'qiraj";
 

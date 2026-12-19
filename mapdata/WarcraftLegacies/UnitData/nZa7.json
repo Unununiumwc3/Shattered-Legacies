@@ -1,0 +1,65 @@
+{
+  "OldId": "ngrk",
+  "NewId": "nZa7",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Earthen Fragment"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Archaedas)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\GolemStatue\\GolemStatue"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.72
+    },
+    {
+      "Id": "uhpm",
+      "Value": 650
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZag"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A living fragment of Archaedas. Cannot split again while younger than 10 seconds and reforms Archaedas once stabilized."
+    }
+  ]
+}

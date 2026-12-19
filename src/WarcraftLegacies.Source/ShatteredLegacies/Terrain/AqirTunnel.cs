@@ -1,3 +1,4 @@
+using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
@@ -36,6 +37,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       SetUnitInvulnerable(east, true);
       WaygateSetDestination(west, EastOutX, EastOutY);
       WaygateActivate(west, true);
+      // 0.85.7 (N84): west crater ramp stands on unwalkable cell 0x4E; register walkable approach point at WestOut
+      // without moving the visible gate unit so bots route through the tunnel both ways.
+      AiApi.SetPortalApproach(west, WestOutX, WestOutY);
       WaygateSetDestination(east, WestOutX, WestOutY);
       WaygateActivate(east, true);
     }

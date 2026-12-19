@@ -514,17 +514,21 @@ def main():
             t = s / nsteps
             cc = int((x0 + (x1 - x0) * t - MINX) // C)
             rr = int((y0 + (y1 - y0) * t - MINY) // C)
-            if not (0 <= cc < gw and 0 <= rr < gh) or not walk[rr * gw + cc]:
-                run_a += 1
-                tot_a += 1
-                if not (0 <= cc < gw and 0 <= rr < gh) or not terrain_walk[rr * gw + cc]:
-                    run_t += 1
-                else:
-                    run_t = 0
-                if run_t > SUBDIV_TERR_RUN or run_a > SUBDIV_ALL_RUN or tot_a > SUBDIV_ALL_TOT:
+            in_bounds = 0 <= cc < gw and 0 <= rr < gh
+            # 0.86.0 (N2): check pure PathingMap terrain_walk unconditionally (LTrc rock boxes set walk=1 over cliffs)
+            if not in_bounds or not terrain_walk[rr * gw + cc]:
+                run_t += 1
+                if run_t > SUBDIV_TERR_RUN:
                     return False
             else:
-                run_a = run_t = 0
+                run_t = 0
+            if not in_bounds or not walk[rr * gw + cc]:
+                run_a += 1
+                tot_a += 1
+                if run_a > SUBDIV_ALL_RUN or tot_a > SUBDIV_ALL_TOT:
+                    return False
+            else:
+                run_a = 0
         return True
 
     rock_centers = [(sum(x for x, _ in g) / len(g), sum(y for _, y in g) / len(g)) for g in groups]
@@ -583,11 +587,12 @@ def main():
                     wcidx = sc
             wx, wy = cell_xy(wcidx)
             reused = -1
+            nxt_x, nxt_y = (x1, y1) if best_j >= npts - 1 else pts[min(npts - 1, best_j + 1)]
             for wi in range(num_cps, len(nodes)):
                 if wi == chain[-1] or wi == b:
                     continue
                 if (nodes[wi][2] - wx) ** 2 + (nodes[wi][3] - wy) ** 2 <= WAYPOINT_MERGE ** 2:
-                    if seg_ok(ax, ay, nodes[wi][2], nodes[wi][3]):
+                    if seg_ok(ax, ay, nodes[wi][2], nodes[wi][3]) and seg_ok(nodes[wi][2], nodes[wi][3], nxt_x, nxt_y):
                         reused = wi
                         break
             if reused >= 0:
@@ -599,7 +604,27 @@ def main():
             chain.append(nid)
             i = best_j
             if len(chain) > 8:
-                break
+                # 0.86.0 (N2): only stop early if the closing segment to b is actually terrain-valid
+                lx, ly = nodes[chain[-1]][2], nodes[chain[-1]][3]
+                if seg_ok(lx, ly, x1, y1) or len(chain) > 24:
+                    break
+        # 0.86.0 (N2): if the closing segment still violates terrain/obstacles, step forward without merge until valid
+        if i < npts - 1 and not seg_ok(nodes[chain[-1]][2], nodes[chain[-1]][3], x1, y1):
+            while i < npts - 1 and len(chain) <= 48:
+                ax, ay = nodes[chain[-1]][2], nodes[chain[-1]][3]
+                if seg_ok(ax, ay, x1, y1):
+                    break
+                furthest = i + 1
+                for j in range(npts - 1, i, -1):
+                    if seg_ok(ax, ay, pts[j][0], pts[j][1]):
+                        furthest = j
+                        break
+                wx, wy = pts[furthest]
+                nid = len(nodes)
+                nodes.append((1, "", wx, wy, f"area {nid}"))
+                wp_added += 1
+                chain.append(nid)
+                i = furthest
         chain.append(b)
         subdivided += 1
         # Split into straight sub-edges; preserve rock group on whichever segment(s) actually cross the rock gate

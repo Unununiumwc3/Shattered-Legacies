@@ -76,7 +76,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
 
           cp.Unit.IsVisible = true;
           cp.Unit.IsInvulnerable = false;
-          cp.Unit.SetPausedEx(false);
+          // 0.85.6 (N86b): do not call SetPausedEx(false) here -- CinematicMode pauses all units until 59s.
         }
 
         _prefallLevy = AiApi.Every("skywall prefall levy", 180f, TickPrefallLevy);
@@ -169,7 +169,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
           AiApi.GiveUnit(cp.Unit, p);
           cp.Unit.IsVisible = true;
           cp.Unit.IsInvulnerable = false;
-          cp.Unit.SetPausedEx(false);
+          // 0.85.6 (N86b): do not call SetPausedEx(false) here -- CinematicMode pauses all units until 59s.
         }
       }
 

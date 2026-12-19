@@ -343,7 +343,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < Units.Count; i++)
       {
         var u = Units[i];
-        if (GetUnitCurrentOrder(u) != 0)
+        if (GetUnitCurrentOrder(u) != 0 || SimpleBot.SkipHero(GetOwningPlayer(u), u))
         {
           continue;
         }
@@ -800,10 +800,19 @@ namespace WarcraftLegacies.Source.Ai
       return GetUnitCurrentOrder(u) == 0 && !IsNear(u, x, y, r);
     }
 
+    // 0.85.7 (N84): count of army orders suppressed because the target was in an unreachable component
+    internal static int UnreachableHolds;
+
     // 0.44: a chain along the graph when possible (AiRoutes.Chain), else one attack-move
     // 0.48.3: kind = why the order was given (AiTrack.K...; measurement only)
     internal static void Issue(unit u, float x, float y, int kind)
     {
+      var owner = GetOwningPlayer(u);
+      if (SimpleBot.SkipHero(owner, u))
+      {
+        return; // 0.85.7 (N49): never order manual heroes
+      }
+
       if (AiSpells.Channelling(u))
       {
         AiSpells.Protected++; // 0.70.0: casting / channelling a bot spell -- re-chained once it is idle (ExitPass)
@@ -811,8 +820,17 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       AiTrack.Ordered(u, x, y, kind);
-      if (AiRouteChains.Chain(GetOwningPlayer(u), u, x, y))
+      if (AiRouteChains.Chain(owner, u, x, y))
       {
+        return;
+      }
+
+      // 0.85.7 (N84): never issue a blind straight-line attack into an unreachable component (sealed Veil / enemy pier).
+      // Hold in place and trigger a bounded re-plan on the next service tick.
+      if (AiRouteChains.LastChainUnreachable)
+      {
+        UnreachableHolds++;
+        AiRoutes.ForceReplan(AiTheatres.S(GetPlayerId(owner)));
         return;
       }
 

@@ -176,7 +176,13 @@ namespace WarcraftLegacies.Source.Ai
           _dirOf[_pier[pier]] = pier; // direction index = the pier it starts from
           if (_pierNode[pier] < 0)
           {
-            _pierNode[pier] = AiRoutes.NodeAt(PierX(pier), PierY(pier));
+            var pn = AiRoutes.NodeAt(PierX(pier), PierY(pier));
+            // 0.85.7 (N86c): if pier sits in an area node (NodeType 0), snap to nearest CP node in same walking component.
+            if (pn >= 0 && AiRouteData.NodeType[pn] == 0)
+            {
+              pn = NearestCpNodeInComp(pn, PierX(pier), PierY(pier));
+            }
+            _pierNode[pier] = pn;
             if (_pierNode[pier] >= 0)
             {
               var cpType = AiRouteData.NodeType[_pierNode[pier]];
@@ -207,8 +213,37 @@ namespace WarcraftLegacies.Source.Ai
       return len;
     }
 
-    // AiRoutes.PortalAllowed: a pier is no entry while an enemy of p holds its CP (landing is always possible)
-    internal static bool EntryAllowed(player p, unit gate)
+    private static int NearestCpNodeInComp(int baseNode, float x, float y)
+    {
+      var comp = AiRouteLive.CompOfNode(baseNode);
+      var best = -1;
+      var bestD = 0f;
+      for (var n = 0; n < AiRouteData.Nodes; n++)
+      {
+        if (AiRouteData.NodeType[n] == 0)
+        {
+          continue;
+        }
+        if (comp >= 0 && AiRouteLive.CompOfNode(n) != comp)
+        {
+          continue;
+        }
+        var dx = AiRouteData.NodeX[n] - x;
+        var dy = AiRouteData.NodeY[n] - y;
+        var d = dx * dx + dy * dy;
+        if (best < 0 || d < bestD)
+        {
+          best = n;
+          bestD = d;
+        }
+      }
+
+      return best >= 0 ? best : baseNode;
+    }
+
+    // 0.85.7 (N86c): boarding requires a FRIENDLY departure pier (own, or an ally < 24); landing stays free.
+    // countRefusal is true only on real boarding/planning refusals (not 15s RefreshAccess sweeps).
+    internal static bool EntryAllowed(player p, unit gate, bool countRefusal = false)
     {
       if (p == null || gate == null || !_dirOf.ContainsKey(gate))
       {
@@ -228,12 +263,23 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var cp = SimpleBot.SafeCp(t);
-      if (cp == null || cp.Unit == null || !SimpleBot.IsEnemyCp(cp.Unit, p))
+      if (cp == null || cp.Unit == null)
       {
         return true;
       }
 
-      Blocked++;
+      var owner = GetOwningPlayer(cp.Unit);
+      var oid = GetPlayerId(owner);
+      if (owner == p || (oid < 24 && IsPlayerAlly(owner, p)))
+      {
+        return true;
+      }
+
+      if (countRefusal)
+      {
+        Blocked++;
+      }
+
       return false;
     }
 
@@ -242,8 +288,14 @@ namespace WarcraftLegacies.Source.Ai
     // AiPortals.Teleport: a ticketed unit reached pier `gate`; (dx, dy) = its final destination
     internal static void Board(unit u, unit gate, float dx, float dy)
     {
+      var owner = GetOwningPlayer(u);
+      if (SimpleBot.SkipHero(owner, u) || !EntryAllowed(owner, gate, true))
+      {
+        return; // 0.85.7 (N86c/N49): re-check friendly pier at boarding; never board manual heroes
+      }
+
       var dir = _dirOf[gate];
-      var pid = GetPlayerId(GetOwningPlayer(u));
+      var pid = GetPlayerId(owner);
       AiVoyage v = null;
       for (var i = 0; i < _voyages.Count && v == null; i++)
       {
@@ -499,16 +551,16 @@ namespace WarcraftLegacies.Source.Ai
         PauseUnit(u, false);
         ShowUnit(u, true);
         Landed++;
-        if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || SimpleBot.SkipHero(GetOwningPlayer(u), u))
         {
           continue;
         }
 
         AiTrack.Ordered(u, v.DestX[i], v.DestY[i], AiTrack.KPortal);
-        if (!AiRouteChains.Chain(GetOwningPlayer(u), u, v.DestX[i], v.DestY[i]))
+        if (!AiRouteChains.Chain(GetOwningPlayer(u), u, v.DestX[i], v.DestY[i]) && !AiRouteChains.LastChainUnreachable)
         {
           AiScheduler.CountOrder(u, v.DestX[i], v.DestY[i]);
-          IssuePointOrder(u, "attack", v.DestX[i], v.DestY[i]);
+          AiDiag.Point(u, "attack", v.DestX[i], v.DestY[i]);
         }
       }
 

@@ -216,12 +216,12 @@
     {
       "Id": "unsf",
       "Type": 3,
-      "Value": "(Refugee, Ahn'qiraj)"
+      "Value": "(Refugee, Ahn\u0027qiraj)"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffffcc00Refugees from Ahn'qiraj|r, sold at the Refugee Slave Camp of Gadgetzan at half the price. Only once Ahn'qiraj has fallen (defeated, or its fallback); the camp's stock refills over time. Every sale pays the Bilgewater Cartel."
+      "Value": "|cffffcc00Refugees from Ahn\u0027qiraj|r, sold at the Refugee Slave Camp of Gadgetzan at half the price. Available only once Ahn\u0027qiraj has fallen (defeated or fallback). The camp\u0027s stock refills over time. Every sale pays the Bilgewater Cartel."
     }
   ]
 }

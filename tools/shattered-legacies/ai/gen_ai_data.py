@@ -31,7 +31,8 @@ SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "hZk1", 
                 "hZiy", "oZu2",  # 0.87.0 the Throne of Thaurissan, the Shrine of Ursoc
                 "uZe0", "oZc0", "oZs0", "oZs3", "nZd0", "swSS",
                 "eZa0", "eZa1", "eZa2", "eZa4",  # 0.84.0 (N61/N64) Satyrs of Satyrnaar + Sulfuron Spire
-                "obar", "obea", "osld", "oalt", "otal", "o02V", "u01N"]  # 0.84.0 WL buildings extended with fork units/heroes
+                "obar", "obea", "osld", "oalt", "otal", "o02V", "u01N",  # 0.84.0 WL buildings extended with fork units/heroes
+                "e00R", "eate", "h07B"]  # 0.87.0 (N19/N48): EZa0 Maiev, EZa1 Purged Illidan, HZa2 Archaedas
 ABIL = os.path.join(us.ROOT, "mapdata", "WarcraftLegacies", "AbilityData")
 BUILDING_CATS = {"TownHall", "Keep", "Castle", "GilneasManor", "Shipyard", "Lighthouse", "Farm", "Altar", "Specialist",
                  "SiegeWorkshop", "Barracks", "Research", "Magic", "Tower", "Shop", "Teleport", "FlyingBuilding"}
@@ -117,6 +118,8 @@ def build(infos, extra_buildings):
         # 0.79.0: Sylvanas of the Forsaken (forsaken_heroes.py) -- placed by code, never trained: her skills for the
         # bot (she learned nothing before; now two ultimates, no Attribute Bonus in phases 2 and 3)
         owned_units |= {"UZa1", "UZa2", "UZa3"}
+        # 0.87.0 (N30/N8): Avatar of Sargeras & Iso'rath (spawned by script, outside an altar)
+        owned_units |= {"UZa7", "UZa9"}
     for c in sorted(owned_units):
         r = us.udata(c).get("ureq")
         if isinstance(r, str) and r.strip():

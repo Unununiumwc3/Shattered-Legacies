@@ -18,7 +18,8 @@ namespace WarcraftLegacies.Source.Ai
 
     //                                          hardest .................................... easiest
     internal static readonly string[] Names = { "Warlord", "Commander", "Veteran", "Soldier", "Recruit" };
-    internal static readonly float[] GoldSharePct = { 100.0f, 92.5f, 85.0f, 77.5f, 70.0f };
+    // 0.85.6 (N50): Recruit = 50% bot income, Warlord = 100%, evenly spaced by 12.5% (default Veteran = 75%).
+    internal static readonly float[] GoldSharePct = { 100.0f, 87.5f, 75.0f, 62.5f, 50.0f };
     internal static readonly int[] CombatIntervalSec = { 300, 450, 600, 750, 900 };
     internal static readonly int[] AbilityStartCount = { 4, 3, 3, 2, 2 };
     internal static readonly int[] AbilityIntervalSec = { 90, 120, 150, 180, 240 };

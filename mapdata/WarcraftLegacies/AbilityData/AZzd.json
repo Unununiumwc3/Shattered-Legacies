@@ -356,7 +356,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Delivers a fiery blow to a target and other around it, breaking their armour and burning them for a short period.|n|n|cffffcc00Level 1|r - Decreases armor by <AZzd,DataC1>; deals <AZzd,DataD1> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur1> seconds.|n|cffffcc00Level 2|r - Decreases armor by <AZzd,DataC2>; deals <AZzd,DataD2> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur2> seconds.|n|cffffcc00Level 3|r - Decreases armor by <AZzd,DataC3>; deals <AZzd,DataD3> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur3> seconds.|n|cffffcc00Level 4|r - Decreases armor by <AZzd,DataC4>; deals <AZzd,DataD4> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur4> seconds."
+      "Value": "Delivers a fiery blow to a target and other around it, breaking their armour and burning them for a short period.|n|n|cffffcc00Level 1|r - Decreases armor by \u003CAZzd,DataC1\u003E. Deals \u003CAZzd,DataD1\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur1\u003E seconds.|n|cffffcc00Level 2|r - Decreases armor by \u003CAZzd,DataC2\u003E. Deals \u003CAZzd,DataD2\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur2\u003E seconds.|n|cffffcc00Level 3|r - Decreases armor by \u003CAZzd,DataC3\u003E. Deals \u003CAZzd,DataD3\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur3\u003E seconds.|n|cffffcc00Level 4|r - Decreases armor by \u003CAZzd,DataC4\u003E. Deals \u003CAZzd,DataD4\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur4\u003E seconds."
     },
     {
       "Id": "atat",
@@ -396,19 +396,19 @@
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Decreases armor by <AZzd,DataC2>; deals <AZzd,DataD2> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur2> seconds."
+      "Value": "Decreases armor by \u003CAZzd,DataC2\u003E. Deals \u003CAZzd,DataD2\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur2\u003E seconds."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Decreases armor by <AZzd,DataC3>; deals <AZzd,DataD3> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur3> seconds."
+      "Value": "Decreases armor by \u003CAZzd,DataC3\u003E. Deals \u003CAZzd,DataD3\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur3\u003E seconds."
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Decreases armor by <AZzd,DataC4>; deals <AZzd,DataD4> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur4> seconds."
+      "Value": "Decreases armor by \u003CAZzd,DataC4\u003E. Deals \u003CAZzd,DataD4\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur4\u003E seconds."
     },
     {
       "Id": "auhk",
@@ -419,7 +419,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Decreases armor by <AZzd,DataC1>; deals <AZzd,DataD1> damage per second to the primary target; deals slightly less damage to nearby targets.|nLasts <AZzd,Dur1> seconds."
+      "Value": "Decreases armor by \u003CAZzd,DataC1\u003E. Deals \u003CAZzd,DataD1\u003E damage per second to the primary target and slightly less to nearby targets.|nLasts \u003CAZzd,Dur1\u003E seconds."
     }
   ]
 }

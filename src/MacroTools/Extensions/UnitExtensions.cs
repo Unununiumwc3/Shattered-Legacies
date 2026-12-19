@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using MacroTools.Cinematics;
 using MacroTools.ControlPoints;
 using MacroTools.Factions;
 using MacroTools.Legends;
@@ -15,6 +16,10 @@ namespace MacroTools.Extensions;
 public static class UnitExtensions
 {
   private const float HeroDropDist = 50; //The radius in which heroes spread out items when they drop them
+
+  // [SL] 0.85.6 (I33): regression counters for rescued-but-still-paused units
+  public static int RescuedTotalCount;
+  public static int RescuedStillPausedCount;
 
   /// <summary>
   /// Sets the unit's level to a particular value.
@@ -220,7 +225,17 @@ public static class UnitExtensions
     var whichPlayer1 = whichUnit.FoodUsed == 10 ? player.NeutralPassive : whichPlayer;
     whichUnit.SetOwner(whichPlayer1);
     whichUnit.IsVisible = true;
-    whichUnit.SetPausedEx(false);
+    // [SL] 0.85.6 (I33): unpause only if prepared by PrepareUnitsForRescue (idempotent BlzPauseUnitEx)
+    if (RectangleExtensions.ConsumeRescuePause(whichUnit))
+    {
+      whichUnit.SetPausedEx(false);
+    }
+
+    RescuedTotalCount++;
+    if (CinematicMode.State != CinematicState.Active && whichUnit.IsPaused)
+    {
+      RescuedStillPausedCount++;
+    }
 
     var asCapital = CapitalManager.GetFromUnit(whichUnit);
     if (asCapital == null || asCapital.ProtectorCount == 0)
@@ -502,6 +517,7 @@ public static class UnitExtensions
   /// </summary>
   public static void SafelyRemove(this unit whichUnit)
   {
+    RectangleExtensions.ClearRescuePause(whichUnit); // [SL] 0.85.6 (I33)
     if (whichUnit.IsUnitType(unittype.Hero))
     {
       whichUnit.DropAllItems();

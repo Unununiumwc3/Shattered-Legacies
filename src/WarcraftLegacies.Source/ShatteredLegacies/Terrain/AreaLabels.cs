@@ -130,8 +130,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       Fixed("Nerubian Tunnels", -23800f, -31264f, () => !Seals.IsClosed(Seals.NerubianTunnels));
       Fixed("Ny'alotha", -24064f, -3950f, () => !Seals.IsClosed(Seals.Nyalotha));
 
-      // the layout's passages (0.85.1)
+      // the layout's passages (0.85.1, 0.86.0 N85 west pass)
       Fixed("Un'Goro Crater", -13760f, -13200f, () => UngoroCrater.IsOpen);
+      Fixed("Un'Goro West Pass", -14895f, -13580f, () => UngoroCrater.IsOpen);
       Fixed("Uldum", -12280f, -16470f, () => UldumVeil.IsOpen);
       Fixed("Aqir Tunnel", AqirTunnel.WestX, AqirTunnel.WestY + 200f, () => true);
       Fixed("Aqir Tunnel", AqirTunnel.EastX, AqirTunnel.EastY + 200f, () => true);

@@ -167,8 +167,8 @@ def main():
     write("item", claw, "ckng", merged(mods_of("item", "I00I"), [
         n("iusa", 0), s("utip", "Claw of Ursoc"),
         s("iabi", "A0AL,A0MC"), s("unam", "Claw of Ursoc"), s("iico", BTN + "BTNClawsOfAttack.blp"),
-        s("ides", "The furbolgs' sacred totem. Increases Strength; attacks can bash."),
-        s("utub", "|cffff8c00Artifact|r|nThe Sacred Ancestral Totem of the furbolgs. Increases Strength by 10; "
+        s("ides", "The furbolgs' sacred totem. Increases Strength, and attacks can bash."),
+        s("utub", "|cffff8c00Artifact|r|nThe Sacred Ancestral Totem of the furbolgs. Increases Strength by 10, and "
                   "attacks can bash.|n|n|cffffcc00Its holder is the master of the Furbolgs.|r")]))
 
     # ------------------------------------------------------------ Majordomo's drop: Benediction
@@ -176,7 +176,7 @@ def main():
     write("item", ben, "ckng", merged(mods_of("item", "I00I"), [
         s("utip", "Benediction"),
         s("iabi", "A0BF,A03Y"), s("unam", "Benediction"), s("iico", BTN + "BTNStaffOfSanctuary.blp"),
-        s("ides", "The Eye of Divinity, from Majordomo's Cache of the Firelord. Increases Intelligence; heals."),
+        s("ides", "The Eye of Divinity, from Majordomo's Cache of the Firelord. Increases Intelligence and heals."),
         s("utub", "|cffff8c00Artifact|r|nThe Eye of Divinity, kept in Majordomo Executus' Cache of the Firelord, "
                   "awakened in its holy form. Increases Intelligence by 8. Can cast a heal on all nearby friendly "
                   "units (life, mana and armour).")]))
@@ -243,7 +243,7 @@ def main():
     plague_buff = I("ZombiePlagueBuff", "B", "buff")
     write("buff", plague_buff, "Bfae", [
         s("fnam", "Zombie Plague"), s("ftip", "Zombie Plague"),
-        s("fube", "This unit has the zombie plague; it slowly takes damage and rises as a zombie when it dies. Only "
+        s("fube", "This unit has the zombie plague. It slowly takes damage and rises as a zombie when it dies. Only "
                   "a dispel or purge cures it."),
         s("fart", BTN + "BTNPlagueCloud.blp"), s("ftat", "Abilities\\Spells\\Undead\\PlagueCloud\\PlagueCloudtarget.mdl")])
     plague = I("ZombiePlague", "A", "ability")
@@ -285,15 +285,15 @@ def main():
     write("item", pearl, "ckng", merged(mods_of("item", "I00I"), [
         s("utip", "Pearl of the Grimscale"),
         s("iabi", "AIdb,A03X"), s("unam", "Pearl of the Grimscale"), s("iico", BTN + "BTNWaterOrb.blp"),
-        s("ides", "Mmmrrrggglll's treasure. Increases all attributes; heals."),
+        s("ides", "Mmmrrrggglll's treasure. Increases all attributes and heals."),
         s("utub", "|cffff8c00Artifact|r|nThe Grimscale chieftain's hoarded pearl. Increases all attributes. Can "
                   "cast Crown Heal.")]))
     banner = I("BlackmaneWarbanner", "I", "item")
     write("item", banner, "ckng", merged(mods_of("item", "I00I"), [
         n("iusa", 0), s("utip", "Blackmane Warbanner"),
         s("iabi", "A0AL,AIcd"), s("unam", "Blackmane Warbanner"), s("iico", BTN + "BTNInv_bannerpvp_02.blp"),
-        s("ides", "Snarlmane's banner. Increases Strength; nearby allies deal more damage."),
-        s("utub", "|cffff8c00Artifact|r|nThe warbanner of the Blackmane gnolls. Increases Strength by 10; nearby "
+        s("ides", "Snarlmane's banner. Increases Strength. Nearby allies deal more damage."),
+        s("utub", "|cffff8c00Artifact|r|nThe warbanner of the Blackmane gnolls. Increases Strength by 10. Nearby "
                   "friendly units deal more damage.")]))
 
     # ------------------------------------------------------------ the harbour docks (Kalimdor <-> Northrend)

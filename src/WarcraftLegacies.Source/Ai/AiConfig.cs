@@ -521,7 +521,6 @@ public static class AiGraph
     1848652369, // Dragonblight
     1848651847, // Borean Tundra
     1848654152, // En'Kilah
-    1848659544, // The Nexus (new CP n0NX; replaces the Nexus area clear)
     1848651846, // Sholazar Basin
     1848652102, // Tirisfal Glades
     1848652100, // Silverpine Forest
@@ -667,6 +666,8 @@ public static class AiGraph
     new PortalLink(1338f, -6112f, 138f, -6662f, "hbot", "Ship to Kezan", "Ship to Kul Tiras", "ship", 30),
     // Event-gated bot transport ship between Azshara Coast and Northrend (opened by KalimdorCrossing; replaces the removed harbor waygate portal).
     new PortalLink(-4476f, 4880f, -8600f, 15400f, "hbot", "Ship to Northrend", "Ship to Azshara Coast", "ship", -1),
+    // 0.86.0 (N7): Scarlet Harbour <-> Borean Tundra pier ferry
+    new PortalLink(-9296f, 21712f, -8600f, 15400f, "hbot", "Ship to Borean Tundra", "Ship to Scarlet Harbour", "ship"),
     // 0.49: the Argus <-> Northrend (prelegion) and Argus <-> Felwood (legion) bot waygates are removed for good.
     // 0.37-0.81.2: the Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) -- removed in 0.81.3 (maintainer).
   };

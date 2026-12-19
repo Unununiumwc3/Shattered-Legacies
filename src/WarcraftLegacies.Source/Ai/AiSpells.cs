@@ -320,7 +320,7 @@ namespace WarcraftLegacies.Source.Ai
     // army pass (SimpleBot.Process): every living non-worker army unit of the bot
     internal static void Note(unit u)
     {
-      if (Mode == AiAb.Off || _known.Contains(u))
+      if (Mode == AiAb.Off || _known.Contains(u) || SimpleBot.SkipHero(GetOwningPlayer(u), u))
       {
         return;
       }
@@ -389,7 +389,8 @@ namespace WarcraftLegacies.Source.Ai
     {
       var p = GetOwningPlayer(u);
       var pid = GetPlayerId(p);
-      if (pid < 0 || pid >= 24 || !AiAb.For(Mode, pid, AiAb.BitSpells) || !SimpleBot.IsBot(p))
+      if (pid < 0 || pid >= 24 || !AiAb.For(Mode, pid, AiAb.BitSpells) || !SimpleBot.IsBot(p)
+          || SimpleBot.SkipHero(p, u))
       {
         return false;
       }

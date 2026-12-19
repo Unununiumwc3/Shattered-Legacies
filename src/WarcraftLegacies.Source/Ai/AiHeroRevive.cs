@@ -58,7 +58,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var b = 0; b < SimpleBot.Bots.Count; b++)
       {
         var p = SimpleBot.Bots[b];
-        if (SimpleBot.HasPerks(p))
+        if (SimpleBot.HasPerks(p) && SimpleBot.ControlsHeroes(p))
         {
           AiAltars.Prune(p);
           Check(p);

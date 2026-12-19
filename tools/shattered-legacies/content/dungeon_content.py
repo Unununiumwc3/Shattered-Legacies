@@ -48,14 +48,14 @@ CAMPS = [
     ("Kith'ix's Delve", -26620, -17916, [("nnwa", 2), ("nnwl", 1), ("nspr", 2)]),
     ("Ruins of Azj'Aqir", -27050, -25500, [("nnwa", 2), ("nnwr", 1), ("nnws", 1), ("nspb", 2)]),
     ("The Gilded Gate", -25150, -31250, [("nnws", 1), ("nnwa", 2), ("nnwl", 1)]),
-    # 0.81.2: Azjol-Nerub
-    ("Azjol-Nerub", -19950, -26916, [("nnwq", 1), ("nnws", 2), ("nnwa", 2), ("nnwr", 1)]),
+    # 0.81.2: Azjol-Nerub (0.86.0 I31: moved to -19968, -26432)
+    ("Azjol-Nerub", -19968, -26432, [("nnwq", 1), ("nnws", 2), ("nnwa", 2), ("nnwr", 1)]),
     ("The Brood Pit", -21916, -29716, [("nspd", 4), ("nspb", 2), ("nnwl", 1)]),
     ("Hadronox's Lair", -17520, -30252, [("nnws", 1), ("nanc", 2), ("nnwa", 1)]),
     # 0.81.2: the Scarlet island
     ("Scarlet Harbour", -10116, 21912, [("nmrl", 2), ("nmrr", 1), ("nmrm", 1), ("ntrt", 1)]),
-    # 0.83.0 (N41): Legion Stronghold CP on Argus (Neutral Hostile until summon)
-    ("Legion Stronghold", 19904, -24000, [("npfl", 3), ("nvdg", 2)]),
+    # 0.83.0 (N41, 0.86.1 N52): Legion Stronghold CP on Argus (stronger demon guard camp for early quest)
+    ("Legion Stronghold", 19904, -24000, [("npfl", 3), ("nvdg", 3), ("ners", 2), ("nerw", 1)]),
 ]
 # 0.81.2 (maintainer): creeps in the open spaces and dead ends too (no CP): spot, camp, ring
 FREE = [

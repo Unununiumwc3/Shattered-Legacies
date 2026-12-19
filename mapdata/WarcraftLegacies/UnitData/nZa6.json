@@ -8,7 +8,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Kil'jaeden the Deceiver"
+      "Value": "Kil\u0027jaeden the Deceiver"
     },
     {
       "Id": "unsf",
@@ -18,7 +18,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Commander of the Burning Legion on Argus. Directs the Legion's temptations from afar; departs if Sunfury summons him to Azeroth."
+      "Value": "Commander of the Burning Legion on Argus. Directs the Legion\u0027s temptations from afar. Departs if Sunfury summons him to Azeroth."
     },
     {
       "Id": "umdl",

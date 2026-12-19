@@ -40,8 +40,8 @@ DUNGEONS = {
             ("Gilded Gate (Tunnel Entry)", -22900, -31160),
             ("Lower Azjol Hall", -20160, -29600),
             ("Lower East Arch", -17500, -29600),
-            ("Spider Throne (Upper)", -20060, -25740),
-            ("Azjol-Nerub CP (Upper)", -19904, -26432),
+            ("Spider Throne (Upper)", -19968, -25740),
+            ("Azjol-Nerub CP (Upper)", -19968, -26432),
             ("Sapphiron Gate Arrival", -15620, -25456),
             ("Icecrown Gate Arrival", -19923, -29226),  # 0.83.1: the west archway
         ],

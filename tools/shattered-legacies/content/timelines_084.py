@@ -538,7 +538,7 @@ def build_n67_n69(ids):
     write("unit", "nZa6", "nbal", [
         s("unam", "Kil'jaeden the Deceiver"),
         s("unsf", "(Argus)"),
-        s("utub", "Commander of the Burning Legion on Argus. Directs the Legion's temptations from afar; departs if Sunfury summons him to Azeroth."),
+        s("utub", "Commander of the Burning Legion on Argus. Directs the Legion's temptations from afar. Departs if Sunfury summons him to Azeroth."),
         s("umdl", "units\\demon\\Kiljaeden\\Kiljaeden.mdl"),
         s("uico", BTN + "BTNKiljaedin.blp"),
         {"Id": "usca", "Type": 1, "Value": 2.0},

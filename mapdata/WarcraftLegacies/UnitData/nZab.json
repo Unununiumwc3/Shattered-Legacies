@@ -1,0 +1,39 @@
+{
+  "OldId": "nogr",
+  "NewId": "nZab",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ogre Warrior (Airborne)"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Northern Highlands)"
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": "fly"
+    },
+    {
+      "Id": "umvh",
+      "Type": 2,
+      "Value": 140
+    },
+    {
+      "Id": "umvf",
+      "Type": 2,
+      "Value": 140
+    },
+    {
+      "Id": "utar",
+      "Type": 3,
+      "Value": "air"
+    }
+  ]
+}

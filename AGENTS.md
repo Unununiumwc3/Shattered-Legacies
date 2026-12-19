@@ -110,6 +110,7 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
   maintainer builds `src\WarcraftLegacies.Source` first).
 - Bot data: `check_build_data.py`, `gen_spells.py --check`, `gen_upgrade_reqs.py --check`.
 - Map data changes: `tools/shattered-legacies/content/check_json.py` (types, unknown ids, `check_ability_levels.py`),
+  `check_model_paths.py`, `check_dummy_orders.py`, `check_semicolons.py` (fork-only default, gating since 0.87.1),
   `void_dungeons.py --check`, `dungeon_content.py --check`, `food_rules.py --check` (heroes cost no food, CP
   tooltips; re-run `food_rules.py` after any generator that writes heroes or CPs).
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,

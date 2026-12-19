@@ -140,7 +140,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     }
 
     protected override string RewardDescription =>
-      "All Ironforge units and heroes gain Titan-Forged Wards (-15% spell and magic damage); fails Ahn'Qiraj's Fiend of a Thousand Faces";
+      "All Ironforge units and heroes gain Titan-Forged Wards (-15% spell and magic damage). Fails Ahn'Qiraj's Fiend of a Thousand Faces";
 
     protected override void OnComplete(Faction completingFaction)
     {

@@ -102,6 +102,15 @@ namespace WarcraftLegacies.Source.Ai
     private const float RagSummonX = 12332f; // where WL's QuestRagnaros spawns him
     private const float RagSummonY = -10597f;
 
+    // 0.85.7 (N49): release Ragnaros hero if owner switched to -autopilot -noheroes
+    internal static void ReleasePlayerHeroes(player p)
+    {
+      if (SimpleBot._ragHero != null && GetOwningPlayer(SimpleBot._ragHero) == p)
+      {
+        SimpleBot._ragHero = null;
+      }
+    }
+
     internal static void RunRagnarosMission()
     {
       if (_ragDone)
@@ -141,6 +150,11 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         // phase 2: our bot owns the pedestal -- summon only with the level-12 hero standing by
+        if (!SimpleBot.ControlsHeroes(_ragBot))
+        {
+          ReleasePlayerHeroes(_ragBot);
+          return;
+        }
         if (!RagHeroValid())
         {
           SimpleBot._ragHero = SimpleBot.BestHero(_ragBot);
@@ -473,9 +487,9 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var owner = GetOwningPlayer(lu);
-      if (!SimpleBot.IsBot(owner))
+      if (!SimpleBot.IsBot(owner) || !SimpleBot.ControlsHeroes(owner))
       {
-        return; // humans keep WL's mechanic
+        return; // humans (and -autopilot -noheroes) keep WL's mechanic
       }
 
       SimpleBot.PermaDead.Add(GetUnitTypeId(lu));
@@ -961,6 +975,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         GroupRemoveUnit(g, u);
         if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_PEON) || AiState.MissionUnits.Contains(u)
+            || SimpleBot.SkipHero(p, u)
             || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || GetUnitMoveSpeed(u) <= 1f)
         {
           continue;
@@ -1084,12 +1099,13 @@ namespace WarcraftLegacies.Source.Ai
       {
         GroupRemoveUnit(g, u);
         if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_PEON)
+            || SimpleBot.SkipHero(p, u)
             || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
         {
           continue;
         }
 
-        IssuePointOrder(u, "attack", x, y);
+        AiDiag.Point(u, "attack", x, y);
         sent++;
       }
 

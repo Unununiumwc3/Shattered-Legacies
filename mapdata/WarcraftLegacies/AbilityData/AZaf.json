@@ -1,0 +1,156 @@
+{
+  "OldId": "AOre",
+  "NewId": "AZaf",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 3
+    },
+    {
+      "Id": "arlv",
+      "Value": 6
+    },
+    {
+      "Id": "alsk",
+      "Value": 3
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Shatter"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Archaedas)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEarthquake.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEarthquake.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 3
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Shatter - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "When Archaedas would fall, he shatters into Earthen Fragments (120 second cooldown). Surviving fragments reform Archaedas after 12 seconds or when casting Reform.|n|n|cffffcc00Level 1|r - 2 fragments.|n|cffffcc00Level 2|r - 3 fragments.|n|cffffcc00Level 3|r - 4 fragments."
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 120,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 120,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 120,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ore1",
+      "Value": 2.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ore1",
+      "Value": 2.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ore1",
+      "Value": 2.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Shatter - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Shatter - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Shatter - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "When fatally struck, Archaedas shatters into 2 Earthen Fragments that can reform him (120 second cooldown).",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "When fatally struck, Archaedas shatters into 3 Earthen Fragments that can reform him (120 second cooldown).",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "When fatally struck, Archaedas shatters into 4 Earthen Fragments that can reform him (120 second cooldown).",
+      "Type": 3
+    }
+  ]
+}

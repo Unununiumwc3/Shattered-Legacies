@@ -18,7 +18,7 @@ I00R	main	used	Scythe of Elune	ckng	Artifact	ReplaceableTextures\CommandButtons\
 I00S	main	used	Orb of Light	ofir	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	A0MC	nmrk,o057
 I00U	main	used	Crown of the Eastern Kingdoms	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNFireKingCrown.blp	A0A1,A0BF	-
 I00Z	main	used	Thunderfury	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNThunderfury2.blp	AIcl,AItx	-
-I011	main	used	Crown of the Triumvirate	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNNeverMeltingCrown.blp	A0A1,A0BF	-
+I011	main	used	Crown of the Triumvirate	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNNeverMeltingCrown.blp	A0A1,AZa5	-
 I012	main	used	Ashbringer	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNAshbringer2.blp	A0AL,AItx,AIvl	-
 I015	main	used	Xal'atath, Blade of the Black Empire	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNmidnightGS.blp	A03V,A0F6,AIa5,AIlf	-
 I016	main	used	Zin'rokh, Destroyer of Worlds	ofir	Artifact	ReplaceableTextures\CommandButtons\BTNHSZin'Rokhv1.blp	A0FY,A0HD,A0HE,A0U9	-
@@ -49,6 +49,10 @@ I029	main	used	Tiny War Mill	tbar	Miscellaneous	ReplaceableTextures\CommandButto
 I0WG	main	used	Warglaives of Azzinoth	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNWarglaive_of_Azzinoth.blp	-	-
 ISGC	main	used	The Scarab Gong	ckng	Artifact	ReplaceableTextures/CommandButtons/BTNScarabMedal.blp	AIl2,vAQ1	-
 IYGL	main	used	Val'anyr, Hammer of Ancient Kings	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNNatureHammer.blp	A03X,AYGS	-
+IZa0	main	used	Crest of Knowledge	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNMagicalCrystal.blp	AIi4	-
+IZa1	main	used	Sigil of Awakening	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNRunedBracers.blp	AIs4	-
+IZa2	main	used	Eye of Prophecy	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNCrystalBall.blp	AIa4	-
+IZa3	main	used	Heart of Iso'rath	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNHeartOfAszune.blp	AIx5	-
 IZb0	main	used	Summon Mur'gul Workers	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNMurgalSlave.blp	AZbn	nZbc
 IZb1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZbo	nZbc
 IZc0	main	used	Heart of Dimensius	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	AZc4,AZc5	-
@@ -157,6 +161,7 @@ I00W	24p	24p only	Summon Herald	infs	Purchasable	ReplaceableTextures\CommandButt
 I00X	24p	24p only	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	A0R0	o03X
 I00Y	24p	24p only	Summon Drone	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNnerubianSpiderLord.blp	A0YI	-
 I010	24p	24p only	Summon Gemcrafter	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNdraeneigem.blp	A098	o057
+I011	24p	changed	Crown of the Triumvirate	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNNeverMeltingCrown.blp	A0A1,A0BF	-
 I012	24p	changed	Ashbringer	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNAshbringer2.blp	A0AL,AItx,AIvl	-
 I013	24p	24p only	Summon Acolyte	infs	Purchasable	ReplaceableTextures\CommandButtons\BTNAcolyte.blp	A0PM	utom
 I014	24p	24p only	The Book of Eagle	ckng	Permanent	ReplaceableTextures\CommandButtons\BTNSorceressMaster.blp	AIi6	-

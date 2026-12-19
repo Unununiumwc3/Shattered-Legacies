@@ -42,16 +42,16 @@ def write(kind, oid, data):
 # id, title, proper name, skills, model ("" = the stock death knight), tint (r, g, b), scale, story
 HEROES = [
     ("UZe1", "Frost Knight of the Ebon Blade", "Thassarian", "AUfn,AUfu,AUdc,AUdd,Aamk", "", (170, 210, 255), 1.0,
-     "The first death knight of Acherus to break the Lich King's hold. Frost: Frost Nova, Frost Armor, Death Coil; "
-     "ultimate Death and Decay."),
+     "The first death knight of Acherus to break the Lich King's hold. Frost: Frost Nova, Frost Armor, Death Coil. "
+     "Ultimate: Death and Decay."),
     ("UZe2", "Unholy Knight of the Ebon Blade", "Koltira Deathweaver", "AUcb,AUan,AUdp,AUls,Aamk", "", (140, 255, 140),
-     1.0, "A blood elf ranger raised by the Scourge, now its bane. Unholy: Carrion Beetles, Animate Dead, Death Pact; "
-          "ultimate Locust Swarm."),
+     1.0, "A blood elf ranger raised by the Scourge, now its bane. Unholy: Carrion Beetles, Animate Dead, Death Pact. "
+          "Ultimate: Locust Swarm."),
     ("UZe3", "Blood Knight of the Ebon Blade", "Nazgrim", "AOcr,AOsh,AUav,AOww,Aamk",
      "war3mapImported\\DeathSeerV1_03.mdl", (255, 255, 255), 1.25,
-     "A Horde general who fell and rose again. Blood: Critical Strike, Shockwave, Vampiric Aura; ultimate Bladestorm."),
+     "A Horde general who fell and rose again. Blood: Critical Strike, Shockwave, Vampiric Aura. Ultimate: Bladestorm."),
     ("UZe4", "Plate Knight of the Ebon Blade", "Thoras Trollbane", "AHtb,AHtc,AOae,AHav,Aamk", "", (200, 200, 200), 1.1,
-     "The last king of Stromgarde, a horseman of Acherus. Plate: Storm Bolt, Thunder Clap, Endurance Aura; ultimate "
+     "The last king of Stromgarde, a horseman of Acherus. Plate: Storm Bolt, Thunder Clap, Endurance Aura. Ultimate: "
      "Avatar."),
 ]
 
@@ -73,7 +73,7 @@ def acherus():
         s("unam", "Acherus: The Ebon Hold"), s("utra", "UZe1,UZe2,UZe3,UZe4"), s("unsf", "(Ebon Blade)"),
         s("ures", "RZq0"),  # 0.88.0: The Ebon Hold Rises (content_088.py) -- Acherus flies
         n("ufma", 40), n("ugol", 0), n("ulum", 0), r("usca", 1.2), s("upap", "unwalkable"),
-        s("utub", "The necropolis of the Knights of the Ebon Blade. Revives its death knights; it cannot be destroyed.")]})
+        s("utub", "The necropolis of the Knights of the Ebon Blade. Revives its death knights. It cannot be destroyed.")]})
 
 
 def object_info():

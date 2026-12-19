@@ -420,6 +420,7 @@ namespace WarcraftLegacies.Source.Ai
         GroupRemoveUnit(g, u);
         SimpleBot.OpUnits++;
         if (!Alive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_PEON) || IsUnitHidden(u)
+            || SimpleBot.SkipHero(p, u)
             || IsUnitLoaded(u) || GetUnitMoveSpeed(u) <= 1f || AiFerries.InTransit(u) || AiFerries.IsBoat(u)
             || AiState.MissionUnits.Contains(u) || u == SimpleBot._ragHero || AiRitual.Owns(u) || _hold.ContainsKey(u)
             || into.Contains(u))

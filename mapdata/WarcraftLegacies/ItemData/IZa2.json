@@ -1,0 +1,63 @@
+{
+  "OldId": "ckng",
+  "NewId": "IZa2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AIa4"
+    },
+    {
+      "Id": "idrp",
+      "Value": 1
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ihtp",
+      "Value": 500000
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCrystalBall.blp"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Eye of Prophecy"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Eye of Prophecy"
+    },
+    {
+      "Id": "ides",
+      "Type": 3,
+      "Value": "Increases Agility by 4."
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffff8c00Triumvirate Relic|r|nIncreases Agility by 4.|n|nBorne by Prophet Velen across twenty-five thousand years of exile.|nCombine all three relics on one hero to forge the Crown of the Triumvirate."
+    }
+  ]
+}

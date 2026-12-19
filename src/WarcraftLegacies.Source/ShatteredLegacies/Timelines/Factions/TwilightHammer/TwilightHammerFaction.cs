@@ -33,7 +33,7 @@ public sealed class TwilightHammerFaction : Faction
     };
     IntroText = () => Loc.Format(
       "You are playing as {faction}.\n\nCho'gall's cult begins in Deepholm, in the Stonecore. Every army leaving the "
-      + "camp passes the ritual circle before Deathwing's forge and feeds him its strongest unit; he wakes after 45 "
+      + "camp passes the ritual circle before Deathwing's forge and feeds him its strongest unit. He wakes after 45 "
       + "minutes, as strong as the sacrifice made him. Fight your way along the winding lanes to Lorthuna's Gate and "
       + "perform the Ritual of the Rift to open the way to the Twilight Highlands. Retake the Southern Highlands to reclaim the Twilight Citadel, capture the Grim Batol "
       + "control point to claim its fortress and workshops, win the Dragonmaw of the port for the old pact, gather the "

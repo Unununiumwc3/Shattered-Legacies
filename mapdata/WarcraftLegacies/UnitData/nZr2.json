@@ -119,7 +119,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffffcc00Refugees from Fel Horde|r, sold at the Refugee Slave Camp of Booty Bay at half the price. Only once Fel Horde has fallen (defeated, or its fallback); the camp's stock refills over time. Every sale pays the Bilgewater Cartel."
+      "Value": "|cffffcc00Refugees from Fel Horde|r, sold at the Refugee Slave Camp of Booty Bay at half the price. Available only once Fel Horde has fallen (defeated or fallback). The camp\u0027s stock refills over time. Every sale pays the Bilgewater Cartel."
     }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "Id": "fube",
       "Type": 3,
-      "Value": "This unit is under the effects of Death Aura; it has significally decreased armor."
+      "Value": "This unit is under the effects of Death Aura. Its armor is significantly decreased."
     },
     {
       "Id": "fnam",

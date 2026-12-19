@@ -1,0 +1,225 @@
+{
+  "OldId": "ANrc",
+  "NewId": "AZaa",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 3
+    },
+    {
+      "Id": "arlv",
+      "Value": 1
+    },
+    {
+      "Id": "alsk",
+      "Value": 2
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Super Rain of Chaos"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Avatar of Sargeras)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNInfernal.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNInfernal.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 2
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Super Rain of Chaos - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Calls down a massive barrage of burning meteors, summoning Fel Infernals across a huge area.|n|n|cffffcc00Level 1|r - 3 Infernals, 1100 radius.|n|cffffcc00Level 2|r - 4 Infernals, 1250 radius.|n|cffffcc00Level 3|r - 5 Infernals, 1400 radius."
+    },
+    {
+      "Level": 1,
+      "Id": "Nrc1",
+      "Value": "AUin",
+      "Pointer": 1,
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Nrc1",
+      "Value": "AUin",
+      "Pointer": 1,
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Nrc1",
+      "Value": "AUin",
+      "Pointer": 1,
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Nrc2",
+      "Value": 3,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Nrc2",
+      "Value": 4,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Nrc2",
+      "Value": 5,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 1100,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 1250,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 1400,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 1000,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 1000,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 1000,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 120,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 110,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 100,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 200
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 225
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 250
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Super Rain of Chaos - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Super Rain of Chaos - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Super Rain of Chaos - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Rains meteors across a 1100 radius, summoning 3 Fel Infernals to crush the enemies of the Legion.",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Rains meteors across a 1250 radius, summoning 4 Fel Infernals to crush the enemies of the Legion.",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Rains meteors across a 1400 radius, summoning 5 Fel Infernals to crush the enemies of the Legion.",
+      "Type": 3
+    }
+  ]
+}

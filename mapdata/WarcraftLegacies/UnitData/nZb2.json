@@ -85,7 +85,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Primary structure, used to train Mur'gul Slaves, Royal Guards and receive gathered resources. Also contains the Submerge upgrade."
+      "Value": "Primary structure, used to train Mur\u0027gul Slaves, Royal Guards and receive gathered resources. Also contains the Submerge upgrade."
     },
     {
       "Id": "uani",
@@ -124,6 +124,11 @@
       "Id": "upor",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "udep",
+      "Type": 3,
+      "Value": "nZb0"
     }
   ]
 }

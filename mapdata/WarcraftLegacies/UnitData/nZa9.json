@@ -1,0 +1,57 @@
+{
+  "OldId": "ncop",
+  "NewId": "nZa9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Discs of Norgannon"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Uldaman Shrine)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "Doodads\\Ruins\\Props\\RuinsObelisk\\RuinsObelisk"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGolemStormBolt.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.35
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "utyp",
+      "Type": 3,
+      "Value": "mechanical"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Ancient titan archive in the Northern Badlands. Bring an Ironforge hero here to awaken Archaedas."
+    }
+  ]
+}

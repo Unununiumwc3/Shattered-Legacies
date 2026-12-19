@@ -42,7 +42,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Sprays waves of healing spores that heal friendly units in a target area. |n|n|cffffcc00Level 1|r - <AZbh,DataF1> waves at <AZbh,DataA1> hit points healed each. |n|cffffcc00Level 2|r - <AZbh,DataF2> waves at <AZbh,DataA2> hit points healed each. |n|cffffcc00Level 3|r - <AZbh,DataF3> waves at <AZbh,DataA3> hit points healed each. |n|cffffcc00Level 4|r - <AZbh,DataF4> waves at <AZbh,DataA4> hit points healed each."
+      "Value": "Sprays waves of healing spores that heal friendly units in a target area. |n|n|cffffcc00Level 1|r - \u003CAZbh,DataF1\u003E waves at \u003CAZbh,DataA1\u003E hit points healed each. |n|cffffcc00Level 2|r - \u003CAZbh,DataF2\u003E waves at \u003CAZbh,DataA2\u003E hit points healed each. |n|cffffcc00Level 3|r - \u003CAZbh,DataF3\u003E waves at \u003CAZbh,DataA3\u003E hit points healed each. |n|cffffcc00Level 4|r - \u003CAZbh,DataF4\u003E waves at \u003CAZbh,DataA4\u003E hit points healed each."
     },
     {
       "Level": 4,
@@ -72,25 +72,25 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Sprays <AZbh,DataF1> waves of healing spores; each wave heals <AZbh,DataA1> damage to all friendly units in an area."
+      "Value": "Sprays \u003CAZbh,DataF1\u003E waves of healing spores. Each wave heals \u003CAZbh,DataA1\u003E damage to all friendly units in an area."
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Sprays <AZbh,DataF2> waves of healing spores; each wave heals <AZbh,DataA2> damage to all friendly units in an area."
+      "Value": "Sprays \u003CAZbh,DataF2\u003E waves of healing spores. Each wave heals \u003CAZbh,DataA2\u003E damage to all friendly units in an area."
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Sprays <AZbh,DataF3> waves of healing spores; each wave heals <AZbh,DataA3> damage to all friendly units in an area."
+      "Value": "Sprays \u003CAZbh,DataF3\u003E waves of healing spores. Each wave heals \u003CAZbh,DataA3\u003E damage to all friendly units in an area."
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Sprays <AZbh,DataF4> waves of healing spores; each wave heals <AZbh,DataA4> damage to all friendly units in an area."
+      "Value": "Sprays \u003CAZbh,DataF4\u003E waves of healing spores. Each wave heals \u003CAZbh,DataA4\u003E damage to all friendly units in an area."
     },
     {
       "Id": "aart",
@@ -110,7 +110,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": " (Lady Naz'jar, Naga)"
+      "Value": " (Lady Naz\u0027jar, Naga)"
     }
   ]
 }

@@ -122,12 +122,12 @@
     {
       "Id": "unsf",
       "Type": 3,
-      "Value": "(Refugee, Kul'tiras)"
+      "Value": "(Refugee, Kul\u0027tiras)"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffffcc00Refugees from Kul'tiras|r, sold at the Refugee Slave Camp of Booty Bay at half the price. Only once Kul'tiras has fallen (defeated, or its fallback); the camp's stock refills over time. Every sale pays the Bilgewater Cartel."
+      "Value": "|cffffcc00Refugees from Kul\u0027tiras|r, sold at the Refugee Slave Camp of Booty Bay at half the price. Available only once Kul\u0027tiras has fallen (defeated or fallback). The camp\u0027s stock refills over time. Every sale pays the Bilgewater Cartel."
     }
   ]
 }

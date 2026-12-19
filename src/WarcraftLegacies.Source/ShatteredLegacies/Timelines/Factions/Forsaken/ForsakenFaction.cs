@@ -26,7 +26,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       ProcessObjectInfo(new List<ObjectInfo>
       {
         new(Events.Objects0814.ForsakenUndertaker, 0, UnitCategory.Builder),
-        new(Events.Objects0820.VengeanceLanding, 0, UnitCategory.TownHall),
+        // 0.85.6 (I33, BALANCE): Vengeance Landing cannot upgrade to Grim Estate (hZf1); tag as Specialist so bots build Dark Mansion (hZf0).
+        new(Events.Objects0820.VengeanceLanding, 0, UnitCategory.Specialist),
         // 0.84.0 (N69): Varimathras starts trainable at the Altar of the Queen (defects to Legion if D21 is refused)
         new(SlObjects.UNIT_UZA8_VARIMATHRAS_FORSAKEN, 1, new List<UnitCategory> { UnitCategory.Fighter, UnitCategory.Support }),
       });

@@ -5,6 +5,97 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.87.1 - Fork display text: no semicolons (Stage 6)
+
+### Map
+
+- **No semicolons in fork display text (N51, default: fork scope only)**: updated tooltip templates in `gen_hourglass.py` (regenerated `RZa1`, `RZa7`, `RZa9`, `RZab`, `RZd4`, `RZdC`) and in the fork content generators (`ashtongue_objects.py`, `content_0812.py`, `content_0830.py`, `content_0831.py`, `content_0840.py`, `content_088.py`, `ebon_blade.py`, `kezan_objects.py`, `minor_factions.py`, `timelines_084.py`); added idempotent `content_0871.py` to rewrite the remaining 69 fork `?Z[a-z]?` JSON tooltips (old content-script outputs and 24p-imported abilities/buffs, without re-running old content scripts alone per `LESSONS` rule 22); rewrote all 20 semicolon-bearing strings across 15 C# files in `ShatteredLegacies/` into short sentences; audited all `.zhCN` overlays (0 fork semicolons).
+- **Gating semicolon check**: `tools/shattered-legacies/content/check_semicolons.py` (`--fork-only` default, also scanning `DestructableData.zhCN` and `zhCN/`) now exits `1` on findings and is added to `AGENTS.md` checks (`0 JSON + 0 C# = 0` findings).
+
+## 0.87.0 - Heroes and big features: Illidan/Maiev race, Flying Citadels, Avatar of Sargeras, Archaedas, Iso'rath (Stage 5)
+
+### Map
+
+- **Chained Illidan race (N19, default)**: `Events/ChainedIllidanEvent.cs` + `content_0870.py` run a 10 s uncontested 300-range race at `(7116, -30624)` once the Black Temple falls (contested = paused). Sentinels winning transforms Maiev into Half-Demon Avatar of Vengeance (`EZa0`, `SpiritOfVengeance` model, Chaos attack, keeps levels/skills/items, `VengeanceTrait` registered, revivable at `e00R`); Druids winning grants Purged Illidan (`EZa1`, `HeroDemonHunter` model, `AZaj` Penance ultimate replacing Metamorphosis, revivable at `eate`). Bot guide goals steer Sentinels and Druids to the race.
+- **Scourge Flying Citadels (N20)**: `gen_hourglass.py` adds Scourge-only Hourglass research `RZas`/`RZat` (button `(2, 0)`, hidden for non-Scourge in `EliteChoices.cs`), unlocked when both Dalaran and Lordaeron have used their fallbacks. `Events/ScourgeFlyingCitadels.cs` spawns shared immobile airborne `uZa0` necropolises (`umvs = 0`, `AZa6` Summon Zombies) 8 minutes apart with a countdown dialog: Naxxramas over Duskwood `(11400, -16504)`, Naxxanar over Loch Modan `(15432, -6648)`, and Kolramas over Drustvar `(2056, -8888)`.
+- **Avatar of Sargeras (N30, Option A default)**: `content_0870.py` adds amphibious `UZa7` (`DoomGuard` 6.0x scale, `ucol = 32`, dark tint) with three 3-level ultimates: `AZa7` Meteor Starfall (instant 30 s moving storm), `AZa8`/`AZa9` Cataclysmic Eruption (12 s channel raising 4 `ANvc` volcano dummies cleaned on `ENDCAST`), and `AZaa` Super Rain of Chaos (Option A: 3 / 4 / 5 Fel Infernals). `Events/AvatarOfSargerasEvent.cs` tracks Deathwing (`EVENT_UNIT_DEATH` hook in `DeathwingHealth.Watch`), C'Thun, N'Zoth, and Yogg-Saron, spawns a 50-minute Neutral Hostile Deathwing fallback at Grim Batol `(17344, -3456)`, and attaches `QuestAvatarOfSargeras` (3-min Eye of Sargeras Tomb channel at `(-64, 10560)`, permanent death).
+- **Archaedas (N48, default)**: `content_0870.py` adds `HZa2` (`GolemStatue` model, revivable at `h07B`), `nZa7` Earthen Fragment, `nZa8` Stone Watcher, `nZa9` Discs of Norgannon shrine at `(17400, -9216)`, and full kit `AZac` Awaken the Watchers, `AZad` Bouncing Boulder (`AZh0` `ORDER_CREEP_THUNDERBOLT` stun), `AZae` Granite Skin (`AUts`), `AZaf` Shatter (`AOre`, 120 s cd) + `AZag` Reform (autocast `Ahea`), and `AZah` small Earthmeld (4 s invulnerable stone burrow + heal without disabling pathing or crossing void). `Events/ArchaedasEvent.cs` + `ArchaedasSpells.cs` wire the Ironforge Uldaman quest (`IObjectiveVisit`).
+- **Iso'rath & Heart of Iso'rath (N8, BALANCE & default)**: `MawOfMadness.cs` + `content_0870.py` turn the Maw at `(20032, -448)` into immovable Twilight's Hammer hero `UZa9` (`ForgottenOne`, `ubdg = 0`, `umvs = 0`, `Amov` removed, `ua1r = 4100` BALANCE, `ua1g = "ground,enemy,nonancient"`), with 4100-range `AZak` Tentacle Slam, `AZal` Nightmare (`AZan` `ORDER_SLEEP`), and `AZam` Digestive Acid (point order `"blizzard"`). Northern Highlands ogres converted to flyers (`nZaa`–`nZac`), Neutral Hostile auto-acquire guard added, bot casting driven in `MawOfMadness.cs`, and death drops `IZa3` Heart of Iso'rath at `(20032, -900)` (+5 all stats + 15% proc ordering non-hero victim to attack nearest ally for 5 s with no ownership change).
+
+### Bot
+
+- **Stage 5 bot tables & registrations**: updated `spell_rules.txt`, `gen_spells.py` (routes `?Z[a-z]?`-only Channel spells to `SlAiSpells.g.cs` instead of `AiSpells.g.cs`), `gen_ai_data.py` (`e00R`, `eate`, `h07B` in `SL_BUILDINGS`; `UZa7`, `UZa9` skills), and `SlBotSetup.cs` (`EZa0` hero family, `uZa0` Scourge HQ + non-army, `HZa2` Ironforge hero, `UZa9` non-army).
+
+## 0.86.1 - Quests and rules: Legion Stronghold, Grand Alliance, Crown of the Triumvirate, Stasis Chambers (Stage 4)
+
+### Map
+
+- **Legion Stronghold early quest (N52, BALANCE)**: raised `nZvt` income from 10 to 20 gold (`void_dungeons.py`), strengthened its demon guard camp to 3 Fel Stalkers + 3 Greater Voidwalkers + 2 Eredar Sorcerers + 1 Eredar Warlock (`dungeon_content.py`), and attached `Events/LegionStrongholdQuest.cs` (`QuestLegionStronghold`, `ObjectiveHostilesInAreaAreDead`, `AiQuestCreeps`-compatible, safe with `ObjectiveLegionBroken`).
+- **Desperation Alliance -- "The Grand Alliance" (N55, default)**: `Events/DesperationAlliance.cs` triggers once when the Great Alliance is not standing, 2+ of the initial North/South Alliance factions are defeated or their player left (team switches do not count), and at least one living North and one living South faction remain. Cancels any running truce and opens the Thandol Span, merges North and South (including vassals) into `"The Grand Alliance"`, and hooks `GreatAlliance.Redirect`, `Alignment.IsGoodTeam`, and `DiplomaticAccords` (blocks Kaldorei Accord while active).
+- **Crown of the Triumvirate hunt (N56, default)**: `content_0861.py` adds `IZa0` (Crest of Knowledge), `IZa1` (Sigil of Awakening), `IZa2` (Eye of Prophecy), `HZa1` (L'ura, Darkened Naaru boss cloned from `HZa0`), `BZa0` (`XEsf` beam effect using `HolyLightBeam.mdx`), `AZa5` (Light's Judgment 1-level item `AEsf`), and updates `I011` `iabi` to `"AZa5,A0A1"` (leaving shared `A0BF` untouched). `Events/CrownOfTheTriumvirateEvent.cs` spawns L'ura at `(22354, -26944)` with `IZa0`, hands `IZa1` to Archimonde on summon (or drops it at `(19904, -24000)` if the Legion falls unsummoned), gives `IZa2` to Prophet Velen when he spawns (`DraeneiFallback.cs`), and reforges `I011` on any hero holding all three. Removed `QuestTriumvirate` from `Factions/Draenei/DraeneiFaction.cs` (`[SL]`).
+- **Ethereal Stasis Chambers rework (N43)**: `QuestStasisChambers.cs` now uses three separate `ObjectiveChannelChamber` objectives (`IObjectiveVisit`, 20 s hero channel, arcane beam + countdown text tag, persistent minimap markers) placed in Netherstorm's three CP areas: Netherstorm `(536, -19840)`, Area 52 `(1442, -22306)`, and Farahlon `(2494, -19573)`.
+
+## 0.86.0 - Map geometry, route graph, void push-out, minimap (Stage 3)
+
+### Map
+
+- **Azjol-Nerub alignment (I31)**: centered the Spider Throne (`ThroneX = -19968`) and moved the Azjol-Nerub CP + guard camp (`void_dungeons.py`, `dungeon_content.py`, `audit_dungeon_pathing.py`) to `(-19968, -26432)` on the gap axis.
+- **The Nexus CP (N86a)**: added `nZh3` ("The Nexus", 15 gold) at `(-9600, 17408)` via `void_dungeons.py`, registered as a northern node via `SlBotSetup.cs`.
+- **Feralas ridge & Un'Goro west pass (N85)**: one-shot `terrain/layout_0860.py` (with separate `layout_0860.done` marker) extends the southern Feralas ridge (`(-16200, -11600)` -> `(-14800, -12820)`) sealing the direct Silithus <-> Spinebark Grove gap (sealed walk 4,640 -> 15,136 u; AQ -> Thousand Needles 11,072 -> 18,496 u; AQ -> Thunder Bluff 16,320 -> 21,376 u) and carves a 4th sealed pass on Un'Goro's west rim (`(-14895, -13580)`, 5 `LTrc` rocks), wired in `UngoroCrater` and `AreaLabels`.
+- **Scarab Wall Neutral Hostile (N80)**: replaces the 0.78.0 AQ-owned gate decision -- `Factions/Ahnqiraj/AhnqirajFaction.cs` (`[SL]`) sets `h02U` to Neutral Hostile, `layout_0860.py` adds 4 flanking `YTpb` blockers so units cannot squeeze past `Gate1Path.tga`, and `Events/ScarabWallBotGoal.cs` gives Ahn'Qiraj bots a high-priority KillUnit goal on `h02U` until it dies.
+- **Un'Goro boulder stun (N78)**: `content_0860.py` adds `AZh0` (base `ACtb`, order `creepthunderbolt`, 0 dmg, 1.25 s unit / 0.75 s hero stun), cast on surviving boulder victims in `UngoroCrater.cs`.
+- **Void Push-Out (N48)**: `terrain/gen_void_pushout.py` generates `Terrain/VoidPushOutData.g.cs` (35.6 KB; RLE escape compass 14.4 KB vs 186 KB raw, 649 merged void rects). `Terrain/VoidPushOut.cs` runs strictly event-driven (region enter + spell-near-void tiny tracked list swept every 0.5 s; no whole-map unit scan) with `SetExempt(unit, bool)`.
+- **Minimap (N83)**: `terrain/gen_minimap.py` (stdlib-only BLP1 paletted 256x256, 66,716 bytes) regenerates `mapdata/WarcraftLegacies/war3mapMap.blp` from the final terrain (with preview PPM in `tools/shattered-legacies/ai/out/`).
+
+### Bot
+
+- **Scarlet Harbour <-> Borean Tundra ferry (N7, default)**: added `PortalLink(-9296, 21712, -8600, 15400)` in `AiConfig.cs` and regenerated `AiLanes.g.cs` (6-point lane, 6,543 u).
+- **Route graph quality (N2)**: `gen_routes.py` checks pure `PathingMap` `terrain_walk` unconditionally inside `seg_ok` (not masked by `LTrc` rock boxes) and validates the closing segment past `len(chain) > 8` and `WAYPOINT_MERGE`. `route_exceptions.txt` adds West Tirisfal (`@5150,9400`), Ironforge -> Loch Modan pass nodes (`@10800,-5800`, `@13200,-6600`, `@14200,-6400`), and Teldrassil south corridor (`@-18480,13616`) while keeping `remove Teldrassil | @-16464,14128`. Regenerated `AiRoutes.g.cs`: 199 -> 200 CPs, 887 -> 903 nodes, 1,007 -> 1,029 edges, 0 terrain-violating non-rock edges (was 2), East Teldrassil reconnected (16 -> 15 components).
+- **`AiApi.AddNorthernNode` & `AiConfig` cleanup (N86a)**: removed stale `n0NX` entry from `AiConfig.cs`; fork northern CPs register via `AiApi.AddNorthernNode`.
+
+## 0.85.7 - Bot logic, ferry reachability, Uldum theatres, autopilot modes (Stage 2)
+
+### Map
+
+- **Aqir Tunnel west approach (N84)**: `Terrain/AqirTunnel.cs` registers a walkable approach point (`-16100, -17322`) via `AiApi.SetPortalApproach` without moving the visible crater-ramp gate (`-15835, -17322`, cell `0x4E`) so bots route through the tunnel in both directions.
+- **Azshara <-> Northrend crossing (N3)**: `Events/KalimdorCrossing.cs` logs internally instead of announcing a human sea route when only the bot ferry lane opens.
+
+### Bot
+
+- **Friendly-pier ferry enforcement & unified reachability (N86c)**:
+  - `AiFerries` snaps any pier whose node is an area node (`NodeType == 0`) to the nearest CP node in the same walking component (fixes 7 unguarded piers and Tol Barad mapping across water to Menethil Harbour).
+  - `EntryAllowed` requires a friendly departure pier (own or ally `< 24`; landing stays free), increments `Blocked++` only on real boarding refusals (not 15 s `RefreshAccess` sweeps), and re-checks on `Board()`.
+  - One unified predicate (`AiRouteChains.ReachableNodes` / `ReachablePoint` -> `PortalAllowed` -> `EntryAllowed`) guards the planner, `KeptOnNull` validation, and `AiCombat.ExecuteGoal` reachability.
+- **Secondary theatre teardown & unreachable holds (N84)**:
+  - Added `AiTheatres.SecondaryFoundNothing` (`NothingStreak` + `_doneComp`/`_doneUntil` 180 s cooldown) plus `sec closed` on the `THEATRES` dump line so isolated components (Uldum while the Veil stands) release idle armies back to the main theatre.
+  - `AiArmy.Issue` suppresses blind straight-line attacks into unreachable components (`UnreachableHolds` in dump header) and forces a bounded re-plan.
+  - `AiPortals` / `AiRouteLive` / `AiRouteChains` honor registered walkable portal approach points (`AiApi.SetPortalApproach`).
+- **Second build anchor when home pocket is full (N86d)**: added `AiBuildSites.FallbackAnchor` and a 120 s per-component overflow anchor in `AiBuilder` (e.g. Ironforge's Menethil Harbour overflowing to Wetlands / Ironforge / Dun Morogh).
+- **Legion Teleporters parity (N3, default)**: Alterac `n0BE` edge now requires `R01L` (`QuestCunningPlan`), and both teleporters carry a 10 s opening cost (`3000` walk units). `MoveLegionArmyToAlterac` / `SulfuronToSkywall` kept; bot ferries documented in `Ai/README.md` as a bot-only asymmetry substituting for human transports.
+- **Autopilot modes (N49)**: `-autopilot`, `-autopilot full`, `-autopilot -noheroes`, and `-autopilot off` with strict token parsing. `SimpleBot.ControlsHeroes` / `SkipHero` guard unit selection and orders across all 14 `Ai/` modules; switching to `-noheroes` immediately releases hero missions, portal tickets, visits, quest-runner jobs, and ritual. Dump header logs `orders_to_manual_heroes` (must stay `0`).
+
+## 0.85.6 - Tooling and critical fixes (Stage 0 + 1)
+
+### Map
+
+- **Throne of the Four Winds & Vortex Pinnacle attackable from the start (N86b)**: `IllidariFallback.Prepare` no longer calls `SafeCp` synchronously before `ControlPointSetup` runs (deferred with `TimelineSystem.Later`), and `SkywallFallback` no longer calls `SetPausedEx(false)` during the 59 s cinematic pause (code path only; no map-data `OwnerId` flip).
+- **Idempotent rescue preparation (I33)**: `MacroTools/Extensions/RectangleExtensions.PrepareUnitsForRescue` and `UnitExtensions.Rescue` now guard `BlzPauseUnitEx` with a `HashSet<unit>` (`Add`/`Contains`/`Remove` only, cleaned on rescue/death/removal) so overlapping prepare calls (Sunfury, Skywall, Draenei) never double-pause rescued buildings.
+- **BALANCE -- Nazjatar & Forsaken (I33)**: `nZb0` (Temple of Azshara) is tagged `TownHall` with `ufma = 20` and `nZb2` (Monument of Currents) lists `udep = "nZb0"` (`content_0856.py`); Forsaken's `hZu0` (Vengeance Landing) is tagged `Specialist` instead of `TownHall` so bots build `hZf0` -> `hZf1`.
+- **Hourglass Orc-only techs (I32)**: `Events/EliteChoices.Apply` hides `FellTheAshenvaleLine` (`RZx8`) and `PortalToOrgrimmar` (`RZy6`) for every faction other than `OrcishHordeFaction`.
+- **Fallback food (N45, BALANCE)**: added missing `UNIT_ELFA_BAYT_SKYWALL_FARM` (`eLFA`, Unlimited) to `SkywallObjectInfo`; set `DefiasFaction.FoodMaximum = 60` and `nZt2` (`DefiasHideout`) `ufma = 60` (`content_0856.py`).
+- **Nazjatar Neutral Extra alliance (I24, default)**: `ShatteredLegaciesSetup` sets `Player(26)` -> `P0..P23` passive with shared vision off globally (all 6 P26 users audited; no conflict with Quilboar plague).
+- **Broken model paths and dummy order fix**: `content_0856.py` fixes `nZh4` (`units\nightelf\EvilIllidan\IllidanEvil`) and `HZg2` (`units\undead\EvilArthas\UndeadArthas`); `NafienSpells.cs` casts `AZu6` (`ACtb`) with `ORDER_CREEP_THUNDERBOLT` instead of `ORDER_FIREBOLT`. `h086` and `nZk2` (missing imports) left untouched and listed in `docs/TODO.md`.
+- **Regression `-autodump` lines (`Testing/RegressionDump.cs`)**: reports `nVXP`/`nTFW` owner, invulnerable and paused state at 65 s + live, count of rescued-but-still-paused units, and Orc-only Hourglass techs per player.
+- **Tooling**: added `content/check_model_paths.py`, `content/check_dummy_orders.py`, and `content/check_semicolons.py` (warn-only until Stage 6); updated `docs/LESSONS.md` (rule 32: `BlzPauseUnitEx` counting pause) and `docs/WARCRAFT_LEGACIES_UPSTREAM.md`.
+
+### Bot
+
+- **`SimpleBot.SafeCp` (N86b)**: never caches an empty `_validCpIds` set before `ControlPointSetup` runs; re-scans while empty.
+- **Difficulty income curve (N50, BALANCE)**: `AiDifficulty.GoldSharePct` changed to `{ 100, 87.5, 75, 62.5, 50 }` (Warlord -> Recruit). Note: the default **Veteran** level drops from **85% to 75%**, and TODO `I4`'s pending economy measurement is now against these new values.
+- **Builder fixes (I33, N45)**: `AiBuilder` increments `missing` when a 2nd producer fails to place (not only `wanted == 1`), and `TryBuildFarmIfNeeded` no longer excludes Tower+Farm hybrids (`n071` Pillar of C'thun).
+- **Spell generator**: added `"acidbomb"` to `UNIT_ORDERS` in `tools/shattered-legacies/ai/gen_spells.py`.
+- **`AiApi.AddDumpSection`**: generic hook (`Action<List<string>, int>`) for fork dump sections without `Ai/` referencing fork types.
+
 ## 0.85.5 - The maintainer's 0.85.4 playtest
 
 The maintainer's 37-minute game on 0.85.4 (dumps, stats, screenshots, 2026-12-17). One-shot placement script

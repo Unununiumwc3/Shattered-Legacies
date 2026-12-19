@@ -15,6 +15,16 @@ namespace WarcraftLegacies.Source.Ai;
 // on the requesting player's machine only.
 internal static class AiDump
 {
+  // 0.85.6: extra dump sections registered through AiApi.AddDumpSection
+  private static readonly List<string> ExtraNames = new();
+  private static readonly List<System.Action<List<string>, int>> ExtraWriters = new();
+
+  internal static void AddExtraSection(string name, System.Action<List<string>, int> writer)
+  {
+    ExtraNames.Add(name);
+    ExtraWriters.Add(writer);
+  }
+
   // 0.39: dump section UNITS -- units per player (army / structures), total on the map, orders per minute
   private static void UnitLines(List<string> o)
   {
@@ -93,7 +103,9 @@ internal static class AiDump
     o.Add("=== WLAI DUMP build=" + AiSetup.Build + " t=" + SimpleBot.TimeTag(SimpleBot.Clock) + " tag=" + tag
           + " turn=" + I2S(GameTimeManager.Turn) + " bots=" + I2S(SimpleBot.BotCount)
           + " difficulty=" + AiDifficulty.Name + "(" + AiDifficulty.ShareText() + ")"
-          + " botbreak=" + B(SimpleBot.BotBreak) + " prod=" + B(SimpleBot.ProdOn) + " atk=" + B(SimpleBot.AtkOn) + " ===");
+          + " botbreak=" + B(SimpleBot.BotBreak) + " prod=" + B(SimpleBot.ProdOn) + " atk=" + B(SimpleBot.AtkOn)
+          + " orders_to_manual_heroes=" + I2S(SimpleBot.ManualHeroOrders)
+          + " unreachable_holds=" + I2S(AiArmy.UnreachableHolds) + " ===");
 
     if (Logger.LastError is { } error)
     {
@@ -195,6 +207,11 @@ internal static class AiDump
     });
 
     Section(o, "track", () => AiTrack.Lines(o)); // 0.48.3: turnarounds (all bots) + unit trail (one bot)
+    for (var i = 0; i < ExtraNames.Count; i++)
+    {
+      var idx = i;
+      Section(o, ExtraNames[idx], () => ExtraWriters[idx](o, idx));
+    }
     Section(o, "nodes", () => NodeLines(o));
     o.Add("=== END ===");
   }

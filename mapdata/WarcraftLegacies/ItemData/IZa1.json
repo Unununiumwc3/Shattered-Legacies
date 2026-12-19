@@ -1,0 +1,63 @@
+{
+  "OldId": "ckng",
+  "NewId": "IZa1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AIs4"
+    },
+    {
+      "Id": "idrp",
+      "Value": 1
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ihtp",
+      "Value": 500000
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRunedBracers.blp"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Sigil of Awakening"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Sigil of Awakening"
+    },
+    {
+      "Id": "ides",
+      "Type": 3,
+      "Value": "Increases Strength by 4."
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffff8c00Triumvirate Relic|r|nIncreases Strength by 4.|n|nCarried by Archimonde the Defiler into Azeroth.|nCombine all three relics on one hero to forge the Crown of the Triumvirate."
+    }
+  ]
+}

@@ -44,12 +44,12 @@
     {
       "Id": "ides",
       "Type": 3,
-      "Value": "Snarlmane's banner. Increases Strength; nearby allies deal more damage."
+      "Value": "Snarlmane\u0027s banner. Increases Strength. Nearby allies deal more damage."
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffff8c00Artifact|r|nThe warbanner of the Blackmane gnolls. Increases Strength by 10; nearby friendly units deal more damage."
+      "Value": "|cffff8c00Artifact|r|nThe warbanner of the Blackmane gnolls. Increases Strength by 10. Nearby friendly units deal more damage."
     }
   ]
 }

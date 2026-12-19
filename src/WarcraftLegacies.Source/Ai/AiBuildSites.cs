@@ -342,6 +342,73 @@ namespace WarcraftLegacies.Source.Ai
       return Safe(p, x, y);
     }
 
+    // 0.85.7 (N86d): secondary build anchor when the primary home pocket has no open placement (e.g. Ironforge's
+    // Menethil Harbour -> Wetlands / Ironforge / Dun Morogh). Picks the nearest reachable safe friendly CP or owned
+    // capital in the same walking component at least 1800 units from the full anchor.
+    internal static bool FallbackAnchor(player p, int comp, float skipX, float skipY, unit worker, out float x, out float y)
+    {
+      x = 0f;
+      y = 0f;
+      if (comp < 0)
+      {
+        return false;
+      }
+
+      const float minSep2 = 1800f * 1800f;
+      var walk = WalkingCosts(GetUnitX(worker), GetUnitY(worker));
+      var cps = ControlPointManager.Instance.GetAllControlPoints();
+      var best = -1;
+      var bestD = 0f;
+      for (var i = 0; i < cps.Count; i++)
+      {
+        var u = cps[i].Unit;
+        if (!FriendlyCp(u, p))
+        {
+          continue;
+        }
+        float cx = GetUnitX(u), cy = GetUnitY(u);
+        if (AiRouteLive.CompAt(cx, cy) != comp || Dist2(cx, cy, skipX, skipY) < minSep2)
+        {
+          continue;
+        }
+        var n = AiRoutes.NodeAt(cx, cy);
+        if (n < 0 || walk[n] < 0f || !Safe(p, cx, cy))
+        {
+          continue;
+        }
+        var d = walk[n];
+        if (best < 0 || d < bestD)
+        {
+          best = i;
+          bestD = d;
+        }
+      }
+      if (best >= 0)
+      {
+        x = GetUnitX(cps[best].Unit);
+        y = GetUnitY(cps[best].Unit);
+        return true;
+      }
+
+      var capitals = CapitalManager.GetAll();
+      for (var k = 0; k < capitals.Count; k++)
+      {
+        var home = capitals[k].Unit;
+        if (home == null || GetOwningPlayer(home) != p || GetUnitState(home, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          continue;
+        }
+        float hx = GetUnitX(home), hy = GetUnitY(home);
+        if (AiRouteLive.CompAt(hx, hy) == comp && Dist2(hx, hy, skipX, skipY) >= minSep2 && Safe(p, hx, hy))
+        {
+          x = hx;
+          y = hy;
+          return true;
+        }
+      }
+      return false;
+    }
+
     // BFS limited to four OPEN walking edges (never portal/ferry edges). All search nodes are static map nodes.
     private static int[] WalkingHops(int from)
     {

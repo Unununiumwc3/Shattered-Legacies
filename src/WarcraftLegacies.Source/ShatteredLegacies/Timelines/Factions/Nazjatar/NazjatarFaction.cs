@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MacroTools.Factions;
 using MacroTools.Localization;
 using MacroTools.Quests;
+using MacroTools.Shared;
 using WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Setup;
@@ -28,6 +29,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         + "shores to call the Empress herself. Your temples cannot fall.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Naga of Nazjatar")}|r"));
       ProcessObjectInfo(NazjatarObjectInfo.GetAllObjectLimits());
+      // 0.85.6 (I33, BALANCE): Temple of Azshara acts as a TownHall for bot builder recovery (limit stays 1).
+      ProcessObjectInfo(new List<ObjectInfo>
+      {
+        new(NazjatarObjects.TempleOfAzshara, 0, UnitCategory.TownHall),
+      });
     }
 
     public override void OnRegistered()
@@ -46,7 +52,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
         "BTNNagaMyrmidonRoyalGuard", "Receive a vanguard of Naga Royal Guards and Myrmidons at the Eternal Palace",
         0, true, DungeonObjects.GishanCavern, DungeonObjects.HeartOfAzeroth, DungeonObjects.LightlessCavern));
       AddQuest(new QuestNagaReward("The Empress Awakens",
-        "Azshara's palace sank beneath the Maelstrom ten thousand years ago; her old shores still remember her. Take "
+        "Azshara's palace sank beneath the Maelstrom ten thousand years ago, yet her old shores still remember her. Take "
         + "the Maelstrom and the Azshara Coast, and the Empress of Nazjatar rises to lead her people herself.",
         "BTNNagaSummoner", "Queen Azshara can be trained at the Altar of the Depths, and Trench Hydras at the Depth "
         + "Void Portal", NazjatarObjects.QuestEmpress, UNIT_N028_MAELSTROM, UNIT_N01S_AZSHARA_COAST));

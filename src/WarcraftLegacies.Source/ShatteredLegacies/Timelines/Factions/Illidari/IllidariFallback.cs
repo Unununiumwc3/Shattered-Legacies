@@ -37,11 +37,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Illidari
       AllLegends.Draenei.Shattrah.Capturable = true;
       Rename(AllLegends.Draenei.Halaar.Unit, "Halaa");
       Rename(AllLegends.Draenei.Shattrah.Unit, "Shattrath");
-      var halaaCp = AiApi.SafeCp(UNIT_N0CV_HALAAR);
-      if (halaaCp != null)
+      // 0.85.6 (N86b): ControlPointSetup runs after ShatteredLegaciesSetup -- defer SafeCp lookup
+      TimelineSystem.Later(() =>
       {
-        Rename(halaaCp.Unit, "Halaa");
-      }
+        var halaaCp = AiApi.SafeCp(UNIT_N0CV_HALAAR);
+        if (halaaCp != null)
+        {
+          Rename(halaaCp.Unit, "Halaa");
+        }
+      });
 
       var temple = AllLegends.FelHorde.BlackTemple.Unit;
       if (temple == null)

@@ -10,19 +10,20 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2137 | 27 | 491 | 1045 | 391 | 64 | 279 |
-| abilities | 1863 | 45 | 709 | 505 | 243 | 251 | 260 |
-| upgrades | 624 | 0 | 147 | 133 | 72 | 35 | 11 |
-| items | 119 | 14 | 80 | 28 | 3 | 18 | 209 |
+| units | 2150 | 28 | 491 | 1045 | 391 | 65 | 278 |
+| abilities | 1881 | 45 | 709 | 505 | 243 | 252 | 259 |
+| upgrades | 626 | 0 | 147 | 133 | 72 | 35 | 11 |
+| items | 123 | 14 | 80 | 29 | 3 | 18 | 209 |
 
 ## Unused in the main map
 
 Objects of the main map that nothing uses (no faction limit, not preplaced, not in the code, not made or referenced by anything used). Free to reuse under their id.
 
-### creeps (4)
+### creeps (5)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
+| `nZw9` | The Maw of Madness | building | stock |  |  | unused |
 | `nZe3` | Arcane Golem (Ethereals) | unit | stock |  |  | unused |
 | `nepl` | Plague Treant | unit | stock |  |  | unused |
 | `nsko` | Skeletal Orc | unit | stock |  |  | unused |

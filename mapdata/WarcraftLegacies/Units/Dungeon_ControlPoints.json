@@ -687,8 +687,8 @@
     "TypeId": 1853250158,
     "Variation": 0,
     "Position": {
-      "X": -19950,
-      "Y": -26916,
+      "X": -19968,
+      "Y": -26432,
       "Z": 0
     },
     "Rotation": 4.712389,
@@ -1114,5 +1114,41 @@
     "CustomPlayerColorId": -1,
     "WaygateDestinationRegionId": -1,
     "CreationNumber": 900826
+  },
+  {
+    "TypeId": 862476910,
+    "Variation": 0,
+    "Position": {
+      "X": -9600,
+      "Y": 17408,
+      "Z": 0
+    },
+    "Rotation": 4.712389,
+    "Scale": {
+      "X": 1,
+      "Y": 1,
+      "Z": 1
+    },
+    "SkinId": 862476910,
+    "Flags": 2,
+    "OwnerId": 24,
+    "Unk1": 0,
+    "Unk2": 0,
+    "HP": -1,
+    "MP": -1,
+    "MapItemTableId": -1,
+    "ItemTableSets": [],
+    "GoldAmount": 0,
+    "TargetAcquisition": -1,
+    "HeroLevel": 1,
+    "HeroStrength": 0,
+    "HeroAgility": 0,
+    "HeroIntelligence": 0,
+    "InventoryData": [],
+    "AbilityData": [],
+    "RandomDataMode": -1,
+    "CustomPlayerColorId": -1,
+    "WaygateDestinationRegionId": -1,
+    "CreationNumber": 900827
   }
 ]

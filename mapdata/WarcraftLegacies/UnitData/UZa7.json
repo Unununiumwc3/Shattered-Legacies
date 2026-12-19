@@ -1,0 +1,164 @@
+{
+  "OldId": "Uwar",
+  "NewId": "UZa7",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Avatar of Sargeras"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Sargeras"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Legion)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\demon\\DoomGuard\\DoomGuard"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 6.0
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.5
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 32
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": "amph"
+    },
+    {
+      "Id": "umvs",
+      "Value": 270
+    },
+    {
+      "Id": "uclr",
+      "Value": 45
+    },
+    {
+      "Id": "uclg",
+      "Value": 35
+    },
+    {
+      "Id": "uclb",
+      "Value": 65
+    },
+    {
+      "Id": "uhpm",
+      "Value": 6000
+    },
+    {
+      "Id": "umpm",
+      "Value": 1200
+    },
+    {
+      "Id": "umpi",
+      "Value": 1200
+    },
+    {
+      "Id": "ustr",
+      "Value": 90
+    },
+    {
+      "Id": "uagi",
+      "Value": 40
+    },
+    {
+      "Id": "uint",
+      "Value": 80
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 5.0
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Id": "uinp",
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "chaos"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 220
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 25
+    },
+    {
+      "Id": "udef",
+      "Value": 12
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZa7,AZa8,AZaa"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "demon"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Avatar of Sargeras"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The Dark Titan\u0027s colossal vessel, forged when the Old Gods and Deathwing lie broken. Walks across both land and deep sea and wields three catastrophic ultimates. Dies permanently if slain."
+    }
+  ]
+}

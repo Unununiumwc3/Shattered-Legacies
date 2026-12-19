@@ -402,7 +402,7 @@ namespace WarcraftLegacies.Source.Ai
         return false;
       }
 
-      float ux = GetUnitX(u), uy = GetUnitY(u);
+      AiPortals.ApproachOf(u, out var ux, out var uy);
       // 0.46.1: NAVAL waygates are no edge for armies. WL's "Water Passageway" pairs (n03Q / n03S, Neutral Passive) stand
       // on deep water and exit onto water: ships pass the Thandol Span and sail Highbank <-> western Kalimdor through
       // them. Since 0.42 they were graph edges (Dun Modr -> Dragonmaw Gates, Highbank <-> Feralas coast); units could
@@ -452,9 +452,9 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static bool PortalAllowed(player p, int pe)
     {
-      if (!AiFerries.EntryAllowed(p, AiRoutes._pUnit[pe]))
+      if (!AiFerries.EntryAllowed(p, AiRoutes._pUnit[pe], false))
       {
-        return false; // 0.50: a ferry pier held by an enemy is no entry
+        return false; // 0.85.7 (N86c): boarding requires a friendly pier (no refusal-counter spam on snapshots)
       }
 
       var gate = AiRoutes._pUnit[pe];

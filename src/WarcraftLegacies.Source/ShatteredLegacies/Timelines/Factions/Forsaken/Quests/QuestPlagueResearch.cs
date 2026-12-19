@@ -24,7 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.
     }
 
     protected override string RewardDescription =>
-      "+5 knowledge for every 100 enemy units killed; the first time also the Forsaken Undertakers (corpse looters, at "
+      "+5 knowledge for every 100 enemy units killed. The first payout also unlocks the Forsaken Undertakers (corpse looters, at "
       + "most 3, trained at the Graveyard)";
   }
 }

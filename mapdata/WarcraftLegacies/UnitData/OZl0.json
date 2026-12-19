@@ -13,7 +13,7 @@
     {
       "Id": "upro",
       "Type": 3,
-      "Value": "Khan Leh'Prah"
+      "Value": "Khan Leh\u0027Prah"
     },
     {
       "Id": "uhab",
@@ -51,22 +51,22 @@
     {
       "Id": "uawt",
       "Type": 3,
-      "Value": "Revive Khan Leh'Prah"
+      "Value": "Revive Khan Leh\u0027Prah"
     },
     {
       "Id": "utpr",
       "Type": 3,
-      "Value": "Revive Khan Leh'Prah"
+      "Value": "Revive Khan Leh\u0027Prah"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon Khan Leh'Prah"
+      "Value": "Summon Khan Leh\u0027Prah"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "The Kolkar ride the Barrens around Thunder Bluff -- the first to swear the Blood-Oath of the Hunt. Innate Endurance Aura (+10% movement speed, +5% attack speed). Shockwave, War Stomp, Critical Strike; ultimate Reincarnation."
+      "Value": "The Kolkar ride the Barrens around Thunder Bluff -- the first to swear the Blood-Oath of the Hunt. Innate Endurance Aura (\u002B10% movement speed, \u002B5% attack speed). Shockwave, War Stomp, Critical Strike. Ultimate: Reincarnation."
     },
     {
       "Id": "upra",

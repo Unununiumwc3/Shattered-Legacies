@@ -1,0 +1,14 @@
+{
+  "OldId": "Uwar",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "伊索拉斯"
+    }
+  ],
+  "NewId": "UZa9"
+}

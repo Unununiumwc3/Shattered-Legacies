@@ -31,7 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue
     }
 
     protected override string RewardDescription =>
-      "The temple becomes the Temple of Karabor and trains Xi'ri the naaru; Ishanah is free; the Ashtongue become "
+      "The temple becomes the Temple of Karabor and trains Xi'ri the naaru. Ishanah is free, and the Ashtongue become "
       + "Karabor";
 
     protected override void OnComplete(Faction whichFaction)
@@ -45,7 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue
       for (var j = 0; j < 24; j++)
       {
         DisplayTimedTextToPlayer(Player(j), 0, 0, 20, "|cffffcc00Karabor is restored to the Light.|r The fel is "
-                                                      + "burned out of Outland; the Ashtongue are Karabor's again.");
+                                                      + "burned out of Outland. The Ashtongue are Karabor's again.");
       }
 
       AiApi.LogPin("Ashtongue: Karabor restored -> " + AshtongueConfig.FinalName);

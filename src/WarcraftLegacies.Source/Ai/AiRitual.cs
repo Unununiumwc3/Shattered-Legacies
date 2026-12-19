@@ -135,9 +135,22 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    // 0.85.7 (N49): release ritual hero if its owner switched to -autopilot -noheroes
+    internal static void ReleasePlayerHeroes(player p)
+    {
+      if (_hero != null && GetOwningPlayer(_hero) == p)
+      {
+        if (_channel)
+        {
+          EndChannel("owner switched to -autopilot -noheroes");
+        }
+        Release();
+      }
+    }
+
     private static bool Eligible(player p)
     {
-      if (p == null || !SimpleBot.HasPerks(p))
+      if (p == null || !SimpleBot.HasPerks(p) || !SimpleBot.ControlsHeroes(p))
       {
         return false;
       }

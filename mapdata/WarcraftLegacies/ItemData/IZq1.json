@@ -44,12 +44,12 @@
     {
       "Id": "ides",
       "Type": 3,
-      "Value": "The Eye of Divinity, from Majordomo's Cache of the Firelord. Increases Intelligence; heals."
+      "Value": "The Eye of Divinity, from Majordomo\u0027s Cache of the Firelord. Increases Intelligence and heals."
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffff8c00Artifact|r|nThe Eye of Divinity, kept in Majordomo Executus' Cache of the Firelord, awakened in its holy form. Increases Intelligence by 8. Can cast a heal on all nearby friendly units (life, mana and armour)."
+      "Value": "|cffff8c00Artifact|r|nThe Eye of Divinity, kept in Majordomo Executus\u0027 Cache of the Firelord, awakened in its holy form. Increases Intelligence by 8. Can cast a heal on all nearby friendly units (life, mana and armour)."
     }
   ]
 }

@@ -124,6 +124,12 @@ namespace WarcraftLegacies.Source.Ai
           _jobs.TryGetValue(visit, out var job);
           if (job != null && job.U != null)
           {
+            if (SimpleBot.SkipHero(p, job.U))
+            {
+              AiState.MissionUnits.Remove(job.U);
+              job.U = null;
+              continue;
+            }
             Tend(job, visit, others);
             continue;
           }
@@ -355,9 +361,24 @@ namespace WarcraftLegacies.Source.Ai
       return best;
     }
 
+    // 0.85.7 (N49): release any hero quest-runner jobs belonging to p on -autopilot -noheroes
+    internal static void ReleasePlayerHeroes(player p)
+    {
+      for (var i = 0; i < _order.Count; i++)
+      {
+        if (_jobs.TryGetValue(_order[i], out var job) && job != null && job.P == p
+            && job.U != null && IsUnitType(job.U, UNIT_TYPE_HERO))
+        {
+          AiState.MissionUnits.Remove(job.U);
+          job.U = null;
+        }
+      }
+    }
+
     private static bool Free(unit u, player p)
     {
       return u != null && GetUnitTypeId(u) != 0 && GetOwningPlayer(u) == p && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
+             && !SimpleBot.SkipHero(p, u)
              && !IsUnitHidden(u) && !IsUnitLoaded(u) && GetUnitMoveSpeed(u) > 1f && !AiState.MissionUnits.Contains(u) && !AiRecall.Holds(u)
              && u != SimpleBot._ragHero && !AiFerries.InTransit(u);
     }

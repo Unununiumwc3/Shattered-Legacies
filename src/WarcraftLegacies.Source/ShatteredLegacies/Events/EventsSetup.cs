@@ -37,6 +37,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       ConsortiumContractEvent.Setup(); // 0.84.0 (N65): Aeris Trading Post, Void Rift Dimensius boss & Consortium's Contract
       ChainedMagtheridonEvent.Setup(); // 0.84.0 (N70): Chained Magtheridon at Black Citadel (Legion unchain quest)
       ChainedIllidanEvent.Setup();     // 0.85.5: chained Illidan south of the Black Temple's CP when the temple falls
+      ScarabWallBotGoal.Setup();       // 0.86.0 (N80): AQ bot attacks Neutral Hostile Scarab Wall h02U until it dies
+      LegionStrongholdQuest.Setup();   // 0.86.1 (N52): early Argus quest awarding 20g Legion Stronghold CP nZvt
+      DesperationAlliance.Setup();     // 0.86.1 (N55): "The Grand Alliance" merge when 2+ initial North/South fall
+      CrownOfTheTriumvirateEvent.Setup(); // 0.86.1 (N56): global 3-relic Crown of the Triumvirate hunt (L'ura, Archimonde, Velen)
+      ScourgeFlyingCitadels.Setup();      // 0.87.0 (N20): Naxxramas / Naxxanar / Kolramas after Dalaran + Lordaeron fallbacks
+      AvatarOfSargerasEvent.Setup();      // 0.87.0 (N30): 4-boss tracker, 50-min Deathwing fallback, Avatar of Sargeras quest
+      ArchaedasEvent.Setup();             // 0.87.0 (N48): Ironforge Discs of Norgannon shrine & Archaedas hero unlock
+      ArchaedasSpells.Setup();            // 0.87.0 (N48): Archaedas Q/W/R/Z spell handlers
       Timelines.Factions.EbonBlade.ScourgeEbonBladeQuest.Setup(); // 0.84.0 (N71): Early Acherus + Thassarian for Scourge
       Timelines.Factions.Quelthalas.SunfuryKiljaedenGuard.Setup(); // 0.84.0 (N73): Sunfury Kil'jaeden only while unconquered
       Timelines.Core.TemptationManager.Setup(); // 0.84.0 (N67/N68/N69): Legion temptation slot, Horde chain & Forsaken coup

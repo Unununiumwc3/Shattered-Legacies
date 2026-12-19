@@ -25,11 +25,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int KithixsDelve = 1851422315; // nZvk "Kith'ix's Delve", 10 gold, -26620, -17916
     internal const int RuinsOfAzjAqir = 1851422316; // nZvl "Ruins of Azj'Aqir", 15 gold, -27050, -25500
     internal const int GildedGate = 1851422317; // nZvm "The Gilded Gate", 10 gold, -25150, -31250
-    internal const int AzjolNerub = 1851422318; // nZvn "Azjol-Nerub", 30 gold, -19950, -26916
+    internal const int AzjolNerub = 1851422318; // nZvn "Azjol-Nerub", 30 gold, -19968, -26432
     internal const int BroodPit = 1851422319; // nZvo "The Brood Pit", 15 gold, -21916, -29716
     internal const int HadronoxsLair = 1851422320; // nZvp "Hadronox's Lair", 15 gold, -17520, -30252
     internal const int ScarletHarbour = 1851422321; // nZvq "Scarlet Harbour", 15 gold, -10116, 21912
-    internal const int LegionStronghold = 1851422324; // nZvt "Legion Stronghold", 10 gold, 19904, -24000
+    internal const int LegionStronghold = 1851422324; // nZvt "Legion Stronghold", 20 gold, 19904, -24000
     internal const int HiveRegal = 1851422326; // nZvv "Hive'Regal", 15 gold, -23040, -21632
     internal const int HiveZora = 1851422327; // nZvw "Hive'Zora", 15 gold, -21120, -22528
     internal const int SpitescaleCove = 1851422328; // nZvx "Spitescale Cove", 10 gold, -5496, -3288
@@ -37,6 +37,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal const int VaultOfYShaarj = 1851422330; // nZvz "Vault of Y'Shaarj", 10 gold, -25600, -11550
     internal const int TwilightBaseCamp = 1851418681; // nZh9 "Twilight Base Camp", 10 gold, -22416, -13712
     internal const int TheramoreIsle = 1851418680; // nZh8 "Theramore Isle", 10 gold, -7036, -9308
+    internal const int TheNexus = 1851418675; // nZh3 "The Nexus", 15 gold, -9600, 17408
 
     // 0.87: the Exodar's Set Course (on the Dimensional Generator)
     internal const int SetCourse = 1096447536; // AZv0

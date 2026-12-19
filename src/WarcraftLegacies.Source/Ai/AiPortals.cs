@@ -34,6 +34,9 @@ namespace WarcraftLegacies.Source.Ai
     private static Dictionary<unit, float> _destX = new();
     private static Dictionary<unit, float> _destY = new();
     private static Dictionary<unit, float> _fxAt = new();      // waygate -> last effect time (one per second)
+    // 0.85.7 (N84): optional walkable approach point for gates standing on unwalkable ramps (e.g. Aqir Tunnel West)
+    private static Dictionary<unit, float> _approachX = new();
+    private static Dictionary<unit, float> _approachY = new();
     private static int _depth;
     internal static int Teleports;
     internal static int OnIssue;
@@ -42,11 +45,36 @@ namespace WarcraftLegacies.Source.Ai
 
     // ---- entry areas -------------------------------------------------------------------------------------------
 
+    // 0.85.7 (N84): register a walkable approach spot without moving a visible gate unit off its ramp
+    internal static void SetApproach(unit gate, float ax, float ay)
+    {
+      if (gate == null)
+      {
+        return;
+      }
+
+      _approachX[gate] = ax;
+      _approachY[gate] = ay;
+    }
+
+    internal static void ApproachOf(unit gate, out float gx, out float gy)
+    {
+      if (gate != null && _approachX.ContainsKey(gate))
+      {
+        gx = _approachX[gate];
+        gy = _approachY[gate];
+        return;
+      }
+
+      gx = GetUnitX(gate);
+      gy = GetUnitY(gate);
+    }
+
     // called for the waygate of every portal edge (AiRoutes.AddPortalEdge); once per waygate
     internal static void Watch(unit gate)
     {
       if (gate == null || GetUnitTypeId(gate) == 0) return;
-      float gx = GetUnitX(gate), gy = GetUnitY(gate);
+      ApproachOf(gate, out var gx, out var gy);
       if (_watched.ContainsKey(gate))
       {
         var old = _watchBounds[gate];
@@ -72,8 +100,9 @@ namespace WarcraftLegacies.Source.Ai
     // on issue (AiRoutes.Chain): close enough to teleport now -- the enter event will not come
     internal static bool Inside(unit u, unit gate)
     {
-      var dx = GetUnitX(u) - GetUnitX(gate);
-      var dy = GetUnitY(u) - GetUnitY(gate);
+      ApproachOf(gate, out var gx, out var gy);
+      var dx = GetUnitX(u) - gx;
+      var dy = GetUnitY(u) - gy;
       return dx <= AreaIssue && dx >= -AreaIssue && dy <= AreaIssue && dy >= -AreaIssue;
     }
 
@@ -122,6 +151,8 @@ namespace WarcraftLegacies.Source.Ai
         _watchBounds.Remove(gate);
         _watchTriggers.Remove(gate);
         _fxAt.Remove(gate);
+        _approachX.Remove(gate);
+        _approachY.Remove(gate);
       }
       var dead = new List<unit>();
       foreach (var kv in _ticket)
@@ -140,6 +171,24 @@ namespace WarcraftLegacies.Source.Ai
       }
     }
 
+    // 0.85.7 (N49): drop portal tickets belonging to p's heroes when switching to -autopilot -noheroes
+    internal static void ReleasePlayerHeroes(player p)
+    {
+      var drop = new List<unit>();
+      foreach (var kv in _ticket)
+      {
+        if (GetOwningPlayer(kv.Key) == p && IsUnitType(kv.Key, UNIT_TYPE_HERO))
+        {
+          drop.Add(kv.Key);
+        }
+      }
+
+      for (var i = 0; i < drop.Count; i++)
+      {
+        Drop(drop[i]);
+      }
+    }
+
     // ---- teleport ----------------------------------------------------------------------------------------------
 
     private static void OnEnter()
@@ -150,6 +199,12 @@ namespace WarcraftLegacies.Source.Ai
         if (!_ticket.ContainsKey(u))
         {
           return; // not a bot unit on its way through a portal (the common case)
+        }
+
+        if (SimpleBot.SkipHero(GetOwningPlayer(u), u))
+        {
+          Drop(u);
+          return;
         }
 
         var reg = GetTriggeringRegion();
@@ -184,7 +239,7 @@ namespace WarcraftLegacies.Source.Ai
     {
       Drop(u);
       if (GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || gate == null
-          || GetUnitState(gate, UNIT_STATE_LIFE) <= 0.405f)
+          || GetUnitState(gate, UNIT_STATE_LIFE) <= 0.405f || SimpleBot.SkipHero(GetOwningPlayer(u), u))
       {
         Ignored++;
         return;
@@ -209,10 +264,10 @@ namespace WarcraftLegacies.Source.Ai
       Teleports++;
       _depth++;
       AiTrack.Ordered(u, dx, dy, AiTrack.KPortal); // 0.48.3: measurement (rest of the chain after the teleport)
-      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, dx, dy))
+      if (!AiRouteChains.Chain(GetOwningPlayer(u), u, dx, dy) && !AiRouteChains.LastChainUnreachable)
       {
         AiScheduler.CountOrder(u, dx, dy);
-        IssuePointOrderById(u, OrderAttack, dx, dy);
+        AiDiag.PointId(u, OrderAttack, dx, dy);
       }
 
       _depth--;
@@ -525,6 +580,12 @@ namespace WarcraftLegacies.Source.Ai
         var dx = GetUnitX(u) - 22939f;
         var dy = GetUnitY(u) - (-29345f);
         var north = dx * dx + dy * dy < 300f * 300f;
+        // 0.85.7 (N3): Alterac teleporter requires R01L (QuestCunningPlan) just like WL's A0UC for humans;
+        // both teleporters include a 10 s opening cost (3000 walk units) matching WL's 10 s slipstream channel.
+        if (!north && GetPlayerTechCount(legion, FourCC("R01L"), true) <= 0)
+        {
+          continue;
+        }
         // 0.83.1 (maintainer): once the Legion is summoned the north teleporter leads the bots to Satyrnaar instead
         // of Northrend (the edges are rebuilt on every portal check, AiRouteLive.CheckPortals; the fork tells the
         // bot where Satyrnaar is: AiApi.SetSummonedTeleporterTarget)
@@ -536,7 +597,7 @@ namespace WarcraftLegacies.Source.Ai
           ty = useSummon ? SummonedTargetY : 20680f;
         }
 
-        if (AiRouteLive.AddPortalEdge(u, tx, ty))
+        if (AiRouteLive.AddPortalEdgeCost(u, tx, ty, 3000f))
         {
           n++;
         }

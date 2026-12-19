@@ -1,0 +1,24 @@
+{
+  "OldId": "XEsf",
+  "NewId": "BZa0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "fnam",
+      "Type": 3,
+      "Value": "Light\u0027s Judgment (Effect)"
+    },
+    {
+      "Id": "feat",
+      "Type": 3,
+      "Value": "war3mapImported\\HolyLightBeam.mdx"
+    },
+    {
+      "Id": "ftat",
+      "Type": 3,
+      "Value": "war3mapImported\\HolyLightBeam.mdx"
+    }
+  ]
+}

@@ -77,6 +77,12 @@ Terrain (0.85.1)
 31. Object data fields can be stored per level -- a research's name (`gnam`) has `"Level": 1`. Setting a field means
     changing the entry it already has, at every level; an extra entry without a level is ignored by the game while
     the JSON checks pass (0.85.4: "The Empire Reborn" kept "City of Gold"). Read the file back after a data fix.
+32. `BlzPauseUnitEx` (`SetPausedEx`) is a **reference-counted** pause (hit twice: Mannoroth in 0.83.1, double
+    `PrepareUnitsForRescue` in 0.85.6): calling `SetPausedEx(true)` twice (e.g. a fallback's `Prepare()` plus a WL
+    quest's `PrepareUnitsForRescue()`) leaves units permanently paused after a single `Rescue()` unpause, and calling
+    `SetPausedEx(false)` on a unit paused by `CinematicMode` (first 59 s) prematurely unpauses it. Guard every
+    rescue-pause with an idempotent `HashSet<unit>` (`Add`/`Contains`/`Remove` only -- never iterate) and never call
+    unpaired `SetPausedEx(false)`.
 
 ## Engine freezes
 

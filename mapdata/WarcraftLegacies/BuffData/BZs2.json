@@ -13,7 +13,7 @@
     {
       "Id": "fube",
       "Type": 3,
-      "Value": "This unit is blessed by Atal'Dazar; movement speed is increased by 10%."
+      "Value": "This unit is blessed by Atal\u0027Dazar. Movement speed is increased by 10%."
     },
     {
       "Id": "fart",

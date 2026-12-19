@@ -400,6 +400,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
 
     internal static void Watch(unit dw)
     {
+      // 0.87.0 (N30): Neutral Hostile heroes often skip EVENT_UNIT_HERO_REVIVABLE; hook EVENT_UNIT_DEATH so
+      // AvatarOfSargerasEvent always credits Deathwing's death (both player-owned and 50-min neutral fallback).
+      var deathTrig = CreateTrigger();
+      TriggerRegisterUnitEvent(deathTrig, dw, EVENT_UNIT_DEATH);
+      TriggerAddAction(deathTrig, () =>
+      {
+        DisableTrigger(deathTrig);
+        Events.AvatarOfSargerasEvent.NotifyDeathwingDead();
+        var cd = CreateTimer();
+        TimerStart(cd, 0f, false, () =>
+        {
+          PauseTimer(cd);
+          DestroyTimer(cd);
+          DestroyTrigger(deathTrig);
+        });
+      });
+
       // Permanent death: dispose as soon as the hero enters the revivable state (same Reforged-safe pattern as LegendaryHero).
       var revTrig = CreateTrigger();
       TriggerRegisterUnitEvent(revTrig, dw, EVENT_UNIT_HERO_REVIVABLE);

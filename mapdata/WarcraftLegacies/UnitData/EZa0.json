@@ -1,0 +1,168 @@
+{
+  "OldId": "Ewrd",
+  "NewId": "EZa0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0DW,S003,AInv,Ault"
+    },
+    {
+      "Id": "uagp",
+      "Type": 2,
+      "Value": 2.2
+    },
+    {
+      "Id": "ubld",
+      "Value": 13
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 16
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "Aamk,YBAV,A0FK,AEfk,A017"
+    },
+    {
+      "Id": "upri",
+      "Value": 17
+    },
+    {
+      "Id": "umvs",
+      "Value": 260
+    },
+    {
+      "Id": "ustr",
+      "Value": 20
+    },
+    {
+      "Id": "ustp",
+      "Type": 2,
+      "Value": 2
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "R002,RV03"
+    },
+    {
+      "Id": "ugol",
+      "Value": 100
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "R06M"
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ulur",
+      "Value": 0
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Avatar of Vengeance"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Maiev Shadowsong"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Half-Demon)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\nightelf\\SpiritOfVengeance\\SpiritOfVengeance"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpiritOfVengeance.blp"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpiritOfVengeance.blp"
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "chaos"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 40
+    },
+    {
+      "Id": "uagi",
+      "Value": 30
+    },
+    {
+      "Id": "uhpm",
+      "Value": 350
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uclr",
+      "Value": 175
+    },
+    {
+      "Id": "uclg",
+      "Value": 120
+    },
+    {
+      "Id": "uclb",
+      "Value": 210
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Summon Avatar of Vengeance"
+    },
+    {
+      "Id": "uawt",
+      "Type": 3,
+      "Value": "Revive Avatar of Vengeance"
+    },
+    {
+      "Id": "utpr",
+      "Type": 3,
+      "Value": "Revive Avatar of Vengeance"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Maiev infused with Illidan\u0027s fel power. Strikes with Chaos damage while keeping all of her Warden abilities."
+    }
+  ]
+}

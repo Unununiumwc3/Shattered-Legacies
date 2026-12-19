@@ -191,6 +191,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         GroupRemoveUnit(g, u);
         if (IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_PEON) || AiState.MissionUnits.Contains(u)
+            || SimpleBot.SkipHero(legion, u)
             || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || GetUnitMoveSpeed(u) <= 1f)
         {
           continue;

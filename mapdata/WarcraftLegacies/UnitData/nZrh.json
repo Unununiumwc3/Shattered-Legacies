@@ -129,12 +129,12 @@
     {
       "Id": "unsf",
       "Type": 3,
-      "Value": "(Refugee, Quel'thalas)"
+      "Value": "(Refugee, Quel\u0027thalas)"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "|cffffcc00Refugees from Quel'thalas|r, sold at the Refugee Slave Camp of Fuselight at half the price. Only once Quel'thalas has fallen (defeated, or its fallback); the camp's stock refills over time. Every sale pays the Bilgewater Cartel."
+      "Value": "|cffffcc00Refugees from Quel\u0027thalas|r, sold at the Refugee Slave Camp of Fuselight at half the price. Available only once Quel\u0027thalas has fallen (defeated or fallback). The camp\u0027s stock refills over time. Every sale pays the Bilgewater Cartel."
     }
   ]
 }

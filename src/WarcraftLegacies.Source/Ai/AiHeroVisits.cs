@@ -45,11 +45,31 @@ namespace WarcraftLegacies.Source.Ai
       return h;
     }
 
+    // 0.85.7 (N49): release any active visit heroes owned by p when switching to -autopilot -noheroes
+    internal static void ReleasePlayerHeroes(player p)
+    {
+      var pid = GetPlayerId(p);
+      var list = AiConfig.HeroVisits;
+      for (var v = 0; v < list.Count; v++)
+      {
+        var key = v * 24 + pid;
+        if (_hero.ContainsKey(key) && _hero[key] != null)
+        {
+          Release(key, _hero[key]);
+        }
+      }
+    }
+
     public static void RunForBot(int botIndex)
     {
       if (botIndex >= SimpleBot.Bots.Count) return;
       var list = AiConfig.HeroVisits;
       var p = SimpleBot.Bots[botIndex];
+      if (!SimpleBot.ControlsHeroes(p))
+      {
+        ReleasePlayerHeroes(p);
+        return;
+      }
       var pid = GetPlayerId(p);
       var fac = p.GetPlayerData().Faction;
       var perks = fac != null && SimpleBot.HasPerks(p);

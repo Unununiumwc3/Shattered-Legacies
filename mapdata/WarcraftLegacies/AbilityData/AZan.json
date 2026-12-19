@@ -1,0 +1,195 @@
+{
+  "OldId": "ACsl",
+  "NewId": "AZan",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Nightmare Sleep"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Iso\u0027rath Dummy)"
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 99999,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 99999,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 99999,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Value": 99999,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Value": 4.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "adur",
+      "Value": 5.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "adur",
+      "Value": 6.0,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "adur",
+      "Value": 7.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Value": 2.5,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Value": 3.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "ahdu",
+      "Value": 3.5,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "ahdu",
+      "Value": 4.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Usl1",
+      "Value": 1.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Usl1",
+      "Value": 1.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Usl1",
+      "Value": 1.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Usl1",
+      "Value": 1.0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atar",
+      "Value": "air,enemies,ground,neutral,organic,vulnerable",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atar",
+      "Value": "air,enemies,ground,neutral,organic,vulnerable",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atar",
+      "Value": "air,enemies,ground,neutral,organic,vulnerable",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atar",
+      "Value": "air,enemies,ground,neutral,organic,vulnerable",
+      "Type": 3
+    }
+  ]
+}

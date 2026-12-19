@@ -20,7 +20,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     }
 
     protected override string RewardDescription =>
-      "Gain Satyrnaar in Ashenvale (trains Scavengers, Satyrs, and demi-hero Xavius; serves as a recall anchor in Kalimdor)";
+      "Gain Satyrnaar in Ashenvale (trains Scavengers, Satyrs, and demi-hero Xavius, and serves as a recall anchor in Kalimdor)";
 
     protected override void OnComplete(Faction completingFaction)
     {

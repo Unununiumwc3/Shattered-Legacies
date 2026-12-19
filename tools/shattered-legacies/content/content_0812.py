@@ -79,7 +79,7 @@ def main():
         s("uico", BTN + "BTNNerubianQueen.blp"), s("upat", "PathTextures\\8x8SimpleSolid.tga"), n("uhpm", 4500),
         n("udef", 5), s("utra", ",".join(NERUBIANS)), s("ures", ""), s("ureq", ""), n("ugol", 0),
         n("ulum", 0), n("ubld", 1), n("ufma", 10), s("urac", "creeps"), n("upoi", 1),
-        s("utub", "The seat of the Spider Kingdom. Trains nerubians for its master; provides 10 food.|n|n"
+        s("utub", "The seat of the Spider Kingdom. Trains nerubians for its master and provides 10 food.|n|n"
                   "|cffffcc00The Scourge win it in War of the Spider, Ahn'Qiraj in Reclaim Azjol-Nerub.|r")]))
 
     ids.save()

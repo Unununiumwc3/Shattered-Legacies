@@ -1,0 +1,63 @@
+{
+  "OldId": "ckng",
+  "NewId": "IZa0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AIi4"
+    },
+    {
+      "Id": "idrp",
+      "Value": 1
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ihtp",
+      "Value": 500000
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNMagicalCrystal.blp"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Crest of Knowledge"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Crest of Knowledge"
+    },
+    {
+      "Id": "ides",
+      "Type": 3,
+      "Value": "Increases Intelligence by 4."
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffff8c00Triumvirate Relic|r|nIncreases Intelligence by 4.|n|nOnce worn by Kil\u0027jaeden before the fall of Argus, now guarded by the darkened naaru L\u0027ura in Eredath.|nCombine all three relics on one hero to forge the Crown of the Triumvirate."
+    }
+  ]
+}
