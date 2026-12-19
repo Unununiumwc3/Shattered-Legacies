@@ -196,7 +196,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         Hourglass.Refresh(p);
       }
 
-      if (AiApi.IsBot(p) && AiApi.HasPerks(p))
+      if (AiApi.IsBot(p) && AiApi.HasPerks(p) && AiApi.ControlsHourglass(p))
       {
         q.Decided.Progress = QuestProgress.Complete; // bots decide at once -> the quest completes
         return;
@@ -347,6 +347,75 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       PingMinimap(def.X, def.Y, 5f);
       AiApi.Checkpoint("op=turning-point-end " + tpLabel);
       AiApi.LogPin("TURNING POINT P" + I2S(GetPlayerId(p)) + " " + def.Faction + " -> " + def.Title);
+    }
+
+    // 0.88.0 (Item A): true if player p has a Timeline fallback quest that has not yet been completed or claimed.
+    internal static bool HasUnusedFallback(player p)
+    {
+      return FindUnusedFallback(p) != null;
+    }
+
+    // 0.88.0 (Item A): unlock (and for bots, trigger) player p's unused fallback early after 60 s with 0 halls and 0 CPs.
+    internal static bool TriggerEarlyFallback(player p)
+    {
+      var q = FindUnusedFallback(p);
+      if (q == null)
+      {
+        return false;
+      }
+
+      if (q.Trigger.Progress != QuestProgress.Complete)
+      {
+        if (q.HqLost != null)
+        {
+          q.HqLost.ForceComplete();
+        }
+        else
+        {
+          q.Trigger.Progress = QuestProgress.Complete;
+        }
+      }
+      else if (AiApi.IsBot(p) && AiApi.HasPerks(p) && AiApi.ControlsHourglass(p) && q.Decided.Progress != QuestProgress.Complete)
+      {
+        q.Decided.Progress = QuestProgress.Complete;
+      }
+
+      AiApi.LogPin("early fallback triggered (0 halls/0 CPs 60s): P" + I2S(GetPlayerId(p)) + " " + q.Def.Faction
+                   + " -> " + q.Def.Title);
+      return true;
+    }
+
+    private static TurningPointQuest FindUnusedFallback(player p)
+    {
+      if (p == null)
+      {
+        return null;
+      }
+
+      for (var i = 0; i < _quests.Count; i++)
+      {
+        var q = _quests[i];
+        if (q.Def.Kind != TurningPointKind.Fallback || q.Def.Source != TurningPointSource.Timeline)
+        {
+          continue;
+        }
+        if (PlayerOf(q) != p || q.Progress == QuestProgress.Complete || q.Progress == QuestProgress.Failed)
+        {
+          continue;
+        }
+        if (q.Def.Path != null && q.Def.Path.Claimed)
+        {
+          continue;
+        }
+        if (q.Def.Prerequisite != null && !q.Def.Prerequisite(p))
+        {
+          continue;
+        }
+
+        return q;
+      }
+
+      return null;
     }
 
     // 0.82.0 (TODO C2): close a pending turning-point decision for a player who declined within the timeout window.

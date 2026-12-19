@@ -1,0 +1,475 @@
+{
+  "OldId": "Rhar",
+  "NewId": "RZbk",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "gglb",
+      "Value": 25
+    },
+    {
+      "Id": "gglm",
+      "Value": 0
+    },
+    {
+      "Id": "glmb",
+      "Value": 0
+    },
+    {
+      "Id": "glmm",
+      "Value": 0
+    },
+    {
+      "Id": "glvl",
+      "Value": 10
+    },
+    {
+      "Id": "gtib",
+      "Value": 5
+    },
+    {
+      "Id": "gtim",
+      "Value": 0
+    },
+    {
+      "Id": "gef1",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "gcls",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "gbpx",
+      "Value": 1
+    },
+    {
+      "Id": "gbpy",
+      "Value": 2
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 1
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 1
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 1
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 1
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 1
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 1
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 1
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 2
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 2
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 2
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 2
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 2
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 2
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 2
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 3
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 3
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 3
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 3
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 3
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 3
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 3
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 4
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 4
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 4
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 4
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 4
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 4
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 4
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 5
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 5
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 5
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 5
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 5
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 5
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 5
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 6
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 6
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 6
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 6
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 6
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 6
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 6
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 7
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 7
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 7
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 7
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 7
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 7
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 7
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 8
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 8
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 8
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 8
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 8
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 8
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 8
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 9
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 9
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 9
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 9
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 9
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 9
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 9
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+      "Level": 10
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "S",
+      "Level": 10
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of the Sandfury",
+      "Level": 10
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of the Sandfury (Zul\u0027Farrak)",
+      "Level": 10
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll units \u002B2 bonus armor. Unlocked by conquering Zul\u0027Farrak.",
+      "Level": 10
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 10
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 10
+    }
+  ]
+}

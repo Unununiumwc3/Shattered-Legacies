@@ -351,6 +351,8 @@ RZaq	main	used	Refuse: Purge the Impostor	(Temptation)	Roch	demon	ReplaceableTex
 RZar	main	used	Balnazzar's revelation received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZas	main	used	Launch the Flying Citadels	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNNecropolis.blp	nZh0
 RZat	main	used	Dalaran and Lordaeron have used their fallbacks	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZau	main	used	Hyjal Coalition	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNKeeperOfTheGrove.blp	nZh0
+RZav	main	used	Dalaran in Theramore and Druids still exist	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZb0	main	used	Quest Completed: Nazjatar Empire	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb1	main	used	Quest Completed: The Bloodcursed Naga	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb2	main	used	Quest Completed: Reel them back	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
@@ -366,6 +368,15 @@ RZbb	main	used	Backpack	(Undead)	Rupm	undead	ReplaceableTextures\CommandButtons\
 RZbc	main	used	Needs to be Made	-	Rnsb	naga	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 RZbd	main	used	Malorne's Infusion	(Druids)	Rhan	nightelf	ReplaceableTextures\CommandButtons\BTNRegeneration.blp	-
 RZbe	main	used	Quest Completed: Green-Skinned Brutes	(Sentinels)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThoriumArmor.blp	-
+RZbf	main	used	Pact of Gonk	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNRaider.blp	oZx0,oZx1,oZx2
+RZbg	main	used	Pact of the Bear	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNBearForm.blp	oZx0,oZx1,oZx2
+RZbh	main	used	Pact of the Eagle	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	oZx0,oZx1,oZx2
+RZbi	main	used	Pact of the Lynx	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNTiger.blp	oZx0,oZx1,oZx2
+RZbj	main	used	Pact of the Drakkari	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNFrost.blp	oZx0,oZx1,oZx2
+RZbk	main	used	Pact of the Sandfury	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	oZx0,oZx1,oZx2
+RZbl	main	used	Pact of Hakkar	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	oZx0,oZx1,oZx2
+RZbm	main	used	Pact of Bwonsamdi	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	oZx0,oZx1,oZx2
+RZbn	main	used	Quest Completed: Visions of the Dark Prophet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc1	main	used	Silvermoon Palace lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc2	main	used	The Violet Citadel is lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc3	main	used	Stormwind Keep lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -376,7 +387,7 @@ RZc7	main	used	Auberdine and Feathermoon Stronghold lost	(Hourglass condition)	R
 RZc8	main	used	Deathwing awake, Grim Batol held, 3 Whispering Obelisks charged	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc9	main	used	Orgrimmar lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcA	main	used	Thunder Bluff lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZcB	main	used	Frozen Throne lost, Lich King dead	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZcB	main	used	Icecrown Citadel is conquered	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcC	main	used	Legion Stronghold lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcD	main	used	Kil'sorrow Fortress destroyed	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZcE	main	used	Black Temple destroyed	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -394,7 +405,7 @@ RZd3	main	used	Fallback: Defias Brotherhood	(Hourglass of Fate)	Roch	demon	Repla
 RZd4	main	used	Fallback: Dark Iron of Shadowforge	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroMountainKing.blp	nZh0
 RZd5	main	used	Fallback: Gilneas	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNGreymane.blp	nZh0
 RZd6	main	used	Fallback: Furbolgs	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFurbolgElder.blp	nZh0
-RZd7	main	used	Fallback: Satyrs of Satyrnaar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp	nZh0
+RZd7	main	used	Fallback: Satyrnaar	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp	nZh0
 RZd8	main	used	The Hour of Madness	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFacelessOne.blp	nZh0
 RZd9	main	used	Fallback: Bilgewater Cartel	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroTinker.blp	nZh0
 RZdA	main	used	Fallback: Centaur Khans	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNCentaurKhan.blp	nZh0
@@ -540,7 +551,7 @@ RZw7	main	used	Quest Completed: Voices in the Quarry	-	Roch	demon	ReplaceableTex
 RZw8	main	used	Quest Completed: The Cursed Fortress	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZw9	main	used	Quest Completed: Gift of the Firelord	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZwa	main	used	Quest Completed: Rite of Rime	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
-RZx0	main	used	Quest Completed: The Empire Reborn	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
+RZx0	main	used	Quest Completed: Council of the Loa	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZx1	main	used	Tier 4	(Universal Upgrade)	Rhar	human	ReplaceableTextures\CommandButtons\BTNFourthUgrade.blp	-
 RZx2	main	used	Animal Companion	(Frostwolf)	Rovs	orc	ReplaceableTextures\CommandButtons\BTNQuillBeast.blp	oZx4
 RZx3	main	used	Troll Regeneration	(Troll)	Rotr	orc	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	oZx7
@@ -1010,13 +1021,13 @@ Rnsi	stock	unused	Abolish Magic	-	Rnsi	naga	ReplaceableTextures\CommandButtons\B
 Roch	stock	unused	Chaos	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 Rome	stock	used	Steel Melee Weapons	-	Rome	orc	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 Ropm	stock	used	Backpack	(Orc)	Ropm	orc	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	-
-Rora	stock	unused	Steel Ranged Weapons	-	Rora	orc	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
+Rora	stock	used	Steel Ranged Weapons	-	Rora	orc	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 Rotr	stock	used	Troll Regeneration	-	Rotr	orc	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	-
 Ruac	stock	used	Cannibalize	-	Ruac	undead	ReplaceableTextures\CommandButtons\BTNCannibalize.blp	-
-Ruar	stock	unused	Unholy Armor	-	Ruar	undead	ReplaceableTextures\CommandButtons\BTNUnholyArmor.blp	-
+Ruar	stock	used	Unholy Armor	-	Ruar	undead	ReplaceableTextures\CommandButtons\BTNUnholyArmor.blp	-
 Rubu	stock	used	Burrow	-	Rubu	undead	ReplaceableTextures\CommandButtons\BTNCryptFiendBurrow.blp	-
 Rucr	stock	unused	Creature Carapace	-	Rucr	undead	ReplaceableTextures\CommandButtons\BTNCreatureCarapace.blp	-
-Rume	stock	unused	Unholy Strength	-	Rume	undead	ReplaceableTextures\CommandButtons\BTNUnholyStrength.blp	-
+Rume	stock	used	Unholy Strength	-	Rume	undead	ReplaceableTextures\CommandButtons\BTNUnholyStrength.blp	-
 Rupc	stock	used	Disease Cloud	-	Rupc	undead	ReplaceableTextures\CommandButtons\BTNPlagueCloud.blp	-
 Rupm	stock	used	Backpack	(Undead)	Rupm	undead	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	-
 Rura	stock	unused	Creature Attack	-	Rura	undead	ReplaceableTextures\CommandButtons\BTNCreatureAttack.blp	-

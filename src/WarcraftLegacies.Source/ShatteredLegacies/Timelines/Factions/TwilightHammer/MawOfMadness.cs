@@ -186,7 +186,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
         return;
       }
 
-      if (!AiApi.IsBot(owner))
+      if (!AiApi.IsBot(owner) || !AiApi.ControlsHourglass(owner))
       {
         return;
       }

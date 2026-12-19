@@ -81,8 +81,8 @@ public static class AiConfig
     new QuestRule("Dalaran", "Guardian of Tirisfal", 1800f) { CapitalHeldByAlly = 1747988551 },
     // 0.37: "Line of Succession" (Lordaeron) is no longer forced at 30:00 -- it made the Scourge's "The Culling"
     // impossible (that needs Line of Succession still open when Stratholme falls), so the Scourge never got Arthas.
-    // The Ascension: Scourge (or ally) holds Icecrown Citadel (n04R) after 40 min, Arthas (Uear) alive.
-    new QuestRule("Scourge", "The Ascension", 2400f) { CpHeldByAlly = 1848652882, HeroAlive = 1432707442 },
+    // The Ascension: Scourge (or ally) holds Icecrown Citadel (n04R) after 50 min (0.88.0: bumped from 40 min), Arthas (Uear) alive.
+    new QuestRule("Scourge", "The Ascension", 3000f) { CpHeldByAlly = 1848652882, HeroAlive = 1432707442 },
   };
 
   // v32: EARLY quests that expire ("fail") on a WL turn. For BOT factions each still-open one is force-completed
@@ -141,7 +141,7 @@ public static class AiConfig
     new EarlyQuest("To Tame a Land", 13),              // Frostwolf
     new EarlyQuest("Blackrock Unification", 15),       // Fel Horde
     new EarlyQuest("Ratchet Outpost", 15),              // Orcish Horde (0.84.0 N58)
-    new EarlyQuest("Free the Echo Isles", 10),          // Darkspear Tribe (0.84.0 N59; 0.85.3 renamed)
+    new EarlyQuest("Rebuild the Echo Isles", 10),       // Darkspear Tribe (0.88.0 reworked Echo Isles start)
     new EarlyQuest("Stonemaul Champion", 12),           // Tauren Tribes (0.84.0 N72)
   };
 
@@ -668,6 +668,8 @@ public static class AiGraph
     new PortalLink(-4476f, 4880f, -8600f, 15400f, "hbot", "Ship to Northrend", "Ship to Azshara Coast", "ship", -1),
     // 0.86.0 (N7): Scarlet Harbour <-> Borean Tundra pier ferry
     new PortalLink(-9296f, 21712f, -8600f, 15400f, "hbot", "Ship to Borean Tundra", "Ship to Scarlet Harbour", "ship"),
+    // 0.88.0 (Item H): Alcaz Isle <-> Tel'Abim ferry (shallow ford deepened to ocean)
+    new PortalLink(-5632f, -7296f, -4352f, -9856f, "hbot", "Ship to Tel'Abim", "Ship to Alcaz Isle", "ship"),
     // 0.49: the Argus <-> Northrend (prelegion) and Argus <-> Felwood (legion) bot waygates are removed for good.
     // 0.37-0.81.2: the Old Gods rift (Maw of Gor'ma <-> Twilight Highlands) -- removed in 0.81.3 (maintainer).
   };

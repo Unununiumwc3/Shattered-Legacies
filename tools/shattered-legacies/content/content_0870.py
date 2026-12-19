@@ -612,7 +612,7 @@ def build_n8_isorath():
 
     # UZa9: Iso'rath (immovable hero, 4100 range, ground/enemy/nonancient only -- no air, no ancient CPs)
     write_new("UnitData", "UZa9", "Uwar", [
-        {"Id": "unam", "Type": 3, "Value": "Maw of Madness"},
+        {"Id": "unam", "Type": 3, "Value": "Iso'rath"},
         {"Id": "upro", "Type": 3, "Value": "Iso'rath"},
         {"Id": "unsf", "Type": 3, "Value": "(Twilight's Hammer)"},
         {"Id": "umdl", "Type": 3, "Value": "Units\\Creeps\\ForgottenOne\\ForgottenOne"},
@@ -626,8 +626,8 @@ def build_n8_isorath():
         {"Id": "ua1r", "Value": 4100},
         {"Id": "uacq", "Type": 2, "Value": 4100},
         {"Id": "ua1g", "Type": 3, "Value": "ground,enemy,nonancient"},
-        {"Id": "ua1b", "Value": 115},
-        {"Id": "ua1c", "Type": 2, "Value": 2.4},
+        {"Id": "ua1b", "Value": 55},
+        {"Id": "ua1c", "Type": 2, "Value": 4.5},
         {"Id": "ua1m", "Type": 3, "Value": "Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilMissile.mdl"},
         {"Id": "ua1z", "Value": 1400},
         {"Id": "uhpm", "Value": 7500},

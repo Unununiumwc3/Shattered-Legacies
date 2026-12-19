@@ -63,6 +63,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       Active = true;
       ConsortiumContractEvent.RemoveTradingPost();
 
+      var oldTeam = p.GetPlayerData().Team;
       var keep = new List<unit>();
       var glass = Hourglass.Get(GetPlayerId(p));
       if (glass != null)
@@ -108,13 +109,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals
       // Crystal harvest FX only (no dummy peasants -> fixes N44 idle worker warning)
       StartHarvestVisuals(p);
 
-      // Oshu'gun seat allegiance
+      // 0.88.0 (Item A): master is whoever broke the Fel Horde (never an ally on its old team); seat = Oshu'gun
       var oshugun = AllLegends.Neutral.Oshugun?.Unit;
-      var overlord = oshugun != null && GetPlayerId(GetOwningPlayer(oshugun)) < 24 ? GetOwningPlayer(oshugun) : null;
+      var oshHolder = oshugun != null && GetPlayerId(GetOwningPlayer(oshugun)) < 24 ? GetOwningPlayer(oshugun) : null;
+      var overlord = LastConqueror.ResolveMaster(p, "Fel Horde", oldTeam);
+      if (overlord == null && LastConqueror.ValidMaster(oshHolder, p, oldTeam))
+      {
+        overlord = oshHolder;
+      }
       if (oshugun != null)
       {
         var seat = new CaptureSeat(oshugun, overlord ?? p);
-        Conquest.Register(p, _ => seat.Holder, overlord != p ? overlord : null, true);
+        Conquest.Register(p, _ => seat.Holder, overlord, overlord == null);
       }
 
       // Take over any active Consortium's Contract caravans seamlessly for the Ethereals

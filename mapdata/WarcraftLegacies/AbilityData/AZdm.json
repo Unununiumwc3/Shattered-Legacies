@@ -1,0 +1,90 @@
+{
+  "OldId": "ACbh",
+  "NewId": "AZdm",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Crushing Blow"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Ukorz)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBash.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Crushing Blow",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Gives a 20% chance on attack to deal 35 bonus damage and stun the target for 1.5 seconds.",
+      "Level": 1
+    },
+    {
+      "Id": "Hbh1",
+      "Type": 2,
+      "Value": 20.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Hbh2",
+      "Type": 2,
+      "Value": 0.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Hbh3",
+      "Type": 2,
+      "Value": 35.0,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 1.5,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 1.0,
+      "Level": 1
+    }
+  ]
+}

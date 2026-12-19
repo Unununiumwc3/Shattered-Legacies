@@ -100,11 +100,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw
       return list.ToArray();
     }
 
-    // the port is theirs, they serve its conqueror's team (or their own), their halls stand
     private static void Establish(player p, player overlord)
     {
+      var oldTeam = p.GetPlayerData().Team;
+      var master = LastConqueror.ValidMaster(overlord, p, oldTeam)
+        ? overlord
+        : LastConqueror.ResolveMaster(p, "Twillight", oldTeam, UNIT_N08T_DRAGONMAW_PORT);
       StartCps.Force(p, UNIT_N08T_DRAGONMAW_PORT);
-      Conquest.Register(p, UNIT_N08T_DRAGONMAW_PORT, overlord != null && GetPlayerId(overlord) < 24 ? overlord : null);
+      Conquest.Register(p, UNIT_N08T_DRAGONMAW_PORT, master);
       ProtectHalls(p);
     }
 

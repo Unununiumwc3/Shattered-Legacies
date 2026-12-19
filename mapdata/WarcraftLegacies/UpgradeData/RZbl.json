@@ -1,0 +1,475 @@
+{
+  "OldId": "Rhar",
+  "NewId": "RZbl",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "gglb",
+      "Value": 25
+    },
+    {
+      "Id": "gglm",
+      "Value": 0
+    },
+    {
+      "Id": "glmb",
+      "Value": 0
+    },
+    {
+      "Id": "glmm",
+      "Value": 0
+    },
+    {
+      "Id": "glvl",
+      "Value": 10
+    },
+    {
+      "Id": "gtib",
+      "Value": 5
+    },
+    {
+      "Id": "gtim",
+      "Value": 0
+    },
+    {
+      "Id": "gef1",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "gcls",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "gbpx",
+      "Value": 2
+    },
+    {
+      "Id": "gbpy",
+      "Value": 2
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 1
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 1
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 1
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 1
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 1
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 1
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 1
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 2
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 2
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 2
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 2
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 2
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 2
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 2
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 3
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 3
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 3
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 3
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 3
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 3
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 3
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 4
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 4
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 4
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 4
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 4
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 4
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 4
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 5
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 5
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 5
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 5
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 5
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 5
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 5
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 6
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 6
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 6
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 6
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 6
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 6
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 6
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 7
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 7
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 7
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 7
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 7
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 7
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 7
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 8
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 8
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 8
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 8
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 8
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 8
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 8
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 9
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 9
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 9
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 9
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 9
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 9
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 9
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp",
+      "Level": 10
+    },
+    {
+      "Id": "ghk1",
+      "Type": 3,
+      "Value": "D",
+      "Level": 10
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Pact of Hakkar",
+      "Level": 10
+    },
+    {
+      "Id": "gtp1",
+      "Type": 3,
+      "Value": "Invoke Pact of Hakkar (Zul\u0027Gurub)",
+      "Level": 10
+    },
+    {
+      "Id": "gub1",
+      "Type": 3,
+      "Value": "Grants all troll melee units 8% lifesteal. Unlocked by conquering Zul\u0027Gurub.",
+      "Level": 10
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Loa Pact)",
+      "Level": 10
+    },
+    {
+      "Id": "greq",
+      "Type": 3,
+      "Value": "",
+      "Level": 10
+    }
+  ]
+}

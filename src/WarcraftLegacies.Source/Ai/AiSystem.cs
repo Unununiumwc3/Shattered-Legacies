@@ -451,6 +451,11 @@ namespace WarcraftLegacies.Source.Ai
       return p == null || !AiState.AutopilotNoHeroes.Contains(GetPlayerId(p));
     }
 
+    internal static bool ControlsHourglass(player p)
+    {
+      return p == null || !AiState.AutopilotNoHourglass.Contains(GetPlayerId(p));
+    }
+
     internal static bool SkipHero(player p, unit u)
     {
       return u != null && IsUnitType(u, UNIT_TYPE_HERO) && !ControlsHeroes(p);

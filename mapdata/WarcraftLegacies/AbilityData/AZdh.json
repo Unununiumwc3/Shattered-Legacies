@@ -1,0 +1,113 @@
+{
+  "OldId": "ACfn",
+  "NewId": "AZdh",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Blighted Frost Nova"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Drakuru)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGlacier.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Blighted Frost Nova [|cffffcc00Q|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Blasts a target enemy for 110 damage and 90 area frost damage, slowing nearby enemies for 4 seconds.",
+      "Level": 1
+    },
+    {
+      "Id": "Ufn1",
+      "Type": 2,
+      "Value": 90.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Ufn2",
+      "Type": 2,
+      "Value": 110.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Ufn5",
+      "Type": 2,
+      "Value": 540.0,
+      "Level": 1,
+      "Pointer": 5
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 10.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 100,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 4.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 2.5,
+      "Level": 1
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 220.0,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 700.0,
+      "Level": 1
+    }
+  ]
+}

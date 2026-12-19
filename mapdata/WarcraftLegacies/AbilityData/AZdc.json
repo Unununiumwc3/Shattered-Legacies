@@ -1,0 +1,70 @@
+{
+  "OldId": "ACvp",
+  "NewId": "AZdc",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Vampiric Aura"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Nazgrim)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Vampiric Aura",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Nearby friendly melee units recover 20% of their attack damage as hit points.",
+      "Level": 1
+    },
+    {
+      "Id": "Uav1",
+      "Type": 2,
+      "Value": 0.2,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 750.0,
+      "Level": 1
+    }
+  ]
+}

@@ -150,14 +150,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       };
 
-      // Also track direct death if a neutral boss (e.g. Yogg-Saron) is slain without triggering revivable
+      // Also track direct death for permanent-death bosses (C'Thun, N'Zoth, Yogg-Saron) as a safety backup
       if (legend.Unit != null)
       {
         var trig = CreateTrigger();
         TriggerRegisterUnitEvent(trig, legend.Unit, EVENT_UNIT_DEATH);
         TriggerAddAction(trig, () =>
         {
-          if (slot == 3 && !BossDead[slot])
+          if ((slot == 1 || slot == 2 || slot == 3) && !BossDead[slot])
           {
             BossDead[slot] = true;
             AiApi.LogPin("avatar of sargeras tracker: " + name + " destroyed (" + I2S(DeadBossCount) + "/4)");
@@ -174,6 +174,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       _neutralDeathwingSpawned = true;
+      // 0.88.0: cancel Twilight's Deepholm ritual & block QuestHourOfTwilight from spawning a second Deathwing
+      DeepholmEvent.Cancel();
+      QuestHourOfTwilight.DeathwingSummoned = true;
       var dw = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), TwilightHammerObjects.Deathwing, DeathwingX, DeathwingY, 270f);
       SetHeroLevel(dw, 15, false);
       DeathwingHealth.Watch(dw);

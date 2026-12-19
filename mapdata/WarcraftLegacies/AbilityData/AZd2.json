@@ -1,0 +1,113 @@
+{
+  "OldId": "ACfn",
+  "NewId": "AZd2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Frost Nova"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Thassarian)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGlacier.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Frost Nova [|cffffcc00Q|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Blasts an enemy unit with frost for 125 target damage and 100 area damage, chilling nearby foes for 4 seconds.",
+      "Level": 1
+    },
+    {
+      "Id": "Ufn1",
+      "Type": 2,
+      "Value": 100.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Ufn2",
+      "Type": 2,
+      "Value": 125.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Ufn5",
+      "Type": 2,
+      "Value": 600.0,
+      "Level": 1,
+      "Pointer": 5
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 9.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 110,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 4.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 2.5,
+      "Level": 1
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 220.0,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 700.0,
+      "Level": 1
+    }
+  ]
+}

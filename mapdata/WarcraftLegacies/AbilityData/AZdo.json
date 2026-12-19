@@ -1,0 +1,92 @@
+{
+  "OldId": "AChw",
+  "NewId": "AZdo",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Healing Ward"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Jin\u0027do)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Healing Ward [|cffffcc00W|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Summons an immovable voodoo ward that restores nearby allies\u0027 hit points for 25 seconds.",
+      "Level": 1
+    },
+    {
+      "Id": "hwdu",
+      "Type": 3,
+      "Value": "ohwd",
+      "Level": 1
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 25.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 110,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 25.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 25.0,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 500.0,
+      "Level": 1
+    }
+  ]
+}

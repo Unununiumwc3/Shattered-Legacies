@@ -1,0 +1,105 @@
+{
+  "OldId": "Atau",
+  "NewId": "AZd8",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Taunt"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Thoras)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTaunt.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Taunt [|cffffcc00Q|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Forces up to 10 nearby enemy units to attack Thoras Trollbane.",
+      "Level": 1
+    },
+    {
+      "Id": "Tau1",
+      "Value": 10,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Tau2",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Tau3",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "Tau4",
+      "Value": 1,
+      "Level": 1,
+      "Pointer": 4
+    },
+    {
+      "Id": "Tau5",
+      "Type": 2,
+      "Value": 3.0,
+      "Level": 1,
+      "Pointer": 5
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 14.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 0,
+      "Level": 1
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 450.0,
+      "Level": 1
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "OldId": "nitp",
+  "NewId": "oZxv",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Drakuru"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Drakkari Champion)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\IceTrollShadowPriest\\IceTrollShadowPriest.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNIceTrollShadowPriest.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.3
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.4949999999999999
+    },
+    {
+      "Id": "uclr",
+      "Value": 200
+    },
+    {
+      "Id": "uclg",
+      "Value": 235
+    },
+    {
+      "Id": "uclb",
+      "Value": 255
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1850
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Id": "umpm",
+      "Value": 450
+    },
+    {
+      "Id": "umpi",
+      "Value": 300
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 1.8
+    },
+    {
+      "Id": "udef",
+      "Value": 6
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "hero"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 44
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 6
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.65
+    },
+    {
+      "Id": "ua1r",
+      "Value": 550
+    },
+    {
+      "Id": "uacq",
+      "Type": 2,
+      "Value": 700.0
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "hero"
+    },
+    {
+      "Id": "ua1w",
+      "Type": 3,
+      "Value": "missile"
+    },
+    {
+      "Id": "ua1g",
+      "Type": 3,
+      "Value": "ground,structure,debris,air,item,ward"
+    },
+    {
+      "Id": "umvs",
+      "Value": 295
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 150
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ubld",
+      "Value": 25
+    },
+    {
+      "Id": "ulev",
+      "Value": 6
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZdh,AZdi,AZdj"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Drakuru"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Cunning ice troll champion of Zul\u0027Drak. Wields Blighted Frost Nova, Drakkari Death Coil, and Chill of Zul\u0027Drak. Limit 1."
+    },
+    {
+      "Id": "ua1m",
+      "Type": 3,
+      "Value": "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissile.mdl"
+    },
+    {
+      "Id": "ua1z",
+      "Value": 1100
+    }
+  ]
+}

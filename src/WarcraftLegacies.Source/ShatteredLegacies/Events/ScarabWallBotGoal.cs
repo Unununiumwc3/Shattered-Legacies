@@ -1,5 +1,7 @@
 using MacroTools.Factions;
+using MacroTools.GameTime;
 using MacroTools.PreplacedWidgets;
+using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
@@ -49,13 +51,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           return;
         }
 
-        // Only push against the Neutral Hostile gate once Titan Jailors are cleared or after minute 2
-        if (GetUnitTypeId(gate) == UNIT_H02U_GATES_OF_AHN_QIRAJ_GATE_CLOSED
+        // 0.88.0: gate matches comment -- only push against the Neutral Hostile gate once Titan Jailors are cleared or turn >= 2
+        if ((GameTimeManager.Turn >= 2 || TitanJailorsComplete(aq))
+            && GetUnitTypeId(gate) == UNIT_H02U_GATES_OF_AHN_QIRAJ_GATE_CLOSED
             && GetOwningPlayer(gate) == Player(PLAYER_NEUTRAL_AGGRESSIVE))
         {
           AiApi.SetUnitGoal(aq.Player, GoalKey, AiApi.GoalKillUnit, gate, AiApi.PriorityHigh, 15f, true);
         }
       });
+    }
+
+    private static bool TitanJailorsComplete(Faction aq)
+    {
+      foreach (var q in aq.GetAllQuests())
+      {
+        if (q.Title == "Titan Jailors" && q.Progress == QuestProgress.Complete)
+        {
+          return true;
+        }
+      }
+
+      return false;
     }
   }
 }

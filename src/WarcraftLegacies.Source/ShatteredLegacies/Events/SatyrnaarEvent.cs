@@ -18,6 +18,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     // the 256 x 256 footprint is walkable and clear of the trees (CreateUnit would push it off), the cliff ~190 away
     internal const float SatyrX = -14360f;
     internal const float SatyrY = 7088f;
+    // 0.88.0 (Item J): verified area192 walkable open glade south-east of Satyrnaar, clear of west cliff and east trees
+    internal const float SpawnX = -14144f;
+    internal const float SpawnY = 6848f;
 
     private static unit _building;
     private static bool _claimed;
@@ -39,6 +42,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         SetUnitInvulnerable(_building, true);
         SetUnitOwner(_building, satyrPlayer, true);
+        IssuePointOrder(_building, "setrally", SpawnX, SpawnY);
       }
     }
 
@@ -46,8 +50,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       _building = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Objects0830.Satyrnaar, SatyrX, SatyrY, 270f);
       SetUnitInvulnerable(_building, true); // 0.84.0 (N61): permanently indestructible
-      // 0.83.1 (maintainer): after the summon the Legion's north teleporter brings the bots here (not Northrend)
-      AiApi.SetSummonedTeleporterTarget(SatyrX, SatyrY - 300f);
+      // 0.83.1 / 0.88.0: teleport & trained-unit safety nudge into the open glade away from cliff & trees
+      AiApi.SetSummonedTeleporterTarget(SpawnX, SpawnY);
+      var trainNudge = CreateTrigger();
+      for (var i = 0; i < 24; i++)
+      {
+        TriggerRegisterPlayerUnitEvent(trainNudge, Player(i), EVENT_PLAYER_UNIT_TRAIN_FINISH, null);
+      }
+
+      TriggerAddAction(trainNudge, () =>
+      {
+        if (GetTriggerUnit() != _building)
+        {
+          return;
+        }
+
+        var trained = GetTrainedUnit();
+        if (trained != null && !IsUnitType(trained, UNIT_TYPE_STRUCTURE))
+        {
+          SetUnitPosition(trained, SpawnX + GetRandomReal(-96f, 96f), SpawnY + GetRandomReal(-96f, 96f));
+        }
+      });
 
       // 0.84.0 (N61): Satyrnaar belongs to whoever holds the CP in front of it (until the Satyrs fallback arrives).
       AiApi.Every("satyrnaar seat", 2f, SyncSeatOwner);
@@ -163,15 +186,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       // Hand Satyrnaar over while keeping it permanently invulnerable (0.84.0 N61)
       SetUnitInvulnerable(_building, true);
       SetUnitOwner(_building, p, true);
+      IssuePointOrder(_building, "setrally", SpawnX, SpawnY);
       GrantSatyrLimits(winner);
 
-      // Spawn Lord Xavius & an opening warband beside Satyrnaar
-      var xav = CreateUnit(p, Objects088.Xavius, SatyrX, SatyrY - 240f, 270f);
+      // Spawn Lord Xavius & an opening warband in the open glade away from hill and trees (0.88.0)
+      var xav = CreateUnit(p, Objects088.Xavius, SpawnX, SpawnY, 270f);
       DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\DarkSummoning\\DarkSummonTarget.mdl", xav, "origin"));
-      CreateUnit(p, Objects0830.SatyrHellcaller, SatyrX - 180f, SatyrY - 240f, 270f);
-      CreateUnit(p, Objects0830.SatyrShadowmancer, SatyrX + 180f, SatyrY - 240f, 270f);
-      CreateUnit(p, Objects0830.SatyrTrickster, SatyrX - 120f, SatyrY - 340f, 270f);
-      CreateUnit(p, Objects0830.SatyrShadowdancer, SatyrX + 120f, SatyrY - 340f, 270f);
+      CreateUnit(p, Objects0830.SatyrHellcaller, SpawnX - 110f, SpawnY, 270f);
+      CreateUnit(p, Objects0830.SatyrShadowmancer, SpawnX + 110f, SpawnY, 270f);
+      CreateUnit(p, Objects0830.SatyrTrickster, SpawnX - 80f, SpawnY - 110f, 270f);
+      CreateUnit(p, Objects0830.SatyrShadowdancer, SpawnX + 80f, SpawnY - 110f, 270f);
 
       AiApi.InvalidateRecallCache(p);
       // 0.85.5 (maintainer's screenshot: the Legion's whole army at Borean Tundra's shore): the order went to the

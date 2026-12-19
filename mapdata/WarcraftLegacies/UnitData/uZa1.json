@@ -1,0 +1,61 @@
+{
+  "OldId": "uaod",
+  "NewId": "uZa1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Acherus: The Ebon Hold"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Scourge)"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "uZa2,uZa3,uZa4,uZa5"
+    },
+    {
+      "Id": "ures",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ufma",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.2
+    },
+    {
+      "Id": "upap",
+      "Type": 3,
+      "Value": "unwalkable"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The floating necropolis of the Lich King\u0027s death knights. Trains Thassarian and unlocks Koltira, Thoras, and Nazgrim through Scourge war deeds."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "OldId": "nfsh",
+  "NewId": "oZxt",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Hakkari Blood Priest"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Gurubashi)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\ForestTrollShadowPriest\\ForestTrollShadowPriest"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNForestTrollShadowPriest.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.1
+    },
+    {
+      "Id": "uclr",
+      "Value": 255
+    },
+    {
+      "Id": "uclg",
+      "Value": 155
+    },
+    {
+      "Id": "uclb",
+      "Value": 155
+    },
+    {
+      "Id": "uhpm",
+      "Value": 520
+    },
+    {
+      "Id": "udef",
+      "Value": 1
+    },
+    {
+      "Id": "ua1b",
+      "Value": 19
+    },
+    {
+      "Id": "ua1r",
+      "Value": 550
+    },
+    {
+      "Id": "uacq",
+      "Type": 2,
+      "Value": 700.0
+    },
+    {
+      "Id": "ugol",
+      "Value": 26
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ubld",
+      "Value": 14
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Ablo,Ahea"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "orc"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Hakkari Blood Priest"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Blood-sworn Gurubashi priest trained only at Zul\u0027Gurub. Casts Bloodlust and Heal."
+    }
+  ]
+}

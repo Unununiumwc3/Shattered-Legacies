@@ -26,6 +26,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     internal bool Armed => _units != null;
 
+    // 0.88.0 (Item A): force fallback trigger when a faction has 0 town halls and 0 CPs for 60 seconds.
+    internal void ForceComplete()
+    {
+      _hadHq = true;
+      _lost = true;
+      if (Progress != QuestProgress.Complete)
+      {
+        Progress = QuestProgress.Complete;
+      }
+    }
+
     // 0.39.4: whole-map scan for HQ units (supports shared map-unit index to avoid 15x full scans + rect leaks at t=62s)
     internal void Arm(Dictionary<int, List<unit>> byType = null)
     {

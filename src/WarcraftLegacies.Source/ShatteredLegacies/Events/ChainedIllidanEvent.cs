@@ -285,6 +285,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         levels[i] = GetUnitAbilityLevel(maiev, MaievSkills[i]);
       }
 
+      sentinels.SetObjectLimit(UNIT_EWRD_LEADER_OF_THE_WATCHERS_SENTINELS, 0); // 0.88.0: prevent training old Maiev alongside Half-Demon Maiev
       sentinels.ModObjectLimit(HalfDemonMaievId, 1);
       AllLegends.Sentinels.Maiev.UnitType = HalfDemonMaievId;
       var swapped = AllLegends.Sentinels.Maiev.Unit;

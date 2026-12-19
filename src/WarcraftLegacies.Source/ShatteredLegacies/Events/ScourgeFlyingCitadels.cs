@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.Factions.ScarletCrusade;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dalaran;
 
@@ -101,7 +102,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return true;
       }
 
-      if (FactionManager.TryGetFactionByName("Scarlet Crusade", out _))
+      if (FactionManager.TryGetFactionByType<ScarletCrusadeFaction>(out _))
       {
         return true;
       }
@@ -143,7 +144,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         AiApi.LogPin("scourge citadels: unlocked (Dalaran + Lordaeron fallbacks detected)");
       }
 
-      if (AiApi.IsBot(p))
+      if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p))
       {
         var glass = Hourglass.Get(GetPlayerId(p));
         if (glass != null)

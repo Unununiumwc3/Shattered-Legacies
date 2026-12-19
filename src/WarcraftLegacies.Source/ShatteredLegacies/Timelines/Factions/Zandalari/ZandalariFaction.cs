@@ -8,21 +8,23 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Objectives.ControlPointBased;
 using WarcraftLegacies.Source.Objectives.QuestBased;
 using WarcraftLegacies.Source.Setup;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
-using WarcraftLegacies.Source.Shared;
 using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 {
-  // 0.84.0 (N59): the Trolls are the third Horde start faction on P9 (Darkspear Tribe -> Zandalari Empire -> Troll Empire).
-  // Starts at Spitescale Cove (TrollStart, 0.85.3), frees the Echo Isles from Zalazane, sends an envoy to Zandalar (unlocking
-  // Rastakhan, dinosaurs & golden buildings), recruits Rokhan, and unites the troll cities for The Empire Reborn.
+  // 0.84.0 / 0.88.0: Trolls start faction on P9.
+  // Starts as "Darkspear Tribe" on the Echo Isles + Sen'jin Village (TrollStart), rebuilds the Echo Isles across
+  // Bloodtalon Shore / Spitescale Cove / Zalazane's Fall, conquers the four troll tribes (each unlocking a regional
+  // barracks, 2 exclusive tribe units, 1 tribe demi-hero, and its Loa Pact(s)), and unites all four tribes for
+  // "Council of the Loa" (2 simultaneous Loa Pacts + Direhorns + rename to "Zandalari Empire").
   public sealed class ZandalariFaction : Faction
   {
     internal const string FactionName = "Darkspear Tribe";
     internal const string ZandalariName = "Zandalari Empire";
-    internal const string EmpireName = "Troll Empire";
+    internal const string EmpireName = "Zandalari Empire";
 
     public ZandalariFaction()
       : base(FactionName, playercolor.Aqua, @"ReplaceableTextures\CommandButtons\BTNHeadHunterBerserker.blp")
@@ -37,9 +39,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       ControlPointDefenderUnitTypeId = UNIT_N0B6_CONTROL_POINT_DEFENDER_FROSTWOLF;
       Nicknames = new List<string> { "trolls", "troll", "darkspear", "zandalari", "zandalar", "voljin", "zul", "rastakhan" };
       IntroText = () => Loc.Format(
-        "You are playing as {faction}.\n\nVol'jin has answered the Zandalari call while keeping faith with the Horde. "
-        + "Begin in exile at Spitescale Cove, free the Echo Isles and Sen'jin Village from Zalazane, then sail for Zandalar to awaken Rastakhan "
-        + "and unite Zul'Aman, Zul'Drak, Zul'Farrak and Zul'Gurub.",
+        "You are playing as {faction}.\n\nVol'jin leads the Darkspear from the Echo Isles and Sen'jin Village. "
+        + "Rebuild the Echo Isles by taming Bloodtalon Shore, clearing Spitescale Cove, and slaying Zalazane, then "
+        + "unite the Amani, Drakkari, Sandfury, and Gurubashi tribes beneath the Council of the Loa.",
         ("{faction}", $"{PrefixCol}{Loc.Get("the Darkspear Tribe")}|r"));
       ProcessObjectInfo(ZandalariObjectInfo.GetAllObjectLimits());
     }
@@ -47,79 +49,174 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     public override void OnRegistered()
     {
       SharedFactionConfigSetup.AddSharedFactionConfig(this);
-      SetObjectLimit(Objects084.Hakkar, 0); // Hakkar unlocked only on Zul's path (D20 / N68)
+      // 0.88.0: Vol'jin starts at level 1 on Echo Isles; every other Troll hero is unlocked strictly by quest
+      SetObjectLimit(UNIT_MD25_DARKSPEAR_CHAMPION_TAUREN_TRIBES, 0); // Rokhan: Zalazane's Fall in Rebuild the Echo Isles
+      SetObjectLimit(ZandalariObjects.Rastakhan, 0); // King Rastakhan: The Zandalari Envoy
+      SetObjectLimit(ZandalariObjects.Zul, 0); // Zul: Visions of the Dark Prophet
+      SetObjectLimit(Objects084.Hakkar, 0); // Hakkar: unlocked only on Zul's path (D20 / N68)
+      SetObjectLimit(ZandalariObjects.RaptorRider, 0); // Unlocked by Bloodtalon Shore in Rebuild the Echo Isles
+      TrollTribes.LockAll(this);
 
-      var echo = AddQuest(new QuestEchoIsles());
-      StartingQuest = echo;
-      AddQuest(new QuestRokhan(echo));
-      AddQuest(new QuestZandalariEnvoy());
+      var rebuild = AddQuest(new QuestRebuildEchoIsles());
+      StartingQuest = rebuild;
+      var envoy = AddQuest(new QuestZandalariEnvoy());
 
-      AddQuest(new QuestTrollCity("The Amani", "The Amani of Zul'Aman have fought the elves alone for "
-        + "thousands of years. Show them the empire's might and they will kneel.", "BTNForestTrollShadowPriest",
-        UNIT_N01V_ZUL_AMAN, 300));
-      AddQuest(new QuestTrollCity("The Drakkari", "Gundrak's ice trolls bargain with their own gods. "
-        + "Take Zul'Drak and the Drakkari answer the call again.", "BTNIceTrollShadowPriest", UNIT_N00H_ZUL_DRAK, 300));
-      // 0.85.3 (maintainer): the Sandfury's buildings round the pyramid join the trolls too
-      AddQuest(new QuestTrollCity("The Sandfury", "Zul'Farrak's sand trolls guard their pyramid "
-        + "jealously. Seize the city and the Sandfury join the empire.", "BTNDarkTrollShadowPriest", UNIT_N092_ZUL_FARRAK, 300,
-        Regions.Zulfarrak));
-      AddQuest(new QuestTrollCity("The Soulflayer's Prison", "Hakkar's priests stir again in Zul'Gurub. "
-        + "Once the Zandalari broke the Blood God's grip on the Gurubashi -- take the city before he is reborn.",
-        "BTNTrollBurrow", UNIT_N00W_ZUL_GURUB, 300));
-      AddQuest(new QuestEmpireReborn());
+      var amani = AddQuest(new QuestTrollCity("The Amani", "The Amani of Zul'Aman have fought the elves alone for "
+        + "thousands of years. Claim Zul'Aman to enlist Zul'jin, Amani warriors, and the Bear, Eagle, and Lynx Loa.",
+        "BTNForestTrollShadowPriest", UNIT_N01V_ZUL_AMAN, 250, null, TrollTribes.UnlockAmani));
+      var drakkari = AddQuest(new QuestTrollCity("The Drakkari", "Gundrak's ice trolls bargain with cold ancient gods. "
+        + "Take Zul'Drak to enlist Drakuru, Ice Troll warriors, and the Drakkari Frost Loa.",
+        "BTNIceTrollShadowPriest", UNIT_N00H_ZUL_DRAK, 250, null, TrollTribes.UnlockDrakkari));
+      var sandfury = AddQuest(new QuestTrollCity("The Sandfury", "Zul'Farrak's sand trolls guard their pyramid jealously. "
+        + "Seize the city to claim its buildings, Ukorz Sandscalp, Sandfury warriors, and the Sandfury Earth Loa.",
+        "BTNDarkTrollShadowPriest", UNIT_N092_ZUL_FARRAK, 250, Regions.Zulfarrak, TrollTribes.UnlockSandfury));
+      var gurubashi = AddQuest(new QuestTrollCity("The Soulflayer's Prison", "Hakkar's priests stir again in Zul'Gurub. "
+        + "Take the city to enlist Jin'do the Hexxer, Gurubashi warriors, the Pact of Hakkar, and open the Blood God's path.",
+        "BTNTrollBurrow", UNIT_N00W_ZUL_GURUB, 250, null, TrollTribes.UnlockGurubashi));
+      AddQuest(new QuestVisionsOfZul(envoy, new[] { amani, drakkari, sandfury, gurubashi }));
+      AddQuest(new QuestCouncilOfTheLoa());
     }
   }
 
-  // Start quest (NO ObjectiveExpire per N42; exempted from Turn-1 bot auto-complete in AiQuestAutoComplete).
-  internal sealed class QuestEchoIsles : QuestData
+  // 0.88.0: Three-part starting quest on the Cataclysm Darkspear islands with immediate per-part rewards.
+  internal sealed class QuestRebuildEchoIsles : QuestData
   {
-    internal QuestEchoIsles()
-      : base("Free the Echo Isles",
-        "The treacherous witch doctor Zalazane has seized the Echo Isles and driven the Darkspear into exile at Spitescale Cove. "
-        + "Cross the fords, break his hold on the Isles and reclaim the Darkspear homeland -- Sen'jin Village and every hut, "
-        + "shrine and tower of the Isles.",
+    private bool _raptorsDone;
+    private bool _coveDone;
+    private bool _zalazaneDone;
+
+    internal QuestRebuildEchoIsles()
+      : base("Rebuild the Echo Isles",
+        "The Darkspear hold Sen'jin Village and the Echo Isles, but dangers surround the archipelago. "
+        + "Tame the raptors on Bloodtalon Shore, drive the naga from Spitescale Cove, and strike down Zalazane south of the Isles.",
         @"ReplaceableTextures\CommandButtons\BTNShadowHunter.blp")
     {
-      AddObjective(new ObjectiveControlPoint(UNIT_N02V_ECHO_ISLES));
-    }
+      var bloodtalon = new ObjectiveBloodtalonShore();
+      var spitescale = new ObjectiveControlPoint(DungeonObjects.SpitescaleCove);
+      var zalazane = new ObjectiveZalazaneDead();
 
-    public override string RewardFlavour =>
-      "Zalazane falls and the Echo Isles belong to the Darkspear once more. Their huts and shrines are rebuilt in golden Zandalari stone.";
+      AddObjective(bloodtalon);
+      AddObjective(spitescale);
+      AddObjective(zalazane);
 
-    protected override string RewardDescription =>
-      "Sen'jin Village and the Echo Isles' buildings and towers become yours (as Zandalari buildings) and Rokhan's quest unlocks";
-
-    protected override void OnComplete(Faction whichFaction)
-    {
-      if (whichFaction.Player != null)
+      bloodtalon.ProgressChanged += _ =>
       {
-        TrollStart.OnEchoIslesRetaken(whichFaction.Player);
-      }
-    }
-  }
+        if (_raptorsDone || bloodtalon.Progress != QuestProgress.Complete || bloodtalon.EligibleFactions.Count == 0)
+        {
+          return;
+        }
 
-  internal sealed class QuestRokhan : QuestData
-  {
-    internal QuestRokhan(QuestData echoQuest)
-      : base("Scout of the Darkspear",
-        "Rokhan, finest shadow hunter of the tribe, returns from the wilds once the Echo Isles are secure.",
-        @"ReplaceableTextures\CommandButtons\BTNShadowHunter.blp")
-    {
-      AddObjective(new ObjectiveQuestComplete(echoQuest));
+        _raptorsDone = true;
+        var fac = bloodtalon.EligibleFactions[0];
+        fac.SetObjectLimit(ZandalariObjects.RaptorRider, 200);
+        if (fac.Player != null)
+        {
+          DisplayTimedTextToPlayer(fac.Player, 0, 0, 15f,
+            "|cffffcc00Bloodtalon Shore tamed!|r Raptor Riders can now be trained at the Dinosaur Pen.");
+        }
+      };
+
+      spitescale.ProgressChanged += _ =>
+      {
+        if (_coveDone || spitescale.Progress != QuestProgress.Complete || spitescale.EligibleFactions.Count == 0)
+        {
+          return;
+        }
+
+        _coveDone = true;
+        var p = spitescale.EligibleFactions[0].Player;
+        if (p != null)
+        {
+          SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + 150);
+          DisplayTimedTextToPlayer(p, 0, 0, 15f,
+            "|cffffcc00Spitescale Cove secured!|r The naga are driven out (+150 gold).");
+        }
+      };
+
+      zalazane.ProgressChanged += _ =>
+      {
+        if (_zalazaneDone || zalazane.Progress != QuestProgress.Complete || zalazane.EligibleFactions.Count == 0)
+        {
+          return;
+        }
+
+        _zalazaneDone = true;
+        TrollStart.OnZalazaneSlain(zalazane.EligibleFactions[0].Player);
+      };
     }
 
     public override string RewardFlavour =>
-      "Rokhan steps out of the jungle mist, glaive in hand, ready to fight beside Vol'jin.";
+      "With Bloodtalon Shore tamed, Spitescale Cove cleared, and Zalazane dead, the Darkspear stand strong across the Echo Isles.";
 
     protected override string RewardDescription =>
-      "Rokhan joins you at the Echo Isles and can be revived at the Altar of the Loa";
+      "Bloodtalon unlocks Raptor Riders, Spitescale grants its CP (+150g), Zalazane awakens Sen'jin's buildings and unlocks Rokhan at the Altar of the Loa (+200g completion bonus)";
 
     protected override void OnComplete(Faction whichFaction)
     {
       var p = whichFaction.Player;
       if (p != null)
       {
-        AllLegends.Tauren.Rokhan.ForceCreate(p, new Point(TrollStart.EchoX, TrollStart.EchoY), 270f);
+        if (!_raptorsDone)
+        {
+          whichFaction.SetObjectLimit(ZandalariObjects.RaptorRider, 200);
+        }
+        if (!_zalazaneDone)
+        {
+          TrollStart.OnZalazaneSlain(p);
+        }
+
+        SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + 200);
+      }
+    }
+  }
+
+  internal sealed class ObjectiveBloodtalonShore : Objective
+  {
+    internal ObjectiveBloodtalonShore()
+    {
+      SetDescription("Clear the wild raptor pack on Bloodtalon Shore");
+      AiApi.Every("troll bloodtalon", 2f, Poll);
+    }
+
+    private void Poll()
+    {
+      if (ProgressLocked || Progress == QuestProgress.Complete || TrollStart.BloodtalonRaptors.Count == 0)
+      {
+        return;
+      }
+
+      for (var i = 0; i < TrollStart.BloodtalonRaptors.Count; i++)
+      {
+        var u = TrollStart.BloodtalonRaptors[i];
+        if (u != null && GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f)
+        {
+          return;
+        }
+      }
+
+      Progress = QuestProgress.Complete;
+    }
+  }
+
+  internal sealed class ObjectiveZalazaneDead : Objective
+  {
+    internal ObjectiveZalazaneDead()
+    {
+      SetDescription("Slay Zalazane at Zalazane's Fall south of the Echo Isles");
+      AiApi.Every("troll zalazane", 2f, Poll);
+    }
+
+    private void Poll()
+    {
+      if (ProgressLocked || Progress == QuestProgress.Complete || TrollStart.ZalazaneUnit == null)
+      {
+        return;
+      }
+
+      var u = TrollStart.ZalazaneUnit;
+      if (GetUnitTypeId(u) == 0 || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+      {
+        Progress = QuestProgress.Complete;
       }
     }
   }
@@ -128,7 +225,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
   {
     internal QuestZandalariEnvoy()
       : base("The Zandalari Envoy",
-        "Envoys from King Rastakhan have called the Darkspear to Zuldazar. Sail across the South Seas and claim Zuldazar to unlock the golden empire, its dinosaurs and Rastakhan himself.",
+        "Envoys from King Rastakhan call the Darkspear to Zuldazar. Sail across the South Seas and claim Zuldazar to win Rastakhan's allegiance, claim Zandalar's buildings, and unlock the Pact of Bwonsamdi.",
         @"ReplaceableTextures\CommandButtons\BTNHeadHunterBerserker.blp")
     {
       AddObjective(new ObjectiveControlPoint(UNIT_N050_ZULDAZAR));
@@ -136,28 +233,115 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     }
 
     public override string RewardFlavour =>
-      "King Rastakhan welcomes Vol'jin beneath the golden ziggurats of Zuldazar. The dinosaurs and war-hosts of Zandalar answer the Horde's call.";
+      "King Rastakhan welcomes Vol'jin beneath the golden ziggurats of Zuldazar, granting Bwonsamdi's favour to the Darkspear.";
 
     protected override string RewardDescription =>
-      "Claim Zuldazar's golden buildings, unlock King Rastakhan and Raptor Riders, and become the Zandalari Empire";
+      "Claim Zuldazar's buildings, unlock King Rastakhan at the Altar of the Loa, and unlock the Pact of Bwonsamdi at the Great Hall";
 
     protected override void OnComplete(Faction whichFaction)
     {
+      whichFaction.SetObjectLimit(ZandalariObjects.Rastakhan, 1);
       var p = whichFaction.Player;
       if (p != null)
       {
         SetPlayerTechResearched(p, Objects084.QuestZandalariEnvoy, 1);
         ZandalariFallback.UnlockZandalarBase(p);
-        whichFaction.Name = ZandalariFaction.ZandalariName;
-        SwapFaction.NameSlot(p, whichFaction);
+        TrollLoaPacts.UnlockZandalari(p);
+        DisplayTimedTextToPlayer(p, 0, 0, 15f,
+          "|cffffcc00King Rastakhan answers the call!|r He can now be trained at the Altar of the Loa.");
+      }
+    }
+  }
+
+  // 0.88.0: Lore-fitting quest unlocking Zul (The Dark Prophet) at the Altar of the Loa.
+  internal sealed class QuestVisionsOfZul : QuestData
+  {
+    internal QuestVisionsOfZul(QuestData envoy, QuestData[] cities)
+      : base("Visions of the Dark Prophet",
+        "The prophet Zul foresaw the Cataclysm and sent emissaries across Azeroth to unite the fallen troll empires. Answer Zandalar's call and bring at least two ancient troll cities under your banner to win Zul to your side.",
+        @"ReplaceableTextures\CommandButtons\BTNWitchDoctor.blp")
+    {
+      AddObjective(new ObjectiveQuestComplete(envoy));
+      AddObjective(new ObjectiveCitiesConquered(cities, 2));
+      ResearchId = Objects0880.QuestVisionsOfZul;
+    }
+
+    public override string RewardFlavour =>
+      "Hearing of the great troll cities rallying once more, Zul steps out from the shadows of Zuldazar to guide the empire's destiny.";
+
+    protected override string RewardDescription =>
+      "Zul, The Dark Prophet, can now be trained at the Altar of the Loa";
+
+    protected override void OnComplete(Faction whichFaction)
+    {
+      whichFaction.SetObjectLimit(ZandalariObjects.Zul, 1);
+      var p = whichFaction.Player;
+      if (p != null)
+      {
+        SetPlayerTechResearched(p, Objects0880.QuestVisionsOfZul, 1);
+        DisplayTimedTextToPlayer(p, 0, 0, 15f,
+          "|cffffcc00Zul, The Dark Prophet, joins your cause!|r He can now be trained at the Altar of the Loa.");
+      }
+    }
+  }
+
+  internal sealed class ObjectiveCitiesConquered : Objective
+  {
+    private readonly QuestData[] _cities;
+    private readonly int _required;
+
+    internal ObjectiveCitiesConquered(QuestData[] cities, int required)
+    {
+      _cities = cities;
+      _required = required;
+      Description = "Conquer at least " + I2S(_required) + " ancient troll cities (0/" + I2S(_required) + ")";
+    }
+
+    public override void OnAdd(Faction faction)
+    {
+      faction.QuestProgressChanged += OnQuestProgressChanged;
+      Refresh();
+    }
+
+    private void OnQuestProgressChanged(FactionQuestProgressChangedEventArgs args)
+    {
+      for (var i = 0; i < _cities.Length; i++)
+      {
+        if (args.Quest == _cities[i])
+        {
+          Refresh();
+          return;
+        }
+      }
+    }
+
+    private void Refresh()
+    {
+      if (ProgressLocked || Progress == QuestProgress.Complete)
+      {
+        return;
+      }
+
+      var done = 0;
+      for (var i = 0; i < _cities.Length; i++)
+      {
+        if (_cities[i].Progress == QuestProgress.Complete)
+        {
+          done++;
+        }
+      }
+
+      var shown = done > _required ? _required : done;
+      Description = "Conquer at least " + I2S(_required) + " ancient troll cities (" + I2S(shown) + "/" + I2S(_required) + ")";
+      if (done >= _required)
+      {
+        Progress = QuestProgress.Complete;
       }
     }
   }
 
   internal sealed class QuestTrollCity : QuestData
   {
-    // 0.85.3: the troll buildings a city's reward hands over (Neutral Passive, kept invulnerable until then) -- not the
-    // C'Thun pillars and monuments that stand near Zul'Farrak
     private static readonly int[] TrollBuildings =
     {
       FourCC("h004"), FourCC("o040"), FourCC("o041"), FourCC("o043"), FourCC("o044"), FourCC("o048"), FourCC("o04X")
@@ -165,11 +349,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
     private readonly int _gold;
     private readonly List<unit> _buildings = new();
+    private readonly System.Action<Faction> _onUnlock;
 
-    internal QuestTrollCity(string title, string text, string icon, int cpType, int gold, Rectangle? buildings = null)
+    internal QuestTrollCity(string title, string text, string icon, int cpType, int gold,
+      Rectangle? buildings = null, System.Action<Faction> onUnlock = null)
       : base(title, text, @"ReplaceableTextures\CommandButtons\" + icon + ".blp")
     {
       _gold = gold;
+      _onUnlock = onUnlock;
       AddObjective(new ObjectiveControlPoint(cpType));
       if (buildings != null)
       {
@@ -192,8 +379,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     }
 
     protected override string RewardDescription => _buildings.Count > 0
-      ? "The tribe joins the empire: " + I2S(_gold) + " gold and its buildings"
-      : "The tribe joins the empire: " + I2S(_gold) + " gold";
+      ? "Regional barracks, exclusive tribe units, tribe champion, Loa Pact, " + I2S(_gold) + " gold, and pyramid buildings"
+      : "Regional barracks, exclusive tribe units, tribe champion, Loa Pact, and " + I2S(_gold) + " gold";
 
     protected override void OnComplete(Faction whichFaction)
     {
@@ -206,14 +393,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
           StartArea.Take(p, _buildings, whichFaction, ZandalariObjects.MainEquivalents);
         }
       }
+
+      _onUnlock?.Invoke(whichFaction);
     }
   }
 
-  internal sealed class QuestEmpireReborn : QuestData
+  // 0.88.0: Replaces "The Empire Reborn" -> "Council of the Loa": 2 active Loa Pacts + Direhorns + "Zandalari Empire"
+  internal sealed class QuestCouncilOfTheLoa : QuestData
   {
-    // 0.85.3 (maintainer): the four troll cities held AT THE SAME TIME (before: each city's quest done once)
-    internal QuestEmpireReborn() : base("The Empire Reborn",
-      "Amani, Drakkari, Sandfury and Gurubashi bow to Zuldazar once more. The Troll Empire stands united.",
+    internal QuestCouncilOfTheLoa() : base("Council of the Loa",
+      "Amani, Drakkari, Sandfury, and Gurubashi stand united under one banner at last. Call the Council of the Loa to bind two Loa Pacts at once and proclaim the Zandalari Empire.",
       @"ReplaceableTextures\CommandButtons\BTNHeadHunterBerserker.blp")
     {
       AddObjective(new ObjectiveControlPoint(UNIT_N01V_ZUL_AMAN));
@@ -225,14 +414,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     }
 
     protected override string RewardDescription =>
-      "Direhorns can be trained at the Dinosaur Pen and your faction becomes the Troll Empire";
+      "Invoke 2 Loa Pacts simultaneously at the Great Hall, unlock Direhorns at the Dinosaur Pen, and become the Zandalari Empire";
 
     protected override void OnComplete(Faction whichFaction)
     {
-      whichFaction.Name = ZandalariFaction.EmpireName;
+      whichFaction.Name = ZandalariFaction.ZandalariName;
       if (whichFaction.Player != null)
       {
         SwapFaction.NameSlot(whichFaction.Player, whichFaction);
+        TrollLoaPacts.EnableCouncilOfTheLoa(whichFaction.Player);
+        for (var i = 0; i < 24; i++)
+        {
+          DisplayTimedTextToPlayer(Player(i), 0, 0, 18f,
+            "|cffffcc00The Council of the Loa convenes!|r All four tribes stand united as the |cffffcc00Zandalari Empire|r!");
+        }
       }
     }
   }

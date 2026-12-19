@@ -75,6 +75,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Illidari
 
     internal static void Run(player p, TurningPointDef def)
     {
+      var oldTeam = p.GetPlayerData().Team;
       var keep = new List<unit>();
       var hourglass = Hourglass.Get(GetPlayerId(p));
       if (hourglass != null)
@@ -117,7 +118,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Illidari
         akama.ForceCreate(p, start, 270f); // never trained
       }
 
-      Conquest.Register(p, UNIT_N00I_BLACK_TEMPLE, Destroyer);
+      var master = LastConqueror.ValidMaster(Destroyer, p, oldTeam)
+        ? Destroyer
+        : LastConqueror.ResolveMaster(p, "Illidan", oldTeam, UNIT_N00I_BLACK_TEMPLE);
+      Conquest.Register(p, UNIT_N00I_BLACK_TEMPLE, master);
       AshtonguePurification.Start(p, siteUnits);
       AshtongueIncome.Start(p);
       p.RepositionCamera(start);

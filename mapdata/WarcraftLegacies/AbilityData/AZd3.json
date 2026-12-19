@@ -1,0 +1,100 @@
+{
+  "OldId": "AUfu",
+  "NewId": "AZd3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Frost Armor"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Thassarian)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFrostArmor.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Frost Armor [|cffffcc00W|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Encases a friendly unit in frost for 45 seconds, adding 6 armor and slowing melee attackers for 4 seconds.",
+      "Level": 1
+    },
+    {
+      "Id": "Ufa1",
+      "Type": 2,
+      "Value": 45.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Ufa2",
+      "Type": 2,
+      "Value": 6.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 4.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 40,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 4.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 2.5,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800.0,
+      "Level": 1
+    }
+  ]
+}

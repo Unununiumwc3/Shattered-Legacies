@@ -34,6 +34,7 @@ namespace WarcraftLegacies.Source.Ai
       var pid = GetPlayerId(p);
       AiState.Autopilot.Remove(pid); // a real bot now, not a (fair) autopilot -> full bot bonuses
       AiState.AutopilotNoHeroes.Remove(pid);
+      AiState.AutopilotNoHourglass.Remove(pid);
       AiState.TakenOver.Add(pid);
       SimpleBot.AddBot(p);
       for (var i = 0; i < 24; i++)
@@ -79,26 +80,56 @@ namespace WarcraftLegacies.Source.Ai
 
       var raw = GetEventPlayerChatString().Trim();
       bool wantOn;
-      bool noHeroes;
+      var noHeroes = false;
+      var noHourglass = false;
       if (raw == "-autopilot")
       {
         wantOn = !AiState.Autopilot.Contains(pid);
-        noHeroes = false;
-      }
-      else if (raw == "-autopilot full")
-      {
-        wantOn = true;
-        noHeroes = false;
-      }
-      else if (raw == "-autopilot -noheroes")
-      {
-        wantOn = true;
-        noHeroes = true;
       }
       else if (raw == "-autopilot off")
       {
         wantOn = false;
-        noHeroes = false;
+      }
+      else if (raw == "-autopilot full")
+      {
+        wantOn = true;
+      }
+      else if (raw.StartsWith("-autopilot "))
+      {
+        wantOn = true;
+        var rest = raw.Substring(11).Trim();
+        if (rest.Length == 0)
+        {
+          return;
+        }
+        var parts = rest.Split(' ');
+        var validCount = 0;
+        for (var i = 0; i < parts.Length; i++)
+        {
+          var tok = parts[i].Trim();
+          if (tok.Length == 0)
+          {
+            continue;
+          }
+          if (tok == "-noheroes")
+          {
+            noHeroes = true;
+            validCount++;
+          }
+          else if (tok == "-nohourglass")
+          {
+            noHourglass = true;
+            validCount++;
+          }
+          else
+          {
+            return; // strict token parsing: ignore unknown arguments
+          }
+        }
+        if (validCount == 0)
+        {
+          return;
+        }
       }
       else
       {
@@ -107,7 +138,8 @@ namespace WarcraftLegacies.Source.Ai
 
       var wasOn = AiState.Autopilot.Contains(pid);
       var wasNoHeroes = AiState.AutopilotNoHeroes.Contains(pid);
-      if (wantOn == wasOn && (!wantOn || noHeroes == wasNoHeroes))
+      var wasNoHourglass = AiState.AutopilotNoHourglass.Contains(pid);
+      if (wantOn == wasOn && (!wantOn || (noHeroes == wasNoHeroes && noHourglass == wasNoHourglass)))
       {
         return;
       }
@@ -133,22 +165,41 @@ namespace WarcraftLegacies.Source.Ai
           AiState.AutopilotNoHeroes.Remove(pid);
         }
 
+        if (noHourglass)
+        {
+          AiState.AutopilotNoHourglass.Add(pid);
+        }
+        else
+        {
+          AiState.AutopilotNoHourglass.Remove(pid);
+        }
+
         SimpleBot.AddBot(p);
       }
       else
       {
         AiState.Autopilot.Remove(pid);
         AiState.AutopilotNoHeroes.Remove(pid);
+        AiState.AutopilotNoHourglass.Remove(pid);
         ReleaseHeroes(p);
         SimpleBot.RemoveBot(p);
       }
 
-      var mode = (Fair ? "fair" : "test") + (noHeroes ? ", army only (heroes manual)" : ", full");
+      var flags = "";
+      if (noHeroes)
+      {
+        flags += ", no heroes";
+      }
+      if (noHourglass)
+      {
+        flags += ", no hourglass";
+      }
+      var mode = (Fair ? "fair" : "test") + (flags.Length > 0 ? flags : ", full");
       for (var i = 0; i < 24; i++)
       {
         var msg = i == pid
           ? (wantOn
-            ? "|cff00ffffAutopilot ON|r (" + mode + "). Use -autopilot off, -autopilot full, or -autopilot -noheroes."
+            ? "|cff00ffffAutopilot ON|r (" + mode + "). Use -autopilot off, full, -noheroes, or -nohourglass."
             : "|cff00ffffAutopilot OFF|r -- you are in control again.")
           : GetPlayerName(p) + (wantOn ? " switched autopilot on (" + mode + ")." : " switched autopilot off.");
         DisplayTimedTextToPlayer(Player(i), 0, 0, 10, msg);

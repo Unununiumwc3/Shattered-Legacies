@@ -1,0 +1,81 @@
+{
+  "OldId": "ACdc",
+  "NewId": "AZdi",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Drakkari Death Coil"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Drakuru)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDeathCoil.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Drakkari Death Coil [|cffffcc00W|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Fires a bolt of necrotic frost dealing 280 damage to an enemy or healing a friendly undead target.",
+      "Level": 1
+    },
+    {
+      "Id": "Udc1",
+      "Type": 2,
+      "Value": 280.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 8.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 75,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 750.0,
+      "Level": 1
+    }
+  ]
+}

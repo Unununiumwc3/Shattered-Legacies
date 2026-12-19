@@ -271,6 +271,14 @@ namespace WarcraftLegacies.Source.Ai
       _baseOf[factionName] = value;
     }
 
+    internal static void CopyBase(string aliasName, string baseName)
+    {
+      if (_baseOf.TryGetValue(baseName, out var v))
+      {
+        _baseOf[aliasName] = v;
+      }
+    }
+
     // from the production turn: false = the bot trains no units this turn (heroes still)
     internal static bool Allows(player p, int pid, Faction fac, int armyFood)
     {

@@ -1,0 +1,107 @@
+{
+  "OldId": "Ablo",
+  "NewId": "AZde",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Amani Fury"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Zul\u0027jin)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBloodLust.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Amani Fury [|cffffcc00Q|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Enrages Zul\u0027jin for 25 seconds, increasing his own attack speed by 35% and movement speed by 15%.",
+      "Level": 1
+    },
+    {
+      "Id": "Blo1",
+      "Type": 2,
+      "Value": 0.35,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Blo2",
+      "Type": 2,
+      "Value": 0.15,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Blo3",
+      "Type": 2,
+      "Value": 0.12,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "atar",
+      "Type": 3,
+      "Value": "self",
+      "Level": 1
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 18.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 45,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 25.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 25.0,
+      "Level": 1
+    }
+  ]
+}

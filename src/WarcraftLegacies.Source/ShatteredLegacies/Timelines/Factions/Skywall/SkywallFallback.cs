@@ -121,15 +121,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
       _prefallLevy = null;
 
       // Read who currently holds the Vortex Pinnacle before taking it over for Skywall.
-      var vpCp = AiApi.SafeCp(UNIT_NVXP_THE_VORTEX_PINNACLE);
-      var vpHolder = vpCp != null && vpCp.Owner != null && GetPlayerId(vpCp.Owner) < 24 && vpCp.Owner != p
-        ? vpCp.Owner
-        : null;
-      var conqueror = vpHolder ?? LastConqueror.Of("Ahn'qiraj");
-      if (conqueror == p)
-      {
-        conqueror = null;
-      }
+      // 0.88.0 (Item A): master is whoever broke Ahn'Qiraj (never a player on Ahn'Qiraj's own old team).
+      var oldTeam = p.GetPlayerData().Team;
+      var conqueror = LastConqueror.ResolveMaster(p, "Ahn'qiraj", oldTeam, UNIT_NVXP_THE_VORTEX_PINNACLE);
 
       var keep = new List<unit>();
       var glass = Hourglass.Get(GetPlayerId(p));

@@ -87,7 +87,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       for (var i = 0; i < 24; i++)
       {
         var p = Player(i);
-        if (!GreatAlliance.IsVoter(p) || !AiApi.IsBot(p)
+        if (!GreatAlliance.IsVoter(p) || !AiApi.IsBot(p) || !AiApi.ControlsHourglass(p)
             || GetPlayerTechCount(p, HourglassData.LeaveGreatAlliance, true) > 0)
         {
           continue;

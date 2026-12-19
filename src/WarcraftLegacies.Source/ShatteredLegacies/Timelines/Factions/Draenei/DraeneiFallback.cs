@@ -81,7 +81,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
         keep.Add(glass);
       }
 
+      var oldTeam = p.GetPlayerData().Team;
       var victor = Conquerors.Of("Legion");
+      var master = LastConqueror.ValidMaster(victor, p, oldTeam)
+        ? victor
+        : LastConqueror.ResolveMaster(p, "Legion", oldTeam);
       var draenei = new DraeneiFaction(true);
       SwapFaction.Run(p, draenei);
       LeaveBehind.RemoveHeroes(p, keep);
@@ -108,9 +112,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       Events.CrownOfTheTriumvirateEvent.OnVelenSpawned(AllLegends.Draenei.Velen.Unit);
       Events.CrownOfTheTriumvirateEvent.OnLegionFell();
       Spawn.Units(p, StartX + 128f, StartY - 192f, Guard);
-      var team = victor != null && GetPlayerId(victor) < 24 ? victor.GetPlayerData().Team : null;
-      // 0.87.0: a vassal of the bridge -- the conqueror's team (none: their own), then whoever takes the Exodar's CP
-      Conquest.Register(p, UNIT_N0BL_EXODAR_REGALIS, team != null ? victor : null, false, ConquestText);
+      var team = master != null && GetPlayerId(master) < 24 ? master.GetPlayerData().Team : null;
+      // 0.87.0 / 0.88.0: a vassal of the bridge -- the conqueror's team (never old team), then whoever takes the Exodar's CP
+      Conquest.Register(p, UNIT_N0BL_EXODAR_REGALIS, team != null ? master : null, false, ConquestText);
       RosterSwap.RegisterHeroSwap(p, AllLegends.Draenei.Adal, UNIT_H09M_THE_NAARU_DRAENEI, Objects084.DarkenedNaaru);
       Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
       {

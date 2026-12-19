@@ -28,6 +28,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
     // 52, Upper Netherstorm) invulnerable and paused until Sunfury's quests take them over (they hide them, like WL).
     internal static void Prepare()
     {
+      LastConqueror.Watch(1747988531, "Quel'thalas"); // h003 Silvermoon Palace
       _startUnits = StartArea.Prepare(Regions.SunfuryStartingPosition);
       Regions.TempestKeep.PrepareUnitsForRescue(RescuePreparationMode.Invulnerable);
       Regions.Area52Unlock.PrepareUnitsForRescue(RescuePreparationMode.Invulnerable);
@@ -46,6 +47,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
 
     internal static void Run(player p, TurningPointDef def)
     {
+      var oldTeam = p.GetPlayerData().Team;
       var kael = AllLegends.Sunfury.Kael;
       var keep = new List<unit>();
       var hourglass = Hourglass.Get(GetPlayerId(p));
@@ -80,10 +82,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthala
         kael.ForceCreate(p, area.Center, 270f);
       }
 
-      ChangeTeam.JoinOrAlone(p, TeamSetup.Outland);
-      // 0.87.0 (maintainer): CONQUERABLE -- the Sunfury stay in their team until someone takes the Netherstorm CP
-      // (Tempest Keep's ground), then they serve that player's team.
-      Conquest.Register(p, UNIT_N02O_NETHERSTORM, null, true, ConquestText);
+      // 0.88.0 (Item A): start on the conqueror's team if an enemy broke Quel'thalas (never an ally on old team).
+      var overlord = LastConqueror.ResolveMaster(p, "Quel'thalas", oldTeam, UNIT_N02O_NETHERSTORM);
+      if (overlord != null)
+      {
+        Conquest.Register(p, UNIT_N02O_NETHERSTORM, overlord, false, ConquestText);
+      }
+      else
+      {
+        ChangeTeam.JoinOrAlone(p, TeamSetup.Outland);
+        Conquest.Register(p, UNIT_N02O_NETHERSTORM, null, true, ConquestText);
+      }
       p.RepositionCamera(area.Center);
       AiApi.LogPin("Quel'thalas fallback -> Sunfury: " + I2S(taken) + " start units, " + I2S(cps) + " CPs, team "
                    + (p.GetPlayerData().Team != null ? p.GetPlayerData().Team.Name : "-"));

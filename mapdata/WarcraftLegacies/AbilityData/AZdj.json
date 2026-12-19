@@ -1,0 +1,100 @@
+{
+  "OldId": "AUfu",
+  "NewId": "AZdj",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Chill of Zul\u0027Drak"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Drakuru)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFrostArmor.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Chill of Zul\u0027Drak [|cffffcc00E|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Wards an ally in ice for 40 seconds, granting 5 armor and chilling melee attackers.",
+      "Level": 1
+    },
+    {
+      "Id": "Ufa1",
+      "Type": 2,
+      "Value": 40.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Ufa2",
+      "Type": 2,
+      "Value": 5.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 4.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 40,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 4.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 2.5,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 750.0,
+      "Level": 1
+    }
+  ]
+}

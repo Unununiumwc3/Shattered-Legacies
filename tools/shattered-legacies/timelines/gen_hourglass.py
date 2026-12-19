@@ -61,6 +61,12 @@ SCOURGE_CITADELS = ("RZas", "RZat", "Launch the Flying Citadels",
                     "Deploy Naxxramas over Duskwood, followed by Naxxanar over Loch Modan and Kolramas over Drustvar "
                     "8 minutes apart. Requires Dalaran and Lordaeron to have used their fallbacks.",
                     "Dalaran and Lordaeron have used their fallbacks", "BTNNecropolis")
+# 0.88.0: Dalaran soft fallback decision at button (1, 0) (DalaranFallback.cs; hidden for non-Dalaran in EliteChoices)
+HYJAL_COALITION = ("RZau", "RZav", "Hyjal Coalition",
+                   "Leave North Alliance or the Great Alliance and join the Druids' team to prepare for the Battle of "
+                   "Mount Hyjal against the Burning Legion. Available after retreating to Theramore while the Druids "
+                   "still stand.",
+                   "Dalaran in Theramore and Druids still exist", "BTNKeeperOfTheGrove")
 
 # 0.84.0 (N67/N68/N69): Legion Temptation offers (buttons (0,1), (1,1), (2,1), cost 500g) & target Accept/Refuse pairs
 # (buttons (0,1) Accept, (1,1) Refuse). All use free RZa7..RZar ids.
@@ -165,7 +171,7 @@ TURNING_POINTS = [
     # 0.82.0 (C11/I13): Dalaran soft fallback to Theramore when the Violet Citadel falls (reuses free RZd2 / RZc2)
     ("Dalaran", "Dalaran", "RZd2", "RZc2", "Fallback: Theramore",
      "Dalaran has fallen: the survivors regroup at Theramore in Kalimdor under Jaina Proudmoore. You keep your Dalaran "
-     "faction and gain control of Theramore.",
+     "faction and current team until Jaina's Sanctum is captured, and unlock the Hyjal Coalition decision.",
      "The Violet Citadel is lost", "BTNJaina"),
     ("Stormwind", "Stormwind", "RZd3", "RZc3", "Fallback: Defias Brotherhood",
      "The red masks come out of the Deadmines: you play the Defias Brotherhood -- Dunco Ratsbon and Count "
@@ -193,8 +199,8 @@ TURNING_POINTS = [
      "-- Nafien, Timbermaw Hold, warriors every turn, more and stronger for every world tree your side holds -- sworn "
      "to whoever conquered Nordrassil and whoever bears the Claw of Ursoc. They cannot be defeated.",
      "Nordrassil and Cenarion Hold lost", "BTNFurbolgElder"),
-    ("Sentinels", "Sentinels", "RZd7", "RZc7", "Fallback: Satyrs of Satyrnaar",
-     "With the Sentinels broken, Xavius and the satyrs surge out of Satyrnaar: you play the Satyrs of Satyrnaar, "
+    ("Sentinels", "Sentinels", "RZd7", "RZc7", "Fallback: Satyrnaar",
+     "With the Sentinels broken, Xavius and the satyrs surge out of Satyrnaar: you play Satyrnaar, "
      "sworn to whoever holds the control point before Satyrnaar. Corrupt forests for lumber and reach Shaladrassil.",
      "Auberdine and Feathermoon Stronghold lost", "BTNHeroXaviusSatyr"),
     # 0.82.0 (N10): Twilight's Hammer one-time Hour of Madness decision (reuses free RZd8 / RZc8)
@@ -203,8 +209,8 @@ TURNING_POINTS = [
      "the Dark Portal) turn Neutral Hostile for good -- including your own. One-time.",
      "Deathwing awake, Grim Batol held, 3 Whispering Obelisks charged", "BTNFacelessOne"),
     ("OrcishHorde", "Orcish Horde", "RZd9", "RZc9", "Fallback: Bilgewater Cartel",
-     "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel cut a deal at Ratchet: you play the Bilgewater Cartel, "
-     "sworn to Orgrimmar's conqueror -- then to whoever holds Kezan. Reclaim Kezan and amass 20,000 gold.",
+     "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel launch their island trade empire from Kezan: you play "
+     "the Bilgewater Cartel on Kezan, sworn to whoever broke the Orcs, then to whoever holds Kezan.",
      "Orgrimmar lost", "BTNHeroTinker"),
     ("Trolls", "Darkspear Tribe", "RZdQ", "RZcQ", "Fallback: Zandalar",
      "If your mainland halls fall, regroup across the South Seas in Zuldazar. You keep your Troll faction and hold "
@@ -216,10 +222,10 @@ TURNING_POINTS = [
      "Thunder Bluff lost",
      "BTNCentaurKhan"),
     ("Scourge", "Scourge", "RZdB", "RZcB", "Fallback: Knights of the Ebon Blade",
-     "The Lich King dead (if he rose) and the Frozen Throne broken: his death knights are free. You play the Knights of "
-     "the Ebon Blade -- Thassarian, Koltira, Nazgrim and Thoras Trollbane, no army -- with Acherus near Icecrown, "
-     "sworn to whoever holds Icecrown Citadel. The rest of the Scourge is lost.",
-     "Frozen Throne lost, Lich King dead", "BTNHeroDeathKnight"),
+     "Icecrown Citadel has fallen: the Lich King's hold breaks and his death knights are free. You play the Knights of "
+     "the Ebon Blade -- Thassarian, Koltira, Nazgrim and Thoras Trollbane -- with Acherus near Icecrown, sworn to "
+     "Icecrown Citadel's conqueror. The rest of the Scourge is lost.",
+     "Icecrown Citadel is conquered", "BTNHeroDeathKnight"),
     ("Legion", "Legion", "RZdC", "RZcC", "Fallback: Draenei",
      "The Legion beaten on Azeroth: the Exodar wakes. You play the Draenei with Prophet Velen, sworn to whoever beat "
      "the Legion -- even an old enemy -- then to whoever holds the Exodar's bridge. The ship lands near your conqueror. "
@@ -272,7 +278,7 @@ def write(path, data):
 def building():
     tempt_ids = [o[1] for o in TEMPT_OFFERS] + [c[1] for c in TEMPT_CHOICES] + [c[2] for c in TEMPT_CHOICES]
     ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
-                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0], SCOURGE_CITADELS[0]]
+                    + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0], SCOURGE_CITADELS[0], HYJAL_COALITION[0]]
                     + tempt_ids
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
@@ -370,6 +376,8 @@ def constants():
     lines.append(f"    internal const int FormTheHordeCond = {be(FORM_THE_HORDE[1])}; // {FORM_THE_HORDE[1]}")
     lines.append(f"    internal const int ScourgeCitadels = {be(SCOURGE_CITADELS[0])}; // {SCOURGE_CITADELS[0]} (0.87.0 N20)")
     lines.append(f"    internal const int ScourgeCitadelsCond = {be(SCOURGE_CITADELS[1])}; // {SCOURGE_CITADELS[1]}")
+    lines.append(f"    internal const int HyjalCoalition = {be(HYJAL_COALITION[0])}; // {HYJAL_COALITION[0]} (0.88.0)")
+    lines.append(f"    internal const int HyjalCoalitionCond = {be(HYJAL_COALITION[1])}; // {HYJAL_COALITION[1]}")
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
@@ -405,6 +413,9 @@ def main():
     d_sc, c_sc = accord_research(SCOURGE_CITADELS, bx=2, by=0)
     write(os.path.join(MAP, "UpgradeData", SCOURGE_CITADELS[0] + ".json"), d_sc)
     write(os.path.join(MAP, "UpgradeData", SCOURGE_CITADELS[1] + ".json"), c_sc)
+    d_hc, c_hc = accord_research(HYJAL_COALITION, bx=1, by=0)
+    write(os.path.join(MAP, "UpgradeData", HYJAL_COALITION[0] + ".json"), d_hc)
+    write(os.path.join(MAP, "UpgradeData", HYJAL_COALITION[1] + ".json"), c_hc)
     for spec in TEMPT_OFFERS:
         d_json, c_json = tempt_offer_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), d_json)

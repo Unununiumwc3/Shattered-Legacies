@@ -31,8 +31,9 @@ The repository that hosts the bot keeps the rest at its root: `AGENTS.md`, `CHAN
   upgrades and unit / ability researches; every level keeps the gold (~ -50/min, never below 0) and free heroes and
   revives. The announcement after the vote lists it. Majority wins; ties go toward the default; no votes = the
   default.
-- `-autopilot` hands your faction to the AI; type it again to take over. Modes (0.85.7, N49): `-autopilot full`
-  (everything), `-autopilot -noheroes` (army & economy only -- heroes stay manual), `-autopilot off`. All players are told.
+- `-autopilot` hands your faction to the AI; type it again to take over. Modes (0.85.7 N49, 0.88.0): `-autopilot full`
+  (everything), `-autopilot -noheroes` (heroes stay manual), `-autopilot -nohourglass` (never researches Hourglass
+  fallbacks, elite choices, votes, or temptations; combinable with `-noheroes` in any order), `-autopilot off`. All players are told.
   - **Fair** (release build, `Access = Off`): the AI plays with your own resources — no bot bonuses, 60 s cooldown.
   - **Test** (`HostOnly`/`Everyone`): full bot treatment (gold subsidy, free techs, revives, missions, waves).
 - Bots get bonuses humans don't: gold subsidy, free techs, upgrades and heroes, free hero revives,
@@ -106,7 +107,7 @@ scheduler with 0.25-s slots (`AiScheduler`). Per service, in this order:
 | Tomb of Sargeras <-> Argus (both ways; Argus end beside WL's interior Demon Portal) | when the Legion is summoned OR the Tomb of Sargeras CP is held by any player | bot-only pseudo-portal (hidden markers, 0.49) |
 | Demon Portal (where the ritual was performed <-> Antoran) | WL's "Under the Burning Sky": a hero with the Book of Medivh casts the ritual; a bot Legion / Scourge hero with the Book performs it itself (0.51: 180-s channel with timer, invulnerable), the bot then puts WL's portal on the spot | WL (bot ritual: `AiRitual`) |
 | Deeprun Tram (Ironforge <-> Stormwind) | after the tram research | WL (player-owned `n03B`; bot edge for owner + allies since 0.48) |
-| Ferries (10 sea links: 8 always-open + turn-30 Kul Tiras <-> Kezan + event Azshara <-> Northrend; +1 Scarlet Harbour link in 0.86.0) | from the start (turn 30 / event for the last two); boarding requires a friendly departure pier CP (own or ally < 24); landing stays free | **bot-only asymmetry** (`AiFerries`, 0.50; documented under N3 as substitute for human naval transports): units board hidden, a boat sails the lane (`tools/shattered-legacies/ai/gen_lanes.py`), they land at the far pier |
+| Ferries (12 sea links: 10 always-open incl. Scarlet Harbour 0.86.0 & Alcaz <-> Tel'Abim 0.88.0 + turn-30 Kul Tiras <-> Kezan + event Azshara <-> Northrend) | from the start (turn 30 / event for the last two); boarding requires a friendly departure pier CP (own or ally < 24); landing stays free | **bot-only asymmetry** (`AiFerries`, 0.50; documented under N3 as substitute for human naval transports): units board hidden, a boat sails the lane (`tools/shattered-legacies/ai/gen_lanes.py`), they land at the far pier |
 | Water Passageways (Thandol Span; Highbank <-> western Kalimdor) -- SHIPS only, on deep water | always | WL (n03Q / n03S, Neutral Passive); no army edge since 0.46.1 |
 
 `-edges` in game draws the route graph the bots use (0.46; the old hand-written graph is deleted since 0.91.0).

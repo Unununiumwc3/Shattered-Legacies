@@ -66,16 +66,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
       var xavius = CreateUnit(p, SatyrConfig.XaviusHero, SatyrConfig.StartX, SatyrConfig.StartY, 270f);
       SatyrCorruption.Start(p, xavius);
 
-      // Master is whoever currently holds Satyrnaar's controlling CP (else whoever broke the Sentinels)
-      var seatCp = AiApi.SafeCp(SatyrConfig.SeatCp);
-      var seatHolder = seatCp != null && seatCp.Unit != null ? GetOwningPlayer(seatCp.Unit) : null;
-      var overlord = seatHolder != null && GetPlayerId(seatHolder) < 24 && seatHolder != p
-        ? seatHolder
-        : LastConqueror.Of("Sentinels");
-      if (overlord == p)
-      {
-        overlord = null;
-      }
+      // 0.88.0 (Item A): master is whoever broke the Sentinels (never a player on the Sentinels' own old team).
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Sentinels", oldTeam, SatyrConfig.SeatCp);
 
       Conquest.Register(p, SatyrConfig.SeatCp, overlord);
       RosterSwap.RegisterNameSwap(p, SatyrConfig.XaviusHero, "Xavius (Bound)", "Xavius, Nightmare Lord");

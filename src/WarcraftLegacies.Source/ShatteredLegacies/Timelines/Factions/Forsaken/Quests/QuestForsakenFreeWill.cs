@@ -19,8 +19,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.
       AddObjective(new ObjectiveLegendLevel(ForsakenSylvanas.Legend, ForsakenConfig.FreeWillLevel));
       AddObjective(ObjectiveFactionState.QuestOf("Scourge", ForsakenConfig.CullingQuest,
         "The Scourge has carried out \"The Culling\""));
-      AddObjective(ObjectiveFactionState.ControlPointsBelow("Scourge", ForsakenConfig.ScourgeGripControlPoints,
-        "The Lich King's grip weakens: the Scourge holds fewer than 10 control points"));
+      AddObjective(ObjectiveFactionState.ControlPointsBelowOrSelfAtLeast("Scourge",
+        ForsakenConfig.ScourgeGripControlPoints, ForsakenConfig.FreeWillSelfControlPoints,
+        "The Scourge holds fewer than 10 control points, or the Forsaken hold at least 10 control points"));
       ResearchId = ForsakenObjects.QuestFreeWill;
     }
 
@@ -33,12 +34,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken.
     protected override void OnComplete(Faction whichFaction)
     {
       ForsakenSylvanas.SetPhase(2);
-      if (whichFaction.Player != null)
+      var p = whichFaction.Player;
+      if (p != null)
       {
-        Conquest.Release(whichFaction.Player); // 0.82.0 (N14): broke free from Icecrown's hold
+        Conquest.Release(p); // 0.82.0 (N14): broke free from Icecrown's hold
       }
 
       whichFaction.Unally(); // own team ("<faction> Pact"): no longer the Lich King's
+      if (p != null)
+      {
+        // 0.88.0 (Item A): keep Vengeance Landing / Howling Fjords as conquerable seat until Undercity opens
+        Conquest.Register(p, UNIT_N02J_HOWLING_FJORDS, null, keepTeam: true);
+      }
     }
   }
 }

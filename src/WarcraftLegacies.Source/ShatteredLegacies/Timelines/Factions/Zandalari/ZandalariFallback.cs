@@ -38,28 +38,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       _base = StartArea.Prepare(Base, RescuePreparationMode.HideNonStructures);
     }
 
-    // alive, dead (revivable) or in training
-    private static bool OwnsUnitOfType(player p, int type)
-    {
-      if (GetPlayerUnitTypeCount(p, type) > 0)
-      {
-        return true;
-      }
-
-      var found = false;
-      var g = CreateGroup();
-      GroupEnumUnitsOfPlayer(g, p, null);
-      unit u;
-      while ((u = FirstOfGroup(g)) != null)
-      {
-        GroupRemoveUnit(g, u);
-        found = found || GetUnitTypeId(u) == type;
-      }
-
-      DestroyGroup(g);
-      return found;
-    }
-
     internal static void UnlockZandalarBase(player p)
     {
       if (_zandalarUnlocked || p == null)
@@ -76,22 +54,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
       StartCps.Force(p, UNIT_N050_ZULDAZAR);
       StartCps.Give(p, UNIT_N0A8_NAZMIR);
-      // 0.85.3 (maintainer: "the trolls had Zul twice"): Zul and Rastakhan can also be trained at the troll altar --
-      // the envoy brings only the heroes the player does not have yet (Spawn bypasses the hero limit)
-      foreach (var hero in new[] { ZandalariObjects.Rastakhan, ZandalariObjects.Zul })
-      {
-        if (!OwnsUnitOfType(p, hero))
-        {
-          Spawn.Units(p, StartX, StartY, new[] { hero });
-        }
-      }
-
-      AiApi.LogPin("Trolls unlocked Zandalar base and Rastakhan");
+      AiApi.LogPin("Trolls unlocked Zandalar base");
     }
 
     internal static void RunSoftFallback(player p, TurningPointDef def)
     {
-      SetPlayerTechResearched(p, Objects084.QuestZandalariEnvoy, 1);
       UnlockZandalarBase(p);
       var g = ZandalariObjects.Gatherer;
       Spawn.Units(p, StartX, StartY, new[] { g, g, g, g });
@@ -105,14 +72,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       }
 
       Spawn.Units(p, StartX + 200f, StartY - 200f, army.ToArray());
-      var fac = p.GetPlayerData().Faction;
-      if (fac != null && fac.Name == ZandalariFaction.FactionName)
-      {
-        fac.Name = ZandalariFaction.ZandalariName;
-        SwapFaction.NameSlot(p, fac);
-      }
+      TrollLoaPacts.UnlockZandalari(p);
 
-      // Conquerable last seat (Zuldazar / Atal'Dazar) -- keeps current team until captured (N59 / N68)
+      // 0.88.0: stays "Darkspear Tribe" until Council of the Loa unites all 4 tribes; soft fallback keeps team until Zuldazar falls
       Conquest.Register(p, UNIT_N050_ZULDAZAR, null, true);
       p.RepositionCamera(new Point(StartX, StartY));
       AiApi.LogPin("Trolls soft fallback -> Zandalar (conquerable last seat)");

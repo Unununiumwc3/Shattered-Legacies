@@ -31,6 +31,7 @@ SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "hZk1", 
                 "hZiy", "oZu2",  # 0.87.0 the Throne of Thaurissan, the Shrine of Ursoc
                 "uZe0", "oZc0", "oZs0", "oZs3", "nZd0", "swSS",
                 "eZa0", "eZa1", "eZa2", "eZa4",  # 0.84.0 (N61/N64) Satyrs of Satyrnaar + Sulfuron Spire
+                "uZa1", "oZxi", "oZxj", "oZxk", "oZxl",  # 0.88.0 Scourge Acherus + Troll regional barracks
                 "obar", "obea", "osld", "oalt", "otal", "o02V", "u01N",  # 0.84.0 WL buildings extended with fork units/heroes
                 "e00R", "eate", "h07B"]  # 0.87.0 (N19/N48): EZa0 Maiev, EZa1 Purged Illidan, HZa2 Archaedas
 ABIL = os.path.join(us.ROOT, "mapdata", "WarcraftLegacies", "AbilityData")

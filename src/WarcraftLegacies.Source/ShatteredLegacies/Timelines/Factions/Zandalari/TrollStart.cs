@@ -13,21 +13,28 @@ using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 {
-  // 0.84.0 (N59): Trolls start faction on P9.
-  // 0.85.3 (maintainer N77): the Darkspear start in exile at Spitescale Cove (the islet of the 0.85.1 layout, CP nZvx):
-  //   Great Hall + Gatherers + Vol'jin there, the Cove's CP is theirs (the P9 start location moved there too:
-  //   terrain/layout_0853.py). Sen'jin Village (Regions.Zandalari_Echo_Unlock) and the Echo Isles' buildings
-  //   (Regions.EchoUnlock) stay Neutral Passive and invulnerable -- the towers do not shoot anyone; only Zalazane's
-  //   witch doctors and headhunters turn hostile, and the Echo Isles CP with them. "Free the Echo Isles" (its CP) gives
-  //   the Darkspear all of it: Sen'jin's and the Isles' buildings become Zandalari ones (EchoEquivalents).
-  // - Also attaches Tauren Tribes' N72 early ogre hero quest ("Stonemaul Champion" -> Mok'Morokk, replacing Rokhan).
+  // 0.84.0 / 0.88.0: Trolls start faction on P9 (Darkspear Tribe).
+  // Starts on the Echo Isles + Sen'jin Village from minute 0 (owning Echo Isles CP n02V; Spitescale Cove stops being
+  // the start). Spawns the three Cataclysm Darkspear starting-zone camps for "Rebuild the Echo Isles":
+  //   1. Bloodtalon Shore (-5000, -5250): wild raptors -> unlocks Raptor Riders (hZx1).
+  //   2. Spitescale Cove (-5496, -3288): naga raiders -> Spitescale Cove CP (nZvx).
+  //   3. Zalazane's Fall (-7392, -6016): Zalazane boss camp -> Sen'jin huts & shrines become working buildings + unlocks Rokhan at the Altar.
+  // Also attaches Tauren Tribes' N72 early ogre hero quest ("Stonemaul Champion" -> Mok'Morokk).
   internal static class TrollStart
   {
     internal const int Slot = 8; // P9
-    internal const float StartX = -5880f;  // 0.85.3: Spitescale Cove (was Sen'jin Village, -8832, -4928)
-    internal const float StartY = -3430f;
+    internal const float StartX = -7424f; // 0.88.0: Echo Isles start (was Spitescale Cove)
+    internal const float StartY = -5376f;
     internal const float EchoX = -7424f;
     internal const float EchoY = -5376f;
+    internal const float SenjinX = -8544f;
+    internal const float SenjinY = -4900f;
+    internal const float BloodtalonX = -5000f;
+    internal const float BloodtalonY = -5250f;
+    internal const float SpitescaleX = -5496f;
+    internal const float SpitescaleY = -3288f;
+    internal const float ZalazaneX = -7392f;
+    internal const float ZalazaneY = -6016f;
 
     private static readonly int[] EchoEquivalents =
     {
@@ -46,8 +53,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     };
 
     private static List<unit> _senjin = new();
-    private static List<unit> _echoUnits = new();
-    private static bool _echoConverted;
+    private static List<unit> _echoBuildings = new();
+    internal static List<unit> BloodtalonRaptors = new();
+    internal static unit ZalazaneUnit;
+    private static bool _senjinRebuilt;
 
     internal static void Setup()
     {
@@ -78,27 +87,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       }
 
       ZandalariFallback.PrepareZandalar();
+      TrollLoaPacts.SetupForPlayer(p);
 
-      // 0.85.3: Sen'jin Village waits, neutral and invulnerable, for "Free the Echo Isles"
+      // Sen'jin Village huts/shrines wait Neutral Passive & invulnerable until Zalazane's Fall completes
       _senjin = StartArea.Prepare(Regions.Zandalari_Echo_Unlock, RescuePreparationMode.Invulnerable);
 
+      // Start base on Echo Isles + small Sen'jin outpost from minute 0 (kills Orc-rush problem)
       Place(p, ZandalariObjects.GreatHall, StartX, StartY);
+      Place(p, ZandalariObjects.Dwelling, SenjinX, SenjinY);
       for (var i = 0; i < 4; i++)
       {
-        Place(p, ZandalariObjects.Gatherer, StartX + 300f + 48f * (i % 2), StartY - 140f - 48f * (i / 2));
+        Place(p, ZandalariObjects.Gatherer, StartX + 240f + 48f * (i % 2), StartY - 120f - 48f * (i / 2));
       }
 
-      AllLegends.Orc.Voljin.ForceCreate(p, new Point(StartX + 260f, StartY + 160f), 270f);
-      GiveCove(p, "start");
-      KeepCove(p);
+      for (var i = 0; i < 3; i++)
+      {
+        Place(p, UNIT_OHUN_HEADHUNTER_ORCISH_HORDE, StartX - 180f + 64f * i, StartY - 160f);
+      }
+
+      AllLegends.Orc.Voljin.StartingXp = 0; // 0.88.0: Troll first hero starts at level 1
+      SetPlayerTechResearched(p, UPGRADE_R032_QUEST_COMPLETED_THE_DARKSPEAR_TROLLS, 1);
+      AllLegends.Orc.Voljin.ForceCreate(p, new Point(StartX + 180f, StartY + 120f), 270f);
       if (AllLegends.Orc.Voljin.Unit != null)
       {
         CinematicMode.AddPausedUnit(AllLegends.Orc.Voljin.Unit);
       }
 
-      // Zalazane's camp on the Echo Isles (Regions.EchoUnlock): his followers and the CP are hostile, the buildings stay
-      // neutral and invulnerable (0.85.3 -- before, the towers shot at everyone)
-      var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
+      // Trolls own Echo Isles CP (n02V) from minute 0
+      GiveEchoIsles(p, "start");
+      KeepEchoIsles(p);
+
+      // Preplaced EchoUnlock structures wait invulnerable until Zalazane falls; remove any leftover neutral creeps there
       var g = CreateGroup();
       GroupEnumUnitsInRect(g, Regions.EchoUnlock.Rect, null);
       unit u;
@@ -110,92 +129,111 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
           continue;
         }
 
-        if (IsUnitType(u, UNIT_TYPE_STRUCTURE) && GetUnitTypeId(u) != UNIT_N02V_ECHO_ISLES)
+        if (GetUnitTypeId(u) == UNIT_N02V_ECHO_ISLES)
+        {
+          continue;
+        }
+
+        if (IsUnitType(u, UNIT_TYPE_STRUCTURE))
         {
           SetUnitInvulnerable(u, true);
-          _echoUnits.Add(u);
+          _echoBuildings.Add(u);
         }
         else
         {
-          SetUnitOwner(u, hostile, true);
-          SetUnitInvulnerable(u, false);
+          RemoveUnit(u);
         }
       }
 
       DestroyGroup(g);
-      var zalazane = CreateUnit(hostile, UNIT_ODOC_WITCH_DOCTOR_ORCISH_HORDE, EchoX, EchoY + 180f, 270f);
-      BlzSetUnitName(zalazane, "Zalazane");
-      BlzSetUnitMaxHP(zalazane, 1400);
-      SetUnitState(zalazane, UNIT_STATE_LIFE, 1400f);
-      SetUnitScale(zalazane, 1.45f, 1.45f, 1.45f);
-      CinematicMode.AddPausedUnit(zalazane); // 0.85.0: created at 1 s, so paused with the rest until the cinematic ends
+
+      var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
+
+      // 1. Bloodtalon Shore (-5000, -5250): wild raptor packs to tame
+      BloodtalonRaptors.Clear();
+      float[] rx = { -160f, 0f, 160f, -90f, 90f };
+      float[] ry = { 80f, 120f, 60f, -100f, -90f };
+      for (var i = 0; i < rx.Length; i++)
+      {
+        var r = CreateUnit(hostile, FourCC("nlpr"), BloodtalonX + rx[i], BloodtalonY + ry[i], 180f);
+        BlzSetUnitName(r, "Bloodtalon Raptor");
+        CinematicMode.AddPausedUnit(r);
+        BloodtalonRaptors.Add(r);
+      }
+
+      // 2. Spitescale Cove (-5496, -3288): naga raiders guarding the Cove CP (CP stays Neutral Hostile)
+      int[] naga = { FourCC("nmyr"), FourCC("nsnp"), FourCC("nsnp"), FourCC("nmrl"), FourCC("nmrl") };
+      for (var i = 0; i < naga.Length; i++)
+      {
+        var nu = CreateUnit(hostile, naga[i], SpitescaleX + 180f * Cos(i * 1.25f), SpitescaleY + 180f * Sin(i * 1.25f), 220f);
+        CinematicMode.AddPausedUnit(nu);
+      }
+
+      // 3. Zalazane's Fall (-7392, -6016): Zalazane boss camp south of the Echo Isles
+      ZalazaneUnit = CreateUnit(hostile, Objects0880.Zalazane, ZalazaneX, ZalazaneY, 90f);
+      CinematicMode.AddPausedUnit(ZalazaneUnit);
+      for (var i = 0; i < 2; i++)
+      {
+        var guard = CreateUnit(hostile, UNIT_OHUN_HEADHUNTER_ORCISH_HORDE, ZalazaneX - 110f + 220f * i, ZalazaneY + 80f, 90f);
+        BlzSetUnitName(guard, "Hexed Troll");
+        CinematicMode.AddPausedUnit(guard);
+      }
 
       p.RepositionCamera(new Point(StartX, StartY));
-      AiApi.LogPin("Trolls start on P9 at Spitescale Cove (Echo Isles under Zalazane, Sen'jin waits)");
+      AiApi.LogPin("Trolls start on P9 at Echo Isles + Sen'jin (Bloodtalon, Spitescale, Zalazane's Fall active)");
     }
 
-    // 0.85.4 (maintainer's dump 0:14): the Cove's CP was still Neutral Hostile after the start -- the bot then thought
-    // its home unsafe (an enemy within 650) and built its first War Camp on Durotar. Given here, logged (pinned) with
-    // what happened, and kept for the first minute: whoever takes it back from the trolls in that time (logged with
-    // the owner) loses it again.
-    private const float CoveWatch = 60f;
+    private const float EchoWatch = 60f;
 
-    private static void GiveCove(player p, string why)
+    private static void GiveEchoIsles(player p, string why)
     {
-      var cp = AiApi.SafeCp(DungeonObjects.SpitescaleCove);
-      if (cp == null || cp.Unit == null)
-      {
-        AiApi.LogPin("trolls: Spitescale CP not found (" + why + ")");
-        return;
-      }
-
-      var owner = GetOwningPlayer(cp.Unit);
-      if (owner == p)
+      var cp = AiApi.SafeCp(UNIT_N02V_ECHO_ISLES);
+      if (cp == null || cp.Unit == null || GetOwningPlayer(cp.Unit) == p)
       {
         return;
       }
 
-      AiApi.LogPin("trolls: Spitescale CP given (" + why + ", was " + GetPlayerName(owner) + " #" + I2S(GetPlayerId(owner)) + ")");
-      StartCps.Force(p, DungeonObjects.SpitescaleCove);
+      StartCps.Force(p, UNIT_N02V_ECHO_ISLES);
+      AiApi.LogPin("trolls: Echo Isles CP given (" + why + ")");
     }
 
-    private static void KeepCove(player p)
+    private static void KeepEchoIsles(player p)
     {
-      var t = CreateTimer();
       var elapsed = 0f;
-      TimerStart(t, 2f, true, () =>
+      AiRepeat loop = null;
+      loop = AiApi.Every("troll echo start", 2f, () =>
       {
         elapsed += 2f;
-        if (elapsed > CoveWatch || p.GetPlayerData().Faction is not ZandalariFaction)
+        if (elapsed > EchoWatch || p.GetPlayerData().Faction is not ZandalariFaction)
         {
-          PauseTimer(t);
-          DestroyTimer(t);
+          loop?.Stop();
           return;
         }
 
-        AiApi.Safe("troll cove", () => GiveCove(p, "kept at " + I2S(R2I(elapsed)) + " s"));
+        GiveEchoIsles(p, "kept at " + I2S(R2I(elapsed)) + " s");
       });
     }
 
-    internal static void OnEchoIslesRetaken(player p)
+    internal static void OnZalazaneSlain(player p)
     {
-      if (_echoConverted || p == null)
+      if (_senjinRebuilt || p == null)
       {
         return;
       }
 
-      _echoConverted = true;
+      _senjinRebuilt = true;
       var fac = p.GetPlayerData().Faction;
-      if (fac == null)
+      if (fac != null)
       {
-        return;
+        var taken = StartArea.Take(p, _senjin, fac, EchoEquivalents) + StartArea.Take(p, _echoBuildings, fac, EchoEquivalents);
+        fac.SetObjectLimit(UNIT_MD25_DARKSPEAR_CHAMPION_TAUREN_TRIBES, 1);
+        AiApi.Log("trolls: Zalazane slain, " + I2S(taken) + " Sen'jin & Echo Isles buildings activated");
       }
 
-      // 0.85.3: Sen'jin Village and the Isles' buildings (still Neutral Passive) become the Darkspear's -- Zandalari
-      // counterparts where there are some (EchoEquivalents), WL's faction equivalents otherwise
-      var taken = StartArea.Take(p, _senjin, fac, EchoEquivalents) + StartArea.Take(p, _echoUnits, fac, EchoEquivalents);
-      AiApi.Log("trolls: Echo Isles freed, " + taken + " buildings and units taken");
-      AiApi.LogPin("Trolls freed the Echo Isles -- Sen'jin and the Isles' buildings are theirs");
+      SetPlayerTechResearched(p, UPGRADE_RT17_QUEST_COMPLETED_THE_DARKSPEAR_CHAMPION_TAUREN_TRIBES, 1);
+      DisplayTimedTextToPlayer(p, 0, 0, 18f,
+        "|cffffcc00Zalazane has fallen!|r Sen'jin Village's huts and shrines awaken for the Darkspear, and Rokhan can now be trained at the Altar of the Loa!");
+      AiApi.LogPin("Trolls slew Zalazane -> Sen'jin buildings working + Rokhan unlocked at Altar");
     }
 
     private static void Place(player p, int type, float x, float y)

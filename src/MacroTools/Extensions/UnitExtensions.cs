@@ -232,7 +232,8 @@ public static class UnitExtensions
     }
 
     RescuedTotalCount++;
-    if (CinematicMode.State != CinematicState.Active && whichUnit.IsPaused)
+    // [SL] 0.88.0: also check RescuePauseDepth since BlzPauseUnitEx counting pauses are invisible to IsUnitPaused
+    if (CinematicMode.State != CinematicState.Active && (whichUnit.IsPaused || RectangleExtensions.IsRescuePaused(whichUnit)))
     {
       RescuedStillPausedCount++;
     }

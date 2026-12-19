@@ -1,0 +1,58 @@
+{
+  "OldId": "Arel",
+  "NewId": "AZdr",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Pact of the Bear"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Loa Pact)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBearForm.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Pact of the Bear",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Amani Bear Loa: regenerates 2 additional hit points per second.",
+      "Level": 1
+    },
+    {
+      "Id": "Ihpr",
+      "Value": 2,
+      "Level": 1,
+      "Pointer": 1
+    }
+  ]
+}

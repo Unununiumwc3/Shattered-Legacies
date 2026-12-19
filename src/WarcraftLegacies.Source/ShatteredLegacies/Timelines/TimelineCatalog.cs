@@ -179,20 +179,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
       // superseded: the Draenei pick takes Maiev's Watchers too (P19)
       // 0.87.1 (maintainer): no second fallback for the Draenei -- they are themselves the Legion's fallback and are
       // conquered through the Exodar's bridge (the "Draenei of Shattrath" placeholder is gone)
-      // 0.84.0 (N58): Orgrimmar lost -> Bilgewater Cartel (Kezan Enterprise renamed) at Ratchet; Zandalari moved to P9 Trolls
+      // 0.84.0 / 0.88.0: Orgrimmar lost (or early 60s 0-hall/0-CP) -> Bilgewater Cartel directly on Kezan
       new TurningPointDef("Orcish Horde", "Bilgewater Cartel", TurningPointKind.Fallback, TurningPointSource.Timeline)
       {
         Trigger = "Orgrimmar is lost",
-        Description = "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel cut a deal at Ratchet: you play the "
-                      + "Bilgewater Cartel, sworn to Orgrimmar's conqueror -- then to whoever holds Kezan. Reclaim Kezan "
-                      + "to unlock its refineries and trade fleet, and amass 20,000 gold.",
+        Description = "With Orgrimmar fallen, Gazlowe and the Bilgewater Cartel launch their island trade empire from "
+                      + "Kezan: you play the Bilgewater Cartel on Kezan, sworn to whoever broke the Orcs, then to "
+                      + "whoever holds Kezan.",
         Decision = HourglassData.DecisionOrcishHorde, Condition = HourglassData.ConditionOrcishHorde,
         Hq = new[] { UNIT_O01B_ORGRIMMAR_WARSONG },
-        X = BilgewaterFallback.RatchetStartX, Y = BilgewaterFallback.RatchetStartY,
+        X = KezanEnterpriseConfig.StartX, Y = KezanEnterpriseConfig.StartY,
         HeroType = 0,
         Prepare = () => BilgewaterFallback.Prepare(),
         Run = (p, def) => BilgewaterFallback.Run(p, def),
-        Announcement = "|cffffcc00Orgrimmar has fallen.|r Gazlowe rallies the surviving goblins at Ratchet -- the "
+        Announcement = "|cffffcc00Orgrimmar has fallen.|r Gazlowe rallies the surviving goblins on Kezan -- the "
                        + "|cffffcc00Bilgewater Cartel|r enters the war!",
       },
       // 0.84.0 (N59): Trolls (P9 start faction) soft fallback to Zandalar if mainland halls fall
@@ -220,19 +220,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines
         Decision = HourglassData.DecisionTauren, Condition = HourglassData.ConditionTauren,
       },
       // evil factions: shown on the Hourglass only (greyed out, "Not available yet"), names from the concepts
-      // 0.80.0 (maintainer): the Frozen Throne lost (WL ruptures it) and the Lich King, if he rose, dead for good ->
-      // the Knights of the Ebon Blade, hero-only, sworn to whoever holds Icecrown Citadel (Factions/EbonBlade)
+      // 0.80.0 / 0.88.0: Ebon Blade triggers strictly when Icecrown Citadel CP (n04R) is conquered by an enemy.
+      // Arthas's permanent death no longer ends the Scourge (Kel'Thuzad takes command instead).
       new TurningPointDef("Scourge", TurningPointKind.Fallback, EbonBladeFallback.Path)
       {
-        Trigger = "The Frozen Throne is lost and the Lich King is dead",
-        Description = "With the Lich King dead and the Frozen Throne broken his death knights are free: you play the "
-                      + "Knights of the Ebon Blade -- four death knights and Acherus, sworn to whoever holds Icecrown "
-                      + "Citadel. Everything else of the Scourge is lost.",
+        Trigger = "Icecrown Citadel is conquered by an enemy",
+        Description = "When Icecrown Citadel falls to an enemy, the Lich King's hold shatters: you play the "
+                      + "Knights of the Ebon Blade -- four death knight heroes and Acherus, sworn to Icecrown "
+                      + "Citadel's conqueror. Everything else of the Scourge is lost.",
         Decision = HourglassData.DecisionScourge, Condition = HourglassData.ConditionScourge,
-        Hq = new[] { 1966092336 },             // u000 Frozen Throne
-        Prerequisite = EbonBladeFallback.LichKingGone,
-Announcement = "|cffffcc00The Lich King has fallen and the Frozen Throne is broken.|r His death knights wake "
-                       + "free: the Knights of the Ebon Blade ride out of Acherus -- they serve whoever holds Icecrown.",
+        MakeTrigger = () => new ObjectiveIcecrownConquered { ResearchId = HourglassData.ConditionScourge },
+        Announcement = "|cffffcc00Icecrown Citadel has fallen!|r The Lich King's hold breaks and his death knights "
+                       + "ride free from Acherus -- the Knights of the Ebon Blade swear fealty to Icecrown's conqueror.",
       },
       // 0.80.0 (maintainer): the Legion Stronghold lost -> the Draenei (no Sentinels pick any more), joining the
       // conqueror's team (Factions/Draenei/DraeneiFallback.cs; the announcement is the fallback's own, by conqueror)

@@ -34,6 +34,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       }
 
       _prepared = true;
+      LastConqueror.Watch(1747989558, "Kul'tiras"); // h046 Boralus Keep
       // 0.77.0: Greymane's Gate stays VISIBLE, closed and invulnerable -- the wall is shut until Gilneas joins
       // (gates are no longer removed, AiGraph.RemoveGates); everything else waits hidden
       _units = Regions.Gilneas.PrepareUnitsForRescue(RescuePreparationMode.HideAll, u => !IsGate(u));
@@ -76,9 +77,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
       var castle = AllLegends.Gilneas.GilneasCastle.Unit;
       var at = castle != null ? castle.GetPosition() : Regions.Gilneas.Center;
       AllLegends.Gilneas.Genn.ForceCreate(p, at, 270f);
-      ChangeTeam.JoinOrAlone(p, currentTeam);
-      // 0.84.0 (N57/N66): conquered through Gilneas City; Genn Greymane (good) <-> Lord Godfrey (evil, name-only swap)
-      Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
+      // 0.88.0 (Item A): start on whoever broke Kul Tiras (never an ally on its old team); keep currentTeam only if unbroken.
+      var overlord = LastConqueror.ResolveMaster(p, "Kul'tiras", currentTeam, UNIT_N046_GILNEAS_CITY);
+      if (overlord != null)
+      {
+        Conquest.Register(p, UNIT_N046_GILNEAS_CITY, overlord, false, MercyText);
+      }
+      else
+      {
+        ChangeTeam.JoinOrAlone(p, currentTeam);
+        Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
+      }
       RosterSwap.RegisterNameSwap(p, UNIT_HHKL_KING_OF_GILNEAS_GILNEAS, "Genn Greymane", "Lord Godfrey");
       Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
       {

@@ -71,7 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           }
 
           _lordaeron = p;
-          if (AiApi.IsBot(p))
+          if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p))
           {
             _choiceMade = true; // bots always choose Arthas
             return;
@@ -312,7 +312,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           q.GetPlayerData().Faction.Unally();
           DisplayTimedTextToPlayer(q, 0, 0, 18f,
             "|cffff5555Treason!|r Garithos blames Quel'thalas for Lordaeron's setbacks and casts the elves out of the Alliance!");
-          if (!AiApi.IsBot(q))
+          if (!AiApi.IsBot(q) || !AiApi.ControlsHourglass(q))
           {
             var dlg = DialogCreate();
             DialogSetMessage(dlg, "Garithos Betrayed Quel'thalas — Choose Your Path");

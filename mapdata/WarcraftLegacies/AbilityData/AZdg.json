@@ -1,0 +1,102 @@
+{
+  "OldId": "ACsh",
+  "NewId": "AZdg",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Whirling Axes"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Zul\u0027jin)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNShockWave.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Whirling Axes [|cffffcc00E|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Hurls twin spinning axes in a line, dealing 180 damage to all enemy ground units struck.",
+      "Level": 1
+    },
+    {
+      "Id": "Osh1",
+      "Type": 2,
+      "Value": 180.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Osh2",
+      "Type": 2,
+      "Value": 1800.0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Osh3",
+      "Type": 2,
+      "Value": 800.0,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "Osh4",
+      "Type": 2,
+      "Value": 150.0,
+      "Level": 1,
+      "Pointer": 4
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 10.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 90,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 700.0,
+      "Level": 1
+    }
+  ]
+}

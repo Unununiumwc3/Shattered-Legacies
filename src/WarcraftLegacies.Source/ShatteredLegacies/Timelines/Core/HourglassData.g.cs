@@ -23,7 +23,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int ConditionKultiras = 1381655349; // RZc5
     internal const int DecisionDruids = 1381655606; // RZd6 Fallback: Furbolgs
     internal const int ConditionDruids = 1381655350; // RZc6
-    internal const int DecisionSentinels = 1381655607; // RZd7 Fallback: Satyrs of Satyrnaar
+    internal const int DecisionSentinels = 1381655607; // RZd7 Fallback: Satyrnaar
     internal const int ConditionSentinels = 1381655351; // RZc7
     internal const int DecisionHourOfMadness = 1381655608; // RZd8 The Hour of Madness
     internal const int ConditionHourOfMadness = 1381655352; // RZc8
@@ -61,6 +61,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int FormTheHordeCond = 1381655374; // RZcN
     internal const int ScourgeCitadels = 1381654899; // RZas (0.87.0 N20)
     internal const int ScourgeCitadelsCond = 1381654900; // RZat
+    internal const int HyjalCoalition = 1381654901; // RZau (0.88.0)
+    internal const int HyjalCoalitionCond = 1381654902; // RZav
     internal const int EliteStormwindA = 1381655857; // RZe1 Stormwind Champions
     internal const int EliteStormwindB = 1381656369; // RZg1 Conjurers
     internal const int EliteLordaeronA = 1381655858; // RZe2 Paladins

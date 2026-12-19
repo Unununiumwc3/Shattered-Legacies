@@ -1,0 +1,89 @@
+{
+  "OldId": "Aasl",
+  "NewId": "AZd4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Chilling Presence"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Thassarian)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFrostBolt.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Chilling Presence",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Radiates bitter Icecrown cold, slowing nearby enemy movement speed by 20% and attack speed by 10%.",
+      "Level": 1
+    },
+    {
+      "Id": "Slo1",
+      "Type": 2,
+      "Value": -0.2,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Slo2",
+      "Type": 2,
+      "Value": -0.1,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Slo3",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 450.0,
+      "Level": 1
+    },
+    {
+      "Id": "atar",
+      "Type": 3,
+      "Value": "air,enemies,ground,organic",
+      "Level": 1
+    }
+  ]
+}

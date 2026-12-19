@@ -45,6 +45,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       return i >= 0 && !WaitForCapture[i];
     }
 
+    internal static bool HasRegistration(player p) => Vassals.IndexOf(p) >= 0;
+
+    internal static int SeatOf(player p)
+    {
+      var i = Vassals.IndexOf(p);
+      return i >= 0 ? Seats[i] : 0;
+    }
+
     internal static void OnAlignmentChanged(player vassal, System.Action<int, player, bool> handler, bool fireIfEvilNow = true)
     {
       AlignmentHandlers[vassal] = handler;
@@ -66,6 +74,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static void Register(player vassal, int seatCp, player overlord,
       bool keepTeam = false, string conquestText = null)
     {
+      if (Vassals.IndexOf(vassal) >= 0)
+      {
+        Release(vassal); // 0.88.0: replace previous standing/fallback seat cleanly so no player has duplicate seats
+      }
+
       if (conquestText != null)
       {
         ConquestTexts[vassal] = conquestText;
@@ -86,6 +99,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static void Register(player vassal, System.Func<player, player> holder, player overlord,
       bool keepTeam = false, string conquestText = null)
     {
+      if (Vassals.IndexOf(vassal) >= 0)
+      {
+        Release(vassal);
+      }
+
       if (conquestText != null)
       {
         ConquestTexts[vassal] = conquestText;
@@ -171,9 +189,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
         if (WaitForCapture[i])
         {
-          if (!changed)
+          if (!changed || holder.GetPlayerData().Team == vassal.GetPlayerData().Team)
           {
-            continue; // keepTeam=true: stay on initial team until a later capture changes the seat holder
+            continue; // keepTeam=true: stay on initial team until a FOREIGN team captures the seat
           }
 
           WaitForCapture[i] = false;

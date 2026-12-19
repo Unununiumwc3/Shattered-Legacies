@@ -13,9 +13,11 @@ namespace MacroTools.Extensions;
 /// </summary>
 public static class RectangleExtensions
 {
-  // [SL] 0.85.6 (I33): idempotent guard for PrepareUnitsForRescue / Rescue counting-pause (BlzPauseUnitEx).
-  // Only Add/Contains/Remove -- never iterate a HashSet<unit> (CSharp.lua next() order).
+  // [SL] 0.85.6 (I33) / 0.88.0: idempotent guard & counting-pause depth tracker for BlzPauseUnitEx (invisible to IsUnitPaused).
+  // Only Add/Contains/Remove/TryGetValue -- never iterate a HashSet/Dictionary keyed by unit (CSharp.lua next() order).
   internal static HashSet<unit> PreparedForRescue = new();
+  internal static Dictionary<unit, int> RescuePauseDepth = new(); // [SL] 0.88.0
+  public static int DoublePrepareBlockedCount; // [SL] 0.88.0
   private static bool _rescueDeathCleanupHooked;
 
   private static void EnsureRescueCleanup()
@@ -38,13 +40,38 @@ public static class RectangleExtensions
       if (dead != null)
       {
         PreparedForRescue.Remove(dead);
+        RescuePauseDepth.Remove(dead); // [SL] 0.88.0
       }
     });
   }
 
-  internal static bool ConsumeRescuePause(unit whichUnit) => PreparedForRescue.Remove(whichUnit);
+  public static bool IsRescuePaused(unit whichUnit) => // [SL] 0.88.0
+    whichUnit != null && RescuePauseDepth.TryGetValue(whichUnit, out var d) && d > 0;
 
-  internal static void ClearRescuePause(unit whichUnit) => PreparedForRescue.Remove(whichUnit);
+  internal static bool ConsumeRescuePause(unit whichUnit)
+  {
+    if (!PreparedForRescue.Remove(whichUnit))
+    {
+      return false;
+    }
+
+    if (RescuePauseDepth.TryGetValue(whichUnit, out var d) && d > 1) // [SL] 0.88.0
+    {
+      RescuePauseDepth[whichUnit] = d - 1;
+    }
+    else
+    {
+      RescuePauseDepth.Remove(whichUnit);
+    }
+
+    return true;
+  }
+
+  internal static void ClearRescuePause(unit whichUnit)
+  {
+    PreparedForRescue.Remove(whichUnit);
+    RescuePauseDepth.Remove(whichUnit); // [SL] 0.88.0
+  }
 
   /// <summary>
   /// Causes the provided sound to be played as ambience whenever a player has their camera near this <see cref="Rectangle"/>.
@@ -166,10 +193,15 @@ public static class RectangleExtensions
       }
 
       unit.IsInvulnerable = true;
-      // [SL] 0.85.6 (I33): pause only once so overlapping PrepareUnitsForRescue calls do not double-pause
+      // [SL] 0.85.6 (I33) / 0.88.0: pause only once so overlapping PrepareUnitsForRescue calls do not double-pause
       if (PreparedForRescue.Add(unit))
       {
+        RescuePauseDepth[unit] = RescuePauseDepth.TryGetValue(unit, out var curDepth) ? curDepth + 1 : 1; // [SL] 0.88.0
         unit.SetPausedEx(true);
+      }
+      else
+      {
+        DoublePrepareBlockedCount++; // [SL] 0.88.0: tracks overlapping prepares caught by guard
       }
     }
 

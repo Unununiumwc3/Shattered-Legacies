@@ -198,8 +198,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         if (!voted)
         {
           allVoted = false;
-          // 2026-12-12 decision: bots ALWAYS vote for accords immediately on unlock
-          if (AiApi.IsBot(p))
+          // 2026-12-12 decision: bots ALWAYS vote for accords immediately on unlock (unless -nohourglass)
+          if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p))
           {
             BotVote(p, HourglassData.KaldoreiAccord);
           }
@@ -247,9 +247,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         {
           voters.Add(p);
         }
-        else if (AiApi.IsBot(p))
+        else if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p))
         {
-          // 2026-12-12 decision: bots ALWAYS vote for accords immediately on unlock
+          // 2026-12-12 decision: bots ALWAYS vote for accords immediately on unlock (unless -nohourglass)
           BotVote(p, HourglassData.FormTheHorde);
         }
 

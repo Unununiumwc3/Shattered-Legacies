@@ -105,6 +105,7 @@ internal static class AiDump
           + " difficulty=" + AiDifficulty.Name + "(" + AiDifficulty.ShareText() + ")"
           + " botbreak=" + B(SimpleBot.BotBreak) + " prod=" + B(SimpleBot.ProdOn) + " atk=" + B(SimpleBot.AtkOn)
           + " orders_to_manual_heroes=" + I2S(SimpleBot.ManualHeroOrders)
+          + " nohourglass=" + I2S(AiState.AutopilotNoHourglass.Count)
           + " unreachable_holds=" + I2S(AiArmy.UnreachableHolds) + " ===");
 
     if (Logger.LastError is { } error)

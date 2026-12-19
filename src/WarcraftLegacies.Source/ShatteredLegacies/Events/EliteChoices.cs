@@ -117,7 +117,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           Apply(p, faction);
         }
 
-        if (AiApi.IsBot(p) && GameTimeManager.Turn >= OpenTurn && _locked.TryGetValue(faction, out var pairs))
+        if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p) && GameTimeManager.Turn >= OpenTurn
+            && _locked.TryGetValue(faction, out var pairs))
         {
           BotPick(p, pairs);
         }
@@ -180,6 +181,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         SetPlayerTechMaxAllowed(p, Objects088.PlagueGoesSouth, 0);
         SetPlayerTechMaxAllowed(p, HourglassData.ScourgeCitadels, 0);
+      }
+
+      if (faction.Name != "Dalaran")
+      {
+        SetPlayerTechMaxAllowed(p, HourglassData.HyjalCoalition, 0);
       }
 
       // 0.85.6 (I32): Orc-only Hourglass researches hidden for every non-Orcish Horde faction (handles swaps every 5 s).

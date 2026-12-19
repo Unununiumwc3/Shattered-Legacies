@@ -86,10 +86,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
 
       Spawn.Units(p, SpawnX, SpawnY, new[] { FurbolgObjects.Nafien });
       Spawn.Units(p, SpawnX + 256f, SpawnY, Band);
-      var overlord = LastConqueror.Of("Druids");
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Druids", oldTeam);
       // 0.88.0 (maintainer): no Nordrassil seat any more -- the CLAW OF URSOC decides (FurbolgClaw): their own masters
       // while Xavius lives or the Claw is theirs; never defeated
-      FurbolgClaw.Start(p, overlord != p ? overlord : null);
+      FurbolgClaw.Start(p, overlord);
       // 0.84.0 (N66): Timbermaw (good) <-> Deadwood (evil: Chieftain Bloodmaw + fel-darkened tint)
       RosterSwap.RegisterNameSwap(p, FurbolgObjects.Nafien, "Nafien", "Chieftain Bloodmaw");
       Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>

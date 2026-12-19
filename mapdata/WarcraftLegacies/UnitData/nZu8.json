@@ -1,0 +1,66 @@
+{
+  "OldId": "edot",
+  "NewId": "nZu8",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Naralex"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Wailing Caverns)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\nightelf\\DruidoftheTalon\\DruidoftheTalon"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDruidOfTheTalon.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.3
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1200
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "nightelf"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Naralex"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Archdruid of the Fang, trapped in an Emerald Nightmare within the Wailing Caverns."
+    }
+  ]
+}

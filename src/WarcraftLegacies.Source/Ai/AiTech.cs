@@ -183,6 +183,11 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
+        if (ev.IsHourglass && !SimpleBot.ControlsHourglass(p))
+        {
+          continue;
+        }
+
         if (ev.When != null && !ev.When())
         {
           continue; // 0.46.2: e.g. The Scarlet Crusade only after Stratholme fell

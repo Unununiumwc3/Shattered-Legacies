@@ -75,7 +75,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
     internal static void OnTriggerReady(player p, TurningPointDef def)
     {
       OnSylvanasSlain(p);
-      if (_splitHappened || (AiApi.IsBot(p) && AiApi.HasPerks(p)))
+      if (_splitHappened || (AiApi.IsBot(p) && AiApi.HasPerks(p) && AiApi.ControlsHourglass(p)))
       {
         return; // bots split immediately via TimelineSystem
       }

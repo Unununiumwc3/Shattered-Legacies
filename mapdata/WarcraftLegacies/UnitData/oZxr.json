@@ -1,0 +1,116 @@
+{
+  "OldId": "ndtp",
+  "NewId": "oZxr",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Sandfury Soul Eater"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Sandfury)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\DarkTrollShadowPriest\\DarkTrollShadowPriest"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDarkTrollShadowPriest.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.05
+    },
+    {
+      "Id": "uclr",
+      "Value": 255
+    },
+    {
+      "Id": "uclg",
+      "Value": 230
+    },
+    {
+      "Id": "uclb",
+      "Value": 190
+    },
+    {
+      "Id": "uhpm",
+      "Value": 500
+    },
+    {
+      "Id": "udef",
+      "Value": 1
+    },
+    {
+      "Id": "ua1b",
+      "Value": 18
+    },
+    {
+      "Id": "ua1r",
+      "Value": 550
+    },
+    {
+      "Id": "uacq",
+      "Type": 2,
+      "Value": 700.0
+    },
+    {
+      "Id": "ugol",
+      "Value": 25
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 2
+    },
+    {
+      "Id": "ubld",
+      "Value": 14
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACdr,ACcs"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "orc"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Sandfury Soul Eater"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Dark desert caster trained only at Zul\u0027Farrak. Casts Life Drain and Curse."
+    }
+  ]
+}

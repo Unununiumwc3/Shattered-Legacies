@@ -133,8 +133,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron
       // 0.83.0 (I18): unlock R01A so Dagran (H03G, ureq=R01A) can be revived at hZi4 even if Ironforge skipped QuestDarkIron
       SetPlayerTechResearched(p, UPGRADE_R01A_QUEST_COMPLETED_DARK_IRON_ALLIANCE, 1);
       AllLegends.Ironforge.Dagran.ForceCreate(p, new Point(StartX, StartY), 270f);
-      var overlord = LastConqueror.Of("Ironforge");
-      _controller = overlord != p ? overlord : null;
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Ironforge", oldTeam, DungeonObjects.ThroneRoom);
+      _controller = overlord;
       Conquest.Register(p, DungeonObjects.ThroneRoom, _controller);
       ProtectHalls(p);
       GameTimeManager.RegisterOnTurnRepeating(GameTimeManager.Turn + 1, () => AiApi.Safe("dark iron charter",

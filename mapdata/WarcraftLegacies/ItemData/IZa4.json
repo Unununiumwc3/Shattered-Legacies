@@ -1,0 +1,63 @@
+{
+  "OldId": "ckng",
+  "NewId": "IZa4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AIx4,Arel"
+    },
+    {
+      "Id": "idrp",
+      "Value": 1
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ihtp",
+      "Value": 500000
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNAmuletOftheWild.blp"
+    },
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Fang of the Dreamer"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Fang of the Dreamer"
+    },
+    {
+      "Id": "ides",
+      "Type": 3,
+      "Value": "Increases all attributes by 4 and hit point regeneration by 2 per second."
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffff8c00Artifact|r|nIncreases Strength, Agility, and Intelligence by 4 and grants \u002B2 hit points per second regeneration.|n|cffffcc00Lore|r|n|cffffdeadWrested from the nightmare beast Mutanus inside the Wailing Caverns.|r"
+    }
+  ]
+}

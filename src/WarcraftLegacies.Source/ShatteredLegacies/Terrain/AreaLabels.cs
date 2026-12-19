@@ -120,6 +120,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       Dungeon(() => VoidDungeons.Timbermaw, "Timbermaw Hold", "Mount Hyjal");
       Dungeon(() => VoidDungeons.Deepholm, "Deepholm", "Twilight Highlands");
       Dungeon(() => VoidDungeons.AzjolNerub, "Azjol-Nerub", "Northrend");
+      Dungeon(() => VoidDungeons.WailingCaverns, "Wailing Caverns", "Durotar");
       Fixed("Azjol-Nerub", -5547f, 23940f, () => true);   // AzjolNerubSeat: the Icecrown door
       Fixed("Icecrown", -19923f, -28830f, () => true);
 

@@ -82,8 +82,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
         .WithOnSpawn(u => DefiasExperiencePower.Active?.OnUnitSpawned(u));
       DeadminesArena.Setup();
       HeroRevival.Register(p, defias, StartX, StartY, 60f);
-      var overlord = LastConqueror.Of("Stormwind");
-      Conquest.Register(p, DungeonObjects.Deadmines, overlord != p ? overlord : null);
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Stormwind", oldTeam, DungeonObjects.Deadmines);
+      Conquest.Register(p, DungeonObjects.Deadmines, overlord);
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 20, ArrivalText);

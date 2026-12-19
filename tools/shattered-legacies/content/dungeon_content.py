@@ -56,6 +56,11 @@ CAMPS = [
     ("Scarlet Harbour", -10116, 21912, [("nmrl", 2), ("nmrr", 1), ("nmrm", 1), ("ntrt", 1)]),
     # 0.83.0 (N41, 0.86.1 N52): Legion Stronghold CP on Argus (stronger demon guard camp for early quest)
     ("Legion Stronghold", 19904, -24000, [("npfl", 3), ("nvdg", 3), ("ners", 2), ("nerw", 1)]),
+    # 0.88.0: Sulfuron Spire CP + Wailing Caverns void dungeon (3 CPs)
+    ("Sulfuron Spire", -10752, 4480, [("n0CG", 2), ("n0CF", 2), ("nlv1", 2)]),
+    ("Cavern of Mists", -21632, 17408, [("nslm", 3), ("nslf", 2), ("nhyc", 1)]),
+    ("Crag of the Everliving", -21376, 18944, [("nlpr", 2), ("nlpd", 1), ("nhyc", 2), ("nmrl", 2)]),
+    ("Naralex's Sanctum", -20096, 18176, [("nsln", 1), ("nslf", 2), ("nhyd", 1), ("nmrr", 2)]),
 ]
 # 0.81.2 (maintainer): creeps in the open spaces and dead ends too (no CP): spot, camp, ring
 FREE = [

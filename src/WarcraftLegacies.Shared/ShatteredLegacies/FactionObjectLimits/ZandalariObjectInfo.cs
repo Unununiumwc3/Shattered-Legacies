@@ -64,6 +64,32 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1383036772, 200); // Rowd Witch Doctor Adept Training
       yield return new(1381642293, 200); // RZ05 Airborne Toxins
       yield return new(1381654835, 1); // RZa3 Quest Completed: The Zandalari Envoy
+      // 0.88.0: Troll regional barracks, tribe units, demi-heroes, and Loa Pacts
+      yield return new(1868200041, 1, Barracks); // oZxi Amani War Hall
+      yield return new(1868200042, 1, Barracks); // oZxj Drakkari Shrine
+      yield return new(1868200043, 1, Barracks); // oZxk Sandfury Outpost
+      yield return new(1868200044, 1, Barracks); // oZxl Gurubashi Temple
+      yield return new(1868200045, 200, Marksman); // oZxm Amani Berserker
+      yield return new(1868200046, 200, Support); // oZxn Amani Shadow Priest
+      yield return new(1868200047, 200, Marksman); // oZxo Ice Troll Berserker
+      yield return new(1868200048, 200, Support); // oZxp Ice Troll Priest
+      yield return new(1868200049, 200, Marksman); // oZxq Sandfury Axe Thrower
+      yield return new(1868200050, 200, Support); // oZxr Sandfury Soul Eater
+      yield return new(1868200051, 200, Marksman); // oZxs Gurubashi Berserker
+      yield return new(1868200052, 200, Support); // oZxt Hakkari Blood Priest
+      yield return new(1868200053, 1, Elite); // oZxu Zul'jin
+      yield return new(1868200054, 1, Elite); // oZxv Drakuru
+      yield return new(1868200055, 1, Elite); // oZxw Ukorz Sandscalp
+      yield return new(1868200056, 1, Elite); // oZxx Jin'do the Hexxer
+      yield return new(1381655150, 1); // RZbn Quest Completed: Visions of the Dark Prophet
+      yield return new(1381655142, 10); // RZbf Pact of Gonk
+      yield return new(1381655143, 10); // RZbg Pact of the Bear
+      yield return new(1381655144, 10); // RZbh Pact of the Eagle
+      yield return new(1381655145, 10); // RZbi Pact of the Lynx
+      yield return new(1381655146, 10); // RZbj Pact of the Drakkari
+      yield return new(1381655147, 10); // RZbk Pact of the Sandfury
+      yield return new(1381655148, 10); // RZbl Pact of Hakkar
+      yield return new(1381655149, 10); // RZbm Pact of Bwonsamdi
     }
   }
 }

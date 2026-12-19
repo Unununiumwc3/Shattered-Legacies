@@ -25,6 +25,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
     // 0.57 (maintainer), Free Will: Sylvanas level 10, the Scourge's "The Culling" done, and the Lich King's grip
     // broken -- the Scourge holds fewer than 10 CPs (while it holds 10, it keeps the Forsaken)
     internal const int ScourgeGripControlPoints = 10;
+    internal const int FreeWillSelfControlPoints = 10; // 0.88.0: Forsaken with >= 10 CPs can break free even when Scourge is strong
     internal const string CullingQuest = "The Culling";
 
     // 0.82: the Undercity is the 24p map's (WL 24p 1.18a), copied into the north-west corner of the void

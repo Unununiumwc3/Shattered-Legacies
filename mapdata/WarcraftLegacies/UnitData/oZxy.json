@@ -1,0 +1,90 @@
+{
+  "OldId": "uske",
+  "NewId": "oZxy",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Bwonsamdi Spirit"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Loa Pact)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\orc\\SpiritWalker\\SpiritWalker"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.9
+    },
+    {
+      "Id": "uclr",
+      "Value": 110
+    },
+    {
+      "Id": "uclg",
+      "Value": 230
+    },
+    {
+      "Id": "uclb",
+      "Value": 255
+    },
+    {
+      "Id": "uhpm",
+      "Value": 260
+    },
+    {
+      "Id": "udef",
+      "Value": 1
+    },
+    {
+      "Id": "ua1b",
+      "Value": 18
+    },
+    {
+      "Id": "umvs",
+      "Value": 300
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ugol",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "orc"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Bwonsamdi Spirit"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A fleeting troll shade summoned by the Pact of Bwonsamdi to fight briefly after death."
+    }
+  ]
+}

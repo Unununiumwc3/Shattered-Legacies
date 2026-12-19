@@ -1,0 +1,73 @@
+{
+  "OldId": "ACct",
+  "NewId": "AZdt",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Pact of the Lynx"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Loa Pact)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTiger.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Pact of the Lynx",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Amani Lynx Loa: grants a 10% chance on attack to deal 1.5x critical damage.",
+      "Level": 1
+    },
+    {
+      "Id": "Ocr1",
+      "Type": 2,
+      "Value": 10.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Ocr2",
+      "Type": 2,
+      "Value": 1.5,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Ocr3",
+      "Type": 2,
+      "Value": 0.0,
+      "Level": 1,
+      "Pointer": 3
+    }
+  ]
+}

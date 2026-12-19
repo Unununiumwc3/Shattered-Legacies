@@ -199,8 +199,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       }
 
       Spawn.Units(p, 11040f, -30824f, army.ToArray());
-      var slayer = LastConqueror.Of("Black Empire");
-      var overlord = slayer != null && slayer != p ? slayer : null;
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Black Empire", oldTeam, DungeonObjects.EternalPalace);
       Conquest.Register(p, DungeonObjects.EternalPalace, overlord);
       ProtectHalls(p);
       for (var i = 0; i < 24; i++)

@@ -33,6 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
     internal static List<unit> Target = new();    // per tanker: the platform it heads for, or null = home / waiting
     internal static List<int> Cargo = new();      // per tanker: oil on board
     internal static List<float> TankerStart = new();
+    internal static unit RatchetPost;             // 0.88.0: Kalimdor trading post from "Return to Ratchet"
 
     internal static void Start(player p)
     {
@@ -265,17 +266,89 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       var u = Tankers[i];
       Target[i] = null;
       TankerStart[i] = Clock;
-      if (NearestCenter(GetUnitX(u), GetUnitY(u), out var hx, out var hy))
+      if (NearestOilDropoff(GetUnitX(u), GetUnitY(u), out var hx, out var hy))
       {
         IssuePointOrderById(u, ORDER_MOVE, hx, hy);
       }
     }
 
-    // at home: the cargo into the Oil Supply (what does not fit stays on board)
+    private static bool RatchetReady() => Alive(RatchetPost);
+
+    private static bool SupplyIsFull()
+    {
+      var supply = KezanEnterpriseOil.Supply();
+      if (supply == null)
+      {
+        return true;
+      }
+
+      return GetUnitState(supply, UNIT_STATE_MAX_MANA) - GetUnitState(supply, UNIT_STATE_MANA) < 20f;
+    }
+
+    private static bool NearestOilDropoff(float x, float y, out float hx, out float hy)
+    {
+      var hasCenter = NearestCenter(x, y, out var cx, out var cy);
+      if (RatchetReady())
+      {
+        var rx = GetUnitX(RatchetPost);
+        var ry = GetUnitY(RatchetPost);
+        if (!hasCenter || SupplyIsFull())
+        {
+          hx = rx;
+          hy = ry;
+          return true;
+        }
+
+        var dc = (cx - x) * (cx - x) + (cy - y) * (cy - y);
+        var dr = (rx - x) * (rx - x) + (ry - y) * (ry - y);
+        if (dr < dc)
+        {
+          hx = rx;
+          hy = ry;
+          return true;
+        }
+      }
+
+      hx = cx;
+      hy = cy;
+      return hasCenter;
+    }
+
+    // at home: sell oil at Ratchet Trading Post for gold if near it, else unload into Kezan Oil Supply
     private static bool Unload(int i, out bool supplyFull)
     {
       supplyFull = false;
       var u = Tankers[i];
+      var reach = KezanEnterpriseConfig.TankerReach * 3f; // shore buildings: ships stop short
+
+      if (RatchetReady())
+      {
+        var rdx = GetUnitX(u) - GetUnitX(RatchetPost);
+        var rdy = GetUnitY(u) - GetUnitY(RatchetPost);
+        if (rdx * rdx + rdy * rdy <= reach * reach)
+        {
+          var lv = GetPlayerTechCount(Owner, KezanEnterpriseConfig.OilRefining, true);
+          if (lv >= KezanEnterpriseConfig.RefineGold.Length)
+          {
+            lv = KezanEnterpriseConfig.RefineGold.Length - 1;
+          }
+
+          var oil = Cargo[i];
+          var gold = R2I(oil * (float)KezanEnterpriseConfig.RefineGold[lv] / KezanEnterpriseConfig.RefineOil);
+          if (gold < 1)
+          {
+            gold = 1;
+          }
+
+          Cargo[i] = 0;
+          Delivered += oil;
+          Earned += gold;
+          SetPlayerState(Owner, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(Owner, PLAYER_STATE_RESOURCE_GOLD) + gold);
+          Tag(u, "+" + I2S(gold) + "g (oil)", 255, 220, 0);
+          return true;
+        }
+      }
+
       if (!NearestCenter(GetUnitX(u), GetUnitY(u), out var hx, out var hy))
       {
         return false;
@@ -283,7 +356,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
       var dx = GetUnitX(u) - hx;
       var dy = GetUnitY(u) - hy;
-      var reach = KezanEnterpriseConfig.TankerReach * 3f; // the Trading Center stands on the shore: ships stop short
       var supply = KezanEnterpriseOil.Supply();
       if (supply == null || dx * dx + dy * dy > reach * reach)
       {
@@ -294,6 +366,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       var put = Cargo[i] < room ? Cargo[i] : room;
       if (put <= 0)
       {
+        if (RatchetReady())
+        {
+          GoHomeTanker(i); // divert straight to Ratchet Trading Post when Oil Supply is full
+          return false;
+        }
+
         supplyFull = true;
         return false;
       }

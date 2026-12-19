@@ -76,11 +76,15 @@ namespace WarcraftLegacies.Source.Ai
       AiState.TakenOver.Remove(GetPlayerId(p));
       AiState.Autopilot.Remove(GetPlayerId(p));
       AiState.AutopilotNoHeroes.Remove(GetPlayerId(p));
+      AiState.AutopilotNoHourglass.Remove(GetPlayerId(p));
       if (SimpleBot.IsBot(p))
       {
         SimpleBot.RemoveBot(p);
       }
     }
+
+    // 0.88.0: false when a human player enabled -autopilot -nohourglass (skip bot Hourglass/fallback/elite/vote tech).
+    public static bool ControlsHourglass(player p) => SimpleBot.ControlsHourglass(p);
 
     // True when the bot gives this player its bonuses (real bots, test-mode autopilot; false for fair autopilot).
     public static bool HasPerks(player p) => SimpleBot.HasPerks(p);
@@ -282,6 +286,40 @@ namespace WarcraftLegacies.Source.Ai
     public static void SetBudgetBase(string factionName, int baseFood)
     {
       AiBudget.SetBase(factionName, baseFood);
+    }
+
+    // 0.88.0: mirror a faction's bot tables (heroes, HQs, upgrades, budget, hero-only flag) under a renamed display name.
+    public static void AliasFaction(string aliasName, string baseName)
+    {
+      if (string.IsNullOrEmpty(aliasName) || string.IsNullOrEmpty(baseName) || aliasName == baseName)
+      {
+        return;
+      }
+      if (AiConfig.Heroes.TryGetValue(baseName, out var heroes))
+      {
+        AiConfig.Heroes[aliasName] = heroes;
+      }
+      if (AiBuildSites.Headquarters.TryGetValue(baseName, out var hqs))
+      {
+        AiBuildSites.Headquarters[aliasName] = hqs;
+      }
+      if (AiUpgrades.ByFaction.TryGetValue(baseName, out var ups))
+      {
+        AiUpgrades.ByFaction[aliasName] = ups;
+      }
+      if (AiUpgrades.Extra.TryGetValue(baseName, out var extra))
+      {
+        AiUpgrades.Extra[aliasName] = extra;
+      }
+      if (AiUpgrades.NeverGrantTo.TryGetValue(baseName, out var ng))
+      {
+        AiUpgrades.NeverGrantTo[aliasName] = ng;
+      }
+      if (AiState.HeroOnlyFactions.Contains(baseName))
+      {
+        AiState.HeroOnlyFactions.Add(aliasName);
+      }
+      AiBudget.CopyBase(aliasName, baseName);
     }
 
     // 0.85.7 (N84): register a walkable approach point for a waygate standing on an unwalkable ramp (e.g. Aqir Tunnel)

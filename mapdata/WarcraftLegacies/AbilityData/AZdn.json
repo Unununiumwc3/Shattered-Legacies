@@ -1,0 +1,92 @@
+{
+  "OldId": "AChx",
+  "NewId": "AZdn",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Hex"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Jin\u0027do)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHex.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Hex [|cffffcc00Q|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Transforms an enemy unit into a helpless critter for 6 seconds (3 seconds on heroes).",
+      "Level": 1
+    },
+    {
+      "Id": "Ply1",
+      "Value": 99,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 14.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 85,
+      "Level": 1
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 6.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 3.0,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 700.0,
+      "Level": 1
+    }
+  ]
+}

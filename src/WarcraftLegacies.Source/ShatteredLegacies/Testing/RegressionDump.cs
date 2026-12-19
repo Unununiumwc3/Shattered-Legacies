@@ -40,7 +40,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       var u = cp.Unit;
       var pid = GetPlayerId(GetOwningPlayer(u));
       var inv = BlzIsUnitInvulnerable(u) ? "1" : "0";
-      var psd = IsUnitPaused(u) ? "1" : "0";
+      var psd = (IsUnitPaused(u) || MacroTools.Extensions.RectangleExtensions.IsRescuePaused(u)) ? "1" : "0";
       return tag + "(own=P" + I2S(pid) + ",inv=" + inv + ",paused=" + psd + ")";
     }
 
@@ -61,7 +61,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
         while ((u = FirstOfGroup(g)) != null)
         {
           GroupRemoveUnit(g, u);
-          if (GetUnitState(u, UNIT_STATE_LIFE) > 0.405f && IsUnitPaused(u))
+          if (GetUnitState(u, UNIT_STATE_LIFE) > 0.405f
+              && (IsUnitPaused(u) || MacroTools.Extensions.RectangleExtensions.IsRescuePaused(u)))
           {
             paused++;
           }
@@ -79,6 +80,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       o.Add("  skywall@65s: " + _skywall65);
       o.Add("  skywall@now: " + FormatSkywallCps());
       o.Add("  rescue: rescued_still_paused=" + I2S(MacroTools.Extensions.UnitExtensions.RescuedStillPausedCount)
+            + " double_prepare_blocked=" + I2S(MacroTools.Extensions.RectangleExtensions.DoublePrepareBlockedCount)
             + " total_rescued=" + I2S(MacroTools.Extensions.UnitExtensions.RescuedTotalCount)
             + " live_paused_p0_23=" + I2S(CountPausedPlayerUnits()));
 

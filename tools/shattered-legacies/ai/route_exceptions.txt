@@ -43,3 +43,6 @@ node @14200,-6400
 # 0.86.0 (N2): Teldrassil south corridor waypoint (verified map_query area +-128 walkable) so east Teldrassil
 # reconnects around the south side while keeping the maintainer's 0.46.3 'remove Teldrassil | @-16464,14128'.
 node @-18480,13616
+
+# 0.88.0: Sulfuron Spire west canyon exit (verified map_query area +-128 walkable) so Sulfuron Spire CP routes cleanly
+node @-12544,4480

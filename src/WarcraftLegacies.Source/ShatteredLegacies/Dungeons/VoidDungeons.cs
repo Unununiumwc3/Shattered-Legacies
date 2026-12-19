@@ -1,4 +1,5 @@
 using MacroTools.PreplacedWidgets;
+using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WCSharp.Shared.Data;
@@ -30,6 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     internal static Instance Exodar;
     internal static Instance Deepholm;
     internal static Instance AzjolNerub;
+    internal static Instance WailingCaverns;
 
     internal static void Setup()
     {
@@ -102,6 +104,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       AzjolNerub.PlaceEntrance(door, -2728f, 18824f, -2760f, 18470f);
       Open(AzjolNerub);
       AzjolNerubSeat.Setup();
+
+      // 0.88.0: Wailing Caverns void dungeon above Timbermaw Hold, entered from the Durotar cave (nZu2, open from start)
+      WailingCaverns = Make("Wailing Caverns", new Rectangle(-23040f, 16640f, -19456f, 19584f),
+        circle, -22400f, 17920f, -22144f, 17920f);
+      WailingCaverns.PlaceEntrance(DungeonObjects.WailingCavernsCave, -9693f, -3002f, -9536f, -3200f);
+      if (WailingCaverns.Entrance != null)
+      {
+        SetUnitFacing(WailingCaverns.Entrance, 285.6f);
+        AiApi.SetPortalApproach(WailingCaverns.Entrance, -9536f, -3200f);
+      }
+
+      Open(WailingCaverns);
     }
 
     private static Instance Make(string name, Rectangle area, int gateType, float gateX, float gateY, float arriveX,

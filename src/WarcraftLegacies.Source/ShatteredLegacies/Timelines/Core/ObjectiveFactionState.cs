@@ -41,6 +41,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static ObjectiveFactionState ControlPointsBelow(string factionName, int count, string text) =>
       new(factionName, text, f => f.Player == null || f.Player.GetPlayerData().ControlPoints.Count < count);
 
+    // 0.88.0: complete when other faction holds < otherBelow CPs (or no longer exists) OR this quest's own faction
+    // holds >= selfAtLeast CPs (lets strong Forsaken break free even while the Scourge is strong).
+    internal static ObjectiveFactionState ControlPointsBelowOrSelfAtLeast(string factionName, int otherBelow,
+      int selfAtLeast, string text)
+    {
+      ObjectiveFactionState obj = null;
+      obj = new ObjectiveFactionState(factionName, text, f =>
+      {
+        if (f == null || f.Player == null || f.Player.GetPlayerData().ControlPoints.Count < otherBelow)
+        {
+          return true;
+        }
+
+        if (obj != null && obj.EligibleFactions.Count > 0)
+        {
+          var self = obj.EligibleFactions[0].Player;
+          if (self != null && self.GetPlayerData().ControlPoints.Count >= selfAtLeast)
+          {
+            return true;
+          }
+        }
+
+        return false;
+      }, missingCountsTrue: true);
+      return obj;
+    }
+
+    private readonly bool _missingCountsTrue;
+
+    private ObjectiveFactionState(string factionName, string text, Func<Faction, bool> test, bool missingCountsTrue)
+    {
+      _factionName = factionName;
+      _test = test;
+      _missingCountsTrue = missingCountsTrue;
+      SetDescription(text);
+      AiApi.Every("faction state objective", 5f, Check);
+    }
+
     private void Check()
     {
       if (ProgressLocked)
@@ -55,6 +93,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           Progress = _test(f) ? QuestProgress.Complete : QuestProgress.Incomplete;
           return;
         }
+      }
+
+      if (_missingCountsTrue)
+      {
+        Progress = _test(null) ? QuestProgress.Complete : QuestProgress.Incomplete;
       }
     }
   }

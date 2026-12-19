@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.87.1.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.0.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -13,6 +13,22 @@ keep their IDs (B1, I3, C4 ...).
 
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
+
+## Check now (0.88.0)
+
+- [you] **Universal conquest & no-wipeout (Item A)**: test (1) losing last seat as a standing faction without an unused fallback -> becomes conqueror's vassal immediately, (2) full fallback starts on the enemy breaker's team (never an ally on its old team), (3) 0 town halls + 0 CPs for 60 s triggers early fallback (e.g. Orcs before Orgrimmar -> Bilgewater on breaker's team) or spawns a small refugee camp at seat if no fallback remains.
+- [you] **Scourge rework**: confirm Lich King Arthas permanent death triggers Kel'Thuzad lore announcement (Scourge does NOT end) and drops Helm of Domination at Frozen Throne foot `(-3136, 20480)`; Ebon Blade triggers ONLY when Icecrown Citadel CP (`n04R`) is conquered by an enemy; `"The Lich King's Knights"` waits for `"The Ascension"` (or Arthas dead + Black Citadel + Icecrown + Turn 20) and grants Scourge Acherus (`uZa1`) + Thassarian (`uZa2`, limit 1); war-deed quests unlock Koltira (`uZa3`), Thoras (`uZa4`), Nazgrim (`uZa5`) at limit 1 each; bot forced Ascension waits until 50 min.
+- [you] **Trolls rework**: confirm Echo Isles + Sen'jin start (owning `n02V` from minute 0, no Orc rush), **Vol'jin starts at level 1** while Rokhan/Rastakhan/Zul start locked at the Altar of the Loa, 3-part `"Rebuild the Echo Isles"` (Bloodtalon -> Raptor Riders, Spitescale -> CP, Zalazane -> Sen'jin huts + Rokhan unlocked at Altar), `"The Zandalari Envoy"` unlocks Rastakhan at Altar (no free hero spawns), new **`"Visions of the Dark Prophet"`** (Envoy + any 2 of 4 cities) unlocks Zul (`RZbn`) at Altar, 4 regional barracks/units/demi-heroes (`Zul'jin`, `Drakuru`, `Ukorz`, `Jin'do`), 8 Loa Pacts (5%–10% tuning, switchable at Great Hall), and `"Council of the Loa"` (2 simultaneous pacts + Direhorns + rename `"Darkspear Tribe"` -> `"Zandalari Empire"`).
+- [you] **Bilgewater Cartel**: confirm immediate Kezan base on Orc fall (no mainland refinery, tied to Kezan CP `n04Z`) and `"Return to Ratchet"` placing Ratchet Trading Post (`oZa1`) where Oil Tankers sell oil directly for gold.
+- [you] **Dalaran soft fallback & `"Hyjal Coalition"`**: confirm Theramore stays on Dalaran's team until Jaina's Sanctum (`h010`) is captured for the first time, and Hourglass `"Hyjal Coalition"` (`RZau`) lets unconquered Theramore Dalaran leave North/Great Alliance to join the Druids' team with the Battle of Mount Hyjal announcement.
+- [you] **Forsaken 10-CP Free Will**: verify Forsaken holding `>= 10` CPs satisfies the Scourge grip objective even when Scourge has `>= 10` CPs.
+- [you] **Wailing Caverns & Kul Tiras Highbank**: enter Durotar cave (`nZu2`) into Wailing Caverns, verify 3 CPs, Mutanus (`nZu7`, drops `IZa4` Fang of the Dreamer), Naralex (`nZu8`), and Orc quest `"Nightmare in the Caverns"`; verify Kul Tiras or an ally capturing `n00M` Highbank (capturable from start) unlocks the High Bank base with no Booty Bay requirement.
+- [you] **Tel'Abim ferry, JPEG minimap, Archimonde lvl 12, Item J & code-review fixes**: verify **Archimonde enters at level 12** (`15400` XP, 12 skill points) when summoned; verify Alcaz <-> Tel'Abim requires ships for players and uses the bot ferry (`I` landmass); inspect 256x256 JPEG minimap in-game (hill shading, cliff edges, forest tint); check shrunk Aqir crater (`usca 2.2`), Iso'rath (`4.5s` cd, renamed `"Iso'rath"`), Sulfuron Spire CP (`nZu3`) & west canyon route, Satyrnaar open-glade spawns & `"Satyrnaar"` scoreboard label, `"Corrupted Crusade"` display rename under evil master, `-autopilot -nohourglass` + `-noheroes` combinations, single Maiev, single Deathwing after 50 min, **Avatar quest C'Thun & N'Zoth permanent-death tracking**, and `double_prepare_blocked` / `rescued_still_paused` counters in `## REGRESSIONS`.
+
+## Planned concepts (TODO.md only -- not yet implemented)
+
+- [you] **Sunfury joins Horde rework** (*concept, needs more thought*): better concept for Sunfury joining the Horde -- something like returning to Silvermoon and becoming the Blood Elves.
+- [you] **Item G -- Thandol Span rework / Destructible WC3 bridges** (*concept, mostly complete*): WC3 bridges as destructible objects so a dead bridge blocks passage and a "rebuild" (gold cost or worker) restores it. Needs: (1) terrain edit putting water or a chasm under the Thandol Span, (2) bot dynamic gate support like rock groups today, and (3) moving units standing on a bridge off to safety when the bridge dies.
 
 ## Check now (0.85.6+)
 

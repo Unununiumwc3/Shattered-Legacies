@@ -1,0 +1,76 @@
+{
+  "OldId": "ACav",
+  "NewId": "AZdl",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Desert Resilience"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Ukorz)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDevotion.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Desert Resilience",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Grants 3 bonus armor to nearby allied units.",
+      "Level": 1
+    },
+    {
+      "Id": "Had1",
+      "Type": 2,
+      "Value": 3.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Had2",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "aare",
+      "Type": 2,
+      "Value": 700.0,
+      "Level": 1
+    }
+  ]
+}

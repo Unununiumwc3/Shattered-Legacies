@@ -54,70 +54,76 @@ namespace WarcraftLegacies.Source.Ai
   //    45 ACbb bloodluston -- stock; on n080 nZac ndrh nomg
   //    46 ACbl bloodluston -- ; on nZt0 ncks ngos ngow ...
   //    47 ACcs curseon -- ; on nZs1 nfor ngh2 nhdc ...
-  //    48 ACcw coldarrows -- ; on h0AC hZb1 nskm
+  //    48 ACcw coldarrows -- ; on h0AC hZb1 nskm oZxo
   //    49 ACd2 autodispelon -- ; on nfsh nith
   //    50 ACdm autodispelon -- ; on ncks nfps nfsp nkog ...
   //    51 ACf2 frostarmoron -- ; on nfps nith nlrv nltc ...
   //    52 ACff faeriefireon -- stock; on nZj2 nZt0 nehy nfrb ...
-  //    53 ACif innerfireon -- ; on nZt0 nfsh ntks
-  //    54 ACpa parasiteon -- Void Parasite; on nerd ners
-  //    55 ACrd raisedeadon -- Call Voidwalker; on nhhr nrvd
-  //    56 ACsa flamingarrows -- ; on ncim nskf otci
-  //    57 ACsw slowon -- stock; on nfpt ngrk nkog nmsn ...
-  //    58 ACwb webon -- ; on n074 n08J nnwl
-  //    59 AELW bloodluston -- Windfury; on n08Z
-  //    60 AEpa poisonarrows -- ; on h05N h0CF hZr4
-  //    61 AHca coldarrows -- stock; on Hjnd
-  //    62 AHfa flamingarrows -- stock; on Emoo
-  //    63 ANba blackarrowon -- stock; on Nbrn OZl1 Usyl
-  //    64 ANfa coldarrows -- stock; on Nngs Nswt
-  //    65 ANpa parasiteon -- ; on nnsw
-  //    66 AUcb carrionscarabson -- ; on E005 Uanb Ucrl
-  //    67 AUfu frostarmoron -- stock; on UZa6 UZe1 Uclc Ulic
-  //    68 AZ3A replenishmanaon -- ; on o001
-  //    69 AZag healon -- Reform; on nZa7
-  //    70 AZb6 frostarmoron -- Frost Shell; on nZbh
-  //    71 AZb7 parasiteon -- ; on nZbh
-  //    72 AZb8 healon -- Shadow Mend; on nZbi
-  //    73 AZba bloodluston -- ; on nZbi
-  //    74 AZc0 phaseshifton -- Phase Shift; on nZc0
-  //    75 AZf6 blackarrowon -- ; on nZf1
-  //    76 AZfd carrionscarabson -- Raise Plaguelings; on uZf9
-  //    77 AZfk spellstealon -- ; on nZf3
-  //    78 AZg1 blackarrowon -- ; on UZa2 UZa3
-  //    79 AZk2 replenishmanaon -- Fuel Refill; on hZk1 uZk0
-  //    80 AZk7 innerfireon -- Mage Armor; on oZkf
-  //    81 AZq0 faeriefireon -- Detonate; on uZk0
-  //    82 AZq1 faeriefireon -- Refine Oil; on hZq0
-  //    83 AZq7 faeriefireon -- Bribe; on NZk3 NZk4 OZki
-  //    84 AZt0 faeriefireon -- Purify; on HZy4 HZya
-  //    85 AZt6 slowon -- Shackle; on nZt0
-  //    86 AZw8 healon -- Shadow Infusion; on uZw1
-  //    87 AZwk bloodluston -- ; on nZw1
-  //    88 AZz8 healon -- Shadow Mend; on hZz4
-  //    89 Ablo bloodluston -- ; on oshm
-  //    90 Acrs curseon -- ; on nmsc oZkg uban uswb
-  //    91 Ahea healon -- ; on h00J h08K hmpr o04F ...
-  //    92 Ainf innerfireon -- ; on hmpr
-  //    93 Anh1 healon -- ; on n08E nZt0 ndrm ndtp ...
-  //    94 Anh2 healon -- ; on ndth nfsh nith
-  //    95 Apsh phaseshifton -- ; on efdr nvdw
-  //    96 Arai raisedeadon -- ; on nnwl uktn unec
-  //    97 Aren renewon -- ; on ewsp nZa1
-  //    98 Arpl replenishlifeon -- ; on uobs
-  //    99 Arpm replenishmanaon -- ; on uobs
-  //   100 Arst restorationon -- ; on u00D u019 uZf1 uaco
-  //   101 Aslo slowon -- ; on hsor n087 nZw4 nbzw ...
-  //   102 Asps spellstealon -- ; on hspt ndqp
-  //   103 Aweb webon -- ; on nspb nspd nspg ucrm
-  //   104 MD10 innerfireon -- ; on nZe1 o04Y
-  //   105 MD12 replenishmanaon -- ; on u00J
-  //   106 VP05 parasiteon -- ; on HZq1 Umal
-  //   107 VP10 innerfireon -- Hound Companion; on n0DO
-  //   108 WMTP curseon -- Warped Malediction; on ls06
-  //   109 WOTW innerfireon -- Whim of the Winds; on u02P
-  //   110 Xehc parasiteon -- ; on ncfs
-  //   111 ZBRD raisedeadon -- Incubate; on h01N
+  //    53 ACfu frostarmoron -- stock; on oZxp
+  //    54 ACif innerfireon -- ; on nZt0 nfsh ntks
+  //    55 ACpa parasiteon -- Void Parasite; on nerd ners
+  //    56 ACrd raisedeadon -- Call Voidwalker; on nhhr nrvd
+  //    57 ACsa flamingarrows -- ; on ncim nskf otci
+  //    58 ACsw slowon -- stock; on nfpt ngrk nkog nmsn ...
+  //    59 ACwb webon -- ; on n074 n08J nnwl
+  //    60 AELW bloodluston -- Windfury; on n08Z
+  //    61 AEpa poisonarrows -- ; on h05N h0CF hZr4
+  //    62 AHca coldarrows -- stock; on Hjnd
+  //    63 AHfa flamingarrows -- stock; on Emoo
+  //    64 ANba blackarrowon -- stock; on Nbrn OZl1 Usyl
+  //    65 ANfa coldarrows -- stock; on Nngs Nswt
+  //    66 ANpa parasiteon -- ; on nnsw
+  //    67 AUcb carrionscarabson -- ; on E005 Uanb Ucrl
+  //    68 AUfu frostarmoron -- stock; on UZa6 UZe1 Uclc Ulic
+  //    69 AZ3A replenishmanaon -- ; on o001
+  //    70 AZag healon -- Reform; on nZa7
+  //    71 AZb6 frostarmoron -- Frost Shell; on nZbh
+  //    72 AZb7 parasiteon -- ; on nZbh
+  //    73 AZb8 healon -- Shadow Mend; on nZbi
+  //    74 AZba bloodluston -- ; on nZbi
+  //    75 AZc0 phaseshifton -- Phase Shift; on nZc0
+  //    76 AZd3 frostarmoron -- Frost Armor; on uZa2
+  //    77 AZd7 raisedeadon -- Raise Dead; on uZa3
+  //    78 AZdd bloodluston -- Blood Fury; on uZa5
+  //    79 AZde bloodluston -- Amani Fury; on oZxu
+  //    80 AZdj frostarmoron -- Chill of Zul'Drak; on oZxv
+  //    81 AZf6 blackarrowon -- ; on nZf1
+  //    82 AZfd carrionscarabson -- Raise Plaguelings; on uZf9
+  //    83 AZfk spellstealon -- ; on nZf3
+  //    84 AZg1 blackarrowon -- ; on UZa2 UZa3
+  //    85 AZk2 replenishmanaon -- Fuel Refill; on hZk1 uZk0
+  //    86 AZk7 innerfireon -- Mage Armor; on oZkf
+  //    87 AZq0 faeriefireon -- Detonate; on uZk0
+  //    88 AZq1 faeriefireon -- Refine Oil; on hZq0
+  //    89 AZq7 faeriefireon -- Bribe; on NZk3 NZk4 OZki
+  //    90 AZt0 faeriefireon -- Purify; on HZy4 HZya
+  //    91 AZt6 slowon -- Shackle; on nZt0
+  //    92 AZw8 healon -- Shadow Infusion; on uZw1
+  //    93 AZwk bloodluston -- ; on nZw1
+  //    94 AZz8 healon -- Shadow Mend; on hZz4
+  //    95 Ablo bloodluston -- ; on oZxt oshm
+  //    96 Acrs curseon -- ; on nmsc oZkg uban uswb
+  //    97 Ahea healon -- ; on h00J h08K hmpr o04F ...
+  //    98 Ainf innerfireon -- ; on hmpr
+  //    99 Anh1 healon -- ; on n08E nZt0 ndrm ndtp ...
+  //   100 Anh2 healon -- ; on ndth nfsh nith
+  //   101 Apsh phaseshifton -- ; on efdr nvdw
+  //   102 Arai raisedeadon -- ; on nnwl uktn unec
+  //   103 Aren renewon -- ; on ewsp nZa1
+  //   104 Arpl replenishlifeon -- ; on uobs
+  //   105 Arpm replenishmanaon -- ; on uobs
+  //   106 Arst restorationon -- ; on u00D u019 uZf1 uaco
+  //   107 Aslo slowon -- ; on hsor n087 nZw4 nbzw ...
+  //   108 Asps spellstealon -- ; on hspt ndqp
+  //   109 Aweb webon -- ; on nspb nspd nspg ucrm
+  //   110 MD10 innerfireon -- ; on nZe1 o04Y
+  //   111 MD12 replenishmanaon -- ; on u00J
+  //   112 VP05 parasiteon -- ; on HZq1 Umal
+  //   113 VP10 innerfireon -- Hound Companion; on n0DO
+  //   114 WMTP curseon -- Warped Malediction; on ls06
+  //   115 WOTW innerfireon -- Whim of the Winds; on u02P
+  //   116 Xehc parasiteon -- ; on ncfs
+  //   117 ZBRD raisedeadon -- Incubate; on h01N
   internal static class AiAutocastData
   {
     // ability id
@@ -128,13 +134,13 @@ namespace WarcraftLegacies.Source.Ai
       1093682744, 1093682754, 1093682999, 1093683011, 1093683282, 1093683284, 1093684312, 1093684566, 1093685074, 1093685296,
       1093685844, 1093686081, 1093687344, 1093687346, 1093687626, 1093743170, 1093743178, 1093743184, 1093743193, 1093743194,
       1093743413, 1093743416, 1093743417, 1093743429, 1093743944, 1094935138, 1094935148, 1094935411, 1094935415, 1094935602,
-      1094935661, 1094936114, 1094936166, 1094936934, 1094938721, 1094939236, 1094939489, 1094939511, 1094940514, 1095060567,
-      1095069793, 1095263073, 1095263841, 1095656033, 1095657057, 1095659617, 1096115042, 1096115829, 1096430401, 1096442215,
-      1096442422, 1096442423, 1096442424, 1096442465, 1096442672, 1096443446, 1096443492, 1096443499, 1096443697, 1096444722,
-      1096444727, 1096446256, 1096446257, 1096446263, 1096447024, 1096447030, 1096447800, 1096447851, 1096448568, 1096969327,
-      1097036403, 1097360737, 1097428582, 1097754673, 1097754674, 1097888616, 1098015081, 1098016110, 1098018924, 1098018925,
-      1098019700, 1098083439, 1098084467, 1098343778, 1296314672, 1296314674, 1448095797, 1448096048, 1464685648, 1464816727,
-      1483040867, 1514295876,
+      1094935661, 1094936114, 1094936166, 1094936181, 1094936934, 1094938721, 1094939236, 1094939489, 1094939511, 1094940514,
+      1095060567, 1095069793, 1095263073, 1095263841, 1095656033, 1095657057, 1095659617, 1096115042, 1096115829, 1096430401,
+      1096442215, 1096442422, 1096442423, 1096442424, 1096442465, 1096442672, 1096442931, 1096442935, 1096442980, 1096442981,
+      1096442986, 1096443446, 1096443492, 1096443499, 1096443697, 1096444722, 1096444727, 1096446256, 1096446257, 1096446263,
+      1096447024, 1096447030, 1096447800, 1096447851, 1096448568, 1096969327, 1097036403, 1097360737, 1097428582, 1097754673,
+      1097754674, 1097888616, 1098015081, 1098016110, 1098018924, 1098018925, 1098019700, 1098083439, 1098084467, 1098343778,
+      1296314672, 1296314674, 1448095797, 1448096048, 1464685648, 1464816727, 1483040867, 1514295876,
     };
 
     // order string that turns autocast on
@@ -148,11 +154,12 @@ namespace WarcraftLegacies.Source.Ai
       "innerfireon", "raisedeadon", "raisedeadon", "bloodluston", "innerfireon", "innerfireon",
       "bloodluston", "replenishmanaon", "innerfireon", "innerfireon", "bloodluston", "coldarrows",
       "spellstealon", "carrionscarabson", "innerfireon", "bloodluston", "bloodluston", "curseon",
-      "coldarrows", "autodispelon", "autodispelon", "frostarmoron", "faeriefireon", "innerfireon",
-      "parasiteon", "raisedeadon", "flamingarrows", "slowon", "webon", "bloodluston",
-      "poisonarrows", "coldarrows", "flamingarrows", "blackarrowon", "coldarrows", "parasiteon",
-      "carrionscarabson", "frostarmoron", "replenishmanaon", "healon", "frostarmoron", "parasiteon",
-      "healon", "bloodluston", "phaseshifton", "blackarrowon", "carrionscarabson", "spellstealon",
+      "coldarrows", "autodispelon", "autodispelon", "frostarmoron", "faeriefireon", "frostarmoron",
+      "innerfireon", "parasiteon", "raisedeadon", "flamingarrows", "slowon", "webon",
+      "bloodluston", "poisonarrows", "coldarrows", "flamingarrows", "blackarrowon", "coldarrows",
+      "parasiteon", "carrionscarabson", "frostarmoron", "replenishmanaon", "healon", "frostarmoron",
+      "parasiteon", "healon", "bloodluston", "phaseshifton", "frostarmoron", "raisedeadon",
+      "bloodluston", "bloodluston", "frostarmoron", "blackarrowon", "carrionscarabson", "spellstealon",
       "blackarrowon", "replenishmanaon", "innerfireon", "faeriefireon", "faeriefireon", "faeriefireon",
       "faeriefireon", "slowon", "healon", "bloodluston", "healon", "bloodluston",
       "curseon", "healon", "innerfireon", "healon", "healon", "phaseshifton",
@@ -173,22 +180,23 @@ namespace WarcraftLegacies.Source.Ai
       1848654131, 1747993415, 1851423280, 1865429569, 1865430339, 1868200241, 1868200244, 1848652872, 1851421289, 1848653893,
       1848657209, 1966092887, 1211119955, 1865430607, 1865430608, 1747988565, 1852340589, 1747988809, 1701080948, 1984967988,
       1848653872, 1851416931, 1852076648, 1852796263, 1851421744, 1852009331, 1852272499, 1852272503, 1853058166, 1853059694,
-      1853317492, 1853323895, 1851421489, 1852206962, 1852270642, 1852335203, 1852338792, 1747992899, 1750753841, 1853057901,
-      1852207976, 1852404840, 1852009331, 1852207219, 1852207984, 1852534631, 1852666734, 1853058675, 1853123432, 1852207219,
-      1852404840, 1852600950, 1852601443, 1852995177, 1851419186, 1851421744, 1852139641, 1852207714, 1852338807, 1851421744,
-      1852207976, 1853123443, 1852142180, 1852142195, 1852336242, 1852995172, 1852008813, 1853057894, 1869898601, 1852207220,
-      1852273259, 1852534631, 1852666734, 1853058150, 1853058157, 1853058158, 1853058675, 1848653620, 1848653898, 1852733292,
-      1848653914, 1747989838, 1747993414, 1750757940, 1214934628, 1164799855, 1315074670, 1331326001, 1433631084, 1315858291,
-      1316190068, 1852732279, 1160785973, 1432448610, 1432580716, 1431986486, 1431987505, 1432579171, 1433168227, 1865429041,
-      1851416887, 1851417192, 1851417192, 1851417193, 1851417193, 1851417392, 1851418161, 1968858681, 1851418163, 1431986482,
+      1853317492, 1853323895, 1851421489, 1852206962, 1852270642, 1852335203, 1852338792, 1868200046, 1868200050, 1868200058,
+      1747992899, 1750753841, 1853057901, 1868200047, 1852207976, 1852404840, 1852009331, 1852207219, 1852207984, 1852534631,
+      1852666734, 1853058675, 1853123432, 1852207219, 1852404840, 1852600950, 1852601443, 1852995177, 1851419186, 1851421744,
+      1852139641, 1852207714, 1852338807, 1868200048, 1851421744, 1852207976, 1853123443, 1852142180, 1852142195, 1852336242,
+      1852995172, 1852008813, 1853057894, 1869898601, 1852207220, 1852273259, 1852534631, 1852666734, 1853058150, 1853058157,
+      1853058158, 1853058675, 1848653620, 1848653898, 1852733292, 1848653914, 1747989838, 1747993414, 1750757940, 1214934628,
+      1164799855, 1315074670, 1331326001, 1433631084, 1315858291, 1316190068, 1852732279, 1160785973, 1432448610, 1432580716,
+      1431986486, 1431987505, 1432579171, 1433168227, 1865429041, 1851416887, 1851417192, 1851417192, 1851417193, 1851417193,
+      1851417392, 1968857394, 1968857395, 1968857397, 1868200053, 1868200054, 1851418161, 1968858681, 1851418163, 1431986482,
       1431986483, 1750756145, 1968859952, 1868196710, 1968859952, 1750757680, 1314548531, 1314548532, 1331325801, 1213888820,
-      1213888865, 1851421744, 1968863025, 1851422513, 1750759988, 1869834349, 1852666723, 1868196711, 1969381742, 1970501474,
-      1747988554, 1747990603, 1752002674, 1865430086, 1868200038, 1752002674, 1848653893, 1851421744, 1852076653, 1852077168,
-      1852404848, 1852601443, 1852662375, 1853123432, 1852077160, 1852207976, 1852404840, 1701209202, 1853252727, 1852733292,
-      1969976430, 1970169187, 1702327152, 1851416881, 1970233971, 1970233971, 1966092356, 1966092601, 1968858673, 1969316719,
-      1752395634, 1848653879, 1851422516, 1851947639, 1865430341, 1752395892, 1852076400, 1853059170, 1853059172, 1853059175,
-      1969451629, 1851417905, 1865430105, 1966092362, 1213886769, 1433231724, 1848656975, 1819488310, 1966092880, 1852008051,
-      1747988814,
+      1213888865, 1851421744, 1968863025, 1851422513, 1750759988, 1868200052, 1869834349, 1852666723, 1868196711, 1969381742,
+      1970501474, 1747988554, 1747990603, 1752002674, 1865430086, 1868200038, 1868200046, 1868200048, 1868200052, 1752002674,
+      1848653893, 1851421744, 1852076653, 1852077168, 1852404848, 1852601443, 1852662375, 1853123432, 1852077160, 1852207976,
+      1852404840, 1701209202, 1853252727, 1852733292, 1969976430, 1970169187, 1702327152, 1851416881, 1970233971, 1970233971,
+      1966092356, 1966092601, 1968858673, 1969316719, 1752395634, 1848653879, 1851422516, 1851947639, 1865430341, 1752395892,
+      1852076400, 1853059170, 1853059172, 1853059175, 1969451629, 1851417905, 1865430105, 1966092362, 1213886769, 1433231724,
+      1848656975, 1819488310, 1966092880, 1852008051, 1747988814,
     };
 
     internal static int[] CarrierRow = new int[]
@@ -202,22 +210,23 @@ namespace WarcraftLegacies.Source.Ai
       31, 32, 32, 33, 34, 34, 34, 35, 35, 36,
       36, 37, 38, 39, 40, 41, 41, 42, 43, 44,
       45, 45, 45, 45, 46, 46, 46, 46, 46, 46,
-      46, 46, 47, 47, 47, 47, 47, 48, 48, 48,
-      49, 49, 50, 50, 50, 50, 50, 50, 50, 51,
-      51, 51, 51, 51, 52, 52, 52, 52, 52, 53,
-      53, 53, 54, 54, 55, 55, 56, 56, 56, 57,
-      57, 57, 57, 57, 57, 57, 57, 58, 58, 58,
-      59, 60, 60, 60, 61, 62, 63, 63, 63, 64,
-      64, 65, 66, 66, 66, 67, 67, 67, 67, 68,
-      69, 70, 71, 72, 73, 74, 75, 76, 77, 78,
-      78, 79, 79, 80, 81, 82, 83, 83, 83, 84,
-      84, 85, 86, 87, 88, 89, 90, 90, 90, 90,
-      91, 91, 91, 91, 91, 92, 93, 93, 93, 93,
-      93, 93, 93, 93, 94, 94, 94, 95, 95, 96,
-      96, 96, 97, 97, 98, 99, 100, 100, 100, 100,
-      101, 101, 101, 101, 101, 102, 102, 103, 103, 103,
-      103, 104, 104, 105, 106, 106, 107, 108, 109, 110,
-      111,
+      46, 46, 47, 47, 47, 47, 47, 47, 47, 47,
+      48, 48, 48, 48, 49, 49, 50, 50, 50, 50,
+      50, 50, 50, 51, 51, 51, 51, 51, 52, 52,
+      52, 52, 52, 53, 54, 54, 54, 55, 55, 56,
+      56, 57, 57, 57, 58, 58, 58, 58, 58, 58,
+      58, 58, 59, 59, 59, 60, 61, 61, 61, 62,
+      63, 64, 64, 64, 65, 65, 66, 67, 67, 67,
+      68, 68, 68, 68, 69, 70, 71, 72, 73, 74,
+      75, 76, 77, 78, 79, 80, 81, 82, 83, 84,
+      84, 85, 85, 86, 87, 88, 89, 89, 89, 90,
+      90, 91, 92, 93, 94, 95, 95, 96, 96, 96,
+      96, 97, 97, 97, 97, 97, 97, 97, 97, 98,
+      99, 99, 99, 99, 99, 99, 99, 99, 100, 100,
+      100, 101, 101, 102, 102, 102, 103, 103, 104, 105,
+      106, 106, 106, 106, 107, 107, 107, 107, 107, 108,
+      108, 109, 109, 109, 109, 110, 110, 111, 112, 112,
+      113, 114, 115, 116, 117,
     };
   }
 }

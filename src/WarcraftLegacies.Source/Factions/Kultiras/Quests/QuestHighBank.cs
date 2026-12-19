@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using MacroTools.ControlPoints; // [SL]
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.Legends;
@@ -20,24 +21,28 @@ public sealed class QuestHighBank : QuestData
   /// <summary>
   /// Initializes a new instance of the <see cref="QuestHighBank"/> class.
   /// </summary>
-  public QuestHighBank(Rectangle rescueRect, LegendaryHero katherine) : base("Eliminate Piracy",
-    "Kul Tiras' historical isolationism has allowed piracy to fester throughout the seas. It's high time that we do something about it; we can start with the Goblin freebooters living it up in Booty Bay.",
-    @"ReplaceableTextures\CommandButtons\BTNHeroTinker.blp")
+  public QuestHighBank(Rectangle rescueRect, LegendaryHero katherine) : base("Claim High Bank", // [SL] 0.88.0 (Item F)
+    "High Bank is a strategic island stronghold off the Twilight Highlands. Secure the High Bank control point with Kul Tiras or an ally to establish a fortified naval base there.", // [SL]
+    @"ReplaceableTextures\CommandButtons\BTNHumanShipyard.blp") // [SL]
   {
     _katherine = katherine;
-    AddObjective(new ObjectiveControlLegend(katherine, false));
-    AddObjective(new ObjectiveControlPoint(UNIT_N00L_BOOTY_BAY));
+    AddObjective(new ObjectiveControlPoint(UNIT_N00M_HIGHBANK, 0)); // [SL] replaces Booty Bay + Katherine requirements
     AddObjective(new ObjectiveSelfExists());
-    _rescueUnits = rescueRect.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures);
+    _rescueUnits = rescueRect.PrepareUnitsForRescue(RescuePreparationMode.HideNonStructures,
+      u => u.UnitType != UNIT_N00M_HIGHBANK); // [SL] keep High Bank CP capturable from game start
+    var highbank = ControlPointManager.Instance.GetFromUnitType(UNIT_N00M_HIGHBANK).Unit; // [SL]
+    highbank.SetOwner(player.NeutralAggressive); // [SL]
+    highbank.IsInvulnerable = false; // [SL]
+    highbank.IsVisible = true; // [SL]
   }
 
   /// <inheritdoc/>
   public override string RewardFlavour =>
-    "With the south coast of the Eastern Kingdoms now secure, High Bank has been established as a base of operations on an island near the Twilight Highlands.";
+    "High Bank's harbour flies Kul Tiran colours, giving the fleet a fortified stronghold beside the Twilight Highlands."; // [SL]
 
   /// <inheritdoc/>
   protected override string RewardDescription =>
-    Loc.Format("Gain control of High Bank, earn 225 gold, and {hero} gains 2000 experience", ("{hero}", _katherine.Name));
+    Loc.Format("Gain control of the High Bank base, earn 225 gold, and {hero} gains 2000 experience", ("{hero}", _katherine.Name)); // [SL]
 
   protected override void OnFail(Faction completingFaction)
   {

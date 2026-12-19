@@ -257,7 +257,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       SyncOffer(lp, HourglassData.TemptOfferScarlet, HourglassData.TemptOfferScarletCond, free, eligScarlet);
 
       // Legion bot offers immediately when slot is free, target is eligible, and it has >= 500 gold.
-      if (free && AiApi.IsBot(lp) && GetPlayerState(lp, PLAYER_STATE_RESOURCE_GOLD) >= OfferGoldCost)
+      if (free && AiApi.IsBot(lp) && AiApi.ControlsHourglass(lp) && GetPlayerState(lp, PLAYER_STATE_RESOURCE_GOLD) >= OfferGoldCost)
       {
         var offerId = eligOrcs ? HourglassData.TemptOfferOrcs
           : eligForsaken ? HourglassData.TemptOfferForsaken
@@ -367,7 +367,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         "|cffff6633" + title + ":|r Check your Hourglass of Fate within 90 seconds to Accept or Refuse (timeout = Refuse).");
       AiApi.LogPin("Temptation opened: " + title + " -> P" + I2S(GetPlayerId(target)));
 
-      if (AiApi.IsBot(target))
+      if (AiApi.IsBot(target) && AiApi.ControlsHourglass(target))
       {
         var bt = CreateTimer();
         TimerStart(bt, 6f, false, () =>

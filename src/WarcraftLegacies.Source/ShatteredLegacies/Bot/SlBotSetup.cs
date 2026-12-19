@@ -116,7 +116,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       AiApi.RegisterNonArmyUnitType(Objects084.ArgusKiljaeden);
       AiApi.RegisterHeroes("Scourge", new List<int>
         { UNIT_UEAR_CHAMPION_OF_THE_SCOURGE_SCOURGE, UNIT_UKTL_ARCHLICH_OF_THE_SCOURGE_SCOURGE_LICH,
-          UNIT_UANB_KING_OF_AZJOL_NERUB_SCOURGE, UNIT_U00A_SCOURGE_COMMANDER_SCOURGE, EbonBladeFallback.Heroes[0] });
+          UNIT_UANB_KING_OF_AZJOL_NERUB_SCOURGE, UNIT_U00A_SCOURGE_COMMANDER_SCOURGE });
+      // 0.88.0: renamed display names mirror their base faction's bot tables cleanly without fork strings in Ai/
+      AiApi.AliasFaction("Corrupted Crusade", "Scarlet Crusade");
+      AiApi.AliasFaction(ZandalariFaction.ZandalariName, ZandalariFaction.FactionName);
       // 0.83.0 (N41): Legion Stronghold CP on Argus
       AiApi.AddArgusNode(DungeonObjects.LegionStronghold);
       // 0.86.0 (N86a): The Nexus CP (Northrend)

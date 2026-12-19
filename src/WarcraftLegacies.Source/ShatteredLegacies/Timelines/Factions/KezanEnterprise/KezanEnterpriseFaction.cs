@@ -23,9 +23,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 
     public override void OnRegistered()
     {
-      var claimKezan = new QuestClaimKezan();
-      AddQuest(claimKezan);
-      StartingQuest = claimKezan;
+      var ratchet = new QuestReturnToRatchet();
+      AddQuest(ratchet);
+      StartingQuest = ratchet;
       AddQuest(new QuestExplosiveEngineering());
       AddQuest(new QuestGadgetzan());
       // 0.60: no Western Expansion (maintainer: the Sentinels are probably dead by then)

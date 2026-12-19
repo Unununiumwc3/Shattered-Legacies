@@ -60,6 +60,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       var fac = p.GetPlayerData().Faction;
       if (fac != null)
       {
+        // 0.88.0: Zul takes command while Vol'jin is exiled; unlock Zul at the Altar if Visions of the Dark Prophet isn't done yet
+        fac.SetObjectLimit(ZandalariObjects.Zul, 1);
+        SetPlayerTechResearched(p, Objects0880.QuestVisionsOfZul, 1);
         fac.AddQuest(new QuestSummonHakkar());
       }
 

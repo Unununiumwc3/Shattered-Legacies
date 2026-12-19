@@ -194,7 +194,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur
         keep.Add(glass);
       }
 
-      var overlord = LastConqueror.Of("Tauren Tribes");
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Tauren Tribes", oldTeam, UNIT_N03M_THUNDERBLUFF);
       // 1. Clean up old Tauren units/CPs before Centaur exists so auto-completed Khans and huts are never wiped.
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);

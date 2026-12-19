@@ -78,11 +78,11 @@ def cp_types():
     src = open(CP_SETUP, encoding="utf-8-sig").read()
     buffs = set(re.findall(r"BUFF_(B\w{3})_", src)) | set(re.findall(r'FourCC\("(B\w{3})"\)', src))
     markers = set()
-    for f in glob.glob(os.path.join(MAP, "AbilityData", "*.json")):
+    for f in sorted(glob.glob(os.path.join(MAP, "AbilityData", "*.json"))):
         if mods(load(f)).get("abuf") in buffs:
             markers.add(os.path.basename(f)[:4])
     types = set()
-    for f in glob.glob(os.path.join(MAP, "UnitData", "*.json")):
+    for f in sorted(glob.glob(os.path.join(MAP, "UnitData", "*.json"))):
         abil = mods(load(f)).get("uabi") or ""
         if any(a.strip() in markers for a in str(abil).split(",")):
             types.add(os.path.basename(f)[:4])
@@ -102,7 +102,7 @@ def preplaced():
 def tree_like():
     """destructable type codes that are trees: '?T??' or custom destructables based on one."""
     custom = set()
-    for f in glob.glob(os.path.join(MAP, "DestructableData", "*.json")):
+    for f in sorted(glob.glob(os.path.join(MAP, "DestructableData", "*.json"))):
         d = load(f)
         old = d.get("OldId") or ""
         if len(old) == 4 and old[1] == "T" and old != "LTrc":  # 0.46.3: LTrc ("rock chunks") is no tree
@@ -130,7 +130,7 @@ def rock_types():
             if "RockGroup(" in line:
                 removable.update(re.findall(r'FourCC\("(\w{4})"\)', line))
     walls = {}
-    for f in glob.glob(os.path.join(MAP, "DestructableData", "*.json")):
+    for f in sorted(glob.glob(os.path.join(MAP, "DestructableData", "*.json"))):
         d = load(f)
         code = os.path.basename(f)[:4]
         if (d.get("OldId") or "") != "LTrc" or code in removable:
@@ -153,7 +153,7 @@ def custom_paths():
     # doodads only: custom DESTRUCTABLES with a pathing texture are mostly bridges (B0..), which make ground WALKABLE
     # -- marking them sealed Stormwind City and split Outland (0.46.3 test run)
     for sub, field in (("DoodadData", "dptx"),):
-        for f in glob.glob(os.path.join(MAP, sub, "*.json")):
+        for f in sorted(glob.glob(os.path.join(MAP, sub, "*.json"))):
             d = load(f)
             for m in d.get("Modifications") or []:
                 if m.get("Id") == field and m.get("Variation") in (None, 0):
@@ -280,7 +280,7 @@ def main():
     # blockers
     gate_rocks = []
     ntrees = nrocks = nblock = ncustom = 0
-    for f in glob.glob(os.path.join(MAP, "Doodads", "*.json")):
+    for f in sorted(glob.glob(os.path.join(MAP, "Doodads", "*.json"))):
         for d in load(f):
             code = le(d["TypeId"])
             x, y = d["Position"]["X"], d["Position"]["Y"]

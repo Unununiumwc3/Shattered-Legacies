@@ -53,6 +53,7 @@ IZa0	main	used	Crest of Knowledge	ckng	Artifact	ReplaceableTextures\CommandButto
 IZa1	main	used	Sigil of Awakening	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNRunedBracers.blp	AIs4	-
 IZa2	main	used	Eye of Prophecy	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNCrystalBall.blp	AIa4	-
 IZa3	main	used	Heart of Iso'rath	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNHeartOfAszune.blp	AIx5	-
+IZa4	main	used	Fang of the Dreamer	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNAmuletOftheWild.blp	AIx4,Arel	-
 IZb0	main	used	Summon Mur'gul Workers	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNMurgalSlave.blp	AZbn	nZbc
 IZb1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZbo	nZbc
 IZc0	main	used	Heart of Dimensius	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	AZc4,AZc5	-

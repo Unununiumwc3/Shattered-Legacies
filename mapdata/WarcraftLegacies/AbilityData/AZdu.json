@@ -1,0 +1,91 @@
+{
+  "OldId": "Aspo",
+  "NewId": "AZdu",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Pact of the Drakkari"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Loa Pact)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFrost.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Pact of the Drakkari",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Drakkari Frost Loa: attacks chill enemies for 3 seconds, slowing movement and attack speed by 10%.",
+      "Level": 1
+    },
+    {
+      "Id": "Spo1",
+      "Type": 2,
+      "Value": 0.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "Spo2",
+      "Type": 2,
+      "Value": 0.1,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "Spo3",
+      "Type": 2,
+      "Value": 0.1,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "Spo4",
+      "Value": 1,
+      "Level": 1,
+      "Pointer": 4
+    },
+    {
+      "Id": "adur",
+      "Type": 2,
+      "Value": 3.0,
+      "Level": 1
+    },
+    {
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 2.0,
+      "Level": 1
+    }
+  ]
+}

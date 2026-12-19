@@ -1,0 +1,136 @@
+{
+  "OldId": "nmrr",
+  "NewId": "nZu7",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Mutanus the Devourer"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Wailing Caverns Boss)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\MurlocMutant\\MurlocMutant"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNMurlocMutant.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 2.0
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 2.2
+    },
+    {
+      "Id": "uclr",
+      "Value": 155
+    },
+    {
+      "Id": "uclg",
+      "Value": 230
+    },
+    {
+      "Id": "uclb",
+      "Value": 145
+    },
+    {
+      "Id": "uhpm",
+      "Value": 3600
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 3.0
+    },
+    {
+      "Id": "umpm",
+      "Value": 400
+    },
+    {
+      "Id": "umpi",
+      "Value": 400
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "udef",
+      "Value": 8
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "hero"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 70
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 8
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "chaos"
+    },
+    {
+      "Id": "umvs",
+      "Value": 285
+    },
+    {
+      "Id": "ulev",
+      "Value": 10
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "ACtc,ACbh,ACct"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Mutanus the Devourer"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A nightmare-warped murloc horror consuming Naralex\u0027s Emerald Dream inside the Wailing Caverns. Drops the Fang of the Dreamer."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "OldId": "ACdc",
+  "NewId": "AZd5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Death Coil"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Koltira)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDeathCoil.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Death Coil [|cffffcc00Q|r]",
+      "Level": 1
+    },
+    {
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Launches a coil of unholy energy that deals 325 damage to an enemy living unit or heals a friendly undead unit.",
+      "Level": 1
+    },
+    {
+      "Id": "Udc1",
+      "Type": 2,
+      "Value": 325.0,
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 7.0,
+      "Level": 1
+    },
+    {
+      "Id": "amcs",
+      "Value": 75,
+      "Level": 1
+    },
+    {
+      "Id": "aran",
+      "Type": 2,
+      "Value": 800.0,
+      "Level": 1
+    }
+  ]
+}
