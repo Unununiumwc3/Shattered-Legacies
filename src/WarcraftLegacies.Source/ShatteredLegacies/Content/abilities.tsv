@@ -1268,7 +1268,7 @@ AZal	main	used	Nightmare	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\Comman
 AZam	main	used	Digestive Acid	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNDoom.blp	UZa9
 AZan	main	used	Nightmare Sleep	(Iso'rath Dummy)	ACsl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSleep.blp	-
 AZb0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	nZb0
-AZb1	main	used	Harvest	(Teal - Fel Orc Peon) (green worker)	ANha	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZbe
+AZb1	main	unused	Harvest	(Teal - Fel Orc Peon) (green worker)	ANha	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZb2	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	nZbe
 AZb3	main	used	Hardened Scales	(Naga Elites)	Assk	-	-	nightelf	ReplaceableTextures\CommandButtons\PASReptilesHand.blp	nZbf
 AZb4	main	unused	Submerge	(Myrmidon)	Asb1	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
@@ -1332,7 +1332,7 @@ AZdp	main	used	Shadow Bolt	(Jin'do)	ACcl	-	-	creeps	ReplaceableTextures\CommandB
 AZdq	main	used	Pact of Gonk	(Loa Pact)	SCae	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRaider.blp	-
 AZdr	main	used	Pact of the Bear	(Loa Pact)	AUau	-	-	undead	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
 AZds	main	used	Pact of the Eagle (Speed)	(Loa Pact)	AIsx	-	yes	other	ReplaceableTextures\CommandButtons\BTNGlove.blp	-
-AZdt	main	used	Pact of the Lynx	(Loa Pact)	ACct	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTiger.blp	-
+AZdt	main	used	Pact of the Lynx	(Loa Pact)	ACct	-	-	creeps	ReplaceableTextures\CommandButtons\BTNProwl.blp	-
 AZdu	main	used	Pact of the Drakkari	(Loa Pact)	Aspo	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNFrost.blp	-
 AZdv	main	used	Pact of the Sandfury	(Loa Pact)	ACav	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
 AZdw	main	used	Pact of Hakkar	(Loa Pact)	ACvp	-	-	creeps	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
@@ -1343,7 +1343,7 @@ AZe1	main	used	Death Pact	(Koltira)	AUdp	yes	-	undead	ReplaceableTextures\Comman
 AZe2	main	used	Cargo Hold (Acherus)	(Goblin Zeppelin)	Sch3	-	-	other	-	uZq0
 AZe3	main	used	Land / Take Flight	(Acherus)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRoot.blp	uZq0
 AZe4	main	used	Death Coil Volley	(Acherus)	Aroc	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNScatterRockets.blp	uZa0
-AZf0	main	used	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	uZf1
+AZf0	main	unused	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZf1	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	uZf1
 AZf2	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	hZf0,hZf1,hZf2,hZf7,hZu0
 AZf3	main	used	Magic Sentry	(Dalaran Towers)	Adts	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNMagicalSentry.blp	hZf4,hZf5,hZf6
@@ -1393,12 +1393,12 @@ AZk1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextur
 AZk2	main	used	Fuel Refill	(goblin Fuel Tank)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNGoblinFuelSpill.blp	hZk1,uZk0
 AZk3	main	used	Oil Unit	(Icon)	Ahlh	-	-	human	ReplaceableTextures\PassiveButtons\PASOil.blp	NZk3,hZk1,hZk4,hZk5,nZk1,uZk0
 AZk4	main	used	Transfer Fuel	(main supply)	Ambt	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNManaRechargeOn.blp	hZk1
-AZk5	main	used	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	oZke
+AZk5	main	unused	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZk6	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	oZke
 AZk7	main	used	Mage Armor	(goblin)	Ainf	-	-	human	ReplaceableTextures\CommandButtons\BTNBarkskinOn.blp	oZkf
 AZk8	main	used	Rain of Fire	(Goblin)	ACrf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpell_Shadow_RainOfFire.blp	oZkf
 AZk9	main	used	AAASpell Resistance	(ranged primary elites and others)	Aegr	-	-	commoner	ReplaceableTextures\CommandButtons\BTNSpellResistance.blp	oZkh
-AZka	main	used	Harvest	(Grey - Goblin Shredders lumber)	Ahr3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZk1
+AZka	main	unused	Harvest	(Grey - Goblin Shredders lumber)	Ahr3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZkb	main	used	AOE damage upon death	(goblin)	Amnx	-	-	other	-	uZk0
 AZkc	main	used	Transfer Fuel	(tanker)	Ambt	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNManaRechargeOn.blp	uZk0
 AZkd	main	used	Summon Gallywix Personal Transport	(gallywix)	Arsg	yes	-	orc	ReplaceableTextures\CommandButtons\BTNSpaceOrc_AttackHelicopter_Condor.blp	OZki
@@ -1435,7 +1435,7 @@ AZl7	main	used	Centaur Stampede	(Khan Ablinh)	ANst	yes	-	creeps	ReplaceableTextu
 AZl8	main	used	Mirror Image	(Khan Shodo)	AOmi	yes	-	orc	ReplaceableTextures\CommandButtons\BTNMirrorImage.blp	OZl4
 AZm0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZm0,oZm1,oZm2
 AZm1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZma
-AZm2	main	used	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	oZmb
+AZm2	main	unused	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZm3	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	oZmb
 AZm4	main	used	Self-Bloodlust	(Self Cast - Warsong)	Afzy	-	-	orc	ReplaceableTextures\CommandButtons\BTNBloodLustOn.blp	-
 AZm5	main	used	Incinerate	(Black Drake)	ANia	-	-	orc	ReplaceableTextures\CommandButtons\BTNIncinerateOn.blp	-
@@ -1457,7 +1457,7 @@ AZo2	main	used	Fountain of Blood	(info)	ACrk	-	-	creeps	ReplaceableTextures\Comm
 AZp0	main	used	Pact of Gonk	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNRaider.blp	-
 AZp1	main	used	Pact of the Bear	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
 AZp2	main	used	Pact of the Eagle	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
-AZp3	main	used	Pact of the Lynx	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNTiger.blp	-
+AZp3	main	used	Pact of the Lynx	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNProwl.blp	-
 AZp4	main	used	Pact of the Drakkari	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNFrost.blp	-
 AZp5	main	used	Pact of the Sandfury	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
 AZp6	main	used	Pact of Hakkar	(Hourglass Loa Pact)	ANcl	-	-	orc	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
@@ -1509,7 +1509,7 @@ AZv0	main	used	Set Course	(Exodar)	ANcl	-	-	orc	ReplaceableTextures\CommandButto
 AZw0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZw0,oZw1,oZw2
 AZw1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZwb
 AZw2	main	used	Self-Bloodlust	(Self Cast - Warsong)	Afzy	-	-	orc	ReplaceableTextures\CommandButtons\BTNBloodLustOn.blp	-
-AZw3	main	used	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	oZwe
+AZw3	main	unused	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZw4	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	oZwe
 AZw5	main	used	Hardened Scales	(Naga Elites)	Assk	-	-	nightelf	ReplaceableTextures\CommandButtons\PASReptilesHand.blp	nZw2
 AZw6	main	used	Self-Bloodlust	(Self Cast - Teal)	Afzy	-	-	orc	ReplaceableTextures\CommandButtons\BTNBloodLustOn.blp	oZwf
@@ -1537,7 +1537,7 @@ AZwr	main	used	Corrupt Blood	(Twilight Hammer)	ANdo	yes	-	naga	ReplaceableTextur
 AZws	main	used	Hunger of the Destroyer	(Deathwing-Real)	AIva	-	yes	other	ReplaceableTextures\CommandButtons\BTNMaskOfDeath.blp	UZwx
 AZwt	main	used	Hunger of the Destroyer	(Deathwing)	ACvp	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNVampiricAura.blp	UZwx
 AZx0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZx0,oZx1,oZx2
-AZx1	main	used	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	oZxd
+AZx1	main	unused	Harvest	(Yellow/Red/DG/Purple/Orange/Pink/Grey/Blue Workers)	Ahar	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZx2	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	oZxd
 AZx3	main	used	Troll Regeneration	(Troll)	Aotr	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNRegenerate.blp	hZx1
 AZx4	main	used	AAASpell Resistance	(ranged primary elites and others)	Aegr	-	-	commoner	ReplaceableTextures\CommandButtons\BTNSpellResistance.blp	oZxh
@@ -3869,7 +3869,7 @@ Arev	stock	used	Revive Hero	-	Arev	-	-	other	-	oZc0,oZt0,oZt1
 Argd	stock	unused	Return Gold	-	Argd	-	-	other	-	-
 Argl	stock	used	Return Gold and Lumber	-	Argl	-	-	other	-	n04T,n055,n05Q,n05W,n06R,nELC,+8
 Arll	stock	unused	Item Life Regeneration	(Lesser)	Arll	-	yes	other	ReplaceableTextures\CommandButtons\BTNHealthStone.blp	-
-Arlm	stock	used	Return Lumber	-	Arlm	-	-	other	-	hZb0,hlum,nZbe,nZk1,o009,o031,+13
+Arlm	stock	used	Return Lumber	-	Arlm	-	-	other	-	hZb0,hlum,o009,o031,o03Q,oZk5,+6
 Arng	stock	unused	Revenge	-	Arng	-	-	other	-	-
 Arpb	stock	unused	Replenish	-	Arpb	-	-	undead	ReplaceableTextures\CommandButtons\BTNReplenishManaOn.blp	-
 Arsg	stock	used	Summon Misha	(Rexxar)	Arsg	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	-
@@ -3916,7 +3916,7 @@ Avng	stock	used	Spirit of Vengeance	-	Avng	-	-	nightelf	ReplaceableTextures\Comm
 Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,el06,even,h00O,h01O,h02W,+90
 Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	-
 Awh2	stock	unused	Gather	(Wisp Gold and Lumber - Ancient Spirits)	Awh2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
-Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZa1,nZy3
+Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZy3
 Awrg	stock	unused	War Stomp	(Neutral Hostile 3), (Neutral Hostile)	Awrg	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSeaGiantWarStomp.blp	-
 SCae	stock	used	Endurance Aura	(Neutral Hostile)	SCae	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNCommand.blp	h0BD,ncnk
 SCc1	stock	used	Cyclone	(Cenarius)	SCc1	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCyclone.blp	-

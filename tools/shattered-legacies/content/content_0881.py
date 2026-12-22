@@ -297,7 +297,7 @@ def build_loa_pacts():
                    s("atar", "self", lv=1), s("atat", ""), s("abuf", "BZp2", lv=1)])
 
     # 3. Lynx: ACct (10% for 1.5x crit) at row 2 (1,1)
-    loa_unit_abil("AZdt", "ACct", "Pact of the Lynx", "BTNTiger.blp",
+    loa_unit_abil("AZdt", "ACct", "Pact of the Lynx", "BTNProwl.blp",
                   "Amani Lynx Loa: grants a 10% chance on attack to deal 1.5x critical damage.",
                   [f2("Ocr1", 10.0, lv=1, ptr=1), f2("Ocr2", 1.5, lv=1, ptr=2), f2("Ocr3", 0.0, lv=1, ptr=3)])
 
@@ -334,7 +334,7 @@ def build_loa_pacts():
          "Grants all troll units +2 hit points per second regeneration. Unlocked by conquering Zul'Aman. 5-minute shared switch cooldown."),
         ("AZp2", "Pact of the Eagle", "BTNWindSerpent.blp", 2, 0, "E", "windwalk",
          "Grants all troll units +10% attack speed. Unlocked by conquering Zul'Aman. 5-minute shared switch cooldown."),
-        ("AZp3", "Pact of the Lynx", "BTNTiger.blp", 3, 0, "R", "berserk",
+        ("AZp3", "Pact of the Lynx", "BTNProwl.blp", 3, 0, "R", "berserk",
          "Grants all troll units a 10% chance for 1.5x critical strikes. Unlocked by conquering Zul'Aman. 5-minute shared switch cooldown."),
         ("AZp4", "Pact of the Drakkari", "BTNFrost.blp", 0, 1, "A", "frostarmor",
          "Grants all troll units frost attacks that slow enemies by 10% for 3 seconds. Unlocked by conquering Zul'Drak. 5-minute shared switch cooldown."),

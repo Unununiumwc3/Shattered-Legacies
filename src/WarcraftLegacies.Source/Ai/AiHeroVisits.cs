@@ -7,6 +7,7 @@ using MacroTools.Shared;
 using MacroTools.ControlPoints;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Factions.Legion.Quests;
+using WarcraftLegacies.Source.Setup;
 
 namespace WarcraftLegacies.Source.Ai
 {
@@ -77,7 +78,10 @@ namespace WarcraftLegacies.Source.Ai
       {
         var hv = list[v];
         var key = v * 24 + pid;
-        var q = perks && (hv.Faction == "" || fac.Name == hv.Faction)
+        var match = hv.AtBookPedestal
+          ? p.GetPlayerData().Team == TeamSetup.Legion
+          : (hv.Faction == "" || fac.Name == hv.Faction);
+        var q = perks && match
           ? QuestAutoComplete.FindQuest(fac, hv.Quest)
           : null;
         var open = q != null && q.Progress == QuestProgress.Incomplete;

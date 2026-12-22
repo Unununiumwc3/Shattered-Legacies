@@ -85,7 +85,7 @@
     },
     {
       "Id": "ubpy",
-      "Value": 0
+      "Value": 1
     },
     {
       "Id": "uabi",
@@ -95,7 +95,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbo"
     },
     {
       "Id": "urac",
@@ -111,6 +111,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Amani mystic trained only at Zul\u0027Aman. Casts Heal and Curse."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "S"
     }
   ]
 }

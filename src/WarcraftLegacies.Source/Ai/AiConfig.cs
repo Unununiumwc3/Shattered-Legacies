@@ -276,15 +276,10 @@ public static class AiConfig
     // army is around. Not re-ordered while standing there (an order would break the channel).
     new HeroVisit("Twilight of the Gods", "Legion", 0, 1848652112, -9952f, 10848f) { Hero = "Archimonde" },
     // (0.37: "Lone Wanderer" / "Jailor of the Damned" removed -- Frostwolf never reaches Northrend.)
-    // 0.38: Legion "Book of Medivh": once Dalaran's capital is dead (LastObjective), a Legion hero goes to the pedestal
-    // (Regions.BookOfMedivhDalaran; for the Legion any unit counts) -> it carries the Book -> 0.49: it casts WL's
-    // ritual there (AiRitual) -- the Demon Portal opens where it stands.
-    new HeroVisit("Book of Medivh", "Legion", 0, 0, 9456f, 5040f) { LastObjective = true, AtBookPedestal = true },
-    // 0.49: the Scourge too (lore: Kel'Thuzad summons Archimonde with the Book) -- WL wants a level-12 hero for every
-    // faction but the Legion. Kel'Thuzad's own copy of the ritual is NOT used: only the Book summons.
-    // 0.50: bots need no level 12 (maintainer): any hero goes once only the hero objective is open, and AiRitual
-    // completes the bot's own Book quest when it stands at the pedestal (WL's level objective is not changed).
-    new HeroVisit("Book of Medivh", "Scourge", 0, 0, 9456f, 5040f) { LastObjective = true, AtBookPedestal = true },
+    // 0.38 / 0.49 / 0.50 / 0.88.2: "Book of Medivh": once Dalaran's/Gilneas's capital is dead (LastObjective), ANY bot
+    // currently on the Burning Legion team (Legion, Scourge, enslaved Forsaken, or any Legion ally/vassal) sends a hero
+    // to the pedestal (AtBookPedestal -> team-gated in AiHeroVisits) -> AiRitual hands the Book and channels the summon.
+    new HeroVisit("Book of Medivh", "", 0, 0, 9456f, 5040f) { LastObjective = true, AtBookPedestal = true },
     // 0.39: Frostwolf "A Feast for Our Kin": Cairne into Highmountain (Regions.Highmountain_Unlock), only while the
     // Frostwolf or an ally holds Stormheim (n05Z)
     new HeroVisit("A Feast for Our Kin", "Frostwolf", 0, 1848653146, 2039f, 10926f) { Hero = "Cairne Bloodhoof", AllyCp = true },

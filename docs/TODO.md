@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.1.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.2.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -14,24 +14,17 @@ keep their IDs (B1, I3, C4 ...).
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
-## Check now (0.88.1)
+## Check now (0.88.2)
 
-- [you] **Wailing Caverns & terrain/visual polish**: verify halved left Aqir Tunnel (`nZvu` 1.1) & Wailing Caverns cave (`nZu2` 0.5); verify Wailing Caverns starts sealed until Orcs complete `"The Deviate Blight"` (`n01T` + Fang vanguard, or Turn-15/Orc-fall safety valve), expanded northern wing between Deadmines & Shadowforge, spread-out 3 CPs, and 109 oasis/cave props; verify Hive'Regal & Hive'Zora silithid hives + brood queens + AQ quest `"The Southern Hives"`; verify Sulfuron Spire CP on left of `swSS`, halved Timbermaw Hold tucked north into hill, Scourge Spirit Tower at `(-3360, 22112)`, and Southern Ashenvale CP (`n08U`) attackable from start with `"Break the Blood Pact"` intact.
-- [you] **Uldum Titan Constructs & Veil of Uldum**: confirm 2x-stronger Uldum guards (`nZu9` 5,000 HP, `nZua` 1,400 HP) at Throne & Vortex without altering AQ creeps, and confirm Black Empire / Twilight's Hammer / Old Gods taking both CPs removes the Veil of Uldum.
-- [you] **Troll Loa Pacts, Powers UI & Elite Choice**: invoke pacts from Troll Hourglass Spellbook `(1, 2)` -> verify 5-min shared cooldown + live tooltips (`Active` / `Ready` / `Locked` / `Wait Xm Ys`) + bot usage; confirm active pacts show in GUI **"Powers"** button, ring-free unit status buffs, row-2 `(1,1)/(2,1)` icons, working Pact of the Sandfury (`+2` armor), renamed `"The Gurubashi"` quest, and Turn-10 Elite Choice (`Direhorns` trainable with Fortress `oZx2`, no 4-city lock).
-- [you] **Fallback exceptions, Forsaken Val'kyr & Satyrnaar**: confirm zero `"(null)"` lines; Dalaran falls -> renamed `"Theramore"` keeping team until Theramore Isle falls + mutually exclusive `"Pact of Theramore"` (good Orcs) vs `"Hyjal Coalition"` (good Druids); Scarlet Crusade hover says `"Scarlet Crusade"` & first fallback keeps Alliance team (no tick-1 D22 flip); Sunfury joins Outland (Illidari/Fel Horde) without jumping to Horde ASAP; Forsaken Val'kyr requires Free Will + Haunted Castle; Satyrnaar trains wisps from `oZs0` and rebuilds destroyed buildings.
-- [you] **UI, World Chronicle, Recall, Shadowforge & `-heroes`**: test collapsible `"Realm Trackers"` dropdown beside scoreboard; inspect F9 `"World Chronicle"`, 3-sec paced banners, and `-questtext off` in F9 `"Commands"` & Guide; confirm bot Shadowforge route edge opens via `SetPortalApproach`; confirm Emergency Recall moves up to 48 own + 24 allied units even when allies are fighting; test `-heroes`, `-heroes <pid|name>`, and `-heroes stuck` fitting cleanly on screen.
+- [you] **Trolls polish**: verify Vol'jin prebuilt lv1 with no starting fighting units and Zalazane moved south (`-7744, -6528`, no minute-0 aggro); verify `BTNProwl.blp` icon on Pact of the Lynx (no green icon); verify Spirit Spire (`R070`/`R071`/`Rowd`) and Dinosaur Pen (`RZ05`/`Rovs`) researches are all researchable; verify bonus tribe units train at grand regional buildings (`o00Q`/`o00N`/`o00K`/`o018`, locked for other factions behind `RZbo..RZbr`) AND at buildable **`Loa Shrine` (`oZa2`)** in Gatherer's free `(3,1)` slot, gain `Rhme`/`Rhar` upgrades, and tribe demi-heroes train at both monuments and Altar of the Loa (`oZx3`); verify Troll Elite Choice keeps both Boneseers and Direhorns at 6 and raises the chosen one to 10 (plus +2 from Council of the Loa).
+- [you] **Workers, Hourglass, CP Towers & Great Alliance**: confirm Troll Gatherer (`oZxd`) and other 24p/fork workers no longer harvest trees or show lumber tooltips (Furbolg `nZy3` still harvests); confirm Hourglass (`nZh0`) has no attack damage or Attack/Stop buttons and fills buttons bottom-to-top (`y=2` -> `y=1`); confirm CP Defender towers + Multishot attack air units; confirm Great Alliance truce lasts 25 min before 30:00 / 20 min after.
+- [you] **Fallbacks, Satyrnaar & Legion Book**: confirm Skywall claims and keeps `nVXP` & `nTFW` cleanly (Titan Guards cleared on spawn); confirm Satyrnaar claims Felwood (`n07C`), joins Sentinels' conqueror (never stays Night Elves), and upgrades unit damage/armor (`Rhme`/`Rhar`) at Corrupted Tree of Life (`eZa0..eZa2`); confirm Theramore gets `nZh8`, Forsaken gets `n02J`, and Ashtongue gets `n00I` on arrival; confirm Forsaken (while on Burning Legion team) and any Burning Legion team member retrieve and use the Book of Medivh to summon Archimonde.
+- [you] **Bot builder & spells (`-autodump`)**: confirm P0 Orcish Horde builds its Altar of Storms cleanly early (and P7 Dalaran builds without Greymane-Wall idle loops), P4 Ironforge builds locally instead of marching Masons to Westfall, and `## SPELLS` shows 0 refusals on `Summon Minion` (`YBMM`) and `Summon Bear` (`YBSB`).
 
-## Check now (0.88.0)
+## Check now (0.88.0 - 0.88.1 remaining visual / edge-case checks)
 
-- [you] **Universal conquest & no-wipeout (Item A)**: test (1) losing last seat as a standing faction without an unused fallback -> becomes conqueror's vassal immediately, (2) full fallback starts on the enemy breaker's team (never an ally on its old team), (3) 0 town halls + 0 CPs for 60 s triggers early fallback (e.g. Orcs before Orgrimmar -> Bilgewater on breaker's team) or spawns a small refugee camp at seat if no fallback remains.
-- [you] **Scourge rework**: confirm Lich King Arthas permanent death triggers Kel'Thuzad lore announcement (Scourge does NOT end) and drops Helm of Domination at Frozen Throne foot `(-3136, 20480)`; Ebon Blade triggers ONLY when Icecrown Citadel CP (`n04R`) is conquered by an enemy; `"The Lich King's Knights"` waits for `"The Ascension"` (or Arthas dead + Black Citadel + Icecrown + Turn 20) and grants Scourge Acherus (`uZa1`) + Thassarian (`uZa2`, limit 1); war-deed quests unlock Koltira (`uZa3`), Thoras (`uZa4`), Nazgrim (`uZa5`) at limit 1 each; bot forced Ascension waits until 50 min.
-- [you] **Trolls rework**: confirm Echo Isles + Sen'jin start (owning `n02V` from minute 0, no Orc rush), **Vol'jin starts at level 1** while Rokhan/Rastakhan/Zul start locked at the Altar of the Loa, 3-part `"Rebuild the Echo Isles"` (Bloodtalon -> Raptor Riders, Spitescale -> CP, Zalazane -> Sen'jin huts + Rokhan unlocked at Altar), `"The Zandalari Envoy"` unlocks Rastakhan at Altar (no free hero spawns), new **`"Visions of the Dark Prophet"`** (Envoy + any 2 of 4 cities) unlocks Zul (`RZbn`) at Altar, 4 regional barracks/units/demi-heroes (`Zul'jin`, `Drakuru`, `Ukorz`, `Jin'do`), 8 Loa Pacts (5%–10% tuning, switchable at Great Hall), and `"Council of the Loa"` (2 simultaneous pacts + Direhorns + rename `"Darkspear Tribe"` -> `"Zandalari Empire"`).
-- [you] **Bilgewater Cartel**: confirm immediate Kezan base on Orc fall (no mainland refinery, tied to Kezan CP `n04Z`) and `"Return to Ratchet"` placing Ratchet Trading Post (`oZa1`) where Oil Tankers sell oil directly for gold.
-- [you] **Dalaran soft fallback & `"Hyjal Coalition"`**: confirm Theramore stays on Dalaran's team until Jaina's Sanctum (`h010`) is captured for the first time, and Hourglass `"Hyjal Coalition"` (`RZau`) lets unconquered Theramore Dalaran leave North/Great Alliance to join the Druids' team with the Battle of Mount Hyjal announcement.
-- [you] **Forsaken 10-CP Free Will**: verify Forsaken holding `>= 10` CPs satisfies the Scourge grip objective even when Scourge has `>= 10` CPs.
-- [you] **Wailing Caverns & Kul Tiras Highbank**: enter Durotar cave (`nZu2`) into Wailing Caverns, verify 3 CPs, Mutanus (`nZu7`, drops `IZa4` Fang of the Dreamer), Naralex (`nZu8`), and Orc quest `"Nightmare in the Caverns"`; verify Kul Tiras or an ally capturing `n00M` Highbank (capturable from start) unlocks the High Bank base with no Booty Bay requirement.
-- [you] **Tel'Abim ferry, JPEG minimap, Archimonde lvl 12, Item J & code-review fixes**: verify **Archimonde enters at level 12** (`15400` XP, 12 skill points) when summoned; verify Alcaz <-> Tel'Abim requires ships for players and uses the bot ferry (`I` landmass); inspect 256x256 JPEG minimap in-game (hill shading, cliff edges, forest tint); check shrunk Aqir crater (`usca 2.2`), Iso'rath (`4.5s` cd, renamed `"Iso'rath"`), Sulfuron Spire CP (`nZu3`) & west canyon route, Satyrnaar open-glade spawns & `"Satyrnaar"` scoreboard label, `"Corrupted Crusade"` display rename under evil master, `-autopilot -nohourglass` + `-noheroes` combinations, single Maiev, single Deathwing after 50 min, **Avatar quest C'Thun & N'Zoth permanent-death tracking**, and `double_prepare_blocked` / `rescued_still_paused` counters in `## REGRESSIONS`.
+- [you] **Visual / terrain spot-checks (0.88.1)**: inspect halved Aqir Tunnel (`nZvu` 1.1) & Wailing Caverns cave (`nZu2` 0.5), expanded Wailing Caverns oasis/cave props, Hive'Regal/Hive'Zora hive visuals, Sulfuron Spire CP on left of `swSS`, halved Timbermaw Hold tucked into hill, Scourge Spirit Tower at `(-3360, 22112)`, and Southern Ashenvale (`n08U`) + `"Break the Blood Pact"`; test collapsible `"Realm Trackers"` dropdown, F9 `"World Chronicle"`, `-questtext off` in F9 `"Commands"`, bot Shadowforge route opening, and compact `-heroes` output.
+- [you] **Remaining 0.88.0 mechanics not yet hit in the 15-min 0.88.1 log**: (1) standing faction without fallback becoming vassal / 60s refugee fallback, (2) Scourge Ebon Blade on Icecrown capture + Lich King's Knights & war-deed DK quests + 50-min bot Ascension + Helm of Domination drop at Frozen Throne, (3) Bilgewater immediate Kezan base + `"Return to Ratchet"` tanker oil selling, (4) Dalaran soft fallback -> `"Theramore"` + `"Pact of Theramore"` / `"Hyjal Coalition"`, (5) Scarlet Crusade free first fallback & hover text, (6) Sunfury joining Outland, (7) Forsaken 10-CP Free Will & Val'kyr gate, (8) Kul Tiras Highbank base on `n00M` capture, (9) Archimonde lvl 12 summon, `"Corrupted Crusade"` rename, `-autopilot -nohourglass`, single Maiev / single Deathwing after 50 min, and N'Zoth permanent-death tracking on Avatar quest (`C'Thun` already verified 1/4 in 0.88.1 log).
 
 ## Planned concepts (TODO.md only -- not yet implemented)
 
@@ -41,7 +34,7 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 ## Check now (0.85.6+)
 
 - [you] **0.87.1 confirm default (N51)**: confirm fork-scope-only semicolon rewrite (`check_semicolons.py --fork-only` is now gating with 0 findings; WL upstream objects left untouched unless `--all` is requested).
-- [you] **0.87.0 hand-learn every new hero skill to level 2** (LESSONS rule 9): before long games, learn every new hero skill to level 2 by hand on `EZa1` (`AZaj` Penance), `UZa7` (`AZa7` Meteor Starfall, `AZa8` Cataclysmic Eruption, `AZaa` Super Rain of Chaos), `HZa2` (`AZac` Awaken the Watchers, `AZad` Bouncing Boulder, `AZae` Granite Skin, `AZaf` Shatter), and `UZa9` (`AZak` Tentacle Slam, `AZal` Nightmare, `AZam` Digestive Acid).
+- [you] **0.87.0 hand-learn every new hero skill to level 2** (LESSONS rule 9): before long games, learn every new hero skill to level 2 by hand on `EZa1` (`AZaj` Penance), `UZa7` (`AZa7` Meteor Starfall, `AZa8` Cataclysmic Eruption, `AZaa` Super Rain of Chaos), `HZa2` (`AZac` Awaken the Watchers, `AZad` Bouncing Boulder, `AZae` Granite Skin, `AZaf` Shatter -- bot already levelled all 4 to L1-L2 in 0.88.1 without freeze), and `UZa9` (`AZak` Tentacle Slam, `AZal` Nightmare, `AZam` Digestive Acid).
 - [you] **0.87.0 confirm defaults, BALANCE & future ideas**:
   - **N19 default**: keep chained Illidan at `(7116, -30624)` (Black Temple) and Purged Illidan's `"Penance"` ultimate (`AZaj`). Confirm Half-Demon Maiev (`EZa0`) keeps levels/skills/items and `VengeanceTrait`.
   - **N20 playtest**: verify Scourge Hourglass `RZas` unlocks after Dalaran + Lordaeron fallbacks, hides for non-Scourge, and spawns Naxxramas / Naxxanar / Kolramas 8 min apart with countdown dialog and HQ recall.
@@ -49,20 +42,17 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   - **N48 Archaedas default**: confirm `GolemStatue` model and small Earthmeld (`AZah`: 4 s invulnerable stone burrow + heal without disabling pathing or crossing void). *Future idea*: full stone-walking Earthmeld (`VoidPushOut.SetExempt` + walking under terrain/void) if desired after playtest.
   - **N8 Iso'rath BALANCE & default**: confirm 4100 attack/spell range, airborne Northern Highlands ogres (`nZaa`–`nZac`), Neutral Hostile auto-acquire guard, and `"Heart of Iso'rath"` (`IZa3`) 5 s attack-nearest-ally madness proc with NO ownership change. *Future idea*: temporary ownership-swap madness variant if desired after playtest.
 - [you] **0.86.1 confirm defaults & BALANCE**:
-  - **N52 BALANCE**: Legion Stronghold CP `nZvt` worth 20 gold with 9-demon guard camp (`npfl` x3, `nvdg` x3, `ners` x2, `nerw` x1) and early `QuestLegionStronghold`.
   - **N55 default**: desperation merge named `"The Grand Alliance"`, counting only defeated-or-left initial North/South slots (team switches excluded).
-  - **N56 default**: Prophet Velen starts with the Eye of Prophecy (`IZa2`), Archimonde carries the Sigil of Awakening (`IZa1`) with fallback drop at `(19904, -24000)` if the Legion falls unsummoned, and L'ura (`HZa1`) guards the Crest of Knowledge (`IZa0`) at Eredath `(22354, -26944)`. Test Light's Judgment (`AZa5`) beam visuals (`HolyLightBeam.mdx`) on `I011`.
+  - **N56 default**: Prophet Velen starts with the Eye of Prophecy (`IZa2`), Archimonde carries the Sigil of Awakening (`IZa1`) with fallback drop at `(19904, -24000)` if the Legion falls unsummoned, and L'ura (`HZa1`) guards `IZa0` at Eredath (verified spawning at `0:02` in 0.88.1). Test Light's Judgment (`AZa5`) beam visuals (`HolyLightBeam.mdx`) on `I011`.
   - **N43 playtest**: verify all 3 Netherstorm Stasis Chamber minimap markers, 20 s channel beam + countdown, and Ethereal bot hero visits.
 - [you] **0.86.0 confirm defaults & playtest**:
   - **N7 default**: confirm Scarlet Harbour `(-9296, 21712)` <-> Borean Tundra `(-8600, 15400)` pier ferry.
   - **N2 (`-edges` check)**: inspect Teldrassil (reconnected via south corridor `@-18480,13616` while keeping `remove Teldrassil | @-16464,14128`), Ironforge -> Loch Modan pass, and West Tirisfal with `-edges`.
-  - **I31 / N86a / N85 / N80 / N78 / N48 / N83**: check Azjol-Nerub throne + CP alignment, The Nexus CP `nZh3`, Feralas ridge visuals + Un'Goro west pass (`-testlayout ungoro`), Neutral Hostile Scarab Wall `h02U` (flanks sealed, AQ bot breaks it), Un'Goro boulder stun (`AZh0`), blinking into void triggers `VoidPushOut` cleanly, and updated minimap (`war3mapMap.blp`).
+  - **I31 / N86a / N85 / N80 / N78 / N48 / N83**: check Azjol-Nerub throne + CP alignment, The Nexus CP `nZh3`, Feralas ridge visuals + Un'Goro west pass (`-testlayout ungoro`), Neutral Hostile Scarab Wall `h02U` (AQ bot attacks it cleanly in 0.88.1), Un'Goro boulder stun (`AZh0`), blinking into void triggers `VoidPushOut` cleanly, and updated JPEG minimap (`war3mapMap.blp`).
 - [you] **0.85.7 confirm defaults & playtest**:
   - **N3 default**: confirm keeping bot ferries (`Ai/README.md`: bot-only asymmetry substituting for human transports) and scripted army moves (`MoveLegionArmyToAlterac`, `SulfuronToSkywall`), with Legion `n0BE` gated by `R01L` + 10 s cost and `KalimdorCrossing` log-only.
-  - **N49 (`-autopilot -noheroes` / `-autopilot full` / `-autopilot off`)**: test switching mid-game and confirm `orders_to_manual_heroes=0` in `-dump`.
-  - **N86c / N84 / N86d (`-autodump`)**: verify `FERRIES` refusals stay low, no shore stalls, `THEATRES` shows `sec closed` when Uldum clears, `PORTALS` lists both Aqir Tunnel edges, and Ironforge builds at Wetlands / Dun Morogh when Menethil Harbour is full.
-- [you] **2-client minute-2 multiplayer test** (LESSONS rule 21): 0.85.6 changed first-minute setup (`ShatteredLegaciesSetup` P26 alliance, `SafeCp`, `IllidariFallback.Prepare`, `SkywallFallback`, `RectangleExtensions` rescue guard).
-- [you] **0.85.6 regressions** (`-autodump` `## REGRESSIONS` section): verify `skywall@65s` shows `nVXP`/`nTFW` owned by `P24`, `inv=0`, `paused=0`; `rescued_still_paused=0`; `orc_hourglass` shows `RZx8`/`RZy6` = `0/0` for non-Orcs.
+  - **N49 (`-autopilot -noheroes` / `-autopilot full` / `-autopilot off`)**: test switching mid-game (`orders_to_manual_heroes=0` verified in 0.88.1).
+- [you] **2-client minute-2 multiplayer test** (LESSONS rule 21): verify desync-free start across first-minute setup changes (`ShatteredLegaciesSetup`, `SafeCp`, `SkywallFallback`, `RectangleExtensions`, `TrollStart`, `TrackerDropdown`).
 - [you] **0.85.6 confirm defaults & BALANCE**:
   - I24 default: global two-way passive alliance between Neutral Extra (`P26`) and `P0..P23` (shared vision off).
   - I33 BALANCE: Nazjatar `nZb0` tagged `TownHall` with `ufma = 20`, `nZb2` `udep = "nZb0"`; Forsaken `hZu0` tagged `Specialist` instead of `TownHall`.
@@ -100,10 +90,6 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   - Nafien's Bear's Charge no longer ends on a cliff the bear cannot leave.
   - One multiplayer game with two clients up to minute 2 (the 0.90.1 start drop) -- 0.91.0 changes code that
     runs in the first minute (the fork's timers, the log folder, the gates).
-- [you] **0.80.6 -- the crash on the easiest level (0.80.5)**: not reproduced here (no build in the sandbox). If a
-  game still crashes: say whether WC3 closes (an error window?) or freezes, the minute, the difficulty, and send
-  `War3Log.txt` + `WLAI_checkpoint.txt` / `WLAI_heartbeat.txt` (a freeze: the post-mortem first, `docs/TESTING.md`).
-  0.80.6 removed the two suspects (paid heroes / revives, negative bot gold). Try Recruit and Veteran once each.
 - [you] **0.80.6 -- tax convoy**: as Stormwind, keep the alliance: at 20:00 "The Thandol Span is open" and at once a
   gold ping at Stormwind (the convoy: three Pack Horses) and a red ping (the Defias ambush, visible); the gold ping
   follows the convoy every 20 s. `-taxconvoy` works in debug builds only (a release build answers that access is
@@ -117,35 +103,8 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   - Recall: during the truce no bot of the other side sends help (Dalaran's troops no longer go to Ironforge).
   - Twilight's Hammer: Grim Batol never taken, the Great Hall lost, Cho'gall dead or never trained -> "Fallback:
     Dragonmaw" (also when Cho'gall was never trained).
-- [you] **0.80.5 -- food cap and difficulty (C4)**:
-  - Scoreboard: a food column (farm icon) -- 50 + 5 per CP held, at most the faction's maximum (200; 250 Legion /
-    Scourge / Fel Horde / Illidari / Sunfury; 60 Centaur / Harpies). The food counter in the top bar stops there
-    however many farms you build; a CP's tooltip names the rule.
-  - Heroes cost no food (training and revive, all factions, also the fork's).
-  - The vote at 0:49: "Bot difficulty (hardest first)": Warlord, Commander, Veteran (default), Soldier, Recruit; after
-    it one line lists what the bots get. Dump header: `difficulty=<name>`. Warlord should feel like the old Recruit;
-    0.80.6: every level keeps free heroes and revives, only the tech comes slower.
-  - Afterwards (C4): is the late game still too crowded (units on the map in the heartbeat)? Compare Warlord with
-    Veteran and Recruit.
-- [you] **0.80.4 -- the Great Alliance (C1)**, one game as a southern kingdom (Stormwind is best: it sends the tax):
-  - At the start the scoreboard shows "Great Alliance" with Lordaeron, Dalaran, Quel'thalas, Stormwind, Ironforge,
-    Kul Tiras (no North / South Alliance rows); they share vision; the announcement comes at about 1:04.
-  - Your Hourglass shows "Leave the Great Alliance" (button top right); the northern kingdoms' Hourglasses do not.
-    The bots' votes are announced ("votes to leave ... (n of m)") within seconds of the Hourglass appearing.
-  - Do not vote: the alliance holds. The Thandol Span stays closed until 20:00, then the rocks go
-    ("The Thandol Span is open"). The tax: the first convoy -- three Pack Horses of Stormwind -- leaves at the next
-    4-turn mark after 20:00; the ambush site is pinged red and visible; each horse that reaches Dalaran pays Lordaeron
-    its third; killing all three drops the Tax Coin.
-  - Vote: the alliance breaks -- North / South Alliance on the scoreboard, a "Truce" bar at the top (15 min before
-    30:00, 10 min after), still allied but no shared vision, stones on the Thandol Span (units on it put down at their
-    end), horses on the way turn back (gold to Stormwind), the chest goes back to its payers. When the bar runs out:
-    war, the stones go, the lore announcement.
-  - With all three southern kingdoms as bots (any other slot): the alliance breaks at about 1:05 and the truce runs
-    until 20:00 -- then war, the span open.
-  - Bot log / dump: "great alliance: formed with 6 factions", "voted to leave", "broken at ... truce until ...",
-    "truce over"; "thandol: the span is open / sealed"; "gate 'thandol' open / closed".
-  - Garithos path (Lordaeron human, "Grand Marshal Garithos"): the Great Alliance and the tax run there too; Treason
-    puts Quel'thalas out of it.
+- [you] **0.80.5 -- late-game unit density (C4)**: compare Warlord vs Veteran vs Recruit late-game unit count on the map (difficulty vote, food cap, and zero-food heroes verified working in 0.88.1).
+- [you] **0.80.4 -- the Great Alliance (C1) human southern-kingdom hold**: play as a southern kingdom (Stormwind) and keep the alliance intact to test the tax convoy & Garithos path (bot break, truce, and Thandol Span sealing already verified in 0.88.1).
 - [you] The B1-B4 fixes (0.80.4, `CHANGELOG.md`):
   - The tax convoy shows Pack Horses.
   - The Book of Medivh: one button (the spell book) holds "Summon the Burning Legion" AND "Guardian's Abjuration";

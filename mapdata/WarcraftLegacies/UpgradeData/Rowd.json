@@ -28,13 +28,13 @@
       "Level": 1,
       "Id": "greq",
       "Type": 3,
-      "Value": "osld"
+      "Value": ""
     },
     {
       "Level": 2,
       "Id": "greq",
       "Type": 3,
-      "Value": ""
+      "Value": "oZx2"
     },
     {
       "Id": "glmm",
@@ -78,13 +78,13 @@
       "Level": 1,
       "Id": "ghk1",
       "Type": 3,
-      "Value": "X"
+      "Value": "C"
     },
     {
       "Level": 2,
       "Id": "ghk1",
       "Type": 3,
-      "Value": "X"
+      "Value": "C"
     },
     {
       "Level": 1,
@@ -109,6 +109,14 @@
       "Id": "gub1",
       "Type": 3,
       "Value": "Increases Witch Doctors\u0027 mana capacity and mana regeneration rate, and gives them the ability to cast Healing Ward."
+    },
+    {
+      "Id": "gbpx",
+      "Value": 2
+    },
+    {
+      "Id": "gbpy",
+      "Value": 2
     }
   ]
 }

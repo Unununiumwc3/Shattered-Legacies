@@ -27,8 +27,9 @@ public sealed class QuestThroneWind : QuestData
     AddObjective(new ObjectiveControlPoint(UNIT_N092_ZUL_FARRAK));
     AddObjective(new ObjectiveExpire(11, Title));
     AddObjective(new ObjectiveSelfExists());
+    // [SL] 0.88.2: exclude Throne of the Four Winds CP so constructing SkywallFaction never hides/pauses it.
     _rescueUnits = rescueRect.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
-      filterUnit => filterUnit.UnitType != UNIT_NGME_GOBLIN_MERCHANT);
+      filterUnit => filterUnit.UnitType != UNIT_NGME_GOBLIN_MERCHANT && filterUnit.UnitType != UNIT_NTFW_THRONE_OF_THE_FOUR_WINDS);
   }
 
   /// <inheritdoc />

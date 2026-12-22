@@ -65,6 +65,7 @@ public sealed class QuestTheramore : QuestData
 
     _rescued = true;
     rescuer.RescueGroup(_rescueUnits);
+    ShatteredLegacies.Timelines.Core.Effects.StartCps.Force(rescuer, ShatteredLegacies.Dungeons.DungeonObjects.TheramoreIsle); // [SL] 0.88.2: fallback starting-CP rule
     Progress = QuestProgress.Complete;
   }
 
@@ -80,6 +81,7 @@ public sealed class QuestTheramore : QuestData
     if (completingFaction.Player != null)
     {
       completingFaction.Player.RescueGroup(_rescueUnits);
+      ShatteredLegacies.Timelines.Core.Effects.StartCps.Force(completingFaction.Player, ShatteredLegacies.Dungeons.DungeonObjects.TheramoreIsle); // [SL] 0.88.2: fallback starting-CP rule
       ShatteredLegacies.Events.TheramoreJaina.RegisterNow(completingFaction.Player); // [SL] 0.88.1: synchronous seat registration
     }
     else

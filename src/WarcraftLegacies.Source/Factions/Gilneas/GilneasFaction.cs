@@ -106,9 +106,10 @@ public sealed class GilneasFaction : Faction
 
   private void RegisterBookOfMedivhQuest(LegionFaction legion)
   {
+    // [SL] 0.88.2: anyone on the Burning Legion's traditional team (Legion, Scourge, Forsaken) bypasses the level-12 gate.
     SharedQuestRepository.RegisterQuestFactory(faction => new QuestBookOfMedivh(AllLegends.Gilneas.GilneasCastle,
       new NamedRectangle("Gilneas", Regions.BookOfMedivhGilneas), Artifacts.BookOfMedivh,
-      faction == legion, faction == this));
+      faction == legion || faction.TraditionalTeam == WarcraftLegacies.Source.Setup.TeamSetup.Legion, faction == this));
   }
 
   private void RegisterDruidsQuests(DruidsFaction druids)

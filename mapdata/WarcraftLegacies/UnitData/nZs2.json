@@ -79,6 +79,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Vicious satyr adept at draining mana and raising the dead.|n|n|cffffcc00Attacks land units.|r"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ]
 }

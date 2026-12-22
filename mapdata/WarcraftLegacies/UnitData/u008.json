@@ -103,7 +103,7 @@
     {
       "Id": "ua1g",
       "Type": 3,
-      "Value": "debris,ground,item,structure"
+      "Value": "debris,ground,item,structure,air"
     },
     {
       "Id": "uhot",

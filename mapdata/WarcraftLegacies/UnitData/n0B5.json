@@ -89,7 +89,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Basic worker unit. Can harvest gold, build structures, and Repair. "
+      "Value": "Basic worker unit. Can build structures and repair.|n|n|cffffcc00Attacks land units.|r"
     }
   ]
 }

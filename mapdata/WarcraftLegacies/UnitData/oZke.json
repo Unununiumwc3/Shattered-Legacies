@@ -8,7 +8,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AZk5,Arlm,Arep,AZk6"
+      "Value": "Arep,AZk6"
     },
     {
       "Id": "ubld",
@@ -71,7 +71,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Hard working, back breaking laborer.|n|cfff5962dAbilities:|r Repair, Harvest|n|n|cffffcc00Attacks land and tree units."
+      "Value": "Hard working, back breaking laborer.|n|cfff5962dAbilities:|r Repair|n|n|cffffcc00Attacks land units.|r"
     },
     {
       "Id": "unam",

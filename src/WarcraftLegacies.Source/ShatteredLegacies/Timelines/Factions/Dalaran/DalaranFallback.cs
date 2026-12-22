@@ -107,7 +107,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dalaran
         theramoreQuest.RescueForFallback(p);
       }
 
-      // 0.88.1: Register Jaina's Sanctum synchronously BEFORE FactionSurvival can tick, and rename Dalaran -> Theramore
+      // 0.88.1 / 0.88.2: Claim Theramore Isle CP (general fallback starting-CP rule), register Jaina's Sanctum
+      // synchronously BEFORE FactionSurvival can tick, and rename Dalaran -> Theramore.
+      StartCps.Force(p, WarcraftLegacies.Source.ShatteredLegacies.Dungeons.DungeonObjects.TheramoreIsle);
       TheramoreJaina.RegisterNow(p);
       RenameToTheramore(p, fac);
 

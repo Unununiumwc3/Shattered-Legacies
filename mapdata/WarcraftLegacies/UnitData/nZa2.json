@@ -57,6 +57,24 @@
       "Id": "utub",
       "Type": 3,
       "Value": "A heavy Nightmare-twisted treant unlocked by reaching Shaladrassil."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "ubpy",
+      "Value": 1
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "D"
     }
   ]
 }

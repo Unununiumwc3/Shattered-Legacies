@@ -1,0 +1,14 @@
+{
+  "OldId": "Roch",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Quest Completed: The Amani"
+    }
+  ],
+  "NewId": "RZbo"
+}

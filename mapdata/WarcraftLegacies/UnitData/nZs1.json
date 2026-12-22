@@ -79,6 +79,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Cunning satyr assassin armed with Curse and Shadow Meld.|n|n|cffffcc00Attacks land units.|r"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ]
 }

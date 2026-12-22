@@ -135,6 +135,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
       LeaveBehind.RemoveHeroes(p, keep);
       LeaveBehind.ToNeutralHostile(p, keep);
       SwapFaction.Run(p, new SkywallFaction());
+      // 0.88.2: clear Uldum Titan Guards (nZu9/nZua) & any hostiles around nVXP and nTFW BEFORE rescuing _vortex
+      // and transferring the CPs, otherwise the 9,200 HP Titan Guards immediately aggro and recapture nVXP / nTFW.
+      ClearHostilesAtCp(UNIT_NVXP_THE_VORTEX_PINNACLE, 1100f);
+      ClearHostilesAtCp(UNIT_NTFW_THRONE_OF_THE_FOUR_WINDS, 1100f);
+
       foreach (var u in _camp)
       {
         if (u.Alive && u.Owner == player.NeutralPassive)
@@ -160,7 +165,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
         var cp = AiApi.SafeCp(type);
         if (cp != null)
         {
-          AiApi.GiveUnit(cp.Unit, p);
+          StartCps.Force(p, type);
           cp.Unit.IsVisible = true;
           cp.Unit.IsInvulnerable = false;
           // 0.85.6 (N86b): do not call SetPausedEx(false) here -- CinematicMode pauses all units until 59s.
@@ -175,6 +180,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Skywall
       RosterSwap.Announce(
         "|cff88d8ffThe elemental lords were the Old Gods' lieutenants -- when C'Thun falls, the bond passes to whoever broke the master.|r");
       p.RepositionCamera(Start);
+    }
+
+    private static void ClearHostilesAtCp(int cpType, float radius)
+    {
+      var cp = AiApi.SafeCp(cpType);
+      if (cp == null || cp.Unit == null)
+      {
+        return;
+      }
+
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, GetUnitX(cp.Unit), GetUnitY(cp.Unit), radius, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (u != cp.Unit && GetOwningPlayer(u) == Player(PLAYER_NEUTRAL_AGGRESSIVE)
+            && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          RemoveUnit(u);
+        }
+      }
+
+      DestroyGroup(g);
     }
 
     private static bool IsHq(unit u)

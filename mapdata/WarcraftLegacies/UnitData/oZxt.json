@@ -81,7 +81,7 @@
     },
     {
       "Id": "ubpx",
-      "Value": 1
+      "Value": 3
     },
     {
       "Id": "ubpy",
@@ -95,7 +95,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbr"
     },
     {
       "Id": "urac",
@@ -111,6 +111,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Blood-sworn Gurubashi priest trained only at Zul\u0027Gurub. Casts Bloodlust and Heal."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "R"
     }
   ]
 }

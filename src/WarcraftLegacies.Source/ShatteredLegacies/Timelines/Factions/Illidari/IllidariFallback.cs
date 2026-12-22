@@ -88,6 +88,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Illidari
       var akamaOurs = akamaUnit != null && GetOwningPlayer(akamaUnit) == p;
       KeepDraenei(p, keep);
 
+      var master = LastConqueror.ValidMaster(Destroyer, p, oldTeam)
+        ? Destroyer
+        : LastConqueror.ResolveMaster(p, "Illidan", oldTeam, UNIT_N00I_BLACK_TEMPLE);
+
       SwapFaction.Run(p, new AshtongueFaction()); // first: if it fails, the player keeps his units
       var illidan = AllLegends.Naga.Illidan;
       if (illidan.Unit != null && GetOwningPlayer(illidan.Unit) == p)
@@ -118,9 +122,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Illidari
         akama.ForceCreate(p, start, 270f); // never trained
       }
 
-      var master = LastConqueror.ValidMaster(Destroyer, p, oldTeam)
-        ? Destroyer
-        : LastConqueror.ResolveMaster(p, "Illidan", oldTeam, UNIT_N00I_BLACK_TEMPLE);
+      // 0.88.2: fallback starting-CP rule -- claim Black Temple CP before Conquest.Register so an Outland ally
+      // holding n00I does not flip Ashtongue back to Outland on the next 2s tick.
+      StartCps.Force(p, UNIT_N00I_BLACK_TEMPLE);
       Conquest.Register(p, UNIT_N00I_BLACK_TEMPLE, master);
       AshtonguePurification.Start(p, siteUnits);
       AshtongueIncome.Start(p);

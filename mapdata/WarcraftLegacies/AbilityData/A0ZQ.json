@@ -28,7 +28,7 @@
       "Level": 1,
       "Id": "atar",
       "Type": 3,
-      "Value": "debris,enemies,ground,item,structure"
+      "Value": "debris,enemies,ground,item,structure,air"
     },
     {
       "Level": 1,

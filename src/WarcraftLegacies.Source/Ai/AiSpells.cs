@@ -13,6 +13,8 @@ namespace WarcraftLegacies.Source.Ai
     internal static List<int> Radius = new();  // area used to count targets; 0 = the ability's own area
     internal static List<int> Flags = new();   // 1 mana targets, 2 hurt allies only, 4 ground only, 8 organic only
     internal static List<int> OrderNo = new(); // OrderId(order string); 0 = unknown order, never cast
+    internal static List<int> ReqId = new();   // 0.88.2: required research/tech (areq), 0 = none
+    internal static List<int> ReqLvl = new();  // 0.88.2: required level of ReqId (arqa), 0 = none
     private static Dictionary<int, List<int>> _rows = new();
     private static bool _loaded;
 
@@ -25,7 +27,8 @@ namespace WarcraftLegacies.Source.Ai
 
       _loaded = true;
       AddRows(AiSpellData.Id, AiSpellData.Kind, AiSpellData.Who, AiSpellData.Min, AiSpellData.Radius,
-        AiSpellData.Flags, AiSpellData.Order, AiSpellData.CarrierType, AiSpellData.CarrierRow);
+        AiSpellData.Flags, AiSpellData.Order, AiSpellData.CarrierType, AiSpellData.CarrierRow,
+        AiSpellData.ReqId, AiSpellData.ReqLvl);
     }
 
     // AiApi.AddSpellData: rows of a fork; an ability already in the table is replaced
@@ -33,11 +36,11 @@ namespace WarcraftLegacies.Source.Ai
       int[] carrierType, int[] carrierRow)
     {
       Ensure();
-      AddRows(id, kind, who, min, radius, flags, order, carrierType, carrierRow);
+      AddRows(id, kind, who, min, radius, flags, order, carrierType, carrierRow, null, null);
     }
 
     private static void AddRows(int[] id, int[] kind, int[] who, int[] min, int[] radius, int[] flags, string[] order,
-      int[] carrierType, int[] carrierRow)
+      int[] carrierType, int[] carrierRow, int[] reqId, int[] reqLvl)
     {
       var global = new int[id.Length];
       for (var i = 0; i < id.Length; i++)
@@ -53,6 +56,8 @@ namespace WarcraftLegacies.Source.Ai
           Radius.Add(0);
           Flags.Add(0);
           OrderNo.Add(0);
+          ReqId.Add(0);
+          ReqLvl.Add(0);
         }
 
         Kind[row] = kind[i];
@@ -61,6 +66,8 @@ namespace WarcraftLegacies.Source.Ai
         Radius[row] = radius[i];
         Flags[row] = flags[i];
         OrderNo[row] = order[i] == "" ? id[i] : OrderId(order[i]); // 0.71.0: "" = item-based, ordered by its id
+        ReqId[row] = reqId != null && i < reqId.Length ? reqId[i] : 0;
+        ReqLvl[row] = reqLvl != null && i < reqLvl.Length ? reqLvl[i] : 0;
         global[i] = row;
       }
 
@@ -472,6 +479,14 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       if (_offUntil.TryGetValue(r, out var off) && SimpleBot.Clock < off)
+      {
+        return false;
+      }
+
+      // 0.88.2: unit abilities with a tech requirement (areq/arqa, e.g. YBMM R027 lv2, YBSB Redc lv2) still report
+      // ability level 1 before the upgrade is researched; skip them until the player owns the required tech level.
+      var req = AiSpellBook.ReqId[r];
+      if (req != 0 && GetPlayerTechCount(GetOwningPlayer(u), req, true) < AiSpellBook.ReqLvl[r])
       {
         return false;
       }

@@ -8,7 +8,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "A0OA,A0YK,AZkz,A0YG,AZg5,Arlm,AZka,AZk3"
+      "Value": "A0OA,A0YK,AZkz,A0YG,AZg5,AZk3"
     },
     {
       "Id": "ubld",
@@ -125,7 +125,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Goblin Shredders.|n|cfff5962dAbilities:|R Gather|n|cfff5962dCan Learn:|R Cleaving Attack|n|n|cff99b4d1Can only build 12.|n|cffffcc00Attacks land units and trees.|r"
+      "Value": "Goblin Shredder heavy mechanical combat unit.|n|cfff5962dCan Learn:|r Cleaving Attack|n|n|cffffcc00Attacks land units.|r"
     }
   ]
 }

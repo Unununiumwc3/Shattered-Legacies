@@ -90,7 +90,6 @@ namespace WarcraftLegacies.Source.Ai
       { 1383031398, new[] { 1865429808 } }, // Robf: o030
       { 1383031411, new[] { 1868718450 } }, // Robs: obar
       { 1383035764, new[] { 1869835364 } }, // Rost: osld
-      { 1383036531, new[] { 1868719457 } }, // Rovs: obea
       { 1383036787, new[] { 1868984178 } }, // Rows: ofor
       { 1383425894, new[] { 1969713782 } }, // Rugf: ugrv
       { 1383428972, new[] { 1970171954 } }, // Rusl: unp2

@@ -79,6 +79,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Nimble satyr skirmisher that can Purge enemies.|n|n|cffffcc00Attacks land units.|r"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ]
 }

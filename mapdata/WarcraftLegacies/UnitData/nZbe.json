@@ -46,7 +46,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Arlm,AZb1,Arep,AZb2"
+      "Value": "Arep,AZb2"
     },
     {
       "Id": "unsf",
@@ -70,7 +70,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Mur'gul Slave"
+      "Value": "Mur\u0027gul Slave"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Basic Mur\u0027gul worker unit. Can construct buildings and repair structures.|n|n|cffffcc00Attacks land units.|r"
     }
   ],
   "NewId": "nZbe"

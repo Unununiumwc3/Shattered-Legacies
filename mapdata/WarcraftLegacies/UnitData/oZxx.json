@@ -151,7 +151,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbr"
     },
     {
       "Id": "utip",
@@ -171,6 +171,24 @@
     {
       "Id": "ua1z",
       "Value": 1100
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 2
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "X"
     }
   ]
 }

@@ -85,6 +85,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "A fleeting troll shade summoned by the Pact of Bwonsamdi to fight briefly after death."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ]
 }

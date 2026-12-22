@@ -200,6 +200,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       Spawn.Units(forsakenPlayer, ForsakenConfig.StartX, ForsakenConfig.StartY - 220f, ForsakenConfig.StartUnits);
       ForsakenSylvanas.Spawn(forsakenPlayer, ForsakenConfig.StartX + 140f, ForsakenConfig.StartY - 220f);
       ChangeTeam.JoinOrAlone(forsakenPlayer, scourgeTeam);
+      // 0.88.2: fallback starting-CP rule -- clear neutral wolves near Howling Fjord and grant n02J to Forsaken.
+      var fjCp = AiApi.SafeCp(UNIT_N02J_HOWLING_FJORDS);
+      if (fjCp != null && fjCp.Unit != null)
+      {
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, GetUnitX(fjCp.Unit), GetUnitY(fjCp.Unit), 900f, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (u != fjCp.Unit && GetOwningPlayer(u) == Player(PLAYER_NEUTRAL_AGGRESSIVE)
+              && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+          {
+            RemoveUnit(u);
+          }
+        }
+
+        DestroyGroup(g);
+        StartCps.Force(forsakenPlayer, UNIT_N02J_HOWLING_FJORDS);
+      }
+
       // 0.84.0 (N69): before taking Undercity, Howling Fjord (n02J) is their conquest seat (was Icecrown Citadel).
       Conquest.Register(forsakenPlayer, UNIT_N02J_HOWLING_FJORDS, null, keepTeam: true,
         conquestText: "|cffffcc00Howling Fjord has fallen!|r Freed from the Lich King's hold, the Forsaken pledge themselves to their liberators.");

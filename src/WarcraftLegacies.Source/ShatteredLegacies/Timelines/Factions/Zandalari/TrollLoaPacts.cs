@@ -77,7 +77,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       "Raider",
       "BearForm",
       "WindSerpent",
-      "Tiger",
+      "Prowl",
       "Frost",
       "SteelArmor",
       "VampiricAura",

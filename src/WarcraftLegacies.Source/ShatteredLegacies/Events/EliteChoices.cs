@@ -143,8 +143,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             continue; // both must be the faction's (the Illidari field draenei Seers too, but no Vindicators)
           }
 
-          // Dark Iron's elite choice is a mechanical-vs-living upgrade path (keep both hZil and hZz2 trainable).
-          var keepUnits = Pairs[i].ResA == HourglassData.EliteDarkIronA;
+          // Dark Iron's and Trolls' elite choices keep both base units trainable (Dark Iron: upgrade path; Trolls: 6/6 -> 10/6).
+          var keepUnits = Pairs[i].ResA == HourglassData.EliteDarkIronA
+                          || Pairs[i].ResA == HourglassData.EliteZandalariA;
           if (!keepUnits)
           {
             faction.ModObjectLimit(a, -la);
@@ -257,6 +258,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         // Dark Iron Path B: living units slightly stronger (+3 dmg, +75 HP)
         SetPlayerTechResearched(p, FourCC("RZq7"), 1);
+      }
+      else if (resId == HourglassData.EliteZandalariA)
+      {
+        // 0.88.2: Trolls keep both elites at 6; picking Boneseers raises Boneseers from 6 -> 10
+        faction.ModObjectLimit(FourCC("oZxh"), 4);
+      }
+      else if (resId == HourglassData.EliteZandalariB)
+      {
+        // 0.88.2: Trolls keep both elites at 6; picking Direhorns raises Direhorns from 6 -> 10
+        faction.ModObjectLimit(FourCC("eZx0"), 4);
       }
 
       AiApi.LogPin("elite choice " + faction.Name + ": " + GetObjectName(resId));

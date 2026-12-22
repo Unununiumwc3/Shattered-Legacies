@@ -79,6 +79,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Towering satyr warlord radiating Unholy Aura and summoning fel flames.|n|n|cffffcc00Attacks land units.|r"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ]
 }

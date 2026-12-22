@@ -81,7 +81,7 @@
     },
     {
       "Id": "ubpx",
-      "Value": 0
+      "Value": 2
     },
     {
       "Id": "ubpy",
@@ -95,7 +95,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbr"
     },
     {
       "Id": "urac",
@@ -111,6 +111,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Jungle veteran trained only at Zul\u0027Gurub. Strikes swiftly with Berserk."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "E"
     }
   ]
 }

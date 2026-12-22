@@ -22,11 +22,9 @@ CS = os.path.join(ROOT, "src", "WarcraftLegacies.Source", "ShatteredLegacies", "
 BUILDING = "nZh0"
 WL_RESEARCHES = ["R0XZ"]  # WL's own turning-point researches on the Hourglass (Scarlet Crusade; Theramore is now a Timeline fallback)
 ICONS = "ReplaceableTextures\\CommandButtons\\"
-# command-card button per decision (x, y); default (0, 0). A faction with two turning points needs two positions.
-BUTTONS = {"Forsaken": (1, 0), "LordaeronScarletHarbour": (1, 0), "HourOfMadness": (1, 0),
-           # 0.88.0: WL's own elite choices are listed too (their buttons: Ironforge (0, 0) / (0, 1), Ahn'qiraj (0, 0) /
-           # (0, 1)) -- the decision moves aside
-           "Ironforge": (2, 0), "Ahnqiraj": (2, 0)}
+# 0.88.2: bottom-to-top Hourglass layout (row 2 y=2 first, then row 1 y=1, then row 0 y=0).
+# Default primary turning point is (0, 2); secondary turning points on the same faction use (1, 2).
+BUTTONS = {"Forsaken": (1, 2), "LordaeronScarletHarbour": (1, 2), "HourOfMadness": (1, 2)}
 
 # 0.88.0 (maintainer): ELITE CHOICES. WL's own (one of two elite types per faction, ResearchManager.RegisterIncompatibleSet)
 # are also researched at the Hourglass -- the same research, so the lock is the same:
@@ -42,8 +40,8 @@ EXTRA = ["RZq2", "RZgX", "RZgY", "RZx8", "RZy6"]  # 0.81.2: RZx8 Fell the Ashenv
 # Stormwind, Ironforge and Kul Tiras while the alliance stands). Button (3, 0): free on their Hourglasses.
 LEAVE_ALLIANCE = "RZa1"
 LEAVE_ALLIANCE_TEXT = ("Your kingdom votes to leave the Great Alliance. It breaks only when every southern kingdom still "
-                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 15 minutes before minute 30, "
-                       "or 10 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
+                       "in it (Stormwind, Ironforge, Kul Tiras) has voted. A truce follows -- 25 minutes before minute 30, "
+                       "or 20 minutes from minute 30 on -- without shared vision, the Thandol Span sealed. "
                        "When it ends, North and South are at war. The vote cannot be taken back.")
 # 0.83.0 (N22): Late-game diplomatic accords at button (2, 1) (Events/DiplomaticAccords.cs)
 KALDOREI_ACCORD = ("RZdM", "RZcM", "Join the Kaldorei Accord",
@@ -155,8 +153,12 @@ def elite_research(i, b):
     key, a, bb = ELITE[i]
     title, icon = (a, bb)[b]
     other = (bb, a)[b][0]
-    text = (f"Your faction can field only one elite unit: {title} (6). {other} can no longer be trained -- the "
-            f"choice cannot be undone.")
+    if key == "Zandalari":
+        text = (f"Raise your {title} cap from 6 to 10. Both {title} and {other} remain trainable (the other stays "
+                f"at cap 6) -- the choice cannot be undone.")
+    else:
+        text = (f"Your faction can field only one elite unit: {title} (6). {other} can no longer be trained -- the "
+                f"choice cannot be undone.")
     mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 30), mod("gbpx", 2 + b), mod("gbpy", 2),
             mod("greq", ELITE_CONDITION, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3),
             mod("gnsf", "(elite choice)", 1, 3), mod("gnam", "Elite: " + title, 1, 3),
@@ -289,9 +291,9 @@ def building():
                        HYJAL_COALITION[0], PACT_OF_THERAMORE[0]]
                     + tempt_ids
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
+    # 0.88.2: utyp="mechanical" (not "ancient,sapper") so ControlPointMapMigration never re-enables uaen=1 / attack buttons.
     mods = [mod("uabi", "Avul", typ=3), mod("ucol", 0, typ=2), mod("uhos", 1), mod("uhpm", 5000),
-            mod("uhrt", "always", typ=3), mod("utyp", "ancient,sapper", typ=3), mod("ua1b", -1), mod("ua1d", 1),
-            mod("ua1s", 1), mod("uaen", 0), mod("ua1r", 900), mod("uacq", 900, typ=2), mod("ua1g", "bridge", typ=3),
+            mod("uhrt", "always", typ=3), mod("utyp", "mechanical", typ=3), mod("uaen", 0),
             mod("urac", "creeps", typ=3), mod("upat", "PathTextures\\4x4SimpleSolid.tga", typ=3),
             mod("unam", "Hourglass of Fate", typ=3), mod("unsf", "(Shattered Legacies)", typ=3),
             mod("ures", ures, typ=3), mod("ussc", 1.5, typ=1)]
@@ -300,7 +302,7 @@ def building():
 
 def decision(t):
     key, _, rid, cid, title, text, cond, icon = t
-    bx, by = BUTTONS.get(key, (0, 0))
+    bx, by = BUTTONS.get(key, (0, 2))
     mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", bx), mod("gbpy", by),
             mod("greq", cid, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
             mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", text, 1, 3)]
@@ -309,7 +311,7 @@ def decision(t):
 
 def leave_alliance():
     title = "Leave the Great Alliance"
-    mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", 3), mod("gbpy", 0),
+    mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 5), mod("gbpx", 1), mod("gbpy", 2),
             mod("gar1", ICONS + "BTNHumanCaptureFlag.blp", 1, 3), mod("gnsf", "(Hourglass of Fate)", 1, 3),
             mod("gnam", title, 1, 3), mod("gtp1", title, 1, 3), mod("gub1", LEAVE_ALLIANCE_TEXT, 1, 3)]
     return {"OldId": "Roch", "NewId": LEAVE_ALLIANCE, "Unk": [0], "Modifications": mods}
@@ -420,13 +422,13 @@ def main():
         d_json, c_json = accord_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[0] + ".json"), d_json)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), c_json)
-    d_sc, c_sc = accord_research(SCOURGE_CITADELS, bx=2, by=0)
+    d_sc, c_sc = accord_research(SCOURGE_CITADELS, bx=1, by=2)
     write(os.path.join(MAP, "UpgradeData", SCOURGE_CITADELS[0] + ".json"), d_sc)
     write(os.path.join(MAP, "UpgradeData", SCOURGE_CITADELS[1] + ".json"), c_sc)
-    d_hc, c_hc = accord_research(HYJAL_COALITION, bx=1, by=0)
+    d_hc, c_hc = accord_research(HYJAL_COALITION, bx=1, by=2)
     write(os.path.join(MAP, "UpgradeData", HYJAL_COALITION[0] + ".json"), d_hc)
     write(os.path.join(MAP, "UpgradeData", HYJAL_COALITION[1] + ".json"), c_hc)
-    d_pt, c_pt = accord_research(PACT_OF_THERAMORE, bx=2, by=0)
+    d_pt, c_pt = accord_research(PACT_OF_THERAMORE, bx=0, by=1)
     write(os.path.join(MAP, "UpgradeData", PACT_OF_THERAMORE[0] + ".json"), d_pt)
     write(os.path.join(MAP, "UpgradeData", PACT_OF_THERAMORE[1] + ".json"), c_pt)
     for spec in TEMPT_OFFERS:

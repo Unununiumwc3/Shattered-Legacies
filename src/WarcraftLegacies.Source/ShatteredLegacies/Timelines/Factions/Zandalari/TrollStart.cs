@@ -33,8 +33,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     internal const float BloodtalonY = -5250f;
     internal const float SpitescaleX = -5496f;
     internal const float SpitescaleY = -3288f;
-    internal const float ZalazaneX = -7392f;
-    internal const float ZalazaneY = -6016f;
+    internal const float ZalazaneX = -7744f; // 0.88.2: moved south of Echo Isles (>1150 from start) so camp never aggros at minute 0
+    internal const float ZalazaneY = -6528f;
 
     private static readonly int[] EchoEquivalents =
     {
@@ -100,11 +100,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
         Place(p, ZandalariObjects.Gatherer, StartX + 240f + 48f * (i % 2), StartY - 120f - 48f * (i / 2));
       }
 
-      for (var i = 0; i < 3; i++)
-      {
-        Place(p, UNIT_OHUN_HEADHUNTER_ORCISH_HORDE, StartX - 180f + 64f * i, StartY - 160f);
-      }
-
+      // 0.88.2: no starting fighting units -- Vol'jin starts prebuilt at level 1
       AllLegends.Orc.Voljin.StartingXp = 0; // 0.88.0: Troll first hero starts at level 1
       SetPlayerTechResearched(p, UPGRADE_R032_QUEST_COMPLETED_THE_DARKSPEAR_TROLLS, 1);
       AllLegends.Orc.Voljin.ForceCreate(p, new Point(StartX + 180f, StartY + 120f), 270f);
@@ -169,12 +165,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
         CinematicMode.AddPausedUnit(nu);
       }
 
-      // 3. Zalazane's Fall (-7392, -6016): Zalazane boss camp south of the Echo Isles
+      // 3. Zalazane's Fall (-7744, -6528): Zalazane boss camp on the southern tip of Echo Isles (outside start aggro range)
       ZalazaneUnit = CreateUnit(hostile, Objects0880.Zalazane, ZalazaneX, ZalazaneY, 90f);
       CinematicMode.AddPausedUnit(ZalazaneUnit);
       for (var i = 0; i < 2; i++)
       {
-        var guard = CreateUnit(hostile, UNIT_OHUN_HEADHUNTER_ORCISH_HORDE, ZalazaneX - 110f + 220f * i, ZalazaneY + 80f, 90f);
+        var guard = CreateUnit(hostile, UNIT_OHUN_HEADHUNTER_ORCISH_HORDE, ZalazaneX - 110f + 220f * i, ZalazaneY - 80f, 90f);
         BlzSetUnitName(guard, "Hexed Troll");
         CinematicMode.AddPausedUnit(guard);
       }

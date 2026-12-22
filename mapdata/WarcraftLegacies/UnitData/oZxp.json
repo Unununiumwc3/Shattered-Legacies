@@ -81,11 +81,11 @@
     },
     {
       "Id": "ubpx",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "ubpy",
-      "Value": 0
+      "Value": 2
     },
     {
       "Id": "uabi",
@@ -95,7 +95,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbp"
     },
     {
       "Id": "urac",
@@ -111,6 +111,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Drakkari frost priest trained only at Zul\u0027Drak. Casts Heal and Frost Armor."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Z"
     }
   ]
 }

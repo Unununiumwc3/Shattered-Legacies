@@ -60,9 +60,9 @@ namespace WarcraftLegacies.Source.Ai
     internal float HomeX;
     internal float HomeY;
     internal float NextPlan;
-    internal float BadX;
-    internal float BadY;
-    internal float BadUntil;
+    internal readonly List<float> BadX = new();
+    internal readonly List<float> BadY = new();
+    internal readonly List<float> BadUntil = new();
     internal readonly List<AiBuildProject> Projects = new();
     internal readonly Dictionary<int, AiBuildCandidates> Anchors = new(); // walking component -> cached anchor per visit
     // 0.85.7 (N86d): overflow anchor per component when the home pocket is full (120 s cooldown)
@@ -507,7 +507,9 @@ namespace WarcraftLegacies.Source.Ai
         s.SitesAt = -1000f;
         s.Established = false;
         s.HallType = 0;
-        s.BadUntil = 0f;
+        s.BadX.Clear();
+        s.BadY.Clear();
+        s.BadUntil.Clear();
         s.NextPlan = 0f;
         s.NextExpansion = 0f;
         s.LastReason = "";
@@ -568,20 +570,45 @@ namespace WarcraftLegacies.Source.Ai
       // Otherwise wait for EVENT_PLAYER_UNIT_CONSTRUCT_FINISH; do not re-order a busy worker.
     }
 
+    private static void RecordBadSite(AiBuildState s, float x, float y, float ttl)
+    {
+      for (var i = s.BadUntil.Count - 1; i >= 0; i--)
+      {
+        if (SimpleBot.Clock >= s.BadUntil[i])
+        {
+          s.BadX.RemoveAt(i);
+          s.BadY.RemoveAt(i);
+          s.BadUntil.RemoveAt(i);
+        }
+      }
+      if (s.BadX.Count >= 12)
+      {
+        s.BadX.RemoveAt(0);
+        s.BadY.RemoveAt(0);
+        s.BadUntil.RemoveAt(0);
+      }
+      s.BadX.Add(x);
+      s.BadY.Add(y);
+      s.BadUntil.Add(SimpleBot.Clock + ttl);
+    }
+
     private static void Failed(AiBuildState s, AiBuildProject pr, string why)
     {
       if (pr.Building == null && Alive(pr.Worker, s.Owner) && why == "never started / unreachable site")
       {
         IssueImmediateOrder(pr.Worker, "stop");
       }
-      s.BadX = pr.X;
-      s.BadY = pr.Y;
-      s.BadUntil = SimpleBot.Clock + RejectedCooldown;
+      // 0.88.2: remember up to 12 failed build coordinates for 60 s and purge cached sites so the next build
+      // never re-picks the exact same broken tile.
+      RecordBadSite(s, pr.X, pr.Y, 60f);
+      if (why == "worker idle before construction" || why == "never started / unreachable site")
+      {
+        s.Sites.Clear();
+      }
       if (why == "worker idle before construction")
       {
-        // The native call may have accepted an unavailable build-menu order.
-        // Try another producer type on the next planning pass.
-        s.UnbuildableUntil[pr.Type] = SimpleBot.Clock + RejectedCooldown;
+        // Short cooldown (10 s) so a single bad site does not stall critical buildings like the Altar for 30+ s.
+        s.UnbuildableUntil[pr.Type] = SimpleBot.Clock + 10f;
       }
       var p = s.Owner;
       ReleaseTravelFunds(p, pr);
@@ -1266,11 +1293,15 @@ namespace WarcraftLegacies.Source.Ai
           {
             var x = sites.X[attempt];
             var y = sites.Y[attempt];
-            if (!AiBuildSites.StructureClear(x, y, halfWidth))
+            if (AiBuildSites.IsBadSite(s, x, y) || !AiBuildSites.StructureClear(x, y, halfWidth))
             {
               sites.X.RemoveAt(attempt);
               sites.Y.RemoveAt(attempt);
               attempt--;
+              continue;
+            }
+            if (AiBuildSites.OverlapsProject(s, x, y, halfWidth))
+            {
               continue;
             }
             sawSite = true;

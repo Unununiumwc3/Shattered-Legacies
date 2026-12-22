@@ -1,0 +1,31 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZbp",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "glvl",
+      "Value": 1
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Quest Completed: The Drakkari",
+      "Level": 1
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNIceTrollShadowPriest.blp",
+      "Level": 1
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Trolls)",
+      "Level": 1
+    }
+  ]
+}

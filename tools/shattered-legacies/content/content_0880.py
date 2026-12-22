@@ -583,7 +583,7 @@ def build_troll_rework():
     passive_loa_abil("AZds", "AIsx", "Pact of the Eagle", "BTNWindSerpent.blp",
                      "Amani Eagle Loa: increases attack speed by 10%.",
                      [f2("Isx1", 0.10, lv=1, ptr=1)])
-    passive_loa_abil("AZdt", "ACct", "Pact of the Lynx", "BTNTiger.blp",
+    passive_loa_abil("AZdt", "ACct", "Pact of the Lynx", "BTNProwl.blp",
                      "Amani Lynx Loa: grants a 10% chance on attack to deal 1.5x critical damage.",
                      [f2("Ocr1", 10.0, lv=1, ptr=1), f2("Ocr2", 1.5, lv=1, ptr=2), f2("Ocr3", 0.0, lv=1, ptr=3)])
     passive_loa_abil("AZdu", "Aspo", "Pact of the Drakkari", "BTNFrost.blp",
@@ -612,7 +612,7 @@ def build_troll_rework():
          "Invoke Pact of the Eagle (Amani)",
          "Grants all troll units +10% attack speed. Unlocked by conquering Zul'Aman.",
          "鹰灵契约"),
-        ("RZbi", "Pact of the Lynx", "BTNTiger.blp", 3, 0, "R",
+        ("RZbi", "Pact of the Lynx", "BTNProwl.blp", 3, 0, "R",
          "Invoke Pact of the Lynx (Amani)",
          "Grants all troll units a 10% chance to strike for 1.5x critical damage. Unlocked by conquering Zul'Aman.",
          "山猫契约"),

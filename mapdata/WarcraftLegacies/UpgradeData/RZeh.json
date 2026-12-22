@@ -59,7 +59,7 @@
       "Level": 1,
       "Id": "gub1",
       "Type": 3,
-      "Value": "Your faction can field only one elite unit: Boneseers (6). Direhorns can no longer be trained -- the choice cannot be undone."
+      "Value": "Raise your Boneseers cap from 6 to 10. Both Boneseers and Direhorns remain trainable (the other stays at cap 6) -- the choice cannot be undone."
     }
   ]
 }

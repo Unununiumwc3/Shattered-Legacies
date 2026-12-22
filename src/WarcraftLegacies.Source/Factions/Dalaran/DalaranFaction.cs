@@ -114,9 +114,10 @@ public sealed class DalaranFaction : Faction
 
   private void RegisterBookOfMedivhQuest(LegionFaction legion)
   {
+    // [SL] 0.88.2: anyone on the Burning Legion's traditional team (Legion, Scourge, Forsaken) bypasses the level-12 gate.
     SharedQuestRepository.RegisterQuestFactory(faction => new QuestBookOfMedivh(AllLegends.Dalaran.Dalaran,
       new NamedRectangle("Dalaran", Regions.BookOfMedivhDalaran), Artifacts.BookOfMedivh,
-      faction == legion, faction == this));
+      faction == legion || faction.TraditionalTeam == WarcraftLegacies.Source.Setup.TeamSetup.Legion, faction == this));
   }
 
   private void RegisterDialogue()

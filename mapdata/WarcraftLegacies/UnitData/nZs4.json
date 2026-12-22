@@ -126,6 +126,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Elite Nightmare sorcerer hurling shadow bolts, Carrion Swarm, and Death Coil.|n|n|cffffcc00Attacks land and air units.|r"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "OldId": "Roch",
+  "NewId": "RZbq",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "glvl",
+      "Value": 1
+    },
+    {
+      "Id": "gnam",
+      "Type": 3,
+      "Value": "Quest Completed: The Sandfury",
+      "Level": 1
+    },
+    {
+      "Id": "gar1",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDarkTrollShadowPriest.blp",
+      "Level": 1
+    },
+    {
+      "Id": "gnsf",
+      "Type": 3,
+      "Value": "(Trolls)",
+      "Level": 1
+    }
+  ]
+}

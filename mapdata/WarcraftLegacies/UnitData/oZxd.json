@@ -8,7 +8,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Arlm,AZx1,Arep,AZx2"
+      "Value": "Arep,AZx2"
     },
     {
       "Id": "ubld",
@@ -17,7 +17,7 @@
     {
       "Id": "ubui",
       "Type": 3,
-      "Value": "oZx0,oZx3,oZx4,oZx5,oZx9,oZx8,oZx7,oZx6,oZxc,oZxb"
+      "Value": "oZx0,oZx3,oZx4,oZx5,oZx9,oZx8,oZx7,oZx6,oZxc,oZxb,oZa2"
     },
     {
       "Id": "ucol",
@@ -68,7 +68,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Hard working, back breaking laborer.|n|cfff5962dAbilities:|r Repair, Gather|n|n|cffffcc00Attacks land units and trees."
+      "Value": "Hard working, back breaking laborer.|n|cfff5962dAbilities:|r Repair|n|n|cffffcc00Attacks land units.|r"
     },
     {
       "Id": "unam",

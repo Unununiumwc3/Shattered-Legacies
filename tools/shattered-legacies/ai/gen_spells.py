@@ -320,6 +320,22 @@ def main():
         elif a not in carry:
             notes.append(f"{a}: listed, but no unit carries it")
 
+    def tech_req(d):
+        raw = str(field(d, "areq") or "").strip()
+        if not raw:
+            return 0, 0
+        first = raw.split(",")[0].strip()
+        if len(first) != 4:
+            return 0, 0
+        lvl_raw = str(field(d, "arqa") or "").strip()
+        lvl = 1
+        if lvl_raw:
+            try:
+                lvl = int(lvl_raw.split(",")[0].strip())
+            except ValueError:
+                lvl = 1
+        return be(first), max(1, lvl)
+
     wl, sl = [], []
     for a in channel + items:
         r = rules.get(a)
@@ -333,9 +349,10 @@ def main():
                 continue
             units = [u for u, _ in carry[a]]
             fork_only = all((u in sl_units or (len(u) == 4 and u[1] == "Z" and u[2].islower())) and u not in wl_units for u in units)
+            req_id, req_lvl = tech_req(d)
             row = (a, KINDS["instant"], WHO[r["who"]], r["min"], r["radius"], r["flags"], "",
                    f"{name} -- instant {r['who']} (item-based {d.get('OldId')}); on {' '.join(units[:4])}"
-                   f"{' ...' if len(units) > 4 else ''}", units)
+                   f"{' ...' if len(units) > 4 else ''}", units, req_id, req_lvl)
             (sl if fork_only else wl).append(row)
             continue
         orders = {str(field(d, "Ncl6", lv) or CHANNEL_DEFAULT["Ncl6"]) for lv in range(1, (levels(d) if a in HERO_SKILLS else 1) + 1)}
@@ -377,9 +394,10 @@ def main():
                 flags |= GROUND
             if "organic" in atar:
                 flags |= ORGANIC
+        req_id, req_lvl = tech_req(d)
         row = (a, KINDS[r["kind"]], WHO[r["who"]], r["min"], r["radius"], flags, order,
                f"{name} -- {r['kind']} {r['who']}; on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}",
-               units)
+               units, req_id, req_lvl)
         (sl if fork_only else wl).append(row)
 
     # 0.83.3: summon spells of army units (see SUMMON_BASES)
@@ -405,8 +423,10 @@ def main():
             notes.append(f"{a} {name}: order \"{order}\" also used by {', '.join(clash)} -- not cast")
             continue
         fork_only = all((u in sl_units or (len(u) == 4 and u[1] == "Z" and u[2].islower())) and u not in wl_units for u in units)
+        req_id, req_lvl = tech_req(d)
         row = (a, KINDS["instant"], WHO["self"], SUMMON_MIN, SUMMON_RADIUS, 0, order,
-               f"{name} -- summon ({base}); on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}", units)
+               f"{name} -- summon ({base}); on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}",
+               units, req_id, req_lvl)
         (sl if fork_only else wl).append(row)
         summons += 1
 
@@ -451,7 +471,10 @@ def main():
                 f"    internal static string[] Order = {arr('string', [json.dumps(r[6]) for r in rows])};\n\n"
                 "    // who carries what: unit type -> row (one entry per pair)\n"
                 f"    internal static int[] CarrierType = {arr('int', [str(be(u)) for r in rows for u in r[8]])};\n\n"
-                f"    internal static int[] CarrierRow = {arr('int', [str(i) for i, r in enumerate(rows) for u in r[8]])};\n"
+                f"    internal static int[] CarrierRow = {arr('int', [str(i) for i, r in enumerate(rows) for u in r[8]])};\n\n"
+                "    // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement\n"
+                f"    internal static int[] ReqId = {arr('int', [str(r[9]) for r in rows])};\n\n"
+                f"    internal static int[] ReqLvl = {arr('int', [str(r[10]) for r in rows])};\n"
                 "  }\n}\n")
 
     out = render("WarcraftLegacies.Source.Ai", "AiSpellData",

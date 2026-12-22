@@ -32,8 +32,9 @@ public sealed class QuestVortexPinnacle : QuestData
     AddObjective(new ObjectiveExpire(11, Title));
     AddObjective(new ObjectiveUpgrade(UNIT_N06R_GREAT_ALCAZAR_SKYWALL_T3, UNIT_N05Q_HOLDFAST_SKYWALL_T1));
     AddObjective(new ObjectiveSelfExists());
+    // [SL] 0.88.2: exclude Vortex Pinnacle CP so constructing SkywallFaction never hides/pauses it.
     _rescueUnits = rescueRect.PrepareUnitsForRescue(RescuePreparationMode.HideAll,
-      filterUnit => filterUnit.UnitType != UNIT_NGME_GOBLIN_MERCHANT);
+      filterUnit => filterUnit.UnitType != UNIT_NGME_GOBLIN_MERCHANT && filterUnit.UnitType != UNIT_NVXP_THE_VORTEX_PINNACLE);
     ResearchId = UPGRADE_RSW1_QUEST_COMPLETED_THE_VORTEX_PINNACLE;
 
   }

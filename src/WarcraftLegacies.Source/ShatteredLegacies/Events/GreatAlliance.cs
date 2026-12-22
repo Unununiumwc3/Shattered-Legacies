@@ -16,9 +16,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   //   keeps it together. No southern kingdom left in it = it stands.
   // - The Thandol Span opens at 20:00 while it stands (ThandolBridge; WL's rocks would go at turn 30).
   // - The break: the members go back to the North / South Alliance (their faction's traditional team; anyone else to
-  //   the North -- a conquered vassal follows its master on the conquest's next check). A truce follows: 15 min, but
-  //   at least until 20:00, for a break before 30:00; 10 min from 30:00 on. North and South stay allied without
-  //   shared vision, the Thandol Span is sealed by stones that cannot be attacked, a "Truce" timer bar runs at the top.
+  //   the North -- a conquered vassal follows its master on the conquest's next check). A truce follows: 25 min for a
+  //   break before 30:00; 20 min from 30:00 on (0.88.2: +10 min). North and South stay allied without shared vision,
+  //   the Thandol Span is sealed by stones that cannot be attacked, a "Truce" timer bar runs at the top.
   // - When the truce ends: war between North and South, the stones go, a lore announcement.
   // The tax (GreatAllianceTaxation) runs while it stands.
   // 0.82.0 (TODO C12): the Thandol Span is open from the start while the Great Alliance stands (no preplaced rocks;
@@ -26,8 +26,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   internal static class GreatAlliance
   {
     internal const float LongTruceUntil = 1800f; // a break before 30:00 gets the long truce
-    internal const float LongTruce = 900f;
-    internal const float ShortTruce = 600f;
+    internal const float LongTruce = 1500f;      // 0.88.2: 25 min (+10 min)
+    internal const float ShortTruce = 1200f;     // 0.88.2: 20 min (+10 min)
     internal const string TeamName = "Great Alliance";
 
     internal static Team Alliance; // the team

@@ -63,16 +63,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
       var amani = AddQuest(new QuestTrollCity("The Amani", "The Amani of Zul'Aman have fought the elves alone for "
         + "thousands of years. Claim Zul'Aman to enlist Zul'jin, Amani warriors, and the Bear, Eagle, and Lynx Loa.",
-        "BTNForestTrollShadowPriest", UNIT_N01V_ZUL_AMAN, 250, null, TrollTribes.UnlockAmani));
+        "BTNForestTrollShadowPriest", UNIT_N01V_ZUL_AMAN, 250, Objects0882.QuestAmani, null, TrollTribes.UnlockAmani));
       var drakkari = AddQuest(new QuestTrollCity("The Drakkari", "Gundrak's ice trolls bargain with cold ancient gods. "
         + "Take Zul'Drak to enlist Drakuru, Ice Troll warriors, and the Drakkari Frost Loa.",
-        "BTNIceTrollShadowPriest", UNIT_N00H_ZUL_DRAK, 250, null, TrollTribes.UnlockDrakkari));
+        "BTNIceTrollShadowPriest", UNIT_N00H_ZUL_DRAK, 250, Objects0882.QuestDrakkari, null, TrollTribes.UnlockDrakkari));
       var sandfury = AddQuest(new QuestTrollCity("The Sandfury", "Zul'Farrak's sand trolls guard their pyramid jealously. "
         + "Seize the city to claim its buildings, Ukorz Sandscalp, Sandfury warriors, and the Sandfury Earth Loa.",
-        "BTNDarkTrollShadowPriest", UNIT_N092_ZUL_FARRAK, 250, Regions.Zulfarrak, TrollTribes.UnlockSandfury));
+        "BTNDarkTrollShadowPriest", UNIT_N092_ZUL_FARRAK, 250, Objects0882.QuestSandfury, Regions.Zulfarrak, TrollTribes.UnlockSandfury));
       var gurubashi = AddQuest(new QuestTrollCity("The Gurubashi", "The Gurubashi hold fast within the jungles of "
         + "Zul'Gurub. Claim the city to enlist Jin'do the Hexxer, Gurubashi warriors, and the Pact of Hakkar.",
-        "BTNForestTrollShadowPriest", UNIT_N00W_ZUL_GURUB, 250, null, TrollTribes.UnlockGurubashi));
+        "BTNForestTrollShadowPriest", UNIT_N00W_ZUL_GURUB, 250, Objects0882.QuestGurubashi, null, TrollTribes.UnlockGurubashi));
       AddQuest(new QuestVisionsOfZul(envoy, new[] { amani, drakkari, sandfury, gurubashi }));
       AddQuest(new QuestCouncilOfTheLoa());
     }
@@ -347,16 +347,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
       FourCC("h004"), FourCC("o040"), FourCC("o041"), FourCC("o043"), FourCC("o044"), FourCC("o048"), FourCC("o04X")
     };
 
+    private static readonly int[] CityEquivalents =
+    {
+      1865429842, ZandalariObjects.GreatHall,
+      1865429849, ZandalariObjects.Stronghold,
+      1865429850, ZandalariObjects.Fortress,
+      1865430064, ZandalariObjects.AltarOfLoa,
+      1865430065, ZandalariObjects.TrainingGround,
+      1865430066, ZandalariObjects.WarMill,
+      1865430067, ZandalariObjects.SpiritSpire,
+      1865430068, ZandalariObjects.DinosaurPen,
+      1865430069, ZandalariObjects.Dwelling,
+      1865430070, ZandalariObjects.WatchTower,
+      1865430072, ZandalariObjects.ImprovedWatchTower,
+      1865430071, ZandalariObjects.Bazaar,
+      1865430073, ZandalariObjects.GoldenDock,
+      FourCC("o04X"), Objects0882.LoaShrine,
+    };
+
     private readonly int _gold;
     private readonly List<unit> _buildings = new();
     private readonly System.Action<Faction> _onUnlock;
 
-    internal QuestTrollCity(string title, string text, string icon, int cpType, int gold,
+    internal QuestTrollCity(string title, string text, string icon, int cpType, int gold, int researchId,
       Rectangle? buildings = null, System.Action<Faction> onUnlock = null)
       : base(title, text, @"ReplaceableTextures\CommandButtons\" + icon + ".blp")
     {
       _gold = gold;
       _onUnlock = onUnlock;
+      ResearchId = researchId;
       AddObjective(new ObjectiveControlPoint(cpType));
       if (buildings != null)
       {
@@ -379,8 +398,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     }
 
     protected override string RewardDescription => _buildings.Count > 0
-      ? "Regional barracks, exclusive tribe units, tribe champion, Loa Pact, " + I2S(_gold) + " gold, and pyramid buildings"
-      : "Regional barracks, exclusive tribe units, tribe champion, Loa Pact, and " + I2S(_gold) + " gold";
+      ? "Exclusive tribe units (at the regional monument & Loa Shrine), tribe champion, Loa Pact, " + I2S(_gold) + " gold, and pyramid buildings"
+      : "Exclusive tribe units (at the regional monument & Loa Shrine), tribe champion, Loa Pact, and " + I2S(_gold) + " gold";
 
     protected override void OnComplete(Faction whichFaction)
     {
@@ -390,7 +409,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
         SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + _gold);
         if (_buildings.Count > 0)
         {
-          StartArea.Take(p, _buildings, whichFaction, ZandalariObjects.MainEquivalents);
+          StartArea.Take(p, _buildings, whichFaction, CityEquivalents);
         }
       }
 
@@ -419,19 +438,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
     protected override void OnComplete(Faction whichFaction)
     {
       whichFaction.Name = ZandalariFaction.ZandalariName;
-      if (whichFaction.GetObjectLimit(ZandalariObjects.Boneseer) > 0)
+      var p = whichFaction.Player;
+      if (p != null)
       {
-        whichFaction.ModObjectLimit(ZandalariObjects.Boneseer, 2);
-      }
-      else if (whichFaction.GetObjectLimit(ZandalariObjects.Direhorn) > 0)
-      {
-        whichFaction.ModObjectLimit(ZandalariObjects.Direhorn, 2);
-      }
+        // 0.88.2: both elites stay trainable at 6 (chosen goes to 10); check the elite research rather than > 0 limit.
+        if (GetPlayerTechCount(p, HourglassData.EliteZandalariA, true) > 0)
+        {
+          whichFaction.ModObjectLimit(ZandalariObjects.Boneseer, 2);
+        }
+        else if (GetPlayerTechCount(p, HourglassData.EliteZandalariB, true) > 0)
+        {
+          whichFaction.ModObjectLimit(ZandalariObjects.Direhorn, 2);
+        }
 
-      if (whichFaction.Player != null)
-      {
-        SwapFaction.NameSlot(whichFaction.Player, whichFaction);
-        TrollLoaPacts.EnableCouncilOfTheLoa(whichFaction.Player);
+        SwapFaction.NameSlot(p, whichFaction);
+        TrollLoaPacts.EnableCouncilOfTheLoa(p);
         RosterSwap.Announce(
           "|cffffcc00The Council of the Loa convenes!|r All four tribes stand united as the |cffffcc00Zandalari Empire|r!");
       }

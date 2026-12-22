@@ -86,5 +86,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       0, 1, 2, 3, 4, 5, 6, 7, 8, 8,
       9, 10, 11, 12, 13, 14,
     };
+
+    // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement
+    internal static int[] ReqId = new int[]
+    {
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 1381656117, 1381660722,
+    };
+
+    internal static int[] ReqLvl = new int[]
+    {
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 2, 1,
+    };
   }
 }

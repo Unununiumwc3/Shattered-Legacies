@@ -31,37 +31,11 @@
     {
       "Id": "utyp",
       "Type": 3,
-      "Value": "ancient,sapper"
-    },
-    {
-      "Id": "ua1b",
-      "Value": -1
-    },
-    {
-      "Id": "ua1d",
-      "Value": 1
-    },
-    {
-      "Id": "ua1s",
-      "Value": 1
+      "Value": "mechanical"
     },
     {
       "Id": "uaen",
       "Value": 0
-    },
-    {
-      "Id": "ua1r",
-      "Value": 900
-    },
-    {
-      "Id": "uacq",
-      "Type": 2,
-      "Value": 900
-    },
-    {
-      "Id": "ua1g",
-      "Type": 3,
-      "Value": "bridge"
     },
     {
       "Id": "urac",

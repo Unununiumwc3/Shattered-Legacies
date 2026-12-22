@@ -53,6 +53,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
         keep.Add(glass);
       }
 
+      // 0.88.0 / 0.88.2: Resolve master BEFORE LeaveBehind/StartCps, then claim Felwood CP (SatyrConfig.SeatCp)
+      // BEFORE Conquest.Register so Satyrnaar gets its starting CP and Conquest.Check() does not flip Satyrnaar
+      // back onto Druids' Night Elf team on the next 2s tick.
+      var oldTeam = p.GetPlayerData().Team;
+      var overlord = LastConqueror.ResolveMaster(p, "Sentinels", oldTeam, SatyrConfig.SeatCp);
+
       var satyrs = new SatyrFaction();
       SwapFaction.Run(p, satyrs);
       LeaveBehind.RemoveHeroes(p, keep);
@@ -60,15 +66,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
 
       // Hand Satyrnaar (oZs0) over to the Satyrs -- it stays permanently invulnerable
       SatyrnaarEvent.HandToSatyrs(p);
+      StartCps.Force(p, SatyrConfig.SeatCp);
 
       Spawn.Buildings(p, SatyrConfig.StartX, SatyrConfig.StartY - 120f, StarterBuildings);
       Spawn.Units(p, SatyrConfig.StartX + 120f, SatyrConfig.StartY - 180f, StarterUnits);
       var xavius = CreateUnit(p, SatyrConfig.XaviusHero, SatyrConfig.StartX, SatyrConfig.StartY, 270f);
       SatyrCorruption.Start(p, xavius);
-
-      // 0.88.0 (Item A): master is whoever broke the Sentinels (never a player on the Sentinels' own old team).
-      var oldTeam = p.GetPlayerData().Team;
-      var overlord = LastConqueror.ResolveMaster(p, "Sentinels", oldTeam, SatyrConfig.SeatCp);
 
       Conquest.Register(p, SatyrConfig.SeatCp, overlord);
       RosterSwap.RegisterNameSwap(p, SatyrConfig.XaviusHero, "Xavius (Bound)", "Xavius, Nightmare Lord");

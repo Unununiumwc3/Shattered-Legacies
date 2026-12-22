@@ -81,11 +81,11 @@
     },
     {
       "Id": "ubpx",
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "ubpy",
-      "Value": 0
+      "Value": 2
     },
     {
       "Id": "uabi",
@@ -95,7 +95,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbq"
     },
     {
       "Id": "urac",
@@ -111,6 +111,16 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Dark desert caster trained only at Zul\u0027Farrak. Casts Life Drain and Curse."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "C"
     }
   ]
 }

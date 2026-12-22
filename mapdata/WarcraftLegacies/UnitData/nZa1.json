@@ -38,7 +38,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Aren,Awha"
+      "Value": "Aren"
     },
     {
       "Id": "ugol",
@@ -69,6 +69,19 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Twisted forest spirit that grows corrupted satyr buildings."
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "W"
     }
   ]
 }

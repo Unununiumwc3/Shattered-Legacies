@@ -132,6 +132,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "The first satyr and Lord of the Nightmare. A powerful demi-hero who cannot level, but can be re-summoned at Satyrnaar if slain.|n|n|cffffcc00Attacks land units.|r"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     }
   ],
   "NewId": "nZq0"

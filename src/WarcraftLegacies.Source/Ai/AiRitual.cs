@@ -155,8 +155,11 @@ namespace WarcraftLegacies.Source.Ai
         return false;
       }
 
-      var f = p.GetPlayerData().Faction;
-      return f != null && (f.Name == "Legion" || f.Name == "Scourge");
+      var data = p.GetPlayerData();
+      var f = data.Faction;
+      // 0.88.2: any bot on the Burning Legion team (Legion, Scourge, enslaved Forsaken, or Legion vassals/allies)
+      // can retrieve the Book of Medivh and channel the Legion summoning ritual.
+      return f != null && data.Team == TeamSetup.Legion;
     }
 
     // every second (scheduler)

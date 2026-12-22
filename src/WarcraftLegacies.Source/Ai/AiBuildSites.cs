@@ -10,12 +10,40 @@ namespace WarcraftLegacies.Source.Ai
     internal static Dictionary<string, int[]> Headquarters = new();
     private const float Safety = 1500f;
     private const int Lane = 64;
-    private const int MaxProbesPerVisit = 64;
+    private const int MaxProbesPerVisit = 96;
     private const float MinStartRadius = 256f;
     private const float RingStep = 192f;
     private const int RingClearancePad = 64;
     private const int GridStep = 64;
     private const int DefaultAnchorHalfWidth = 128;
+    private const float MaxOwnFallbackWalk = 5500f;
+    private const float MaxAllyFallbackWalk = 3500f;
+    private const float MaxAllyHomeWalk = 4000f;
+
+    internal static bool IsBadSite(AiBuildState state, float x, float y)
+    {
+      for (var i = 0; i < state.BadX.Count; i++)
+      {
+        if (SimpleBot.Clock < state.BadUntil[i] && Dist2(x, y, state.BadX[i], state.BadY[i]) < 224f * 224f)
+        {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    internal static bool OverlapsProject(AiBuildState state, float x, float y, int halfWidth)
+    {
+      for (var k = 0; k < state.Projects.Count; k++)
+      {
+        var project = state.Projects[k];
+        if (Overlaps(x, y, project.X, project.Y, halfWidth + HalfWidth(project.Type) + Lane))
+        {
+          return true;
+        }
+      }
+      return false;
+    }
 
     internal static int HalfWidth(int type)
     {
@@ -313,25 +341,37 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
       var walk = WalkingCosts(x, y);
+      // 0.88.2: prefer own CPs before allied CPs, and never send workers > 4000 walk units to an ally's base.
       var best = -1;
       var bestD = 0f;
-      for (var i = 0; i < cps.Count; i++)
+      for (var ownPass = 0; ownPass < 2 && best < 0; ownPass++)
       {
-        var u = cps[i].Unit;
-        if (!FriendlyCp(u, p) || AiRouteLive.CompAt(GetUnitX(u), GetUnitY(u)) != comp)
+        for (var i = 0; i < cps.Count; i++)
         {
-          continue;
-        }
-        var n = AiRoutes.NodeAt(GetUnitX(u), GetUnitY(u));
-        if (n < 0 || walk[n] < 0f)
-        {
-          continue;
-        }
-        var d = walk[n];
-        if ((best < 0 || d < bestD) && Safe(p, GetUnitX(u), GetUnitY(u)))
-        {
-          best = i;
-          bestD = d;
+          var u = cps[i].Unit;
+          if (ownPass == 0 ? GetOwningPlayer(u) != p : (!FriendlyCp(u, p) || GetOwningPlayer(u) == p))
+          {
+            continue;
+          }
+          if (AiRouteLive.CompAt(GetUnitX(u), GetUnitY(u)) != comp)
+          {
+            continue;
+          }
+          var n = AiRoutes.NodeAt(GetUnitX(u), GetUnitY(u));
+          if (n < 0 || walk[n] < 0f)
+          {
+            continue;
+          }
+          var d = walk[n];
+          if (ownPass == 1 && d > MaxAllyHomeWalk)
+          {
+            continue;
+          }
+          if ((best < 0 || d < bestD) && Safe(p, GetUnitX(u), GetUnitY(u)))
+          {
+            best = i;
+            bestD = d;
+          }
         }
       }
       if (best >= 0)
@@ -342,9 +382,9 @@ namespace WarcraftLegacies.Source.Ai
       return Safe(p, x, y);
     }
 
-    // 0.85.7 (N86d): secondary build anchor when the primary home pocket has no open placement (e.g. Ironforge's
-    // Menethil Harbour -> Wetlands / Ironforge / Dun Morogh). Picks the nearest reachable safe friendly CP or owned
-    // capital in the same walking component at least 1800 units from the full anchor.
+    // 0.85.7 (N86d) / 0.88.2: secondary build anchor when the primary home pocket has no open placement.
+    // Strictly prefers OWN CPs (<= 5500 walk) and owned Capitals (<= 5500 walk) before allowing a nearby allied CP
+    // (<= 3500 walk) so Ironforge never marches Masons 13,500 units south through creeps to Stormwind's Westfall.
     internal static bool FallbackAnchor(player p, int comp, float skipX, float skipY, unit worker, out float x, out float y)
     {
       x = 0f;
@@ -359,10 +399,11 @@ namespace WarcraftLegacies.Source.Ai
       var cps = ControlPointManager.Instance.GetAllControlPoints();
       var best = -1;
       var bestD = 0f;
+      // Pass 1: own CPs within MaxOwnFallbackWalk
       for (var i = 0; i < cps.Count; i++)
       {
         var u = cps[i].Unit;
-        if (!FriendlyCp(u, p))
+        if (GetOwningPlayer(u) != p || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
         {
           continue;
         }
@@ -372,7 +413,7 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
         var n = AiRoutes.NodeAt(cx, cy);
-        if (n < 0 || walk[n] < 0f || !Safe(p, cx, cy))
+        if (n < 0 || walk[n] < 0f || walk[n] > MaxOwnFallbackWalk || !Safe(p, cx, cy))
         {
           continue;
         }
@@ -390,6 +431,7 @@ namespace WarcraftLegacies.Source.Ai
         return true;
       }
 
+      // Pass 2: owned capitals within MaxOwnFallbackWalk
       var capitals = CapitalManager.GetAll();
       for (var k = 0; k < capitals.Count; k++)
       {
@@ -399,12 +441,49 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
         float hx = GetUnitX(home), hy = GetUnitY(home);
-        if (AiRouteLive.CompAt(hx, hy) == comp && Dist2(hx, hy, skipX, skipY) >= minSep2 && Safe(p, hx, hy))
+        if (AiRouteLive.CompAt(hx, hy) != comp || Dist2(hx, hy, skipX, skipY) < minSep2 || !Safe(p, hx, hy))
+        {
+          continue;
+        }
+        var n = AiRoutes.NodeAt(hx, hy);
+        if (n >= 0 && walk[n] >= 0f && walk[n] <= MaxOwnFallbackWalk)
         {
           x = hx;
           y = hy;
           return true;
         }
+      }
+
+      // Pass 3: nearby allied CP only (<= MaxAllyFallbackWalk) -- never march across a continent to an ally
+      for (var i = 0; i < cps.Count; i++)
+      {
+        var u = cps[i].Unit;
+        if (!FriendlyCp(u, p) || GetOwningPlayer(u) == p)
+        {
+          continue;
+        }
+        float cx = GetUnitX(u), cy = GetUnitY(u);
+        if (AiRouteLive.CompAt(cx, cy) != comp || Dist2(cx, cy, skipX, skipY) < minSep2)
+        {
+          continue;
+        }
+        var n = AiRoutes.NodeAt(cx, cy);
+        if (n < 0 || walk[n] < 0f || walk[n] > MaxAllyFallbackWalk || !Safe(p, cx, cy))
+        {
+          continue;
+        }
+        var d = walk[n];
+        if (best < 0 || d < bestD)
+        {
+          best = i;
+          bestD = d;
+        }
+      }
+      if (best >= 0)
+      {
+        x = GetUnitX(cps[best].Unit);
+        y = GetUnitY(cps[best].Unit);
+        return true;
       }
       return false;
     }
@@ -533,13 +612,9 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
+      // 0.88.2: never fall back to unbuildable walkable tiles (standard=false caused WC3 to accept and drop orders
+      // on water/stone/road tiles -> "worker idle before construction" loops for Orcs and Dalaran).
       CollectSites(p, state, sites, true);
-      if (sites.X.Count == 0 && !sites.Shore)
-      {
-        // Some custom structures permit normally unbuildable ground. Let the
-        // worker try walkable sites when the standard buildable-core search is empty.
-        CollectSites(p, state, sites, false);
-      }
     }
 
     private static int AnchorHalfWidth(float ax, float ay)
@@ -578,12 +653,15 @@ namespace WarcraftLegacies.Source.Ai
       {
         startRadius = MinStartRadius;
       }
-      for (var sample = 0; sample < 4; sample++)
+      // 0.88.2: scan concentric rings outward in order (0..11) instead of jumping randomly to r=2300,
+      // and verify local reachability so sites behind closed gates/walls (Greymane Wall, Orgrimmar cliffs) are skipped.
+      float[] anchorWalk = null;
+      for (var ring = 0; ring < 12; ring++)
       {
-        // Always check the closest ring outside anchor clearance; rotate outer rings over visits.
-        var ring = sample == 0 ? 0 : 1 + ((state.SearchPhase * 3 + sample - 1) % 11);
         var radius = startRadius + RingStep * ring;
-        for (var a = 0; a < 16; a++)
+        var angles = ring <= 4 ? 12 : 8;
+        var stepRad = 6.283185f / angles;
+        for (var a = 0; a < angles; a++)
         {
           if (state.ProbesThisVisit >= MaxProbesPerVisit)
           {
@@ -592,25 +670,22 @@ namespace WarcraftLegacies.Source.Ai
           state.ProbesThisVisit++;
           SimpleBot.ProdOps++;
           AiBuilder.SiteProbes++;
-          var angle = ((a * 5 + state.SearchPhase) % 16) * 0.392699f +
-                      ((ring + state.SearchPhase) % 2) * 0.196350f;
+          var angle = ((a * 5 + state.SearchPhase) % angles) * stepRad +
+                      ((ring + state.SearchPhase) % 2) * (stepRad * 0.5f);
           var x = sites.AnchorX + radius * Cos(angle);
           var y = sites.AnchorY + radius * Sin(angle);
-          // FindSites already checked Safe(p, AnchorX, AnchorY) at r=1500; skip redundant range enum for inner rings <=900.
-          if ((SimpleBot.Clock < state.BadUntil && Dist2(x, y, state.BadX, state.BadY) < 192f * 192f)
+          if (IsBadSite(state, x, y)
               || !(sites.Shore ? ShoreOpen(x, y, sites.Component) : FootprintOpen(x, y, standard, sites.HalfWidth)
                   && AiRouteLive.CompAt(x, y) == sites.Component && ExitOpen(x, y, rallyX, rallyY, sites.HalfWidth))
-              || !StructureClear(x, y, sites.HalfWidth) || (radius > 900f && !Safe(p, x, y)))
+              || !StructureClear(x, y, sites.HalfWidth) || (radius > 450f && !Safe(p, x, y)))
           {
             continue;
           }
-          var reserved = false;
-          for (var k = 0; k < state.Projects.Count; k++)
+          if (radius > 550f && !LocalPathOpen(sites.AnchorX, sites.AnchorY, x, y, radius, ref anchorWalk))
           {
-            var project = state.Projects[k];
-            reserved = reserved || Overlaps(x, y, project.X, project.Y, sites.HalfWidth + HalfWidth(project.Type) + Lane);
+            continue;
           }
-          if (!reserved)
+          if (!OverlapsProject(state, x, y, sites.HalfWidth))
           {
             sites.X.Add(x);
             sites.Y.Add(y);
@@ -621,6 +696,37 @@ namespace WarcraftLegacies.Source.Ai
           }
         }
       }
+    }
+
+    // 0.88.2: fast line-of-walk check with walking-graph fallback so workers never get ordered across a closed wall
+    // (like Greymane Wall south of Dalaran) or sheer cliff.
+    private static bool LocalPathOpen(float ax, float ay, float x, float y, float radius, ref float[] anchorWalk)
+    {
+      var steps = R2I(radius / 128f);
+      if (steps < 2)
+      {
+        steps = 2;
+      }
+      var direct = true;
+      for (var i = 1; i < steps; i++)
+      {
+        var t = (float)i / steps;
+        if (IsTerrainPathable(ax + (x - ax) * t, ay + (y - ay) * t, PATHING_TYPE_WALKABILITY))
+        {
+          direct = false;
+          break;
+        }
+      }
+      if (direct)
+      {
+        return true;
+      }
+      if (anchorWalk == null)
+      {
+        anchorWalk = WalkingCosts(ax, ay);
+      }
+      var node = AiRoutes.NodeAt(x, y);
+      return node >= 0 && anchorWalk[node] >= 0f && anchorWalk[node] <= radius * 2.2f + 1200f;
     }
 
     private static bool ShoreOpen(float x, float y, int component)
@@ -665,13 +771,21 @@ namespace WarcraftLegacies.Source.Ai
 
     private static bool FootprintOpen(float x, float y, bool standard, int halfWidth)
     {
-      var pathing = standard ? PATHING_TYPE_BUILDABILITY : PATHING_TYPE_WALKABILITY;
-      var extent = halfWidth - 16;
-      for (var dx = -1; dx <= 1; dx++)
+      // 0.88.2: test a 5x5 grid across the full footprint for BOTH buildability and walkability so buildings
+      // never clip unbuildable cliff seams, water tiles, or baked tree/doodad cells.
+      var extent = halfWidth - 12f;
+      var step = extent * 0.5f;
+      for (var dx = -2; dx <= 2; dx++)
       {
-        for (var dy = -1; dy <= 1; dy++)
+        var px = x + dx * step;
+        for (var dy = -2; dy <= 2; dy++)
         {
-          if (IsTerrainPathable(x + dx * extent, y + dy * extent, pathing))
+          var py = y + dy * step;
+          if (IsTerrainPathable(px, py, PATHING_TYPE_WALKABILITY))
+          {
+            return false;
+          }
+          if (standard && IsTerrainPathable(px, py, PATHING_TYPE_BUILDABILITY))
           {
             return false;
           }

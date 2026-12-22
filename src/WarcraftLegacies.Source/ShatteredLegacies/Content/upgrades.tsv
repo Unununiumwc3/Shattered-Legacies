@@ -373,12 +373,16 @@ RZbe	main	used	Quest Completed: Green-Skinned Brutes	(Sentinels)	Roch	demon	Repl
 RZbf	main	used	Pact of Gonk	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNRaider.blp	-
 RZbg	main	used	Pact of the Bear	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNBearForm.blp	-
 RZbh	main	used	Pact of the Eagle	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
-RZbi	main	used	Pact of the Lynx	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNTiger.blp	-
+RZbi	main	used	Pact of the Lynx	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNProwl.blp	-
 RZbj	main	used	Pact of the Drakkari	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNFrost.blp	-
 RZbk	main	used	Pact of the Sandfury	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSteelArmor.blp	-
 RZbl	main	used	Pact of Hakkar	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
 RZbm	main	used	Pact of Bwonsamdi	(Loa Pact)	Rhar	human	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-
 RZbn	main	used	Quest Completed: Visions of the Dark Prophet	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZbo	main	used	Quest Completed: The Amani	(Trolls)	Roch	demon	ReplaceableTextures\CommandButtons\BTNForestTrollShadowPriest.blp	-
+RZbp	main	used	Quest Completed: The Drakkari	(Trolls)	Roch	demon	ReplaceableTextures\CommandButtons\BTNIceTrollShadowPriest.blp	-
+RZbq	main	used	Quest Completed: The Sandfury	(Trolls)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDarkTrollShadowPriest.blp	-
+RZbr	main	used	Quest Completed: The Gurubashi	(Trolls)	Roch	demon	ReplaceableTextures\CommandButtons\BTNForestTrollShadowPriest.blp	-
 RZc1	main	used	Silvermoon Palace lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc2	main	used	The Violet Citadel is lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZc3	main	used	Stormwind Keep lost	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -582,12 +586,12 @@ Reuv	main	used	Ultravision	(Light Blue Research)(Brown Research)	Reuv	nightelf	R
 Rews	main	used	Well Spring	-	Rews	nightelf	ReplaceableTextures\CommandButtons\BTNWellSpring.blp	edob
 Rhac	main	used	Improved Masonry	(Yellow/Purple/Orange/Green/Dark Green Research)	Rhac	human	ReplaceableTextures\CommandButtons\BTNStoneArchitecture.blp	h03O,h048,h06F,h07O,h0A3,hZi7,hbla,hlum
 Rhan	main	used	Animal War Training	(Dark Green/Purple Research)	Rhan	human	ReplaceableTextures\CommandButtons\BTNAnimalWarTraining.blp	h06E,hbar
-Rhar	main	used	Copper Armor Plating	(Universal Upgrade)	Rhar	human	ReplaceableTextures\CommandButtons\BTNHumanArmorUpOne.blp	e010,eZa4,edob,h02N,h02Y,h03I,h03O,h048,+25
+Rhar	main	used	Copper Armor Plating	(Universal Upgrade)	Rhar	human	ReplaceableTextures\CommandButtons\BTNHumanArmorUpOne.blp	e010,eZa0,eZa1,eZa2,edob,h02N,h02Y,h03I,+27
 Rhcd	main	used	Cloud	(Quel'thalas)	Rhcd	human	ReplaceableTextures\CommandButtons\BTNCloudOfFog.blp	h03J
 Rhfl	main	used	Flare	(Ironforge)	Rhfl	human	ReplaceableTextures\CommandButtons\BTNFlare.blp	h07C,hZi5
 Rhfs	main	used	Fragmentation Shards	(Yellow Research)	Rhfs	human	ReplaceableTextures\CommandButtons\BTNFragmentationBombs.blp	h07C,hZi5
 Rhhb	main	used	Storm Hammers	(Khaz Modan)	Rhhb	human	ReplaceableTextures\CommandButtons\BTNStormHammer.blp	hgra
-Rhme	main	used	Copper Forged Weaponry	(Universal Upgrade)	Rhme	human	ReplaceableTextures\CommandButtons\BTNSteelMelee.blp	e010,eZa4,edob,h02N,h02Y,h03I,h03O,h048,+25
+Rhme	main	used	Copper Forged Weaponry	(Universal Upgrade)	Rhme	human	ReplaceableTextures\CommandButtons\BTNSteelMelee.blp	e010,eZa0,eZa1,eZa2,edob,h02N,h02Y,h03I,+27
 Rhpt	main	used	Priest Adept Training	(Quel'Thalas)	Rhpt	human	ReplaceableTextures\CommandButtons\BTNPriestAdept.blp	h034
 Rhri	main	used	Long Rifles	(Ironforge)	Rhri	human	ReplaceableTextures\CommandButtons\BTNDwarvenLongRifle.blp	h07C,hZi5
 Rhse	main	used	Magic Sentry	-	Rhse	human	ReplaceableTextures\CommandButtons\BTNMagicalSentry.blp	h035
@@ -1023,7 +1027,7 @@ Rnsi	stock	used	Abolish Magic	-	Rnsi	naga	ReplaceableTextures\CommandButtons\BTN
 Roch	stock	unused	Chaos	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 Rome	stock	used	Steel Melee Weapons	-	Rome	orc	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 Ropm	stock	used	Backpack	(Orc)	Ropm	orc	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	-
-Rora	stock	used	Steel Ranged Weapons	-	Rora	orc	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
+Rora	stock	unused	Steel Ranged Weapons	-	Rora	orc	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 Rotr	stock	used	Troll Regeneration	-	Rotr	orc	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	-
 Ruac	stock	used	Cannibalize	-	Ruac	undead	ReplaceableTextures\CommandButtons\BTNCannibalize.blp	-
 Ruar	stock	used	Unholy Armor	-	Ruar	undead	ReplaceableTextures\CommandButtons\BTNUnholyArmor.blp	-

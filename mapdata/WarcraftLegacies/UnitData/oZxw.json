@@ -151,7 +151,7 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": ""
+      "Value": "RZbq"
     },
     {
       "Id": "utip",
@@ -162,6 +162,24 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Sandfury chieftain of Zul\u0027Farrak. Wields Sandstorm Clap, Desert Resilience, and Crushing Blow. Limit 1."
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 2
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Z"
     }
   ]
 }
