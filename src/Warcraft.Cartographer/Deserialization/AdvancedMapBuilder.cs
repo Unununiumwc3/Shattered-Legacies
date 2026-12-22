@@ -9,6 +9,7 @@ using War3Net.IO.Mpq;
 using Warcraft.Cartographer.Extensions;
 using Warcraft.Cartographer.IO;
 using Warcraft.Cartographer.Paths;
+using Warcraft.Cartographer.Variants;
 using CoreSystemProvider = CSharpLua.CoreSystem.CoreSystemProvider;
 
 namespace Warcraft.Cartographer.Deserialization;
@@ -20,6 +21,8 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
 {
   private const string GraphicsApi = "Direct3D9";
 
+  private bool IsPatch3 => options.Patch3UnitDataPath is not null; // [SL] 0.88.3: --variant patch3
+
   /// <summary>
   /// Builds a Warcraft 3 map based on the provided inputs and saves it as an MPQ archive to the published maps directory.
   /// </summary>
@@ -27,7 +30,7 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
   {
     SupplementMap(map);
 
-    var mapBuilder = new MapBuilder(map);
+    var mapBuilder = IsPatch3 ? new Patch3MapBuilder(map) : new MapBuilder(map); // [SL] 0.88.3
 
     foreach (var additionalFileDirectory in additionalFileDirectories)
     {
@@ -41,7 +44,15 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
       ListFileCreateMode = MpqFileCreateMode.Overwrite
     };
 
-    mapBuilder.Build(options.PublishedMapPath, archiveCreateOptions);
+    if (mapBuilder is Patch3MapBuilder patch3Builder)
+    {
+      patch3Builder.BuildPatch3(options.PublishedMapPath, archiveCreateOptions);
+    }
+    else
+    {
+      mapBuilder.Build(options.PublishedMapPath, archiveCreateOptions);
+    }
+
     Console.WriteLine($"Published map archive to {Path.GetFullPath(options.PublishedMapPath)}.");
   }
 
@@ -59,6 +70,10 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
     }
 
     map.BuildDirectory(options.W3XFolderPath, additionalFiles);
+    if (IsPatch3 && map.Info != null)
+    {
+      File.WriteAllBytes(Path.Combine(options.W3XFolderPath, MapInfo.FileName), Patch3Info.Write(map.Info));
+    }
 
     Console.WriteLine($"Exported map folder to {Path.GetFullPath(options.W3XFolderPath)}.");
     if (options.ShouldLaunch)
@@ -90,6 +105,16 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
     if (options.ShouldMigrate)
     {
       ApplyMigrations(map);
+    }
+
+    if (IsPatch3)
+    {
+      if (map.Info != null)
+      {
+        map.Info.MapName += Patch3Data.TitleSuffix;
+      }
+
+      Patch3Data.AddUnits(map, options.Patch3UnitDataPath!);
     }
   }
 

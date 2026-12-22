@@ -16,9 +16,11 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ## Check now (0.88.3)
 
-- [you] **Ironforge builds at home (`-autodump`)**: the first Mustering Hall must stand NE of the Mining Colony (~`12192,-3040`), the next big buildings across the bridge (~`13344,-3232`, `12832,-1760`, `13984,-2976`), taverns / towers on the island. Log: `builder: Ironforge ordered ... at x,y`; `home full for <building> -> overflow anchor` only after about eight big buildings. `buildFail=(searching home for ...)` for up to ~2 min is normal.
+- [you] **Garek test, map built with `--variant patch3`**: the map starts; `-testkit garek` shows him (`UZgk`) with model and icon; every skill can be learned to level 2 and cast; note which numbered figure behind him is the right Garek (`Ugrk` is inferred from its name). Look at Classic, Definitive and Reforged graphics.
+- [ai] **After the Garek test**: own ability ids with values for our heroes, the version for the normal map, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids.
+- [you] **Ironforge builds at home (`-autodump`)**: Mustering Hall north of the Mining Colony (~`12192,-2976`), next big building south of it (~`12192,-3808`), then right across the bridge (~`12960,-2912`); taverns / towers on the island. No `home full ... overflow anchor` for the first ~15 buildings, units still leave the island and the shipyard. `buildFail=(searching home for ...)` for up to ~1 min is normal.
 - [you] **Other bots after 0.88.3**: home is now the hall, not the first worker, and stays there when a quest hands over another hall; confirm nobody stops building (a besieged HQ waits 90 s before it builds elsewhere).
-- [ai] **Fork spell requirements are dropped (0.88.2 bug, cause found)**: `SlAiSpells.ReqId/ReqLvl` are generated, but `AiApi.AddSpellData` / `AiSpellBook.Add` pass `null` -> `AZfa` (`RZf5` lv2) and `AZxc` (`RZx2` lv1) are still ordered before the research.
+- [you] **Fork spells (0.88.3)**: `## SPELLS` shows no refusals on `AZfa` and `AZxc` before their research.
 
 ## Check now (0.88.2)
 

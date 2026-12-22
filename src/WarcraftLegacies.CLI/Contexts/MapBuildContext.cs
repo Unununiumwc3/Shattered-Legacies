@@ -1,5 +1,6 @@
 ﻿using System;
 using Warcraft.Cartographer.Deserialization;
+using Warcraft.Cartographer.Variants;
 using WarcraftLegacies.CLI.Migrations;
 using WarcraftLegacies.CLI.Settings;
 
@@ -34,6 +35,8 @@ internal sealed class MapBuildContext : MapCommandContext
         System.IO.Path.GetFileNameWithoutExtension(output) + "-" + Locale + System.IO.Path.GetExtension(output));
     }
 
+    ApplyVariant();
+
     AdvancedMapBuilderOptions.MapMigrations = MapMigrationProvider.GetMapMigrations();
 
     var mapConverterOptions = DefaultOptionsFactory.CreateMapDataToMapConverterOptions(Paths, Locale);
@@ -66,6 +69,26 @@ internal sealed class MapBuildContext : MapCommandContext
       default:
         throw new ArgumentOutOfRangeException($"Unsupported output kind: {OutputKind}");
     }
+  }
+
+  // [SL] 0.88.3
+  private void ApplyVariant()
+  {
+    if (Variant is null)
+    {
+      return;
+    }
+
+    if (Variant != Patch3Data.Name)
+    {
+      throw new ArgumentException($"Unknown variant '{Variant}'. Known: {Patch3Data.Name}.");
+    }
+
+    var output = AdvancedMapBuilderOptions.PublishedMapPath;
+    AdvancedMapBuilderOptions.PublishedMapPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(output)!,
+      System.IO.Path.GetFileNameWithoutExtension(output) + "-" + Variant + System.IO.Path.GetExtension(output));
+    AdvancedMapBuilderOptions.Patch3UnitDataPath = Paths.MapDataPathOptions.UnitDataPath + "." + Variant;
+    Console.WriteLine("Building the patch 3.0 variant (game data version Forsaken Kingdom).");
   }
 }
 

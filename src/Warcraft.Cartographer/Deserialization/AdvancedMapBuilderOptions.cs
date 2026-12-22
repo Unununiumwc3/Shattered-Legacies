@@ -77,6 +77,11 @@ public sealed class AdvancedMapBuilderOptions
   public IEnumerable<IMapMigration> MapMigrations { get; set; } = [];
 
   /// <summary>
+  /// [SL] 0.88.3: the folder with the unit data of the patch 3.0 variant, or null for the normal map.
+  /// </summary>
+  public string? Patch3UnitDataPath { get; set; }
+
+  /// <summary>
   /// If true, relevant destination folders will be deleted before exporting W3X folders.
   /// </summary>
   public bool DeleteDestination { get; set; }

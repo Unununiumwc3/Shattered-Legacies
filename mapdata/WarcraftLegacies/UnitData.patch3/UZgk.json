@@ -1,0 +1,41 @@
+{
+  "OldId": "Ugrk",
+  "NewId": "UZgk",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Deathguard Captain"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Garek Bandarion"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AUsw,AUbd,AUbr,AUvg"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

@@ -159,7 +159,8 @@ namespace WarcraftLegacies.Source.Ai
     }
 
     public static void AddBuildData(Dictionary<int, int[]> menus, Dictionary<int, int[]> products,
-      Dictionary<int, int[]> upgrades, Dictionary<int, int[]> required, Dictionary<int, int> halfWidth)
+      Dictionary<int, int[]> upgrades, Dictionary<int, int[]> required, Dictionary<int, int> halfWidth,
+      HashSet<int> needsBuildable)
     {
       Merge(AiBuildData.Menus, menus);
       Merge(AiBuildData.Products, products);
@@ -169,14 +170,18 @@ namespace WarcraftLegacies.Source.Ai
       {
         AiBuildData.HalfWidth[entry.Key] = entry.Value;
       }
+      foreach (var type in needsBuildable)
+      {
+        AiBuildData.NeedsBuildable.Add(type);
+      }
     }
 
     // 0.70.0: Channel spells of a fork's units for the bot's spellcasting (AiSpells); same columns as AiSpellData
     // (tools/shattered-legacies/ai/gen_spells.py writes both). A row for an ability already in the table replaces it.
     public static void AddSpellData(int[] id, int[] kind, int[] who, int[] min, int[] radius, int[] flags,
-      string[] order, int[] carrierType, int[] carrierRow)
+      string[] order, int[] carrierType, int[] carrierRow, int[] reqId, int[] reqLvl)
     {
-      AiSpellBook.Add(id, kind, who, min, radius, flags, order, carrierType, carrierRow);
+      AiSpellBook.Add(id, kind, who, min, radius, flags, order, carrierType, carrierRow, reqId, reqLvl);
     }
 
     // 0.72.0: a debug chat command of the fork ("-testkit ..."), gated like the bot's control commands (AiDebug.Access:

@@ -21,6 +21,7 @@ because they travel with the bot's pull request.
 | `Setup/GameSetup.cs` | `ShatteredLegaciesSetup.Setup()` call | 0.39.10 |
 | `Setup/GameSetup.cs` | no game-mode vote: Closed Alliance forced at 59 s (the bot's difficulty vote uses the freed slot, W5 in `Ai/WORKAROUNDS.md`) | 0.39.1 |
 | `Warcraft.Cartographer/Deserialization/AdvancedMapBuilder.cs` | map title from `Info.json` + version | 0.39.9 |
+| `Warcraft.Cartographer/Deserialization/AdvancedMapBuilder.cs`, `AdvancedMapBuilderOptions.cs`, `WarcraftLegacies.CLI/Commands/MapCommand.cs`, `Contexts/MapBuildContext.cs`, `MapCommandContext.cs` (new: `Warcraft.Cartographer/Variants/`) | `--variant patch3`: the patch 3.0 map | 0.88.3 |
 | `WarcraftLegacies.CLI/Settings/MapSettings.cs`, `DefaultOptionsFactory.cs` | optional published file name per map | 0.39.9 (marked 0.52) |
 | `WarcraftLegacies.CLI/appsettings.json` (no comments possible) | version, published file name `ShatteredLegacies-BotifiedRealm` | 0.39.9 |
 | `GameLogic/DisplayIntroText.cs`, `GameLogic/InfoQuests.cs`, `Setup/HintSetup.cs` | fork title and notice | 0.39.9 |

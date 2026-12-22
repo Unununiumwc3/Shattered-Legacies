@@ -345,5 +345,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1968858416, 160 }, // uZe0
       { 1968858726, 160 }, // uZff
     };
+
+    internal static readonly HashSet<int> NeedsBuildable = new()
+    {
+      1700421936, // eZa0
+      1700421937, // eZa1
+      1700421938, // eZa2
+      1700421939, // eZa3
+      1700421940, // eZa4
+      1700421941, // eZa5
+    };
   }
 }

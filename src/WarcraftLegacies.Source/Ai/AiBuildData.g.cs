@@ -1306,5 +1306,10 @@ namespace WarcraftLegacies.Source.Ai
       { 2035043380, 64 }, // yLL4
       { 2053255217, 64 }, // zb01
     };
+
+    internal static readonly HashSet<int> NeedsBuildable = new()
+    {
+      1697656880, // e000
+    };
   }
 }

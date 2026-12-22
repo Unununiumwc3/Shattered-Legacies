@@ -42,7 +42,7 @@ Bot movement
 19. Read `src/WarcraftLegacies.Source/Ai/README.md` "Already tried" before proposing a movement change.
 
 Process
-20. One change per build while hunting a bug; never an unversioned drop.
+20. One change per build while hunting a bug; the version is raised only when the maintainer asks (AGENTS.md).
 21. After a change to code that runs in the first minute: one multiplayer game with two clients.
 
 Review (0.85.0)
@@ -514,6 +514,9 @@ What cost the most games to find out. Details and numbers: `src/WarcraftLegacies
   10x10 cells: 32 mod 64; even ones: 0 mod 64). A sampled point that passes can snap onto a blocked tile, and a tight
   home has a handful of valid tiles that samples miss. "Not found yet" is not "full": 0.85.7 and 0.88.2 tuned the
   fallback distance while the home search itself could never succeed. Replay the search on `PathingMap.json` first.
+- **"Buildable" depends on the building (0.88.3)**: this map sets `upap` = `unwalkable` on nearly all buildings, so they
+  may stand on ground the pathing map calls unbuildable (0x08). `map_query.py buildable` is the stock rule, not ours; read
+  the object's `upap` first. War3Api's generated names of `upap` / `upar` are swapped.
 - **Offline replay beats guessing**: the Dark Portal bug (0.48.5) was found by replaying the planner's two Dijkstra
   searches in Python on `AiRoutes.g.cs` + the dump's NODES / portal list (owner names with spaces broke the first regex
   -- parse `own=(.*?) unc=`).

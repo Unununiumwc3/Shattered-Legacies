@@ -638,14 +638,14 @@ namespace WarcraftLegacies.Source.Ai
         return;
       }
 
-      // 0.88.2: never fall back to unbuildable walkable tiles (standard=false caused WC3 to accept and drop orders
-      // on water/stone/road tiles -> "worker idle before construction" loops for Orcs and Dalaran).
       if (sites.Shore)
       {
         CollectSites(p, state, sites, true);
         return;
       }
-      // 0.88.3: the ring search is for roomy bases. Once it failed at an anchor, AiBuildGrid tests every build tile there.
+      // 0.88.3: the ring search is for roomy bases and takes standard buildable ground only (keeps streets free). Once
+      // it failed at an anchor, AiBuildGrid tests every tile there, on all ground this building may stand on. (0.88.2
+      // had dropped walkable-but-unbuildable ground altogether: most of Menethil's island, the maintainer builds there.)
       if (AiBuildGrid.Find(state, sites) == null)
       {
         if (state.ProbesThisVisit >= MaxProbesPerVisit)
@@ -667,7 +667,8 @@ namespace WarcraftLegacies.Source.Ai
     {
       for (var i = sites.X.Count - 1; i >= 0; i--)
       {
-        if (IsBadSite(state, sites.X[i], sites.Y[i]) || !StructureClear(sites.X[i], sites.Y[i], sites.HalfWidth))
+        if (IsBadSite(state, sites.X[i], sites.Y[i]) || !StructureClear(sites.X[i], sites.Y[i], sites.HalfWidth)
+            || (!sites.Shore && !AiBuildGrid.PassageOpen(state, sites.X[i], sites.Y[i], sites.HalfWidth)))
         {
           sites.X.RemoveAt(i);
           sites.Y.RemoveAt(i);
@@ -679,11 +680,6 @@ namespace WarcraftLegacies.Source.Ai
     internal static bool SiteSafe(player p, AiBuildCandidates sites, float x, float y)
     {
       return Dist2(x, y, sites.AnchorX, sites.AnchorY) <= 450f * 450f || Safe(p, x, y);
-    }
-
-    internal static bool AnyExit(float x, float y, int halfWidth)
-    {
-      return ExitOpen(x, y, x + 1000f, y, halfWidth) || ExitOpen(x, y, x - 1000f, y, halfWidth);
     }
 
     // The walking graph reaches (x, y) without a long way round (another shore, the other side of a wall). Replaces
@@ -777,7 +773,8 @@ namespace WarcraftLegacies.Source.Ai
           {
             continue;
           }
-          if (!OverlapsProject(state, x, y, sites.HalfWidth))
+          if (!OverlapsProject(state, x, y, sites.HalfWidth)
+              && (sites.Shore || AiBuildGrid.PassageOpen(state, x, y, sites.HalfWidth)))
           {
             sites.X.Add(x);
             sites.Y.Add(y);

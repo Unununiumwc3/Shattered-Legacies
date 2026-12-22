@@ -144,7 +144,8 @@ into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `g
   the same delivery), verified with `git apply --check`
   on a clean worktree of the base. He downloads it to `~/Downloads/` and runs the commands given in the reply; he
   cannot run `.ps1` scripts in Windows, only paste PowerShell commands.
-- **Every drop gets a version**, docs-only drops too (since 0.80.2): `AiSetup.Build` (`Ai/AiSetup.cs`) AND
+- **The version is raised only when the maintainer asks for it** (since 0.88.3; before: every drop). Until then a drop
+  extends the current version's changelog entry. Where it lives: `AiSetup.Build` (`Ai/AiSetup.cs`) AND
   `MapSettings.Version` in `src/WarcraftLegacies.CLI/appsettings.json` (`v<build>`). `0.MINOR.PATCH`: feature build =
   MINOR, fix / small build = PATCH (whole numbers, 0.39.9 -> 0.39.10).
 - **One `CHANGELOG.md`**: one entry per version with a **Map** and a **Bot** part (leave out a part that has nothing).

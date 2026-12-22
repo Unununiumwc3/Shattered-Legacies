@@ -38,6 +38,7 @@ namespace WarcraftLegacies.Source.Ai
     internal bool AnchorFailed;
     internal int Component;
     internal int HalfWidth;
+    internal bool NeedsBuildable; // 0.88.3: this type may not stand on walkable but unbuildable ground
     internal bool Shore;
     internal bool Searching; // 0.88.3: no site YET -- never a reason to leave the home
     internal readonly List<float> X = new();
@@ -216,7 +217,7 @@ namespace WarcraftLegacies.Source.Ai
       return AiBuildSites.AnyHallNear(p, types, s.HomeX, s.HomeY, 1900f) != null;
     }
 
-    private static int OverflowKey(int comp, int halfWidth) => comp * 1024 + halfWidth;
+    private static int OverflowKey(int comp, int halfWidth, bool strict) => comp * 1024 + halfWidth + (strict ? 1 : 0);
 
     private static AiBuildProject ProjectForEvent(unit building, out AiBuildState state)
     {
@@ -1246,6 +1247,7 @@ namespace WarcraftLegacies.Source.Ai
       var sawSite = false;
       var searching = false;
       var halfWidth = AiBuildSites.HalfWidth(type);
+      var strict = AiBuildData.NeedsBuildable.Contains(type);
       var rejectedOrders = 0;
       // Try each worker; a worker may have been carried across a sea or may have a different build menu.
       for (var w = 0; w < workers.Count; w++)
@@ -1257,7 +1259,7 @@ namespace WarcraftLegacies.Source.Ai
         }
         sawWorker = true;
         var comp = AiRouteLive.CompAt(GetUnitX(worker), GetUnitY(worker));
-        var overflow = OverflowKey(comp, halfWidth);
+        var overflow = OverflowKey(comp, halfWidth, strict);
         float ax = fixedX, ay = fixedY;
         if (fixedAnchor)
         {
@@ -1310,7 +1312,7 @@ namespace WarcraftLegacies.Source.Ai
           {
             var cached = s.Sites[k];
             if (cached.AnchorX == ax && cached.AnchorY == ay && cached.Component == comp && cached.Shore == s.Shore
-                && cached.HalfWidth == halfWidth)
+                && cached.HalfWidth == halfWidth && cached.NeedsBuildable == strict)
             {
               sites = cached;
               break;
@@ -1330,6 +1332,7 @@ namespace WarcraftLegacies.Source.Ai
             sites.Component = comp;
             sites.Shore = s.Shore;
             sites.HalfWidth = halfWidth;
+            sites.NeedsBuildable = strict;
             AiBuildSites.FindSites(p, s, sites);
             if (sites.X.Count > 0)
             {

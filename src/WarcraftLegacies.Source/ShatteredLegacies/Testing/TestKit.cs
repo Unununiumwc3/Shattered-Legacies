@@ -88,6 +88,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
           SetUnitState(u, UNIT_STATE_MANA, GetUnitState(u, UNIT_STATE_MAX_MANA));
         }
       }
+      else if (what == "garek")
+      {
+        Garek(p, x, y);
+      }
       else if (what == "items")
       {
         for (var i = 0; i < Items.Length; i++)
@@ -131,7 +135,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
 
       DisplayTimedTextToPlayer(p, 0, 0, 10, "-testkit " + what + ": spawned (kits = WL 5.0.4 hero kits, items = "
         + "artifacts, foes = 8 hostile footmen, flyers = unflyable-terrain test [hgry + zeppelin + Footman/Rifleman/Ensnare/Web], "
-        + "dalaran = shield, Way Gates, caster teleport, council = Wise Council heroes: learn it to level 2 by hand)");
+        + "dalaran = shield, Way Gates, caster teleport, council = Wise Council heroes: learn it to level 2 by hand, garek = Garek Bandarion [3.0 map only])");
+    }
+
+    // 0.88.3: Garek Bandarion (UZgk) exists only in the map built with "--variant patch3". Skill points are free: learn
+    // every skill to level 2 by hand. Behind him the unchanged 3.0 units that could be him, with their ids, and foes.
+    private static void Garek(player p, float x, float y)
+    {
+      var garek = CreateUnit(p, FourCC("UZgk"), x, y, 270f);
+      if (garek == null || GetUnitTypeId(garek) == 0)
+      {
+        DisplayTimedTextToPlayer(p, 0, 0, 20, "Garek (UZgk) does not exist here: build the map with --variant patch3.");
+      }
+      else
+      {
+        SetHeroLevel(garek, HeroLevel, false);
+        SetUnitState(garek, UNIT_STATE_MANA, GetUnitState(garek, UNIT_STATE_MAX_MANA));
+      }
+
+      var forms = new[] { "Ugrk", "Ugr2", "Ugr3", "Hctl", "Hct1", "Hctr", "Uctl", "Npal" };
+      for (var i = 0; i < forms.Length; i++)
+      {
+        var u = CreateUnit(p, FourCC(forms[i]), x - 600f + 170f * i, y + 350f, 270f);
+        var found = u != null && GetUnitTypeId(u) != 0;
+        DisplayTimedTextToPlayer(p, 0, 0, 60, I2S(i + 1) + ". " + forms[i] + ": "
+          + (found ? GetHeroProperName(u) + " (" + GetUnitName(u) + ")" : "missing"));
+      }
+
+      for (var i = 0; i < 6; i++)
+      {
+        CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x - 200f + 80f * i, y - 700f, 90f);
+      }
     }
 
     // 0.82.0 (TODO C6): one-unit walking-flyer test -- Gryphon Rider (hgry: umvt=foot, utar=air) vs ground melee

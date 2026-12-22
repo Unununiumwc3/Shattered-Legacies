@@ -5,16 +5,24 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
-## 0.88.3 - Bot builder: tight homes are searched tile by tile (Ironforge builds at Menethil Harbour)
+## 0.88.3 - Bot builder: tight homes are searched tile by tile on all ground a building may use (Ironforge builds at Menethil Harbour)
+
+### Map
+
+- **`publish WarcraftLegacies --variant patch3` (test build)**: a second map file (`...-patch3.w3x`, title suffix `[3.0]`) with the game data version "Forsaken Kingdom" (`war3map.w3i` format 39, `Variants/Patch3Info.cs`; no new packages). Without the option the packed files are the same as before (compared file by file).
+- **Garek Bandarion (`UZgk`, base `Ugrk`), 3.0 map only**: Relentless Cleave, Undying Defiance, Battering Ram, Grim Conviction with their campaign values; normal inventory, no equipment. `-testkit garek` creates him. No faction, bot or quest uses him yet.
 
 ### Bot
 
-- **Cause (offline replay of the site search on `PathingMap.json`)**: 0.88.2 limited how far a worker may be sent, but Ironforge still never found a site at home. On Menethil's island only 5 grid positions (one real slot) take a 6x6 building. The ~96 sampled points missed them; the only point that passed snaps to `12256,-2976`, where an invisible blocker stands. Each failed search opened an overflow anchor for 120 s, for ALL building types.
-- **`AiBuildGrid.cs` (new)**: when the ring search finds nothing within 900 of the anchor, every 64-unit build tile up to 2432 around it is tested, nearest first, every pathing cell of the footprint. 800 tiles per visit, progress kept in `AiBuildState.Scans`. An unfinished search, used-up probes or a base under attack mean "wait", no longer "home is full".
+- **Cause**: nearly all buildings of this map may stand on ANY walkable ground (`upap` "Placement Prevented By" = `unwalkable`; stock WC3: `unbuildable`; 474 preplaced buildings stand on unbuildable ground). 0.88.2 removed the bot's search on such ground, so most of Menethil's island counted as full; each failed search opened an overflow anchor for 120 s, for ALL building types.
+- **`NeedsBuildable` (`gen_build_data.py`, `AiBuildData.g.cs`, `SlBuildData.g.cs`)**: generated list of the few types that do need buildable ground; all others are tested for walkability only.
+- **`AiBuildGrid.cs` (new)**: when the ring search (buildable ground, keeps streets free) finds nothing within 900 of the anchor, every 64-unit build tile up to 2432 around it is tested, nearest first. 800 tiles per visit, progress kept in `AiBuildState.Scans`. An unfinished search, used-up probes or a base under attack mean "wait", no longer "home is full".
+- **`PassageOpen`**: a site is refused if it would cut the free ground around it in two (bridge, street, gate) or leave less than 96 units of way; also knows ordered buildings, trees and the invisible pathing blockers. Offline replay: 15 buildings within 1924 of the Mining Colony, nothing cut off.
 - **Ring search**: tests the position WC3 really uses (snapped to the build grid) and stops at radius 900; `ShortWalk` (walking graph) replaces `LocalPathOpen`, whose 128-unit samples stepped over narrow water.
-- **Overflow**: per footprint (a full home for barracks no longer sends farms away), only when no site exists and WC3 refused none in this visit, distances from the home instead of from the worker. Cached sites covered by the building just finished cause a new search, not an overflow.
+- **Overflow**: per footprint, only when no site exists and WC3 refused none in this visit, distances from the home instead of from the worker. Cached sites covered by the building just finished cause a new search, not an overflow.
 - **Home**: the hall next to the first worker (was: that worker's position); it stays when a quest hands over another hall (The Great Forge) while the own one stands; a besieged HQ waits 90 s.
-- **Bad sites**: only the failed tile (was 224 around it, the whole Menethil slot), 32 kept; places WC3 refuses at once are remembered for 120 s.
+- **Bad sites**: only the failed tile (was 224 around it), 32 kept; places WC3 refuses at once are remembered for 120 s.
+- **Tech-gated spells of the fork**: `SlAiSpells.ReqId/ReqLvl` were generated in 0.88.2 but `AiApi.AddSpellData` dropped them; `AZfa` (`RZf5` lv2) and `AZxc` (`RZx2`) are no longer ordered before their research.
 
 ## 0.88.2 - Bug fixes: Trolls start & Loa Shrine, worker lumber removal, Satyrnaar conquest & upgrades, Hourglass attack/layout, CP anti-air, fallback starting CPs, Legion Book ritual & bot builder fixes
 

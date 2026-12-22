@@ -33,10 +33,10 @@ namespace WarcraftLegacies.Source.Ai
 
     // AiApi.AddSpellData: rows of a fork; an ability already in the table is replaced
     internal static void Add(int[] id, int[] kind, int[] who, int[] min, int[] radius, int[] flags, string[] order,
-      int[] carrierType, int[] carrierRow)
+      int[] carrierType, int[] carrierRow, int[] reqId, int[] reqLvl)
     {
       Ensure();
-      AddRows(id, kind, who, min, radius, flags, order, carrierType, carrierRow, null, null);
+      AddRows(id, kind, who, min, radius, flags, order, carrierType, carrierRow, reqId, reqLvl);
     }
 
     private static void AddRows(int[] id, int[] kind, int[] who, int[] min, int[] radius, int[] flags, string[] order,
@@ -66,8 +66,8 @@ namespace WarcraftLegacies.Source.Ai
         Radius[row] = radius[i];
         Flags[row] = flags[i];
         OrderNo[row] = order[i] == "" ? id[i] : OrderId(order[i]); // 0.71.0: "" = item-based, ordered by its id
-        ReqId[row] = reqId != null && i < reqId.Length ? reqId[i] : 0;
-        ReqLvl[row] = reqLvl != null && i < reqLvl.Length ? reqLvl[i] : 0;
+        ReqId[row] = reqId[i];
+        ReqLvl[row] = reqLvl[i];
         global[i] = row;
       }
 

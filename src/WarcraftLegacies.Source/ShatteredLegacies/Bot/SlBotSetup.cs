@@ -34,9 +34,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       // Enterprise's heroes -- Gallywix first. 0.58: the Enterprise is a faction of its own with the 24p goblin tree
       // (KezanEnterpriseObjects); Katherine comes along by the fallback.
       AiApi.AddProductionData(SlAiData.Trains, SlAiData.AltarHeroes, SlAiData.Requires, SlAiData.HeroSkills);
-      AiApi.AddBuildData(SlBuildData.Menus, SlBuildData.Products, SlBuildData.Upgrades, SlBuildData.Required, SlBuildData.HalfWidth);
+      AiApi.AddBuildData(SlBuildData.Menus, SlBuildData.Products, SlBuildData.Upgrades, SlBuildData.Required, SlBuildData.HalfWidth,
+        SlBuildData.NeedsBuildable);
       AiApi.AddSpellData(SlAiSpells.Id, SlAiSpells.Kind, SlAiSpells.Who, SlAiSpells.Min, SlAiSpells.Radius, SlAiSpells.Flags,
-        SlAiSpells.Order, SlAiSpells.CarrierType, SlAiSpells.CarrierRow); // 0.70.0: fork Channel spells (gen_spells.py)
+        SlAiSpells.Order, SlAiSpells.CarrierType, SlAiSpells.CarrierRow,
+        SlAiSpells.ReqId, SlAiSpells.ReqLvl); // 0.70.0: fork Channel spells (gen_spells.py)
       foreach (var def in TimelineCatalog.All)
       {
         if (def.Hq.Length > 0)

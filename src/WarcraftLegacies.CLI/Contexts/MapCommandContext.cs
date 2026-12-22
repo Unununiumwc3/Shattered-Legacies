@@ -15,6 +15,11 @@ internal abstract class MapCommandContext(string mapName, IncludeFromMap include
   /// </summary>
   public string Locale { get; set; }
 
+  /// <summary>
+  /// [SL] 0.88.3: <c>patch3</c>, or <see langword="null"/> for the normal map.
+  /// </summary>
+  public string Variant { get; set; }
+
   public abstract void Execute();
 
   /// <summary>

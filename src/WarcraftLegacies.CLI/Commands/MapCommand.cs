@@ -39,10 +39,18 @@ internal sealed class MapCommand<T> : Command where T : MapCommandContext
         "When omitted, the base map data is used unchanged."
     };
 
+    // [SL] 0.88.3
+    Option<string> variantOption = new("--variant")
+    {
+      Description = "'patch3' builds a separate map file that uses the game data of patch 3.0 (Forsaken Kingdom). " +
+        "When omitted, the normal map is built."
+    };
+
     Add(mapNameArg);
     Add(includeFromMapOption);
     Add(deleteDestinationOption);
     Add(localeOption);
+    Add(variantOption);
 
     SetAction(result =>
     {
@@ -53,6 +61,7 @@ internal sealed class MapCommand<T> : Command where T : MapCommandContext
       var ctx = CreateContext(result.GetValue(mapNameArg), includeFromMap, deleteDestination);
       Configure?.Invoke(ctx);
       ctx.Locale = locale;
+      ctx.Variant = result.GetValue(variantOption);
       ctx.Execute();
     });
   }
