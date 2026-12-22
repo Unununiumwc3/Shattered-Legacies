@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.2.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.3.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -14,12 +14,18 @@ keep their IDs (B1, I3, C4 ...).
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
+## Check now (0.88.3)
+
+- [you] **Ironforge builds at home (`-autodump`)**: the first Mustering Hall must stand NE of the Mining Colony (~`12192,-3040`), the next big buildings across the bridge (~`13344,-3232`, `12832,-1760`, `13984,-2976`), taverns / towers on the island. Log: `builder: Ironforge ordered ... at x,y`; `home full for <building> -> overflow anchor` only after about eight big buildings. `buildFail=(searching home for ...)` for up to ~2 min is normal.
+- [you] **Other bots after 0.88.3**: home is now the hall, not the first worker, and stays there when a quest hands over another hall; confirm nobody stops building (a besieged HQ waits 90 s before it builds elsewhere).
+- [ai] **Fork spell requirements are dropped (0.88.2 bug, cause found)**: `SlAiSpells.ReqId/ReqLvl` are generated, but `AiApi.AddSpellData` / `AiSpellBook.Add` pass `null` -> `AZfa` (`RZf5` lv2) and `AZxc` (`RZx2` lv1) are still ordered before the research.
+
 ## Check now (0.88.2)
 
 - [you] **Trolls polish**: verify Vol'jin prebuilt lv1 with no starting fighting units and Zalazane moved south (`-7744, -6528`, no minute-0 aggro); verify `BTNProwl.blp` icon on Pact of the Lynx (no green icon); verify Spirit Spire (`R070`/`R071`/`Rowd`) and Dinosaur Pen (`RZ05`/`Rovs`) researches are all researchable; verify bonus tribe units train at grand regional buildings (`o00Q`/`o00N`/`o00K`/`o018`, locked for other factions behind `RZbo..RZbr`) AND at buildable **`Loa Shrine` (`oZa2`)** in Gatherer's free `(3,1)` slot, gain `Rhme`/`Rhar` upgrades, and tribe demi-heroes train at both monuments and Altar of the Loa (`oZx3`); verify Troll Elite Choice keeps both Boneseers and Direhorns at 6 and raises the chosen one to 10 (plus +2 from Council of the Loa).
 - [you] **Workers, Hourglass, CP Towers & Great Alliance**: confirm Troll Gatherer (`oZxd`) and other 24p/fork workers no longer harvest trees or show lumber tooltips (Furbolg `nZy3` still harvests); confirm Hourglass (`nZh0`) has no attack damage or Attack/Stop buttons and fills buttons bottom-to-top (`y=2` -> `y=1`); confirm CP Defender towers + Multishot attack air units; confirm Great Alliance truce lasts 25 min before 30:00 / 20 min after.
 - [you] **Fallbacks, Satyrnaar & Legion Book**: confirm Skywall claims and keeps `nVXP` & `nTFW` cleanly (Titan Guards cleared on spawn); confirm Satyrnaar claims Felwood (`n07C`), joins Sentinels' conqueror (never stays Night Elves), and upgrades unit damage/armor (`Rhme`/`Rhar`) at Corrupted Tree of Life (`eZa0..eZa2`); confirm Theramore gets `nZh8`, Forsaken gets `n02J`, and Ashtongue gets `n00I` on arrival; confirm Forsaken (while on Burning Legion team) and any Burning Legion team member retrieve and use the Book of Medivh to summon Archimonde.
-- [you] **Bot builder & spells (`-autodump`)**: confirm P0 Orcish Horde builds its Altar of Storms cleanly early (and P7 Dalaran builds without Greymane-Wall idle loops), P4 Ironforge builds locally instead of marching Masons to Westfall, and `## SPELLS` shows 0 refusals on `Summon Minion` (`YBMM`) and `Summon Bear` (`YBSB`).
+- [you] **Bot builder & spells (`-autodump`)**: confirm P0 Orcish Horde builds its Altar of Storms cleanly early (and P7 Dalaran builds without Greymane-Wall idle loops), and `## SPELLS` shows 0 refusals on `Summon Minion` (`YBMM`) and `Summon Bear` (`YBSB`).
 
 ## Check now (0.88.0 - 0.88.1 remaining visual / edge-case checks)
 

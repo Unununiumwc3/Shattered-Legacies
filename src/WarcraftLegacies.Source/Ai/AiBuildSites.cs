@@ -20,11 +20,15 @@ namespace WarcraftLegacies.Source.Ai
     private const float MaxAllyFallbackWalk = 3500f;
     private const float MaxAllyHomeWalk = 4000f;
 
+    private const float MaxHomeSiege = 90f;
+    private const float MaxRoomyRadius = 900f;
+
+    // 0.88.3: only the failed grid position itself (was 224 around it: one failure closed Menethil's only big slot).
     internal static bool IsBadSite(AiBuildState state, float x, float y)
     {
       for (var i = 0; i < state.BadX.Count; i++)
       {
-        if (SimpleBot.Clock < state.BadUntil[i] && Dist2(x, y, state.BadX[i], state.BadY[i]) < 224f * 224f)
+        if (SimpleBot.Clock < state.BadUntil[i] && Dist2(x, y, state.BadX[i], state.BadY[i]) < 48f * 48f)
         {
           return true;
         }
@@ -282,18 +286,33 @@ namespace WarcraftLegacies.Source.Ai
 
     // Recover in the old HQ area if it is still supported by a friendly CP or hall.
     // If the HQ was lost, choose the NEAREST reachable own or allied CP; if there are none, use the worker.
-    internal static bool HomeAnchor(player p, bool established, List<int> hallTypes, float hx, float hy, unit worker, out float x, out float y)
+    internal static bool HomeAnchor(player p, AiBuildState state, List<int> hallTypes, float hx, float hy, unit worker, out float x, out float y)
     {
+      var established = state.Established;
       x = GetUnitX(worker);
       y = GetUnitY(worker);
       var comp = AiRouteLive.CompAt(x, y);
       var homeComp = AiRouteLive.CompAt(hx, hy);
       var cps = ControlPointManager.Instance.GetAllControlPoints();
-      if (comp == homeComp && AnyHallNear(p, hallTypes, hx, hy, 1900f) != null && Safe(p, hx, hy))
+      var homeStands = comp == homeComp && AnyHallNear(p, hallTypes, hx, hy, 1900f) != null;
+      if (homeStands)
       {
-        x = hx;
-        y = hy;
-        return true;
+        if (Safe(p, hx, hy))
+        {
+          state.HomeUnsafeSince = -1f;
+          x = hx;
+          y = hy;
+          return true;
+        }
+        // 0.88.3: enemies passing a standing HQ (a ship is enough) sent the workers to another base at once -- wait first.
+        if (state.HomeUnsafeSince < 0f)
+        {
+          state.HomeUnsafeSince = SimpleBot.Clock;
+        }
+        if (SimpleBot.Clock - state.HomeUnsafeSince < MaxHomeSiege)
+        {
+          return false;
+        }
       }
       if (comp == homeComp)
       {
@@ -363,7 +382,7 @@ namespace WarcraftLegacies.Source.Ai
             continue;
           }
           var d = walk[n];
-          if (ownPass == 1 && d > MaxAllyHomeWalk)
+          if ((ownPass == 1 && d > MaxAllyHomeWalk) || (homeStands && d > MaxOwnFallbackWalk))
           {
             continue;
           }
@@ -379,13 +398,19 @@ namespace WarcraftLegacies.Source.Ai
         x = GetUnitX(cps[best].Unit);
         y = GetUnitY(cps[best].Unit);
       }
+      else if (homeStands)
+      {
+        return false; // never found a base wherever the worker happens to stand while the HQ is alive
+      }
       return Safe(p, x, y);
     }
 
     // 0.85.7 (N86d) / 0.88.2: secondary build anchor when the primary home pocket has no open placement.
     // Strictly prefers OWN CPs (<= 5500 walk) and owned Capitals (<= 5500 walk) before allowing a nearby allied CP
     // (<= 3500 walk) so Ironforge never marches Masons 13,500 units south through creeps to Stormwind's Westfall.
-    internal static bool FallbackAnchor(player p, int comp, float skipX, float skipY, unit worker, out float x, out float y)
+    // 0.88.3: distances count from the full anchor, not from the worker -- a worker already sent out made the next CP
+    // 5500 further "near", so the building sites wandered away base by base.
+    internal static bool FallbackAnchor(player p, int comp, float skipX, float skipY, out float x, out float y)
     {
       x = 0f;
       y = 0f;
@@ -395,7 +420,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       const float minSep2 = 1800f * 1800f;
-      var walk = WalkingCosts(GetUnitX(worker), GetUnitY(worker));
+      var walk = WalkingCosts(skipX, skipY);
       var cps = ControlPointManager.Instance.GetAllControlPoints();
       var best = -1;
       var bestD = 0f;
@@ -609,12 +634,70 @@ namespace WarcraftLegacies.Source.Ai
       // Skip expensive ring probes immediately if the anchor base itself is actively overrun.
       if (!Safe(p, sites.AnchorX, sites.AnchorY))
       {
+        sites.Searching = true; // 0.88.3: under attack is not full
         return;
       }
 
       // 0.88.2: never fall back to unbuildable walkable tiles (standard=false caused WC3 to accept and drop orders
       // on water/stone/road tiles -> "worker idle before construction" loops for Orcs and Dalaran).
-      CollectSites(p, state, sites, true);
+      if (sites.Shore)
+      {
+        CollectSites(p, state, sites, true);
+        return;
+      }
+      // 0.88.3: the ring search is for roomy bases. Once it failed at an anchor, AiBuildGrid tests every build tile there.
+      if (AiBuildGrid.Find(state, sites) == null)
+      {
+        if (state.ProbesThisVisit >= MaxProbesPerVisit)
+        {
+          sites.Searching = true; // an earlier type used up this visit's probes: nothing is known yet
+          return;
+        }
+        CollectSites(p, state, sites, true);
+        if (sites.X.Count > 0)
+        {
+          return;
+        }
+      }
+      AiBuildGrid.Search(p, state, sites);
+    }
+
+    // Drops cached sites that were built over or failed since; false = none left, search again.
+    internal static bool Prune(AiBuildState state, AiBuildCandidates sites)
+    {
+      for (var i = sites.X.Count - 1; i >= 0; i--)
+      {
+        if (IsBadSite(state, sites.X[i], sites.Y[i]) || !StructureClear(sites.X[i], sites.Y[i], sites.HalfWidth))
+        {
+          sites.X.RemoveAt(i);
+          sites.Y.RemoveAt(i);
+        }
+      }
+      return sites.X.Count > 0;
+    }
+
+    internal static bool SiteSafe(player p, AiBuildCandidates sites, float x, float y)
+    {
+      return Dist2(x, y, sites.AnchorX, sites.AnchorY) <= 450f * 450f || Safe(p, x, y);
+    }
+
+    internal static bool AnyExit(float x, float y, int halfWidth)
+    {
+      return ExitOpen(x, y, x + 1000f, y, halfWidth) || ExitOpen(x, y, x - 1000f, y, halfWidth);
+    }
+
+    // The walking graph reaches (x, y) without a long way round (another shore, the other side of a wall). Replaces
+    // 0.88.2's LocalPathOpen: its straight line, sampled every 128 units, stepped over narrow water.
+    internal static bool ShortWalk(float ax, float ay, float x, float y)
+    {
+      var d2 = Dist2(ax, ay, x, y);
+      if (d2 <= 550f * 550f)
+      {
+        return true;
+      }
+      var walk = WalkingCosts(ax, ay);
+      var node = AiRoutes.NodeAt(x, y);
+      return node >= 0 && walk[node] >= 0f && walk[node] <= SquareRoot(d2) * 1.6f + 1000f;
     }
 
     private static int AnchorHalfWidth(float ax, float ay)
@@ -655,10 +738,13 @@ namespace WarcraftLegacies.Source.Ai
       }
       // 0.88.2: scan concentric rings outward in order (0..11) instead of jumping randomly to r=2300,
       // and verify local reachability so sites behind closed gates/walls (Greymane Wall, Orgrimmar cliffs) are skipped.
-      float[] anchorWalk = null;
       for (var ring = 0; ring < 12; ring++)
       {
         var radius = startRadius + RingStep * ring;
+        if (!sites.Shore && radius > MaxRoomyRadius)
+        {
+          return; // 0.88.3: farther out AiBuildGrid takes the NEAREST free tile, not a sampled one
+        }
         var angles = ring <= 4 ? 12 : 8;
         var stepRad = 6.283185f / angles;
         for (var a = 0; a < angles; a++)
@@ -672,16 +758,22 @@ namespace WarcraftLegacies.Source.Ai
           AiBuilder.SiteProbes++;
           var angle = ((a * 5 + state.SearchPhase) % angles) * stepRad +
                       ((ring + state.SearchPhase) % 2) * (stepRad * 0.5f);
+          // 0.88.3: test the position WC3 will really use (it snaps build orders to its 64-unit grid).
           var x = sites.AnchorX + radius * Cos(angle);
           var y = sites.AnchorY + radius * Sin(angle);
+          if (!sites.Shore)
+          {
+            x = AiBuildGrid.Snap(x, sites.HalfWidth);
+            y = AiBuildGrid.Snap(y, sites.HalfWidth);
+          }
           if (IsBadSite(state, x, y)
-              || !(sites.Shore ? ShoreOpen(x, y, sites.Component) : FootprintOpen(x, y, standard, sites.HalfWidth)
+              || !(sites.Shore ? ShoreOpen(x, y, sites.Component) : AiBuildGrid.GroundOpen(x, y, sites.HalfWidth, standard)
                   && AiRouteLive.CompAt(x, y) == sites.Component && ExitOpen(x, y, rallyX, rallyY, sites.HalfWidth))
               || !StructureClear(x, y, sites.HalfWidth) || (radius > 450f && !Safe(p, x, y)))
           {
             continue;
           }
-          if (radius > 550f && !LocalPathOpen(sites.AnchorX, sites.AnchorY, x, y, radius, ref anchorWalk))
+          if (!ShortWalk(sites.AnchorX, sites.AnchorY, x, y))
           {
             continue;
           }
@@ -696,37 +788,6 @@ namespace WarcraftLegacies.Source.Ai
           }
         }
       }
-    }
-
-    // 0.88.2: fast line-of-walk check with walking-graph fallback so workers never get ordered across a closed wall
-    // (like Greymane Wall south of Dalaran) or sheer cliff.
-    private static bool LocalPathOpen(float ax, float ay, float x, float y, float radius, ref float[] anchorWalk)
-    {
-      var steps = R2I(radius / 128f);
-      if (steps < 2)
-      {
-        steps = 2;
-      }
-      var direct = true;
-      for (var i = 1; i < steps; i++)
-      {
-        var t = (float)i / steps;
-        if (IsTerrainPathable(ax + (x - ax) * t, ay + (y - ay) * t, PATHING_TYPE_WALKABILITY))
-        {
-          direct = false;
-          break;
-        }
-      }
-      if (direct)
-      {
-        return true;
-      }
-      if (anchorWalk == null)
-      {
-        anchorWalk = WalkingCosts(ax, ay);
-      }
-      var node = AiRoutes.NodeAt(x, y);
-      return node >= 0 && anchorWalk[node] >= 0f && anchorWalk[node] <= radius * 2.2f + 1200f;
     }
 
     private static bool ShoreOpen(float x, float y, int component)
@@ -767,31 +828,6 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
       return false;
-    }
-
-    private static bool FootprintOpen(float x, float y, bool standard, int halfWidth)
-    {
-      // 0.88.2: test a 5x5 grid across the full footprint for BOTH buildability and walkability so buildings
-      // never clip unbuildable cliff seams, water tiles, or baked tree/doodad cells.
-      var extent = halfWidth - 12f;
-      var step = extent * 0.5f;
-      for (var dx = -2; dx <= 2; dx++)
-      {
-        var px = x + dx * step;
-        for (var dy = -2; dy <= 2; dy++)
-        {
-          var py = y + dy * step;
-          if (IsTerrainPathable(px, py, PATHING_TYPE_WALKABILITY))
-          {
-            return false;
-          }
-          if (standard && IsTerrainPathable(px, py, PATHING_TYPE_BUILDABILITY))
-          {
-            return false;
-          }
-        }
-      }
-      return true;
     }
 
     internal static bool StructureClear(float x, float y, int halfWidth)

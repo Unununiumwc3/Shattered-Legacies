@@ -39,6 +39,7 @@ namespace WarcraftLegacies.Source.Ai
     internal int Component;
     internal int HalfWidth;
     internal bool Shore;
+    internal bool Searching; // 0.88.3: no site YET -- never a reason to leave the home
     internal readonly List<float> X = new();
     internal readonly List<float> Y = new();
   }
@@ -65,7 +66,8 @@ namespace WarcraftLegacies.Source.Ai
     internal readonly List<float> BadUntil = new();
     internal readonly List<AiBuildProject> Projects = new();
     internal readonly Dictionary<int, AiBuildCandidates> Anchors = new(); // walking component -> cached anchor per visit
-    // 0.85.7 (N86d): overflow anchor per component when the home pocket is full (120 s cooldown)
+    // 0.85.7 (N86d): overflow anchor when the home pocket is full (120 s cooldown). 0.88.3: per component AND
+    // footprint (OverflowKey) -- a full home for barracks sent the farms away too.
     internal readonly Dictionary<int, AiBuildCandidates> OverflowAnchors = new();
     internal readonly Dictionary<int, float> OverflowUntil = new();
     internal readonly List<AiBuildCandidates> Sites = new();
@@ -73,6 +75,10 @@ namespace WarcraftLegacies.Source.Ai
     internal int SearchPhase;
     internal int OrdersThisVisit;
     internal int ProbesThisVisit;
+    internal readonly List<AiBuildScan> Scans = new(); // 0.88.3: AiBuildGrid's searches, kept over visits
+    internal int TilesThisVisit;
+    internal int ChecksThisVisit;
+    internal float HomeUnsafeSince = -1f;
     internal bool Established;
     internal bool Shore;
     internal string Blocked = "";
@@ -152,7 +158,8 @@ namespace WarcraftLegacies.Source.Ai
             && IsUnitType(u, UNIT_TYPE_STRUCTURE)
             && !ControlPointManager.Instance.UnitIsControlPoint(u))
         {
-          if (IsUnitType(u, UNIT_TYPE_TOWNHALL))
+          // 0.88.3: a quest reward far away (The Great Forge) no longer moves a home whose own hall still stands.
+          if (IsUnitType(u, UNIT_TYPE_TOWNHALL) && !HomeHallStands(owner, States[id]))
           {
             States[id].HomeSet = false;
           }
@@ -197,6 +204,19 @@ namespace WarcraftLegacies.Source.Ai
       // Kept separate from the faster production/combat slot where possible.
       AiScheduler.Add("builder", 2, 1, Tick, true);
     }
+
+    private static bool HomeHallStands(player p, AiBuildState s)
+    {
+      if (!s.HomeSet)
+      {
+        return false;
+      }
+      var types = new List<int>();
+      types.Add(s.HallType);
+      return AiBuildSites.AnyHallNear(p, types, s.HomeX, s.HomeY, 1900f) != null;
+    }
+
+    private static int OverflowKey(int comp, int halfWidth) => comp * 1024 + halfWidth;
 
     private static AiBuildProject ProjectForEvent(unit building, out AiBuildState state)
     {
@@ -504,6 +524,10 @@ namespace WarcraftLegacies.Source.Ai
         s.UnbuildableUntil.Clear();
         s.HomeSet = false;
         s.Sites.Clear();
+        s.Scans.Clear();
+        s.OverflowAnchors.Clear();
+        s.OverflowUntil.Clear();
+        s.HomeUnsafeSince = -1f;
         s.SitesAt = -1000f;
         s.Established = false;
         s.HallType = 0;
@@ -532,6 +556,8 @@ namespace WarcraftLegacies.Source.Ai
       }
       s.Anchors.Clear();
       s.ProbesThisVisit = 0;
+      s.TilesThisVisit = 0;
+      s.ChecksThisVisit = 0;
       s.OrdersThisVisit = 0;
       s.Blocked = "";
       s.SearchPhase = (s.SearchPhase + 1) % 16;
@@ -581,7 +607,7 @@ namespace WarcraftLegacies.Source.Ai
           s.BadUntil.RemoveAt(i);
         }
       }
-      if (s.BadX.Count >= 12)
+      if (s.BadX.Count >= 32)
       {
         s.BadX.RemoveAt(0);
         s.BadY.RemoveAt(0);
@@ -598,7 +624,7 @@ namespace WarcraftLegacies.Source.Ai
       {
         IssueImmediateOrder(pr.Worker, "stop");
       }
-      // 0.88.2: remember up to 12 failed build coordinates for 60 s and purge cached sites so the next build
+      // 0.88.2: remember up to 32 (0.88.3; was 12) failed build coordinates for 60 s and purge cached sites so the next build
       // never re-picks the exact same broken tile.
       RecordBadSite(s, pr.X, pr.Y, 60f);
       if (why == "worker idle before construction" || why == "never started / unreachable site")
@@ -685,8 +711,21 @@ namespace WarcraftLegacies.Source.Ai
         var initial = workers.Count > 0 ? workers[0] : (halls.Count > 0 ? halls[0] : null);
         if (initial != null)
         {
-          s.HomeX = GetUnitX(initial);
-          s.HomeY = GetUnitY(initial);
+          // 0.88.3: the hall next to the first worker, not the spot where that worker happened to stand.
+          var nearest = 2500f * 2500f;
+          var center = initial;
+          for (var h = 0; h < halls.Count; h++)
+          {
+            var dx = GetUnitX(halls[h]) - GetUnitX(initial);
+            var dy = GetUnitY(halls[h]) - GetUnitY(initial);
+            if (dx * dx + dy * dy < nearest)
+            {
+              nearest = dx * dx + dy * dy;
+              center = halls[h];
+            }
+          }
+          s.HomeX = GetUnitX(center);
+          s.HomeY = GetUnitY(center);
         }
         else
         {
@@ -1205,6 +1244,8 @@ namespace WarcraftLegacies.Source.Ai
       var sawWorker = false;
       var sawAnchor = false;
       var sawSite = false;
+      var searching = false;
+      var halfWidth = AiBuildSites.HalfWidth(type);
       var rejectedOrders = 0;
       // Try each worker; a worker may have been carried across a sea or may have a different build menu.
       for (var w = 0; w < workers.Count; w++)
@@ -1216,6 +1257,7 @@ namespace WarcraftLegacies.Source.Ai
         }
         sawWorker = true;
         var comp = AiRouteLive.CompAt(GetUnitX(worker), GetUnitY(worker));
+        var overflow = OverflowKey(comp, halfWidth);
         float ax = fixedX, ay = fixedY;
         if (fixedAnchor)
         {
@@ -1234,7 +1276,7 @@ namespace WarcraftLegacies.Source.Ai
           else
           {
             anchor = new AiBuildCandidates();
-            if (AiBuildSites.HomeAnchor(p, s.Established, hallTypes, s.HomeX, s.HomeY, worker, out ax, out ay))
+            if (AiBuildSites.HomeAnchor(p, s, hallTypes, s.HomeX, s.HomeY, worker, out ax, out ay))
             {
               anchor.AnchorX = ax;
               anchor.AnchorY = ay;
@@ -1252,16 +1294,15 @@ namespace WarcraftLegacies.Source.Ai
           }
           ax = anchor.AnchorX;
           ay = anchor.AnchorY;
-          if (s.OverflowAnchors.ContainsKey(comp) && s.OverflowUntil.ContainsKey(comp)
-              && SimpleBot.Clock < s.OverflowUntil[comp] && !s.OverflowAnchors[comp].AnchorFailed)
+          if (s.OverflowAnchors.ContainsKey(overflow) && s.OverflowUntil.ContainsKey(overflow)
+              && SimpleBot.Clock < s.OverflowUntil[overflow] && !s.OverflowAnchors[overflow].AnchorFailed)
           {
-            ax = s.OverflowAnchors[comp].AnchorX;
-            ay = s.OverflowAnchors[comp].AnchorY;
+            ax = s.OverflowAnchors[overflow].AnchorX;
+            ay = s.OverflowAnchors[overflow].AnchorY;
           }
         }
         sawAnchor = true;
         // Retry distinct sites immediately for a rejected worker order; do not require a second worker.
-        var halfWidth = AiBuildSites.HalfWidth(type);
         for (var pass = 0; pass < 2; pass++)
         {
           AiBuildCandidates sites = null;
@@ -1274,6 +1315,12 @@ namespace WarcraftLegacies.Source.Ai
               sites = cached;
               break;
             }
+          }
+          // 0.88.3: the first building of a tight home covers all cached sites -- search again instead of leaving.
+          if (sites != null && !AiBuildSites.Prune(s, sites))
+          {
+            s.Sites.Remove(sites);
+            sites = null;
           }
           if (sites == null)
           {
@@ -1342,6 +1389,12 @@ namespace WarcraftLegacies.Source.Ai
             {
               s.Projects.Remove(pr);
               rejectedOrders++;
+              // 0.88.3: with the money there, WC3 refuses the PLACE (trees and invisible blockers are not in
+              // IsTerrainPathable) -- do not offer the same tile again next visit.
+              if (bonus || CanBuy(p, type))
+              {
+                RecordBadSite(s, x, y, 120f);
+              }
               continue;
             }
             if (pr.Building == null)
@@ -1356,25 +1409,31 @@ namespace WarcraftLegacies.Source.Ai
           }
 
           // 0.85.7 (N86d): primary anchor pocket is full -> try a secondary reachable safe CP anchor (120 s cooldown).
-          if (pass == 0 && !fixedAnchor && s.OrdersThisVisit < 8
-              && (!s.OverflowUntil.ContainsKey(comp) || SimpleBot.Clock >= s.OverflowUntil[comp]))
+          // 0.88.3: only after the whole home was searched (AiBuildGrid) and no site is merely busy or was refused now.
+          if (sites.Searching)
+          {
+            searching = true;
+            break;
+          }
+          if (pass == 0 && !fixedAnchor && s.OrdersThisVisit < 8 && sites.X.Count == 0 && rejectedOrders == 0
+              && (!s.OverflowUntil.ContainsKey(overflow) || SimpleBot.Clock >= s.OverflowUntil[overflow]))
           {
             var ov = new AiBuildCandidates();
-            if (AiBuildSites.FallbackAnchor(p, comp, ax, ay, worker, out var fx, out var fy))
+            if (AiBuildSites.FallbackAnchor(p, comp, ax, ay, out var fx, out var fy))
             {
               ov.AnchorX = fx;
               ov.AnchorY = fy;
-              s.OverflowAnchors[comp] = ov;
-              s.OverflowUntil[comp] = SimpleBot.Clock + OverflowCooldown;
+              s.OverflowAnchors[overflow] = ov;
+              s.OverflowUntil[overflow] = SimpleBot.Clock + OverflowCooldown;
               ax = fx;
               ay = fy;
-              SimpleBot.Log("builder: " + SimpleBot.FacName(p) + " home pocket full -> overflow anchor "
+              SimpleBot.Log("builder: " + SimpleBot.FacName(p) + " home full for " + GetObjectName(type) + " -> overflow anchor "
                             + I2S(R2I(ax)) + "," + I2S(R2I(ay)));
               continue;
             }
             ov.AnchorFailed = true;
-            s.OverflowAnchors[comp] = ov;
-            s.OverflowUntil[comp] = SimpleBot.Clock + OverflowCooldown;
+            s.OverflowAnchors[overflow] = ov;
+            s.OverflowUntil[overflow] = SimpleBot.Clock + OverflowCooldown;
           }
           break;
         }
@@ -1393,6 +1452,10 @@ namespace WarcraftLegacies.Source.Ai
       else if (!sawAnchor)
       {
         s.LastBuildFailure = "no reachable safe HQ/CP anchor for " + GetObjectName(type);
+      }
+      else if (searching)
+      {
+        s.LastBuildFailure = "searching home for " + GetObjectName(type);
       }
       else if (!sawSite)
       {

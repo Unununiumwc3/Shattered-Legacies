@@ -184,6 +184,7 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `AiTech.cs` | AiTech | tech pools, building credits, free/event/quest upgrades, CP-capture counter; a free research only when its requirements are met (`RequirementsMet`, `AiUpgradeReqs.g.cs`) |
 | `AiMissions.cs` | AiMissions | Ragnaros, kill targets, area clears, one-shots, CP grants, Kul Tiras repair, palace handover, banned forms (former worker-consuming starter kit removed) |
 | `AiBuilder.cs` | AiBuilder, AiBuildState, AiBuildProject, AiBuildBase | worker training, native construction event lifecycle, missing-production recovery, forward base limits |
+| `AiBuildGrid.cs` | AiBuildGrid | 0.88.3: exhaustive nearest-first search of the build grid for tight homes, spread over visits |
 | `AiBuildSites.cs` | AiBuildSites | original HQ / owned-or-allied CP fallback, walking graph checks, construction site and front selection |
 | `AiLegion.cs` | AiLegion | Legion summon/betrayal, Argus start base, node events (Sunwell), demon portal fix, all AI portals |
 | `AiGates.cs` | AiGates | named graph gates (greymane, tomb, thandol, oldgods), Old Gods rift, Emerald Portals (0.91.0: gate removal, sweeps, graph merge deleted) |

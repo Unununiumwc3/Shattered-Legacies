@@ -510,6 +510,10 @@ What cost the most games to find out. Details and numbers: `src/WarcraftLegacies
 - **Spells by order**: a bot could not cast WL's Legion ritual A00J (a Death and Decay variant inside the Book's item
   spellbook) -- "volcano" (its object-data order string) and "deathanddecay" were both refused. The bot performs the
   ritual itself and completes WL's quest (`AiRitual`, 0.51). Changed order strings work only for Channel-based abilities.
+- **Build sites: search the grid, do not sample (0.88.3)**: WC3 snaps buildings to a 64-unit grid (odd tile counts, 6x6 /
+  10x10 cells: 32 mod 64; even ones: 0 mod 64). A sampled point that passes can snap onto a blocked tile, and a tight
+  home has a handful of valid tiles that samples miss. "Not found yet" is not "full": 0.85.7 and 0.88.2 tuned the
+  fallback distance while the home search itself could never succeed. Replay the search on `PathingMap.json` first.
 - **Offline replay beats guessing**: the Dark Portal bug (0.48.5) was found by replaying the planner's two Dijkstra
   searches in Python on `AiRoutes.g.cs` + the dump's NODES / portal list (owner names with spaces broke the first regex
   -- parse `own=(.*?) unc=`).

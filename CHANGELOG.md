@@ -5,6 +5,17 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.88.3 - Bot builder: tight homes are searched tile by tile (Ironforge builds at Menethil Harbour)
+
+### Bot
+
+- **Cause (offline replay of the site search on `PathingMap.json`)**: 0.88.2 limited how far a worker may be sent, but Ironforge still never found a site at home. On Menethil's island only 5 grid positions (one real slot) take a 6x6 building. The ~96 sampled points missed them; the only point that passed snaps to `12256,-2976`, where an invisible blocker stands. Each failed search opened an overflow anchor for 120 s, for ALL building types.
+- **`AiBuildGrid.cs` (new)**: when the ring search finds nothing within 900 of the anchor, every 64-unit build tile up to 2432 around it is tested, nearest first, every pathing cell of the footprint. 800 tiles per visit, progress kept in `AiBuildState.Scans`. An unfinished search, used-up probes or a base under attack mean "wait", no longer "home is full".
+- **Ring search**: tests the position WC3 really uses (snapped to the build grid) and stops at radius 900; `ShortWalk` (walking graph) replaces `LocalPathOpen`, whose 128-unit samples stepped over narrow water.
+- **Overflow**: per footprint (a full home for barracks no longer sends farms away), only when no site exists and WC3 refused none in this visit, distances from the home instead of from the worker. Cached sites covered by the building just finished cause a new search, not an overflow.
+- **Home**: the hall next to the first worker (was: that worker's position); it stays when a quest hands over another hall (The Great Forge) while the own one stands; a besieged HQ waits 90 s.
+- **Bad sites**: only the failed tile (was 224 around it, the whole Menethil slot), 32 kept; places WC3 refuses at once are remembered for 120 s.
+
 ## 0.88.2 - Bug fixes: Trolls start & Loa Shrine, worker lumber removal, Satyrnaar conquest & upgrades, Hourglass attack/layout, CP anti-air, fallback starting CPs, Legion Book ritual & bot builder fixes
 
 ### Map
