@@ -1,6 +1,6 @@
 {
   "OldId": "uabo",
-  "NewId": "uZa3",
+  "NewId": "uZo5",
   "Unk": [
     0
   ],
@@ -8,7 +8,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Koltira Deathweaver"
+      "Value": "Nazgrim"
     },
     {
       "Id": "unsf",
@@ -18,7 +18,7 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\undead\\HeroDeathKnight\\HeroDeathKnight"
+      "Value": "war3mapImported\\DeathSeerV1_03.mdl"
     },
     {
       "Id": "uico",
@@ -28,28 +28,28 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.05
+      "Value": 1.22
     },
     {
       "Id": "ussc",
       "Type": 1,
-      "Value": 1.3
+      "Value": 1.4029999999999998
     },
     {
       "Id": "uclr",
-      "Value": 140
-    },
-    {
-      "Id": "uclg",
       "Value": 255
     },
     {
+      "Id": "uclg",
+      "Value": 220
+    },
+    {
       "Id": "uclb",
-      "Value": 140
+      "Value": 220
     },
     {
       "Id": "uhpm",
-      "Value": 1900
+      "Value": 2100
     },
     {
       "Id": "uhpr",
@@ -71,7 +71,7 @@
     },
     {
       "Id": "udef",
-      "Value": 6
+      "Value": 7
     },
     {
       "Id": "udty",
@@ -80,7 +80,7 @@
     },
     {
       "Id": "ua1b",
-      "Value": 46
+      "Value": 54
     },
     {
       "Id": "ua1d",
@@ -146,7 +146,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AZd5,AZd6,AZd7"
+      "Value": "AZdb,AZdc,AZdd"
     },
     {
       "Id": "ureq",
@@ -156,12 +156,12 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Train Koltira Deathweaver"
+      "Value": "Train Nazgrim"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Unholy Death Knight raised at the Scarlet Enclave. Wields Death Coil, Unholy Aura, and Raise Dead. Limit 1."
+      "Value": "Fallen Horde general reborn in blood magic. Wields Life Drain, Vampiric Aura, and Blood Fury. Limit 1."
     }
   ]
 }

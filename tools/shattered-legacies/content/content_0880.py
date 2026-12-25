@@ -218,7 +218,7 @@ def build_wailing_caverns():
     ], "梦境之牙")
 
 
-# ------------------------------------------------------------------ 3. Scourge Acherus uZa1 + 4 DK Demi-Heroes uZa2..uZa5
+# ------------------------------------------------------------------ 3. Scourge Acherus uZo1 + 4 DK Demi-Heroes uZo2..uZo5
 def build_scourge_dks():
     # Thassarian (Frost): Frost Nova AZd2, Frost Armor AZd3, Chilling Presence AZd4
     unit_abil("AZd2", "ACfn", "Frost Nova", "(Thassarian)", "BTNGlacier.blp", 0, 2, "Q",
@@ -293,11 +293,11 @@ def build_scourge_dks():
                s("atar", "self", lv=1), f2("acdn", 18.0, lv=1), n("amcs", 50, lv=1),
                f2("adur", 30.0, lv=1), f2("ahdu", 30.0, lv=1)])
 
-    # uZa1: Scourge Acherus: The Ebon Hold (trains demi-heroes uZa2..uZa5)
-    write_new("UnitData", "uZa1", "uaod", [
+    # uZo1: Scourge Acherus: The Ebon Hold (trains demi-heroes uZo2..uZo5)
+    write_new("UnitData", "uZo1", "uaod", [
         s("unam", "Acherus: The Ebon Hold"),
         s("unsf", "(Scourge)"),
-        s("utra", "uZa2,uZa3,uZa4,uZa5"),
+        s("utra", "uZo2,uZo3,uZo4,uZo5"),
         s("ures", ""),
         s("uabi", ""),
         n("ufma", 0),
@@ -309,22 +309,22 @@ def build_scourge_dks():
     ], "阿彻鲁斯：黑锋要塞")
 
     dk_mdl = "units\\undead\\HeroDeathKnight\\HeroDeathKnight"
-    demi_hero("uZa2", "uabo", "Thassarian", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
+    demi_hero("uZo2", "uabo", "Thassarian", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
               (170, 210, 255), 1.05, 1950, 6, 48, 128, 600.0, "normal", "", 305, "AZd2,AZd3,AZd4", 150,
               "Train Thassarian",
               "Frost Death Knight champion of Acherus. Wields Frost Nova, Frost Armor, and Chilling Presence. Limit 1.",
               "萨萨里安")
-    demi_hero("uZa3", "uabo", "Koltira Deathweaver", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
+    demi_hero("uZo3", "uabo", "Koltira Deathweaver", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
               (140, 255, 140), 1.05, 1900, 6, 46, 128, 600.0, "normal", "", 305, "AZd5,AZd6,AZd7", 150,
               "Train Koltira Deathweaver",
               "Unholy Death Knight raised at the Scarlet Enclave. Wields Death Coil, Unholy Aura, and Raise Dead. Limit 1.",
               "库尔迪拉·织亡者")
-    demi_hero("uZa4", "uabo", "Thoras Trollbane", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
+    demi_hero("uZo4", "uabo", "Thoras Trollbane", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
               (200, 200, 200), 1.12, 2200, 8, 50, 128, 600.0, "normal", "", 300, "AZd8,AZd9,AZda", 150,
               "Train Thoras Trollbane",
               "Fallen king of Stromgarde clad in runed plate. Wields Taunt, Spiked Carapace, and Devotion Aura. Limit 1.",
               "索拉斯·托尔贝恩")
-    demi_hero("uZa5", "uabo", "Nazgrim", "(Scourge Death Knight)", "war3mapImported\\DeathSeerV1_03.mdl",
+    demi_hero("uZo5", "uabo", "Nazgrim", "(Scourge Death Knight)", "war3mapImported\\DeathSeerV1_03.mdl",
               "BTNHeroDeathKnight.blp", (255, 220, 220), 1.22, 2100, 7, 54, 128, 600.0, "normal", "", 305,
               "AZdb,AZdc,AZdd", 150, "Train Nazgrim",
               "Fallen Horde general reborn in blood magic. Wields Life Drain, Vampiric Aura, and Blood Fury. Limit 1.",
@@ -333,12 +333,12 @@ def build_scourge_dks():
 
 # ------------------------------------------------------------------ 4. Troll Rework: Barracks, Units, Demi-Heroes, Loa Pacts
 def build_troll_rework():
-    # 4 Unbuildable Regional Barracks (oZxi..oZxl)
+    # 4 Unbuildable Regional Barracks (oZoi, oZoj, oZxk, oZxl)
     barracks = [
-        ("oZxi", "Amani War Hall", "(Zul'Aman)", "buildings\\other\\ForestTrollHut1\\ForestTrollHut1.mdl",
+        ("oZoi", "Amani War Hall", "(Zul'Aman)", "buildings\\other\\ForestTrollHut1\\ForestTrollHut1.mdl",
          "BTNForestTrollHut1.blp", (255, 255, 255), 1.35, "oZxm,oZxn,oZxu",
          "Regional Amani barracks in Zul'Aman. Trains Amani Berserkers, Amani Shadow Priests, and Zul'jin.", "阿曼尼战争大厅"),
-        ("oZxj", "Drakkari Shrine", "(Zul'Drak)", "war3mapImported\\SpiritLodgeGurubashiV1_01.mdl",
+        ("oZoj", "Drakkari Shrine", "(Zul'Drak)", "war3mapImported\\SpiritLodgeGurubashiV1_01.mdl",
          "BTNSpiritLodge.blp", (170, 220, 255), 1.1, "oZxo,oZxp,oZxv",
          "Regional Drakkari barracks in Zul'Drak. Trains Ice Troll Berserkers, Ice Troll Priests, and Drakuru.", "达卡莱圣坛"),
         ("oZxk", "Sandfury Outpost", "(Zul'Farrak)", "war3mapImported\\BarracksGurubashiV1_01.mdl",
@@ -685,8 +685,8 @@ def build_troll_rework():
     marker = "      // 0.88.0: Troll regional barracks, tribe units, demi-heroes, and Loa Pacts"
     block_lines = [
         marker,
-        f"      yield return new({be('oZxi')}, 1, Barracks); // oZxi Amani War Hall",
-        f"      yield return new({be('oZxj')}, 1, Barracks); // oZxj Drakkari Shrine",
+        f"      yield return new({be('oZoi')}, 1, Barracks); // oZoi Amani War Hall",
+        f"      yield return new({be('oZoj')}, 1, Barracks); // oZoj Drakkari Shrine",
         f"      yield return new({be('oZxk')}, 1, Barracks); // oZxk Sandfury Outpost",
         f"      yield return new({be('oZxl')}, 1, Barracks); // oZxl Gurubashi Temple",
         f"      yield return new({be('oZxm')}, 200, Marksman); // oZxm Amani Berserker",
@@ -718,9 +718,9 @@ def build_troll_rework():
         f.write(src)
 
 
-# ------------------------------------------------------------------ 5. Bilgewater Ratchet Trading Post oZa1
+# ------------------------------------------------------------------ 5. Bilgewater Ratchet Trading Post oZo1
 def build_bilgewater():
-    write_new("UnitData", "oZa1", "ovln", [
+    write_new("UnitData", "oZo1", "ovln", [
         s("unam", "Ratchet Trading Post"),
         s("unsf", "(Bilgewater Cartel)"),
         s("umdl", "buildings\\other\\Merchant\\Merchant"),
@@ -748,14 +748,14 @@ def write_cs():
         ("Naralex", "nZu8", "Naralex"),
         ("FangOfTheDreamer", "IZa4", "Fang of the Dreamer"),
         # Scourge Acherus + 4 DK Demi-Heroes
-        ("ScourgeAcherus", "uZa1", "Acherus: The Ebon Hold (Scourge)"),
-        ("DkThassarian", "uZa2", "Thassarian (Scourge DK demi-hero)"),
-        ("DkKoltira", "uZa3", "Koltira Deathweaver (Scourge DK demi-hero)"),
-        ("DkThoras", "uZa4", "Thoras Trollbane (Scourge DK demi-hero)"),
-        ("DkNazgrim", "uZa5", "Nazgrim (Scourge DK demi-hero)"),
+        ("ScourgeAcherus", "uZo1", "Acherus: The Ebon Hold (Scourge)"),
+        ("DkThassarian", "uZo2", "Thassarian (Scourge DK demi-hero)"),
+        ("DkKoltira", "uZo3", "Koltira Deathweaver (Scourge DK demi-hero)"),
+        ("DkThoras", "uZo4", "Thoras Trollbane (Scourge DK demi-hero)"),
+        ("DkNazgrim", "uZo5", "Nazgrim (Scourge DK demi-hero)"),
         # Troll regional barracks
-        ("AmaniBarracks", "oZxi", "Amani War Hall"),
-        ("DrakkariBarracks", "oZxj", "Drakkari Shrine"),
+        ("AmaniBarracks", "oZoi", "Amani War Hall"),
+        ("DrakkariBarracks", "oZoj", "Drakkari Shrine"),
         ("SandfuryBarracks", "oZxk", "Sandfury Outpost"),
         ("GurubashiBarracks", "oZxl", "Gurubashi Temple"),
         # Troll tribe units
@@ -793,7 +793,7 @@ def write_cs():
         ("LoaResBwonsamdi", "RZbm", "Pact of Bwonsamdi research"),
         ("QuestVisionsOfZul", "RZbn", "Quest Completed: Visions of the Dark Prophet"),
         # Bilgewater Ratchet Trading Post
-        ("RatchetTradingPost", "oZa1", "Ratchet Trading Post"),
+        ("RatchetTradingPost", "oZo1", "Ratchet Trading Post"),
     ]
     lines = [
         "// <auto-generated>",

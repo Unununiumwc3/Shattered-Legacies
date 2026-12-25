@@ -31,7 +31,7 @@ I01K	main	used	Emerald Fragment	ckng	Artifact	ReplaceableTextures\CommandButtons
 I01L	main	used	Obsidian Fragment	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNOrbOfDarkness.blp	A0HE	-
 I01M	main	used	Bronze Fragment	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNStaffOfSanctuary.blp	A0HD	-
 I01O	main	used	Trol'kalar	desc	Artifact	ReplaceableTextures\CommandButtons\BTNRegenerationAura.blp	A09O,AItx	-
-I01P	main	used	Tech-Orb 4000	olig	Purchasable	ReplaceableTextures\CommandButtons\BTNEngineeringUpgrade.blp	A0MB	n07U,nZi0,o03X,oZa0,oZkb
+I01P	main	used	Tech-Orb 4000	olig	Purchasable	ReplaceableTextures\CommandButtons\BTNEngineeringUpgrade.blp	A0MB	n07U,nZi0,o03X,oZkb,oZo0
 I01T	main	used	Fandral's Flamescythe	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNImmolationOn.blp	A09W,AIa3,AIs4,AIx2	-
 I01V	main	used	Gorehowl	desc	Artifact	ReplaceableTextures\CommandButtons\BTNSpiritWalkerMasterTraining.blp	A0I7,AIa6,AIsx,AItf	-
 I01Y	main	used	Helm of Domination	ssil	Artifact	ReplaceableTextures\CommandButtons\BTNHelmofdomination.blp	A03X,A082,Atru	-
@@ -64,8 +64,8 @@ IZh1	main	used	Hammer of Twilight	klmm	Artifact	ReplaceableTextures\CommandButto
 IZi0	main	used	Titanforged Signet	ratc	Permanent	ReplaceableTextures\CommandButtons\BTNRingJadeFalcon.blp	A0VJ	nZiy
 IZi1	main	used	Titanforged Gauntlets	ratc	Permanent	ReplaceableTextures\CommandButtons\BTNGauntletsOfOgrePower.blp	A0VM	nZiy
 IZi2	main	used	Titanforged Core	ratc	Permanent	ReplaceableTextures\CommandButtons\BTNOrbOfFire.blp	AZz1	nZiy
-IZk0	main	used	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	AZkh	oZa0,oZkb
-IZk1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZki	oZa0,oZkb
+IZk0	main	used	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	AZkh	oZkb,oZo0
+IZk1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZki	oZkb,oZo0
 IZm0	main	used	Summon Cultist	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNEbonBladePeasant.blp	AZm9	uZm0
 IZm1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZma	uZm0
 IZq0	main	used	Claw of Ursoc	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	A0AL,A0MC	-
@@ -84,7 +84,7 @@ ZB07	main	used	Frostmourne	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNf
 amrc	main	used	Amulet of Recall	amrc	Miscellaneous	ReplaceableTextures\CommandButtons\BTNAmulet.blp	AIrt	ngme
 arsh	main	used	Shroud of Nozdormu	arsh	Artifact	ReplaceableTextures\CommandButtons\BTNCloak.blp	A07C,AId5,AIdd	-
 asbl	main	unused	Assassin's Blade	asbl	Artifact	ReplaceableTextures\CommandButtons\BTNDaggerOfEscape.blp	AIsz,AItj	-
-brac	main	used	Runed Bracers	brac	Purchasable	ReplaceableTextures\CommandButtons\BTNRunedBracers.blp	AIsr	n07U,nZi0,o03X,oZa0,oZkb
+brac	main	used	Runed Bracers	brac	Purchasable	ReplaceableTextures\CommandButtons\BTNRunedBracers.blp	AIsr	n07U,nZi0,o03X,oZkb,oZo0
 bspd	main	used	Boots of Speed	bspd	Purchasable	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	AIms	nZt3,ngme
 ciri	main	used	Robe of the Magi +6	ciri	Purchasable	ReplaceableTextures\CommandButtons\BTNRobeOfTheMagi.blp	AIi6	hvlt,o057,otsh,ovln
 cnhn	main	used	Horn of Cenarius	cnhn	Artifact	ReplaceableTextures\CommandButtons\BTNHornOfCenarius.blp	A169,AIl1,Arel	-
@@ -107,7 +107,7 @@ oli2	main	used	Orb of the Arcane	oli2	Purchasable	ReplaceableTextures\CommandBut
 olig	main	used	Orb of Lightning	olig	Purchasable	ReplaceableTextures\CommandButtons\BTNOrbOfLightning.blp	AIlb,AIlp	hvlt,otsh,ovln
 oven	main	used	Orb of Venom	oven	Purchasable	ReplaceableTextures\CommandButtons\BTNOrbOfVenom.blp	AIpb,Apo2	eden,h04V,n07J,nZbc,oZxb,uZf6
 pams	main	used	Anti-magic Potion	pams	Purchasable	ReplaceableTextures\CommandButtons\BTNSnazzyPotion.blp	AIxs	eden,h04V,n07J,nZbc,oZxb,uZf6
-pdiv	main	used	Brew of Divinity	pdiv	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfDivinity.blp	AIdv	n07U,nZi0,o03X,oZa0,oZkb
+pdiv	main	used	Brew of Divinity	pdiv	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfDivinity.blp	AIdv	n07U,nZi0,o03X,oZkb,oZo0
 pghe	main	used	Potion of Greater Healing	pghe	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionGreen.blp	AIh2	ngme
 pgma	main	used	Potion of Greater Mana	pgma	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionBlueBig.blp	AIm2	ngme
 phea	main	used	Potion of Healing	phea	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionGreenSmall.blp	AIh1	e019,eden,h04V,h086,h0CC,hvlt,n008,n07H,+26

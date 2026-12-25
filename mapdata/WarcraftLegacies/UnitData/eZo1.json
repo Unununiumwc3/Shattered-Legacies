@@ -1,6 +1,6 @@
 {
-  "OldId": "nctl",
-  "NewId": "eZa0",
+  "OldId": "ncta",
+  "NewId": "eZo1",
   "Unk": [
     0
   ],
@@ -8,17 +8,17 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Corrupted Tree of Life"
+      "Value": "Corrupted Tree of Ages"
     },
     {
       "Id": "unsf",
       "Type": 3,
-      "Value": "(Satyrs T1)"
+      "Value": "(Satyrs T2)"
     },
     {
       "Id": "uupt",
       "Type": 3,
-      "Value": "eZa1"
+      "Value": "eZa2"
     },
     {
       "Id": "utra",
@@ -37,7 +37,7 @@
     },
     {
       "Id": "ugol",
-      "Value": 100
+      "Value": 120
     },
     {
       "Id": "ulum",
@@ -53,22 +53,22 @@
     },
     {
       "Id": "uhpm",
-      "Value": 1600
+      "Value": 2100
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNCorruptedTreeOfLife.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCorruptedTreeOfAges.blp"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Build Corrupted Tree of Life"
+      "Value": "Upgrade to Corrupted Tree of Ages"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Primary satyr hall. Trains Corrupted Wisps and upgrades to Corrupted Tree of Ages."
+      "Value": "Upgraded satyr hall. Unlocks stronger satyr units and upgrades to Corrupted Tree of Eternity."
     }
   ]
 }

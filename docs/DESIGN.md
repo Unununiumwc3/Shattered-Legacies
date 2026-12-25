@@ -362,7 +362,7 @@ the start on both paths, a vote of the southern kingdoms at the Hourglass, a tru
     spawn they get Satyrnaar and serve Felwood's holder (their conquest seat) -- an early claim picks their future
     master.
   - **Buildings** (`?Za?` copies of stock WC3 corrupted Night Elf buildings, no import): Corrupted Tree of Life -> Tree of
-    Ages -> Tree of Eternity (`eZa0`-`eZa2`), Corrupted Moon Well (`eZa3`, food), Corrupted Ancient of War (`eZa4`,
+    Ages -> Tree of Eternity (`eZo0`, `eZo1`, `eZa2`), Corrupted Moon Well (`eZa3`, food), Corrupted Ancient of War (`eZa4`,
     production), Corrupted Ancient Protector (`eZa5`, tower); altar: Satyrnaar itself; worker: Corrupted Wisp (`nZa1`).
     No lumber cost.
   - **Units / heroes**: the five satyrs of the event (Trickster, Shadowdancer, Soulstealer, Hellcaller, Shadowmancer),

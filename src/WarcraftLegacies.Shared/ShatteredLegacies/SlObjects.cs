@@ -17,11 +17,11 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies
     // is "Quest Completed: The War of the Shifting Sands" (the Druids' C'Thun quest)
     public const int UPGRADE_RZN0_QUEST_COMPLETED_WRATH_OF_THE_WILD_DRUIDS = 1381658160; // RZn0
     // 0.84.0 (N58): Orcish Horde goblin replacements for trolls
-    public const int UNIT_HZA0_GOBLIN_GUNNER_ORCISH_HORDE = 1750753584; // hZa0
-    public const int UNIT_HZA1_WAR_ZEPPELIN_ORCISH_HORDE = 1750753585; // hZa1
+    public const int UNIT_HZO0_GOBLIN_GUNNER_ORCISH_HORDE = 1750757168; // hZo0
+    public const int UNIT_HZO1_WAR_ZEPPELIN_ORCISH_HORDE = 1750757169; // hZo1
     public const int UNIT_OZKG_ALCHEMIST_KEZAN = 1868196711; // oZkg
     public const int UNIT_NZA0_GAZLOWE_ORCISH_HORDE = 1314545968; // NZa0
-    public const int UNIT_OZA0_GOBLIN_MARKET_ORCISH_HORDE = 1868194096; // oZa0
+    public const int UNIT_OZO0_GOBLIN_MARKET_ORCISH_HORDE = 1868197680; // oZo0
     public const int UPGRADE_RZK1_ALCHEMIST_TRAINING_KEZAN = 1381657393; // RZk1
     // 0.84.0 (N72): Tauren Tribes ogre hero Mok'Morokk
     public const int UNIT_OZA0_MOK_MOROKK_TAUREN = 1331323184; // OZa0

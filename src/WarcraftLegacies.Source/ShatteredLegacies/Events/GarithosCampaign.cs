@@ -30,7 +30,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static readonly int GarithosBaseId = FourCC("HZg0");
     private static readonly int GarithosEmpoweredId = FourCC("HZg1");
     private static readonly int GarithosLichKingId = FourCC("HZg2");
-    private static readonly int AdvisorId = FourCC("UZg1");
+    private static readonly int AdvisorId = FourCC("UZo6");
     private static readonly int CaptainId = FourCC("HZg3");
     private static readonly int ChoiceDestroy = FourCC("RZgX");
     private static readonly int ChoiceLichKing = FourCC("RZgY");

@@ -5,7 +5,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
 {
   internal static class Objects0882
   {
-    internal const int LoaShrine = 1868194098; // oZa2 Loa Shrine (Trolls buildable tribe barracks)
+    internal const int LoaShrine = 1868197682; // oZo2 Loa Shrine (Trolls buildable tribe barracks)
     internal const int QuestAmani = 1381655151; // RZbo Quest Completed: The Amani
     internal const int QuestDrakkari = 1381655152; // RZbp Quest Completed: The Drakkari
     internal const int QuestSandfury = 1381655153; // RZbq Quest Completed: The Sandfury

@@ -90,6 +90,8 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
    only where no event exists, in one marked line where possible.
 4. **New map objects: `?Za?` ids** (`Z` second, a lowercase letter third). Copies from the 24p map get a new id when
    they are truly new (the same id in both maps is often a DIFFERENT object).
+   A new id must also differ from every existing one by more than upper/lower case (`hZa0` / `HZa0`): the id is the
+   file name, and Windows and macOS keep only one of two such files (`check_case_collisions.py`).
 5. **Fork code reaches the bot only through `AiApi`**; a feature that needs bot data gets an `AiApi` method in the
    same drop (a bot change: its own line in the changelog's Bot part).
 6. **Repeating work: `AiApi.Every(name, seconds, run)`**, not `CreateTimer` + `TimerStart(..., true, ...)`: it runs in
@@ -110,7 +112,7 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
   maintainer builds `src\WarcraftLegacies.Source` first).
 - Bot data: `check_build_data.py`, `gen_spells.py --check`, `gen_upgrade_reqs.py --check`.
 - Map data changes: `tools/shattered-legacies/content/check_json.py` (types, unknown ids, `check_ability_levels.py`),
-  `check_model_paths.py`, `check_dummy_orders.py`, `check_semicolons.py` (fork-only default, gating since 0.87.1),
+  `check_model_paths.py`, `check_dummy_orders.py`, `check_semicolons.py` (fork-only default, gating since 0.87.1), `check_case_collisions.py`,
   `void_dungeons.py --check`, `dungeon_content.py --check`, `food_rules.py --check` (heroes cost no food, CP
   tooltips; re-run `food_rules.py` after any generator that writes heroes or CPs).
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,

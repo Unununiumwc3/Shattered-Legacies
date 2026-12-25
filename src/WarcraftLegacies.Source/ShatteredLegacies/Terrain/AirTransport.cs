@@ -65,7 +65,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
         CustomWeights[FourCC(heavy[i])] = 5;
       }
 
-      var light = new[] { "ugar", "otbr", "hZa1", "hgyr", "hZk5" };
+      var light = new[] { "ugar", "otbr", "hZo1", "hgyr", "hZk5" };
       for (var i = 0; i < light.Length; i++)
       {
         CustomWeights[FourCC(light[i])] = 2;

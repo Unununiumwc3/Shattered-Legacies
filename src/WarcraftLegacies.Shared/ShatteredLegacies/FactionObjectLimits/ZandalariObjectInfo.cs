@@ -65,8 +65,8 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1381642293, 200); // RZ05 Airborne Toxins
       yield return new(1381654835, 1); // RZa3 Quest Completed: The Zandalari Envoy
       // 0.88.0: Troll regional barracks, tribe units, demi-heroes, and Loa Pacts
-      yield return new(1868200041, 1, Barracks); // oZxi Amani War Hall
-      yield return new(1868200042, 1, Barracks); // oZxj Drakkari Shrine
+      yield return new(1868197737, 1, Barracks); // oZoi Amani War Hall
+      yield return new(1868197738, 1, Barracks); // oZoj Drakkari Shrine
       yield return new(1868200043, 1, Barracks); // oZxk Sandfury Outpost
       yield return new(1868200044, 1, Barracks); // oZxl Gurubashi Temple
       yield return new(1868200045, 200, Marksman); // oZxm Amani Berserker
@@ -90,8 +90,8 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1381655147, 10); // RZbk Pact of the Sandfury
       yield return new(1381655148, 10); // RZbl Pact of Hakkar
       yield return new(1381655149, 10); // RZbm Pact of Bwonsamdi
-      // 0.88.2: buildable Loa Shrine (oZa2) & four troll tribe quest-completed tech gates (RZbo..RZbr)
-      yield return new(1868194098, 200, Barracks); // oZa2 Loa Shrine
+      // 0.88.2: buildable Loa Shrine (oZo2) & four troll tribe quest-completed tech gates (RZbo..RZbr)
+      yield return new(1868197682, 200, Barracks); // oZo2 Loa Shrine
       yield return new(1381655151, 1); // RZbo Quest Completed: The Amani
       yield return new(1381655152, 1); // RZbp Quest Completed: The Drakkari
       yield return new(1381655153, 1); // RZbq Quest Completed: The Sandfury

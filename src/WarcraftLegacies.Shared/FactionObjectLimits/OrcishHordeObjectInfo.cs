@@ -23,7 +23,7 @@ public static class OrcishHordeObjectInfo
     yield return new(UNIT_O002_IMPROVED_WATCH_TOWER_FROSTWOLF_TOWER_2, Unlimited, Tower);
     yield return new(UNIT_NBT2_IMPROVED_BOULDER_TOWER, Unlimited, Tower);
     // [SL] 0.84.0 (N58): troll units/shop/upgrades/Vol'jin move to the Trolls (P9); Orcs get goblins function for function
-    yield return new(ShatteredLegacies.SlObjects.UNIT_OZA0_GOBLIN_MARKET_ORCISH_HORDE, Unlimited, Shop);
+    yield return new(ShatteredLegacies.SlObjects.UNIT_OZO0_GOBLIN_MARKET_ORCISH_HORDE, Unlimited, Shop);
     yield return new(UNIT_OSHY_HORDE_PIER_ORCISH_HORDE_SHIPYARD, Unlimited, Shipyard);
     yield return new(UNIT_OBEA_BEASTIARY_ORCISH_HORDE_SPECIALIST, Unlimited, Specialist);
     //yield return new(UNIT_N06Z_FLIGHT_PATH_ORCISH_HORDE_WARSONG, 1, Teleport);
@@ -32,9 +32,9 @@ public static class OrcishHordeObjectInfo
     //yield return new(UNIT_H004_TROLL_HUT_ORCISH_HORDE_FARM, Unlimited, Farm);
 
     yield return new(UNIT_OGRU_GRUNT_ORCISH_HORDE, Unlimited, Fighter);
-    yield return new(ShatteredLegacies.SlObjects.UNIT_HZA0_GOBLIN_GUNNER_ORCISH_HORDE, Unlimited, Marksman);
+    yield return new(ShatteredLegacies.SlObjects.UNIT_HZO0_GOBLIN_GUNNER_ORCISH_HORDE, Unlimited, Marksman);
     yield return new(UNIT_OCAT_DEMOLISHER_ORCISH_HORDE, 8, Siege);
-    yield return new(ShatteredLegacies.SlObjects.UNIT_HZA1_WAR_ZEPPELIN_ORCISH_HORDE, 12, Flyer);
+    yield return new(ShatteredLegacies.SlObjects.UNIT_HZO1_WAR_ZEPPELIN_ORCISH_HORDE, 12, Flyer);
     yield return new(ShatteredLegacies.SlObjects.UNIT_OZKG_ALCHEMIST_KEZAN, Unlimited, Support);
     yield return new(UNIT_OSHM_SHAMAN_ORCISH_HORDE, Unlimited, Support);
     yield return new(UNIT_VP53_WIND_RIDER_ORCISH_HORDE, 12, new List<UnitCategory> { Marksman, Flyer });

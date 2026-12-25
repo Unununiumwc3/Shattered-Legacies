@@ -5,19 +5,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
   {
     internal const int DarkenedNaaru = 1213882672; // HZa0
     internal const int Balnazzar = 1431986484; // UZa4
-    internal const int OrcGunner = 1750753584; // hZa0
-    internal const int OrcWarZeppelin = 1750753585; // hZa1
+    internal const int OrcGunner = 1750757168; // hZo0
+    internal const int OrcWarZeppelin = 1750757169; // hZo1
     internal const int QuestRatchetOutpost = 1381654834; // RZa2
     internal const int OrcGazlowe = 1314545968; // NZa0
-    internal const int OrcGoblinShop = 1868194096; // oZa0
-    internal const int RatchetTradeZeppelin = 1851416880; // nZa0
+    internal const int OrcGoblinShop = 1868197680; // oZo0
+    internal const int RatchetTradeZeppelin = 1851420464; // nZo0
     internal const int CorruptedLightning = 1096442160; // AZa0
     internal const int Hakkar = 1431986485; // UZa5
     internal const int QuestZandalariEnvoy = 1381654835; // RZa3
     internal const int QuestStonemaulChampion = 1381654836; // RZa4
     internal const int MokMorokk = 1331323184; // OZa0
-    internal const int SatyrTreeOfLife = 1700421936; // eZa0
-    internal const int SatyrTreeOfAges = 1700421937; // eZa1
+    internal const int SatyrTreeOfLife = 1700425520; // eZo0
+    internal const int SatyrTreeOfAges = 1700425521; // eZo1
     internal const int SatyrTreeOfEternity = 1700421938; // eZa2
     internal const int SatyrMoonWell = 1700421939; // eZa3
     internal const int SatyrAncientOfWar = 1700421940; // eZa4

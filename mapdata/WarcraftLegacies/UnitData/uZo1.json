@@ -1,6 +1,6 @@
 {
   "OldId": "uaod",
-  "NewId": "uZa1",
+  "NewId": "uZo1",
   "Unk": [
     0
   ],
@@ -18,7 +18,7 @@
     {
       "Id": "utra",
       "Type": 3,
-      "Value": "uZa2,uZa3,uZa4,uZa5"
+      "Value": "uZo2,uZo3,uZo4,uZo5"
     },
     {
       "Id": "ures",

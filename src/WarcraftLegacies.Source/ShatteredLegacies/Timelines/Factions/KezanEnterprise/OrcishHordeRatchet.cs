@@ -15,7 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
 {
   // 0.84.0 (N58): Orcish Horde pre-fall goblin hooks replacing "The Darkspear Trolls":
   // 1) "Ratchet Outpost": reach Regions.Ratchet_Unlock_1 -> rescues Ratchet outpost and unlocks Gazlowe (NZa0).
-  // 2) "Trade with Kezan": launches a shootable-down Trade Zeppelin (nZa0) flying Ratchet <-> Kezan via SkyLanes;
+  // 2) "Trade with Kezan": launches a shootable-down Trade Zeppelin (nZo0) flying Ratchet <-> Kezan via SkyLanes;
   //    every finished round trip pays gold while the Orcs hold Kezan (n04Z).
   internal static class OrcishHordeRatchet
   {

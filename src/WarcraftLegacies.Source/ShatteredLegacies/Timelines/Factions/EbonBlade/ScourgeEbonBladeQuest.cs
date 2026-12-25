@@ -10,11 +10,11 @@ using WarcraftLegacies.Source.Shared;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
 {
-  // 0.84.0 / 0.88.0: Scourge Acherus (uZa1) and 4 Death Knight demi-heroes (uZa2..uZa5, limit 1 each).
+  // 0.84.0 / 0.88.0: Scourge Acherus (uZo1) and 4 Death Knight demi-heroes (uZo2..uZo5, limit 1 each).
   // - "The Lich King's Knights" requires "The Ascension" completed, OR (fallback if Arthas is permanently dead)
   //   Black Citadel (unp2) + Icecrown Citadel CP (n04R) + Turn >= 20. Grants Acherus + Thassarian (limit 1).
   // - Three war-deed quests unlock Koltira (Tyr's Hand), Thoras (Stromgarde), and Nazgrim (Orgrimmar / Warchief),
-  //   each strictly capped at limit 1. If Scourge later falls into Ebon Blade, uZa1 + demi-heroes give way to the
+  //   each strictly capped at limit 1. If Scourge later falls into Ebon Blade, uZo1 + demi-heroes give way to the
   //   full Ebon Blade heroes (UZe1..UZe4).
   internal static class ScourgeEbonBladeQuest
   {
@@ -97,7 +97,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
 
       RosterSwap.Announce(
         "|cff66ccffAcherus: The Ebon Hold rises above Icecrown!|r Thassarian leads the Lich King's death knights into battle.");
-      AiApi.LogPin("Scourge completed The Lich King's Knights -> Scourge Acherus (uZa1) + Thassarian (uZa2)");
+      AiApi.LogPin("Scourge completed The Lich King's Knights -> Scourge Acherus (uZo1) + Thassarian (uZo2)");
     }
 
     internal static void EarnKnight(Faction scourge, int unitType, string name, int slot)

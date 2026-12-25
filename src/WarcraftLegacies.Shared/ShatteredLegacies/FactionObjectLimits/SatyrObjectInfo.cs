@@ -12,8 +12,8 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
     public static IEnumerable<ObjectInfo> GetAllObjectLimits()
     {
       // Buildings (zero-lumber ?Za? copies of stock corrupted NE buildings + indestructible Satyrnaar oZs0 as Altar)
-      yield return new(1700421936, Unlimited, TownHall); // eZa0 Corrupted Tree of Life
-      yield return new(1700421937, Unlimited, Keep); // eZa1 Corrupted Tree of Ages
+      yield return new(1700425520, Unlimited, TownHall); // eZo0 Corrupted Tree of Life
+      yield return new(1700425521, Unlimited, Keep); // eZo1 Corrupted Tree of Ages
       yield return new(1700421938, Unlimited, Castle); // eZa2 Corrupted Tree of Eternity
       yield return new(1700421939, Unlimited, Farm); // eZa3 Corrupted Moon Well
       yield return new(1700421940, Unlimited, Barracks); // eZa4 Corrupted Ancient of War

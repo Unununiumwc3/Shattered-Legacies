@@ -7,7 +7,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 {
   // 0.88.0 / 0.88.2: Conquest of the Four Troll Tribes.
   // Each conquered troll city grants its quest-completed tech (RZbo..RZbr), unlocking 2 exclusive stock-model tribe
-  // units (trained at that city's grand preplaced building AND at the buildable Loa Shrine oZa2) plus 1 tribe
+  // units (trained at that city's grand preplaced building AND at the buildable Loa Shrine oZo2) plus 1 tribe
   // demi-hero (limit 1, trainable at the grand regional building & Altar of the Loa), and unlocks its Loa Pact(s).
   internal static class TrollTribes
   {
@@ -18,7 +18,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari
 
     internal static void LockAll(Faction fac)
     {
-      // Legacy regional shacks kept disabled (0.88.2: trained at grand regional buildings + buildable Loa Shrine oZa2)
+      // Legacy regional shacks kept disabled (0.88.2: trained at grand regional buildings + buildable Loa Shrine oZo2)
       fac.SetObjectLimit(Objects0880.AmaniBarracks, 0);
       fac.SetObjectLimit(Objects0880.DrakkariBarracks, 0);
       fac.SetObjectLimit(Objects0880.SandfuryBarracks, 0);

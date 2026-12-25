@@ -8,13 +8,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
     internal const int Mutanus = 1851422007; // nZu7 Mutanus the Devourer
     internal const int Naralex = 1851422008; // nZu8 Naralex
     internal const int FangOfTheDreamer = 1230659892; // IZa4 Fang of the Dreamer
-    internal const int ScourgeAcherus = 1968857393; // uZa1 Acherus: The Ebon Hold (Scourge)
-    internal const int DkThassarian = 1968857394; // uZa2 Thassarian (Scourge DK demi-hero)
-    internal const int DkKoltira = 1968857395; // uZa3 Koltira Deathweaver (Scourge DK demi-hero)
-    internal const int DkThoras = 1968857396; // uZa4 Thoras Trollbane (Scourge DK demi-hero)
-    internal const int DkNazgrim = 1968857397; // uZa5 Nazgrim (Scourge DK demi-hero)
-    internal const int AmaniBarracks = 1868200041; // oZxi Amani War Hall
-    internal const int DrakkariBarracks = 1868200042; // oZxj Drakkari Shrine
+    internal const int ScourgeAcherus = 1968860977; // uZo1 Acherus: The Ebon Hold (Scourge)
+    internal const int DkThassarian = 1968860978; // uZo2 Thassarian (Scourge DK demi-hero)
+    internal const int DkKoltira = 1968860979; // uZo3 Koltira Deathweaver (Scourge DK demi-hero)
+    internal const int DkThoras = 1968860980; // uZo4 Thoras Trollbane (Scourge DK demi-hero)
+    internal const int DkNazgrim = 1968860981; // uZo5 Nazgrim (Scourge DK demi-hero)
+    internal const int AmaniBarracks = 1868197737; // oZoi Amani War Hall
+    internal const int DrakkariBarracks = 1868197738; // oZoj Drakkari Shrine
     internal const int SandfuryBarracks = 1868200043; // oZxk Sandfury Outpost
     internal const int GurubashiBarracks = 1868200044; // oZxl Gurubashi Temple
     internal const int AmaniBerserker = 1868200045; // oZxm Amani Berserker
@@ -47,6 +47,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
     internal const int LoaResHakkar = 1381655148; // RZbl Pact of Hakkar research
     internal const int LoaResBwonsamdi = 1381655149; // RZbm Pact of Bwonsamdi research
     internal const int QuestVisionsOfZul = 1381655150; // RZbn Quest Completed: Visions of the Dark Prophet
-    internal const int RatchetTradingPost = 1868194097; // oZa1 Ratchet Trading Post
+    internal const int RatchetTradingPost = 1868197681; // oZo1 Ratchet Trading Post
   }
 }

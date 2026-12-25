@@ -14,7 +14,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
   // - Arthas's permanent death does NOT end the Scourge: Kel'Thuzad takes command of the remaining Scourge, and if
   //   Arthas held the Helm of Domination it spawns beside the Frozen Throne (-3136, 20480).
   // - Ebon Blade fallback triggers strictly when Icecrown Citadel CP (n04R) is conquered by an enemy player, joining
-  //   that conqueror's team. Any Scourge Acherus (uZa1) and DK demi-heroes (uZa2..uZa5) cleanly give way to the real
+  //   that conqueror's team. Any Scourge Acherus (uZo1) and DK demi-heroes (uZo2..uZo5) cleanly give way to the real
   //   Ebon Blade Acherus (uZe0) and full heroes (UZe1..UZe4).
   internal static class EbonBladeFallback
   {
@@ -100,7 +100,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade
         keep.Add(glass);
       }
 
-      // Cleanly remove Scourge Acherus (uZa1) and DK demi-heroes (uZa2..uZa5) so the real Ebon Blade heroes replace them
+      // Cleanly remove Scourge Acherus (uZo1) and DK demi-heroes (uZo2..uZo5) so the real Ebon Blade heroes replace them
       var scan = CreateGroup();
       GroupEnumUnitsOfPlayer(scan, p, null);
       unit cur;

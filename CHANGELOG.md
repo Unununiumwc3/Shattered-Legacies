@@ -11,6 +11,7 @@ changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.7
 
 - **`publish WarcraftLegacies --variant patch3` (test build)**: a second map file (`...-patch3.w3x`, title suffix `[3.0]`) with the game data version "Forsaken Kingdom" (`war3map.w3i` format 39, `Variants/Patch3Info.cs`; no new packages). Without the option the packed files are the same as before (compared file by file).
 - **Garek Bandarion (`UZgk`, base `Ugrk`), 3.0 map only**: Relentless Cleave, Undying Defiance, Battering Ram, Grim Conviction with their campaign values; normal inventory, no equipment. `-testkit garek` creates him. No faction, bot or quest uses him yet.
+- **16 object ids renamed (no gameplay change)**: their file names differed from another object's only in upper/lower case, so Windows and macOS could keep only one of the two files, and the zhCN build (it matches overlay names ignoring case) could put one unit's translation on the other. Only the third letter changed, the last character stays: `hZa0`-`hZa1` -> `hZo0`-`hZo1`, `nZa0` -> `nZo0`, `oZa0`-`oZa2` -> `oZo0`-`oZo2`, `oZxi`/`oZxj` -> `oZoi`/`oZoj`, `eZa0`-`eZa1` -> `eZo0`-`eZo1`, `uZa1`-`uZa5` -> `uZo1`-`uZo5`; and `UZg1` -> `UZo6` (stock `uzg1` stays). Older changelog entries keep the old ids. New check: `tools/shattered-legacies/content/check_case_collisions.py`.
 
 ### Bot
 

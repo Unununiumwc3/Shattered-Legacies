@@ -6,14 +6,14 @@
      Rowd greq osld -> "" & move to (2,2) hotkey C, RZ05 greq obea -> "" & move to (1,2) hotkey X, Rovs greq obea -> "").
   4. Add Rhme,Rhar to all Troll bonus tribe units (oZxm..oZxt), tribe demi-heroes (oZxu..oZxx), Bwonsamdi Spirit
      (oZxy), Hex Doctor (oZxf), and Haruspex (oZxg).
-  5. Troll regional bonus buildings + quest-completed tech gates + buildable Loa Shrine (oZa2):
+  5. Troll regional bonus buildings + quest-completed tech gates + buildable Loa Shrine (oZo2):
      - Create RZbo..RZbr ("Quest Completed: The Amani / Drakkari / Sandfury / Gurubashi")
      - Gate oZxm..oZxx behind their city quest tech (ureq = RZbo..RZbr) so other factions see them locked
      - Add tribe units + demi-hero to the 4 big preplaced regional buildings (o00Q, o00N, o00K, o018)
-     - Create buildable Loa Shrine (oZa2) training all 8 tribe units, add oZa2 to oZxd.ubui at free slot (3,1)
+     - Create buildable Loa Shrine (oZo2) training all 8 tribe units, add oZo2 to oZxd.ubui at free slot (3,1)
      - Add the 4 tribe demi-heroes (oZxu..oZxx) to Altar of Loa (oZx3) on row 2
   6. Satyrnaar damage/armor upgrades: add Rhme,Rhar to nZs0..nZs4, nZa2, nZq0 (+ Rhme to eZa5), move ures="Rhme,Rhar"
-     from colliding eZa4 onto eZa0/eZa1/eZa2 (Corrupted Tree of Life/Ages/Eternity, shifting nZa1 to (1,0)),
+     from colliding eZa4 onto eZo0/eZo1/eZa2 (Corrupted Tree of Life/Ages/Eternity, shifting nZa1 to (1,0)),
      and place nZa2 at (2,1).
   7. Control Point Defenders (all 20 unit types) + all 10 exclusive CP Defender Multishot (Aroc) abilities:
      add "air" to ua1g / atar so CP towers can attack air units.
@@ -227,7 +227,7 @@ def fix_troll_tribes():
     rewrite(os.path.join(MAP, "UnitData", "oZx3.json"),
             lambda d: _add_csv(d, "utra", ["oZxu", "oZxv", "oZxw", "oZxx"]))
 
-    write_new("UnitData", "oZa2", "obea", [
+    write_new("UnitData", "oZo2", "obea", [
         s("unam", "Loa Shrine"),
         s("unsf", "(Trolls Tribe Barracks)"),
         s("umdl", "war3mapImported\\ShrineRuinsV1_01.mdl"),
@@ -255,7 +255,7 @@ def fix_troll_tribes():
         s("utub", "Sacred tribal barracks that trains warriors of every troll tribe you have united (Amani, Drakkari, Sandfury, and Gurubashi)."),
     ], "洛阿神龛")
 
-    rewrite(os.path.join(MAP, "UnitData", "oZxd.json"), lambda d: _add_csv(d, "ubui", ["oZa2"]))
+    rewrite(os.path.join(MAP, "UnitData", "oZxd.json"), lambda d: _add_csv(d, "ubui", ["oZo2"]))
 
     for uid in ("oZxh", "eZx0"):
         def fn_tip(d):
@@ -274,7 +274,7 @@ def fix_satyrnaar_upgrades():
 
     rewrite(os.path.join(MAP, "UnitData", "eZa5.json"), lambda d: _add_csv(d, "upgr", ["Rhme"]))
 
-    for bid in ("eZa0", "eZa1", "eZa2"):
+    for bid in ("eZo0", "eZo1", "eZa2"):
         rewrite(os.path.join(MAP, "UnitData", f"{bid}.json"), lambda d: set_mod(d, "ures", "Rhme,Rhar", 3))
 
     def fn_nza1(d):
@@ -349,7 +349,7 @@ def fix_orc_hourglass_buttons():
 # ------------------------------------------------------------------ C# constants
 def write_cs():
     entries = [
-        ("LoaShrine", "oZa2", "Loa Shrine (Trolls buildable tribe barracks)"),
+        ("LoaShrine", "oZo2", "Loa Shrine (Trolls buildable tribe barracks)"),
         ("QuestAmani", "RZbo", "Quest Completed: The Amani"),
         ("QuestDrakkari", "RZbp", "Quest Completed: The Drakkari"),
         ("QuestSandfury", "RZbq", "Quest Completed: The Sandfury"),

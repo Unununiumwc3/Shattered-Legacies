@@ -1,5 +1,5 @@
 {
-  "OldId": "ovln",
+  "OldId": "obar",
   "Unk": [
     0
   ],
@@ -7,8 +7,8 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "棘齿城贸易站"
+      "Value": "达卡莱圣坛"
     }
   ],
-  "NewId": "oZa1"
+  "NewId": "oZoj"
 }

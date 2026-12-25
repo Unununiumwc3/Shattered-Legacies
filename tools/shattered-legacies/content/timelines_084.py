@@ -95,20 +95,20 @@ def build_n62(ids):
 
 def build_n58(ids):
     # Orcish Horde goblin replacements for trolls (N58): clean ?Za? copies without Kezan building/oil requirements
-    # hZa0: Orc Gunner (clone of hZk2, ureq -> ofor instead of oZk5)
-    clone_unit("hZk2", "hZa0", [
+    # hZo0: Orc Gunner (clone of hZk2, ureq -> ofor instead of oZk5)
+    clone_unit("hZk2", "hZo0", [
         s("unsf", "(Orcish Horde)"),
         s("ureq", "ofor"),
     ])
-    ids["OrcGunner"] = "hZa0"
+    ids["OrcGunner"] = "hZo0"
 
-    # hZa1: Orc War Zeppelin (clone of hZk5, drops AZk3 Oil Unit, ureq -> ofrt,R09X)
-    clone_unit("hZk5", "hZa1", [
+    # hZo1: Orc War Zeppelin (clone of hZk5, drops AZk3 Oil Unit, ureq -> ofrt,R09X)
+    clone_unit("hZk5", "hZo1", [
         s("unsf", "(Orcish Horde)"),
         s("uabi", "A0OA,Agyv,Aflk,Agyb"),
         s("ureq", "ofrt,R09X"),
     ])
-    ids["OrcWarZeppelin"] = "hZa1"
+    ids["OrcWarZeppelin"] = "hZo1"
 
     # RZa2: Condition tech for Orc Ratchet Outpost quest (unlocks Orc Gazlowe NZa0)
     write("upgrade", "RZa2", "Roch", [
@@ -128,16 +128,16 @@ def build_n58(ids):
     ])
     ids["OrcGazlowe"] = "NZa0"
 
-    # oZa0: Orc Goblin Shop (clone of oZkb, drops ureq oZk0)
-    clone_unit("oZkb", "oZa0", [
+    # oZo0: Orc Goblin Shop (clone of oZkb, drops ureq oZk0)
+    clone_unit("oZkb", "oZo0", [
         s("unam", "Goblin Market"),
         s("unsf", "(Orcish Horde)"),
         s("ureq", ""),
     ])
-    ids["OrcGoblinShop"] = "oZa0"
+    ids["OrcGoblinShop"] = "oZo0"
 
-    # nZa0: Ratchet <-> Kezan Trade Zeppelin (clone of nZk5, vulnerable / shootable down, no oil platform req)
-    clone_unit("nZk5", "nZa0", [
+    # nZo0: Ratchet <-> Kezan Trade Zeppelin (clone of nZk5, vulnerable / shootable down, no oil platform req)
+    clone_unit("nZk5", "nZo0", [
         s("unam", "Kezan Trade Zeppelin"),
         s("unsf", "(Orcish Horde)"),
         s("uabi", ""),
@@ -148,7 +148,7 @@ def build_n58(ids):
         n("ufoo", 0),
         s("utar", "air"),
     ])
-    ids["RatchetTradeZeppelin"] = "nZa0"
+    ids["RatchetTradeZeppelin"] = "nZo0"
 
     # Swap Orc building train/research/build menus: trolls -> goblins
     def swap_item(old, new):
@@ -159,13 +159,13 @@ def build_n58(ids):
             return out
         return fn
 
-    set_csv_field("obar", "utra", swap_item("ohun", "hZa0"))
+    set_csv_field("obar", "utra", swap_item("ohun", "hZo0"))
     set_csv_field("osld", "utra", swap_item("odoc", "oZkg"))
     set_csv_field("osld", "ures", swap_item("Rowd", "RZk1"))
-    set_csv_field("obea", "utra", swap_item("otbr", "hZa1"))
+    set_csv_field("obea", "utra", swap_item("otbr", "hZo1"))
     set_csv_field("obea", "ures", lambda parts: [p for p in parts if p not in ("RZ05", "Rovs")])
     set_csv_field("oalt", "utra", lambda parts: parts if "NZa0" in parts else parts + ["NZa0"])
-    set_csv_field("opeo", "ubui", swap_item("ovln", "oZa0"))
+    set_csv_field("opeo", "ubui", swap_item("ovln", "oZo0"))
 
 
 def build_n59_n72(ids):
@@ -249,17 +249,17 @@ def build_n59_n72(ids):
 def build_n61(ids):
     # 0.84.0 (N61): Sentinels -> Satyrs of Satyrnaar (stock corrupted NE buildings, Dire Maul satyr lords, Xavius HZn0)
     # Buildings (zero lumber cost, ?Za? copies so preplaced creep nctl/ncaw/ncap stay untouched)
-    write("unit", "eZa0", "nctl", [
+    write("unit", "eZo0", "nctl", [
         s("unam", "Corrupted Tree of Life"), s("unsf", "(Satyrs T1)"),
-        s("uupt", "eZa1"), s("utra", "nZa1"), s("ures", ""), s("uabi", "Aeat,Aro1,Atol"),
+        s("uupt", "eZo1"), s("utra", "nZa1"), s("ures", ""), s("uabi", "Aeat,Aro1,Atol"),
         n("ugol", 100), n("ulum", 0), n("ulur", 0), n("ufma", 15), n("uhpm", 1600),
         s("uico", BTN + "BTNCorruptedTreeOfLife.blp"),
         s("utip", "Build Corrupted Tree of Life"),
         s("utub", "Primary satyr hall. Trains Corrupted Wisps and upgrades to Corrupted Tree of Ages."),
     ])
-    ids["SatyrTreeOfLife"] = "eZa0"
+    ids["SatyrTreeOfLife"] = "eZo0"
 
-    write("unit", "eZa1", "ncta", [
+    write("unit", "eZo1", "ncta", [
         s("unam", "Corrupted Tree of Ages"), s("unsf", "(Satyrs T2)"),
         s("uupt", "eZa2"), s("utra", "nZa1"), s("ures", ""), s("uabi", "Aeat,Aro1,Atol"),
         n("ugol", 120), n("ulum", 0), n("ulur", 0), n("ufma", 15), n("uhpm", 2100),
@@ -267,7 +267,7 @@ def build_n61(ids):
         s("utip", "Upgrade to Corrupted Tree of Ages"),
         s("utub", "Upgraded satyr hall. Unlocks stronger satyr units and upgrades to Corrupted Tree of Eternity."),
     ])
-    ids["SatyrTreeOfAges"] = "eZa1"
+    ids["SatyrTreeOfAges"] = "eZo1"
 
     write("unit", "eZa2", "ncte", [
         s("unam", "Corrupted Tree of Eternity"), s("unsf", "(Satyrs T3)"),
@@ -314,7 +314,7 @@ def build_n61(ids):
         s("umdl", "units\\creeps\\CorruptedEnt\\CorruptedEnt"),
         s("uico", BTN + "BTNCorruptedEnt.blp"),
         {"Id": "usca", "Type": 1, "Value": 0.65},
-        s("ubui", "eZa0,eZa3,eZa4,eZa5"),
+        s("ubui", "eZo0,eZa3,eZa4,eZa5"),
         s("uabi", "Aren,Awha"),
         n("ugol", 12), n("ulum", 0), n("ulur", 0), n("ufoo", 1), n("uhpm", 180),
         s("utip", "Train Corrupted Wisp"),
