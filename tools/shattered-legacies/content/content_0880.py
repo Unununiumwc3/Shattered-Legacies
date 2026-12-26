@@ -253,7 +253,7 @@ def build_scourge_dks():
               "Raise Dead [|cffffcc00E|r]",
               "Raises 2 Skeletal Warriors from a nearby corpse to fight for 40 seconds.",
               [n("Rai1", 2, lv=1, ptr=1), n("Rai2", 0, lv=1, ptr=2), s("Rai3", "uske", lv=1),
-               s("Rai4", "-", lv=1), s("Raiu", "uske", lv=1), f2("acdn", 10.0, lv=1), n("amcs", 75, lv=1),
+               s("Rai4", "uske", lv=1), s("Raiu", "uske", lv=1), f2("acdn", 10.0, lv=1), n("amcs", 75, lv=1),
                f2("adur", 40.0, lv=1), f2("ahdu", 40.0, lv=1), f2("aran", 800.0, lv=1)])
 
     # Thoras Trollbane (Plate): Taunt AZd8, Spiked Carapace AZd9, Devotion Aura AZda

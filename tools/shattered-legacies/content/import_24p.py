@@ -510,6 +510,8 @@ NAZJATAR = {
         "n0C4": {"unam": "Spawning Grounds"},
         "n0C5": {"unam": "Tidal Guardian"},
         "n0C9": {"unam": "Temple of Tides"},
+        # Death Domain (ANsy -> AZbl): valid spawn unit id for War3Api.Object; Nsy1=999 below prevents any spawn before adur ends
+        "A102": {"Nsy2": "=ncgb", "Nsy3": 1},
     },
 }
 
@@ -769,6 +771,11 @@ def main():
                 learn_title(d)
             if s is TWILIGHT:
                 configure_deathwing(d)
+            if s is NAZJATAR and oid == "A102":
+                mods = d.setdefault("Modifications", [])
+                for lv in range(1, 5):
+                    if not any(m["Id"] == "Nsy1" and m.get("Level") == lv for m in mods):
+                        mods.append({"Level": lv, "Pointer": 1, "Id": "Nsy1", "Type": 2, "Value": 999})
             written[oid] = d
             out = os.path.join(MAIN, kind, mapping[oid] + ".json")
             with open(out, "w", encoding="utf-8", newline="\n") as f:
