@@ -48,6 +48,7 @@ drop; map data (JSON) cannot hold comments -- it is only listed. Find them with
 | A game froze | `docs/TESTING.md` "If the game freezes", then `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md` |
 | Chinese clients | `docs/LOCALIZATION.md` |
 | Copying content from the 24p map | `tools/shattered-legacies/content/README.md` FIRST |
+| Importing a model or icon, also from Reforged | `docs/MODEL_IMPORT.md` |
 | Old plans, playtest lists, state notes | `docs/history/` (not current -- read only when the history matters) |
 
 **Generated files -- never edit them, read them only when the task needs their data** (change the generator and
