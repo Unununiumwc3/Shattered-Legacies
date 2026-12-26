@@ -6,8 +6,17 @@ be checked in the CURRENT build is in `docs/TODO.md`; this file is the how-to. F
 
 ## Build
 
-The map is compiled in the Windows VM (Winboat; paste into PowerShell). `dotnet build src\WarcraftLegacies.CLI`
-alone does not compile the map's code -- the publish step does:
+The map is built on Mac (git, build and playtest happen there; the Windows VM is the fallback).
+`dotnet build src/WarcraftLegacies.CLI` alone does not compile the map's code -- build
+`src/WarcraftLegacies.Source` first (the publish step also compiles C# to Lua):
+```bash
+dotnet build src/WarcraftLegacies.Source -c Debug
+dotnet build src/WarcraftLegacies.CLI -c Debug
+(cd src/WarcraftLegacies.CLI/bin/Debug/net10.0 && dotnet WarcraftLegacies.CLI.dll json-to-w3x publish WarcraftLegacies)
+```
+The published `.w3x` lands in `maps/published/`.
+
+Windows VM fallback (Winboat; paste into PowerShell):
 ```powershell
 $repo  = "C:\Users\leif\Desktop\Shared\WarcraftLegacies"
 $start = Get-Date
@@ -505,5 +514,7 @@ and non-private static `readonly` fields are added uncounted; initialized static
 `nil`. Keep classes small; shared state as `internal static` without `readonly`.
 
 WL's own tests (`test/`: `MacroTools.Tests`, `WarcraftLegacies.Map.Tests` for map data rules,
-`WarcraftLegacies.Source.Tests`) are xUnit projects: `dotnet test` in the Windows VM (they need NuGet). In game,
-WL's `RuntimeIntegrityChecker` (`src/WarcraftLegacies.Source/Testing/`) reports misconfigured objects at startup.
+`WarcraftLegacies.Source.Tests`) are xUnit projects: `dotnet test` (needs NuGet -- works on Mac, in the Windows VM
+fallback, and in the sbx sandbox; `WarcraftLegacies.Map.Tests` requires `dotnet build src/WarcraftLegacies.Source`
+first so its `MapTestFixture` can compile C# to Lua against `WCSharp`). In game, WL's `RuntimeIntegrityChecker`
+(`src/WarcraftLegacies.Source/Testing/`) reports misconfigured objects at startup.

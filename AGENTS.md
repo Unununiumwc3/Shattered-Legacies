@@ -70,7 +70,7 @@ src/WarcraftLegacies.CLI/           builds the map (appsettings.json holds the v
 src/Warcraft.Cartographer/          map building; Lua/ReentryGuard.lua is injected into war3map.lua
 src/War3Api.Object/                 stock WC3 object data (read by the tools)
 test/                               WL's xUnit tests: MacroTools.Tests, WarcraftLegacies.Map.Tests (map data rules),
-                                    WarcraftLegacies.Source.Tests (`dotnet test` on Windows; needs NuGet)
+                                    WarcraftLegacies.Source.Tests (`dotnet test`; needs NuGet, works on Mac and in sbx)
 mapdata/WarcraftLegacies/           the map's data (JSON; models through Git LFS)
 mapdata/WarcraftLegacies24p/        the old 24-player map: a content source, not built
 tools/shattered-legacies/           checks and generators: ai/ (bot), content/ (objects, JSON checks), terrain/,
@@ -105,12 +105,12 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
 9. **Ability data: every field on every level**, hero skills on hero bases; a new hero's skills are learned to level 2
    by hand before he goes into long games (`docs/LESSONS.md`, "Engine freezes").
 
-## Checks before every patch
+## Checks before every commit / patch
 
 - C#: `tools/shattered-legacies/compile_check.sh` (a real compile without NuGet, needs dotnet 10),
   `tools/shattered-legacies/ai/check_refs.py`, `using_check.py`, `scope_check.py` on every changed `.cs` file --
   `dotnet build src/WarcraftLegacies.CLI` does NOT compile WarcraftLegacies.Source; only the publish step does (the
-  maintainer builds `src\WarcraftLegacies.Source` first).
+  maintainer builds `src/WarcraftLegacies.Source` first).
 - Bot data: `check_build_data.py`, `gen_spells.py --check`, `gen_upgrade_reqs.py --check`.
 - Map data changes: `tools/shattered-legacies/content/check_json.py` (types, unknown ids, `check_ability_levels.py`),
   `check_model_paths.py`, `check_dummy_orders.py`, `check_semicolons.py` (fork-only default, gating since 0.87.1), `check_case_collisions.py`,
@@ -119,9 +119,11 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,
   `lua_check.py artifacts/war3map.lua` and `delegate_check.py`.
 - Python tools: `freeze_stackdump_check.py` after changes to `freeze_stackdump.py`.
-- WL's own tests (`test/`, xUnit) run with `dotnet test` in the Windows VM (they need NuGet, so not in the sandbox);
-  not part of the routine so far. In game, WL's `RuntimeIntegrityChecker` reports misconfigured objects.
-- Last: `git apply --check` of the patch on a clean worktree of the base.
+- WL's own tests (`test/`, xUnit) run with `dotnet test` (needs NuGet -- works on Mac and in the sbx sandbox, not in
+  chat sandboxes without NuGet); `WarcraftLegacies.Map.Tests` needs `dotnet build src/WarcraftLegacies.Source` first
+  so its `MapTestFixture` finds `WCSharp`. Not part of the routine so far (several fork objects fail WL's legacy map
+  rules). In game, WL's `RuntimeIntegrityChecker` reports misconfigured objects.
+- Without the sbx sandbox (patch delivery): last, `git apply --check` of the patch on a clean worktree of the base.
 
 Details of every check and tool: `docs/TESTING.md`, "Developer checks".
 
@@ -138,15 +140,24 @@ into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `g
 
 ## How we work
 
-- Session start: the maintainer pastes the repo / branch and a task; clone sparsely (below), read this file and the
-  matching part of `docs/TODO.md`. He compiles in a Windows VM (Winboat) and runs git on Ubuntu; no GitHub Actions.
+- Session start: read this file and the matching part of `docs/TODO.md` (assistants without the sbx sandbox clone
+  sparsely first; see below). The maintainer works on a Mac (git, build, playtest); the Windows VM (Winboat) is the
+  fallback; no GitHub Actions.
 - "Discuss only" = do not code. When coding: leave out what is unclear, put it in `docs/TODO.md`, and say so.
 - At most one question per reply; propose defaults instead of asking many.
-- The maintainer edits nothing by hand: the assistant makes the change, runs every check and hands over ONE
-  `git apply` patch per version (`git diff --binary -M` against the pushed branch, or against the previous patch of
-  the same delivery), verified with `git apply --check`
-  on a clean worktree of the base. He downloads it to `~/Downloads/` and runs the commands given in the reply; he
-  cannot run `.ps1` scripts in Windows, only paste PowerShell commands.
+- The maintainer edits nothing by hand: run every check before handing over work. Delivery depends on the environment:
+  - **agy in the sbx sandbox**:
+    - You work in an sbx sandbox on the local branch `botified-dev`. No other branches.
+    - Commit your finished work locally with a clear message. Never push or tag.
+    - The maintainer imports your commits as one patch, reviews it, and commits it himself. He also refreshes your
+      clone, so your local commits can be replaced by his version afterwards.
+  - **Assistants without this sandbox (for example Claude in a chat)**:
+    - Hand over ONE `git apply` patch per delivery (`git diff --binary -M` against the pushed branch, or against the
+      previous patch of the same delivery), verified with `git apply --check` on a clean worktree of the base. The
+      maintainer downloads it to `~/Downloads/` and applies it with his own script (on the Windows fallback he cannot
+      run `.ps1` scripts, only paste PowerShell commands).
+    - Commits only when the maintainer asks; push only named tags (`git push origin v<build>`), never `--tags` (old
+      tags drag Git LFS into history the clone never downloaded).
 - **The version is raised only when the maintainer asks for it** (since 0.88.3; before: every drop). Until then a drop
   extends the current version's changelog entry. Where it lives: `AiSetup.Build` (`Ai/AiSetup.cs`) AND
   `MapSettings.Version` in `src/WarcraftLegacies.CLI/appsettings.json` (`v<build>`). `0.MINOR.PATCH`: feature build =
@@ -159,12 +170,21 @@ into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `g
 - Content for new factions: recycle, then adjust -- the maintainer does not create assets. Reuse objects of the main
   map, the 24p map and stock WC3 (`src/War3Api.Object/Generated/`); search the content index `Content/` first and
   re-run `tools/shattered-legacies/content/content_index.py` after map data changes.
-- Commits only when the maintainer asks; push only named tags (`git push origin v<build>`), never `--tags` (old tags
-  drag Git LFS into history the clone never downloaded).
 - Generated images (`tools/shattered-legacies/ai/out/`) and freeze post-mortems (`freeze_postmortem_*/`, they hold
   memory of the maintainer's machine) are never committed.
 
-## Getting the code (sandbox)
+## Sandbox (agy in sbx)
+
+- A full clone already exists here and the maintainer refreshes it -- do not clone again.
+- NuGet is reachable here (`dotnet build src/WarcraftLegacies.Source` and `dotnet test` work).
+- Playtest logs are in `/home/agent/inbox/playtests/<game>`. Read them only when the maintainer names a folder.
+  Run `dump_summary.py` on them first, then grep. Never read whole logs.
+- Pictures for the maintainer (previews) go to `/home/agent/outbox` as `.png`.
+- New models and textures come from `/home/agent/inbox/assets/<asset>`. Existing `.mdx` and `.blp` files are small
+  Git LFS placeholders here: never change, move or delete them. Do not run `git lfs install`. Importing:
+  `docs/MODEL_IMPORT.md`.
+
+## Getting the code (without sbx sandbox)
 
 ```
 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --filter=blob:none --sparse --branch botified-dev \
@@ -190,7 +210,7 @@ git sparse-checkout set docs src/WarcraftLegacies.Source/Ai src/WarcraftLegacies
 1. Bump the version in both places, write the `CHANGELOG.md` entry.
 2. Build the map (`docs/TESTING.md`, "Build"); the lobby shows "Shattered Legacies: Botified Realm v<version>",
    `-version` the same build. Published file: `maps/published/ShatteredLegacies-BotifiedRealm-v<version>.w3x`.
-3. Commit, push, tag (Ubuntu):
+3. Commit, push, tag (Mac, maintainer only; push only named tags, never `--tags`):
    ```
    git add <changed files>        # check with git status first
    git commit -m "<version>: <one line>"
