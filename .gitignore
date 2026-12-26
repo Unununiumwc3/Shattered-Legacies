@@ -347,3 +347,6 @@ appsettings.*.json
 mapdata/WarcraftLegacies/Doodads/-13824_-13824.json
 ### diagnostics
 freeze_postmortem_*/
+
+# macOS Finder
+.DS_Store
