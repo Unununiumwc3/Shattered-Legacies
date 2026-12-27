@@ -1,0 +1,3362 @@
+{
+  "visual_icons": {
+    "ReplaceableTextures/CommandButtons/BTNAllianceTransporter.blp": {
+      "name": "Alliance Sailing Transport Ship",
+      "desc": "Red-and-white striped square-sail wooden transport ship with red hull trim",
+      "tags": "ship,alliance,human,transport"
+    },
+    "ReplaceableTextures/CommandButtons/BTNAltarOfBlood.blp": {
+      "name": "Altar of Blood / Fel Orc Shrine",
+      "desc": "Dark stone altar with glowing green cauldron, torches, and horned skulls",
+      "tags": "building,altar,orc,fel,horde,unreferenced"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBallista2.blp": {
+      "name": "Heavy Wooden Ballista / Scorpion",
+      "desc": "Wooden siege bolt-thrower with taut rope bowstring and iron-tipped spear",
+      "tags": "siege,ballista,lordaeron,human"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBanditMercenaryFort.blp": {
+      "name": "Mercenary Siege Camp / Fort",
+      "desc": "Fortified stone wall compound with orange canvas tents and wooden tower",
+      "tags": "building,fort,camp,bandit,mercenary,human"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBanditWarrior.blp": {
+      "name": "Bearded Human Bandit / Stromgarde Warrior",
+      "desc": "Stern bearded man in iron open-face helm with brown mustache",
+      "tags": "hero,unit,human,bandit,stromgarde,warrior"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBlackEmpireAncientLibraryOfForbiddenKnowledge.blp": {
+      "name": "Black Empire Forbidden Library",
+      "desc": "Dark stone stepped temple with glowing violet crystal spires and blue roof dome",
+      "tags": "building,oldgods,blackempire,yogg,library"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCastle1.blp": {
+      "name": "Medieval Tier 1: Thatched Cottage / Guard Post",
+      "desc": "Simple timber-and-stone cottage with bright yellow thatched roof",
+      "tags": "building,human,tier1,village,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCastle2.blp": {
+      "name": "Medieval Tier 2: Wooden Palisade Camp",
+      "desc": "Thatched cottage encircled by a circular wooden palisade wall",
+      "tags": "building,human,tier2,camp,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCastle3.blp": {
+      "name": "Medieval Tier 3: Blue-Roofed Fortified Gatehouse",
+      "desc": "Two blue-roofed stone towers joined by a walled wooden courtyard gate",
+      "tags": "building,human,tier3,fort,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCastle4.blp": {
+      "name": "Medieval Tier 4: Stone Keep with Watchtower",
+      "desc": "Grey stone keep with blue pitched roof and tall flanking watchtower",
+      "tags": "building,human,tier4,keep,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCastle5.blp": {
+      "name": "Medieval Tier 5: Twin-Turret Blue Castle",
+      "desc": "Walled stone fortress with two tall blue-coned turrets and central hall",
+      "tags": "building,human,tier5,castle,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCastle6.blp": {
+      "name": "Medieval Tier 6: Grand Multi-Tower Fortress",
+      "desc": "Massive multi-tower grey stone citadel with blue slate roofs and arched gate",
+      "tags": "building,human,tier6,citadel,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNChaosBerserker.blp": {
+      "name": "Fel / Chaos Troll Berserker",
+      "desc": "Red-skinned forest troll face with mohawk, glowing eyes, and white tusks",
+      "tags": "unit,troll,fel,chaos,berserker,unreferenced"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDanath.blp": {
+      "name": "Danath Trollbane Portrait",
+      "desc": "Rugged brown-haired bearded human commander portrait with warm lighting",
+      "tags": "hero,human,danath,stromgarde,alliance"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDoomlord.blp": {
+      "name": "Crimson Horned Demon Beast (Immol'thar)",
+      "desc": "Snarling red-skinned horned demon hound/beast with jagged white fangs",
+      "tags": "boss,demon,legion,immolthar"
+    },
+    "ReplaceableTextures/CommandButtons/BTNFootman Lordaeron_HD.blp": {
+      "name": "Lordaeron Veteran Footman Helm",
+      "desc": "Silver-steel great helm with T-visor and gold-trimmed shoulder pauldrons",
+      "tags": "unit,human,lordaeron,footman,elite"
+    },
+    "ReplaceableTextures/CommandButtons/BTNFrosty.blp": {
+      "name": "Frost-Clad Runeblade (Passive Border)",
+      "desc": "Silver sword crackling with bright icy-blue frost lightning aura (passive border)",
+      "tags": "ability,passive,frost,sword,scourge,dk"
+    },
+    "ReplaceableTextures/CommandButtons/BTNGreaterDoomguard.blp": {
+      "name": "Blue-Skinned Greater Doomguard",
+      "desc": "Blue-skinned horned Doomguard demon with glowing green eyes and golden armor",
+      "tags": "unit,demon,legion,doomguard"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHeroDeathKnightR.blp": {
+      "name": "White-Haired Death Knight (Purple Eyes)",
+      "desc": "Pale bearded Death Knight with swept white hair and glowing violet eyes",
+      "tags": "hero,undead,scourge,deathknight"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHeroRanger.blp": {
+      "name": "Blue-Hooded High Elf Ranger",
+      "desc": "Blonde female elf ranger in blue hood with dark green cheek markings",
+      "tags": "hero,elf,ranger,highelf,unreferenced"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHeroVarianWrynn.blp": {
+      "name": "Varian Wrynn Portrait",
+      "desc": "Square-jawed brown-haired human king with diagonal nose scar",
+      "tags": "hero,human,stormwind,varian"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHighborneWarMage.blp": {
+      "name": "Highborne War Mage",
+      "desc": "Purple-skinned male Highborne elf with white hair and glowing pale eyes",
+      "tags": "unit,elf,nightelf,highborne,mage"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHumanFootman.BLP": {
+      "name": "Bearded Stormwind Footman / Knight",
+      "desc": "Blonde-bearded human soldier wearing steel open-faced helm",
+      "tags": "unit,human,stormwind,footman,knight"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHumanKnight.BLP": {
+      "name": "Steel-Visored Stormwind Champion",
+      "desc": "Heavy steel nose-guard knight helmet with blue-gold pauldrons",
+      "tags": "unit,human,stormwind,champion,elite"
+    },
+    "ReplaceableTextures/CommandButtons/BTNIllidariOrcBarracks.blp": {
+      "name": "Illidari Fel Orc Proving Grounds",
+      "desc": "Spiked purple-and-gold domed Outland orc barracks structure",
+      "tags": "building,felhorde,illidari,barracks"
+    },
+    "ReplaceableTextures/CommandButtons/BTNMalygos.blp": {
+      "name": "Malygos Humanoid Aspect Portrait",
+      "desc": "White-bearded elf/dragon aspect with blue arcane runes and glowing cyan eyes",
+      "tags": "hero,dragon,blue,malygos,nexus"
+    },
+    "ReplaceableTextures/CommandButtons/BTNMirjana.blp": {
+      "name": "Noblewoman Portrait (Katrana Prestor)",
+      "desc": "Dark-haired human noblewoman with gold headband and green velvet gown",
+      "tags": "hero,unit,human,katrana,onyxia,stormwind"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNightsaber.blp": {
+      "name": "Night Elf Male Warrior Portrait",
+      "desc": "Purple-skinned male night elf with silver crescent brow mark and glowing blue eyes",
+      "tags": "unit,nightelf,sentinel,warrior"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionArcaneAcademy.blp": {
+      "name": "Gothic Stone Arcane Academy (NobbyMansion)",
+      "desc": "Grey stone domed academy building with arched windows (Stormwind/Gilneas set)",
+      "tags": "building,human,stormwind,gilneas,magic,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionArcaneTower.blp": {
+      "name": "Gothic Arcane Spire Tower (NobbyMansion)",
+      "desc": "Grey stone spire topped with floating glowing blue arcane orb",
+      "tags": "building,tower,human,stormwind,arcane,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionBarracks.blp": {
+      "name": "Gothic Stone Barracks (NobbyMansion)",
+      "desc": "Multi-story dark-roofed stone barracks hall with courtyard",
+      "tags": "building,barracks,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionBlacksmith.blp": {
+      "name": "Gothic Stone Blacksmith (NobbyMansion)",
+      "desc": "Grey stone forge house with tall square chimney and courtyard",
+      "tags": "building,research,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionCannonTower.blp": {
+      "name": "Gothic Cannon Tower (NobbyMansion)",
+      "desc": "Stone cylindrical tower housing a massive brass siege cannon barrel",
+      "tags": "building,tower,siege,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionCastle.blp": {
+      "name": "Gothic Grand Castle (NobbyMansion)",
+      "desc": "Sprawling grey stone cathedral-castle with dark green slate spires",
+      "tags": "building,castle,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionFarm.blp": {
+      "name": "Gothic Stone House / Farm (NobbyMansion)",
+      "desc": "Steep-roofed grey stone townhouse cottage",
+      "tags": "building,farm,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionGryphonAviary.blp": {
+      "name": "Gothic Gryphon Aviary (NobbyMansion)",
+      "desc": "White stone perch tower with armored white gryphon",
+      "tags": "building,flyer,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionGuardTower.blp": {
+      "name": "Gothic Guard Tower (NobbyMansion)",
+      "desc": "Stone watchtower with octagonal orange-trimmed roof and arrow slits",
+      "tags": "building,tower,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionKeep.blp": {
+      "name": "Gothic Stone Keep (NobbyMansion)",
+      "desc": "Tier 2 fortified stone manor keep with pointed slate roofs",
+      "tags": "building,keep,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionScoutTower.blp": {
+      "name": "Gothic Scout Tower (NobbyMansion)",
+      "desc": "Crenellated round stone watchtower flying a small pennant",
+      "tags": "building,tower,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionShipyard.blp": {
+      "name": "Gothic Stone Shipyard (NobbyMansion)",
+      "desc": "Fortified harbor building with green-roofed tower and wooden pier",
+      "tags": "building,shipyard,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionTownHall.blp": {
+      "name": "Gothic Town Hall / Cathedral (NobbyMansion)",
+      "desc": "Tall grey stone hall with steep green spire roof and arched door",
+      "tags": "building,townhall,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNNobbyMansionWorkshop.blp": {
+      "name": "Gothic Siege Workshop (NobbyMansion)",
+      "desc": "Stone-and-iron workshop with roofed bay and crane/gear",
+      "tags": "building,workshop,siege,human,stormwind,nobbymansion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNParagon_by67chrome.blp": {
+      "name": "Plumed Steel Knight Helm (Herod / Paragon)",
+      "desc": "Riveted dark steel closed knight visor helm with purple crest and gold trim",
+      "tags": "hero,unit,human,scarlet,paladin,knight"
+    },
+    "ReplaceableTextures/CommandButtons/BTNRomanCatapult.blp": {
+      "name": "Wooden Mangonel / Onager Catapult",
+      "desc": "Timber torsion-arm catapult frame with sling on dark background",
+      "tags": "siege,catapult,lordaeron,human"
+    },
+    "ReplaceableTextures/CommandButtons/BTNSiegeCannon.blp": {
+      "name": "Heavy Brass Siege Cannon / Bombard",
+      "desc": "Large brass-and-iron wheeled cannon barrel angled upward",
+      "tags": "siege,cannon,scarlet,human"
+    },
+    "ReplaceableTextures/CommandButtons/BTNSniper2.blp": {
+      "name": "Hooded Orange-Eyed Insectoid / Shadow Ambush (Silithid Reaver)",
+      "desc": "DECEPTIVE NAME: dark cowled silhouette with glowing orange insectoid eyes (NOT a rifleman)",
+      "tags": "unit,aq,silithid,oldgods,shadow,deceptive_name"
+    },
+    "ReplaceableTextures/CommandButtons/BTNSylvanusRedRunner.blp": {
+      "name": "Crimson-Hooded Blood Elf Ranger",
+      "desc": "Blonde female elf ranger in red-and-gold trimmed hood",
+      "tags": "unit,hero,bloodelf,quelthalas,ranger"
+    },
+    "ReplaceableTextures/CommandButtons/BTNTaint.blp": {
+      "name": "Toxic Green Fel/Plague Flame",
+      "desc": "Swirling bright neon-green poisonous smoke and candle/rune flame",
+      "tags": "ability,fel,plague,poison,corrupt,undead"
+    },
+    "ReplaceableTextures/CommandButtons/BTNuther......blp": {
+      "name": "Older Bearded Paladin Portrait (Uther)",
+      "desc": "White-bearded human paladin with glowing blue eyes and silver armor",
+      "tags": "hero,human,lordaeron,paladin,uther"
+    },
+    "war3mapImported/BTN_EyeOfShadows.blp": {
+      "name": "Violet Arcane / Shadow Slit Eye",
+      "desc": "Glowing purple vertical slit eye crackling with dark violet lightning",
+      "tags": "ability,shadow,void,legion,oldgods,vision"
+    },
+    "ReplaceableTextures/CommandButtons/BTNAbomEat.blp": {
+      "name": "Bloody Jagged Fangs / Cannibalize Bite",
+      "desc": "Close-up of blood-stained monstrous teeth and stitched jaws",
+      "tags": "ability,undead,scourge,cannibalize,bite"
+    },
+    "ReplaceableTextures/CommandButtons/BTNak1e.blp": {
+      "name": "Fire-and-Frost Crossed Swords Clash",
+      "desc": "Glowing fiery orange sword clashing diagonally with icy blue blade",
+      "tags": "ability,weapon,fire,frost,combat"
+    },
+    "ReplaceableTextures/CommandButtons/BTNalliance.blp": {
+      "name": "Golden Diplomacy Handshake",
+      "desc": "Two hands clasping in a warm golden handshake",
+      "tags": "ability,diplomacy,alliance,pact,ui"
+    },
+    "ReplaceableTextures/CommandButtons/BTNAna.blp": {
+      "name": "Pale Horned Dreadlord Portrait (Anetheron)",
+      "desc": "Grey-skinned horned Nathrezim dreadlord with glowing yellow eyes",
+      "tags": "hero,demon,legion,dreadlord"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBaine.blp": {
+      "name": "Tauren Chieftain Portrait (Baine)",
+      "desc": "Brown-furred tauren with gold nose ring, horns, and glowing purple eyes",
+      "tags": "hero,tauren,horde,baine"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBolster.blp": {
+      "name": "Radiant Holy Cross Aura Figure",
+      "desc": "Silhouette standing in golden light with glowing holy cross on chest",
+      "tags": "ability,holy,paladin,buff,lordaeron"
+    },
+    "ReplaceableTextures/CommandButtons/BTNChaosOrb.blp": {
+      "name": "Swirling Fel Green Orb",
+      "desc": "Spinning emerald-green fel energy vortex sphere",
+      "tags": "ability,item,fel,chaos,orb,legion"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCoD.blp": {
+      "name": "Flame-Outlined Hooded Cultist (Cult of the Damned)",
+      "desc": "Dark hooded silhouette with glowing red eyes ringed in orange fire",
+      "tags": "ability,unit,undead,cult,scourge,twilight"
+    },
+    "ReplaceableTextures/CommandButtons/BTNCrowley.blp": {
+      "name": "Mustachioed Human Nobleman (Darius Crowley)",
+      "desc": "Brown-haired mustachioed human lord portrait in fur-trimmed collar",
+      "tags": "hero,human,gilneas,crowley"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDarkKael.blp": {
+      "name": "Frost-Eyed Pale Elf (Dark Kael'thas)",
+      "desc": "Pale white-haired elf snarling with bright cyan glowing eyes",
+      "tags": "hero,elf,undead,frost,dk"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDKArthas.blp": {
+      "name": "Death Knight Arthas Portrait",
+      "desc": "Pale gaunt white-haired Arthas in dark runed plate armor",
+      "tags": "hero,undead,scourge,arthas,deathknight"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDread.blp": {
+      "name": "Venom-Green Screaming Skull",
+      "desc": "Glowing toxic-green skeletal skull surrounded by grasping hands",
+      "tags": "ability,undead,plague,fear,dread"
+    },
+    "ReplaceableTextures/CommandButtons/BTNFlash.blp": {
+      "name": "Bright Blue-White Arcane/Lightning Flash",
+      "desc": "Blinding white-blue electrical burst radiating lightning arcs",
+      "tags": "ability,arcane,lightning,flash,stun"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHodir.blp": {
+      "name": "Frost Giant / Titan Keeper Portrait (Hodir)",
+      "desc": "Pale icy-blue bearded giant/keeper portrait with frosted armor",
+      "tags": "hero,titan,frost,northrend,hodir"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHyper.blp": {
+      "name": "Crazed Blue Gremlin / Ghoul Face (Passive)",
+      "desc": "Snarling blue pointy-eared goblin/ghoul with glowing red eyes (passive border)",
+      "tags": "ability,passive,frenzy,goblin,undead"
+    },
+    "ReplaceableTextures/CommandButtons/BTNJergosh.blp": {
+      "name": "Purple-Hooded Orc Warlock (Jergosh)",
+      "desc": "Green-skinned orc in dark purple warlock hood with glowing yellow eyes",
+      "tags": "hero,orc,warlock,fel,horde"
+    },
+    "ReplaceableTextures/CommandButtons/BTNJolt.blp": {
+      "name": "Electrified Blue Warhammer",
+      "desc": "Hammer head crackling with bright blue lightning bolts",
+      "tags": "ability,lightning,hammer,dwarf,shaman"
+    },
+    "ReplaceableTextures/CommandButtons/BTNJudgment.blp": {
+      "name": "Golden Flaming Greatsword (Judgment)",
+      "desc": "Ornate upright greatsword blazing with radiant golden holy fire",
+      "tags": "ability,holy,paladin,sword,judgment"
+    },
+    "ReplaceableTextures/CommandButtons/BTNkazz.blp": {
+      "name": "Red Fel Demon Portrait (Kazzak)",
+      "desc": "Crimson-skinned horned demon side profile with glowing green eyes",
+      "tags": "hero,demon,legion,kazzak"
+    },
+    "ReplaceableTextures/CommandButtons/BTNLoathe.blp": {
+      "name": "Purple Shadow Tentacles & Red Thorn",
+      "desc": "Dark violet shadow tendrils coiling around a crimson thorn/eye",
+      "tags": "ability,shadow,void,oldgods,curse"
+    },
+    "ReplaceableTextures/CommandButtons/BTNMagician.blp": {
+      "name": "Pointed-Hat Wizard Portrait",
+      "desc": "White-bearded human mage wearing wide-brimmed blue-gold wizard hat",
+      "tags": "hero,unit,human,mage,dalaran"
+    },
+    "ReplaceableTextures/CommandButtons/BTNmedkit.blp": {
+      "name": "Red First-Aid Medkit Box",
+      "desc": "Simple flat red rectangular medkit/cross graphic",
+      "tags": "item,heal,modern,ui"
+    },
+    "ReplaceableTextures/CommandButtons/BTNMograine.blp": {
+      "name": "Brown-Bearded Paladin Portrait (Mograine)",
+      "desc": "Fierce brown-bearded human paladin with silver-blue pauldrons",
+      "tags": "hero,human,lordaeron,scarlet,mograine"
+    },
+    "ReplaceableTextures/CommandButtons/BTNoverlord.blp": {
+      "name": "Horned Red Fel Orc Overlord",
+      "desc": "Roaring red-skinned chaos orc wearing horned flame-crested iron helm",
+      "tags": "hero,felhorde,orc,overlord"
+    },
+    "ReplaceableTextures/CommandButtons/BTNPigHead.blp": {
+      "name": "Roast Pig with Apple in Mouth",
+      "desc": "Cooked pink roast pig head with red apple on garnished green platter",
+      "tags": "item,food,tavern,feast"
+    },
+    "ReplaceableTextures/CommandButtons/BTNPTMOON.blp": {
+      "name": "Silver-Haired Night Elf Priestess",
+      "desc": "Pale purple female night elf with dark silver crown and glowing eyes",
+      "tags": "hero,unit,nightelf,priestess,sentinel"
+    },
+    "ReplaceableTextures/CommandButtons/BTNRagnaB1.blp": {
+      "name": "Fiery Meteor / Burning Fist Silhouette",
+      "desc": "Black silhouette of a flame-shaped fist/meteor framed in bright orange fire",
+      "tags": "ability,fire,ragnaros,elemental"
+    },
+    "ReplaceableTextures/CommandButtons/BTNRagnaB2.blp": {
+      "name": "Blazing Steel Warhammer",
+      "desc": "Heavy silver-grey warhammer glowing with fiery orange aura",
+      "tags": "ability,item,fire,hammer,ragnaros,dwarf"
+    },
+    "ReplaceableTextures/CommandButtons/BTNRegalia.blp": {
+      "name": "Crimson-and-Gold Plate Armor Shoulders",
+      "desc": "Close-up of glossy red-and-gold trimmed paladin/blood-elf armor helm & pauldron",
+      "tags": "upgrade,item,armor,bloodelf,scarlet"
+    },
+    "ReplaceableTextures/CommandButtons/BTNReginald.blp": {
+      "name": "Grey-Bearded Veteran Knight (Reginald Windsor)",
+      "desc": "Weathered grey-bearded human veteran in dark steel armor",
+      "tags": "hero,human,stormwind,reginald"
+    },
+    "ReplaceableTextures/CommandButtons/BTNRoar.blp": {
+      "name": "Roaring Bear in Firelight",
+      "desc": "Fierce brown bear roaring upward amid glowing orange embers",
+      "tags": "ability,beast,bear,roar,druid,furbolg"
+    },
+    "ReplaceableTextures/CommandButtons/BTNSwarm.blp": {
+      "name": "Green Swarm of Bats / Locusts",
+      "desc": "Black flying bats/insects silhouetted over bright toxic green mist",
+      "tags": "ability,undead,swarm,plague,cryptlord"
+    },
+    "ReplaceableTextures/CommandButtons/BTNTriclyde.blp": {
+      "name": "Three-Headed Red Hydra / Serpent",
+      "desc": "Three crimson scaled reptilian serpent heads snapping together",
+      "tags": "unit,boss,hydra,naga,beast"
+    },
+    "ReplaceableTextures/CommandButtons/BTNTruck.blp": {
+      "name": "Industrial Steam/Goblin Truck",
+      "desc": "Smoky dark iron wheeled cargo truck/wagon with exhaust chimney",
+      "tags": "unit,goblin,kezan,mechanical,siege"
+    },
+    "ReplaceableTextures/CommandButtons/BTNWaygate1.blp": {
+      "name": "Twin-Spire Arcane Waygate",
+      "desc": "Stone portal gate flanked by twin spires under a glowing blue ring",
+      "tags": "building,portal,dalaran,arcane"
+    },
+    "ReplaceableTextures/CommandButtons/BTN_cr_BagLEFT.blp": {
+      "name": "Gold Coin Sacks Transfer Arrow",
+      "desc": "Three tied cloth money bags with a curved blue left-pointing arrow",
+      "tags": "ability,economy,gold,trade,goblin,ui"
+    },
+    "ReplaceableTextures/CommandButtons/BTN_cr_Glimpse of Madness.blp": {
+      "name": "Psychic Starburst Eye (Glimpse of Madness)",
+      "desc": "Blue-lit face with white-gold psychic starburst exploding over one eye",
+      "tags": "ability,void,oldgods,madness,psychic"
+    },
+    "ReplaceableTextures/CommandButtons/BTN_cr_HOODEDI.blp": {
+      "name": "Scarred Crimson-Hooded Ranger/Assassin",
+      "desc": "Dark-skinned scarred human face under a crimson-bordered grey hood",
+      "tags": "unit,hero,scarlet,archer,assassin"
+    },
+    "ReplaceableTextures/CommandButtons/BTN_CR_TIDE_weir.blp": {
+      "name": "Teal Water Spirit Silhouette",
+      "desc": "Dark humanoid silhouette emerging from glowing teal-green swirling ocean waves",
+      "tags": "ability,water,naga,elemental,tide"
+    },
+    "ReplaceableTextures/CommandButtons/BTN_cr_Warp2.blp": {
+      "name": "Golden Portal on Purple Rune Circle",
+      "desc": "Fiery golden warp rift rising from a glowing magenta arcane floor circle",
+      "tags": "ability,teleport,portal,arcane,void"
+    },
+    "ReplaceableTextures/CommandButtons/BTNAdept 003.blp": {
+      "name": "Glowing Red-Runed Scroll",
+      "desc": "Unrolled parchment scroll inscribed with bright red glowing runes",
+      "tags": "upgrade,item,scroll,magic,caster"
+    },
+    "ReplaceableTextures/CommandButtons/BTNAlleriaWindrunnerOld.blp": {
+      "name": "Alleria Windrunner Classic Portrait",
+      "desc": "Blonde high elf archer with blue war-paint across cheek and gold circlet",
+      "tags": "hero,highelf,ranger,alleria"
+    },
+    "ReplaceableTextures/CommandButtons/BTNBlackpyro tyrant.blp": {
+      "name": "Spiked Dark Demon Skull with Red Plumes",
+      "desc": "Horned black-and-white demonic mask with glowing red-violet fire plumes",
+      "tags": "hero,boss,demon,fire,oldgods"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDH_Revive.blp": {
+      "name": "Golden Radiant Resurrection / Ascension",
+      "desc": "Glowing golden humanoid figure rising with arms outstretched in sunbeams",
+      "tags": "ability,holy,revive,resurrection,buff"
+    },
+    "ReplaceableTextures/CommandButtons/BTNDwarve Shaman.blp": {
+      "name": "Yellow-Hooded Dwarf Shaman",
+      "desc": "White-bearded dwarf wearing a mustard-yellow hood (Wildhammer/shaman)",
+      "tags": "unit,hero,dwarf,shaman,ironforge"
+    },
+    "ReplaceableTextures/CommandButtons/BTNfinger of death .blp": {
+      "name": "Green-Clawed Hooded Necromancer",
+      "desc": "Dark cowled wraith reaching forward with a glowing green necrotic hand",
+      "tags": "ability,undead,necromancer,death,shadow"
+    },
+    "ReplaceableTextures/CommandButtons/BTNgoblet of fire.blp": {
+      "name": "Blue-Flaming Golden Goblet",
+      "desc": "Ornate gold chalice overflowing with radiant icy-blue magical mist",
+      "tags": "item,goblet,arcane,mana,frost"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHighborneWarlockAlter.blp": {
+      "name": "Hooded Purple Highborne Warlock",
+      "desc": "Pale purple elf in dark grey hood with glowing violet eyes",
+      "tags": "unit,hero,elf,warlock,highborne"
+    },
+    "ReplaceableTextures/CommandButtons/BTNHoly Ban.blp": {
+      "name": "Golden Light Beam Banish",
+      "desc": "Dark silhouette struck by blinding golden radiant light rays",
+      "tags": "ability,holy,banish,smite,paladin"
+    },
+    "ReplaceableTextures/CommandButtons/BTNInfected Wounds.blp": {
+      "name": "Purple Shadow-Clawed Zombie Hand (Passive)",
+      "desc": "Decayed clawed arm dripping violet shadow corruption (passive border)",
+      "tags": "ability,passive,undead,poison,disease"
+    }
+  },
+  "visual_models": {
+    "war3mapImported/Sniper2.mdx": {
+      "name": "Silithid Reaver (Deceptive Filename)",
+      "desc": "DECEPTIVE NAME: Insectoid/Silithid ambush unit (used by 24p o00L Silithid Reaver with BTNSniper2), NOT a human sniper",
+      "tags": "unit,aq,silithid,deceptive_name"
+    },
+    "Infernal FerSZ.mdx": {
+      "name": "Storm/Rock Infernal Golem (Unreferenced)",
+      "desc": "Large 2,329-tri rock-and-lightning Infernal golem unit with full Walk/Attack/Death animations",
+      "tags": "unit,golem,infernal,elemental,unreferenced"
+    },
+    "war3mapImported/Bascinet_Knight_Black_Shield.mdx": {
+      "name": "Black-Shield Bascinet Foot Knight (Unreferenced)",
+      "desc": "Medieval infantry knight in bascinet helm carrying a black shield (762 tris, full combat anims)",
+      "tags": "unit,human,knight,infantry,unreferenced"
+    },
+    "war3mapImported/SorceressForsakenV1.00.mdx": {
+      "name": "Forsaken Undead Sorceress (Unreferenced)",
+      "desc": "Undead Forsaken female caster reskinned with Lich/Dreadlord/DK textures (594 tris, full caster anims)",
+      "tags": "unit,undead,forsaken,caster,unreferenced"
+    },
+    "war3mapImported/Unit_DarkIronShadowCaster.mdx": {
+      "name": "Dark Iron Shadow Caster (Unreferenced)",
+      "desc": "Dark Iron caster unit with Kel'Thuzad/Dreadlord dark robes (515 tris, full caster anims); older/alt variant of main Unit_DarkIronCaster.mdx",
+      "tags": "unit,dwarf,darkiron,caster,unreferenced"
+    },
+    "war3mapImported/RemorselessWinter.mdx": {
+      "name": "Remorseless Winter Frost Vortex SFX (Unreferenced)",
+      "desc": "Swirling frost/snowflake & Frostmourne rune AoE effect (308 tris) -- ideal for DK/Lich King/Marrowgar cold aura",
+      "tags": "sfx,frost,scourge,dk,unreferenced"
+    },
+    "war3mapImported/Bridge_Narrow.mdx": {
+      "name": "Narrow Stone Lordaeron Bridge (Unreferenced)",
+      "desc": "320-tri narrow stone bridge model with Stand & Death animations (candidate for destructible bridge work)",
+      "tags": "doodad,bridge,human,lordaeron,unreferenced"
+    },
+    "war3mapImported/Human Garrison.mdx": {
+      "name": "Upgradable Human Garrison (2-Tier, Unreferenced)",
+      "desc": "2,405-tri fortified stone human garrison with Birth/Stand Upgrade First animations",
+      "tags": "building,human,garrison,unreferenced"
+    },
+    "war3mapImported/HuntersHallForsakenV1.03.mdx": {
+      "name": "Forsaken Research Hall (Unreferenced)",
+      "desc": "1,530-tri Forsaken gothic research hall using GargoyleSpire/Graveyard textures",
+      "tags": "building,undead,forsaken,research,unreferenced"
+    },
+    "war3mapImported/TempleOfTheCursedGilneasV1.00.mdx": {
+      "name": "Gilneas / Worgen Temple (Unreferenced)",
+      "desc": "1,280-tri cursed woodland Gilnean temple using Night Elf / Hunter's Hall architecture",
+      "tags": "building,gilneas,worgen,magic,unreferenced"
+    },
+    "war3mapImported/ConjuringTower.mdx": {
+      "name": "Human Arcane Conjuring Tower (Unreferenced)",
+      "desc": "1,019-tri Arcane Sanctum-styled wizard tower building",
+      "tags": "building,human,dalaran,arcane,unreferenced"
+    },
+    "war3mapImported/DwarvenLumberMill.mdx": {
+      "name": "Dwarven Lumber Mill / Forge (Unreferenced)",
+      "desc": "1,529-tri dwarven production/research mill building",
+      "tags": "building,dwarf,ironforge,unreferenced"
+    },
+    "war3mapImported/KultirasLumberMillV1.mdx": {
+      "name": "Kul Tiras Lumber Mill (Unreferenced)",
+      "desc": "2,222-tri Kul Tiran coastal timber/research mill building",
+      "tags": "building,human,kultiras,unreferenced"
+    },
+    "war3mapImported/TreasuryOfTides.mdx": {
+      "name": "Murloc / Naga Treasury of Tides",
+      "desc": "Coastal murloc/naga gathering hall building (used by 24p o05R Murloc Gathering)",
+      "tags": "building,murloc,naga,grimscale"
+    },
+    "war3mapImported/citadel.mdx": {
+      "name": "Wood-Elf / Worgen Great Tree Citadel",
+      "desc": "Large woodland stone-and-tree citadel (used by 24p h09K Howling Oak; requires 4 24p-only textures)",
+      "tags": "building,gilneas,elf,citadel"
+    },
+    "war3mapImported/battleship.mdx": {
+      "name": "Zandalari Golden Vessel / Warship",
+      "desc": "Heavy golden-trimmed troll/orc battleship (used by 24p o04W Golden Vessel)",
+      "tags": "ship,zandalar,troll,horde"
+    },
+    "war3mapImported/Siren.mdx": {
+      "name": "Dummy Nuke Warning Beacon",
+      "desc": "Warning beacon / siren visual indicator (used by 24p h06L Dummy Nuke Warning)",
+      "tags": "sfx,dummy,goblin,warning"
+    },
+    "war3mapImported/PeeKay's BoneSpear.mdx": {
+      "name": "Bone Spear / N'raqi Aberration Model",
+      "desc": "Spiked bone/aberration projectile or model (used by 24p U02A N'raqi Aberration)",
+      "tags": "sfx,unit,oldgods,yogg,bone"
+    },
+    "war3mapImported/Lujka Arrow.mdx": {
+      "name": "Troll Rune Arrow Missile (Unreferenced)",
+      "desc": "50-tri troll voodoo arrow projectile using Shadow Hunter / TrollSymbol textures",
+      "tags": "missile,troll,unreferenced"
+    },
+    "war3mapImported/RuneSpear.mdx": {
+      "name": "Spectral Rune Spear Missile (Unreferenced)",
+      "desc": "60-tri glowing ghostly rune spear projectile",
+      "tags": "missile,arcane,undead,unreferenced"
+    },
+    "war3mapImported/SmashingPalm.mdx": {
+      "name": "Necrotic Hand Slam SFX (Unreferenced)",
+      "desc": "119-tri dark acolyte/soul-gem giant hand slam birth effect",
+      "tags": "sfx,undead,shadow,unreferenced"
+    },
+    "war3mapImported/Great Sword.mdx": {
+      "name": "Blue-Steel Greatsword Attachment (Unreferenced)",
+      "desc": "258-tri standalone two-handed blue-steel greatsword weapon attachment",
+      "tags": "attachment,weapon,human,unreferenced"
+    }
+  },
+  "mdx_meta": {
+    "Blink Blue Caster.mdx": {
+      "vers": 800,
+      "tris": 162,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "Blink Blue Target.mdx": {
+      "vers": 800,
+      "tris": 162,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "Divine Wings.mdx": {
+      "vers": 800,
+      "tris": 1040,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death",
+        "Stand 2",
+        "Stand 3",
+        "Stand 4"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "Ember Shield I FX 3.mdx": {
+      "vers": 800,
+      "tris": 208,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "Fog.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "FootmanBanditV1.00.mdx": {
+      "vers": 800,
+      "tris": 479,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Victory",
+        "Stand - 4",
+        "Attack - 1",
+        "Attack - 2",
+        "Walk",
+        "Stand Defend"
+      ],
+      "seq_count": 18,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "GeneralV2.06.mdx": {
+      "vers": 800,
+      "tris": 828,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand - 4",
+        "Attack - 1",
+        "Attack - 2",
+        "Death"
+      ],
+      "seq_count": 20,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "Hero_LichKing.mdx": {
+      "vers": 800,
+      "tris": 741,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Death",
+        "Walk Fast",
+        "Spell"
+      ],
+      "seq_count": 18,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "Infernal FerSZ.mdx": {
+      "vers": 800,
+      "tris": 2329,
+      "seqs": [
+        "Stand",
+        "Stand 2",
+        "Stand 3",
+        "Stand Ready",
+        "Attack",
+        "Attack 2",
+        "Walk",
+        "Birth"
+      ],
+      "seq_count": 10,
+      "tex_24p": [],
+      "tex_count": 10
+    },
+    "KulTirasDreadnought.mdx": {
+      "vers": 800,
+      "tris": 1652,
+      "seqs": [
+        "Birth",
+        "Stand - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 4,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "RiflemanKulTirasV1.06.mdx": {
+      "vers": 800,
+      "tris": 529,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Attack",
+        "Death",
+        "Decay Flesh",
+        "Walk",
+        "Stand Ready"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "Spearman Lordaeron_Medium.mdx": {
+      "vers": 800,
+      "tris": 1092,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Victory",
+        "Attack - 1",
+        "Spell",
+        "Walk",
+        "Stand Defend",
+        "Walk Defend"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 11
+    },
+    "Thane_BoneHorn.mdx": {
+      "vers": 800,
+      "tris": 1206,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Death",
+        "Stand Victory"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/AltarOfHarvestWestfallV1.00.mdx": {
+      "vers": 800,
+      "tris": 1098,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 21
+    },
+    "war3mapImported/AltarOfKingsStormwindV2.01.mdx": {
+      "vers": 800,
+      "tris": 1156,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 21
+    },
+    "war3mapImported/AltarofAnub.mdx": {
+      "vers": 800,
+      "tris": 2198,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/Arcane Bomb.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/Arcane Disperse Aura.mdx": {
+      "vers": 800,
+      "tris": 4,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/ArcaneAcademyStormwindV1.02.mdx": {
+      "vers": 800,
+      "tris": 1456,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 10
+    },
+    "war3mapImported/ArcaneSanctumStormwindV1.00.mdx": {
+      "vers": 800,
+      "tris": 1160,
+      "seqs": [
+        "Birth",
+        "Stand Work",
+        "Stand",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 12
+    },
+    "war3mapImported/ArcaneWave.mdx": {
+      "vers": 800,
+      "tris": 66,
+      "seqs": [
+        "Birth",
+        "stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/ArchBishopV1.00.mdx": {
+      "vers": 800,
+      "tris": 812,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Victory",
+        "Attack - 1",
+        "Stand - 3",
+        "Spell",
+        "Death"
+      ],
+      "seq_count": 18,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/AuraAstralAgony_Fixed.mdx": {
+      "vers": 800,
+      "tris": 1,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/AuraAstral_Fixed.mdx": {
+      "vers": 800,
+      "tris": 1,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/AuraBeast_Fixed.mdx": {
+      "vers": 800,
+      "tris": 9,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/AuraDemonRunes_Fixed.mdx": {
+      "vers": 800,
+      "tris": 1,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/AuraHoly_Fixed.mdx": {
+      "vers": 800,
+      "tris": 1,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/AuraSpeed_Fixed.mdx": {
+      "vers": 800,
+      "tris": 9,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/AzureDragonCrystalLord.mdx": {
+      "vers": 800,
+      "tris": 1660,
+      "seqs": [
+        "Stand - 1 Portrait",
+        "Walk",
+        "Stand Ready",
+        "Attack",
+        "Spell",
+        "Stand Channel",
+        "Death",
+        "Portrait"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/AzureDragonElementarist.mdx": {
+      "vers": 800,
+      "tris": 878,
+      "seqs": [
+        "Stand",
+        "Stand Ready",
+        "Stand - 2",
+        "Stand - 3",
+        "Spell",
+        "Walk",
+        "Spell Slam",
+        "Death"
+      ],
+      "seq_count": 11,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/AzureDragonJudicator.mdx": {
+      "vers": 800,
+      "tris": 721,
+      "seqs": [
+        "Stand",
+        "Walk",
+        "Attack",
+        "Spell",
+        "Stand Ready",
+        "Death",
+        "Dissipate"
+      ],
+      "seq_count": 7,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/Ballista.mdx": {
+      "vers": 800,
+      "tris": 908,
+      "seqs": [
+        "Stand",
+        "Decay",
+        "Walk",
+        "Attack",
+        "Death"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/BarracksIllidariV1.01.mdx": {
+      "vers": 800,
+      "tris": 882,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Death",
+        "Decay",
+        "Portrait - 1"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 18
+    },
+    "war3mapImported/BarracksStormwindV1.02.mdx": {
+      "vers": 800,
+      "tris": 1288,
+      "seqs": [
+        "Birth",
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Work",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 7,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 12
+    },
+    "war3mapImported/Bascinet_Knight_Black_Shield.mdx": {
+      "vers": 800,
+      "tris": 762,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Attack - 1",
+        "Death",
+        "Decay Flesh",
+        "Stand Ready",
+        "Portrait - 1"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/BlackEmpireAncientLibraryOfForbiddenKnowledge.mdx": {
+      "vers": 800,
+      "tris": 4562,
+      "seqs": [
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Birth",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 11
+    },
+    "war3mapImported/BlacksmithStormwindV1.01.mdx": {
+      "vers": 800,
+      "tris": 1111,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 15
+    },
+    "war3mapImported/BlacksmithWestfallV1.00.mdx": {
+      "vers": 800,
+      "tris": 1257,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 16
+    },
+    "war3mapImported/BloodstoneIrondrake.mdx": {
+      "vers": 800,
+      "tris": 764,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Attack",
+        "Death",
+        "Decay Flesh",
+        "Walk",
+        "Stand Ready"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/BlueShockwaveMissile.mdx": {
+      "vers": 800,
+      "tris": 68,
+      "seqs": [
+        "Birth",
+        "stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/BreelandBowman.mdx": {
+      "vers": 800,
+      "tris": 632,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Walk",
+        "Death",
+        "Decay Flesh",
+        "Decay Bone",
+        "Portrait - 1",
+        "Portrait - 2"
+      ],
+      "seq_count": 11,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/BreelandMilitiaV3.mdx": {
+      "vers": 800,
+      "tris": 656,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Work",
+        "Spell Throw",
+        "Walk",
+        "Death",
+        "Decay Flesh",
+        "Decay Bone"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/Bridge_Narrow.mdx": {
+      "vers": 800,
+      "tris": 320,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/Building_BarracksWestfall.mdx": {
+      "vers": 800,
+      "tris": 1322,
+      "seqs": [
+        "Birth",
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Work",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 7,
+      "tex_24p": [],
+      "tex_count": 13
+    },
+    "war3mapImported/Building_FarmPigHuman.mdx": {
+      "vers": 800,
+      "tris": 873,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death",
+        "Decay",
+        "Portrait - 1"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 13
+    },
+    "war3mapImported/Building_NyAlothaObelisk.mdx": {
+      "vers": 800,
+      "tris": 604,
+      "seqs": [
+        "Stand",
+        "Stand Work",
+        "portrait",
+        "Death",
+        "Birth"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/Building_SpawningGroundsWestfall.mdx": {
+      "vers": 800,
+      "tris": 1228,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 12
+    },
+    "war3mapImported/Cannon.mdx": {
+      "vers": 800,
+      "tris": 433,
+      "seqs": [
+        "Walk",
+        "Walk 2",
+        "Attack",
+        "Death",
+        "Portrait",
+        "Stand"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/CaptainGilneasV1.03.mdx": {
+      "vers": 800,
+      "tris": 482,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Victory",
+        "Stand - 4",
+        "Attack - 1",
+        "Attack - 2",
+        "Walk",
+        "Stand Defend"
+      ],
+      "seq_count": 18,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/Castle.mdx": {
+      "vers": 800,
+      "tris": 3285,
+      "seqs": [
+        "Stand",
+        "Stand upgrade first",
+        "Stand upgrade second",
+        "Stand upgrade third",
+        "Stand upgrade fourth",
+        "Stand upgrade fifth",
+        "Stand Upgrade sixth",
+        "Death"
+      ],
+      "seq_count": 28,
+      "tex_24p": [],
+      "tex_count": 17
+    },
+    "war3mapImported/Chain Coif.mdx": {
+      "vers": 800,
+      "tris": 96,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/Champion of the Uncrowned.mdx": {
+      "vers": 800,
+      "tris": 2804,
+      "seqs": [
+        "Stand",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand - 5",
+        "Death",
+        "Attack - 1",
+        "Attack - 2",
+        "Walk"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 18
+    },
+    "war3mapImported/ChurchOfTheHolyLightV1.00.mdx": {
+      "vers": 800,
+      "tris": 828,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 14
+    },
+    "war3mapImported/ConjuringTower.mdx": {
+      "vers": 800,
+      "tris": 1019,
+      "seqs": [
+        "Birth",
+        "Stand Work",
+        "Stand",
+        "Portrait -1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 15
+    },
+    "war3mapImported/CrossbowFootman.mdx": {
+      "vers": 800,
+      "tris": 479,
+      "seqs": [
+        "Portrait",
+        "Portrait 2",
+        "Portrait 3",
+        "Portrait Talk",
+        "Portrait Talk 2",
+        "Walk",
+        "Stand - 1",
+        "Stand - 2"
+      ],
+      "seq_count": 15,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/Dalaran BrillianceSmall.mdx": {
+      "vers": 800,
+      "tris": 42,
+      "seqs": [
+        "Stand",
+        "Death",
+        "Birth"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/DemonHunter_Variant1.mdx": {
+      "vers": 800,
+      "tris": 1888,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Cinematic",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Attack Slam - 1",
+        "Spell Two"
+      ],
+      "seq_count": 26,
+      "tex_24p": [],
+      "tex_count": 10
+    },
+    "war3mapImported/DomeOfTruth.mdx": {
+      "vers": 800,
+      "tris": 1064,
+      "seqs": [
+        "Stand",
+        "Stand Work",
+        "Birth",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/Doomlord.mdx": {
+      "vers": 800,
+      "tris": 1118,
+      "seqs": [
+        "Stand - 3",
+        "Walk",
+        "Stand - 1",
+        "Walk Fast",
+        "Stand - 2",
+        "Attack Slam - 1",
+        "Spell Slam",
+        "Attack - 1"
+      ],
+      "seq_count": 17,
+      "tex_24p": [],
+      "tex_count": 14
+    },
+    "war3mapImported/DraconianZealot.mdx": {
+      "vers": 800,
+      "tris": 924,
+      "seqs": [
+        "Stand",
+        "Stand - 2",
+        "Stand Ready",
+        "Attack",
+        "Attack - 2",
+        "Spell Slam",
+        "Death",
+        "Decay Flesh"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/DraeneiArcaneProtector V1.01.mdx": {
+      "vers": 800,
+      "tris": 466,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Portrait",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Portrait Upgrade First",
+        "Attack Upgrade First",
+        "Birth Upgrade Second"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/DraeneiDimensionalGate.mdx": {
+      "vers": 800,
+      "tris": 431,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/DragonSpawnWorkerGreen.mdx": {
+      "vers": 800,
+      "tris": 906,
+      "seqs": [
+        "Stand -1",
+        "Walk",
+        "Walk Fast",
+        "Death",
+        "Spell",
+        "Attack -Armed Var2",
+        "Attack - 2HLVar1",
+        "Spell Slam"
+      ],
+      "seq_count": 25,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/Drone.mdx": {
+      "vers": 800,
+      "tris": 1394,
+      "seqs": [
+        "Walk Alternate",
+        "Stand - 1",
+        "Attack",
+        "Stand Alternate",
+        "Stand - 2",
+        "Stand - 3",
+        "Death",
+        "Death Alternate"
+      ],
+      "seq_count": 14,
+      "tex_24p": [
+        "Drone.blp"
+      ],
+      "tex_count": 4
+    },
+    "war3mapImported/DwarvenLumberMill.mdx": {
+      "vers": 800,
+      "tris": 1529,
+      "seqs": [
+        "Birth",
+        "Stand Work",
+        "Stand",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 16
+    },
+    "war3mapImported/Effect_BurningConversion.mdx": {
+      "vers": 800,
+      "tris": 78,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/Effect_BurningSoul.mdx": {
+      "vers": 800,
+      "tris": 339,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/Effect_DalaranPortal.mdx": {
+      "vers": 800,
+      "tris": 26,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/Effect_HealingWardTarget.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/Effect_RiftPurple.mdx": {
+      "vers": 800,
+      "tris": 112,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/Effect_RiftRed.mdx": {
+      "vers": 800,
+      "tris": 112,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/Effect_ShieldBreak_Red.mdx": {
+      "vers": 800,
+      "tris": 18,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/Effect_WaveCrash (2).mdx": {
+      "vers": 800,
+      "tris": 5,
+      "seqs": [
+        "Stand",
+        "Portrait"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/Ember.mdx": {
+      "vers": 800,
+      "tris": 6,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/FacelessNightmareWeaver.mdx": {
+      "vers": 800,
+      "tris": 511,
+      "seqs": [
+        "Stand",
+        "Stand - 2",
+        "Walk",
+        "Spell Slam",
+        "Death",
+        "Dissipate",
+        "Attack - 1",
+        "Attack - 2"
+      ],
+      "seq_count": 9,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/FarmStormwindV1.01.mdx": {
+      "vers": 800,
+      "tris": 837,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Portrait - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 5,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 11
+    },
+    "war3mapImported/FelArtillery_Fixed.mdx": {
+      "vers": 800,
+      "tris": 136,
+      "seqs": [
+        "Death",
+        "Stand"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/FelFlame_Fixed.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/FelStrike.mdx": {
+      "vers": 800,
+      "tris": 414,
+      "seqs": [
+        "birth",
+        "stand",
+        "death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/FootmanRevised_squished.mdx": {
+      "vers": 800,
+      "tris": 514,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Victory",
+        "Attack - 1",
+        "Attack - 2",
+        "Walk",
+        "Stand Defend",
+        "Walk Defend"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/ForestTrollBearRider.mdx": {
+      "vers": 800,
+      "tris": 1279,
+      "seqs": [
+        "Spell",
+        "Decay Flesh",
+        "Stand - 1",
+        "Walk",
+        "Stand - 2",
+        "Attack Slam",
+        "Attack",
+        "Walk Swim"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/GalleonKulTiras.mdx": {
+      "vers": 800,
+      "tris": 1159,
+      "seqs": [
+        "Birth",
+        "Stand - 1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 4,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/GarithosUndeadV2.08.mdx": {
+      "vers": 800,
+      "tris": 945,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand - 4",
+        "Attack - 1",
+        "Attack - 2",
+        "Death"
+      ],
+      "seq_count": 20,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/GeneralGilneasHorseV1.01.mdx": {
+      "vers": 800,
+      "tris": 608,
+      "seqs": [
+        "Walk",
+        "Stand - 2",
+        "Stand - 1",
+        "Spell - 1",
+        "Attack - 1",
+        "Death",
+        "Stand Ready",
+        "Dissipate"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/Glaive Missile.mdx": {
+      "vers": 800,
+      "tris": 110,
+      "seqs": [
+        "Birth",
+        "Stand -1",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/GoldenCrossbowman.mdx": {
+      "vers": 800,
+      "tris": 1384,
+      "seqs": [
+        "Portrait",
+        "Portrait 2",
+        "Portrait 3",
+        "Portrait Talk",
+        "Portrait Talk 2",
+        "Walk",
+        "Stand - 1",
+        "Stand - 2"
+      ],
+      "seq_count": 15,
+      "tex_24p": [
+        "GoldenGuardArmour.blp"
+      ],
+      "tex_count": 7
+    },
+    "war3mapImported/GoldenKnight.mdx": {
+      "vers": 800,
+      "tris": 839,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Attack - 1",
+        "Death",
+        "Decay Flesh",
+        "Stand Ready",
+        "Portrait - 1"
+      ],
+      "seq_count": 12,
+      "tex_24p": [
+        "GoldenGuardArmour.blp"
+      ],
+      "tex_count": 11
+    },
+    "war3mapImported/GoldenSpearman.mdx": {
+      "vers": 800,
+      "tris": 741,
+      "seqs": [
+        "Portrait",
+        "Portrait 2",
+        "Portrait 3",
+        "Portrait Talk",
+        "Portrait Talk 2",
+        "Walk",
+        "Stand - 1",
+        "Stand - 2"
+      ],
+      "seq_count": 17,
+      "tex_24p": [
+        "GoldenGuardArmour.BLP"
+      ],
+      "tex_count": 5
+    },
+    "war3mapImported/Great Sword.mdx": {
+      "vers": 800,
+      "tris": 258,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/GronnUnitV4.mdx": {
+      "vers": 800,
+      "tris": 1618,
+      "seqs": [
+        "Stand",
+        "Walk",
+        "Spell",
+        "Attack",
+        "Death",
+        "Decay Flesh",
+        "Spell EatTree",
+        "Stand Upgrade"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/Heal Aura.mdx": {
+      "vers": 800,
+      "tris": 32,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/Heaven's Gate Channel.mdx": {
+      "vers": 800,
+      "tris": 1810,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 14
+    },
+    "war3mapImported/HeroBloodelfRanger.mdx": {
+      "vers": 800,
+      "tris": 786,
+      "seqs": [
+        "Stand",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand - 5",
+        "Death",
+        "Attack - 1",
+        "Attack - 2",
+        "Spell"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 10
+    },
+    "war3mapImported/HeroSlicerv2.mdx": {
+      "vers": 800,
+      "tris": 472,
+      "seqs": [
+        "nothing",
+        "Stand - 3",
+        "Portrait -1",
+        "Portrait -2",
+        "Attack",
+        "Attack -2",
+        "death",
+        "Dissipate"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/Hero_BloodPrince.mdx": {
+      "vers": 800,
+      "tris": 810,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Attack",
+        "Spell",
+        "Spell Two",
+        "Spell Throw",
+        "Stand Channel",
+        "Spell Channel"
+      ],
+      "seq_count": 16,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/Hero_IllidanV3.mdx": {
+      "vers": 800,
+      "tris": 1413,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand - 4",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Death"
+      ],
+      "seq_count": 28,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/Hero_Jergosh.mdx": {
+      "vers": 800,
+      "tris": 854,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Walk",
+        "Stand Ready",
+        "Spell Throw",
+        "Attack - 1",
+        "Death",
+        "Dissipate"
+      ],
+      "seq_count": 22,
+      "tex_24p": [],
+      "tex_count": 11
+    },
+    "war3mapImported/Hero_Khadgar.mdx": {
+      "vers": 800,
+      "tris": 1445,
+      "seqs": [
+        "Stand -1",
+        "Stand -2",
+        "Spell Slam",
+        "Spell Throw",
+        "Attack -2",
+        "Walk",
+        "Attack -1",
+        "Spell"
+      ],
+      "seq_count": 20,
+      "tex_24p": [],
+      "tex_count": 16
+    },
+    "war3mapImported/Herod.mdx": {
+      "vers": 800,
+      "tris": 743,
+      "seqs": [
+        "Stand - 2",
+        "Attack",
+        "Attack Slam",
+        "Stand - 4",
+        "Death",
+        "Walk",
+        "Stand",
+        "Attack 2"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 18
+    },
+    "war3mapImported/HolyRetribution_Fixed.mdx": {
+      "vers": 800,
+      "tris": 1,
+      "seqs": [
+        "Death"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/Human Destroyer Zeppelin.mdx": {
+      "vers": 800,
+      "tris": 405,
+      "seqs": [
+        "Stand - 1",
+        "Walk",
+        "Stand - 2",
+        "Stand - 3",
+        "Walk - 2",
+        "Walk - 3",
+        "Death"
+      ],
+      "seq_count": 7,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/Human Garrison.mdx": {
+      "vers": 800,
+      "tris": 2405,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait -1",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Stand Work Upgrade First",
+        "Portrait Upgrade First"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 17
+    },
+    "war3mapImported/HumanChurch.mdx": {
+      "vers": 800,
+      "tris": 1847,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait -1",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 19
+    },
+    "war3mapImported/HumanShipyard.mdx": {
+      "vers": 800,
+      "tris": 1210,
+      "seqs": [
+        "stand",
+        "portrait -1",
+        "Stand Work",
+        "Death",
+        "Decay",
+        "Birth"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 16
+    },
+    "war3mapImported/HumanTransportShip.mdx": {
+      "vers": 800,
+      "tris": 312,
+      "seqs": [
+        "Walk",
+        "Stand Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 4,
+      "tex_24p": [],
+      "tex_count": 15
+    },
+    "war3mapImported/HuntersHallForsakenV1.03.mdx": {
+      "vers": 800,
+      "tris": 1530,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 14
+    },
+    "war3mapImported/ImmolationBlueDamage.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Stand",
+        "death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/ImmolationBlueTarget.mdx": {
+      "vers": 800,
+      "tris": 4,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 2
+    },
+    "war3mapImported/JarodWOTA.mdx": {
+      "vers": 800,
+      "tris": 642,
+      "seqs": [
+        "Stand - 2",
+        "Stand cinematic",
+        "Attack",
+        "Attack Slam",
+        "Spell",
+        "Death",
+        "Walk",
+        "Stand"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 11
+    },
+    "war3mapImported/KennelGnollV1.01.mdx": {
+      "vers": 800,
+      "tris": 793,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Death",
+        "Decay",
+        "Portrait - 1"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 16
+    },
+    "war3mapImported/King Varian Wrynn1.mdx": {
+      "vers": 800,
+      "tris": 1438,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Attack - 3",
+        "Attack Slam",
+        "Spell Slam"
+      ],
+      "seq_count": 16,
+      "tex_24p": [
+        "VarianWrynn.blp"
+      ],
+      "tex_count": 3
+    },
+    "war3mapImported/Knight on Pegasus(white) Lordaeron_L.mdx": {
+      "vers": 800,
+      "tris": 2123,
+      "seqs": [
+        "Stand",
+        "Stand - 3",
+        "Walk",
+        "Walk - 2",
+        "Attack",
+        "Death",
+        "Portrait",
+        "Spell"
+      ],
+      "seq_count": 10,
+      "tex_24p": [],
+      "tex_count": 14
+    },
+    "war3mapImported/KultirasLumberMillV1.mdx": {
+      "vers": 800,
+      "tris": 2222,
+      "seqs": [
+        "Birth",
+        "Decay",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 18
+    },
+    "war3mapImported/LegendaryPaladin.mdx": {
+      "vers": 800,
+      "tris": 996,
+      "seqs": [
+        "Walk",
+        "Stand -2",
+        "Stand -1",
+        "Spell - 1",
+        "Attack -1",
+        "Death",
+        "Stand Ready",
+        "Dissipate"
+      ],
+      "seq_count": 8,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/Lightnings Long.mdx": {
+      "vers": 800,
+      "tris": 112,
+      "seqs": [
+        "Stand 1",
+        "Stand 2",
+        "Stand 3",
+        "Stand 4",
+        "Stand 5",
+        "Death",
+        "New"
+      ],
+      "seq_count": 7,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/Lord Admiral Jaina hoody.mdx": {
+      "vers": 800,
+      "tris": 1803,
+      "seqs": [
+        "Stand -1",
+        "Stand Second",
+        "Stand Victory",
+        "Attack -1",
+        "Spell",
+        "Dissipate",
+        "Walk",
+        "Death"
+      ],
+      "seq_count": 9,
+      "tex_24p": [],
+      "tex_count": 18
+    },
+    "war3mapImported/Lujka Arrow.mdx": {
+      "vers": 800,
+      "tris": 50,
+      "seqs": [
+        "Stand",
+        "Death",
+        "Birth"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/MageGilneasV1.01.mdx": {
+      "vers": 800,
+      "tris": 552,
+      "seqs": [
+        "Stand - 1",
+        "Walk",
+        "Death",
+        "Decay Flesh",
+        "Stand - 4",
+        "Spell Attack",
+        "Stand - 2",
+        "Portrait - 1"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/MalygosV7.mdx": {
+      "vers": 800,
+      "tris": 789,
+      "seqs": [
+        "Stand 1",
+        "Walk",
+        "Death",
+        "Dissipate",
+        "Stand Channel",
+        "Spell Attack",
+        "Stand 4",
+        "Stand 2"
+      ],
+      "seq_count": 9,
+      "tex_24p": [],
+      "tex_count": 13
+    },
+    "war3mapImported/Mangonel.mdx": {
+      "vers": 800,
+      "tris": 915,
+      "seqs": [
+        "Stand",
+        "Decay",
+        "Attack",
+        "Walk",
+        "Death"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/MercenaryCampV2.02.mdx": {
+      "vers": 800,
+      "tris": 1614,
+      "seqs": [
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Birth",
+        "Stand Upgrade First",
+        "Stand Work Upgrade First",
+        "Portrait Upgrade First"
+      ],
+      "seq_count": 16,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/Mograine.mdx": {
+      "vers": 800,
+      "tris": 918,
+      "seqs": [
+        "Base",
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Death",
+        "Stand Victory"
+      ],
+      "seq_count": 14,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/Nathanos Blightcaller.mdx": {
+      "vers": 800,
+      "tris": 1029,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Death",
+        "Attack - 1",
+        "Walk",
+        "Stand Ready",
+        "Portrait",
+        "Portrait Talk"
+      ],
+      "seq_count": 11,
+      "tex_24p": [],
+      "tex_count": 12
+    },
+    "war3mapImported/NerubianArcaneSanctum.mdx": {
+      "vers": 800,
+      "tris": 2935,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/NerubianArmory.mdx": {
+      "vers": 800,
+      "tris": 1008,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/NerubianBarracksV2.mdx": {
+      "vers": 800,
+      "tris": 1314,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 10
+    },
+    "war3mapImported/NerubianGuard.mdx": {
+      "vers": 800,
+      "tris": 868,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Walk",
+        "Death",
+        "Attack",
+        "Spell",
+        "Decay Flesh",
+        "Decay Bone"
+      ],
+      "seq_count": 8,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/NerubianHatcheryV2.mdx": {
+      "vers": 800,
+      "tris": 2291,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/NerubianReliquary.mdx": {
+      "vers": 800,
+      "tris": 1417,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/NerubianStrongholdV2.mdx": {
+      "vers": 800,
+      "tris": 1746,
+      "seqs": [
+        "birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Stand Work Upgrade First",
+        "Portrait Upgrade First"
+      ],
+      "seq_count": 16,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/NerubianZiggurat.mdx": {
+      "vers": 800,
+      "tris": 1068,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Portrait",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Portrait Upgrade First",
+        "Attack Upgrade First",
+        "Birth Upgrade Second"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/NightFlyer(Purple).mdx": {
+      "vers": 800,
+      "tris": 389,
+      "seqs": [
+        "Stand",
+        "Stand - 2",
+        "Stand - 5",
+        "Stand Channel",
+        "Walk",
+        "Walk - 2",
+        "Spell Slam",
+        "attack"
+      ],
+      "seq_count": 10,
+      "tex_24p": [],
+      "tex_count": 10
+    },
+    "war3mapImported/Nightsaber Knight.mdx": {
+      "vers": 800,
+      "tris": 1173,
+      "seqs": [
+        "Stand",
+        "Walk",
+        "Attack -1",
+        "Death",
+        "Decay Flesh",
+        "Decay Bone",
+        "Stand -1",
+        "Spell"
+      ],
+      "seq_count": 10,
+      "tex_24p": [],
+      "tex_count": 13
+    },
+    "war3mapImported/OrcWarStation.mdx": {
+      "vers": 800,
+      "tris": 584,
+      "seqs": [
+        "walk",
+        "Stand",
+        "Attack",
+        "Death",
+        "Decay",
+        "Portrait"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/OrmanOfStromgardeV1.01.mdx": {
+      "vers": 800,
+      "tris": 608,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Death",
+        "Stand Victory"
+      ],
+      "seq_count": 17,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/PaladinSword.mdx": {
+      "vers": 800,
+      "tris": 2726,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand Ready",
+        "Attack - 1",
+        "Attack - 2",
+        "Death",
+        "Spell",
+        "Stand Channel"
+      ],
+      "seq_count": 10,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/PeeKay's BoneSpear.mdx": {
+      "vers": 800,
+      "tris": 57,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/Prop_Darkness.mdx": {
+      "vers": 800,
+      "tris": 10,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/Prop_Stump.mdx": {
+      "vers": 800,
+      "tris": 30,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/RemorselessWinter.mdx": {
+      "vers": 800,
+      "tris": 308,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/RiflemanGilneasV1.01.mdx": {
+      "vers": 800,
+      "tris": 530,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Stand - 3",
+        "Attack",
+        "Death",
+        "Decay Flesh",
+        "Walk",
+        "Stand Ready"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 9
+    },
+    "war3mapImported/RighteousGuard_Fixed.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Stand",
+        "Death",
+        "Birth"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 10
+    },
+    "war3mapImported/RoyalGuardGilneasV1.02.mdx": {
+      "vers": 800,
+      "tris": 640,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Attack - 1",
+        "Death",
+        "Decay Flesh",
+        "Attack - 2",
+        "Spell",
+        "Stand Ready"
+      ],
+      "seq_count": 11,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/RuneSpear.mdx": {
+      "vers": 800,
+      "tris": 60,
+      "seqs": [
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 2,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/SacredShield.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/Shandris V2.mdx": {
+      "vers": 800,
+      "tris": 1233,
+      "seqs": [
+        "Stand",
+        "Stand - 2",
+        "Stand - 3",
+        "Stand - 4",
+        "Spell",
+        "Attack",
+        "Walk",
+        "Death"
+      ],
+      "seq_count": 15,
+      "tex_24p": [],
+      "tex_count": 13
+    },
+    "war3mapImported/ShipyardStormwindHumanV1.01.mdx": {
+      "vers": 800,
+      "tris": 1289,
+      "seqs": [
+        "Stand",
+        "Portrait - 1",
+        "Stand Work",
+        "Death",
+        "Decay",
+        "Birth"
+      ],
+      "seq_count": 6,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 15
+    },
+    "war3mapImported/Siren.mdx": {
+      "vers": 800,
+      "tris": 68,
+      "seqs": [
+        "Stand",
+        "Stand Alternate",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/SmashingPalm.mdx": {
+      "vers": 800,
+      "tris": 119,
+      "seqs": [
+        "Birth"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/Sniper2.mdx": {
+      "vers": 800,
+      "tris": 2686,
+      "seqs": [
+        "Stand",
+        "Death",
+        "Attack - 1",
+        "Walk",
+        "Decay Flesh",
+        "Decay Bone",
+        "Morph",
+        "Stand Alternate"
+      ],
+      "seq_count": 9,
+      "tex_24p": [],
+      "tex_count": 11
+    },
+    "war3mapImported/SonicMissile_Fixed.mdx": {
+      "vers": 800,
+      "tris": 150,
+      "seqs": [
+        "Death",
+        "Stand",
+        "Birth"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 1
+    },
+    "war3mapImported/SorceressForsakenV1.00.mdx": {
+      "vers": 800,
+      "tris": 594,
+      "seqs": [
+        "Stand - 1",
+        "Spell Attack",
+        "Walk",
+        "Stand - 2",
+        "Stand - 3",
+        "Death",
+        "Decay Flesh",
+        "Decay Bone"
+      ],
+      "seq_count": 16,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/SoulBeamBlue_Fixed.mdx": {
+      "vers": 800,
+      "tris": 2,
+      "seqs": [
+        "Stand"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/SoulfireMissile_Fixed.mdx": {
+      "vers": 800,
+      "tris": 0,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/SpiritDragonMissile_Fixed.mdx": {
+      "vers": 800,
+      "tris": 330,
+      "seqs": [
+        "Stand",
+        "Birth",
+        "Death"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/StygianHulkV2.mdx": {
+      "vers": 800,
+      "tris": 697,
+      "seqs": [
+        "Stand",
+        "Stand 2",
+        "Stand 3",
+        "Attack Spell Slam",
+        "Stand Ready",
+        "Attack",
+        "Attack - 2",
+        "Walk"
+      ],
+      "seq_count": 11,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/SweepHolyLarge_Fixed.mdx": {
+      "vers": 800,
+      "tris": 9,
+      "seqs": [
+        "Stand",
+        "Death",
+        "Birth"
+      ],
+      "seq_count": 3,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/TemplarArcherWithFace.mdx": {
+      "vers": 800,
+      "tris": 1462,
+      "seqs": [
+        "Stand Portrait",
+        "Stand Ready",
+        "Attack Spell",
+        "Walk",
+        "Death",
+        "Decay Flesh",
+        "Decay Bone",
+        "Dissipate"
+      ],
+      "seq_count": 18,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/TempleOfTheCursedGilneasV1.00.mdx": {
+      "vers": 800,
+      "tris": 1280,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 15
+    },
+    "war3mapImported/ThievesGuildV2.02.mdx": {
+      "vers": 800,
+      "tris": 973,
+      "seqs": [
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Birth",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 12
+    },
+    "war3mapImported/TowerStormwindV1.02.mdx": {
+      "vers": 800,
+      "tris": 1171,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Portrait",
+        "Attack",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Portrait Upgrade First",
+        "Birth Upgrade Second"
+      ],
+      "seq_count": 22,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 15
+    },
+    "war3mapImported/TowerWestfallV1.00.mdx": {
+      "vers": 800,
+      "tris": 1190,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Portrait",
+        "Attack",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Portrait Upgrade First",
+        "Birth Upgrade Second"
+      ],
+      "seq_count": 22,
+      "tex_24p": [],
+      "tex_count": 17
+    },
+    "war3mapImported/TownHallStormwindV1.02.mdx": {
+      "vers": 800,
+      "tris": 2297,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait - 1",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Stand Work Upgrade First",
+        "Portrait Upgrade First"
+      ],
+      "seq_count": 16,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 16
+    },
+    "war3mapImported/TownHallWestfallV1.00.mdx": {
+      "vers": 800,
+      "tris": 2249,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait - 1",
+        "Birth Upgrade First",
+        "Stand Upgrade First",
+        "Stand Work Upgrade First",
+        "Portrait Upgrade First"
+      ],
+      "seq_count": 16,
+      "tex_24p": [],
+      "tex_count": 17
+    },
+    "war3mapImported/ToxicField_Fixed.mdx": {
+      "vers": 800,
+      "tris": 2,
+      "seqs": [
+        "Birth"
+      ],
+      "seq_count": 1,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/TreasuryOfTides.mdx": {
+      "vers": 800,
+      "tris": 1028,
+      "seqs": [
+        "Birth",
+        "stand",
+        "portrait",
+        "Death"
+      ],
+      "seq_count": 4,
+      "tex_24p": [],
+      "tex_count": 46
+    },
+    "war3mapImported/TwilightPeon.mdx": {
+      "vers": 800,
+      "tris": 557,
+      "seqs": [
+        "Stand",
+        "Walk",
+        "Attack",
+        "Stand Work",
+        "attack gold",
+        "stand work gold",
+        "Attack Lumber",
+        "Stand Work Lumber"
+      ],
+      "seq_count": 22,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/Unit_BurnedAncient.mdx": {
+      "vers": 800,
+      "tris": 1406,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Walk",
+        "Attack - 1",
+        "Attack - 2",
+        "Spell Charge",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 9,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/Unit_DarkIronShadowCaster.mdx": {
+      "vers": 800,
+      "tris": 515,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Death",
+        "Dissipate",
+        "Stand Victory",
+        "Spell Attack",
+        "Stand Channel",
+        "Portrait - 1"
+      ],
+      "seq_count": 12,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/Unit_EvilEye.mdx": {
+      "vers": 800,
+      "tris": 148,
+      "seqs": [
+        "Stand Walk Portrait",
+        "Attack",
+        "Death Spell",
+        "Death",
+        "Birth"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/Unit_GreaterDoomguard.mdx": {
+      "vers": 800,
+      "tris": 591,
+      "seqs": [
+        "Stand -1",
+        "Walk",
+        "Stand Ready",
+        "Attack - 1",
+        "Spell",
+        "Stand Victory",
+        "Death",
+        "Portrait"
+      ],
+      "seq_count": 11,
+      "tex_24p": [
+        "Unit_GreaterDoomguard.blp"
+      ],
+      "tex_count": 4
+    },
+    "war3mapImported/Unit_JailorKassan.mdx": {
+      "vers": 800,
+      "tris": 513,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Spell",
+        "Attack - 1",
+        "Attack - 2",
+        "Walk",
+        "Stand Defend",
+        "Walk Defend"
+      ],
+      "seq_count": 15,
+      "tex_24p": [],
+      "tex_count": 5
+    },
+    "war3mapImported/Unit_VeteranFootman.mdx": {
+      "vers": 800,
+      "tris": 456,
+      "seqs": [
+        "Stand - 1",
+        "Stand - 2",
+        "Spell",
+        "Stand - 4",
+        "Attack - 1",
+        "Attack - 2",
+        "Walk",
+        "Stand Defend"
+      ],
+      "seq_count": 18,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/VileKnight.mdx": {
+      "vers": 800,
+      "tris": 1035,
+      "seqs": [
+        "Walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Attack - 1",
+        "Death",
+        "Decay Flesh",
+        "Stand Ready",
+        "Portrait - 1"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/VillagerCavalier.mdx": {
+      "vers": 800,
+      "tris": 646,
+      "seqs": [
+        "Walk",
+        "Stand 1",
+        "Stand 2",
+        "Spell",
+        "Attack - 1",
+        "Stand 3",
+        "Death",
+        "Dissipate"
+      ],
+      "seq_count": 13,
+      "tex_24p": [],
+      "tex_count": 6
+    },
+    "war3mapImported/WarMageHighborneV1.04.mdx": {
+      "vers": 800,
+      "tris": 668,
+      "seqs": [
+        "Stand - 2",
+        "Stand - 3",
+        "Walk",
+        "Stand - 1",
+        "Attack - 2",
+        "Attack - 1",
+        "Spell",
+        "Attack - 3"
+      ],
+      "seq_count": 15,
+      "tex_24p": [],
+      "tex_count": 8
+    },
+    "war3mapImported/WorgenHunter.mdx": {
+      "vers": 800,
+      "tris": 1188,
+      "seqs": [
+        "walk",
+        "Stand - 1",
+        "Stand - 2",
+        "Spell Slam",
+        "Attack",
+        "Spell",
+        "Attack -2",
+        "death"
+      ],
+      "seq_count": 10,
+      "tex_24p": [],
+      "tex_count": 13
+    },
+    "war3mapImported/WorkshopStormwindV1.01.mdx": {
+      "vers": 800,
+      "tris": 1069,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [
+        "NobbyMansion.blp"
+      ],
+      "tex_count": 10
+    },
+    "war3mapImported/WorkshopWestfallV1.00.mdx": {
+      "vers": 800,
+      "tris": 1091,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Stand Work",
+        "Portrait",
+        "Death",
+        "Decay"
+      ],
+      "seq_count": 6,
+      "tex_24p": [],
+      "tex_count": 11
+    },
+    "war3mapImported/YoggSaronTentacle.mdx": {
+      "vers": 800,
+      "tris": 128,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Attack",
+        "Death"
+      ],
+      "seq_count": 4,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/YoggSaronTentacleClub.mdx": {
+      "vers": 800,
+      "tris": 242,
+      "seqs": [
+        "Birth",
+        "Stand",
+        "Attack",
+        "Death"
+      ],
+      "seq_count": 4,
+      "tex_24p": [],
+      "tex_count": 3
+    },
+    "war3mapImported/altpeon.mdx": {
+      "vers": 800,
+      "tris": 571,
+      "seqs": [
+        "Stand",
+        "Stand -2",
+        "Stand - 3",
+        "Stand - 4",
+        "Stand Gold",
+        "Stand Lumber",
+        "Attack",
+        "Attack Gold"
+      ],
+      "seq_count": 22,
+      "tex_24p": [],
+      "tex_count": 4
+    },
+    "war3mapImported/battleship.mdx": {
+      "vers": 800,
+      "tris": 724,
+      "seqs": [
+        "Stand",
+        "Portrait",
+        "Walk",
+        "Attack",
+        "Death"
+      ],
+      "seq_count": 5,
+      "tex_24p": [],
+      "tex_count": 7
+    },
+    "war3mapImported/citadel.mdx": {
+      "vers": 800,
+      "tris": 1376,
+      "seqs": [
+        "Birth",
+        "Stand Work",
+        "Stand",
+        "Birth Upgrade First",
+        "Stand Work Upgrade First",
+        "Stand Upgrade First",
+        "Birth Upgrade Second",
+        "Stand Upgrade Second"
+      ],
+      "seq_count": 10,
+      "tex_24p": [
+        "buildings\\woodelf\\citadel\\citadel.blp",
+        "Textures\\townhallwall.blp",
+        "Textures\\LordaeronSummerTree.blp",
+        "buildings\\woodelf\\citadel\\ground.blp"
+      ],
+      "tex_count": 6
+    }
+  }
+}

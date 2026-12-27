@@ -16,6 +16,7 @@ set `FORSAKEN`), the Kezan Enterprise (0.58, set `KEZAN`, the 24p goblins) and t
 | `content_088.py` | 0.88's hand-made objects (Jaina the Dreadlord, Kalecgos' forms, Xavius, the Claw of Ursoc, Benediction, the Broodmother, Acherus in flight, the plague, the harbours); ids in `content_088_ids.json` | after `import_24p.py` (it edits Kalecgos' two copies) |
 | `check_json.py` | nothing -- checks the type of every value in the map's JSON (a string without `"Type": 3` broke the build, 0.57), and (0.63) that a field has the type the map uses for it everywhere else (a scale is real, Type 1 -- not unreal, 2) | before every delivery |
 | `content_index.py` | `ShatteredLegacies/Content/` (what exists in the main map, the 24p map, stock WC3) | after map data changes |
+| `index_24p_assets.py` | `ShatteredLegacies/Content/24P_ASSETS.md` + `24p_assets.tsv` (deduplicated, visually described 24p models, icons, textures, audio, and duplicate-ID traps; notes in `24p_visual_notes.json`) | after `24p_visual_notes.json` or map asset changes |
 | `../ai/gen_ai_data.py` | the bot's production data (`SL_BUILDINGS`: the fork's buildings) | after a set's buildings change |
 
 ## A new import set, step by step

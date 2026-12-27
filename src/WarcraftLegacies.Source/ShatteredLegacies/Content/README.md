@@ -24,6 +24,8 @@ search the TSV files (`grep -i plaguetorium Content/units.tsv`, or open them in 
 | `abilities.tsv` | abilities | id, map, status, name, suffix, base, hero, item, race, icon, on (units / items that have it) |
 | `upgrades.tsv` | upgrades / researches | id, map, status, name, suffix, base, race, icon, researched_at |
 | `items.tsv` | items | id, map, status, name, base, class, icon, abilities, sold_at |
+| `24P_ASSETS.md` | curated 24p reusable asset catalog (`index_24p_assets.py`) | visually analyzed icons (50 new + 50 cryptic shared-unused), 184 classic v800 models with texture deps, 19 older-version candidates, 126 exact-hash duplicates, duplicate-ID traps |
+| `24p_assets.tsv` | machine-searchable 24p asset table (`index_24p_assets.py`) | path, ext, category, status, main_match, descriptive_name, visual_description, tags, mdx_info, used_by_24p, tooltip |
 
 Lists are cut after 8-12 entries (`,+N` = N more); `-` = none.
 
