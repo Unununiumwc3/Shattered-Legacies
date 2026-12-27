@@ -18,13 +18,14 @@ namespace WarcraftLegacies.Source.Ai
 
     //                                          hardest .................................... easiest
     internal static readonly string[] Names = { "Warlord", "Commander", "Veteran", "Soldier", "Recruit" };
-    // 0.85.6 (N50): Recruit = 50% bot income, Warlord = 100%, evenly spaced by 12.5% (default Veteran = 75%).
-    internal static readonly float[] GoldSharePct = { 100.0f, 87.5f, 75.0f, 62.5f, 50.0f };
+    // 0.85.6 (N50): Warlord = 100% bot income, default Veteran = 75%. 0.88.3: Soldier 62.5 -> 60, Recruit 50 -> 40.
+    internal static readonly float[] GoldSharePct = { 100.0f, 87.5f, 75.0f, 60.0f, 40.0f };
     internal static readonly int[] CombatIntervalSec = { 300, 450, 600, 750, 900 };
     internal static readonly int[] AbilityStartCount = { 4, 3, 3, 2, 2 };
     internal static readonly int[] AbilityIntervalSec = { 90, 120, 150, 180, 240 };
 
     internal static int Level = DefaultLevel;
+    internal static System.Func<string>? Note; // 0.88.3: a rule of the map for the text after the vote (AiApi.SetDifficultyNote)
     internal static float GoldShareOverridePct = -1f; // -goldN debug command override (-1 = use GoldSharePct[Level])
 
     private static readonly int[] Votes = new int[5];
@@ -239,7 +240,8 @@ namespace WarcraftLegacies.Source.Ai
       return "Bots receive " + ShareText() + " of CP income, free heroes and revives; weapon/armor upgrades: +1 every "
              + FmtMinutes(CombatIntervalSec[Level]) + " min (up to " + I2S(MaxCombatLevel)
              + "); ability researches: " + I2S(AbilityStartCount[Level]) + " at start, +1 every "
-             + FmtMinutes(AbilityIntervalSec[Level]) + " min.";
+             + FmtMinutes(AbilityIntervalSec[Level]) + " min."
+             + (Note != null ? " " + Note() : "");
     }
   }
 }

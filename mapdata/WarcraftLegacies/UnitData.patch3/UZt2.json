@@ -1,0 +1,41 @@
+{
+  "OldId": "Hleo",
+  "NewId": "UZt2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test: Warrior"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Warrior"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ4e,AZ4f,AZ4g,AZ4h,AZ4i"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

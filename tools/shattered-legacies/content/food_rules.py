@@ -2,7 +2,7 @@
 
   * Heroes cost no food: every hero (a unit id starting with a capital letter -- WC3's own hero rule) in
     mapdata/WarcraftLegacies/UnitData gets "ufoo" = 0.
-  * Every control point's tooltip names the rule: the CPs' "Provides +3 food while held." becomes CP_TEXT.
+  * Every control point's tooltip names the rule for players: the older texts become CP_TEXT.
 
   python3 tools/shattered-legacies/content/food_rules.py           apply (idempotent)
   python3 tools/shattered-legacies/content/food_rules.py --check   fail if a hero costs food or a CP has the old text
@@ -19,10 +19,14 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 UNITS = os.path.join(ROOT, "mapdata", "WarcraftLegacies", "UnitData")
-OLD_CP_TEXT = "|cffffcc00Provides +3 food while held.|r"
-CP_TEXT = ("|cffffcc00Provides +3 food while held, and raises your food cap by 5.|r|nFood cap: 50 + 5 per control "
-           "point you hold, at most your faction's food maximum. Farms and other food buildings still provide the "
-           "food -- up to that cap.")
+OLD_CP_TEXTS = (  # WL's own, then ours before 0.88.3
+    "|cffffcc00Provides +3 food while held.|r",
+    "|cffffcc00Provides +3 food while held, and raises your food cap by 5.|r|nFood cap: 50 + 5 per control "
+    "point you hold, at most your faction's food maximum. Farms and other food buildings still provide the "
+    "food -- up to that cap.")
+CP_TEXT = ("|cffffcc00Provides +3 food while held, and raises your food cap by 4.|r|nFood cap: 60 + 4 per control "
+           "point you hold, at most your faction's food maximum (bots: less, depending on their difficulty). Farms and "
+           "other food buildings still provide the food -- up to that cap.")
 
 
 def mods(data):
@@ -57,12 +61,12 @@ def main(argv):
                 problems.append(f"{code}: hero costs food ({m.get('ufoo', 'stock')})")
             else:
                 text = set_food_zero(text)
-        if m.get("utub") == OLD_CP_TEXT:
+        if m.get("utub") in OLD_CP_TEXTS:
             cps += 1
             if check:
                 problems.append(f"{code}: CP tooltip without the food cap rule")
             else:
-                text = text.replace(json.dumps(OLD_CP_TEXT), json.dumps(CP_TEXT, ensure_ascii=False))
+                text = text.replace(json.dumps(m["utub"], ensure_ascii=False), json.dumps(CP_TEXT, ensure_ascii=False))
         if text != raw:
             json.loads(text)  # still valid
             with open(path, "w", encoding="utf-8", newline="\n") as f:

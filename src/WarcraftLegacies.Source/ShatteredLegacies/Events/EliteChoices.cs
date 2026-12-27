@@ -185,6 +185,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         SetPlayerTechMaxAllowed(p, HourglassData.ScourgeCitadels, 0);
       }
 
+      if (faction.Name != "Fel Horde")
+      {
+        SetPlayerTechMaxAllowed(p, HourglassData.DemonGateHounds, 0); // 0.88.3 (N93)
+        SetPlayerTechMaxAllowed(p, HourglassData.DemonGateVoid, 0);
+      }
+
       if (faction is not DalaranFaction)
       {
         SetPlayerTechMaxAllowed(p, HourglassData.HyjalCoalition, 0);

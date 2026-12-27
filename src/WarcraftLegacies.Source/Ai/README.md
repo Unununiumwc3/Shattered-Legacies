@@ -210,6 +210,7 @@ compares them. Next game: `ab2` (swaps the halves; factions differ).
 | `AiTheatres.cs` | AiTheatres | 0.47: theatres per bot (walking components), state slots, restrictions, dump |
 | `AiRoutes.g.cs` | AiRouteData | GENERATED (`tools/shattered-legacies/ai/gen_routes.py`, map data only): nodes (CPs + area nodes), walking edges, rock groups. Report: `ROUTES.md` |
 | `AiArmy.cs` | AiArmy | 0.41: army orders -- attack group sized from the target, rest at the staging CP, orders only for idle units away from their point (`-orders smart`) |
+| `AiStall.cs` | AiStall | 0.88.3: reports freezes in real time (gap between two slots, or one task); display and log only, never a decision |
 | `AiScheduler.cs` | AiScheduler, AiTask | 0.40: the one timer for all periodic bot work (0.25-s slots, period + fixed phase per task), load counters and budget; 0.91.0: also the fork's repeating work (`AiApi.Every`), `-botbreak` pauses every task but those (`AiTask.Always`) |
 | `AiApi.cs` | AiApi, AiRepeat | **the bot's public surface** for code outside `Ai/` (players, logging, `Safe`, build spots, data hooks `RegisterHeroes` / `AddProductionData`; 0.91.0: `Every` for the fork's repeating work, `SetLogFolder`) |
 | `AiHeroSkills.cs` | AiHeroSkills | bot heroes learn skills (level-up event + wave tick); never Wise Council (`NeverLearn`, 0.80.0) |

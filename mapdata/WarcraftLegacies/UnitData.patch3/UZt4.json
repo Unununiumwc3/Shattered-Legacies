@@ -1,0 +1,41 @@
+{
+  "OldId": "Hctl",
+  "NewId": "UZt4",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test: Commander"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Commander"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ4o,AZ4p,AZ4q,AZ4r,AZ4s"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

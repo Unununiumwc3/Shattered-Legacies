@@ -71,6 +71,21 @@ PACT_OF_THERAMORE = ("RZaw", "RZax", "Pact of Theramore",
                      "corruption. Locks Hyjal Coalition.",
                      "Theramore unconquered and good Orcs still exist", "BTNThrall")
 
+# 0.88.3 (N93): the Fel Horde's Demon Gates (Events/DemonGates.cs; hidden for everyone else in EliteChoices). Each research
+# moves its gate line on to the next demon; the code gives the condition back after 3 minutes, so it can be used again.
+DEMON_GATES = [
+    ("DemonGateHounds", "RZay", "RZaz", (2, 0), "Attune the Hound Gates",
+     "The upgraded hound gates summon the next kind of demon from now on: Fel Hound Pack, Felguard, Pit Fiend, and from the "
+     "start again. Demons already in the field stay and still count towards each gate's limit. Can be used again after 3 "
+     "minutes.",
+     "An upgraded hound gate, 3 minutes after the last change", "BTNFelHound"),
+    ("DemonGateVoid", "RZ70", "RZ71", (3, 0), "Attune the Void Gate",
+     "The upgraded void gate summons the next kind of demon from now on: Voidlord, Terrorguard, Nether Drake (once Flight is "
+     "researched), and from the start again. Demons already in the field stay and still count towards the gate's limit. Can "
+     "be used again after 3 minutes.",
+     "The upgraded void gate, 3 minutes after the last change", "BTNVoidWalker"),
+]
+
 # 0.84.0 (N67/N68/N69): Legion Temptation offers (buttons (0,1), (1,1), (2,1), cost 500g) & target Accept/Refuse pairs
 # (buttons (0,1) Accept, (1,1) Refuse). All use free RZa7..RZar ids.
 TEMPT_OFFERS = [
@@ -157,7 +172,8 @@ def elite_research(i, b):
         text = (f"Raise your {title} cap from 6 to 10. Both {title} and {other} remain trainable (the other stays "
                 f"at cap 6) -- the choice cannot be undone.")
     else:
-        text = (f"Your faction can field only one elite unit: {title} (6). {other} can no longer be trained -- the "
+        cap = 4 if key in ("FelHorde", "Illidari") else 6  # 0.88.3 (N92): Outland's 75-gold elites 6 -> 4
+        text = (f"Your faction can field only one elite unit: {title} ({cap}). {other} can no longer be trained -- the "
                 f"choice cannot be undone.")
     mods = [mod("gglb", 0), mod("glmb", 0), mod("gtib", 30), mod("gbpx", 2 + b), mod("gbpy", 2),
             mod("greq", ELITE_CONDITION, 1, 3), mod("gar1", ICONS + icon + ".blp", 1, 3),
@@ -289,6 +305,7 @@ def building():
     ures = ",".join([t[2] for t in TURNING_POINTS] + WL_RESEARCHES + WL_ELITE + EXTRA
                     + [LEAVE_ALLIANCE, KALDOREI_ACCORD[0], FORM_THE_HORDE[0], SCOURGE_CITADELS[0],
                        HYJAL_COALITION[0], PACT_OF_THERAMORE[0]]
+                    + [g[1] for g in DEMON_GATES]
                     + tempt_ids
                     + [elite_id(i, b) for i in range(len(ELITE)) for b in (0, 1)])
     # 0.88.2: utyp="mechanical" (not "ancient,sapper") so ControlPointMapMigration never re-enables uaen=1 / attack buttons.
@@ -390,6 +407,9 @@ def constants():
     lines.append(f"    internal const int HyjalCoalitionCond = {be(HYJAL_COALITION[1])}; // {HYJAL_COALITION[1]}")
     lines.append(f"    internal const int PactOfTheramore = {be(PACT_OF_THERAMORE[0])}; // {PACT_OF_THERAMORE[0]} (0.88.1)")
     lines.append(f"    internal const int PactOfTheramoreCond = {be(PACT_OF_THERAMORE[1])}; // {PACT_OF_THERAMORE[1]}")
+    for key, rid, cid, *_ in DEMON_GATES:
+        lines.append(f"    internal const int {key} = {be(rid)}; // {rid} (0.88.3 N93)")
+        lines.append(f"    internal const int {key}Cond = {be(cid)}; // {cid}")
     for i, (key, a, b) in enumerate(ELITE):
         lines.append(f"    internal const int Elite{key}A = {be(elite_id(i, 0))}; // {elite_id(i, 0)} {a[0]}")
         lines.append(f"    internal const int Elite{key}B = {be(elite_id(i, 1))}; // {elite_id(i, 1)} {b[0]}")
@@ -431,6 +451,10 @@ def main():
     d_pt, c_pt = accord_research(PACT_OF_THERAMORE, bx=0, by=1)
     write(os.path.join(MAP, "UpgradeData", PACT_OF_THERAMORE[0] + ".json"), d_pt)
     write(os.path.join(MAP, "UpgradeData", PACT_OF_THERAMORE[1] + ".json"), c_pt)
+    for _, rid, cid, (bx, by), title, text, cond, icon in DEMON_GATES:
+        d_json, c_json = accord_research((rid, cid, title, text, cond, icon), bx=bx, by=by)
+        write(os.path.join(MAP, "UpgradeData", rid + ".json"), d_json)
+        write(os.path.join(MAP, "UpgradeData", cid + ".json"), c_json)
     for spec in TEMPT_OFFERS:
         d_json, c_json = tempt_offer_research(spec)
         write(os.path.join(MAP, "UpgradeData", spec[1] + ".json"), d_json)

@@ -1,0 +1,41 @@
+{
+  "OldId": "Hctr",
+  "NewId": "UZt1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test: Tank"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Tank"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ49,AZ4a,AZ4b,AZ4c,AZ4d"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

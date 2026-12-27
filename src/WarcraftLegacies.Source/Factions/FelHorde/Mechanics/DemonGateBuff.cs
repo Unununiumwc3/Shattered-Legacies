@@ -20,7 +20,7 @@ public sealed class DemonGateBuff : TickingBuff
   /// <summary>
   /// The number of demons from this portal that can exist simultaneously.
   /// </summary>
-  public int SpawnLimit { get; init; } = 12;
+  public int SpawnLimit { get; set; } = 12; // [SL] 0.88.3: was init (Retune)
 
   /// <summary>
   /// The progress towards spawning a new demon.
@@ -56,8 +56,8 @@ public sealed class DemonGateBuff : TickingBuff
       : Target.GetRallyPoint();
 
   private int _demonUnitTypeId;
-  private readonly float _spawnInterval;
-  private readonly int _spawnCount;
+  private float _spawnInterval; // [SL] 0.88.3: not readonly any more (Retune)
+  private int _spawnCount;
   private float _progress;
   private readonly List<unit> _spawnedDemons = new();
   private static int _toggleBuffTypeId;
@@ -121,6 +121,23 @@ public sealed class DemonGateBuff : TickingBuff
     var maximumMana = (int)_spawnInterval;
     Target.MaxMana = maximumMana;
     return StackResult.Consume;
+  }
+
+  /// <summary>
+  /// [SL] 0.88.3: the gate summons another demon from now on. The demons it already summoned keep counting towards the
+  /// limit -- an upgrade of the building brought a new buff with an empty list, so the gate filled up again.
+  /// </summary>
+  public void Retune(int demonUnitTypeId, float spawnInterval, int spawnCount, int spawnLimit)
+  {
+    _demonUnitTypeId = demonUnitTypeId;
+    _spawnInterval = spawnInterval;
+    _spawnCount = spawnCount;
+    SpawnLimit = spawnLimit;
+    Target.MaxMana = (int)spawnInterval;
+    if (Progress > spawnInterval)
+    {
+      Progress = spawnInterval;
+    }
   }
 
   /// <summary>

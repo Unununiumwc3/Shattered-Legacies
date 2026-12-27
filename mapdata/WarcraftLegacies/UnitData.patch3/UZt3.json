@@ -1,0 +1,41 @@
+{
+  "OldId": "Hjsm",
+  "NewId": "UZt3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test: Light"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Light"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ4j,AZ4k,AZ4l,AZ4m,AZ4n"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

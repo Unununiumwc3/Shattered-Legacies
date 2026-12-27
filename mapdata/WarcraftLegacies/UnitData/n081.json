@@ -64,7 +64,7 @@
     {
       "Id": "uupt",
       "Type": 3,
-      "Value": "n05F,n000"
+      "Value": ""
     },
     {
       "Id": "ugol",
@@ -103,7 +103,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Unattuned gateway, ready to summon forth the Burning Crusade."
+      "Value": "A gate of the Burning Crusade. It wakes when the Dark Portal opens and summons demons from then on. It is upgraded for free: one gate each for holding Nethergarde Keep, holding Deadwind Pass and destroying Stormwind Keep. The demon of an upgraded gate can be changed at the Hourglass of Fate."
     }
   ]
 }

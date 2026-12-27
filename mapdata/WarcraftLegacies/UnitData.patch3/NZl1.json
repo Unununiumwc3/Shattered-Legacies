@@ -1,0 +1,41 @@
+{
+  "OldId": "Npal",
+  "NewId": "NZl1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Forsaken Paladin"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Levi the Steadfast"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ45,AZ46,AZ47,AZ48"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

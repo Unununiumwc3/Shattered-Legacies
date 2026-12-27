@@ -239,9 +239,9 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static void TryGateUpgrade(player p, unit gate, int type)
     {
-      if (!AiBuildData.Upgrades.ContainsKey(type))
+      if (!AiBuildData.Upgrades.ContainsKey(type) || !AiBuildData.Upgrades.ContainsKey(UnfocusedGate))
       {
-        return;
+        return; // 0.88.3: a map whose gates have no upgrades (they grow by quest)
       }
       var first = type == UnfocusedGate;
       var branches = AiBuildData.Upgrades[UnfocusedGate];

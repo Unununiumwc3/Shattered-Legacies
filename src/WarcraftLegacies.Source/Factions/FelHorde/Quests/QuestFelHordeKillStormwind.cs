@@ -8,7 +8,7 @@ namespace WarcraftLegacies.Source.Factions.FelHorde.Quests;
 public sealed class QuestFelHordeKillStormwind : QuestData
 {
   private const int UnittypeId = UNIT_N086_FEL_DEATH_KNIGHT_FEL_ELITE_TIER;
-  private const int UnitLimit = 6;
+  private const int UnitLimit = 4; // [SL] 0.88.3: was 6 (Outland, step 1)
   private const int BuildingId = UNIT_O030_FORTRESS_FEL_T3;
 
   /// <inheritdoc/>
@@ -20,7 +20,8 @@ public sealed class QuestFelHordeKillStormwind : QuestData
     "Teron Gorefiend can be trained at the altar and learn to train {count} {unit}s from the {building}",
     ("{count}", I2S(UnitLimit)),
     ("{unit}", GetObjectName(UnittypeId)),
-    ("{building}", GetObjectName(BuildingId)));
+    ("{building}", GetObjectName(BuildingId)))
+    + Loc.Get(SlText.DemonGatesStormwindReward); // [SL] 0.88.3
 
   public QuestFelHordeKillStormwind(Capital stormwindKeep) : base("Those Who Came Before",
     "During the Second War, the souls of slain Shadow Council members were infused into the corpses of Stormwind knights to create the Death Knights. If Stormwind were to fall again, the unholy order could return.",

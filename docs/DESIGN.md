@@ -12,6 +12,11 @@ WL mechanics, the faction template, the status per slot -- is in `docs/FEATURES.
 
 Status: everything below is **agreed** unless marked *open*.
 
+**2026-12-23 (maintainer): the faction rework.** Section 19 (the slot pool, factions that end, Argent Dawn, the
+Undercity's own entrances, the undead conversion, the Fel Horde's gates, bot food and variety) is newer than the rest
+of this file and wins where they differ. Built so far (0.88.3): 19.7 Demon Gates, 19.8 food and gold, 19.9 step 1, 19.14 Marrowgar.
+The rest: N87 - N110 in `docs/TODO.md`.
+
 **0.87.1 (maintainer):** the fallbacks that exist are those of `docs/FEATURES.md`, "Timelines" 0 -- conquered vassals, no second
 fallback. The fallback concepts they replaced are listed in section 14 (one line each, kept for the record). Still
 open and kept here in full: the **Garithos path** of Lordaeron (D1, section 8 P10) and the **Great Alliance**
@@ -74,7 +79,9 @@ after it breaks (and the start teams in Garithos games). **Empire of Mankind** =
 - **Recycle, then adjust**: successors reuse objects of the main map, the 24p map and stock WC3 assets (content index,
   `docs/history/TODO-archive.md`); no new assets.
 - **Fallback vs betrayal of the same faction must clearly differ** (team, start size, heroes, what is left behind).
-- **Conquered, not defeated** (0.76 - 0.87): most fallbacks serve the team of whoever holds their seat (`Core/Conquest`,
+- **A human always keeps playing** (2026-12-23, maintainer): whatever happens to his faction, a human's slot always has an
+  option to go on. Only bot factions may end for good, first of all the short-lived ones (section 19).
+- **Conquered, not defeated** (0.76 - 0.87; since 2026-12-23 not for short-lived bot factions, section 19): most fallbacks serve the team of whoever holds their seat (`Core/Conquest`,
   `docs/FEATURES.md`, "Timelines" 0); a fallback never has a fallback of its own.
   0.84.0: combinations that make little sense in lore WILL happen (the Scourge holding the Scarlet Crusade, Lordaeron
   holding the satyrs) -- accepted. They are softened by framing (section 16: loyalty objects, roster swaps, exile,
@@ -94,7 +101,7 @@ after it breaks (and the start teams in Garithos games). **Empire of Mankind** =
 - **Two alignments only** -- good and evil, decided by the team (section 16).
 - **Pre-fall seat = future master** (where a fallback has one): Satyrnaar, Skywall's southern bases, Kezan.
 - **No built faction is benched forever**: content that loses its slot gets another use (a pairing, a hero-only
-  faction, a quest reward, a levy seat, a neutral quest).
+  faction, a quest reward, a levy seat, a neutral quest). A short-lived faction that ends in ONE game is no breach of it.
 - **Start positions of existing factions do not move** (too complex, above all for bots). New content may add terrain
   (void dungeons joined by in-game portals) and rename / re-model heroes; stock WC3 objects need no import.
 - **The soft team victory stays at 11 members**; temptations have no turn limit.
@@ -139,10 +146,10 @@ New colours: **Forsaken = Lavender** (the P3 human after defecting); the Quel'th
 | Slot | State                                                        | Use                         |
 |------|--------------------------------------------------------------|-----------------------------|
 | P11, P14 | nothing preplaced, not used in code (0.89: P20 plays Twilight's Hammer) | **defections, in this order** |
-| P22  | start location only                                          | free                        |
-| P15  | Ny'alotha content (tentacles, N'Zoth buildings, "Old God" hero), although Black Empire plays on P13 | reserved until checked |
-| P18  | Zandalari creep camp                                         | reserved until checked      |
-| P21  | `NeutralHostileSetup` hands its units to Neutral Aggressive  | avoid                       |
+| P22  | nothing preplaced; the Tauren caravan plays on it from Cairne's training until it arrives or dies (`LongMarchDeparture.KodoControllerSlot` = 21) | pool, once the caravan is over |
+| P15  | main map: nothing preplaced, no code names it | **Brann**: the Legion's impostor (0.89.0) |
+| P18  | main map: nothing preplaced, no code names it | **Brann**, the Explorers' League (0.89.0, *decided*) |
+| P21  | 187 preplaced creeps; `NeutralHostileSetup` hands them all to Neutral Hostile at the start, afterwards the slot is empty | pool, after a check in game |
 
 - Checked (0.52): WL's `CleanupUnoccupiedPlayerSlots` only defeats empty slots that HAVE a faction, so the preplaced
   units of P15 / P18 stay in the game. *Open*: remove them at start (then the slots are free too)?
@@ -676,7 +683,6 @@ Open for most factions. Known so far:
 ### 13. Open
 
 - End goals for the remaining factions; what reaching an end goal does (Kezan's 20,000 gold: confirmed, 0.59).
-- Remove the preplaced units of P15, P18 at start? [ai] `PlayerDistributor` for defections.
 - Rename lobby slots in `Info.json`.
 - Sudden death numbers.
 - Source / sound for "Die, mongrel!".
@@ -859,6 +865,354 @@ and Void exploit it. The orcs pay with their neighbour; the Tauren stay good.
 | Exile details | the exiled leader dead at the time; items; hero limits while two leaders "exist" | stored with XP and items, returns revived; the dark leader's items drop |
 | Pacing | the invasion (turn 8 - 15), temptations, Zandalar, the troll cities, Dimensius (level 12) can pile up | one turn timeline of all events |
 | Cosmic powers | Light (only the naaru), Order (nothing), Death (only the deferred schism) barely appear | DEFERRED -- keep slots in mind (Death: Dalaran / Kel'Thuzad; the Scourge schism) |
+
+### 19. The faction rework (2026-12-23, *decided in parts*)
+
+Marks: *decided* = the maintainer said so; *default* = proposed, taken unless changed; *open* = needs a decision.
+
+**Goal**: factions that appear in the middle of a game and can end again, without a new path for every combination.
+
+#### 19.1 The slot pool (*decided*)
+
+A slot is rented and given back; no slot belongs to one faction. The first use is for **short-lived factions**: Argent
+Dawn against the Scarlet Crusade, the Cult of the Damned, a naga kingdom late in the game.
+
+- **Slots** (2026-12-28, *decided*: Brann comes first): **Brann has P18, and P15 for the Legion's impostor. Four are left for the
+  pool, so the concept still works:**
+
+| Slot | Free from | What else touches it |
+|---|---|---|
+| P11, P14 | the start | in the lobby as "NPC". The Forsaken split takes one of them |
+| P21 (index 20) | the first second | its 187 preplaced creeps go to Neutral Hostile at the start. Not in the lobby |
+| P22 (index 21) | the end of the Tauren caravan | the caravan renames the slot, makes it non-capturing and allies it with the Horde: undo all three first. Not in the lobby |
+
+  With the *default* of at most two short-lived factions at a time, four slots are enough even while the Forsaken hold one. Later also: start
+  slots whose bot faction ended.
+- **Before P21 and P22 join**: a debug line lists owner, units, team and alliances of both every 5 minutes of a long game. Both are missing in
+  `Info.json` (copy the entry of P14 and move their bits to the "NPC" force), and the tech locks differ per slot (locked entries of
+  1166: P11 1047, P14 1024): make them equal.
+- **One class decides** (`SlotPool`): `Lease(role)`, `Release(slot, reason)`, `CanLease()`, `RoleOf(slot)`, a queue
+  `Request(role, start, giveUpAfter)`. States Free -> Leased -> Closing -> Free. Same choice on every client. No slot
+  free = the caller has a plan B. Everything goes to the pinned log. A human's slot is never in the pool.
+- **Kinds**: *Lead* (all start factions and today's fallbacks: today's rules stay), *Sidekick* and *Visitor* (short-lived:
+  may end for good, no refugee camp, no vassal, do not count for the 11 members of the team victory). A short-lived
+  faction ends when it has no CP and no hall for 60 s, or when its event ends.
+- **Handover in steps**: one job at a time, 20 units per 0.25 s; order: announce, stop the bot, units, tech and quests,
+  start the new bot. Units that died or changed owner while waiting are skipped.
+- **Giving back**: never `Faction.Defeat()` (it removes the player). `PlayerData.SetTeam(null)` leaves `Team` set, so a later
+  join of the same team does nothing -- fix with an `[SL]` marker. Faction names are unique and cannot be unregistered.
+  About 38 files in `Ai/` keep something per slot. Control points left behind go to Neutral Hostile. A slot is Free only
+  after a check: no units, no CPs, no faction, no team, no bot.
+- **Order of work**: (1) the list of everything kept per slot; (2) the pool with P11 / P14 (then P21, P22) and the Forsaken as its user,
+  same play as today; (3) the handover queue; (4) giving back, by debug command only; (5) the kinds; (6) Argent Dawn.
+  The queue comes before giving back, because giving back moves units too.
+- **Cost**: each more bot makes all bots slower (18 bots: a combat turn every 9 s; 22 bots: every 11 s) and may own more
+  units. *Default*: at most two short-lived factions at the same time.
+
+#### 19.2 What happens to a beaten faction (*open* -- on purpose no general rule)
+
+The proposal of one fate table for all (first fall = fallback, second fall = serve or end, survivors to the kin) is **not
+accepted**, above all not for the Forsaken. The maintainer leans towards an own plan per faction. So that the plans can be
+compared, each one answers the same six questions; an unanswered one means "as today":
+
+1. Who usually beats it, and who may do so in the lore?
+2. What happens to its army: serves, flees, goes over, dies with a last stand?
+3. Where do survivors go, and who leads them?
+4. What does the winner get besides the land?
+5. What can a HUMAN of this faction still do? (must have an answer)
+6. May the bot faction end?
+
+Order (*default*): Lordaeron / Scarlet Crusade (Argent Dawn needs it), Quel'thalas / Forsaken, then one by one.
+
+#### 19.3 Argent Dawn against the Scarlet Crusade: a civil war (*decided*: first faction of the pool)
+
+- Splits from the Scarlet Crusade, as the Forsaken split from Quel'thalas. Lore: the Argent Dawn left the Crusade's
+  fanaticism behind; Tirion Fordring leads it here.
+- *Default trigger*: the Scarlet Crusade fallback has started, a slot is free, and two turns have passed. Warning one
+  turn before.
+- *Default choice*: a human Scarlet player chooses who he plays; the bot takes the other. Without an answer he stays.
+- **Two bases** (*default*):
+
+| | First base | Second base when it falls |
+|---|---|---|
+| Argent Dawn | **Hearthglen** (`n044`, 11968 / 11008) | the Light's Hope chapel |
+| Scarlet Crusade | Tyr's Hand (`n02W`, 20224 / 7872) | **Scarlet Harbour** (built, near Northrend) |
+
+- *Why Hearthglen*: in the lore it is Tirion's own land. It has a town hall, barracks and towers on the map already and is 8,800
+  from Tyr's Hand, so the two do not stand in each other's base. If somebody else holds it at the split, its CP and buildings
+  change to the Argent Dawn only if the holder is Lordaeron's old team or neutral; otherwise the Argent Dawn starts at the chapel.
+- *Light's Hope chapel* (maintainer: fine to add): there is no open ground of 512 x 512 near Corin's Crossing; the free ground in the
+  east belongs to Tyr's Hand and Havenshire. Place to be found by eye (N98).
+- If the Crusade started at Scarlet Harbour (Tyr's Hand was already lost), the two are apart anyway.
+- Roster: Tirion `H09Z`, Halbardier `h09I`, Lancer `h0A3`, plus Crusade units. The Scarlet Crusade gets Isilien, Herod, Arbalest ...
+- **War goal**: whoever holds Hearthglen AND Tyr's Hand wins the civil war; a bot loser ends, its units go over to the winner.
+- *Open*: the Argent Dawn's team -- North Alliance, or alone. *Proposal*: alone, enemy of the Scourge and the Crusade, neutral to the rest.
+
+#### 19.4 The Undercity gets its own entrances (*decided*; places *default*)
+
+Today "The Throne of Lordaeron" removes the Capital Palace and puts the only entrance into its ruins. New:
+
+- **The palace is no entrance.** The Capital Palace can be destroyed and rebuilt while the Undercity stays in use.
+- **Sewer entrance, outside the walls**: a pocket in the hills west of the city, **6336, 8544** (*default*). The old 24p
+  map had its "Undercity Escape" there (`Regions.Undercity_Escape`), a cave model stands beside it, bandits guard it.
+  About 2,960 of walking to the palace, 1,700 to the road. At least 160 free around it. Its weakness is its strength: a
+  single way in, easy to block for both sides. Reserve on the open road side: 7040, 8480 (2,100 to the palace).
+- **A destroyed palace**: the ruins are a unit of their own (no attack, cannot be attacked, no longer a capital). Whoever
+  holds the Lordaeron City CP can rebuild it there (*default*: 500 gold, 120 s). Model
+  (*decided*): a half destroyed church or city building of the game itself, scaled to the size of the palace; no import. Three
+  "City Building RUINED" stand beside the palace already (`YS00` - `YS02`). A `-testkit` option
+  shows the candidates side by side in the game; [you] pick one there.
+- **The second inner gate**: the Undercity already has a door that looks like one -- the iron gate doodad `DZv1` at -12846, -28366,
+  in the north-west. It becomes a waygate with the same model (`DungeonObjects.UndercityGate`) and leads to the sewers.
+- **Naxxramas over Lordaeron** (scene, 19.6) destroys the palace for good: no rebuild after it. It tears open the second
+  entrance, today's one in the palace's place.
+- To keep in mind: Line of Succession (`QuestKingArthas`), Uther, `KalimdorCrossing` and the citadels ask for the palace.
+  "In ruins" must count as lost for them. `Instance` knows one world entrance today and needs a second. Bots need both
+  gates as portal edges. The Throne quest keeps its CP; "hold the palace" becomes "clear the sewers" (*default*).
+
+#### 19.5 The Scourge turns factions into undead: "United in Death" (*decided*: one quest; names *open*)
+
+Lore: Arthas takes the strongest enemies into his ranks and believes, in his twisted way, that a world where everyone is dead
+has no more wars. A faction the Scourge has conquered becomes undead, gets a small Scourge roster and keeps some heroes.
+
+- **One quest in F9, several rewards** (*decided*): "United in Death". It never closes while a faction is left to turn. Its text
+  lists what has been turned and what each one gave. Each turned faction adds one reward for the Scourge (*default*: +1 to
+  the limit of its elites; the third also a Death Knight hero slot).
+- **Heroes**: dark tint, the title **"the Risen"** (*decided*: "Uther the Risen"), and ONE undead spell that REPLACES a normal one,
+  otherwise the hero only gets stronger. A tint alone would look like the vassals of the Old Gods. Spell by role
+  (*default*): fighter = a self frenzy that costs life, caster = Death Coil, leader = Raise Dead.
+- **Faction names** (*proposal*): a name of its own only where the lore or a good image gives one, "The Risen of ..." for all others. So no
+  "X 1, X 2", and nobody has to invent 18 names:
+
+| Turned faction | Name |
+|---|---|
+| Lordaeron, Scarlet Crusade | The Risen (lore) |
+| Quel'Thalas | The San'layn (lore: the undead elves of Icecrown) |
+| Kul Tiras | The Drowned Fleet |
+| Stormwind | The Fallen Lion |
+| Ironforge | The Cold Forge |
+| Orcish Horde | The Bone Horde |
+| Druids, Sentinels | The Moonless |
+| all others | The Risen of <name> |
+
+- **Roster** (*default*): Ghoul, Abomination, Necromancer, Banshee; Crypt, Graveyard. Living units stay until they die, but only
+  half of the old roster can be trained any more.
+- **Costs the Scourge something**: a hero channels at the fallen capital; the faction's CPs give the Scourge no gold for 3
+  minutes (*default*). At most two or three such factions per game.
+- **Not for** demons, elementals, the Old Gods, the Ebon Blade and the Forsaken. The Forsaken are undead already: conquered by the
+  Scourge they are "bound to the Lich King's will again", with their own text.
+- **Way back** (*default*): a good team that takes the seat ends it; new units are living ones again (`RosterSwap`).
+- A human whose faction is turned keeps playing it. **Pilot** (*default*): the Scarlet Crusade.
+
+#### 19.6 Acherus, the citadels and Naxxramas (*decided in parts*)
+
+- **Acherus**: "The Lich King's Knights" raises a standing Acherus for the Scourge; only the Ebon Blade's can fly (`AcherusFlight`).
+  *Default*: it flies too once all four knights are earned. (The Ebon Blade's condition, all four at hero level 10, does not
+  fit: the Scourge's knights are units without a level.)
+- **The citadels** (*decided*: a condition each, instead of one after the other every 8 minutes). *Default*: one fallen enemy each, so
+  that they show where the Scourge has won:
+
+| Citadel | Condition | Where |
+|---|---|---|
+| Naxxramas | Lordaeron has fallen, or the free Forsaken hold the Undercity | over the Capital Palace, with the scene below |
+| Naxxanar | Dalaran has fallen | Loch Modan, as today |
+| Kolramas | Silvermoon has fallen | Drustvar, as today |
+
+  The Hourglass research stays, one per citadel. The place over Duskwood is free then.
+- **The Naxxramas scene** (*decided*; numbers *default*): about 50 s, scripted, once per game.
+  1. *Arrival* (0 s): Naxxramas appears over the coast north of Brill, a line of lore for everyone, a ping, a dark sky over the city.
+  2. *Approach* (0 - 35 s): it flies slowly to a point 900 north of the palace. Everybody can see where it goes and leave.
+  3. *Charge* (35 - 38 s): light gathers under it, a deep sound, a second ping.
+  4. *Blast* (38 - 46 s): a thick beam onto the palace -- several lightning bolts side by side plus a beam effect
+     (`HolyLightBeam` is imported, `SoulBeamBlue_Fixed` exists in the 24p files) -- and every half second another explosion on the
+     building: pillars of fire, rock, smoke. Only for the eyes: units take no damage.
+  5. *Collapse* (46 s): the ruin takes the palace's place, the ground shakes, the second entrance to the Undercity opens.
+  Naxxramas stays over the ruins as the first citadel. It moves by script (position every 0.05 s), so bots and pathing do not see it.
+  *Open*: can the defenders stop it? *Proposal*: no -- but the palace can only be hit if the Scourge holds a CP in Tirisfal.
+
+#### 19.7 The Fel Horde's Demon Gates (BUILT 0.88.3, `Events/DemonGates.cs`; not seen in game)
+
+As built: gates 1 and 3 are the hound line, gate 2 the void line; "taken" = held by the gates' owner or an ally; an upgrade once
+earned stays; bots draw a demon and keep it. The building itself never changes, only its summoning, tint and name, so living
+demons keep counting.
+
+Three gates stand in Outland (`n081`). Before, each was upgraded for free to Fel Hounds (`n000`) or Voidwalkers (`n05F`) and then
+for 250 - 700 gold to a stronger demon; bots got the upgrade for free. New, for humans and bots the same:
+
+| Step | When | What |
+|---|---|---|
+| 0 | the Dark Portal opens (turn 8 - 10) | all three gates start: Fel Hounds / Voidwalkers |
+| 1 | Nethergarde Keep (`n00T`) is taken | gate 1 upgrades itself |
+| 2 | Karazhan / Deadwind Pass (`n00Y`) is taken | gate 2 upgrades itself |
+| 3 | Stormwind Keep is destroyed: one more reward of the quest "Those Who Came Before" | gate 3 upgrades itself |
+
+- No gold and no upgrade by hand any more.
+- The Hourglass gets a research per gate line that **only changes what the gate produces from now on**, within its pool (hounds: Pack /
+  Felguard / Pit Fiend; voidwalkers: Nether Drake / Voidlord / Terrorguard), cooldown 3 minutes. It brings no extra units.
+- **For the code**: today every gate keeps at most 6 - 12 of its demons alive. It counts them in a list that belongs to the gate's
+  buff, and an upgrade makes a new buff with an empty list -- after a change the gate would fill up again although the old demons
+  still live. So the list has to move over to the new buff; otherwise a change does bring extra units.
+
+#### 19.8 Food, difficulty and variety (food and gold BUILT 0.88.3; variety = N91 open)
+
+Nearly every unit costs 1 food, so the food cap is the unit count. Decided: a flat part of 25 - 60, 2 - 4 per CP, growing
+less with many CPs than today's 50 + 5; the text after the vote explains it. **Never below 40** (*decided*):
+
+**food cap = the larger of 40 and (flat + per CP x control points)**, at most the faction's maximum.
+
+| | Flat | Per CP | With 11 CPs | With 30 CPs | All 18 slots, 198 CPs | Bot gold | Variety |
+|---|---|---|---|---|---|---|---|
+| today, everyone | 50 | 5 | 105 | 200 | 1890 | 50 - 100% | -- |
+| Humans | 60 | 4 | 104 | 180 | -- | 100% | -- |
+| Warlord | 60 | 3 | 93 | 150 | 1674 (-11%) | 100% | 0% |
+| Commander | 55 | 3 | 88 | 145 | 1584 (-16%) | 87.5% | 10% |
+| Veteran | 45 | 3 | 78 | 135 | 1404 (-26%) | 75% | 20% |
+| Soldier | 35 | 2 | 57 | 95 | 1026 (-46%) | 60% | 35% |
+| Recruit | 25 | 2 | 47 | 85 | 846 (-55%) | 40% | 50% |
+
+With the minimum a Recruit bot has 40 food up to 7 CPs and grows from the 8th on; a Soldier bot from the 3rd.
+
+- The faction maximum (200 / 250, minor factions 60) stays on top. Free units of quests come on top as well.
+- **A second limit for bots** (`AiBudget`, bot 8): they stop training at 30 + 5 per control point of army food. So today's real number for a bot
+  was 85 at 11 CPs, not 105. The new cap is the lower one from about 8 CPs (Veteran), 13 (Commander) and 15 (Warlord) on; Soldier and
+  Recruit feel it almost from the start.
+- Warlord with 60 + 4 would save 1% of the units -- too little to feel; therefore 60 + 3.
+- **Variety** = the share of training orders in which the bot takes a random unit it can train. Today it always takes limited
+  (strong) units first and then the type it has fewest of; that stays for the rest of the orders, and for Warlord alone.
+- **Text after the vote** (*default*): "Bots: 60% gold, food 35 + 2 per control point (at least 40), 35% mixed
+  armies. You: food 60 + 4 per control point."
+
+#### 19.9 Outland (*decided*: small steps; step 1 BUILT 0.88.3)
+
+Fewer, but strong units; the Royal Guard's damage stays. **Step 1**: the 75-gold elites from 6 to 4 -- Royal Guard and Sea
+Witch (Illidari), Executioner and Fel Death Knight (Fel Horde). Other limits stay for now (Coilfang Summoner 6, Dragon Turtle
+8, Couatl 8, Scylla 4, Deathsworn 12, Seer 6; Obsidian Drake 6, Occultist 6, Bonebreaker 12, Demolisher 8, Juggernaut 4).
+**Step 2** only if they are still too strong: the next two types by 2. *Why not all at once*: 2 less on every type takes 16
+of the Illidari's 56 limited units (-29%); together with the lower food cap that is no small step.
+
+#### 19.10 Quel'Thalas defends its home (*open*, *proposal*)
+
+Silvermoon holds against a Scourge bot but falls too easily to a human. No aura. **Farstrider ambush**: when at least 12
+enemy units and an enemy hero stand in Quel'Thalas and Silvermoon still stands, a horn sounds (a warning of 5 s), then
+rangers appear in the woods BEHIND them and shoot; they vanish after 60 s.
+
+- Size: 1 ranger per 3 attackers, at least 6, at most 16; no food, no experience for killing them. At most 3 times per game, 5
+  minutes apart. Each time from another of 4 - 5 fixed places.
+- Fair: attackers can prepare for it; clearing the ranger camp in the woods first (*default*: three small camps) switches it off.
+- *Default*: only when a human leads the attack, because a bot Scourge already fails there.
+- Alternatives: the gate falls shut behind the attackers; the runestones' "Summon Mystic Defenders" charges faster.
+
+#### 19.11 Archimonde (*decided*)
+
+The portals of the summoning are right and stay open, so that others can invade Argus. New: when the summoning is
+complete, **Archimonde and the army of the Twisting Nether appear at Satyrnaar** (-14144, 6848), buildings stay. Human and bot.
+
+- The bots' older route "the north teleporter leads to Satyrnaar after the summoning" cannot work: the summoning removes
+  both teleporters. It is replaced by this.
+- *Default*: 20 units at a time, 0.25 s apart, so that it does not hitch. If enemies hold Satyrnaar (the satyr fallback
+  serves another team), they land there anyway -- it is an invasion.
+- **The whole army goes** (*decided*). If Argus is invaded, the headquarters' own recall brings help (`AiRecall`: the Legion
+  Stronghold is one). That recall is for bots only today, so a human Legion gets the button at the Stronghold too (*default*).
+- **Emergency recall**: below 40% health Archimonde calls his army, as a headquarters does (`AiRecall`: warning, 5 s, units
+  land beside him), every 4 minutes (*default*). For a human it is an ability he uses himself, with the same cooldown. Units
+  come to him; he does not flee -- he can still be killed, but no longer by a few heroes alone.
+
+#### 19.12 24p content: what to do with it (*proposal*; list: `docs/CONTENT_24P.md`)
+
+The suspicion was right: about half of the list are units we have under another name or with a better model, or units
+that do the same job. Players ask for more variety; more units of the same kind do not give it. Rules (*default*):
+
+1. A unit marked *same* is not imported. One marked *similar* only as a named hero or for a short-lived faction.
+2. **At most one new unit per existing faction and drop**, with a limit (4 - 6), and it must do something the faction cannot do yet.
+3. New factions (the slot pool) get whole sets, because there the same roles are needed again.
+
+| Faction | New and different | What it adds |
+|---|---|---|
+| Lordaeron | Order Inquisitor (limit 4) | a knight that heals and shields itself |
+| Ironforge | Tinkerer | barricades and a mechanical helper; Baelgun as a hero. (Brann has a faction and a slot of his own) |
+| Orcish Horde | Ravager (Execute), Blood-Rider (limit 6) | finishing weak units; Nazgrel as a named hero |
+| Tauren | Wanderer (limit 4) | the first strong ranged unit, with a net |
+| Druids | Elemental Guardian; Poison Treant + Charred Ancient | "Druids of the Flame" as a dark path |
+| Sentinels | Jarod Shadowsong | a hero |
+| Dalaran | Elementalist, Judicator, Crystal Lord | the Nexus path |
+| Illidari | Demon Hunter (limit 6), Glaive Warrior, Altruis | the demon hunters' path -- after 19.9 is tested |
+| Fel Horde | Ogron, Gruul | after 19.9 is tested |
+| Black Empire | Herald of Ny'alotha | keeps a portal open while it lives (needs code) |
+| Garithos | Goodchilde, Dark Knight | his own guard |
+| Forsaken | Nathanos, Lilian Voss | heroes |
+| Scarlet Crusade / Argent Dawn | Herod, Isilien, Mounted Archer / Tirion, Halbardier, Lancer | the civil war (19.3) |
+| Short-lived | Murlocs, Gnolls | visitors; else creep camps |
+
+Many old faction names in the data mislead (Gruul stands under "gilneas", the Demon Hunter under "light blue").
+
+#### 19.13 The Cult of the Damned: sidekick, later the Forsaken (*direction decided*, details *open*)
+
+- **Act 1 -- the plague**: the Cult plays as a bot on a pool slot at the Scourge's side and prepares the plague in Lordaeron (WL's
+  "Plague of Undeath" today simply comes in turn 8 - 11). *Default*: from turn 3; a few cultists and hidden places, no real army; each
+  place that survives until the plague gives the Scourge something (one of its bases, one more army).
+- **Lordaeron can fight back**: finding a hidden place takes that reward away. That gives Lordaeron something to do early.
+- **Act 2 -- the invasion**: the Cult gets ghouls and necromancers and fights beside the Scourge.
+- **Act 3 -- the Forsaken**: when Sylvanas falls and the split happens, the Cult's slot becomes the Forsaken. *Lore problem*: cultists
+  are the Lich King's most loyal servants, they would not rebel. *Proposal*: the dead of the plague -- the Cult's undead -- become
+  the Forsaken; the living cultists go to the Scourge.
+- **A human Quel'Thalas player who chooses the Forsaken** (*decided*: a swap): the two slots exchange their factions. The human stays on
+  his slot (Warcraft cannot move people) and gets the Forsaken with everything the Cult's slot owned; the bot gets Quel'Thalas with
+  everything the human owned. Today only the second half exists (`SplitFaction.Run`). Needs the handover queue: two armies change
+  owner at once.
+- Without a free slot, or if the Cult was destroyed: the split runs as today.
+- Order: after Argent Dawn has proved the pool.
+
+#### 19.14 Lord Marrowgar (BUILT 0.88.3)
+
+As built (`Events/MarrowgarEvent.cs`, `MarrowgarSpells.cs`): the maintainer's own model and spells differ from the table below, which stays as the
+first idea. **Condition** (*decided* 2026-12-28): 300 enemy units slain, Arthas rules as the Lich King, **and** Dalaran, the Capital Palace and Silvermoon
+have fallen (destroyed, or their faction used its fallback). Not built, open if wanted: "Lord of Icecrown", the long bleed of Bone Storm.
+
+A strength hero of the Scourge. Map scheme: four levels, the ultimate three, attribute bonus as for all heroes.
+
+- **How to get him**: quest "Harvest of Bones". Arthas is the Lich King, and Dalaran, the Capital City and Silvermoon have fallen or used their
+  fallback. *Objection*: then the Scourge has won the north already, and a hero whose strength is to defend Northrend comes when
+  nobody attacks it. *Proposal*: two of the three.
+- **Lord of Icecrown** (always on): in Northrend +5 armor and a little life regeneration. Simple to build: every 2 s the code asks whether
+  he stands in Northrend and adds or removes a hidden ability with a visible buff.
+
+| Key | Spell | How it works |
+|---|---|---|
+| Q | Bone Spike | no target: spikes all around him, radius 300; damage 60 / 95 / 130 / 165, stun 0.8 / 1.0 / 1.2 / 1.4 s. Weaker than the Crypt Lord's Impale |
+| W | Coldflame | no target: blue fire around him, radius 250 / 275 / 300 / 325, 20 / 30 / 40 / 50 damage per second for 5 s |
+| E | Bone Slice | always on: attacks cleave for 15 / 25 / 35 / 45%, melee attackers take 10 / 15 / 20 / 25% back, +1 / 2 / 3 / 4 armor |
+| R | Bone Storm | 6 / 7 / 8 s of whirling, small hits of 30 / 40 / 50 per second, and everyone hit bleeds 15 / 22 / 30 per second for 15 s (does not stack) |
+
+- **Model**: we already import two skeleton models, `SkeletonBerserker` (creep `ndr2`) and `DragonboneGolem` (Goliathon). *Default*:
+  the first, scaled up. In the 3.0 map also the game's new Giant Skeleton Warrior (`oisg`; `-testkit 30 units` shows it).
+- **The whirl**: *proposal*: no change of model -- the code turns him around quickly while he moves (his facing, every 0.03 s) and hangs bone and wind
+  effects on him. That works with every model. Plan B (maintainer's idea): during the storm he gets the skin of a pitch black
+  Blademaster, which has the animation.
+- **The blue fire**: the stock effect tinted blue by code. **The spikes** of the Crypt Lord's Carapace belong to his model as far as known;
+  another model needs an attached effect. Check first.
+- **Bot**: Q and W when 3 enemies are near, R when 5 are; the lists in `gen_spells.py`.
+
+#### 19.15 The fifth troll tribe: the Atal'ai (*proposal*)
+
+The **Temple of Atal'Hakkar** (`vP31`, 17792 / -15680, between Nethergarde and the swamp) is Neutral Passive on the map, so nobody has to fight
+for it and bots pass by. The other four troll sites are Neutral Hostile. It does have an aura ("Blood of Hakkar", life regeneration, radius 5000), but
+nobody owns it.
+
+- For everyone: Neutral Hostile, taken over like the other sites, the aura works for its holder.
+- For the trolls: a fifth tribe like the other four. Two units (*default*, stock models): Dark Troll Berserker, Atal'ai Priest; hero *Jammal'an
+  the Prophet*; a Loa pact of Hakkar. Its price fits the story: Hakkar's gift brings the trolls closer to the Void path (Zul).
+
+#### 19.16 The 3.0 inventory (*decided* 2026-12-28 for Brann; not tested by us)
+
+- As the Forsaken Kingdom campaign does it: the hero keeps the **normal inventory** (`AInv`), and a **backpack item** (`ebua`) in one of the six places brings the
+  bag (`AIni`, 30 places), nine equipment places (`AEqu`) and the panel with his values (`ASde`). **Five places stay free.**
+- Without the bag nothing can be equipped. Items in the bag give no bonus. The backpack cannot be dropped.
+- Never give bag and equipment to a hero as abilities next to `AInv`: bonuses can leak out of the bag (a reported crash was withdrawn later).
+- An equipment item with "actively used" (`iusa`) counts twice. A hero who changes his unit type loses the bag unless the new type has it, too.
+- Only in the 3.0 map (`--variant patch3`). `-testkit 30 explorers`: `HZt4` shows this way, `HZt1` - `HZt3` the other ones.
+- Sources: hiveworkshop.com threads 374193, 374119, 374131.
+
+---
 
 ## Map layout 0.85.1 (maintainer, 2026-12-16)
 

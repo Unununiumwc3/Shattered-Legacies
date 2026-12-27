@@ -73,7 +73,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       });
     }
 
-    private static bool DalaranUsedFallback()
+    internal static bool DalaranUsedFallback()
     {
       if (_dalaranFell)
       {
@@ -96,7 +96,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       return false;
     }
 
-    private static bool LordaeronUsedFallback()
+    internal static bool LordaeronUsedFallback()
     {
       if (_lordaeronFell)
       {

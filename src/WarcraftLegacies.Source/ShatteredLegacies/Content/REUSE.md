@@ -12,7 +12,7 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 |---|---|---|---|---|---|---|---|
 | units | 2190 | 27 | 491 | 1045 | 391 | 65 | 278 |
 | abilities | 1923 | 51 | 709 | 505 | 243 | 254 | 257 |
-| upgrades | 643 | 0 | 147 | 133 | 72 | 38 | 8 |
+| upgrades | 647 | 0 | 147 | 133 | 72 | 38 | 8 |
 | items | 124 | 14 | 80 | 29 | 3 | 18 | 209 |
 
 ## Unused in the main map

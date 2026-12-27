@@ -82,6 +82,11 @@ public sealed class AdvancedMapBuilderOptions
   public string? Patch3UnitDataPath { get; set; }
 
   /// <summary>
+  /// [SL] 0.88.3: the folder with the ability data of the patch 3.0 variant.
+  /// </summary>
+  public string? Patch3AbilityDataPath { get; set; }
+
+  /// <summary>
   /// If true, relevant destination folders will be deleted before exporting W3X folders.
   /// </summary>
   public bool DeleteDestination { get; set; }

@@ -30,11 +30,11 @@ public static class IllidariObjectInfo
     yield return new(UNIT_NNSW_SIREN_ILLIDARI, Unlimited, Support);
     yield return new(UNIT_NMSC_SHADOWCASTER_ILLIDARI, Unlimited, Support);
     yield return new(UNIT_NNSU_COILFANG_SUMMONER_ILLIDARI, 6, new List<UnitCategory> { Support, Destroyer });
-    yield return new(UNIT_NNRG_ROYAL_GUARD_ILLIDARI, 6, new List<UnitCategory> { Tank, Destroyer, Elite });
+    yield return new(UNIT_NNRG_ROYAL_GUARD_ILLIDARI, 4, new List<UnitCategory> { Tank, Destroyer, Elite }); // [SL] 0.88.3: was 6
     yield return new(UNIT_NHYC_DRAGON_TURTLE_ILLIDARI, 8, new List<UnitCategory> { Siege, Tank });
     yield return new(UNIT_NWGS_COUATL_ILLIDARI, 8, new List<UnitCategory> { Flyer, AntiMage });
     yield return new(UNIT_E00Y_SCYLLA_ILLIDARI, 4, new List<UnitCategory> { Flyer, AntiMage });
-    yield return new(UNIT_H0AC_SEA_WITCH_ILLIDARI_ELITE, 6, new List<UnitCategory> { Marksman, Destroyer, Elite });
+    yield return new(UNIT_H0AC_SEA_WITCH_ILLIDARI_ELITE, 4, new List<UnitCategory> { Marksman, Destroyer, Elite }); // [SL] 0.88.3: was 6
     yield return new(UNIT_NDRN_DEATHSWORN_ILLIDARI, 12, Assassin);
     yield return new(UNIT_NDRS_SEER_ILLIDARI, 6, Support);
     yield return new(UNIT_ETRS_NIGHT_ELF_TRANSPORT_SHIP_DRUIDS_SENTINELS, Unlimited);

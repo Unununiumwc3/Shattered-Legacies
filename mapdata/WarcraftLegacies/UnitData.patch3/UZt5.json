@@ -1,0 +1,41 @@
+{
+  "OldId": "Uany",
+  "NewId": "UZt5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test: Ranger"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Ranger"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ4t,AZ4u,AZ4v,AZ4w"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

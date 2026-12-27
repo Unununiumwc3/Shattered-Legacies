@@ -31,7 +31,8 @@ cd $repo
 
 `dotnet WarcraftLegacies.CLI.dll json-to-w3x publish WarcraftLegacies --variant patch3` builds
 `ShatteredLegacies-BotifiedRealm-v<version>-patch3.w3x` beside the normal map: game data version "Forsaken Kingdom" plus the
-units of `mapdata/WarcraftLegacies/UnitData.patch3`. These are added after the object data migrations (War3Api.Object does not
+units and abilities of `mapdata/WarcraftLegacies/UnitData.patch3` and `AbilityData.patch3` (written by
+`tools/shattered-legacies/content/patch3_catalog.py`, which rewrites both folders: change the script, not the files). These are added after the object data migrations (War3Api.Object does not
 know 3.0 objects), so state every field there by hand. Works together with `--locale`.
 
 ## Release build or test build: the command switch
@@ -91,12 +92,13 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-chain on\|off` | control | Army movement: chains of queued attack-moves along the graph, waygates clicked (default, 0.44) or one order to the target (0.43) |
 | `-budget on\|off` | control | Load budget: report only (default) or let deferrable tasks slide after a busy slot (test) |
 | `-botbreak` `-prod` `-atk` | ⚠ | Toggle all bot logic (0.91.0: every bot task; the fork's tasks and diagnostics run on) / production / attacking |
-| `-gold0` … `-gold200` | ⚠ | Override bot CP income share in percent (0.82.0; default follows voted difficulty: 100/92.5/85/77.5/70 %; Scourge/Legion x 150 %) |
+| `-gold0` … `-gold200` | ⚠ | Override bot CP income share in percent (0.82.0; default follows voted difficulty: 100/87.5/75/60/40 %; Scourge/Legion x 150 %) |
 | `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
-| `-testkit [kits\|items\|foes\|flyers\|dalaran\|council\|garek\|marrowgar]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
+| `-testkit [kits\|items\|foes\|flyers\|dalaran\|council\|marrowgar\|30 ...]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
 | `-testtempt [status\|weaken\|offer\|chain\|accept\|refuse\|hakkar\|kj\|reset] [who]` | control | Debug builds only (0.85.0): drives the Legion's temptation slot and the Horde chain (see "Temptation test") |
 | `-testlayout [status\|ungoro\|veil]` | control | Debug builds only (0.85.1): opens Un'Goro (turn 20) or fails the Veil of Uldum (Ahn'Qiraj holds the Throne + the Pinnacle, or falls) at once (see "Layout test") |
+| `-demongates` | control | Debug builds only (0.88.3): wakes the Demon Gates of Outland; each further call upgrades the next one (hound, void, hound) |
 | `-taxconvoy` | control | Debug builds only (0.82.0): sends a 5-mule Imperial Tax convoy of 500 gold now (Great Alliance standing, Stormwind in it) and starts the delivery window |
 | `-autopilot` | always | Hands your faction to the bot and back (`src/WarcraftLegacies.Source/Ai/README.md`, "Playing with bots") |
 
@@ -119,6 +121,13 @@ every port bundle):
 - `marrowgar` (0.88.3): Lord Marrowgar (`UZaa`) at level 10 with full mana and free skill points (learn every skill to
   level 2+ by hand before long games) alongside 8 hostile footmen to test Bone Spike (`Q`), Cold Flame (`W`), Bone
   Splice (`E`), innate Bone Armor, and Bone Storm (`R`).
+- `30` (only in the patch 3.0 map): `-testkit 30` says whether the 3.0 data is active and lists the options: `heroes`,
+  `units` (every new one, id in the name), `themes` (six test heroes that carry the new hero spells), `levi`, `garek`
+  (ours beside the game's), `spells` (unit spells on three footmen), `explorers` (three heroes with bag and equipment as abilities, the fourth with the campaign's backpack item), `shop`
+  (all items in 38 shops), `items 1`..`items 10` (on the ground), `foes`, `clear`. Heroes are level 20.
+
+**Freeze lines** (`Ai/AiStall.cs`, not in release builds): an orange "FREEZE x s ..." names the bot task that took the
+time, or says that it was outside the bot. Pausing the game or a window in the background can cause one too.
 
 ## Temptation test (`-testtempt`, debug builds only, 0.85.0)
 

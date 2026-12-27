@@ -54,6 +54,12 @@ namespace WarcraftLegacies.Source.Ai
 
     public static bool IsBot(player p) => SimpleBot.IsBot(p);
 
+    // 0.88.3: the voted bot difficulty (0 = hardest .. 4 = easiest; the default until the vote is over), and a sentence of the
+    // map that is added to the text after the vote
+    public static int DifficultyLevel => AiDifficulty.Level;
+
+    public static void SetDifficultyNote(System.Func<string> note) => AiDifficulty.Note = note;
+
     // 0.81.4: the Legion's host has come through (WL's summon quest; AiRitual)
     public static bool LegionSummoned() => AiRitual.Summoned();
 

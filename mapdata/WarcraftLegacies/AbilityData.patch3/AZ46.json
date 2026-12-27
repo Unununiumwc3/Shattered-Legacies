@@ -1,0 +1,107 @@
+{
+  "OldId": "AHcr",
+  "NewId": "AZ46",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "arpx",
+      "Value": 1
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "aare",
+      "Level": 1,
+      "Type": 2,
+      "Value": 300.0
+    },
+    {
+      "Id": "aare",
+      "Level": 2,
+      "Type": 2,
+      "Value": 325.0
+    },
+    {
+      "Id": "aare",
+      "Level": 3,
+      "Type": 2,
+      "Value": 350.0
+    },
+    {
+      "Id": "aare",
+      "Level": 4,
+      "Type": 2,
+      "Value": 450.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 2,
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 3,
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 4,
+      "Type": 2,
+      "Value": 10.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 100
+    },
+    {
+      "Id": "amcs",
+      "Level": 2,
+      "Value": 100
+    },
+    {
+      "Id": "amcs",
+      "Level": 3,
+      "Value": 100
+    },
+    {
+      "Id": "amcs",
+      "Level": 4,
+      "Value": 100
+    }
+  ]
+}

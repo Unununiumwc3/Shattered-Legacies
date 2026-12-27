@@ -33,13 +33,13 @@ public static class FelHordeObjectInfo
     yield return new(UNIT_NCHR_FEL_RAIDER_FEL, Unlimited, new List<UnitCategory> { Fighter, Siege });
     yield return new(UNIT_NCPN_FEL_PEON_FEL_WORKER, Unlimited, Builder);
     yield return new(UNIT_OWAR_BONEBREAKER_FEL, 12, Fighter);
-    yield return new(UNIT_O01L_EXECUTIONER_FEL_ELITE, 6, new List<UnitCategory> { Elite, Fighter });
+    yield return new(UNIT_O01L_EXECUTIONER_FEL_ELITE, 4, new List<UnitCategory> { Elite, Fighter }); // [SL] 0.88.3: was 6
     yield return new(UNIT_O01O_DEMOLISHER_FEL, 8, Siege);
     yield return new(UNIT_U018_EYE_OF_GRILLOK_FEL, 10, Scout);
     yield return new(UNIT_U00V_NECROLYTE_FEL, Unlimited, Support);
     yield return new(UNIT_N058_FEL_CROSSBOWMAN_FEL, Unlimited, Marksman);
     yield return new(UNIT_NINA_INFERNAL_JUGGERNAUT_FEL, 4, new List<UnitCategory> { Siege, Marksman });
-    yield return new(UNIT_N086_FEL_DEATH_KNIGHT_FEL_ELITE_TIER, 6, new List<UnitCategory> { Elite, Tank, Support });
+    yield return new(UNIT_N086_FEL_DEATH_KNIGHT_FEL_ELITE_TIER, 4, new List<UnitCategory> { Elite, Tank, Support }); // [SL] 0.88.3: was 6
 
     yield return new(UNIT_OBOT_HORDE_TRANSPORT_SHIP_WARSONG_FROSTWOLF_FEL_HORDE, Unlimited);
     yield return new(UNIT_H0AS_SCOUT_SHIP_HORDE, Unlimited);

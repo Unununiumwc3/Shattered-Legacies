@@ -37,6 +37,7 @@ drop; map data (JSON) cannot hold comments -- it is only listed. Find them with
 | Question | File |
 |---|---|
 | What is open, what must be checked next? | `docs/TODO.md` |
+| Work on 0.89.0 (Brann, the 3.0 inventory): order, three stops, contradictions | `docs/PLAN_0.89.md` -- **temporary**, deleted when 0.89.0 is done |
 | What changed in which version? | `CHANGELOG.md` (from 0.80.0; older: `docs/history/`) |
 | What must I not do -- what went wrong before? | `docs/LESSONS.md` (read the "Rules at a glance" before every code drop) |
 | How do I test a build, which chat commands exist, what do I send after a game? | `docs/TESTING.md` |
@@ -44,11 +45,12 @@ drop; map data (JSON) cannot hold comments -- it is only listed. Find them with
 | How does the bot work, which class does what, what was already tried? | `src/WarcraftLegacies.Source/Ai/README.md` |
 | What does the bot need outside `Ai/`? | `src/WarcraftLegacies.Source/Ai/WORKAROUNDS.md` |
 | Designs and ideas, decided or not (timelines, bot concepts, construction) | `docs/DESIGN.md` |
+| Every 24p unit with a verdict: same, similar or new (never compare ids alone) | `docs/CONTENT_24P.md` |
 | What we changed in Warcraft Legacies' files, what we ported from WL 5.x | `docs/WARCRAFT_LEGACIES_UPSTREAM.md` |
 | A game froze | `docs/TESTING.md` "If the game freezes", then `tools/shattered-legacies/ai/FREEZE_DIAGNOSTICS.md` |
 | Chinese clients | `docs/LOCALIZATION.md` |
 | Copying content from the 24p map | `tools/shattered-legacies/content/README.md` FIRST |
-| Which 24p factions, extra units, mechanics & spells are worth reusing (concepts only) | `docs/24P_CONCEPTS.md` (assets: `ShatteredLegacies/Content/24P_ASSETS.md`) |
+| Which 24p factions, units, mechanics & spells are worth reusing, and which we already have | `docs/24P_CONCEPTS.md` (assets: `ShatteredLegacies/Content/24P_ASSETS.md`) |
 | Importing a model or icon, also from Reforged | `docs/MODEL_IMPORT.md` (credits: `docs/ASSETS.md`) |
 | Old plans, playtest lists, state notes | `docs/history/` (not current -- read only when the history matters) |
 
@@ -90,7 +92,7 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
    "Timelines" 2). New content for a faction follows the template in `docs/FEATURES.md`, "Timelines" 3.
 3. **Extend WL by events, not edits** (`FactionManager.FactionRegistered`, `Faction` events). A WL file is changed
    only where no event exists, in one marked line where possible.
-4. **New map objects: `?Za?` ids** (`Z` second, a lowercase letter third). Copies from the 24p map get a new id when
+4. **New map objects: `?Za?` ids** (`Z` second, a lowercase letter or a digit third). Copies from the 24p map get a new id when
    they are truly new (the same id in both maps is often a DIFFERENT object).
    A new id must also differ from every existing one by more than upper/lower case (`hZa0` / `HZa0`): the id is the
    file name, and Windows and macOS keep only one of two such files (`check_case_collisions.py`).
@@ -114,7 +116,7 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
   maintainer builds `src/WarcraftLegacies.Source` first).
 - Bot data: `check_build_data.py`, `gen_spells.py --check`, `gen_upgrade_reqs.py --check`.
 - Map data changes: `tools/shattered-legacies/content/check_json.py` (types, unknown ids, `check_ability_levels.py`),
-  `check_model_paths.py`, `check_dummy_orders.py`, `check_semicolons.py` (fork-only default, gating since 0.87.1), `check_case_collisions.py`,
+  `check_model_paths.py`, `check_dummy_orders.py`, `check_24p_concepts.py` (the marks in `docs/24P_CONCEPTS.md`), `check_semicolons.py` (fork-only default, gating since 0.87.1), `check_case_collisions.py`,
   `void_dungeons.py --check`, `dungeon_content.py --check`, `food_rules.py --check` (heroes cost no food, CP
   tooltips; re-run `food_rules.py` after any generator that writes heroes or CPs).
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,
@@ -136,7 +138,8 @@ object limits, id constants, main-map equivalents; sets FORSAKEN, KEZAN, DARK_IR
 fallbacks' objects), `dark_iron.py`, `content_088.py` (run after `import_24p.py`), `void_dungeons.py` (dungeon
 objects), `dungeon_content.py` (creeps and props -> `Units/Dungeon_Content.json`), `terrain/copy_area.py` (24p terrain
 into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`,
-`gen_spells.py` (rules in `spell_rules.txt`), `content_index.py` (`Content/`). `terrain/exodar_move.py` was a one-shot
+`gen_spells.py` (rules in `spell_rules.txt`), `content_index.py` (`Content/`), `patch3_catalog.py` (3.0 map: `*.patch3`
+folders, `Patch3Catalog.g.cs`), `content_0883.py` (Demon Gates without upgrade buttons). `terrain/exodar_move.py` was a one-shot
 (0.87.0).
 
 ## How we work

@@ -61,13 +61,16 @@ ShatteredLegacies/
   Testing/
     TestKit.cs                  "-testkit": spawns a port bundle's heroes / artifacts for a short check (debug only, 0.72.0;
                                 "council": Wise Council heroes, 0.80.0)
+    TestKit30.cs                "-testkit 30": heroes, units, spells and items of patch 3.0 (3.0 map only, 0.88.3; lists in
+                                Patch3Catalog.g.cs)
     TemptationTest.cs           "-testtempt": forces the Legion's temptation offers, the Horde chain, Hakkar and
                                 Kil'jaeden's departure through the real Open / Resolve code (debug only, 0.85.0)
     LayoutTest.cs               "-testlayout": opens Un'Goro / fails the Veil of Uldum at once (debug only, 0.85.1)
   Rules/
     ScoreboardLines.cs          the fork's lines on WL's scoreboard (end goals, 0.59; [SL] FactionMultiboard.ExtraLines)
-    FoodCap.cs                  0.80.5: the food cap from control points, for everyone (50 + 5 per CP, at most the
-                                faction's food maximum; scoreboard food column; map data: content/food_rules.py)
+    FoodCap.cs                  0.80.5: the food cap from control points: players 60 + 4 per CP, bots by difficulty (Warlord
+                                60 + 3 ... Recruit 25 + 2), never below 40, at most the faction's food maximum (0.88.3; before:
+                                50 + 5 for everyone); scoreboard food column; map data: content/food_rules.py
     GolemCap.cs                 0.85.3: Earth + Crystal Golems share one cap of 6 (Hard Crystal Constructs' Chaos morph)
   Timelines/
     TimelineSetup.cs            entry point of the timelines
@@ -217,6 +220,11 @@ awarded by the neutral Stonetalon quest `Events/BroodmotherQuest.cs`.
   Halaa + visiting Aeris runs raidable crystal caravans until Fel Horde falls.
 - **Satyrnaar (`Events/SatyrnaarEvent.cs`)**: permanently invulnerable Ashenvale stronghold (`oZs0`) owned by whoever
   holds `SatyrConfig.SeatCp` (`n07C` Felwood); grants satyr limits to Legion/Black Empire and serves as the Satyrs' seat.
+- **Demon Gates by quest (`Events/DemonGates.cs`, 0.88.3)**: Outland's three gates (`n081`) wake when the Dark Portal opens and are upgraded for free:
+  one each for holding Nethergarde Keep (`n00T`), holding Deadwind Pass (`n00Y`) and destroying Stormwind Keep. Hourglass researches `RZay` (hound
+  gates) and `RZ70` (void gate) move on to the next demon, every 3 minutes. No gold, no upgrade buttons.
+- **Lord Marrowgar (`Events/MarrowgarEvent.cs`, `MarrowgarSpells.cs`, 0.88.3)**: Scourge hero `UZaa`. Quest: 300 kills, Arthas rules as the Lich King, and
+  Dalaran, the Capital Palace and Silvermoon have fallen or their factions have fled.
 - **Blood of Mannoroth (`Events/BloodOfMannorothEvent.cs`)**: Fel Horde drinks at the Fountain of Blood (`RZo4` +4 flat
   damage across all Fel Horde units) and channels 3 minutes to revive 1.5x Mannoroth with a 4000-range Command Aura
   (`AZd0`), revivable at the Fel Horde altar (`o02V`).

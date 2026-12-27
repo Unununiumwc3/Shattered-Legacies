@@ -1,0 +1,47 @@
+{
+  "OldId": "nmrk",
+  "NewId": "nZt9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Patch 3.0 item shop"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Aneu,Asid,Apit,Avul"
+    },
+    {
+      "Id": "umki",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "usei",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.6
+    }
+  ]
+}

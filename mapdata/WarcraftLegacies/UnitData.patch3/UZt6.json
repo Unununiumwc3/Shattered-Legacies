@@ -1,0 +1,41 @@
+{
+  "OldId": "Ujsm",
+  "NewId": "UZt6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test: Inquisitor"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Inquisitor"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uhab",
+      "Type": 3,
+      "Value": "AZ4x,AZ4y,AZ4z"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AInv"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "OldId": "Hblm",
+  "NewId": "HZt3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Explorers' League"
+    },
+    {
+      "Id": "upro",
+      "Type": 3,
+      "Value": "Test Explorer: bag only"
+    },
+    {
+      "Id": "upru",
+      "Value": 1
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AIni,ASde"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "upri",
+      "Value": 16
+    }
+  ]
+}

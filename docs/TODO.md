@@ -14,12 +14,19 @@ keep their IDs (B1, I3, C4 ...).
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
+**Next: 0.89.0** (Brann and the 3.0 inventory) has its own work order, too big for this list: `docs/PLAN_0.89.md`. It is temporary; when it is
+done, its open points come back here and the file is deleted.
+
 ## Check now (0.88.3)
 
-- [you] **Garek test, map built with `--variant patch3`**: the map starts; `-testkit garek` shows him (`UZgk`) with model and icon; every skill can be learned to level 2 and cast; note which numbered figure behind him is the right Garek (`Ugrk` is inferred from its name). Look at Classic, Definitive and Reforged graphics.
-- [ai] **After the Garek test**: own ability ids with values for our heroes, the version for the normal map, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids.
+- [you] **Patch 3.0 test, map built with `--variant patch3`**: note the colored line of `-testkit 30` and any orange FREEZE line; then `levi`, `garek`, `themes`, `explorers`, `shop` (one group at a time, `clear` between). **`explorers`, the fourth hero**: does the backpack open bag and equipment, are five places free, do items work after dying and reviving? That is how Brann will have it. Look for: missing models, icons or texts, spells that do nothing, level 4 values, items that do not fit the bag, crashes. Once online with a player who does not own the campaign.
+- [ai] **After the 3.0 test**: final kits (Garek, Levi, Anya), fix for the freeze once it is named, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids. The 3.0 inventory comes with Brann (`docs/PLAN_0.89.md`).
 - [you] **Ironforge builds at home (`-autodump`)**: Mustering Hall north of the Mining Colony (~`12192,-2976`), next big building south of it (~`12192,-3808`), then right across the bridge (~`12960,-2912`); taverns / towers on the island. No `home full ... overflow anchor` for the first ~15 buildings, units still leave the island and the shipyard. `buildFail=(searching home for ...)` for up to ~1 min is normal.
 - [you] **Other bots after 0.88.3**: home is now the hall, not the first worker, and stays there when a quest hands over another hall; confirm nobody stops building (a besieged HQ waits 90 s before it builds elsewhere).
+- [you] **Food and difficulty (0.88.3)**: the text after the vote names both food rules; the food column shows 60 + 4 per CP for you and less for bots (never below 40); do Soldier and Recruit still field an army?
+- [you] **Demon Gates (0.88.3)**: no upgrade buttons; the gates wake when the Dark Portal opens; Nethergarde Keep, Deadwind Pass and Stormwind Keep upgrade one each; the two buttons at the Fel Horde's Hourglass change the demon and come back after 3 minutes; nobody else sees them. Quick check in a debug build: `-demongates` (wake), then once more per upgrade.
+- [you] **Outland (0.88.3)**: Royal Guard, Sea Witch, Executioner and Fel Death Knight at 4. Too weak, right, or the next two types as well?
+- [you] **Marrowgar's quest (0.88.3)**: five conditions in F9; the three capitals tick when they fall or their faction flees; he comes only while the Lich King lives.
 - [you] **Fork spells (0.88.3)**: `## SPELLS` shows no refusals on `AZfa` and `AZxc` before their research.
 
 ## Check now (0.88.2)
@@ -33,6 +40,74 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 - [you] **Visual / terrain spot-checks (0.88.1)**: inspect halved Aqir Tunnel (`nZvu` 1.1) & Wailing Caverns cave (`nZu2` 0.5), expanded Wailing Caverns oasis/cave props, Hive'Regal/Hive'Zora hive visuals, Sulfuron Spire CP on left of `swSS`, halved Timbermaw Hold tucked into hill, Scourge Spirit Tower at `(-3360, 22112)`, and Southern Ashenvale (`n08U`) + `"Break the Blood Pact"`; test collapsible `"Realm Trackers"` dropdown, F9 `"World Chronicle"`, `-questtext off` in F9 `"Commands"`, bot Shadowforge route opening, and compact `-heroes` output.
 - [you] **Remaining 0.88.0 mechanics not yet hit in the 15-min 0.88.1 log**: (1) standing faction without fallback becoming vassal / 60s refugee fallback, (2) Scourge Ebon Blade on Icecrown capture + Lich King's Knights & war-deed DK quests + 50-min bot Ascension + Helm of Domination drop at Frozen Throne, (3) Bilgewater immediate Kezan base + `"Return to Ratchet"` tanker oil selling, (4) Dalaran soft fallback -> `"Theramore"` + `"Pact of Theramore"` / `"Hyjal Coalition"`, (5) Scarlet Crusade free first fallback & hover text, (6) Sunfury joining Outland, (7) Forsaken 10-CP Free Will & Val'kyr gate, (8) Kul Tiras Highbank base on `n00M` capture, (9) Archimonde lvl 12 summon, `"Corrupted Crusade"` rename, `-autopilot -nohourglass`, single Maiev / single Deathwing after 50 min, and N'Zoth permanent-death tracking on Avatar quest (`C'Thun` already verified 1/4 in 0.88.1 log).
+
+## The faction rework (2026-12-23)
+
+Design, numbers and reasons: `docs/DESIGN.md`, "Timelines" 19. **READY** = can be built with the defaults there. **After 0.89.0** (Brann comes
+first, *decided* 2026-12-28), except N107 - N109, which are part of it. Order: the small items in one drop, then the pool step by step, then
+the new factions and pairings (one drop per step, playtest after each).
+
+**Small items, no pool needed**
+
+- [ai] **N87 -- Leaving Argus** (**READY**): the teleporter's text names "Argus Incursion", the quest is called "Argus" -- correct it;
+  a yellow label over the exit point (22952, -29964) and one at the teleporters; when the quest completes, a yellow hint and a
+  ping: "Select the teleporter and open a portal". Done when a human finds the way out without help.
+- [ai] **N88 -- Archimonde lands at Satyrnaar** (**READY**, 19.11): he and the Nether's whole army appear at -14144, 6848 when the summoning
+  is complete; the ritual portals stay open; the dead teleporter route (`SetSummonedTeleporterTarget`) goes.
+- [ai] **N89 -- Archimonde's emergency recall** (**READY**, 19.11): below 40% health his army lands beside him, every 4 minutes; an
+  ability for humans, automatic for bots. A human Legion gets the same button at the Legion Stronghold.
+- [ai] **N91 -- Variety by difficulty** (**READY**, 19.8): 0 / 10 / 20 / 35 / 50% random picks in `AiProduction`; the vote's text names it (`AiApi.SetDifficultyNote`).
+- [you] **N92 -- Outland step 2** (19.9): only if the four elites are still too strong at 4: the next two types by 2.
+- [ai] **N94 -- The Scourge's Acherus flies** (19.6). [you] all four knights as the condition?
+- [ai] **N95 -- Farstrider ambush** (19.10). [you] this one, or one of the alternatives? Only against humans?
+
+**The slot pool** (19.1)
+
+- [ai] **N96 -- Step 1: the list** (**READY**): every place that keeps something per slot -- file, field, how it is cleared. Plus the debug
+  line for P21 and P22. No change of behaviour.
+- [ai] **N97 -- Steps 2 to 5**: pool with P11 / P14, handover queue, giving back, kinds. P21 and P22 join after the check in game (19.1). P15 and P18
+  belong to Brann.
+- [ai] **N98 -- Step 6: Argent Dawn against the Scarlet Crusade** (19.3): Hearthglen against Tyr's Hand, second bases Light's Hope and Scarlet Harbour.
+  [you] a place for the chapel (a screenshot is enough); the team: alone or North Alliance?
+
+**Concepts, need more thought**
+
+- [you] **N99 -- A plan per faction** (19.2): the six questions, faction by faction; Lordaeron / Scarlet Crusade first.
+- [you] **N100 -- The Undercity's entrances** (19.4): look at the sewer spot 6336, 8544 (and 7040, 8480) and at the iron gate in the Undercity
+  (-12846, -28366) in game; pick a stock ruin for the palace ([ai] a `-testkit` option shows the candidates first); the rebuild price.
+- [you] **N101 -- "United in Death"** (19.5): the names of the turned factions, the undead spell per role, the reward per faction.
+- [you] **N102 -- A reason to take a region**: one region and one reward per faction that fits its lore. *Default*: start with three, the
+  Scourge with Dalaran first; the reward changes how it plays (a unit, a spell, a route), not only a number.
+- [ai] **N103 -- 24p content** (19.12): Order Inquisitor for Lordaeron first (one new unit per faction and drop); the Scarlet and Argent sets
+  with N98. Verdict per unit: `docs/CONTENT_24P.md`; factions, spells and mechanics: `docs/24P_CONCEPTS.md` (checked 2026-12-28: many things of the first
+  list are in our map already). First make a *set* the unit of `import_24p.py`: units, abilities, models, icons, limits and credits in one entry.
+- [you] **N110 -- New factions and fallback pairings**: which factions of `docs/24P_CONCEPTS.md` section 1 do we want, and instead of or beside which
+  fallback of `docs/FEATURES.md` "Timelines" 0? Really new there: Argent Dawn (N98), Grimscale murlocs, Blackmane gnolls, a Nexus roster, Yogg-Saron, the Scarlet
+  castle tiers, the Illidari's three paths, the Firelands choice. The Lightforged path is complete already. Needs the pool (N97) and N99 first.
+- [ai] **N104 -- Citadels with a condition each, and the Naxxramas scene** (19.6). [you] the three conditions; can the scene be stopped?
+- [you] **N105 -- The Cult of the Damned** (19.13): the three acts; may the Cult's undead, but not the cultists, become the Forsaken? After N98.
+- [you] **N106 -- Lord Marrowgar** (19.14): built. Wanted as well: more armor in Northrend, a long bleed after Bone Storm?
+
+**Bugs, cause found**
+
+- [ai] **N107 -- Temple of Atal'Hakkar** (`vP31`, 17792 / -15680; **READY** for the first part, 19.15): a capturable capital in the code (`NeutralLegends.SunkenTemple`), but Neutral Passive
+  on the map: units do not attack it by themselves, its aura has no owner, and bots skip it. Make it Neutral Hostile and capturable like the four other troll sites. Second part: the Atal'ai as
+  the fifth tribe with two units and a hero ([you] yes?).
+- [ai] **N108 -- Archaedas (`HZa2`), Shatter and Earthmeld** (**READY**):
+  - *Shatter* (`AZaf`) is made from the game's Reincarnation (`AOre`) and is ALSO done by our code: two systems for one death. The game's own
+    one can bring him back although all fragments died, or while ours is on cooldown. Base it on a passive without effect.
+  - Our code compares the damage BEFORE armor with his life, so he shatters from hits he would have survived. Use the final damage.
+  - The fragments may reform by hand only after 10 s, and after 12 s it happens by itself: the button is useful for 2 s. *Default*: by hand after
+    5 s, by itself after 15 s.
+  - *Earthmeld* (`AZah`) pauses him, so he cannot walk. *Default*: 8 s instead of 4, he walks (30% slower, through units), cannot attack or cast,
+    stays invulnerable, heals 30 per second instead of 60 (the same 240 in all).
+
+**Rebrand**
+
+- [ai] **N109 -- "Azeroth Coop: Shattered Legacies"** (**READY**, *decided*): with the next code drop. `Info.json` (map name, loading screen title; also
+  `zhCN`), `SlText.Title` and the guide's texts with their translations, `appsettings.json` (file name; *default* `AzerothCoop-ShatteredLegacies`), `README.md`,
+  `AGENTS.md`, `docs/TESTING.md`. "Botified Realm" goes. Stays: folders, namespaces, the log folder `ShatteredLegacies` (old logs and tools), the
+  notice that the map is an unofficial version of Warcraft Legacies.
 
 ## Planned concepts (TODO.md only -- not yet implemented)
 
@@ -65,7 +140,7 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   - I24 default: global two-way passive alliance between Neutral Extra (`P26`) and `P0..P23` (shared vision off).
   - I33 BALANCE: Nazjatar `nZb0` tagged `TownHall` with `ufma = 20`, `nZb2` `udep = "nZb0"`; Forsaken `hZu0` tagged `Specialist` instead of `TownHall`.
   - N45 BALANCE: Defias `FoodMaximum = 60` and `nZt2` `ufma = 60`; Skywall `eLFA` Bayt farm limit Unlimited.
-  - N50 BALANCE: `GoldSharePct = { 100, 87.5, 75, 62.5, 50 }` (default Veteran dropped from 85% to 75%).
+  - N50 BALANCE: `GoldSharePct = { 100, 87.5, 75, 62.5, 50 }` (default Veteran dropped from 85% to 75%; since 0.88.3 60 and 40 for the last two).
 - [you] **Missing imports check** (from `check_model_paths.py`): verify `h086` (`Building_SpawningGroundsWestfall.mdl`) and `nZk2` (`DUMMY.mdl`) in game -- left untouched in 0.85.6 because their imports are missing.
 
 ## Check now (0.80.1)

@@ -1,5 +1,6 @@
 ﻿using MacroTools.Extensions;
 using MacroTools.Factions;
+using MacroTools.Localization;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Objectives.MetaBased;
 using WarcraftLegacies.Source.Objectives.TurnBased;
@@ -56,7 +57,8 @@ public sealed class QuestDarkPortal : QuestData
 
   /// <inheritdoc />
   protected override string RewardDescription =>
-    "The Dark Portal can be used to teleport units between the Eastern Kingdoms and Outland";
+    Loc.Get("The Dark Portal can be used to teleport units between the Eastern Kingdoms and Outland") // [SL] 0.88.3
+    + Loc.Get(SlText.DemonGatesPortalReward);
 
   /// <inheritdoc />
   protected override void OnComplete(Faction completingFaction) => OpenPortal();

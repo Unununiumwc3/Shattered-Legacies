@@ -51,11 +51,21 @@ public static class SlText
   // Scourge: Lord Marrowgar quest & lore announcement (0.88.3)
   public const string MarrowgarQuestTitle = "Distillation of the Fallen";
   public const string MarrowgarQuestFlavour =
-    "Every fallen soldier claimed by the Scourge feeds the necromantic forges of Icecrown. Slay 300 enemy units to bind their shattered bones into a colossal guardian: Lord Marrowgar.";
+    "Every fallen soldier claimed by the Scourge feeds the necromantic forges of Icecrown. When the crowns of the north lie in ruins, the Lich King will bind their shattered bones into a colossal guardian: Lord Marrowgar.";
   public const string MarrowgarQuestRewardDesc =
     "Awaken Lord Marrowgar (level 5) beside Icecrown Citadel and unlock his revival at the Altar of Darkness";
   public const string MarrowgarQuestRewardFlavour =
-    "From the shattered remains of three hundred fallen soldiers, the necromancers of Icecrown raise Lord Marrowgar -- the living distillation of every life the Scourge has claimed.";
+    "Dalaran, Lordaeron and Quel'Thalas have fallen. From the shattered remains of their soldiers the Lich King raises Lord Marrowgar -- the living distillation of every life the Scourge has claimed.";
   public const string MarrowgarAnnounce =
-    "|cff66ccffLord Marrowgar rises at Icecrown Citadel!|r Forged from the bones of three hundred fallen soldiers, the Scourge's colossal guardian marches to war.";
+    "|cff66ccffLord Marrowgar rises at Icecrown Citadel!|r Forged from the bones of three fallen kingdoms, the Scourge's colossal guardian marches to war.";
+  public const string MarrowgarLichKing = "Arthas rules as the Lich King";
+  public const string CapitalHasFallen = "{target} has fallen, or its people have fled";
+
+  // Fel Horde: Demon Gates by quest (0.88.3, N93)
+  public const string DemonGatesPortalReward =
+    ". The three Demon Gates of Outland wake and summon demons. Holding Nethergarde Keep, holding Deadwind Pass and destroying Stormwind Keep each upgrade one of them for free";
+  public const string DemonGatesStormwindReward = ". The last Demon Gate of Outland is upgraded";
+  public const string DemonGateWakes = "the gate wakes and begins to summon demons.";
+  public const string DemonGateGrows = "the gate has grown stronger. Its demon can be changed at your Hourglass of Fate.";
+  public const string DemonGateChanges = "the gate answers to another demon now. The next change is possible in 3 minutes.";
 }

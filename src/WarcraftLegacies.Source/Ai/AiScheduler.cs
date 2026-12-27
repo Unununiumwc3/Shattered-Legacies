@@ -109,6 +109,7 @@ namespace WarcraftLegacies.Source.Ai
     private static void OnSlot()
     {
       SlotNo++;
+      AiStall.SlotStart();
       var afterOver = LastSlotOps > Budget;
       var slotOps = 0;
       _ran.Clear();
@@ -169,6 +170,8 @@ namespace WarcraftLegacies.Source.Ai
       {
         SlotsOver++;
       }
+
+      AiStall.SlotEnd();
     }
 
     private static int RunTask(AiTask t)
@@ -185,7 +188,9 @@ namespace WarcraftLegacies.Source.Ai
       SimpleBot.WaveOps = 0;
       SimpleBot.ProdOps = 0;
       var orders0 = SimpleBot.OrdersIssued;
+      var started = AiStall.Clock();
       AiDiag.Safe(t.Name, t.Run);
+      AiStall.Task(t.Name, started);
       var ops = SimpleBot.OpUnits + SimpleBot.WaveOps + SimpleBot.ProdOps + (SimpleBot.OrdersIssued - orders0);
       t.Runs++;
       t.LastOps = ops;

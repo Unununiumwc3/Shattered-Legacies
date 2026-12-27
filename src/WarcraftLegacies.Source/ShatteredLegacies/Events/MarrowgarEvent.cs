@@ -3,13 +3,15 @@ using MacroTools.Localization;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Objectives.UnitBased;
+using WarcraftLegacies.Source.Shared;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
   /// <summary>
-  /// 0.88.3: Scourge quest awarding Lord Marrowgar (UZaa) once Scourge slays 300 non-summoned enemy units
-  /// (reusing WL's ObjectiveKillCount). Spawns Marrowgar at level 5 beside Icecrown Citadel and unlocks his
+  /// 0.88.3: Scourge quest awarding Lord Marrowgar (UZaa). Three conditions (maintainer, 2026-12-28): 300 non-summoned
+  /// enemy units slain (WL's ObjectiveKillCount), Arthas rules as the Lich King, and Dalaran, the Capital Palace and
+  /// Silvermoon have fallen (destroyed, or their faction used its fallback). Spawns Marrowgar at level 5 beside Icecrown Citadel and unlocks his
   /// revival at the Altar of Darkness (uaod).
   /// </summary>
   internal static class MarrowgarEvent
@@ -23,9 +25,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private const int RequiredKills = 300;
 
     private static bool _attached;
+    private static bool _quelthalasFell;
+    private static AiRepeat? _watch;
 
     internal static void Setup()
     {
+      TimelineSystem.FactionFell.Add(name =>
+      {
+        if (name == "Quel'thalas")
+        {
+          _quelthalasFell = true;
+        }
+      });
       var t = CreateTimer();
       TimerStart(t, 1.5f, false, () =>
       {
@@ -49,17 +60,50 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       _attached = true;
       scourge.SetObjectLimit(MarrowgarId, 0);
-      scourge.AddQuest(new QuestLordMarrowgar());
+      var quest = new QuestLordMarrowgar();
+      scourge.AddQuest(quest);
+      _watch = AiApi.Every("marrowgar quest", 2f, () =>
+      {
+        if (quest.Progress != QuestProgress.Incomplete)
+        {
+          _watch?.Stop();
+          return;
+        }
+
+        quest.Check();
+      });
     }
 
     private sealed class QuestLordMarrowgar : QuestData
     {
+      private readonly ObjectiveLichKingRules _lichKing;
+      private readonly ObjectiveCapitalFallen _dalaran;
+      private readonly ObjectiveCapitalFallen _lordaeron;
+      private readonly ObjectiveCapitalFallen _silvermoon;
+
       internal QuestLordMarrowgar() : base(
         Loc.Get(SlText.MarrowgarQuestTitle),
         Loc.Get(SlText.MarrowgarQuestFlavour),
         @"ReplaceableTextures\CommandButtons\BTNLordMarrowgar.blp")
       {
+        _lichKing = new ObjectiveLichKingRules(AllLegends.Scourge.Arthas);
+        _dalaran = new ObjectiveCapitalFallen(AllLegends.Dalaran.Dalaran, ScourgeFlyingCitadels.DalaranUsedFallback);
+        _lordaeron = new ObjectiveCapitalFallen(AllLegends.Lordaeron.CapitalPalace, ScourgeFlyingCitadels.LordaeronUsedFallback);
+        _silvermoon = new ObjectiveCapitalFallen(AllLegends.Quel.Silvermoon, () => _quelthalasFell);
         AddObjective(new ObjectiveKillCount(RequiredKills));
+        AddObjective(_lichKing);
+        AddObjective(_dalaran);
+        AddObjective(_lordaeron);
+        AddObjective(_silvermoon);
+      }
+
+      // the Lich King last: the quest completes in the moment he is there and everything else is done
+      internal void Check()
+      {
+        _dalaran.Check();
+        _lordaeron.Check();
+        _silvermoon.Check();
+        _lichKing.Check();
       }
 
       public override string RewardFlavour => Loc.Get(SlText.MarrowgarQuestRewardFlavour);

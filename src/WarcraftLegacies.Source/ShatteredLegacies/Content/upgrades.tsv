@@ -321,6 +321,8 @@ RZ02	main	used	Shadow Weaver Adept Training	(Cthun)	Ruba	undead	ReplaceableTextu
 RZ03	main	used	Kor'kron Elites	(Orcish Horde)	Rnsb	orc	ReplaceableTextures\CommandButtons\BTNBlack hand.blp	nZh0,o01B,o02D,ofrt,ogre,ostr
 RZ04	main	used	Far Seer Adept Training	(Orcish Horde)	Rost	orc	ReplaceableTextures\CommandButtons\BTNHex.blp	osld
 RZ05	main	used	Airborne Toxins	(Orcish Horde)	Rolf	orc	ReplaceableTextures\CommandButtons\BTNUnstableConcoction.blp	oZx7
+RZ70	main	used	Attune the Void Gate	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNVoidWalker.blp	nZh0
+RZ71	main	used	The upgraded void gate, 3 minutes after the last change	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZZL	main	used	Quest Completed: The Emperor's Constructs	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa1	main	used	Leave the Great Alliance	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHumanCaptureFlag.blp	nZh0
 RZa2	main	used	Quest Completed: Ratchet Outpost	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -355,6 +357,8 @@ RZau	main	used	Hyjal Coalition	(Hourglass of Fate)	Roch	demon	ReplaceableTexture
 RZav	main	used	Theramore unconquered and good Druids still exist	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZaw	main	used	Pact of Theramore	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThrall.blp	nZh0
 RZax	main	used	Theramore unconquered and good Orcs still exist	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZay	main	used	Attune the Hound Gates	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFelHound.blp	nZh0
+RZaz	main	used	An upgraded hound gate, 3 minutes after the last change	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZb0	main	used	Quest Completed: Nazjatar Empire	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb1	main	used	Quest Completed: The Bloodcursed Naga	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RZb2	main	used	Quest Completed: Reel them back	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-

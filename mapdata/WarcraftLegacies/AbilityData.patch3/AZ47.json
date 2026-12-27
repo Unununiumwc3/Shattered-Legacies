@@ -1,0 +1,63 @@
+{
+  "OldId": "AHpa",
+  "NewId": "AZ47",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "arpx",
+      "Value": 2
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "aare",
+      "Level": 1,
+      "Type": 2,
+      "Value": 900.0
+    },
+    {
+      "Id": "aare",
+      "Level": 2,
+      "Type": 2,
+      "Value": 900.0
+    },
+    {
+      "Id": "aare",
+      "Level": 3,
+      "Type": 2,
+      "Value": 1000.0
+    },
+    {
+      "Id": "aare",
+      "Level": 4,
+      "Type": 2,
+      "Value": 1200.0
+    }
+  ]
+}

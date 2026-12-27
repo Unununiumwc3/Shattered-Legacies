@@ -37,9 +37,16 @@ internal sealed partial class ChineseTranslation
     Add(SlText.HintPatreon, "你可以在 Patreon 上支持 Warcraft Legacies 原作团队：{url}");
 
     Add(SlText.MarrowgarQuestTitle, "亡者凝骨");
-    Add(SlText.MarrowgarQuestFlavour, "天灾军团收割的每一名阵亡士兵都在滋养冰冠堡垒的通灵熔炉。击杀 300 名敌方单位，将他们破碎的骸骨铸造成巍峨的守护者：玛洛加尔领主。");
+    Add(SlText.MarrowgarQuestFlavour, "天灾军团收割的每一名阵亡士兵都在滋养冰冠堡垒的通灵熔炉。当北方诸国的王冠尽成废墟，巫妖王便会将他们破碎的骸骨铸成巍峨的守护者：玛洛加尔领主。");
     Add(SlText.MarrowgarQuestRewardDesc, "在冰冠堡垒旁唤醒玛洛加尔领主（5 级），并解锁其在黑暗祭坛的复活");
-    Add(SlText.MarrowgarQuestRewardFlavour, "冰冠堡垒的通灵师们自三百名阵亡将士的残骸中唤起了玛洛加尔领主——天灾军团所收割的一切亡魂与白骨的化身。");
-    Add(SlText.MarrowgarAnnounce, "|cff66ccff玛洛加尔领主在冰冠堡垒苏醒！|r由三百名阵亡将士的骸骨铸就，天灾军团的巨型守护者踏上战场。");
+    Add(SlText.MarrowgarQuestRewardFlavour, "达拉然、洛丹伦与奎尔萨拉斯均已陷落。巫妖王自其将士的残骸中唤起了玛洛加尔领主——天灾军团所收割的一切亡魂与白骨的化身。");
+    Add(SlText.MarrowgarAnnounce, "|cff66ccff玛洛加尔领主在冰冠堡垒苏醒！|r由三个陷落王国的骸骨铸就，天灾军团的巨型守护者踏上战场。");
+    Add(SlText.MarrowgarLichKing, "阿尔萨斯以巫妖王之身统治");
+    Add(SlText.CapitalHasFallen, "{target} 已陷落，或其人民已逃亡");
+    Add(SlText.DemonGatesPortalReward, "。外域的三座恶魔之门苏醒并开始召唤恶魔。控制守望堡、控制逆风小径、摧毁暴风城要塞，各会免费升级其中一座");
+    Add(SlText.DemonGatesStormwindReward, "。外域最后一座恶魔之门获得升级");
+    Add(SlText.DemonGateWakes, "传送门已苏醒，开始召唤恶魔。");
+    Add(SlText.DemonGateGrows, "传送门变得更加强大。可在命运沙漏处更换其召唤的恶魔。");
+    Add(SlText.DemonGateChanges, "传送门现在召唤另一种恶魔。3 分钟后可再次更换。");
   }
 }

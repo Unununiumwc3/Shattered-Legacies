@@ -114,7 +114,7 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
         map.Info.MapName += Patch3Data.TitleSuffix;
       }
 
-      Patch3Data.AddUnits(map, options.Patch3UnitDataPath!);
+      Patch3Data.Add(map, options.Patch3UnitDataPath!, options.Patch3AbilityDataPath!);
     }
   }
 

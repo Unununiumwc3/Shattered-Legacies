@@ -36,13 +36,9 @@ for faction, entries in infos.items():
             assert tiers[target] in tables["Upgrades"].get(tiers[source], []), (faction, tiers)
         chains += 1
 assert chains >= 21
-assert set(tables["Upgrades"]["n081"]) == {"n000", "n05F"}
-for gate in tables["Upgrades"]["n081"]:
-    assert len(tables["Upgrades"][gate]) == 3
-    assert "o02Z" in required[gate]
-    for target in tables["Upgrades"][gate]:
-        assert "o030" in required[target]
-print(f"{chains} complete hall chains and both Demon Gate branches verified.")
+# 0.88.3 (N93): the Demon Gates grow by quest (Events/DemonGates.cs) -- nobody upgrades them by hand
+assert not {"n081", "n000", "n05F"} & set(tables["Upgrades"])
+print(f"{chains} complete hall chains verified, Demon Gates without upgrades.")
 
 # Shared peasant menu; Stormwind's Smithy requires BOTH Keep and Blacksmith.
 assert {"h06F", "h06A", "h06K", "h06T", "hars"} <= set(menus["hpea"])
