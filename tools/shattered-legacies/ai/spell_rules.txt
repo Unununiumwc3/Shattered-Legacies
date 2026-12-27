@@ -111,6 +111,8 @@ AZah   instant  self   -    400     hurt   Earthmeld (Archaedas, 0.87.0 N48): 4s
 AZak   skip     -      -    -       -      Tentacle Slam (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
 AZal   skip     -      -    -       -      Nightmare (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
 AZam   skip     -      -    -       -      Digestive Acid (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
+AZap   instant  enemy  2    450     -      Bone Spike (Lord Marrowgar, 0.88.3): 360-degree Impale ring + stun
+AZaq   instant  enemy  2    325     -      Cold Flame (Lord Marrowgar, 0.88.3): self-heal + AoE blue flamestrike
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

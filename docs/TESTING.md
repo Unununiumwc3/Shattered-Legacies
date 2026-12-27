@@ -94,7 +94,7 @@ Levels: **read** (everyone, cheap), **heavy** (single-human games only), **game-
 | `-gold0` … `-gold200` | ⚠ | Override bot CP income share in percent (0.82.0; default follows voted difficulty: 100/92.5/85/77.5/70 %; Scourge/Legion x 150 %) |
 | `-trace off\|freeze\|boundary\|turn\|spells\|all` | heavy | Diagnostics checkpoints to `WLAI_checkpoint.txt` (`AiDiag`): `freeze` = cheap checkpoints (turns, hero / L2+ casts, recalls, gate opens, hero and structure deaths, skill choices); `-autodump` switches it on. The others trace more and cost more (`all`: native details) |
 | `-recall on\|off` | control | Emergency HQ teleport of bot armies (`AiRecall`, default on) |
-| `-testkit [kits\|items\|foes\|flyers\|dalaran\|council\|garek]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
+| `-testkit [kits\|items\|foes\|flyers\|dalaran\|council\|garek\|marrowgar]` | control | Debug builds only: spawns test heroes / items / targets beside your camera (see "Test kits") |
 | `-testtempt [status\|weaken\|offer\|chain\|accept\|refuse\|hakkar\|kj\|reset] [who]` | control | Debug builds only (0.85.0): drives the Legion's temptation slot and the Horde chain (see "Temptation test") |
 | `-testlayout [status\|ungoro\|veil]` | control | Debug builds only (0.85.1): opens Un'Goro (turn 20) or fails the Veil of Uldum (Ahn'Qiraj holds the Throne + the Pinnacle, or falls) at once (see "Layout test") |
 | `-taxconvoy` | control | Debug builds only (0.82.0): sends a 5-mule Imperial Tax convoy of 500 gold now (Great Alliance standing, Stormwind in it) and starts the delivery window |
@@ -116,6 +116,9 @@ every port bundle):
   `-autopilot off` first, or the bot spends the points. Learn Wise Council by hand, level 1, then level 2 -- the
   0.80.0 freeze was the engine stuck on Wise Council of The Dark Prophet (`docs/LESSONS.md`). One hero per session:
   a freeze ends the session.
+- `marrowgar` (0.88.3): Lord Marrowgar (`UZaa`) at level 10 with full mana and free skill points (learn every skill to
+  level 2+ by hand before long games) alongside 8 hostile footmen to test Bone Spike (`Q`), Cold Flame (`W`), Bone
+  Splice (`E`), innate Bone Armor, and Bone Storm (`R`).
 
 ## Temptation test (`-testtempt`, debug builds only, 0.85.0)
 

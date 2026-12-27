@@ -1,0 +1,341 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZap",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Bone Spike"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Lord Marrowgar)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFreezeField.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFreezeField.blp"
+    },
+    {
+      "Id": "arpx",
+      "Value": 0
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Bone Spike - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Shatters the ground around Lord Marrowgar with a 360-degree ring of bone spikes, damaging and briefly stunning nearby enemy land units.|n|n|cffffcc00Level 1|r - 60 damage, 1.0s stun (0.5s heroes).|n|cffffcc00Level 2|r - 100 damage, 1.35s stun (0.7s heroes).|n|cffffcc00Level 3|r - 140 damage, 1.7s stun (0.9s heroes).|n|cffffcc00Level 4|r - 180 damage, 2.0s stun (1.1s heroes)."
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl2",
+      "Value": 0,
+      "Pointer": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl3",
+      "Value": 1,
+      "Pointer": 3
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl5",
+      "Value": 0,
+      "Pointer": 5
+    },
+    {
+      "Level": 1,
+      "Id": "Ncl6",
+      "Value": "stomp",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "Ncl6",
+      "Value": "stomp",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "Ncl6",
+      "Value": "stomp",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "Ncl6",
+      "Value": "stomp",
+      "Pointer": 6,
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 12,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 12,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 11,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Value": 10,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 90
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 100
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 110
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 120
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Value": 450,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Bone Spike - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Bone Spike - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Bone Spike - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atp1",
+      "Value": "Bone Spike - [|cffffcc00Level 4|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Erupts jagged bone spikes in all directions within 450 range, dealing 60 damage and stunning enemy land units for 1.0 second (0.5 seconds on heroes).",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Erupts jagged bone spikes in all directions within 450 range, dealing 100 damage and stunning enemy land units for 1.35 seconds (0.7 seconds on heroes).",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Erupts jagged bone spikes in all directions within 450 range, dealing 140 damage and stunning enemy land units for 1.7 seconds (0.9 seconds on heroes).",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "aub1",
+      "Value": "Erupts jagged bone spikes in all directions within 450 range, dealing 180 damage and stunning enemy land units for 2.0 seconds (1.1 seconds on heroes).",
+      "Type": 3
+    }
+  ]
+}

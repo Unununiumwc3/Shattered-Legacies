@@ -35,5 +35,11 @@ internal sealed partial class ChineseTranslation
     Add(SlText.HintBotChoices, "机器人会随机选择转折点，所以你无法预测它们的行动。");
     Add(SlText.HintFork, "本地图是 Warcraft Legacies 的非官方分支。原版地图请访问 {url}");
     Add(SlText.HintPatreon, "你可以在 Patreon 上支持 Warcraft Legacies 原作团队：{url}");
+
+    Add(SlText.MarrowgarQuestTitle, "亡者凝骨");
+    Add(SlText.MarrowgarQuestFlavour, "天灾军团收割的每一名阵亡士兵都在滋养冰冠堡垒的通灵熔炉。击杀 300 名敌方单位，将他们破碎的骸骨铸造成巍峨的守护者：玛洛加尔领主。");
+    Add(SlText.MarrowgarQuestRewardDesc, "在冰冠堡垒旁唤醒玛洛加尔领主（5 级），并解锁其在黑暗祭坛的复活");
+    Add(SlText.MarrowgarQuestRewardFlavour, "冰冠堡垒的通灵师们自三百名阵亡将士的残骸中唤起了玛洛加尔领主——天灾军团所收割的一切亡魂与白骨的化身。");
+    Add(SlText.MarrowgarAnnounce, "|cff66ccff玛洛加尔领主在冰冠堡垒苏醒！|r由三百名阵亡将士的骸骨铸就，天灾军团的巨型守护者踏上战场。");
   }
 }

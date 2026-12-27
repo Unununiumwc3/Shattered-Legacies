@@ -10,8 +10,8 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2188 | 28 | 491 | 1045 | 391 | 65 | 278 |
-| abilities | 1916 | 52 | 709 | 505 | 243 | 254 | 257 |
+| units | 2190 | 27 | 491 | 1045 | 391 | 65 | 278 |
+| abilities | 1923 | 51 | 709 | 505 | 243 | 254 | 257 |
 | upgrades | 643 | 0 | 147 | 133 | 72 | 38 | 8 |
 | items | 124 | 14 | 80 | 29 | 3 | 18 | 209 |
 
@@ -65,13 +65,12 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `o06Q` | Chaos Kodo Beast (Warsong) | unit | stock |  |  | unused |
 | `nogo` | Stonemaul Bruiser (Warsong) | unit | stock |  |  | unused |
 
-### other (3)
+### other (2)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
 | `ntnt` | Tauren Tent | building | stock |  |  | unused |
 | `ncg1` | Clockwerk Goblin (level 2) | unit | stock |  |  | unused |
-| `ncgb` | Clockwerk Goblin (level 1) | unit | stock |  |  | unused |
 
 ### undead (4)
 

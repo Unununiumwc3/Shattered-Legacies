@@ -92,6 +92,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       {
         Garek(p, x, y);
       }
+      else if (what == "marrowgar")
+      {
+        Marrowgar(p, x, y);
+      }
       else if (what == "items")
       {
         for (var i = 0; i < Items.Length; i++)
@@ -135,7 +139,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
 
       DisplayTimedTextToPlayer(p, 0, 0, 10, "-testkit " + what + ": spawned (kits = WL 5.0.4 hero kits, items = "
         + "artifacts, foes = 8 hostile footmen, flyers = unflyable-terrain test [hgry + zeppelin + Footman/Rifleman/Ensnare/Web], "
-        + "dalaran = shield, Way Gates, caster teleport, council = Wise Council heroes: learn it to level 2 by hand, garek = Garek Bandarion [3.0 map only])");
+        + "dalaran = shield, Way Gates, caster teleport, council = Wise Council heroes: learn it to level 2 by hand, garek = Garek Bandarion [3.0 map only], "
+        + "marrowgar = level 10 Lord Marrowgar + 8 hostile footmen)");
     }
 
     // 0.88.3: Garek Bandarion (UZgk) exists only in the map built with "--variant patch3". Skill points are free: learn
@@ -165,6 +170,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       for (var i = 0; i < 6; i++)
       {
         CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x - 200f + 80f * i, y - 700f, 90f);
+      }
+    }
+
+    // 0.88.3: Lord Marrowgar (UZaa) at level 10 with full mana and free skill points (learn every skill to level 2+
+    // by hand, test Q Bone Spike, W Cold Flame, E Bone Splice, innate Bone Armor, and R Bone Storm) + 8 hostile footmen.
+    private static void Marrowgar(player p, float x, float y)
+    {
+      var hero = CreateUnit(p, MarrowgarEvent.MarrowgarId, x, y, 270f);
+      if (hero != null && GetUnitTypeId(hero) != 0)
+      {
+        SetHeroLevel(hero, HeroLevel, false);
+        SetUnitState(hero, UNIT_STATE_MANA, GetUnitState(hero, UNIT_STATE_MAX_MANA));
+      }
+
+      for (var i = 0; i < 8; i++)
+      {
+        CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x + 360f + 70f * (i % 4), y - 70f + 70f * (i / 4), 180f);
       }
     }
 

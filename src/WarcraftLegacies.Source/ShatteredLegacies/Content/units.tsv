@@ -163,6 +163,7 @@ UZa6	main	used	hero	Shadowcaller of Dire Maul	(Satyrs)	Ulic	undead	units\creeps\
 UZa7	main	used	hero	Avatar of Sargeras	(Legion)	Uwar	demon	units\demon\DoomGuard\DoomGuard	stock	ReplaceableTextures\CommandButtons\BTNDoomGuard.blp	-	-	-	-	-	-	AInv,AZa7,AZa8,AZaa	-
 UZa8	main	used	hero	Nathrezim Strategist	(Forsaken)	Udre	undead	units\undead\Tichondrius\Tichondrius	stock	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	-	uZf0	-	-	-	-	AInv,AUav,AUcs,AUin,AUsl,Aamk	-
 UZa9	main	used	hero	Iso'rath	(Twilight's Hammer)	Uwar	creeps	Units\Creeps\ForgottenOne\ForgottenOne	stock	ReplaceableTextures\CommandButtons\BTNForgottenOne.blp	-	-	-	-	-	-	AInv,AZak,AZal,AZam,Aamk	-
+UZaa	main	used	hero	Guardian of Icecrown	(Scourge)	Ucrl	undead	war3mapImported\LordMarrowgar.mdl	main	ReplaceableTextures\CommandButtons\BTNLordMarrowgar.blp	-	uaod	-	-	-	-	AInv,AZap,AZaq,AZar,AZas,AZat,Aamk	-
 UZb1	main	used	hero	The Leader of Bloodcursed Naga	(Naga)	Ulic	naga	war3mapImported\Bloodnaga.mdl	main	ReplaceableTextures\CommandButtons\BTNRoyalGuardHeroV2.blp	-	nZb4	-	-	-	-	A07N,A0TW,AInv,AUav,AZbl,AZbm,Aamk	RZb1
 UZe1	main	used	hero	Frost Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZe0	-	-	-	-	AInv,AUdc,AUdd,AUfn,AUfu,Aamk	-
 UZe2	main	used	hero	Unholy Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZe0	-	-	-	-	A0Z4,AInv,AUan,AUls,AZe1,Aamk	-
@@ -1372,7 +1373,7 @@ ncfs	main	used	unit	Watery Minion	(Level 1)	ncfs	creeps	Units\Creeps\MurgulTideW
 ncg1	main	unused	unit	Clockwerk Goblin	(level 2)	ncg1	other	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	Asd2	-
 ncg2	main	used	unit	Clockwerk Goblin	(level 4)	ncg2	other	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	A0HX	-
 ncg3	main	used	unit	Clockwerk Goblin	(Level 3)	ncg3	other	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	Asd3	-
-ncgb	main	unused	unit	Clockwerk Goblin	(level 1)	ncgb	other	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	Asdg	-
+ncgb	main	used	unit	Clockwerk Goblin	(level 1)	ncgb	other	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	Asdg	-
 nchg	main	used	unit	Fel Grunt	(Fel)	nchg	orc	units\demon\ChaosGrunt\ChaosGrunt	stock	ReplaceableTextures\CommandButtons\BTNChaosGrunt.blp	Fel Horde	o02W	-	-	-	-	A020,A0B9,A0EH,A0ES,A0I8,Aion	-
 nchp	main	used	unit	Mage	(Lordaeron)	nchp	human	war3mapImported\LordaeronMagician.mdl	main	ReplaceableTextures\CommandButtons\BTNSorceress.blp	Lordaeron	h035	-	-	-	-	A014,A0E7,A10W,Aihn	-
 nchr	main	used	unit	Fel Raider	(Fel)	nchr	orc	units\demon\ChaosWolfRider\ChaosWolfRider	stock	ReplaceableTextures\CommandButtons\BTNChaosWolfRider.blp	Fel Horde	o02X	-	-	-	-	A07J,A0EH,A0ES,A0I8,A0LQ,A0SX,Aion	-
@@ -2158,7 +2159,7 @@ uZw0	main	used	building	Voodoo Lounge	(twilight)	utom	orc	war3mapImported\Voodoo
 uZw1	main	used	unit	Herald	(twilight)	unec	orc	war3mapImported\HeraldOfTwilight.mdl	main	ReplaceableTextures\CommandButtons\BTNOrcWarlock.blp	-	oZw6	-	-	-	-	AZw8,AZwl,AZwm,Aion	-
 uabo	main	used	unit	Abomination	(Scourge)	uabo	undead	units\undead\Abomination\Abomination	stock	ReplaceableTextures\CommandButtons\BTNAbomination.blp	Scourge	uslh	-	-	-	-	A127,Aap1,Aiun	R008,unp2
 uaco	main	used	unit	Acolyte	(Scourge, Worker)	uaco	undead	units\undead\Acolyte\Acolyte	stock	ReplaceableTextures\CommandButtons\BTNAcolyte.blp	Scourge	ZBFT,o016,u000,u01M,u02L,unp1,unp2,unpl	-	u006,u00F,uaod,ubon,ugrv,unpl,usep,ushp,uslh,utod,utom,uzig	-	ushd	A041,Arst,Auns	-
-uaod	main	used	building	Altar of Darkness	(Scourge Altar)	uaod	undead	buildings\undead\AltarOfDarkness\AltarOfDarkness	stock	ReplaceableTextures\CommandButtons\BTNAltarOfDarkness.blp	Scourge	uaco	U001,U00A,Uanb,Uear,ubdd	-	-	-	-	-
+uaod	main	used	building	Altar of Darkness	(Scourge Altar)	uaod	undead	buildings\undead\AltarOfDarkness\AltarOfDarkness	stock	ReplaceableTextures\CommandButtons\BTNAltarOfDarkness.blp	Scourge	uaco	U001,U00A,UZaa,Uanb,Uear,ubdd	-	-	-	-	-
 uban	main	used	unit	Banshee	(Scourge)	uban	undead	units\undead\Banshee\Banshee	stock	ReplaceableTextures\CommandButtons\BTNBanshee.blp	Scourge	utod	-	-	-	-	Aam2,Acrs,Aiun,Apos	-
 ubdd	main	used	unit	Sapphiron	(Scourge-Demi)	ubdd	undead	units\undead\FrostWyrm\FrostWyrm	stock	ReplaceableTextures\CommandButtons\BTNskullblue.blp	Scourge	uaod	-	-	-	-	A058,ACrk,Afrb,Afrz	R025
 ubdr	main	used	unit	Sapphiron	(Creep)	ubdr	undead	units\creeps\AzureDragon\AzureDragon	stock	ReplaceableTextures\CommandButtons\BTNAzureDragon.blp	-	-	-	-	-	-	A08P	-

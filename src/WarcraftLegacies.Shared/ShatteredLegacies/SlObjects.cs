@@ -34,5 +34,7 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies
     public const int UNIT_UZA8_VARIMATHRAS_FORSAKEN = 1431986488; // UZa8
     // 0.84.0 (N68): Neeru Fireblade (Orcish Horde D18 Burning Blade replacement for Thrall)
     public const int UNIT_OZA3_NEERU_FIREBLADE_ORCISH_HORDE = 1331323187; // OZa3
+    // 0.88.3: Lord Marrowgar (Scourge 300-kill quest hero)
+    public const int UNIT_UZAA_LORD_MARROWGAR_SCOURGE = 1431986529; // UZaa
   }
 }

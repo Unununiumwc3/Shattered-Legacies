@@ -134,6 +134,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1968858680, new[] { 1851418163, 1968858723, 1968858722 } }, // uZf8: nZf3 uZfc uZfb
       { 1968858726, new[] { 1968858673 } }, // uZff: uZf1
       { 1968860977, new[] { 1968860978, 1968860979, 1968860980, 1968860981 } }, // uZo1: uZo2 uZo3 uZo4 uZo5
+      { 1969319780, new[] { 1429221425, 1432448610, 1969382500, 1432707442, 1429221441, 1431986529 } }, // uaod: U001 Uanb ubdd Uear U00A UZaa
     };
 
     // Upgrades from effective object data

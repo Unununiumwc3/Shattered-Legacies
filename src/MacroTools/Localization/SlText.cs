@@ -47,4 +47,15 @@ public static class SlText
   public const string HintBotChoices = "Bots choose their turning points at random, so you can't predict what they will do.";
   public const string HintFork = "This map is an unofficial fork of Warcraft Legacies. You can find the original at {url}";
   public const string HintPatreon = "You can support the original Warcraft Legacies team on Patreon at {url}";
+
+  // Scourge: Lord Marrowgar quest & lore announcement (0.88.3)
+  public const string MarrowgarQuestTitle = "Distillation of the Fallen";
+  public const string MarrowgarQuestFlavour =
+    "Every fallen soldier claimed by the Scourge feeds the necromantic forges of Icecrown. Slay 300 enemy units to bind their shattered bones into a colossal guardian: Lord Marrowgar.";
+  public const string MarrowgarQuestRewardDesc =
+    "Awaken Lord Marrowgar (level 5) beside Icecrown Citadel and unlock his revival at the Altar of Darkness";
+  public const string MarrowgarQuestRewardFlavour =
+    "From the shattered remains of three hundred fallen soldiers, the necromancers of Icecrown raise Lord Marrowgar -- the living distillation of every life the Scourge has claimed.";
+  public const string MarrowgarAnnounce =
+    "|cff66ccffLord Marrowgar rises at Icecrown Citadel!|r Forged from the bones of three hundred fallen soldiers, the Scourge's colossal guardian marches to war.";
 }

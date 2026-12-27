@@ -1267,6 +1267,12 @@ AZak	main	used	Tentacle Slam	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\Co
 AZal	main	used	Nightmare	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNSleep.blp	UZa9
 AZam	main	used	Digestive Acid	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNDoom.blp	UZa9
 AZan	main	used	Nightmare Sleep	(Iso'rath Dummy)	ACsl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSleep.blp	-
+AZap	main	used	Bone Spike	(Lord Marrowgar)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNFreezeField.blp	UZaa
+AZaq	main	used	Cold Flame	(Lord Marrowgar)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNBlueImmolationOn.blp	UZaa
+AZar	main	used	Bone Splice	(Lord Marrowgar)	ANca	yes	-	undead	ReplaceableTextures\CommandButtons\BTNRaiderCleavingAttackPassive.blp	UZaa
+AZas	main	used	Bone Armor	(Lord Marrowgar)	AUts	-	-	undead	ReplaceableTextures\CommandButtons\BTNIceShardPassive.blp	UZaa
+AZat	main	used	Bone Storm	(Lord Marrowgar)	AOww	yes	-	undead	ReplaceableTextures\CommandButtons\BTNSoulArmor.blp	UZaa
+AZau	main	used	Bone Spike Stun	(Marrowgar Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
 AZb0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	nZb0
 AZb1	main	unused	Harvest	(Teal - Fel Orc Peon) (green worker)	ANha	-	-	other	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 AZb2	main	used	Self Destruct	-	AIha	-	-	other	ReplaceableTextures\CommandButtons\BTNSelf_Destruct.blp	nZbe
@@ -1598,7 +1604,7 @@ AZzf	main	used	Aegis of Ragaros	(Majordomo Executus, Yellow)	ACds	yes	-	human	Re
 Aabs	main	used	Absorb Mana	(Scourge-Destroyer)	Aabs	-	-	undead	ReplaceableTextures\CommandButtons\BTNAbsorbMagic.blp	u02W,ubsp
 Aakb	main	used	War Drums	(Kodo Beast)	Aakb	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNDrum.blp	o06Q
 Aam2	main	used	Anti-magic Shell	(Scourge) - Banshee)	Aam2	-	-	undead	ReplaceableTextures\CommandButtons\BTNAntiMagicShell.blp	uban
-Aamk	main	used	Attribute Bonus	(All Heroes)	Aamk	yes	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNStatUp.blp	E002,E005,E00A,E00F,E00H,E016,+164
+Aamk	main	used	Attribute Bonus	(All Heroes)	Aamk	yes	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNStatUp.blp	E002,E005,E00A,E00F,E00H,E016,+165
 Aams	main	used	Anti-magic Shell	(Twilight, Illidari, Nzoth)	Aams	-	-	undead	ReplaceableTextures\CommandButtons\BTNAntiMagicShell.blp	nnsw
 Aap1	main	used	Disease Cloud	(Red - Abomination/Zombie)	Aap1	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	n08G,nfgl,nzom,uZfc,uabo
 Aap2	main	used	Disease Cloud	(Plague Ward)	Aap2	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	uplg
@@ -1714,7 +1720,7 @@ Arsk	main	used	Resistant Skin	(Brown - Mountain Giant)	Arsk	-	-	nightelf	Replace
 Arst	main	used	Restore	(Red - Acolyte. Blue - Eredar Summoner)	Arst	-	-	undead	ReplaceableTextures\CommandButtons\BTNRepairOn.blp	u00D,u019,uZf1,uaco
 Asd2	main	unused	Kaboom!	(Clockwerk Goblin-Level 2)	Asd2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	ncg1
 Asd3	main	used	Kaboom!	(Clockwerk Goblin-Level 3)	Asd3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	ncg3
-Asdg	main	unused	Kaboom!	(Clockwerk Goblin-Level 1)	Asdg	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	ncgb
+Asdg	main	used	Kaboom!	(Clockwerk Goblin-Level 1)	Asdg	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	ncgb
 Ashm	main	used	Shadow Meld	-	Ashm	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAmbush.blp	nZp0,nZp1,nZp2,nZp3,nZs1,nass,+6
 Aslo	main	used	Slow	(Quel'Thalas-Sorceress, Warsong- Hexbinder)	Aslo	-	-	human	ReplaceableTextures\CommandButtons\BTNSlowOn.blp	hsor,n087,nZw4,nbzw,o05E
 Asp1	main	used	Sphere	(Light Blue - Maiev Summon) (Vengeance - Level 1)	Asp1	-	-	nightelf	-	e01A,espv
@@ -3590,7 +3596,7 @@ AImx	stock	used	Spell Immunity	(Item)	AImx	-	yes	other	ReplaceableTextures\Comma
 AImz	stock	unused	Item Mana Bonus (100)	-	AImz	-	yes	other	-	-
 AInd	stock	unused	Reanimation	(special campaign item)	AInd	-	yes	other	ReplaceableTextures\CommandButtons\BTNWandSkull.blp	-
 AInm	stock	unused	Item Strength Gain	(+2)	AInm	-	yes	other	ReplaceableTextures\CommandButtons\BTNTome.blp	-
-AInv	stock	used	Inventory	(Hero)	AInv	-	-	other	-	E002,E005,E00A,E00F,E00H,E00P,+188
+AInv	stock	used	Inventory	(Hero)	AInv	-	-	other	-	E002,E005,E00A,E00F,E00H,E00P,+189
 AIob	stock	used	Item Attack Frost Bonus	-	AIob	-	yes	other	ReplaceableTextures\CommandButtons\BTNOrbOfFrost.blp	ofro
 AIos	stock	unused	Item Slow	(Orb Version)	AIos	-	yes	other	ReplaceableTextures\CommandButtons\BTNSlow.blp	-
 AIp1	stock	unused	Generic Item-Rejuv Effect	-	AIp1	-	yes	other	ReplaceableTextures\CommandButtons\BTNMinorRejuvPotion.blp	-

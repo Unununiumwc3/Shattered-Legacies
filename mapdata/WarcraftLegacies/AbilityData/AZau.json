@@ -1,0 +1,209 @@
+{
+  "OldId": "ACtb",
+  "NewId": "AZau",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Bone Spike Stun"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Marrowgar Dummy)"
+    },
+    {
+      "Id": "amat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aani",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "amsp",
+      "Value": 99999
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 0
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Value": 0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Value": 9999,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "Ctb1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Ctb1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Ctb1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "Ctb1",
+      "Value": 0,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Value": 1.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "adur",
+      "Value": 1.35,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "adur",
+      "Value": 1.7,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "adur",
+      "Value": 2.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Value": 0.5,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Value": 0.7,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "ahdu",
+      "Value": 0.9,
+      "Type": 2
+    },
+    {
+      "Level": 4,
+      "Id": "ahdu",
+      "Value": 1.1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "atar",
+      "Value": "ground,vulnerable",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atar",
+      "Value": "ground,vulnerable",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atar",
+      "Value": "ground,vulnerable",
+      "Type": 3
+    },
+    {
+      "Level": 4,
+      "Id": "atar",
+      "Value": "ground,vulnerable",
+      "Type": 3
+    }
+  ]
+}

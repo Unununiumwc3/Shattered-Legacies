@@ -75,6 +75,8 @@ public static class ScourgeObjectInfo
     // [SL] 0.84.0 (N71): Early Ebon Blade unlocked by Scourge's "The Lich King's Knights" quest (carried into fallback).
     yield return new(SlObjects.UNIT_UZE0_ACHERUS_EBON_BLADE, 0, Altar);
     yield return new(SlObjects.UNIT_UZE1_THASSARIAN_EBON_BLADE, 0, new List<UnitCategory> { Tank, Fighter });
+    // [SL] 0.88.3: Lord Marrowgar unlocked by Scourge's 300-kill quest ("Distillation of the Fallen").
+    yield return new(SlObjects.UNIT_UZAA_LORD_MARROWGAR_SCOURGE, 0, new List<UnitCategory> { Tank, Fighter });
 
     //Upgrades
     yield return new(UPGRADE_RUBA_BANSHEE_ADEPT_TRAINING_SCOURGE_RESEARCH, Unlimited);

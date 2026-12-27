@@ -103,6 +103,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1966092622, new[] { 1433692515, 1433231724, 1429221452, 1315791207 } }, // u01N: Utic Umal U00L Nmag
       { 1968858416, new[] { 1431987505, 1431987506, 1431987507, 1431987508 } }, // uZe0: UZe1 UZe2 UZe3 UZe4
       { 1968858672, new[] { 1431987812, 1431987813, 1431986488 } }, // uZf0: UZfd UZfe UZa8
+      { 1969319780, new[] { 1429221425, 1432448610, 1432707442, 1429221441, 1431986529 } }, // uaod: U001 Uanb Uear U00A UZaa
     };
 
     // unit/hero type -> requirements (research or unit type; met = GetPlayerTechCount >= 1)
@@ -282,6 +283,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       { 1431986487, new[] { 1096442167, 1096442168, 1096442209 } }, // UZa7: AZa7 AZa8 AZaa
       { 1431986488, new[] { 1096114550, 1096115059, 1096119148, 1096116590, 1096904043 } }, // UZa8: AUav AUcs AUsl AUin Aamk
       { 1431986489, new[] { 1096442219, 1096442220, 1096442221, 1096904043 } }, // UZa9: AZak AZal AZam Aamk
+      { 1431986529, new[] { 1096442224, 1096442225, 1096442226, 1096442228, 1096904043 } }, // UZaa: AZap AZaq AZar AZat Aamk
       { 1431986737, new[] { 1096114550, 1093678926, 1096442476, 1093686359, 1096904043 } }, // UZb1: AUav A07N AZbl A0TW Aamk
       { 1431987505, new[] { 1096115822, 1096115829, 1096115299, 1096115300, 1096904043 } }, // UZe1: AUfn AUfu AUdc AUdd Aamk
       { 1431987506, new[] { 1096443185, 1093687860, 1096114542, 1096117363, 1096904043 } }, // UZe2: AZe1 A0Z4 AUan AUls Aamk

@@ -1,0 +1,248 @@
+{
+  "OldId": "AOww",
+  "NewId": "AZat",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 3
+    },
+    {
+      "Id": "arlv",
+      "Value": 6
+    },
+    {
+      "Id": "alsk",
+      "Value": 2
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Bone Storm"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Lord Marrowgar)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSoulArmor.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSoulArmor.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 3
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Bone Storm - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Lord Marrowgar whirls into a devastating storm of bone and frost, becoming immune to magic and dealing heavy damage per second to nearby enemy land units.|n|n|cffffcc00Level 1|r - 90 damage per second for 5 seconds.|n|cffffcc00Level 2|r - 135 damage per second for 6 seconds.|n|cffffcc00Level 3|r - 180 damage per second for 7 seconds."
+    },
+    {
+      "Level": 1,
+      "Id": "Oww1",
+      "Value": 90,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "Oww1",
+      "Value": 135,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "Oww1",
+      "Value": 180,
+      "Pointer": 1,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Value": 240,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Value": 240,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Value": 240,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Value": 5.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "adur",
+      "Value": 6.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "adur",
+      "Value": 7.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Value": 5.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Value": 6.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "ahdu",
+      "Value": 7.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Value": 75.0,
+      "Type": 2
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Value": 65.0,
+      "Type": 2
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Value": 55.0,
+      "Type": 2
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 150
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 150
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 150
+    },
+    {
+      "Level": 1,
+      "Id": "atar",
+      "Value": "enemies,ground,neutral,organic,structure",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atar",
+      "Value": "enemies,ground,neutral,organic,structure",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atar",
+      "Value": "enemies,ground,neutral,organic,structure",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Value": "Bone Storm - [|cffffcc00Level 1|r]",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Value": "Bone Storm - [|cffffcc00Level 2|r]",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Value": "Bone Storm - [|cffffcc00Level 3|r]",
+      "Type": 3
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Value": "Whirls into a storm of bone and frost, becoming immune to magic and dealing 90 damage per second to nearby enemy land units for 5 seconds.",
+      "Type": 3
+    },
+    {
+      "Level": 2,
+      "Id": "aub1",
+      "Value": "Whirls into a storm of bone and frost, becoming immune to magic and dealing 135 damage per second to nearby enemy land units for 6 seconds.",
+      "Type": 3
+    },
+    {
+      "Level": 3,
+      "Id": "aub1",
+      "Value": "Whirls into a storm of bone and frost, becoming immune to magic and dealing 180 damage per second to nearby enemy land units for 7 seconds.",
+      "Type": 3
+    }
+  ]
+}

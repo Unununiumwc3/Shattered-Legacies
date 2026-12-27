@@ -33,7 +33,7 @@ SL_BUILDINGS = ["oZk0", "oZk1", "oZk2", "oZk3", "oZk4", "oZk6", "oZk7", "hZk1", 
                 "eZo0", "eZo1", "eZa2", "eZa4",  # 0.84.0 (N61/N64) Satyrs of Satyrnaar + Sulfuron Spire
                 "uZo1", "oZoi", "oZoj", "oZxk", "oZxl",  # 0.88.0 Scourge Acherus + Troll regional barracks
                 "obar", "obea", "osld", "oalt", "otal", "o02V", "u01N",  # 0.84.0 WL buildings extended with fork units/heroes
-                "e00R", "eate", "h07B"]  # 0.87.0 (N19/N48): EZa0 Maiev, EZa1 Purged Illidan, HZa2 Archaedas
+                "e00R", "eate", "h07B", "uaod"]  # 0.87.0/0.88.3: EZa0 Maiev, EZa1 Purged Illidan, HZa2 Archaedas, UZaa Lord Marrowgar
 ABIL = os.path.join(us.ROOT, "mapdata", "WarcraftLegacies", "AbilityData")
 BUILDING_CATS = {"TownHall", "Keep", "Castle", "GilneasManor", "Shipyard", "Lighthouse", "Farm", "Altar", "Specialist",
                  "SiegeWorkshop", "Barracks", "Research", "Magic", "Tower", "Shop", "Teleport", "FlyingBuilding"}
