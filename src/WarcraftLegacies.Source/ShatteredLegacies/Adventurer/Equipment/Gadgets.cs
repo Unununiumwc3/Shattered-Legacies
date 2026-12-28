@@ -104,47 +104,51 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       return IsUnitType(u, UNIT_TYPE_PEON) || !BlzGetUnitWeaponBooleanField(u, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0);
     }
 
-    internal static void OpenGadgetMenu()
+    // 0.89.2: the two buttons of the League Office (at most two items with an active ability can be worn)
+    private static EquipCatalog.EquipDef Worn(int n)
     {
-      var owner = AdventurerState.Owner;
-      if (owner == null || !AdventurerState.IsHuman)
+      if (!HeroBag.IsPatch3)
       {
-        return;
+        return null;
       }
 
       EquipCatalog.EnsureLoaded();
-      var actives = new List<EquipCatalog.EquipDef>();
       for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
       {
         var d = EquipCatalog.Get(Loadout.EquippedItemIds[i]);
         if (d != null && d.HasActive)
         {
-          actives.Add(d);
+          if (n == 0)
+          {
+            return d;
+          }
+
+          n--;
         }
       }
 
-      if (actives.Count == 0)
-      {
-        Tell.NoteBrann("No active gadgets or trinkets equipped.");
-        return;
-      }
-
-      var labels = new List<string>();
-      for (var i = 0; i < actives.Count; i++)
-      {
-        var d = actives[i];
-        var cd = RemainingCooldown(d.IdStr);
-        labels.Add(d.Name + (cd > 0 ? " (CD " + I2S(cd) + "s)" : " (Ready)"));
-      }
-
-      MenuDialog.Show(owner, "Active Gadgets & Trinkets", labels, idx =>
-      {
-        if (idx >= 0 && idx < actives.Count)
-        {
-          ActivateGadget(actives[idx]);
-        }
-      });
+      return null;
     }
+
+    internal static string NameOf(int n)
+    {
+      var d = Worn(n);
+      return d == null ? "" : d.Name;
+    }
+
+    internal static string StateOf(int n)
+    {
+      var d = Worn(n);
+      if (d == null)
+      {
+        return "";
+      }
+
+      var cd = RemainingCooldown(d.IdStr);
+      return "Uses the item Brann wears.|n|n" + (cd > 0 ? "|cffff4040Ready in " + I2S(cd) + " s.|r" : "|cff80ff80Ready.|r");
+    }
+
+    internal static void Use(int n) => ActivateGadget(Worn(n));
 
     private static int RemainingCooldown(string idStr)
     {

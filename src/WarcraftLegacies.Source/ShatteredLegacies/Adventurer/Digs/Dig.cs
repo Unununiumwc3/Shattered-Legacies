@@ -239,6 +239,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       : type == TypeHauntedCamp ? "Haunted Camp"
       : "Broken Statue";
 
+    internal static string Describe() => "|cffffcc00Dig:|r " + Anchors.SiteNames[SiteIndex] + " -- " + (SiteRevealed
+      ? TypeName(SiteType) + ", the place is open"
+      : "go into the circle and use Survey [D] until it is green") + ".";
+
     internal static void ReportStatus()
     {
       if (!HasActive)

@@ -342,7 +342,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var burst = ComputeWeakPointDamage(GetUnitState(enc.Unit, UNIT_STATE_MAX_LIFE), true, 0f);
         UnitDamageTarget(AdventurerState.Hero, enc.Unit, burst, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl", GetUnitX(enc.Unit), GetUnitY(enc.Unit)));
-        Tell.NoteBrann("Weak Point hit! (" + I2S(R2I(burst)) + " damage)");
+        Tell.Now("Weak Point hit! (" + I2S(R2I(burst)) + " damage)");
         return true;
       }
 
@@ -381,7 +381,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
       else
       {
-        Tell.NoteBrann(enc.Name + " Break Bar: " + I2S(enc.BarPipsLeft) + " pip(s) left.");
+        NoteFight(enc, enc.Name + " Break Bar: " + I2S(enc.BarPipsLeft) + " left.");
       }
 
       return true;
@@ -405,7 +405,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         SetUnitInvulnerable(enc.Unit, true);
       }
 
-      Tell.NoteBrann(enc.Name + " casting! Break Bar: " + I2S(enc.BarMaxPips) + " pip(s) -- interrupt with Blunderbuss!");
+      NoteFight(enc, enc.Name + " casts! Interrupt with Blunderbuss [Q], " + I2S(enc.BarMaxPips) + (enc.BarMaxPips == 1 ? " hit." : " hits."));
+    }
+
+    // 0.89.2: only while Brann is at the fight -- Ironforge fought Ironaya and he read it on the other side of the world
+    private static void NoteFight(BossEncounter enc, string text)
+    {
+      if (enc.Unit != null && AdventurerUtil.HeroWithin(GetUnitX(enc.Unit), GetUnitY(enc.Unit), 2000f))
+      {
+        Tell.Now(text);
+      }
     }
 
     internal static void OpenWeakPoint(BossEncounter enc)

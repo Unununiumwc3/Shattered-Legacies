@@ -107,6 +107,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     internal static void ResetForTest()
     {
+      JournalQuest.Open.Clear();
       Started = false;
       Completed = false;
       DidLochModanDig = false;

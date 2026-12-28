@@ -120,7 +120,9 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
   `void_dungeons.py --check`, `dungeon_content.py --check`, `food_rules.py --check` (heroes cost no food, CP
   tooltips; re-run `food_rules.py` after any generator that writes heroes or CPs).
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,
-  `lua_check.py artifacts/war3map.lua` and `delegate_check.py`.
+  `lua_check.py artifacts/war3map.lua` and `delegate_check.py`. Without a build (0.89.2):
+  `tools/shattered-legacies/lua_build_check.sh` converts the map to Lua and finds lost variables; run `delegate_check.py` on its
+  `out.lua`.
 - Python tools: `freeze_stackdump_check.py` after changes to `freeze_stackdump.py`.
 - WL's own tests (`test/`, xUnit) run with `dotnet test` (needs NuGet -- works on Mac and in the sbx sandbox, not in
   chat sandboxes without NuGet); `WarcraftLegacies.Map.Tests` needs `dotnet build src/WarcraftLegacies.Source` first
@@ -140,7 +142,7 @@ objects), `dungeon_content.py` (creeps and props -> `Units/Dungeon_Content.json`
 into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`,
 `gen_spells.py` (rules in `spell_rules.txt`), `content_index.py` (`Content/`), `patch3_catalog.py` (3.0 map: `*.patch3` folders, `Patch3Catalog.g.cs`), `content_0883.py` (Demon Gates without upgrade
 buttons), `adventurer.py` (Brann units, abilities, items, 3.0 equipment, `LinesCore.g.cs`), `dig_sites.py` (31 dig sites
--> `Anchors.g.cs`). `terrain/exodar_move.py` was a one-shot (0.87.0).
+-> `Anchors.g.cs`), `sea_routes.py` (prints the ship routes of `Routes.cs`). `terrain/exodar_move.py` was a one-shot (0.87.0).
 
 ## How we work
 

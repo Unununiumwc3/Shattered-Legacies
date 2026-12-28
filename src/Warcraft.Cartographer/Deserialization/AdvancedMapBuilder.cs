@@ -107,13 +107,13 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
       ApplyMigrations(map);
     }
 
+    if (map.Info != null)
+    {
+      map.Info.MapName += options.TitleSuffix; // [SL] 0.89.2: " [classic]" for the map without 3.0 data
+    }
+
     if (IsPatch3)
     {
-      if (map.Info != null)
-      {
-        map.Info.MapName += Patch3Data.TitleSuffix;
-      }
-
       Patch3Data.Add(map, options.Patch3UnitDataPath, options.Patch3AbilityDataPath,
         options.Patch3ItemDataPath, options.Patch3BuffDataPath);
     }

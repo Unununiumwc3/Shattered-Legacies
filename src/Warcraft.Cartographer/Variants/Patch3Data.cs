@@ -12,7 +12,6 @@ namespace Warcraft.Cartographer.Variants;
 public static class Patch3Data
 {
   public const string Name = "patch3";
-  public const string TitleSuffix = " [3.0]";
 
   public static void Add(Map map, string? unitDirectory, string? abilityDirectory,
     string? itemDirectory = null, string? buffDirectory = null)

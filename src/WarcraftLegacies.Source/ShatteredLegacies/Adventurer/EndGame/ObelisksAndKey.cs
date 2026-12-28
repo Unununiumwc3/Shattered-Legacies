@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
-using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
@@ -14,7 +13,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
   // 0.89.0: Six Obelisks, One Key, Plan B Text Map Window.
   // - Draws 6 obelisks (4 of first 5 regions + 2 of Northrend/Outland/Nerubian) and 1 random key anchor.
   // - Reading an obelisk: 8 s channel, global 10 s beam, hunter alarm, +300 XP, +1 Favor, uncovers map tiles.
-  // - Digging for the key via Field Journal: 8 s channel, 3-turn cooldown (G35), 300 hit radius -> grants HasKey.
+  // - Digging for the key via the League Office: 8 s channel, 3-turn cooldown (G35), 300 hit radius -> grants HasKey.
   internal static class ObelisksAndKey
   {
     internal const int TotalObelisks = 6;
@@ -222,26 +221,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       }
     }
 
-    // Plan B Map Window as text dialog (T4 safe variant; frame pictures behind Features.BrannMapWindow)
-    internal static void OpenMapBook()
+    // 0.89.2: the Keeper's Map is the tooltip of its button in the League Office; the click digs
+    internal static string MapText()
     {
-      if (AdventurerState.Owner == null) return;
-      var tiles = OpenTilesCount(ObelisksRead);
       var hint = ObelisksRead >= 6
-        ? "X marks the spot: " + KeySiteName + " (" + I2S(R2I(KeyX)) + ", " + I2S(R2I(KeyY)) + ")"
-        : (ObelisksRead >= 3 ? "Zone contour visible: " + KeySiteName : "Landmarks faint -- read more obelisks.");
-
-      var labels = new List<string>
-      {
-        "Dig for Mimiron's Key here (CD: turn " + I2S(NextKeyDigTurn) + ")"
-      };
-      MenuDialog.Show(AdventurerState.Owner,
-        "Keeper's Map -- Obelisks: " + I2S(ObelisksRead) + "/6 | Tiles: " + I2S(tiles) + "/16\n" + hint,
-        labels,
-        idx =>
-        {
-          if (idx == 0) DigForKeyNow();
-        });
+        ? "The key lies in " + KeySiteName + " (" + I2S(R2I(KeyX)) + ", " + I2S(R2I(KeyY)) + ")."
+        : ObelisksRead >= 3 ? "The key lies somewhere in " + KeySiteName + "." : "Too faint: read more obelisks.";
+      return "Obelisks read: |cffffffff" + I2S(ObelisksRead) + " of 6|r.|n" + (HasKey ? "You carry Mimiron's Key." : hint
+        + "|n|nClick: dig for the key where Brann stands (8 s, next try in turn " + I2S(NextKeyDigTurn) + ").");
     }
 
     private static void Tick()

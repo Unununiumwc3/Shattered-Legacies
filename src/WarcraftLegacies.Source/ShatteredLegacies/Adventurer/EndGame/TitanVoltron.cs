@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
@@ -10,7 +11,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
   // 0.89.0: V0-L7R-0N combat titan transporter.
   // - Empty: speed 0, weapons off, grey tint, "V0-L7R-0N (empty)".
   // - Loaded: speed 230, weapons on, normal/frost tint, 4 abilities + Weapons Online passive.
-  // - Two ways in: the cargo hold (Load, object data) and "Board" in the Field Journal within 400 (0.89.1: he is hidden and
+  // - Two ways in: the cargo hold (Load, object data) and the button "Board or leave" within 400 (0.89.1: he is hidden and
   //   carried along by the script; the titan has the journal too, there he leaves again).
   // - Wreck (hZj6) left on destruction; rebuildable by Brann (200g, 2 Favor, 3+losses turns).
   internal static class TitanVoltron
@@ -50,6 +51,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       _scriptBoarded = false;
       AddWeapons();
       ApplyEmptyState(undeadTint);
+      CommandButtons.OnClick(AdventurerConfig.TitanBoardId, 0, c => BoardOrLeave());
 
       if (_castTrig == null)
       {
@@ -201,7 +203,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
     // (0.89.0) also reset every cooldown -- in and out was a new salvo.
     private static void AddWeapons()
     {
-      UnitAddAbility(Titan, AdventurerConfig.FieldJournalId);
+      UnitAddAbility(Titan, AdventurerConfig.TitanBoardId);
       UnitAddAbility(Titan, AdventurerConfig.TitanWeaponsOnlineId);
       UnitAddAbility(Titan, AdventurerConfig.TitanRocketId);
       UnitAddAbility(Titan, AdventurerConfig.TitanLaserId);
@@ -268,6 +270,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       Wreck = CreateUnit(AdventurerState.Owner, AdventurerConfig.TitanWreckId, tx, ty, 270f);
       SetUnitInvulnerable(Wreck, true); // nobody can take the repair away from him
       Tell.Story("V0-L7R-0N Falls", "The great titan collapses in a shower of bronze sparks. Its wreck can still be rebuilt.");
+    }
+
+    // 0.89.2: one button on the titan and one in the League Office
+    internal static string ButtonTitle() => Wreck != null
+      ? (RebuildReadyTurn > 0 ? "" : "Rebuild V0-L7R-0N (" + I2S(RebuildGold) + " gold, " + I2S(RebuildFavor) + " Favor)")
+      : CanBoardOrLeave() ? (_scriptBoarded ? "Leave V0-L7R-0N" : "Board V0-L7R-0N") : "";
+
+    internal static void UseButton()
+    {
+      if (Wreck != null)
+      {
+        TryRebuildWreck();
+      }
+      else
+      {
+        BoardOrLeave();
+      }
     }
 
     internal static bool TryRebuildWreck()

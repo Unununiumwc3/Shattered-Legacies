@@ -111,3 +111,40 @@ Frame "TEXT" "BoxedTextValue" {
    FontShadowColor 0.0 0.0 0.0 0.9,
    FontShadowOffset 0.001 -0.001,
 }
+
+// -- the tracker left of the scoreboard (0.89.2): the scoreboard's own look, "BoxedText" is its box -------
+Frame "TEXT" "TrackerTitle" {
+   DecorateFileNames,
+   FrameFont "MasterFont", 0.0115, "",
+   FontJustificationH JUSTIFYCENTER,
+   FontJustificationV JUSTIFYMIDDLE,
+   FontFlags "FIXEDSIZE",
+   FontColor 0.99 0.827 0.0705 1.0,
+   FontDisabledColor 0.99 0.827 0.0705 1.0,
+   FontShadowColor 0.0 0.0 0.0 0.9,
+   FontShadowOffset 0.001 -0.001,
+}
+
+Frame "TEXT" "TrackerLeft" {
+   DecorateFileNames,
+   FrameFont "MasterFont", 0.0105, "",
+   FontJustificationH JUSTIFYLEFT,
+   FontJustificationV JUSTIFYTOP,
+   FontFlags "FIXEDSIZE",
+   FontColor 1.0 1.0 1.0 1.0,
+   FontDisabledColor 1.0 1.0 1.0 1.0,
+   FontShadowColor 0.0 0.0 0.0 0.9,
+   FontShadowOffset 0.001 -0.001,
+}
+
+Frame "TEXT" "TrackerRight" {
+   DecorateFileNames,
+   FrameFont "MasterFont", 0.0105, "",
+   FontJustificationH JUSTIFYRIGHT,
+   FontJustificationV JUSTIFYTOP,
+   FontFlags "FIXEDSIZE",
+   FontColor 1.0 1.0 1.0 1.0,
+   FontDisabledColor 1.0 1.0 1.0 1.0,
+   FontShadowColor 0.0 0.0 0.0 0.9,
+   FontShadowOffset 0.001 -0.001,
+}

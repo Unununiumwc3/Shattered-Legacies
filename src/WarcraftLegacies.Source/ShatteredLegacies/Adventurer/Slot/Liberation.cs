@@ -168,14 +168,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       LiberationsCount++;
 
       // Spawn 4 militia with 90 s timed life for the recipient so the CP is not recaptured in the next second
-      for (var i = 0; i < MilitiaCount; i++)
-      {
-        var angle = i * 1.570796f;
-        var mx = x + 160f * Cos(angle);
-        var my = y + 160f * Sin(angle);
-        var m = CreateUnit(recipient, AdventurerConfig.MilitiaUnitId, mx, my, 270f);
-        UnitApplyTimedLife(m, AdventurerConfig.TimedLifeBuffId, MilitiaDuration);
-      }
+      RegionalMilitia.Raise(recipient, x, y, MilitiaCount, MilitiaDuration);
 
       // Reward Brann: 40 gold + 1 Favor
       if (AdventurerState.Owner != null)
@@ -188,12 +181,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       if (recipientSlot >= 0)
       {
         AidLedger.Record(recipient, cpValue * 10);
-        Tell.Note(recipient, "Brann Bronzebeard liberated " + cpName + " in your name. Four League militia hold the ground.");
-        Tell.NoteBrann("Liberated " + cpName + " (+40 gold, +1 Favor). Next liberation in " + I2S(CooldownTurns) + " turns.");
+        Tell.Note(recipient, "Brann Bronzebeard liberated " + cpName + " in your name. Four of the militia hold the ground.");
+        Tell.NoteBrann("Freed " + cpName + " for " + AdventurerUtil.FactionName(recipientSlot) + " (+40 gold, +1 Favor, again in " + I2S(CooldownTurns) + " turns).");
       }
       else
       {
-        Tell.NoteBrann("Liberated " + cpName + " for the locals (+40 gold, +1 Favor). Next liberation in " + I2S(CooldownTurns) + " turns.");
+        Tell.NoteBrann("Freed " + cpName + " for the locals (+40 gold, +1 Favor, again in " + I2S(CooldownTurns) + " turns).");
       }
 
       AiApi.LogPin("brann liberated CP=" + cpName + " -> P" + I2S(recipientSlot + 1));

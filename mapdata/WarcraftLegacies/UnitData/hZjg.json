@@ -1,5 +1,5 @@
 {
-  "OldId": "hpea",
+  "OldId": "nmrk",
   "NewId": "hZjg",
   "Unk": [
     0
@@ -8,7 +8,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Route Master"
+      "Value": "Travel Master"
     },
     {
       "Id": "unsf",
@@ -55,9 +55,48 @@
       "Value": "Avul"
     },
     {
-      "Id": "ubui",
+      "Id": "upat",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "uubs",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ushu",
+      "Type": 3,
+      "Value": "Shadow"
+    },
+    {
+      "Id": "ushb",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umki",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "usei",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "useu",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "unbm",
+      "Value": 0
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.2
     },
     {
       "Id": "umdl",
@@ -72,7 +111,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Arranges Explorers' League passage along Azeroth's travel routes for Favor."
+      "Value": "Arranges passage by ship, gryphon or zeppelin for Favor: one button for each destination."
     }
   ]
 }

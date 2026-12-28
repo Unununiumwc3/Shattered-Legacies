@@ -24,7 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
 
       AdventurerConfig.EnsureIds();
-      // 0.89.1: counted in the Field Journal, no item: after six digs his whole inventory was full of old stones
+      // 0.89.1: counted (the tracker and the smith show it), no item: after six digs his whole inventory was full of old stones
       Counts[themeIndex]++;
       Stock[themeIndex]++;
 

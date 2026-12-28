@@ -1,29 +1,15 @@
 using MacroTools.Extensions;
-using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
   // 0.89.0: Weighted loyalty counter:
   // Default weights stored in half-points so integer math stays exact:
   // Normal contracts: S=1.0 (2), M=2.0 (4), L=3.0 (6). Ironforge DW commissions: half weight (S=0.5 (1), M=1.0 (2), L=1.5 (3)).
-  // Scoreboard line: "Explorers' League: Quel'thalas 3, Ironforge 1.5" or "Explorers' League: Sworn to Quel'thalas".
+  // Line of the dump (the tracker shows the first of them): "Explorers' League: Quel'thalas 3, Ironforge 1.5" or "Explorers' League: Sworn to Quel'thalas".
   internal static class Loyalty
   {
     internal static int[] NormalWeightsHalfPts = { 2, 4, 6 }; // S=1, M=2, L=3 (x2)
     internal static int[] DwarvenWeightsHalfPts = { 1, 2, 3 }; // Ironforge commissions = half (x2)
-
-    private static bool _setup;
-
-    internal static void Setup()
-    {
-      if (_setup)
-      {
-        return;
-      }
-
-      _setup = true;
-      ScoreboardLines.Add(FormatScoreboardLine);
-    }
 
     internal static int ComputeWeightHalfPts(int size, bool isDwarvenCommission)
     {

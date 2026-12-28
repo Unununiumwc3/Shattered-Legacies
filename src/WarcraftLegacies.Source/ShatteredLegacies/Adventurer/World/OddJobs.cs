@@ -43,6 +43,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       ReportStatus();
     }
 
+    internal static string Describe() => "|cffffcc00Odd Job:|r boundary stones in " + Anchors.SiteNames[SiteIndex] + " ("
+      + I2S(FoundStones) + " of " + I2S(TotalStones) + "), find them with Survey [D].";
+
     internal static void ReportStatus()
     {
       if (!HasActive)

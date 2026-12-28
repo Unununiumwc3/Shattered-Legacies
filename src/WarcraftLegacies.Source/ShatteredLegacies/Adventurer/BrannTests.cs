@@ -105,7 +105,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       if (what == "titan")
       {
         TitanVoltron.Spawn(x, y, false);
-        Say(p, "|cffffcc00-testkit titan:|r V0-L7R-0N for Brann's player. Board with Load, or in the Field Journal within 400.");
+        Say(p, "|cffffcc00-testkit titan:|r V0-L7R-0N for Brann's player. Board with Load, or with its button within 400.");
         return true;
       }
 

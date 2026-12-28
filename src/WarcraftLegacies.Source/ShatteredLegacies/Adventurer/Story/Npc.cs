@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 {
-  // 0.89.0: proximity & click trigger for Explorers' League NPCs.
+  // 0.89.0: proximity & click trigger for Explorers' League NPCs. 0.89.2: buildings with a unit's model (as peasants they were
+  // counted as idle workers) and a "Talk" button; Hint is its tooltip.
   // One repeating 0.5 s check across all registered NPCs; no per-NPC regions or triggers.
   internal sealed class Npc
   {
@@ -14,6 +16,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
     internal float X;
     internal float Y;
     internal string LineKey;
+    internal string Hint = "";
     internal bool Spoken;
     internal bool Inside;
     internal bool HasExclamation;
@@ -28,7 +31,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
     private const float LeaveDist = 600f;
     private static List<Npc> _all = new();
     private static AiRepeat _tickTask;
-    private static trigger _selectTrig;
 
     internal static void Setup()
     {
@@ -39,9 +41,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 
       _tickTask = AiApi.Every("brann npcs", 0.5f, Tick);
 
-      _selectTrig = CreateTrigger();
-      TriggerRegisterPlayerUnitEvent(_selectTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SELECTED, null);
-      TriggerAddAction(_selectTrig, () => AiApi.Safe("brann npc select", OnSelected));
+      CommandButtons.OnClick(AdventurerConfig.TalkButtonId, 0, c => OnTalk(c.Building, c.Index));
+      CommandButtons.OnSelected(c => OnSelected(c.Building));
     }
 
     internal static Npc Spawn(string id, string name, int unitTypeId, float x, float y, string lineKey,
@@ -188,36 +189,49 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       }
     }
 
-    private static void OnSelected()
+    private static Npc Find(unit u)
     {
-      var u = GetTriggerUnit();
-      var hero = AdventurerState.Hero;
-      if (u == null || !AdventurerUtil.IsAlive(hero))
+      for (var i = 0; i < _all.Count; i++)
+      {
+        if (_all[i].Unit == u)
+        {
+          return _all[i];
+        }
+      }
+
+      return null;
+    }
+
+    private static void OnSelected(unit u)
+    {
+      var npc = Find(u);
+      if (npc != null)
+      {
+        CommandButtons.Text(AdventurerConfig.TalkButtonId, 0, "Talk to " + npc.Name,
+          (npc.Hint == "" ? "" : npc.Hint + "|n|n") + "Bring Brann here first.", "");
+      }
+    }
+
+    private static void OnTalk(unit u, int index)
+    {
+      var npc = Find(u);
+      if (npc == null)
       {
         return;
       }
 
-      for (var i = 0; i < _all.Count; i++)
+      if (!AdventurerUtil.HeroWithin(npc.X, npc.Y, ReachDist))
       {
-        var npc = _all[i];
-        if (npc.Unit != u)
-        {
-          continue;
-        }
-
-        if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), npc.X, npc.Y) <= ReachDist * ReachDist)
-        {
-          if (npc.OnSelect != null)
-          {
-            npc.OnSelect();
-          }
-          else if (!string.IsNullOrEmpty(npc.LineKey))
-          {
-            Tell.PlayKey(AdventurerState.Owner, npc.LineKey);
-          }
-        }
-
-        return;
+        AdventurerUtil.PingForBrann(npc.X, npc.Y);
+        Tell.NoteBrann("Brann has to stand beside " + npc.Name + ".");
+      }
+      else if (npc.OnSelect != null)
+      {
+        npc.OnSelect();
+      }
+      else if (!string.IsNullOrEmpty(npc.LineKey))
+      {
+        Tell.PlayKey(AdventurerState.Owner, npc.LineKey);
       }
     }
   }

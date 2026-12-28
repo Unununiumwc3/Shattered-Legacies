@@ -42,8 +42,8 @@ internal sealed class MapCommand<T> : Command where T : MapCommandContext
     // [SL] 0.88.3
     Option<string> variantOption = new("--variant")
     {
-      Description = "'patch3' builds a separate map file that uses the game data of patch 3.0 (Forsaken Kingdom). " +
-        "When omitted, the normal map is built."
+      Description = "'patch3' uses the game data of patch 3.0 (Forsaken Kingdom); 'classic' builds a second map file " +
+        "'...-classic' without it. When omitted: patch3 for a map that has .patch3 folders (0.89.2), else classic."
     };
 
     Add(mapNameArg);

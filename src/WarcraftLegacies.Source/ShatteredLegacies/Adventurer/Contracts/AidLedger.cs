@@ -3,7 +3,6 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
-using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
@@ -22,18 +21,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     }
 
     internal static List<Entry> Records = new();
-    private static bool _setup;
-
-    internal static void Setup()
-    {
-      if (_setup)
-      {
-        return;
-      }
-
-      _setup = true;
-      ScoreboardLines.Add(FormatTrackerLine);
-    }
 
     internal static void Record(player beneficiary, int av)
     {
@@ -147,46 +134,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       var avg = total / (float)goodTeams.Count;
       var pct = FeePercentPure(TeamAv(clientTeam.Name, turn), avg, out blocksLarge);
       return (baseFee * pct) / 100;
-    }
-
-    private static string FormatTrackerLine()
-    {
-      if (!AdventurerState.Active || !AdventurerState.IsHuman || Records.Count == 0)
-      {
-        return null;
-      }
-
-      var turn = GameTimeManager.Turn;
-      var sums = new Dictionary<string, int>();
-      var cutoff = turn - WindowTurns;
-      for (var i = 0; i < Records.Count; i++)
-      {
-        var r = Records[i];
-        if (r.Turn < cutoff)
-        {
-          continue;
-        }
-
-        sums[r.TeamName] = (sums.TryGetValue(r.TeamName, out var prev) ? prev : 0) + r.Av;
-      }
-
-      if (sums.Count == 0)
-      {
-        return null;
-      }
-
-      var parts = "";
-      foreach (var kv in sums)
-      {
-        if (kv.Value <= 0)
-        {
-          continue;
-        }
-
-        parts += (parts.Length > 0 ? ", " : "") + kv.Key + " " + I2S(kv.Value);
-      }
-
-      return parts.Length > 0 ? "League Aid (20t): " + parts : null;
     }
 
     internal static void ResetForTest()

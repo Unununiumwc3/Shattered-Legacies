@@ -318,6 +318,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     internal static void ResetForTest()
     {
+      JournalQuest.Open.Clear();
       Stop();
       _q2 = null;
       _q3 = null;

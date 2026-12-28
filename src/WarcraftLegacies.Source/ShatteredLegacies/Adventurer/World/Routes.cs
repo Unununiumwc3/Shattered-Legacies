@@ -9,8 +9,9 @@ using WarcraftLegacies.Source.ShatteredLegacies.Events;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: Brann's paid travel routes.
-  // 3 s channel -> hero hidden (AdventurerUtil.Hide) -> moving visual along line -> Show at destination -> 3 s attack lock.
+  // 0.89.0: Brann's paid travel routes: 3 s to board -> hero hidden (AdventurerUtil.Hide) -> a vehicle carries the camera along
+  // the way -> Show at the destination -> 3 s attack lock. The docks and their buttons: TravelMasters.cs.
+  // 0.89.2: a ship on water (way points from tools/.../content/sea_routes.py), a gryphon or a zeppelin with the cloud below it.
   internal static class Routes
   {
     internal sealed class RouteDef
@@ -29,44 +30,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       internal bool OnlyWhileSpanSealed;
       internal bool GryphonOrLedge;
       internal string LineKey;
-      internal unit MasterA;
-      internal unit MasterB;
+      internal string Vehicle = Zeppelin;
+      internal float[] Way = new float[0]; // x, y, x, y ... between A and B
     }
+
+    internal const string Ship = "units\\creeps\\HumanTransportShip\\HumanTransportShip.mdl";
+    internal const string Gryphon = "units\\human\\GryphonRider\\GryphonRider.mdl";
+    internal const string Zeppelin = "units\\creeps\\GoblinZeppelin\\GoblinZeppelin.mdl";
+    private const float WaterLevel = 38f; // height of the sea (Environment.json, WaterHeight 1)
+    private const string Cloud = "Abilities\\Spells\\Human\\CloudOfFog\\CloudOfFog.mdl";
 
     private static List<RouteDef> _defs = new();
-    private static trigger _selectTrig;
     private static bool _channelling;
-    private static effect _transitFx;
-    private static dialog _dialog;
-    private static trigger _dlgTrig;
-    private static button _btnTravel;
-    private static button _btnCancel;
-    private static RouteDef _pendingRoute;
-    private static bool _pendingFromA;
-    private static AiRepeat _transitTask;
+    private static effect _cloudFx;
+    private static effect _vehicleFx;
+    private static timer _flight;
+    private static List<float> _px = new(); // the way of this journey
+    private static List<float> _py = new();
+    private static float _length;
     internal static bool CrossedOnce;
 
-    internal static void Setup()
-    {
-      if (!AdventurerState.IsHuman || AdventurerState.Owner == null)
-      {
-        return;
-      }
-
-      AdventurerConfig.EnsureIds();
-      InitTable();
-
-      for (var i = 0; i < _defs.Count; i++)
-      {
-        var r = _defs[i];
-        r.MasterA = SpawnMaster(r.Id + ": " + r.NameA + " -> " + r.NameB, r.Ax, r.Ay);
-        r.MasterB = SpawnMaster(r.Id + ": " + r.NameB + " -> " + r.NameA, r.Bx, r.By);
-      }
-
-      _selectTrig = CreateTrigger();
-      TriggerRegisterPlayerUnitEvent(_selectTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SELECTED, null);
-      TriggerAddAction(_selectTrig, () => AiApi.Safe("brann dock select", OnSelected));
-    }
+    internal static bool Busy => _channelling || AdventurerState.InTransit;
 
     internal static void InitTable()
     {
@@ -80,14 +64,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R1", NameA = "Menethil Harbour", NameB = "Theramore",
         Ax = 12992f, Ay = -2048f, Bx = -7232f, By = -9856f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = DungeonObjects.TheramoreIsle,
-        FavorCost = 2, DurationSec = 35f, LineKey = "dock.r1"
+        FavorCost = 2, DurationSec = 35f, LineKey = "dock.r1",
+        Vehicle = Ship,
+        Way = new[]
+        {
+          12416f, -1664f, 11136f, -2688f, 8832f, -2944f, 8320f, -3456f, 7040f, -3456f, 6784f, -3712f, 3968f, -3712f,
+          3200f, -3200f, 2176f, -3200f, 640f, -3712f, -384f, -4736f, -1920f, -4736f, -4736f, -7552f, -5504f, -8576f,
+          -5760f, -9856f, -6528f, -10624f, -7296f, -10368f
+        }
       });
       _defs.Add(new RouteDef
       {
         Id = "R2", NameA = "Booty Bay", NameB = "Ratchet",
         Ax = 10432f, Ay = -22272f, Bx = -10880f, By = -4032f,
         CpA = UNIT_N00L_BOOTY_BAY, CpB = UNIT_N0A6_RATCHET,
-        FavorCost = 2, DurationSec = 35f, LineKey = "dock.r2"
+        FavorCost = 2, DurationSec = 35f, LineKey = "dock.r2",
+        Vehicle = Ship,
+        Way = new[]
+        {
+          8576f, -21888f, 6528f, -19840f, 5504f, -17792f, 1408f, -13952f, 1152f, -12416f, -1152f, -10112f, -2944f,
+          -9856f, -4480f, -8320f, -6016f, -8320f, -9600f, -5248f, -9600f, -4736f, -10112f, -3968f
+        }
       });
       _defs.Add(new RouteDef
       {
@@ -101,14 +98,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R6", NameA = "Ironforge", NameB = "Aerie Peak",
         Ax = 11232f, Ay = -4736f, Bx = 14272f, By = 3872f,
         CpA = UNIT_N015_IRONFORGE, CpB = UNIT_N01A_HINTERLANDS,
-        FavorCost = 1, DurationSec = 20f, GryphonOrLedge = true, LineKey = "dock.r6"
+        FavorCost = 1, DurationSec = 20f, GryphonOrLedge = true, LineKey = "dock.r6", Vehicle = Gryphon
       });
       _defs.Add(new RouteDef
       {
         Id = "R7", NameA = "Thandol South", NameB = "Thandol North",
         Ax = 15744f, Ay = -800f, Bx = 15744f, By = 1216f,
         CpA = UNIT_N017_DUN_MODR, CpB = UNIT_N01A_HINTERLANDS,
-        FavorCost = 1, DurationSec = 12f, OnlyWhileSpanSealed = true, GryphonOrLedge = true, LineKey = "dock.r7"
+        FavorCost = 1, DurationSec = 12f, OnlyWhileSpanSealed = true, GryphonOrLedge = true, LineKey = "dock.r7", Vehicle = Gryphon
       });
       // Stop 3 remaining routes
       _defs.Add(new RouteDef
@@ -116,14 +113,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R3", NameA = "Menethil Harbour", NameB = "Howling Fjord",
         Ax = 12992f, Ay = -2048f, Bx = 6528f, By = 14848f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N02J_HOWLING_FJORDS,
-        FavorCost = 2, DurationSec = 30f, LineKey = "dock.r1"
+        FavorCost = 2, DurationSec = 30f, LineKey = "dock.r1",
+        Vehicle = Ship,
+        Way = new[]
+        {
+          12416f, -1664f, 11136f, -2688f, 8832f, -2944f, 8320f, -3456f, 4224f, -3712f, 2944f, -2176f, 2944f, -1664f,
+          1920f, -640f, 2176f, 128f, 2176f, 2944f, 4224f, 5248f, 4224f, 7808f, 3712f, 9088f, 3712f, 10368f, 5248f,
+          11904f, 5248f, 12416f, 5760f, 13184f, 5760f, 14720f
+        }
       });
       _defs.Add(new RouteDef
       {
         Id = "R4", NameA = "Stormwind Harbour", NameB = "Borean Tundra",
         Ax = 7872f, Ay = -10016f, Bx = -8608f, By = 15456f,
         CpA = UNIT_N010_STORMWIND_CITY, CpB = UNIT_N00G_BOREAN_TUNDRA,
-        FavorCost = 2, DurationSec = 40f, LineKey = "dock.r1"
+        FavorCost = 2, DurationSec = 40f, LineKey = "dock.r1",
+        Vehicle = Ship,
+        Way = new[]
+        {
+          6528f, -9344f, 6528f, -8064f, 5760f, -6272f, 5760f, -5248f, 2432f, -1920f, 2432f, -1408f, 384f, 640f,
+          -1152f, 640f, -3712f, 3712f, -3968f, 5504f, -6016f, 9600f, -6016f, 10112f, -6528f, 11136f, -8320f, 13184f,
+          -8832f, 14720f, -8832f, 15488f
+        }
       });
       _defs.Add(new RouteDef
       {
@@ -137,7 +148,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R10", NameA = "Menethil Harbour", NameB = "Boralus",
         Ax = 12992f, Ay = -2048f, Bx = 5088f, By = -7584f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N01W_BORALUS,
-        FavorCost = 2, DurationSec = 25f, LineKey = "dock.r1"
+        FavorCost = 2, DurationSec = 25f, LineKey = "dock.r1",
+        Vehicle = Ship,
+        Way = new[]
+        {
+          12416f, -1664f, 11136f, -2688f, 8832f, -2944f, 8320f, -3456f, 7040f, -3456f, 6528f, -3712f, 5760f, -4480f,
+          6016f, -7296f, 5248f, -7296f
+        }
       });
       _defs.Add(new RouteDef
       {
@@ -163,48 +180,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       return idx >= 0 && idx < _defs.Count ? _defs[idx] : null;
     }
 
-    private static unit SpawnMaster(string label, float x, float y)
-    {
-      var u = CreateUnit(AdventurerState.Owner, AdventurerConfig.DockMasterUnitId, x, y, 270f);
-      BlzSetUnitName(u, label);
-      SetUnitInvulnerable(u, true);
-      return u;
-    }
-
     internal static void ClearAll()
     {
-      CloseDialog();
-      _transitTask?.Stop();
-      _transitTask = null;
+      EndFlight();
       _channelling = false;
-      if (_transitFx != null)
-      {
-        DestroyEffect(_transitFx);
-        _transitFx = null;
-      }
-
       if (AdventurerState.InTransit)
       {
         AdventurerUtil.Show(AdventurerState.Hero); // the player left in mid-air: the hero must not stay hidden for ever
       }
 
       AdventurerState.InTransit = false;
-      for (var i = 0; i < _defs.Count; i++)
-      {
-        var r = _defs[i];
-        if (r.MasterA != null && GetUnitTypeId(r.MasterA) != 0)
-        {
-          RemoveUnit(r.MasterA);
-        }
-
-        if (r.MasterB != null && GetUnitTypeId(r.MasterB) != 0)
-        {
-          RemoveUnit(r.MasterB);
-        }
-
-        r.MasterA = null;
-        r.MasterB = null;
-      }
     }
 
     internal static int EffectiveCost(RouteDef r)
@@ -269,100 +254,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       return true;
     }
 
-    private static void OnSelected()
-    {
-      var u = GetTriggerUnit();
-      var hero = AdventurerState.Hero;
-      if (u == null || !AdventurerUtil.IsAlive(hero) || AdventurerState.InTransit || _channelling)
-      {
-        return;
-      }
-
-      for (var i = 0; i < _defs.Count; i++)
-      {
-        var r = _defs[i];
-        if (u != r.MasterA && u != r.MasterB)
-        {
-          continue;
-        }
-
-        var fromA = u == r.MasterA;
-        var sx = fromA ? r.Ax : r.Bx;
-        var sy = fromA ? r.Ay : r.By;
-        if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), sx, sy) > 450f * 450f)
-        {
-          return;
-        }
-
-        if (r.OnlyWhileSpanSealed && ThandolBridge.IsOpen)
-        {
-          Tell.NoteBrann("The Thandol Span is open. No need for the smugglers' ledge.");
-          return;
-        }
-
-        var cpHere = fromA ? r.CpA : r.CpB;
-        var cpThere = fromA ? r.CpB : r.CpA;
-        if (!IsDockOpen(cpHere) || !IsDockOpen(cpThere))
-        {
-          Tell.NoteBrann("This dock is closed while enemy forces hold it.");
-          return;
-        }
-
-        OpenDialog(r, fromA);
-        return;
-      }
-    }
-
-    private static void OpenDialog(RouteDef r, bool fromA)
-    {
-      CloseDialog();
-      _pendingRoute = r;
-      _pendingFromA = fromA;
-      var dest = fromA ? r.NameB : r.NameA;
-      var cost = EffectiveCost(r);
-      _dialog = DialogCreate();
-      DialogSetMessage(_dialog, r.Id + ": Travel to " + dest + " (" + I2S(cost) + " Favor, " + I2S(R2I(r.DurationSec)) + " s)");
-      _btnTravel = DialogAddButton(_dialog, "Board (" + I2S(cost) + " Favor)", 0);
-      _btnCancel = DialogAddButton(_dialog, "Cancel", 27);
-
-      _dlgTrig = CreateTrigger();
-      TriggerRegisterDialogEvent(_dlgTrig, _dialog);
-      TriggerAddAction(_dlgTrig, () => AiApi.Safe("brann route dialog", () =>
-      {
-        var clicked = GetClickedButton();
-        var route = _pendingRoute;
-        var dirA = _pendingFromA;
-        CloseDialog();
-        if (clicked == _btnTravel && route != null)
-        {
-          StartTravel(route, dirA, false);
-        }
-      }));
-
-      DialogDisplay(AdventurerState.Owner, _dialog, true);
-    }
-
-    private static void CloseDialog()
-    {
-      if (_dialog != null)
-      {
-        if (AdventurerState.Owner != null)
-        {
-          DialogDisplay(AdventurerState.Owner, _dialog, false);
-        }
-
-        DialogClear(_dialog);
-        DialogDestroy(_dialog);
-        _dialog = null;
-      }
-
-      if (_dlgTrig != null)
-      {
-        DestroyTrigger(_dlgTrig);
-        _dlgTrig = null;
-      }
-    }
-
     internal static bool StartTravel(RouteDef r, bool fromA, bool freeTest)
     {
       var hero = AdventurerState.Hero;
@@ -415,36 +306,137 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
         AdventurerState.InTransit = true;
         AdventurerUtil.Hide(hero);
-
-        var elapsed = 0f;
-        var fx = AddSpecialEffect("Abilities\\Spells\\Human\\CloudOfFog\\CloudOfFog.mdl", sx, sy);
-        _transitFx = fx;
-        _transitTask?.Stop();
-        _transitTask = AiApi.Every("brann route transit", 0.5f, () =>
-        {
-          elapsed += 0.5f;
-          var t = elapsed / travelSec;
-          if (t >= 1f)
-          {
-            _transitTask?.Stop();
-            _transitTask = null;
-            DestroyEffect(fx);
-            _transitFx = null;
-            Arrive(hero, tx, ty, destName, destCp);
-            return;
-          }
-
-          var px = sx + (tx - sx) * t;
-          var py = sy + (ty - sy) * t;
-          BlzSetSpecialEffectPosition(fx, px, py, 100f);
-          if (GetLocalPlayer() == AdventurerState.Owner)
-          {
-            PanCameraToTimed(px, py, 0.5f);
-          }
-        });
+        BuildWay(r, fromA);
+        BeginFlight(r, travelSec, () => Arrive(hero, tx, ty, destName, destCp));
       });
 
       return true;
+    }
+
+    private static void BuildWay(RouteDef r, bool fromA)
+    {
+      _px.Clear();
+      _py.Clear();
+      _px.Add(r.Ax);
+      _py.Add(r.Ay);
+      for (var i = 0; i + 1 < r.Way.Length; i += 2)
+      {
+        _px.Add(r.Way[i]);
+        _py.Add(r.Way[i + 1]);
+      }
+
+      _px.Add(r.Bx);
+      _py.Add(r.By);
+      if (!fromA)
+      {
+        _px.Reverse();
+        _py.Reverse();
+      }
+
+      _length = 0f;
+      for (var i = 1; i < _px.Count; i++)
+      {
+        _length += SquareRoot(AdventurerUtil.DistSq(_px[i - 1], _py[i - 1], _px[i], _py[i]));
+      }
+    }
+
+    // A timer of its own (0.03 s) for the time of one journey: a picture that jumps every half second is no flight. It only
+    // moves effects and the camera of one player.
+    private static void BeginFlight(RouteDef r, float seconds, System.Action arrived)
+    {
+      EndFlight();
+      var flying = r.Vehicle != Ship;
+      var x = _px[0];
+      var y = _py[0];
+      _vehicleFx = AddSpecialEffect(r.Vehicle, x, y);
+      BlzSetSpecialEffectScale(_vehicleFx, flying ? 1.3f : 1f);
+      _cloudFx = flying ? AddSpecialEffect(Cloud, x, y) : null;
+      var ground = Location(x, y);
+      var elapsed = 0f;
+      var pan = 0f;
+      _flight = CreateTimer();
+      TimerStart(_flight, 0.03f, true, () => AiApi.Safe("brann journey", () =>
+      {
+        elapsed += 0.03f;
+        if (elapsed >= seconds)
+        {
+          RemoveLocation(ground);
+          EndFlight();
+          arrived();
+          return;
+        }
+
+        PointAt(_length * elapsed / seconds, out x, out y, out var angle);
+        MoveLocation(ground, x, y);
+        // the height of the ground differs a little between computers: only the picture depends on it
+        var z = GetLocationZ(ground); // of the sea bed, where there is water
+        z = (z < WaterLevel ? WaterLevel : z) + (flying ? 320f : 0f);
+        BlzSetSpecialEffectPosition(_vehicleFx, x, y, z);
+        BlzSetSpecialEffectYaw(_vehicleFx, angle);
+        if (_cloudFx != null)
+        {
+          BlzSetSpecialEffectPosition(_cloudFx, x, y, z - 120f);
+        }
+
+        pan -= 0.03f;
+        if (pan <= 0f)
+        {
+          pan = 0.25f;
+          if (GetLocalPlayer() == AdventurerState.Owner)
+          {
+            PanCameraToTimed(x, y, 0.4f);
+          }
+        }
+      }));
+    }
+
+    private static void EndFlight()
+    {
+      if (_flight != null)
+      {
+        PauseTimer(_flight);
+        DestroyTimer(_flight);
+        _flight = null;
+      }
+
+      if (_vehicleFx != null)
+      {
+        DestroyEffect(_vehicleFx);
+        _vehicleFx = null;
+      }
+
+      if (_cloudFx != null)
+      {
+        DestroyEffect(_cloudFx);
+        _cloudFx = null;
+      }
+    }
+
+    // the point `dist` along the way and the direction there
+    private static void PointAt(float dist, out float x, out float y, out float angle)
+    {
+      var last = _px.Count - 1;
+      for (var i = 1; i <= last; i++)
+      {
+        var dx = _px[i] - _px[i - 1];
+        var dy = _py[i] - _py[i - 1];
+        var leg = SquareRoot(dx * dx + dy * dy);
+        if (dist <= leg || i == last)
+        {
+          var t = leg <= 1f ? 1f : dist / leg;
+          t = t > 1f ? 1f : t;
+          x = _px[i - 1] + dx * t;
+          y = _py[i - 1] + dy * t;
+          angle = Atan2(dy, dx);
+          return;
+        }
+
+        dist -= leg;
+      }
+
+      x = _px[last];
+      y = _py[last];
+      angle = 0f;
     }
 
     private static void Arrive(unit hero, float tx, float ty, string destName, int destCp)

@@ -92,6 +92,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     internal static float AnchorY(int site, int anchor) => Anchors.AnchorY[site * Anchors.AnchorsPerSite + anchor];
 
+    // 0.89.2: "Ratchet (South Kalimdor)" -- the dig site or the control point beside the work
+    internal static string PlaceName(ContractInstance c)
+    {
+      if (c.PlaceName != "")
+      {
+        return c.PlaceName;
+      }
+
+      var near = NearestCp(c.TargetX, c.TargetY, cp => true);
+      var name = c.Site != "" ? c.Site : near == null ? "unknown ground" : near.Name;
+      return near == null ? name : name + " (" + RegionsTable.RegionName(RegionsTable.RegionOf(near)) + ")";
+    }
+
     // The control point nearest to (x, y) that `wanted` accepts.
     internal static ControlPoint NearestCp(float x, float y, System.Func<ControlPoint, bool> wanted)
     {

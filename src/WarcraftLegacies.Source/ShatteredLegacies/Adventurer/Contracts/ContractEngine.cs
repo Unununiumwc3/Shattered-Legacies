@@ -25,6 +25,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal const int ExpiryTurns = 5;
     internal const float AggressorPostHostilitySec = 120f;
     internal const int OpenDoorsTurns = 8;
+    internal const float FreeAbandonSec = 30f; // a click on the wrong button must not cost 2 Favor
 
     internal static List<ContractInstance> Posted = new();
     internal static List<ContractInstance> Active = new();
@@ -50,8 +51,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       ContractCatalogue.EnsureLoaded();
-      Loyalty.Setup();
-      AidLedger.Setup();
       Distress.Setup();
 
       GreatAllianceTaxation.OnConvoyDispatched = OnTaxConvoyDispatched;
@@ -76,6 +75,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       _tickTask = null;
       Distress.Stop();
       Board.Stop();
+      ContractBoard.Stop();
+      LeagueOffice.Stop();
       MenuDialog.CloseAll();
       GreatAllianceTaxation.OnConvoyDispatched = null;
       GreatAllianceTaxation.OnConvoyEnded = null;
@@ -278,12 +279,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         _firstStoryAnnounced = true;
         Tell.Story("Explorers' League", "The Explorers' League takes contracts at the Hourglass of Fate.");
+        Tell.NoteBrann("There is work on the Contract Board: open it with the button in the tracker (top right).");
       }
 
-      var facName = client.GetPlayerData().Faction?.Name ?? ("P" + I2S(pid + 1));
-      Tell.NoteBrann("New posting No. " + I2S(id) + " from " + facName + ": " + def.Title
-                     + " (" + ContractSize.Tag(def.Size) + ", " + I2S(baseFee) + "g, "
-                     + I2S(ContractSize.Favor(def.Size)) + " Favor). Open Field Journal to accept.");
+      // 0.89.2: the board and the tracker show the rest; a line of chat only for a cry for help or a person at the keyboard
+      inst.PlaceName = ContractSites.PlaceName(inst);
+      if (def.Kind == ContractKind.Regional)
+      {
+        Tell.NoteBrann(AdventurerUtil.FactionName(pid) + " calls for help: " + def.Title + " (Contract Board).");
+      }
+      else if (!AiApi.IsBot(client))
+      {
+        Tell.NoteBrann(AdventurerUtil.FactionName(pid) + " offers you a contract: " + def.Title + " (Contract Board).");
+      }
+
+      ContractBoard.Refresh();
       Tell.Note(client, "Posted contract No. " + I2S(id) + ": " + def.Title + " (" + I2S(clientFee) + "g held in escrow).");
       return inst;
     }
@@ -310,7 +320,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       var isReg = inst.Def.Kind == ContractKind.Regional;
       if (!Locks.CanAcceptNew(Active.Count, ActiveRegionalCount(), isReg))
       {
-        Tell.NoteBrann("Contract limit reached (max 2 active, max 1 Regional).");
+        Tell.NoteBrann(Active.Count >= Locks.MaxActiveContracts
+          ? "You already have two jobs. Finish one, or give one up at the League Office."
+          : "Only one cry for help at a time: finish the other one first.");
         return false;
       }
 
@@ -318,6 +330,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       Posted.RemoveAt(idx);
       inst.Status = ContractStatus.Active;
       inst.AcceptedTurn = turn;
+      inst.AcceptedClock = AdventurerState.Clock;
       inst.DeadlineTurn = turn + ContractSize.Turns(inst.Def.Size);
       Active.Add(inst);
 
@@ -333,7 +346,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       var captured = inst;
       inst.Witness = NpcManager.Spawn(
         "wit_" + I2S(inst.Id),
-        "Contract Witness (" + inst.Def.Code + ")",
+        "Witness: " + inst.Def.Title,
         AdventurerConfig.WitnessUnitId,
         inst.TargetX,
         inst.TargetY,
@@ -341,6 +354,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         true,
         () => OnWitnessReached(captured),
         () => OnWitnessReached(captured));
+      if (inst.Witness != null)
+      {
+        inst.Witness.Hint = inst.Def.Summary;
+      }
 
       // Create light-blue F9 quest for Brann (P13)
       var brannFac = AdventurerState.Owner?.GetPlayerData().Faction;
@@ -387,6 +404,61 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           EndContract(Active[i], ContractStatus.Abandoned);
           return;
         }
+      }
+    }
+
+    internal static bool AbandonIsFree(ContractInstance c) =>
+      !c.WitnessReached && AdventurerState.Clock - c.AcceptedClock <= FreeAbandonSec;
+
+    // where he has to go now: the witness, the nearest open place of the work, a living target, else the contract's place
+    internal static void Where(ContractInstance c, out float x, out float y)
+    {
+      x = c.TargetX;
+      y = c.TargetY;
+      if (!c.WitnessReached)
+      {
+        return;
+      }
+
+      var hero = AdventurerState.Hero;
+      var hx = AdventurerUtil.IsAlive(hero) ? GetUnitX(hero) : x;
+      var hy = AdventurerUtil.IsAlive(hero) ? GetUnitY(hero) : y;
+      var best = 1e14f;
+      if (c.Marks != null)
+      {
+        for (var i = 0; i < c.Marks.X.Count; i++)
+        {
+          var d = AdventurerUtil.DistSq(hx, hy, c.Marks.X[i], c.Marks.Y[i]);
+          if (!c.Marks.Done[i] && d < best)
+          {
+            best = d;
+            x = c.Marks.X[i];
+            y = c.Marks.Y[i];
+          }
+        }
+      }
+
+      for (var i = 0; i < c.Targets.Count && c.Marks == null; i++)
+      {
+        var t = c.Targets[i];
+        if (AdventurerUtil.IsAlive(t) && AdventurerUtil.DistSq(hx, hy, GetUnitX(t), GetUnitY(t)) < best)
+        {
+          best = AdventurerUtil.DistSq(hx, hy, GetUnitX(t), GetUnitY(t));
+          x = GetUnitX(t);
+          y = GetUnitY(t);
+        }
+      }
+
+      if (AdventurerUtil.IsAlive(c.Prey))
+      {
+        x = GetUnitX(c.Prey);
+        y = GetUnitY(c.Prey);
+      }
+
+      if (c.DigStarted && Dig.HasActive)
+      {
+        x = Dig.SearchX;
+        y = Dig.SearchY;
       }
     }
 
@@ -454,7 +526,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         Tell.PlayKey(client, c.Def.DoneLine);
-        Tell.NoteBrann("Contract No. " + I2S(c.Id) + " complete (+" + I2S(pay) + "g, +" + I2S(ContractSize.Favor(c.Def.Size)) + " Favor).");
+        Tell.NoteBrann("\"" + c.Def.Title + "\" is done (+" + I2S(pay) + " gold, +" + I2S(ContractSize.Favor(c.Def.Size)) + " Favor).");
         c.BrannQuest?.Finish(true);
       }
       else if (newStatus == ContractStatus.Failed)
@@ -472,7 +544,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         Tell.PlayKey(client, "c.fail");
-        Tell.NoteBrann("Contract No. " + I2S(c.Id) + " failed.");
+        Tell.NoteBrann("\"" + c.Def.Title + "\" has failed.");
         c.BrannQuest?.Finish(false);
       }
       else if (newStatus == ContractStatus.Abandoned)
@@ -484,10 +556,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           SetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD) + refund);
         }
 
-        Favor.SpendUpTo(2);
-        Locks.LockAbandonedType(c.Def.Code, turn);
+        var free = AbandonIsFree(c);
+        if (!free)
+        {
+          Favor.SpendUpTo(2);
+          Locks.LockAbandonedType(c.Def.Code, turn);
+        }
+
         Tell.Note(client, "Brann abandoned contract No. " + I2S(c.Id) + ". Full fee (" + I2S(refund) + "g) refunded.");
-        Tell.NoteBrann("Abandoned contract No. " + I2S(c.Id) + " (-2 Favor, type locked for 10 turns).");
+        Tell.NoteBrann("You gave up \"" + c.Def.Title + "\"" + (free ? "." : " (-2 Favor)."));
         c.BrannQuest?.Finish(false);
       }
       else // Void or Expired
@@ -683,7 +760,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
         if (c.Def.Kind == ContractKind.Regional && !c.Forced && Distress.IsStabilised(c.ClientSlot))
         {
-          Tell.NoteBrann("Client stabilised (Distress <= 15 for 2 turns). Contract No. " + I2S(c.Id) + " completed!");
+          Tell.NoteBrann(AdventurerUtil.FactionName(c.ClientSlot) + " has recovered.");
           EndContract(c, ContractStatus.Complete);
           continue;
         }

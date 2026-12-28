@@ -110,14 +110,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal ContractQuest BrannQuest;
 
     // what Brann has to do now (F9)
-    internal void Step(string text) => BrannQuest?.UpdateStep(text);
+    internal string StepText = "Meet the witness at the contract site";
+    internal string PlaceName = "";  // 0.89.2: "Ratchet, South Kalimdor" (Contract Board)
+    internal float AcceptedClock;
+
+    internal void Step(string text)
+    {
+      StepText = text;
+      BrannQuest?.UpdateStep(text);
+    }
 
     internal void PingBrann(float x, float y)
     {
-      if (GetLocalPlayer() == AdventurerState.Owner)
-      {
-        PingMinimap(x, y, 6f);
-      }
+      AdventurerUtil.PingForBrann(x, y);
     }
   }
 }

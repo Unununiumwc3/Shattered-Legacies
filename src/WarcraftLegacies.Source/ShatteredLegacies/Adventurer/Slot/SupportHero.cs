@@ -65,6 +65,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       Revival.CancelPending();
       Cast.ClearAll();
       Workshops.ClearAll();
+      TravelMasters.ClearAll();
       Routes.ClearAll();
       Dig.StopTask();
       OddJobs.CancelActive();

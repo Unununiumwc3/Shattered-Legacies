@@ -62,12 +62,12 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Apit,Avul"
+      "Value": "Aall,Apit,Avul,AZ5t,AZ5u"
     },
     {
       "Id": "umki",
       "Type": 3,
-      "Value": "phea,pman,sreg,stwp,hslv,bspd,rwiz,ciri,brac,rde3,rag1"
+      "Value": "phea,pman,sreg,stwp,bspd,rwiz,ciri,brac,rde3,rag1"
     },
     {
       "Id": "umdl",
@@ -92,7 +92,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Explorers' League workshop and inn. Sells supplies to Brann, sets his revival hearth, and offers Odd Jobs."
+      "Value": "Explorers' League workshop and inn. Sells supplies, starts digs, offers Odd Jobs and is the place where Brann wakes up after a defeat (the last one he visited)."
     }
   ]
 }

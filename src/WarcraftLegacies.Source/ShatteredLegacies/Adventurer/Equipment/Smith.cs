@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
@@ -11,6 +12,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
   // Field: classic item + 40g at any workshop.
   // Relic: Field + relic + 120g + 2 Favor at master workshop (or Ironforge +50% gold if closed), needs 3 contracts.
   // Titan: Relic + boss core + 250g + 4 Favor at Ironforge (or Thorium Point if Ironforge closed), needs 8 contracts.
+  // 0.89.2: his offers are buttons of his own stall (was a window), written when Brann selects him.
   internal static class Smith
   {
     internal const int FieldGold = 40;
@@ -22,44 +24,83 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     internal const int TitanFavor = 4;
     internal const int TitanContractsReq = 8;
 
-    internal static void OpenMenu(string workshopName, bool ironforgeClosed)
+    private const float Reach = 450f;
+    private static List<SmithOffer> _offers = new(); // what the buttons say now
+
+    internal static void Setup()
     {
-      var owner = AdventurerState.Owner;
-      var hero = AdventurerState.Hero;
-      if (owner == null || !AdventurerUtil.IsAlive(hero))
+      for (var i = 0; i < AdventurerConfig.SmithButtonIds.Length; i++)
+      {
+        CommandButtons.OnClick(AdventurerConfig.SmithButtonIds[i], i, c => Clicked(c.Building, c.Index));
+      }
+
+      CommandButtons.OnSelected(c => Selected(c.Building));
+    }
+
+    private static void Selected(unit stall)
+    {
+      var place = Workshops.NameOfSmith(stall);
+      if (place == "")
       {
         return;
       }
 
       EquipCatalog.EnsureLoaded();
-      var offers = HeroBag.IsPatch3 ? BuildOffers(hero, workshopName, ironforgeClosed) : new List<SmithOffer>();
+      _offers = HeroBag.IsPatch3 && AdventurerUtil.IsAlive(AdventurerState.Hero)
+        ? BuildOffers(AdventurerState.Hero, place, Workshops.IsWorkshopClosed("Ironforge")) : new List<SmithOffer>();
+      var max = AdventurerConfig.SmithButtonIds.Length;
+      while (_offers.Count > max - 1)
+      {
+        _offers.RemoveAt(_offers.Count - 1);
+      }
+
       if (Relics.TotalStock() > 0)
       {
-        offers.Add(new SmithOffer { Label = "Sell a spare relic (+" + I2S(RelicSellGold) + "g)" });
-      }
-
-      if (offers.Count == 0)
-      {
-        Tell.NoteBrann(HeroBag.IsPatch3
-          ? workshopName + " Smith: bring a classic shop item (40g), a Field item + relic (120g, 2 Favor, after 3 contracts), or a Relic item + boss core in Ironforge (250g, 4 Favor, after 8 contracts)."
-          : "Equipment smithing needs the 3.0 map (this one uses the classic 6 slots). Relics can be sold here.");
-        return;
-      }
-
-      var labels = new List<string>();
-      for (var i = 0; i < offers.Count; i++)
-      {
-        labels.Add(offers[i].Label);
-      }
-
-      MenuDialog.Show(owner, workshopName + " Smith -- relics " + I2S(Relics.TotalStock()) + ", boss cores "
-                             + I2S(Loadout.CoreCount()), labels, idx =>
-      {
-        if (idx >= 0 && idx < offers.Count)
+        _offers.Add(new SmithOffer
         {
-          ExecuteOffer(hero, offers[idx]);
+          Label = "Sell a spare relic (+" + I2S(RelicSellGold) + " gold)",
+          Text = "You have " + I2S(Relics.TotalStock()) + ". The collections keep what they have."
+        });
+      }
+
+      if (_offers.Count == 0)
+      {
+        _offers.Add(new SmithOffer
+        {
+          Label = "Nothing to do yet",
+          Text = HeroBag.IsPatch3
+            ? "Bring one of these:|n- an item from the workshop (40 gold)|n- a worn Field item and a relic (120 gold, 2 Favor, after 3 contracts)|n"
+              + "- a worn Relic item and a boss core, in Ironforge (250 gold, 4 Favor, after 8 contracts)"
+            : "Forging needs the 3.0 map. Spare relics can be sold here."
+        });
+      }
+
+      for (var i = 0; i < max; i++)
+      {
+        if (i < _offers.Count)
+        {
+          CommandButtons.Text(AdventurerConfig.SmithButtonIds[i], i, _offers[i].Label, _offers[i].Text, "");
         }
-      });
+
+        CommandButtons.Show(stall, AdventurerConfig.SmithButtonIds[i], i < _offers.Count);
+      }
+    }
+
+    private static void Clicked(unit stall, int index)
+    {
+      if (index < _offers.Count && AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        if (!AdventurerUtil.HeroWithin(GetUnitX(stall), GetUnitY(stall), Reach))
+        {
+          Tell.NoteBrann("Brann has to stand beside the smith.");
+        }
+        else if (_offers[index].Target != null || Relics.TotalStock() > 0)
+        {
+          ExecuteOffer(AdventurerState.Hero, _offers[index]);
+        }
+      }
+
+      Selected(stall);
     }
 
     private sealed class SmithOffer
@@ -71,6 +112,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       internal bool NeedsRelic;
       internal bool NeedsCore;
       internal string Label;
+      internal string Text = "";
     }
 
     private static List<SmithOffer> BuildOffers(unit hero, string wsName, bool ironforgeClosed)
@@ -90,7 +132,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
               GoldCost = FieldGold,
               FavorCost = 0,
               ConsumeClassicId = srcId,
-              Label = "Forge " + def.Name + " (" + I2S(FieldGold) + "g)"
+              Label = "Forge " + def.Name,
+              Text = "From the " + GetObjectName(srcId) + " in your inventory.|n|cffffcc00Price:|r " + I2S(FieldGold) + " gold"
             });
           }
         }
@@ -106,7 +149,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
               GoldCost = gCost,
               FavorCost = RelicFavor,
               NeedsRelic = true,
-              Label = "Upgrade -> " + def.Name + " (1 relic, " + I2S(gCost) + "g, 2 Favor)"
+              Label = "Make " + def.Name,
+              Text = "Out of the piece you wear.|n|cffffcc00Price:|r 1 relic, " + I2S(gCost) + " gold, 2 Favor"
             });
           }
         }
@@ -121,7 +165,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
               GoldCost = TitanGold,
               FavorCost = TitanFavor,
               NeedsCore = true,
-              Label = "Titan Forge -> " + def.Name + " (1 boss core, " + I2S(TitanGold) + "g, 4 Favor)"
+              Label = "Titan forge: " + def.Name,
+              Text = "Out of the piece you wear.|n|cffffcc00Price:|r 1 boss core, " + I2S(TitanGold) + " gold, 4 Favor"
             });
           }
         }

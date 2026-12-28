@@ -38,6 +38,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       });
     }
 
+    internal static int SecondsLeft => _reviveTimer == null ? 0 : R2I(TimerGetRemaining(_reviveTimer)) + 1;
+
     internal static void CancelPending()
     {
       if (_reviveTimer != null)

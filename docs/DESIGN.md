@@ -1255,7 +1255,7 @@ nobody owns it.
 
 - Implemented in `ShatteredLegacies/Rules/HeroBag.cs`: the hero keeps the **normal inventory** (`AInv`), and the undroppable **backpack item** (`ebua`) brings the 30-slot bag (`AIni`), 9 equipment slots (`AEqu`) and stats panel (`ASde`) in `--variant patch3` builds (`HeroBag.IsPatch3` probes `Ugrk` + `ebua` once deterministically). Normal builds never touch 3.0 natives or `.patch3` folders.
 - All Patch 3.0 Blz equipment natives (`BlzUnitItemInEquipmentSlot`, `BlzUnitEquipItem`, `BlzUnitUnequipItemFromSlot`, `BlzGetItemEquipmentType`) use `/// @CSharpLua.Template` extern wrappers in `HeroBag.cs` (verified verbatim in transpiled `war3map.lua`).
-- All 33 Brann equipment items in `ItemData.patch3/IZ10..IZ1x.json` omit `iusa` (enforced by `check_json.py`); active gadgets run through `Adventurer/Equipment/Gadgets.cs` via Field Journal so the 3.0 permanent-ability bug cannot occur.
+- All 33 Brann equipment items in `ItemData.patch3/IZ10..IZ1x.json` omit `iusa` (enforced by `check_json.py`); active gadgets run through `Adventurer/Equipment/Gadgets.cs` via the League Office so the 3.0 permanent-ability bug cannot occur.
 - Undead Brann uses `BlzSetUnitSkin` (`HZj3`) on the same hero handle so backpack and equipped items survive without copying.
 - Sources: hiveworkshop.com threads 374193, 374119, 374131.
 

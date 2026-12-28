@@ -1,5 +1,5 @@
 {
-  "OldId": "hmil",
+  "OldId": "hfoo",
   "NewId": "nZjv",
   "Unk": [
     0
@@ -25,6 +25,16 @@
       "Value": 0
     },
     {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": ""
+    },
+    {
       "Id": "uhpm",
       "Value": 420
     },
@@ -40,6 +50,26 @@
       "Id": "uabi",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "utyp",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\human\\Militia\\Militia.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNMilitia.blp"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Took up arms when Brann freed the region. Goes home after a while."
     }
   ]
 }

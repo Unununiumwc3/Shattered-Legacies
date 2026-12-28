@@ -81,14 +81,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
       AiApi.Every("satyr corrupt", 2f, Tick);
     }
 
-    private static string ScoreLine()
+    private static void ScoreLine(player reader, TrackerLines lines)
     {
-      if (_owner == null || _owner.GetPlayerData().Faction is not SatyrFaction)
+      if (_owner == null || reader != _owner || _owner.GetPlayerData().Faction is not SatyrFaction)
       {
-        return "";
+        return;
       }
 
-      return "Corrupted trees: |cffcc66ff" + I2S(CorruptedCount) + "|r (+" + I2S(_paidHundreds * LumberPerPayout) + " lumber)";
+      lines.Pair("Corrupted trees", I2S(CorruptedCount));
+      lines.Pair("Lumber from them", I2S(_paidHundreds * LumberPerPayout));
     }
 
     private static void OnOrder()

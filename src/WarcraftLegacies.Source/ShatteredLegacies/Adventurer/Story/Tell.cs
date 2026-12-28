@@ -43,11 +43,67 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       DisplayTimedTextToPlayer(to, 0, 0, 12f, "|cff88ccff" + Loc.Get(text) + "|r");
     }
 
+    // 0.89.2: Brann's notes come one after the other (NoteGap), the same line not twice, at most four wait: ten lines at once
+    // covered half the screen. What must be read NOW (a boss casts, an ambush) goes through Now().
+    private const float NoteGap = 2.5f;
+    private const int MaxWaiting = 4;
+    private static List<string> _notes = new();
+    private static float _noteRest;
+    private static string _lastNote = "";
+
     internal static void NoteBrann(string text)
+    {
+      if (!AdventurerState.IsHuman || AdventurerState.Owner == null || string.IsNullOrEmpty(text))
+      {
+        return;
+      }
+
+      if (_noteRest <= 0f && _notes.Count == 0)
+      {
+        ShowNote(text);
+      }
+      else if (text != _lastNote && !_notes.Contains(text))
+      {
+        if (_notes.Count >= MaxWaiting)
+        {
+          _notes.RemoveAt(0); // the oldest says the least
+        }
+
+        _notes.Add(text);
+      }
+    }
+
+    internal static void Now(string text)
     {
       if (AdventurerState.IsHuman && AdventurerState.Owner != null)
       {
-        Note(AdventurerState.Owner, text);
+        DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5f, "|cffffcc00" + Loc.Get(text) + "|r");
+      }
+    }
+
+    private static void ShowNote(string text)
+    {
+      _lastNote = text;
+      _noteRest = NoteGap;
+      DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 8f, "|cff88ccff" + Loc.Get(text) + "|r");
+    }
+
+    internal static void TickNotes(float dt)
+    {
+      if (_noteRest > 0f)
+      {
+        _noteRest -= dt;
+      }
+
+      if (_noteRest <= 0f)
+      {
+        _lastNote = "";
+        if (_notes.Count > 0 && AdventurerState.Owner != null)
+        {
+          var next = _notes[0];
+          _notes.RemoveAt(0);
+          ShowNote(next);
+        }
       }
     }
 

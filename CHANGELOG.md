@@ -5,6 +5,33 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.89.2 - The 3.0 map is the default; Brann gets a Contract Board, a League Office and a tracker; shops sell; people are buildings; ships and gryphons fly
+
+Answers to the maintainer's playtest of 0.89.1. Checked with the simulated game and, for the first time, with the real C# -> Lua
+conversion of the whole map (`lua_build_check.sh`), not in the game itself.
+
+### Map
+
+- **3.0 map by default**: `publish WarcraftLegacies` uses the game data of patch 3.0 and writes the plain file name; `--variant classic` builds the old one as a second file (`...-classic.w3x`, `[classic]` in the lobby). The 30-slot bag, the worn equipment and the smith exist only in the 3.0 map; the 0.89.1 playtest was the other one, that is why the inventory was "missing".
+- **League Workshops sell**: they lacked the ability `Aall` that every working shop of this map has; without it a shop never finds its customer. Healing Salve left the list (the buttons need the place).
+- **Contracts that stopped the bots**: "Letter Across the Span" raised an error whenever a bot wanted to post it (no other bot could post in that turn), "The Relief Drop" had no goal. CSharp.lua had lost a variable (LESSONS 37).
+- **Contract Board** (`Contracts/ContractBoard.cs`, `hZ50`, left of the Hourglasses): one button per faction with work, always in the same place (north Alliance / south Alliance / Kalimdor). The tooltip says what, where, how far, pay and time; a click accepts. The last turn makes the name red. Giving a contract up is free in the first 30 s.
+- **League Office** (`World/LeagueOffice.cs`, `hZ51`, above the board): the two running jobs (ping, give up with a second click), where to dig, nearest workshop, nearest travel master, the choice of a finding (now 90 s), two gadgets, the Keeper's Map, V0-L7R-0N. Both buildings work from anywhere. The Field Journal window and its ability `AZjb` are gone.
+- **Brann's command card**: exactly twelve buttons, so R has its place.
+- **Tracker** (`Rules/TrackerPanel.cs`, was `TrackerDropdown`): directly left of the scoreboard, in its look, below the timer windows. Every player reads only his own lines: tax = the Great Alliance, goal / oil / trade = the Cartel, corrupted trees = Satyrnaar, "what do I do now" with two buttons for board and office = Brann, "your contract" = a client.
+- **People are buildings with a unit's model**: travel masters, witnesses, Magellas, Springspindle, purifiers and scouts were peasants and counted as idle workers. One travel master per dock (16, was 20) with a button per destination; the smith has a stall beside each workshop with a button per offer; a "Talk" button for the others. No windows any more for Brann.
+- **Journeys**: a ship (over water: `content/sea_routes.py`), a gryphon or a zeppelin, each moving smoothly; the cloud stays below the fliers.
+- **Fewer messages**: one new bot contract per turn (a cry for help first) and no line of chat for it; Brann's notes come one after the other; Favor floats over his head; boss messages only within 2000 of the boss.
+- **Regional militia** (`Slot/RegionalMilitia.cs`): fighters of their own with the look of the faction's own workers; archers for the Night Elves.
+
+### Bot
+
+- **Freeze log** (`AiStall.cs`): a gap outside the bot's tasks goes to the log only ("gap ..."), with a remark if the game window was not active; an orange FREEZE line on the screen only for a hang of more than 1 s measured inside a task.
+
+### Tools
+
+- **`tools/shattered-legacies/lua_build_check.sh`** + `ai/lua_globals.py`: the real conversion to Lua without NuGet, Lua's own parser, and every variable that is read but never defined.
+
 ## 0.89.1 - Brann repaired: every contract can be offered, played and finished; bosses, insurgencies, digs, Journal and smith fixed; the "keep" list for the 3.0 items
 
 Checked with a simulated game (all of `Adventurer/` running against a stand-in for the WC3 functions, on the real map's

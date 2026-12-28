@@ -175,23 +175,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       return I2S(m) + ":" + (r < 10 ? "0" : "") + I2S(r);
     }
 
-    private static string ScoreLine()
+    // 0.89.2: only North and South Alliance pay it, only they read about it
+    private static void ScoreLine(player reader, TrackerLines lines)
     {
-      if (_stopped || !GreatAlliance.Standing)
+      if (_stopped || !GreatAlliance.Standing || !InAlliance(reader))
       {
-        return "";
+        return;
       }
 
       var now = GreatAlliance.Now;
-      var toConvoy = FmtClock(_nextConvoyAt - now);
-      if (!_windowStarted)
+      lines.Head("Imperial Tax");
+      lines.Pair("Tax chest", I2S(_taxChest) + " gold");
+      if (_windowStarted)
       {
-        return "|cffffcc00Imperial Tax:|r " + I2S(_taxChest) + "g chest, first convoy in " + toConvoy;
+        lines.Pair("Mules in Dalaran", I2S(_windowArrived) + " / " + I2S(WindowRequiredArrivals));
+        lines.Pair("Time left for them", FmtClock(_windowEndAt - now));
       }
 
-      var toEnd = FmtClock(_windowEndAt - now);
-      return "|cffffcc00Imperial Tax:|r " + I2S(_taxChest) + "g | " + I2S(_windowArrived) + "/"
-             + I2S(WindowRequiredArrivals) + " mules (" + toEnd + " left), next in " + toConvoy;
+      lines.Pair(_windowStarted ? "Next convoy" : "First convoy", "in " + FmtClock(_nextConvoyAt - now));
     }
 
     private static void TestConvoy()

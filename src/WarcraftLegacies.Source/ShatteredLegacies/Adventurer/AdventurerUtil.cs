@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
@@ -135,6 +136,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       if (p != null && amount > 0 && p != AdventurerState.Owner)
       {
         SetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER, GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER) + amount);
+      }
+    }
+
+    internal static string FactionName(int pid) => Player(pid).GetPlayerData().Faction?.Name ?? "Player " + I2S(pid + 1);
+
+    // ", about 2 min on foot" from the hero to (x, y); roads are never straight, so a third is added
+    internal static string WayFromHero(float x, float y)
+    {
+      var hero = AdventurerState.Hero;
+      if (!IsAlive(hero))
+      {
+        return "";
+      }
+
+      if (AiApi.Landmass(x, y) != AiApi.Landmass(GetUnitX(hero), GetUnitY(hero)))
+      {
+        return ", |cffffcc00across the sea|r (travel master)";
+      }
+
+      var seconds = SquareRoot(DistSq(GetUnitX(hero), GetUnitY(hero), x, y)) * 1.33f / AdventurerConfig.BaseSpeed;
+      return seconds < 45f ? ", close by" : ", about " + I2S(R2I(seconds / 60f + 0.5f)) + " min on foot";
+    }
+
+    internal static bool HeroWithin(float x, float y, float range) => IsAlive(AdventurerState.Hero)
+      && DistSq(GetUnitX(AdventurerState.Hero), GetUnitY(AdventurerState.Hero), x, y) <= range * range;
+
+    internal static void PingForBrann(float x, float y)
+    {
+      if (GetLocalPlayer() == AdventurerState.Owner)
+      {
+        PingMinimap(x, y, 6f);
       }
     }
 

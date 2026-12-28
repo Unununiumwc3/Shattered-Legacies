@@ -63,9 +63,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       SetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_LUMBER, next);
       if (AdventurerState.IsHuman && next > cur)
       {
-        DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 8,
-          "|cff40ff90+" + I2S(next - cur) + " Favor|r (" + reason + ")");
+        Float("+" + I2S(next - cur) + " Favor");
       }
+
+      AiApi.Log("brann favor +" + I2S(next - cur) + " (" + reason + ")");
+    }
+
+    // 0.89.2: over his head instead of a line of chat (the note of the contract or the dig says it, too)
+    private static void Float(string text)
+    {
+      var hero = AdventurerState.Hero;
+      if (hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      var tag = CreateTextTag();
+      SetTextTagText(tag, text, 0.024f);
+      SetTextTagPos(tag, GetUnitX(hero), GetUnitY(hero), 60f);
+      SetTextTagColor(tag, 64, 255, 144, 255);
+      SetTextTagVelocity(tag, 0f, 0.03f);
+      SetTextTagVisibility(tag, GetLocalPlayer() == AdventurerState.Owner);
+      SetTextTagPermanent(tag, false);
+      SetTextTagLifespan(tag, 3f);
+      SetTextTagFadepoint(tag, 2f);
     }
 
     internal static bool Pay(int cost, string reason)

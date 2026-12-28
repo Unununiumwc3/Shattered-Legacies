@@ -1245,6 +1245,47 @@ AZ03	main	used	Resistant Skin	(Orcish Horde-Far Seer)	ACrk	-	-	creeps	Replaceabl
 AZ04	main	used	Hex	(Orcish Horde-Far Seer)	AChx	-	-	orc	ReplaceableTextures\CommandButtons\BTNHex.blp	o00A
 AZ2A	main	used	Siphon Mana	(cthun)	AHdr	-	-	human	ReplaceableTextures\CommandButtons\BTNManaDrain.blp	o001
 AZ3A	main	used	Spirit Touch	(Cthun - Statue)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNReplenishManaOn.blp	o001
+AZ50	main	unused	Contract 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ51	main	unused	Contract 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ52	main	unused	Contract 3	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ53	main	unused	Contract 4	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ54	main	unused	Contract 5	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ55	main	unused	Contract 6	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ56	main	unused	Contract 7	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ57	main	unused	Contract 8	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ58	main	unused	Contract 9	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ59	main	unused	Contract 10	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ5a	main	unused	Contract 11	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ5b	main	unused	Contract 12	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ5c	main	unused	Job 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScrollOfProtection.blp	-
+AZ5d	main	unused	Job 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScrollOfProtection.blp	-
+AZ5e	main	unused	Give up job 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCancel.blp	-
+AZ5f	main	unused	Give up job 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCancel.blp	-
+AZ5g	main	unused	Where do I dig?	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
+AZ5h	main	unused	Nearest workshop	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-
+AZ5i	main	unused	Nearest travel master	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
+AZ5j	main	unused	Choice 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ5k	main	unused	Choice 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ5l	main	unused	Choice 3	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	-
+AZ5m	main	unused	Gadget 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEngineeringUpgrade.blp	-
+AZ5n	main	unused	Gadget 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEngineeringUpgrade.blp	-
+AZ5o	main	unused	Keeper's Map	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
+AZ5p	main	unused	V0-L7R-0N	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-
+AZ5q	main	unused	Travel 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
+AZ5r	main	unused	Travel 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
+AZ5s	main	unused	Travel 3	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
+AZ5t	main	used	Dig	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	hZjb
+AZ5u	main	used	Odd Job	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	hZjb
+AZ60	main	unused	Smith 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ61	main	unused	Smith 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ62	main	unused	Smith 3	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ63	main	unused	Smith 4	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ64	main	unused	Smith 5	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ65	main	unused	Smith 6	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ66	main	unused	Smith 7	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ67	main	unused	Smith 8	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
+AZ68	main	used	Talk	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	eZj1,eZj2,eZj3,eZj4,eZj5,eZj7
+AZ69	main	used	Board or leave V0-L7R-0N	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNLoad.blp	-
 AZa0	main	used	Corrupted Lightning	(Hakkar)	ANfl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	UZa5
 AZa1	main	used	Corrupting Presence	(Xavius)	ACim	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	HZn0
 AZa2	main	used	Corrupt Teldrassil	(Xavius)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStarfall.blp	HZn0
@@ -1405,7 +1446,6 @@ AZj7	main	used	Recall Brann	(Expedition Beacon)	ANcl	-	-	creeps	ReplaceableTextu
 AZj8	main	used	Concussive Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
 AZj9	main	used	Watcher Slam Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
 AZja	main	used	Commission the Explorers' League	(Hourglass)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
-AZjb	main	used	Field Journal	(Brann)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNManual.blp	HZj0,HZj3
 AZjc	main	used	Cloak of Shadows	(Brann Gadget)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	IZja
 AZjd	main	used	Weapons Online	(V0-L7R-0N)	Aamk	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-
 AZje	main	used	Rocket Strike	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNClusterRockets.blp	-
@@ -3793,7 +3833,7 @@ AUsl	stock	used	Sleep	-	AUsl	yes	-	undead	ReplaceableTextures\CommandButtons\BTN
 Aabr	stock	used	Aura of Blight	-	Aabr	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNRegenerationAura.blp	-
 Aadm	stock	used	Abolish Magic	-	Aadm	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNDryadDispelMagicOn.blp	-
 Aaha	stock	used	Gather	(Acolyte Gold)	Aaha	-	-	undead	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
-Aall	stock	used	Shop Sharing, Allied Bldg.	-	Aall	-	-	other	ReplaceableTextures\CommandButtons\BTNSelectHeroOn.blp	e019,eden,h04V,h086,h0CC,hvlt,+29
+Aall	stock	used	Shop Sharing, Allied Bldg.	-	Aall	-	-	other	ReplaceableTextures\CommandButtons\BTNSelectHeroOn.blp	e019,eden,h04V,h086,h0CC,hZjb,+30
 Aalr	stock	unused	Alarm	-	Aalr	-	-	other	-	-
 Aap4	stock	unused	Disease Cloud	(Neutral Hostile no damage)	Aap4	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	-
 Aap5	stock	used	Disease Cloud	(Animate Dead)	Aap5	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	-
@@ -3938,7 +3978,7 @@ Augh	stock	used	Shade	(Icon)	Augh	-	-	undead	ReplaceableTextures\PassiveButtons\
 Ausm	stock	used	Skeletal Mastery	(Icon)	Ausm	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNSkeletonMage.blp	-
 Auuf	stock	used	Incite Unholy Frenzy	-	Auuf	-	-	undead	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 Avng	stock	used	Spirit of Vengeance	-	Avng	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAvengingWatcherOn.blp	-
-Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,eZj4,eZj5,+100
+Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,eZj4,eZj5,+103
 Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	-
 Awh2	stock	unused	Gather	(Wisp Gold and Lumber - Ancient Spirits)	Awh2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZy3

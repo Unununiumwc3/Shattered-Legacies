@@ -1,6 +1,6 @@
 {
   "OldId": "ANcl",
-  "NewId": "AZjb",
+  "NewId": "AZ5m",
   "Unk": [
     0
   ],
@@ -16,30 +16,30 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Field Journal"
+      "Value": "Gadget 1"
     },
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann)"
+      "Value": "(Brann button)"
     },
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNManual.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEngineeringUpgrade.blp"
     },
     {
       "Id": "abpx",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "abpy",
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "G"
+      "Value": "Z"
     },
     {
       "Id": "Ncl1",
@@ -78,13 +78,13 @@
       "Level": 1,
       "Pointer": 6,
       "Type": 3,
-      "Value": "bookofthedead"
+      "Value": "chainlightning"
     },
     {
       "Id": "acdn",
       "Level": 1,
       "Type": 2,
-      "Value": 1.0
+      "Value": 0.5
     },
     {
       "Id": "amcs",
@@ -95,13 +95,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Field Journal [|cffffcc00G|r]"
+      "Value": "Gadget 1"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Opens Brann's Field Journal to view and accept posted contracts, check loyalty standing, or inspect gadgets."
+      "Value": "Gadget 1"
     }
   ]
 }

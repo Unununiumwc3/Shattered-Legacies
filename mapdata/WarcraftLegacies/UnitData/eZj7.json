@@ -1,5 +1,5 @@
 {
-  "OldId": "hrif",
+  "OldId": "nmrk",
   "NewId": "eZj7",
   "Unk": [
     0
@@ -52,7 +52,51 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Avul"
+      "Value": "Avul,AZ68"
+    },
+    {
+      "Id": "upat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uubs",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "ushu",
+      "Type": 3,
+      "Value": "Shadow"
+    },
+    {
+      "Id": "ushb",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umki",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "usei",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "useu",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "unbm",
+      "Value": 0
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.2
     },
     {
       "Id": "umdl",

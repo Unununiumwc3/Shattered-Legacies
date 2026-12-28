@@ -81,6 +81,9 @@ public sealed class AdvancedMapBuilderOptions
   /// </summary>
   public string? Patch3UnitDataPath { get; set; }
 
+  /// <summary>[SL] 0.89.2: added to the map's name in the lobby.</summary>
+  public string TitleSuffix { get; set; } = "";
+
   /// <summary>
   /// [SL] 0.88.3: the folder with the ability data of the patch 3.0 variant.
   /// </summary>

@@ -308,8 +308,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
       else
       {
-        ContractEffects.GiveUnits(Player(c.ClientSlot), AdventurerConfig.MilitiaUnitId, c.Marks.X[which], c.Marks.Y[which],
-          8, 180f);
+        Slot.RegionalMilitia.Raise(Player(c.ClientSlot), c.Marks.X[which], c.Marks.Y[which], 8, 180f);
         Tell.NoteBrann("Muster horn blown: 8 militia rally to your client.");
       }
     }

@@ -97,6 +97,9 @@ Terrain (0.85.1)
 36. **Boss armor (Divine) ownership (0.89.0)**: `war3mapMisc.txt` column 7 is Boss armor now; run
     `tools/shattered-legacies/content/check_boss_armor.py` after any unit-data edit so non-bosses never inherit Divine
     from a stock base (like `Ecen`).
+37. **CSharp.lua: never declare an `out var x` behind `||`, `&&` or `? :` when `x` is used after the statement (0.89.2)**:
+    `if (a == null || !F(out var x)) { return; } Use(x);` is right in C#; in Lua `x` is local to the branch and nil at `Use`.
+    Call F in a statement of its own. `lua_build_check.sh` finds it (`ai/lua_globals.py` also reads a built `war3map.lua`).
 
 ## Engine freezes
 

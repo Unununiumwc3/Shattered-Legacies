@@ -18,7 +18,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
   internal static class EventContracts
   {
     private const int StrongFavor = 3;
-    private const float ChoiceSeconds = 60f;
+    private const float ChoiceSeconds = 90f;
     private const float WaterSeconds = 90f;
 
     // the last turn at which a contract can still be posted, so that there is time to do it
@@ -267,7 +267,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     {
       if (reached)
       {
-        OpenChoice(c);
+        ReachGoal(c);
       }
     }
 
@@ -291,7 +291,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (c.Stage == 1)
       {
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl", 9400f, 9300f));
-        OpenChoice(c);
+        ReachGoal(c);
         return;
       }
 
@@ -374,7 +374,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     {
       if (c.Stage == 1)
       {
-        OpenChoice(c);
+        ReachGoal(c);
         return;
       }
 
@@ -390,11 +390,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     // ---- the finding ----------------------------------------------------------------------------------------------------
 
-    private static void OpenChoice(ContractInstance c)
+    private static void ReachGoal(ContractInstance c)
     {
       c.GoalReached = true;
       c.StageAt = AdventurerState.Clock + ChoiceSeconds;
-      c.Step("Choose what you do with what you found (Field Journal)");
+      c.Step("Choose what you do with what you found (League Office)");
       if (c.Def.Code == "EV-7")
       {
         var client = Player(c.ClientSlot);
@@ -408,9 +408,45 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       ShowChoice(c);
+      if (c.Finding < 0 && c.Def.Code != "EV-7")
+      {
+        Tell.NoteBrann("\"" + c.Def.Title + "\": choose what your finding does, at the League Office ("
+                       + I2S(R2I(ChoiceSeconds)) + " s).");
+        LeagueOffice.Refresh();
+      }
     }
 
-    internal static void ShowChoice(ContractInstance c)
+    // 0.89.2: the finding that waits for BRANN's choice (EV-7 is the client's), null = none
+    internal static ContractInstance OpenChoice()
+    {
+      for (var i = 0; i < ContractEngine.Active.Count; i++)
+      {
+        var c = ContractEngine.Active[i];
+        if (c.GoalReached && c.Finding < 0 && c.Def.Code != "EV-7")
+        {
+          return c;
+        }
+      }
+
+      return null;
+    }
+
+    internal static string ChoiceText(ContractInstance c, int i)
+    {
+      var labels = Findings(c.Def.Code);
+      return i < labels.Count ? labels[i] : "";
+    }
+
+    internal static void Choose(int i)
+    {
+      var c = OpenChoice();
+      if (c != null)
+      {
+        Pick(c, i);
+      }
+    }
+
+    private static void ShowChoice(ContractInstance c)
     {
       if (!c.GoalReached || c.Finding >= 0)
       {
@@ -424,8 +460,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
-      var chooser = c.Def.Code == "EV-7" ? Player(c.ClientSlot) : AdventurerState.Owner;
-      MenuDialog.Show(chooser, c.Def.Title + ": choose one", labels, i => Pick(c, i));
+      if (c.Def.Code == "EV-7")
+      {
+        MenuDialog.Show(Player(c.ClientSlot), c.Def.Title + ": choose one", labels, i => Pick(c, i));
+      }
     }
 
     private static void TickChoice(ContractInstance c)
@@ -495,7 +533,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       if (labels[i].Length > 2 && labels[i].Substring(0, 2) == "(+" && !Favor.Pay(StrongFavor, c.Def.Title))
       {
-        return; // the choice stays open (Field Journal)
+        return; // not enough Favor: the choice stays open
       }
 
       c.Finding = i;

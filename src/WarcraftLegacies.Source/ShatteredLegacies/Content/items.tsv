@@ -109,7 +109,7 @@ envl	main	unused	Enchanted Vial	envl	Miscellaneous	ReplaceableTextures\CommandBu
 evtl	main	used	Talisman of Evasion	evtl	Purchasable	ReplaceableTextures\CommandButtons\BTNTalisman.blp	AIev	eden,h04V,n07J,nZbc,oZxb,uZf6
 fgbd	main	used	Blue Drake Egg	fgbd	Purchasable	ReplaceableTextures\CommandButtons\BTNAzureDragon.blp	AIbd	e019,n07H,n0B2,utom
 gsou	main	used	Soul Gem	gsou	Artifact	ReplaceableTextures\CommandButtons\BTNSoulGem.blp	A0U7,AIi6,AIl1	-
-hslv	main	used	Healing Salve	hslv	Purchasable	ReplaceableTextures\CommandButtons\BTNHealingSalve.blp	AIrl	e019,eden,h04V,h086,h0CC,hZjb,hvlt,n008,+26
+hslv	main	used	Healing Salve	hslv	Purchasable	ReplaceableTextures\CommandButtons\BTNHealingSalve.blp	AIrl	e019,eden,h04V,h086,h0CC,hvlt,n008,n07H,+25
 infs	main	used	Inferno Stone	infs	Purchasable	ReplaceableTextures\CommandButtons\BTNInfernalStone.blp	A07Y	u00Y,u015,uZm0,uZw0
 kgal	main	used	Keg of Thunderwater	kgal	Artifact	ReplaceableTextures\CommandButtons\BTNBarrel.blp	AIre,AIrm,Arel	-
 klmm	main	used	Killmaim	klmm	Artifact	ReplaceableTextures\CommandButtons\BTNSpiritWalkerAdeptTraining.blp	AItx,AIva	-

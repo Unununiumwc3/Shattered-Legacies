@@ -2,20 +2,16 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
-using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
-using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
-using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
-using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Contract Board UI (Hourglass button AZja at (3,1) for clients, Field Journal AZjb for Brann)
-  // and BotClients auto-posting.
+  // 0.89.0: the clients' side: the Hourglass button AZja (3,1) for people, postings of the bots. Brann's side:
+  // ContractBoard.cs (0.89.2, instead of the Field Journal window).
   internal static class Board
   {
     private static trigger _hourglassTrig;
@@ -115,14 +111,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           OpenClientMenu(GetOwningPlayer(caster));
         }
       }
-      else if (abil == AdventurerConfig.FieldJournalId)
-      {
-        var caster = GetTriggerUnit();
-        if (caster == AdventurerState.Hero || (caster != null && caster == TitanVoltron.Titan))
-        {
-          OpenBrannJournal();
-        }
-      }
     }
 
     internal static void OpenClientMenu(player client)
@@ -164,7 +152,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         var d = eligible[i];
         var fee = AidLedger.AdjustedFee(client, ContractSize.Fee(d.Size), out _);
-        labels.Add(d.Code + " " + d.Title + " (" + I2S(fee) + "g)");
+        labels.Add(d.Title + " (" + I2S(fee) + "g)");
       }
 
       MenuDialog.Show(client, "Commission Explorers' League (Fee held in escrow)", labels, idx =>
@@ -193,121 +181,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       });
     }
 
-    internal static void OpenBrannJournal()
-    {
-      var owner = AdventurerState.Owner;
-      if (owner == null || !AdventurerState.IsHuman)
-      {
-        return;
-      }
-
-      var labels = new List<string>();
-      var actions = new List<int>(); // >= 1000 accept id, <= -1000 abandon -id, below: the fixed entries
-
-      // a finding that waits for his choice comes first
-      for (var i = 0; i < ContractEngine.Active.Count; i++)
-      {
-        var done = ContractEngine.Active[i];
-        if (done.GoalReached)
-        {
-          labels.Add("|cffffcc00Choose what your findings do: " + done.Def.Title + "|r");
-          actions.Add(100 + i);
-        }
-      }
-
-      for (var i = 0; i < ContractEngine.Posted.Count; i++) // the menu has pages
-      {
-        var p = ContractEngine.Posted[i];
-        var fac = Player(p.ClientSlot).GetPlayerData().Faction?.Name ?? ("P" + I2S(p.ClientSlot + 1));
-        var tag = string.IsNullOrEmpty(p.Def.Tags) ? "" : " " + p.Def.Tags;
-        labels.Add("Accept #" + I2S(p.Id) + ": " + p.Def.Code + " (" + fac + ", " + I2S(p.BaseFee) + "g)" + tag);
-        actions.Add(1000 + p.Id);
-      }
-
-      for (var i = 0; i < ContractEngine.Active.Count; i++)
-      {
-        var a = ContractEngine.Active[i];
-        labels.Add("Abandon #" + I2S(a.Id) + ": " + a.Def.Title + " (-2 Favor)");
-        actions.Add(-1000 - a.Id);
-      }
-
-      if (HeroBag.IsPatch3)
-      {
-        labels.Add("Use Equipped Gadget / Trinket");
-        actions.Add(1);
-      }
-
-      labels.Add(Dig.HasActive ? "Dig: " + Anchors.SiteNames[Dig.SiteIndex] + (Dig.SiteRevealed ? " (open)" : " (show search area)")
-        : "Relics " + I2S(Relics.TotalStock()) + ", boss cores " + I2S(Loadout.CoreCount()) + ", collections "
-          + I2S(AdventurerState.CollectionsCompleted) + "/" + I2S(Anchors.ThemeCount));
-      actions.Add(4);
-      if (Rules.Features.BrannEndGame)
-      {
-        labels.Add("Keeper's Map (Obelisks: " + I2S(ObelisksAndKey.ObelisksRead) + "/6" + (ObelisksAndKey.HasKey ? ", KEY" : "") + ")");
-        actions.Add(2);
-        if (TitanVoltron.Wreck != null)
-        {
-          labels.Add("Rebuild V0-L7R-0N (200g, 2 Favor)");
-          actions.Add(3);
-        }
-        else if (TitanVoltron.CanBoardOrLeave())
-        {
-          labels.Add(TitanVoltron.BrannInside ? "Leave V0-L7R-0N" : "Board V0-L7R-0N");
-          actions.Add(5);
-        }
-      }
-
-      MenuDialog.Show(owner, "Brann's Field Journal (Active: " + I2S(ContractEngine.Active.Count) + "/2)", labels, idx =>
-      {
-        if (idx < 0 || idx >= actions.Count)
-        {
-          return;
-        }
-
-        var act = actions[idx];
-        if (act == 1)
-        {
-          Gadgets.OpenGadgetMenu();
-        }
-        else if (act == 2)
-        {
-          ObelisksAndKey.OpenMapBook();
-        }
-        else if (act == 3)
-        {
-          TitanVoltron.TryRebuildWreck();
-        }
-        else if (act == 4)
-        {
-          if (Dig.HasActive)
-          {
-            Dig.ReportStatus();
-            Dig.PingSearchCircle();
-          }
-        }
-        else if (act == 5)
-        {
-          TitanVoltron.BoardOrLeave();
-        }
-        else if (act >= 100 && act < 1000)
-        {
-          if (act - 100 < ContractEngine.Active.Count && ContractEngine.Active[act - 100].GoalReached)
-          {
-            EventContracts.ShowChoice(ContractEngine.Active[act - 100]);
-          }
-        }
-        else if (act >= 1000)
-        {
-          ContractEngine.Accept(act - 1000);
-        }
-        else if (act <= -1000)
-        {
-          ContractEngine.Abandon(-act - 1000);
-        }
-      });
-    }
-
-    // Good bot factions automatically post eligible contracts when gold >= 3x fee (B 5, 5.2, 5.3)
+    // Good bot factions post when they have 3x the fee (B 5, 5.2, 5.3). 0.89.2: ONE new posting per turn -- all of them at
+    // once filled the screen and the board; the next turn starts with the faction after the last one. A cry for help
+    // (regional contract) goes first.
     private static void TickBotClients()
     {
       if (!AdventurerState.Active || !AdventurerState.IsHuman)
@@ -322,8 +198,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       _lastBotCheckTurn = turn;
-      for (var i = 0; i < 24; i++)
+      if (!BotRound(turn, true))
       {
+        BotRound(turn, false);
+      }
+    }
+
+    private static int _nextBot;
+
+    private static bool BotRound(int turn, bool onlyHelp)
+    {
+      for (var k = 0; k < 24; k++)
+      {
+        var i = (_nextBot + k) % 24;
         var p = Player(i);
         if (!AiApi.IsBot(p) || !Diplomacy.MayHire(p))
         {
@@ -348,7 +235,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         var pick = PickBotContract(p, eligible);
-        if (pick == null)
+        if (pick == null || (onlyHelp && pick.Kind != ContractKind.Regional))
         {
           continue;
         }
@@ -360,11 +247,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         var sw = Locks.CanUseSweetener(i, "open_doors") ? "open_doors" : "none";
-        if (ContractEngine.Post(p, pick.Code, sw, false) != null && isIf)
+        if (ContractEngine.Post(p, pick.Code, sw, false) == null)
+        {
+          continue;
+        }
+
+        if (isIf)
         {
           _lastIronforgeBoardTurn = turn;
         }
+
+        _nextBot = i + 1;
+        return true;
       }
+
+      return false;
     }
 
     private static ContractDef PickBotContract(player p, List<ContractDef> eligible)

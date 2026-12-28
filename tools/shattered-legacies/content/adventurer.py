@@ -4,7 +4,7 @@
 
 Writes:
   - mapdata/WarcraftLegacies/UnitData/{HZj0,hZj7,hZja,hZjb,hZjg,hZjh,eZj1,nZjk,nZjm,hZjt,nZju}.json
-  - mapdata/WarcraftLegacies/AbilityData/{AZj0..AZj9}.json
+  - mapdata/WarcraftLegacies/AbilityData/{AZj0..AZji, AZ50..AZ69}.json
   - mapdata/WarcraftLegacies/ItemData/{IZj0..IZj8}.json
   - src/WarcraftLegacies.Source/ShatteredLegacies/Adventurer/Story/LinesCore.g.cs
 
@@ -177,12 +177,13 @@ def write_abilities():
         field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone. Red (>1400), yellow (600-1400), green (<600), or digs when within 150.", TEXT, 1),
     ])
 
-    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + speed 400)
+    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + speed 400). 0.89.2: at (1,1): five
+    # orders + learn + D + F + QWER are exactly the twelve places of the command card, nothing else fits on the hero
     write_obj("AbilityData", "AZj5", "ANcl", [
         field("aher", 0), field("alev", 1),
         field("anam", "Saddle Up", TEXT), field("ansf", "(Brann)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonRider.blp", TEXT),
-        field("abpx", 3), field("abpy", 1), field("ahky", "F", TEXT),
+        field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "berserk", TEXT, 1, 6),
@@ -257,20 +258,6 @@ def write_abilities():
         field("acdn", 1.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Commission the Explorers' League [|cffffcc00X|r]", TEXT, 1),
         field("aub1", "Opens the Explorers' League contract board to hire Brann Bronzebeard for regional, open or event work.", TEXT, 1),
-    ])
-
-    # AZjb: Field Journal (Brann innate button (1, 1), hotkey G, opens contract & journal dialog anywhere)
-    write_obj("AbilityData", "AZjb", "ANcl", [
-        field("aher", 0), field("alev", 1),
-        field("anam", "Field Journal", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNManual.blp", TEXT),
-        field("abpx", 1), field("abpy", 1), field("ahky", "G", TEXT),
-        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
-        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
-        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "bookofthedead", TEXT, 1, 6),
-        field("acdn", 1.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Field Journal [|cffffcc00G|r]", TEXT, 1),
-        field("aub1", "Opens Brann's Field Journal to view and accept posted contracts, check loyalty standing, or inspect gadgets.", TEXT, 1),
     ])
 
     # AZjc: Cloak of Shadows item active (instant ANcl, item ability aite=1, hides up to 6 non-combat units for 45 s)
@@ -369,6 +356,67 @@ def write_abilities():
     ])
 
 
+# 0.89.2: the buttons of Brann's buildings. Each is an instant Channel with an order of its own (two Channels with the same
+# order on one unit: a click casts the wrong one). Names, texts and pictures are set by the code (Brann/CommandButtons.cs).
+GRID_KEYS = ["QWER", "ASDF", "ZXCV"]
+BUTTON_ORDERS = [
+    "acidbomb", "ambush", "animatedead", "antimagicshell", "avatar", "battleroar", "blackarrow", "blizzard", "bloodlust",
+    "breathoffire", "chainlightning", "chemicalrage", "controlmagic", "cyclone", "darkconversion",
+    "darkritual", "deathcoil", "devour", "divineshield", "drain",
+]
+
+
+def button(code, name, x, y, order, icon="BTNScroll"):
+    key = GRID_KEYS[y][x]
+    write_obj("AbilityData", code, "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", name, TEXT), field("ansf", "(Brann button)", TEXT),
+        field("aart", f"ReplaceableTextures\\CommandButtons\\{icon}.blp", TEXT),
+        field("abpx", x), field("abpy", y), field("ahky", key, TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", BUTTON_ORDERS[order], TEXT, 1, 6),
+        field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", name, TEXT, 1), field("aub1", name, TEXT, 1),
+    ])
+
+
+def write_buttons():
+    # Contract Board: twelve places (Contracts/ContractBoard.cs says whose place is where)
+    for i, c in enumerate("0123456789ab"):
+        button(f"AZ5{c}", f"Contract {i + 1}", i % 4, i // 4, i)
+    # League Office (World/LeagueOffice.cs)
+    office = [
+        ("c", "Job 1", 0, 0, "BTNScrollOfProtection"), ("d", "Job 2", 1, 0, "BTNScrollOfProtection"),
+        ("e", "Give up job 1", 2, 0, "BTNCancel"), ("f", "Give up job 2", 3, 0, "BTNCancel"),
+        ("g", "Where do I dig?", 0, 1, "BTNGatherGold"), ("h", "Nearest workshop", 1, 1, "BTNDwarvenTreasury"),
+        ("i", "Nearest travel master", 2, 1, "BTNGryphonRider"),
+        ("j", "Choice 1", 0, 1, "BTNScroll"), ("k", "Choice 2", 1, 1, "BTNScroll"), ("l", "Choice 3", 2, 1, "BTNScroll"),
+        ("m", "Gadget 1", 0, 2, "BTNEngineeringUpgrade"), ("n", "Gadget 2", 1, 2, "BTNEngineeringUpgrade"),
+        ("o", "Keeper's Map", 2, 2, "BTNSpy"), ("p", "V0-L7R-0N", 3, 2, "BTNSteamTank"),
+    ]
+    for i, (c, name, x, y, icon) in enumerate(office):
+        button(f"AZ5{c}", name, x, y, i, icon)
+    # travel master, workshop, talk, titan
+    for i, c in enumerate("qrs"):
+        button(f"AZ5{c}", f"Travel {i + 1}", i, 0, i, "BTNGryphonRider")
+    button("AZ5t", "Dig", 2, 2, 3, "BTNGatherGold")
+    button("AZ5u", "Odd Job", 3, 2, 4, "BTNSpy")
+    button("AZ68", "Talk", 0, 0, 5, "BTNScroll")
+    button("AZ69", "Board or leave V0-L7R-0N", 3, 1, 6, "BTNLoad")
+    # smith: eight offers (Equipment/Smith.cs)
+    for i in range(8):
+        button(f"AZ6{i}", f"Smith {i + 1}", i % 4, i // 4, i, "BTNThoriumMelee")
+
+
+# 0.89.2: people that only stand there are buildings with a unit's model: no idle-worker button, no attack, no place on the
+# ground taken, and their buttons stand alone in the command card
+NPC_BUILDING = [
+    field("upat", "", TEXT), field("uubs", "", TEXT), field("ushu", "Shadow", TEXT), field("ushb", "", TEXT),
+    field("umki", "", TEXT), field("usei", "", TEXT), field("useu", "", TEXT), field("unbm", 0),
+]
+
+
 def write_units():
     # HZj0: Brann Bronzebeard
     write_obj("UnitData", "HZj0", "Hvwd", [
@@ -391,7 +439,7 @@ def write_units():
         field("uma1", 0.0, UNREAL), field("udp1", 0.17, UNREAL), field("ubs1", 0.5, UNREAL),
         field("umvs", 255), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uabi", "AInv,AZj4,AZj5,AZjb", TEXT),
+        field("uabi", "AInv,AZj4,AZj5", TEXT),
         field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
         field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
@@ -430,31 +478,34 @@ def write_units():
         field("utub", "An awakened Titan construct. Blocks boss beams behind it and can cast Titan Slam once per summon.", TEXT),
     ])
 
-    # hZjb: League Workshop (sells only to Brann: Apit without Aall, invulnerable, sight 400, collision 16)
+    # hZjb: League Workshop (invulnerable, sight 400, collision 16). 0.89.2: Aall + Apit like every shop of this map: with
+    # Apit alone the shop never finds a customer (no arrow over the hero, nothing can be bought). Ten items + the
+    # buttons Dig and Odd Job; the smith has a stall of his own (hZ52).
     write_obj("UnitData", "hZjb", "nmrk", [
         field("unam", "League Workshop", TEXT), field("unsf", "(Brann)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 1000), field("uaen", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
         field("upat", "", TEXT), field("uubs", "", TEXT), field("umvs", 0),
-        field("uabi", "Apit,Avul", TEXT),
-        field("umki", "phea,pman,sreg,stwp,hslv,bspd,rwiz,ciri,brac,rde3,rag1", TEXT),
+        field("uabi", "Aall,Apit,Avul,AZ5t,AZ5u", TEXT),
+        field("umki", "phea,pman,sreg,stwp,bspd,rwiz,ciri,brac,rde3,rag1", TEXT),
         field("umdl", "war3mapImported\\DwarvenPaladin.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarvenTreasury.blp", TEXT),
         field("usca", 1.0, REAL), field("ussc", 1.2, REAL),
-        field("utub", "Explorers' League workshop and inn. Sells supplies to Brann, sets his revival hearth, and offers Odd Jobs.", TEXT),
+        field("utub", "Explorers' League workshop and inn. Sells supplies, starts digs, offers Odd Jobs and is the place where Brann wakes up after a defeat (the last one he visited).", TEXT),
     ])
 
-    # hZjg: Dock Master / Route Master (invulnerable NPC, sight 400, collision 16)
-    write_obj("UnitData", "hZjg", "hpea", [
-        field("unam", "Route Master", TEXT), field("unsf", "(Brann)", TEXT),
+    # hZjg: Travel Master, one per dock (0.89.2: a building with a villager's model; as peasants the masters and all NPCs were
+    # counted as idle workers). His destinations are the buttons AZ5q-AZ5s, texts set by World/Routes.cs
+    write_obj("UnitData", "hZjg", "nmrk", [
+        field("unam", "Travel Master", TEXT), field("unsf", "(Brann)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 500), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT), field("ubui", "", TEXT),
+        field("uabi", "Avul", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
         field("umdl", "units\\critters\\VillagerMan\\VillagerMan.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp", TEXT),
-        field("utub", "Arranges Explorers' League passage along Azeroth's travel routes for Favor.", TEXT),
+        field("utub", "Arranges passage by ship, gryphon or zeppelin for Favor: one button for each destination.", TEXT),
     ])
 
     # hZjh: Survey / Boundary Stone / Dig Marker prop
@@ -469,12 +520,12 @@ def write_units():
     ])
 
     # eZj1: High Explorer Magellas (N1, DwarvenPaladin.mdl, invulnerable, no food, no attack, sight 400)
-    write_obj("UnitData", "eZj1", "hpea", [
+    write_obj("UnitData", "eZj1", "nmrk", [
         field("unam", "High Explorer Magellas", TEXT), field("unsf", "(Explorers' League)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 500), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT), field("ubui", "", TEXT),
+        field("uabi", "Avul,AZ68", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
         field("umdl", "war3mapImported\\DwarvenPaladin.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp", TEXT),
         field("usca", 1.1, REAL),
@@ -605,21 +656,60 @@ def write_units():
         field("utub", "The plague began in her litter. She does not leave it.", TEXT),
     ])
 
-    # nZjv: League Militia / Captive Soldier (Liberation 4 militia, TH-1 muster horn, OP-2 prisoners)
-    write_obj("UnitData", "nZjv", "hmil", [
+    # nZjv / nZ50: Regional Militia (Liberation, TH-1). 0.89.2: fighters of their own, no worker unit; Slot/RegionalMilitia.cs
+    # gives them the look of the faction's own workers. nZ50 = the same with a bow, for the Night Elves (a wisp cannot fight).
+    write_obj("UnitData", "nZjv", "hfoo", [
         field("unam", "Regional Militia", TEXT), field("unsf", "(League)", TEXT),
-        field("urac", "human", TEXT), field("ufoo", 0),
+        field("urac", "human", TEXT), field("ufoo", 0), field("ureq", "", TEXT), field("upgr", "", TEXT),
         field("uhpm", 420), field("ua1b", 16), field("udef", 2),
-        field("uabi", "", TEXT),
+        field("uabi", "", TEXT), field("utyp", "", TEXT),
+        field("umdl", "units\\human\\Militia\\Militia.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNMilitia.blp", TEXT),
+        field("utub", "Took up arms when Brann freed the region. Goes home after a while.", TEXT),
+    ])
+    write_obj("UnitData", "nZ50", "earc", [
+        field("unam", "Regional Militia", TEXT), field("unsf", "(League, bow)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0), field("ureq", "", TEXT), field("upgr", "", TEXT),
+        field("uhpm", 340), field("ua1b", 16), field("udef", 1),
+        field("uabi", "", TEXT), field("utyp", "", TEXT),
+        field("utub", "Took up arms when Brann freed the region. Goes home after a while.", TEXT),
+    ])
+
+    # hZ50 / hZ51 / hZ52: Contract Board, League Office (beside the Hourglasses) and the smith's stall at every workshop
+    write_obj("UnitData", "hZ50", "nmrk", [
+        field("unam", "Contract Board", TEXT), field("unsf", "(Brann)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0), field("uhpm", 1000), field("uaen", 0),
+        field("usid", 400), field("usin", 400), field("uabi", "Avul", TEXT), *NPC_BUILDING,
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSpellBookBLS.blp", TEXT),
+        field("usca", 0.45, REAL), field("ussc", 2.5, REAL),
+        field("utub", "One button for every faction that has work for Brann. Reading: hold the mouse over a button. Accepting: click it.", TEXT),
+    ])
+    write_obj("UnitData", "hZ51", "nmrk", [
+        field("unam", "League Office", TEXT), field("unsf", "(Brann)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0), field("uhpm", 1000), field("uaen", 0),
+        field("usid", 400), field("usin", 400), field("uabi", "Avul", TEXT), *NPC_BUILDING,
+        field("umdl", "buildings\\human\\ArcaneVault\\ArcaneVault.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNArcaneVault.blp", TEXT),
+        field("usca", 0.6, REAL), field("ussc", 2.5, REAL),
+        field("utub", "Brann's running jobs, a finder for digs, workshops and travel masters, and his gadgets.", TEXT),
+    ])
+    write_obj("UnitData", "hZ52", "nmrk", [
+        field("unam", "League Smith", TEXT), field("unsf", "(Brann)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0), field("uhpm", 500), field("uaen", 0),
+        field("usid", 200), field("usin", 200), field("ucol", 16.0, UNREAL), field("uabi", "Avul", TEXT), *NPC_BUILDING,
+        field("umdl", "war3mapImported\\Unit_DwarfEngineer.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarfEngineer.blp", TEXT),
+        field("usca", 0.85, REAL), field("ussc", 1.2, REAL),
+        field("utub", "Forges and upgrades equipment and buys spare relics. A button for everything he can do with what Brann carries.", TEXT),
     ])
 
     # eZj2: Springspindle Fizzlegear (N2, Unit_DwarfEngineer.mdl)
-    write_obj("UnitData", "eZj2", "hpea", [
+    write_obj("UnitData", "eZj2", "nmrk", [
         field("unam", "Springspindle Fizzlegear", TEXT), field("unsf", "(Explorers' League)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 500), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT), field("ubui", "", TEXT),
+        field("uabi", "Avul,AZ68", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
         field("umdl", "war3mapImported\\Unit_DwarfEngineer.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarfEngineer.blp", TEXT),
         field("usca", 0.85, REAL),
@@ -627,12 +717,12 @@ def write_units():
     ])
 
     # eZj3: Contract Witness (N11, villager renamed per contract)
-    write_obj("UnitData", "eZj3", "hpea", [
+    write_obj("UnitData", "eZj3", "nmrk", [
         field("unam", "Local Witness", TEXT), field("unsf", "(Contract)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 400), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT), field("ubui", "", TEXT),
+        field("uabi", "Avul,AZ68", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
         field("umdl", "units\\critters\\VillagerMan\\VillagerMan.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp", TEXT),
     ])
@@ -669,7 +759,7 @@ def write_units():
         field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 255),
-        field("uabi", "AInv,AZj4,AZj5,AZjb", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZj4,AZj5", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
         field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
         field("uclr", 135), field("uclg", 165), field("uclb", 185),
@@ -692,17 +782,17 @@ def write_units():
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 500), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT),
+        field("uabi", "Avul,AZ68", TEXT),
         field("uclr", 180), field("uclg", 180), field("uclb", 180),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNClockWerkGoblin.blp", TEXT),
     ])
 
-    write_obj("UnitData", "eZj5", "hmpr", [
+    write_obj("UnitData", "eZj5", "nmrk", [
         field("unam", "Purification Keeper", TEXT), field("unsf", "(Brann)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 500), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT),
+        field("uabi", "Avul,AZ68", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
         field("umdl", "units\\human\\Priest\\Priest.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNPriest.blp", TEXT),
     ])
@@ -718,12 +808,12 @@ def write_units():
         field("usca", 1.35, REAL),
     ])
 
-    write_obj("UnitData", "eZj7", "hrif", [
+    write_obj("UnitData", "eZj7", "nmrk", [
         field("unam", "League Scout", TEXT), field("unsf", "(Obelisk)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 400), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
-        field("uabi", "Avul", TEXT),
+        field("uabi", "Avul,AZ68", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
         field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
     ])
@@ -968,6 +1058,7 @@ def generate_lines():
 
 def main():
     write_abilities()
+    write_buttons()
     write_units()
     write_items()
     p3_count = write_patch3_items()

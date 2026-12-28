@@ -218,6 +218,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       var npc = NpcManager.Spawn(id, name, AdventurerConfig.PurifierUnitId, x, y, "", false, null, () => TryPurify(name));
       if (npc != null)
       {
+        npc.Hint = "Washes the whispers of the Black Water off Brann (4 Favor, 2 more each time).";
         _purifiers.Add(npc);
       }
     }

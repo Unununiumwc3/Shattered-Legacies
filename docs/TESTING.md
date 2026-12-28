@@ -27,13 +27,14 @@ Get-ChildItem "$repo\maps\published\*.w3x" | Where-Object { $_.LastWriteTime -ge
 cd $repo
 ```
 
-### The patch 3.0 variant (0.88.3)
+### The patch 3.0 data and the classic variant (0.88.3, default since 0.89.2)
 
-`dotnet WarcraftLegacies.CLI.dll json-to-w3x publish WarcraftLegacies --variant patch3` builds
-`AzerothCoop-ShatteredLegacies-v<version>-patch3.w3x` beside the normal map: game data version "Forsaken Kingdom" plus the
-objects of `mapdata/WarcraftLegacies/{UnitData,AbilityData,ItemData,BuffData}.patch3` (written by
-`tools/shattered-legacies/content/patch3_catalog.py`, which rewrites both folders: change the script, not the files). These are added after the object data migrations (War3Api.Object does not
-know 3.0 objects), so state every field there by hand. Works together with `--locale`.
+The normal build has the game data version "Forsaken Kingdom" plus the objects of
+`mapdata/WarcraftLegacies/{UnitData,AbilityData,ItemData,BuffData}.patch3` (written by
+`tools/shattered-legacies/content/patch3_catalog.py`, which rewrites both folders: change the script, not the files). These are
+added after the object data migrations (War3Api.Object does not know 3.0 objects), so state every field there by hand.
+`publish WarcraftLegacies --variant classic` builds `AzerothCoop-ShatteredLegacies-v<version>-classic.w3x` beside it, without the
+3.0 data: normal inventory of six, no smith's equipment. Both work together with `--locale`.
 
 ## Release build or test build: the command switch
 
@@ -121,7 +122,7 @@ every port bundle):
 - `marrowgar` (0.88.3): Lord Marrowgar (`UZaa`) at level 10 with full mana and free skill points (learn every skill to
   level 2+ by hand before long games) alongside 8 hostile footmen to test Bone Spike (`Q`), Cold Flame (`W`), Bone
   Splice (`E`), innate Bone Armor, and Bone Storm (`R`).
-- `30` (only in the patch 3.0 map): `-testkit 30` says whether the 3.0 data is active and lists the options: `heroes`,
+- `30` (not in the classic variant): `-testkit 30` says whether the 3.0 data is active and lists the options: `heroes`,
   `units` (every new one, id in the name), `themes` (six test heroes that carry the new hero spells), `levi`, `garek`
   (ours beside the game's), `spells` (unit spells on three footmen), `explorers` (three heroes with bag and equipment as abilities, the fourth with the campaign's backpack item), `shop`
   (all items in 38 shops), `keep` (0.89.1), `items 1`..`items 10` (on the ground), `foes`, `clear`. Heroes are level 20.

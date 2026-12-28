@@ -57,8 +57,8 @@ HZg2	main	used	hero	Lich King Garithos	(Scarlet)	Hlgr	human	units\undead\EvilArt
 HZg3	main	used	hero	Imperial Cavalry Captain	-	Hpal	human	units\human\TheCaptain\TheCaptain.mdl	stock	ReplaceableTextures\CommandButtons\BTNTheCaptain.blp	-	-	-	-	-	-	AHad,AHhb,AHre,AInv,AOae,Aamk	-
 HZi0	main	used	hero	Golem Lord of Shadowforge	(Dark Iron)	Hmbr	human	war3mapImported\Unit_DarkIronCaster.mdl	main	ReplaceableTextures\CommandButtons\BTNDarkIronCaster.blp	-	hZi4	-	-	-	-	AInv,AZi0,MD07,TP46,TP51	-
 HZi1	main	used	hero	Chief Architect of Shadowforge	(Dark Iron)	Hmbr	human	war3mapImported\KingBloodstoneRagnar.mdl	main	ReplaceableTextures\CommandButtons\BTNKingRagnar.blp	-	hZi4	-	-	-	-	A08Q,AInv,ANdh,Aamk,VP29,VP30	-
-HZj0	main	used	hero	High Explorer	(Explorers' League)	Hvwd	human	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj2,AZj3,AZj4,AZj5,AZjb,Aamk	-
-HZj3	main	used	hero	Risen Explorer	(Undead Skin)	Hvwd	undead	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj2,AZj3,AZj4,AZj5,AZjb,Aamk	-
+HZj0	main	used	hero	High Explorer	(Explorers' League)	Hvwd	human	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj2,AZj3,AZj4,AZj5,Aamk	-
+HZj3	main	used	hero	Risen Explorer	(Undead Skin)	Hvwd	undead	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj2,AZj3,AZj4,AZj5,Aamk	-
 HZj4	main	used	hero	High Explorer	(Legion Impostor)	Hvwd	demon	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	-	-
 HZn0	main	used	hero	Lord of the Satyrs	(unused)	Huth	undead	war3mapImported\SatyrHeadhunter.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp	-	oZs0	-	-	-	-	AUcs,AUin,AZa1,AZa2,AZn5,AZn6,Aamk	-
 HZp6	main	used	hero	Patron of the Brotherhood	(Defias)	Hamg	human	units\creeps\HumanMage\HumanMage	stock	ReplaceableTextures\CommandButtons\BTNBanditMage.blp	-	-	-	-	-	-	AHad,AInv,ANch,ANsi,AOhx,AZt1,Aamk	-
@@ -242,13 +242,13 @@ eZa2	main	used	building	Corrupted Tree of Eternity	(Satyrs T3)	ncte	nightelf	bui
 eZa3	main	used	building	Corrupted Moon Well	(Satyrs Farm)	ncmw	nightelf	buildings\demon\CorruptedMoonWell\CorruptedMoonWell	stock	ReplaceableTextures\CommandButtons\BTNCorruptedMoonWell.blp	-	nZa1	-	-	-	-	Ambt	-
 eZa4	main	used	building	Corrupted Ancient of War	(Satyrs Barracks)	ncaw	nightelf	buildings\demon\CorruptedAncientofWar\CorruptedAncientofWar	stock	ReplaceableTextures\CommandButtons\BTNCorruptedAncientOfWar.blp	-	nZa1	nZa2,nZs0,nZs1,nZs2,nZs3,nZs4	-	-	-	Aeat,Aro1	-
 eZa5	main	used	building	Corrupted Ancient Protector	(Satyrs Tower)	ncap	nightelf	buildings\demon\CorruptedAncientProtector\CorruptedAncientProtector	stock	ReplaceableTextures\CommandButtons\BTNCorruptedAncientProtector.blp	-	nZa1	-	-	-	-	Aeat,Aro2	-
-eZj1	main	used	unit	High Explorer Magellas	(Explorers' League)	hpea	human	war3mapImported\DwarvenPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroMountainKing.blp	-	-	-	-	-	-	Avul	-
-eZj2	main	used	unit	Springspindle Fizzlegear	(Explorers' League)	hpea	human	war3mapImported\Unit_DwarfEngineer.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfEngineer.blp	-	-	-	-	-	-	Avul	-
-eZj3	main	used	unit	Local Witness	(Contract)	hpea	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
-eZj4	main	used	unit	The Custodian	(Mimiron's Tomb)	ncgb	human	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	Avul	-
-eZj5	main	used	unit	Purification Keeper	(Brann)	hmpr	human	units\human\Priest\Priest.mdl	stock	ReplaceableTextures\CommandButtons\BTNPriest.blp	-	-	-	-	-	-	Avul	-
+eZj1	main	used	building	High Explorer Magellas	(Explorers' League)	nmrk	human	war3mapImported\DwarvenPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroMountainKing.blp	-	-	-	-	-	-	AZ68,Avul	-
+eZj2	main	used	building	Springspindle Fizzlegear	(Explorers' League)	nmrk	human	war3mapImported\Unit_DwarfEngineer.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfEngineer.blp	-	-	-	-	-	-	AZ68,Avul	-
+eZj3	main	used	building	Local Witness	(Contract)	nmrk	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	AZ68,Avul	-
+eZj4	main	used	unit	The Custodian	(Mimiron's Tomb)	ncgb	human	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	AZ68,Avul	-
+eZj5	main	used	building	Purification Keeper	(Brann)	nmrk	human	units\human\Priest\Priest.mdl	stock	ReplaceableTextures\CommandButtons\BTNPriest.blp	-	-	-	-	-	-	AZ68,Avul	-
 eZj6	main	used	unit	Doctor Krastinov	(The Butcher)	unec	undead	units\undead\Necromancer\Necromancer.mdl	stock	ReplaceableTextures\CommandButtons\BTNNecromancer.blp	-	-	-	-	-	-	-	-
-eZj7	main	used	unit	League Scout	(Obelisk)	hrif	human	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	Avul	hbla
+eZj7	main	used	building	League Scout	(Obelisk)	nmrk	human	units\human\Rifleman\Rifleman.mdl	stock	ReplaceableTextures\CommandButtons\BTNRifleman.blp	-	-	-	-	-	-	AZ68,Avul	-
 eZo0	main	used	building	Corrupted Tree of Life	(Satyrs T1)	nctl	nightelf	buildings\demon\CorruptedTreeofLife\CorruptedTreeofLife	stock	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	-	nZa1	nZa1	-	Rhar,Rhme	-	Aeat,Aro1,Atol	-
 eZo1	main	used	building	Corrupted Tree of Ages	(Satyrs T2)	ncta	nightelf	buildings\demon\CorruptedTreeofLife\CorruptedTreeofLife	stock	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfAges.blp	-	-	nZa1	-	Rhar,Rhme	-	Aeat,Aro1,Atol	-
 eZrj	main	used	unit	Dryad	(Refugee, Druids)	edry	nightelf	units\nightelf\Dryad\Dryad	stock	ReplaceableTextures\CommandButtons\BTNDryad.blp	-	oZq5	-	-	-	-	A13W,ACrk,Aien,Ault	RZrj
@@ -622,6 +622,9 @@ h0CO	main	used	unit	Mammoth Wrangler	(Frostwolf)	hkni	orc	war3mapImported\WarDru
 h0CP	main	used	unit	Gallant Knight	(Lordaeron)	hkni	human	LordearonKnight.mdl	main	ReplaceableTextures\CommandButtons\BTNKnightReClassic.blp	-	hbar	-	-	-	-	A020,A02Y,Ahsb,Aihn	hlum,hcas,hbla
 h0CQ	main	used	unit	Royal Arbalest	(Lordaeron)	hrif	human	war3mapImported\arbalester.mdl	main	ReplaceableTextures\CommandButtons\BTNarbalesticon.blp	-	hbar	-	-	-	-	A0A3,A0AC,A0F3,Aihn	hbla
 hEAE	main	used	unit	Greater Air Elemental	(Skywall-ertan)	hwt3	naga	war3mapImported\GreatAirElemental.mdl	main	ReplaceableTextures\CommandButtons\BTNSummonAirElemental.BLP	-	-	-	-	-	-	A0UZ	-
+hZ50	main	used	building	Contract Board	(Brann)	nmrk	human	buildings\other\Marketplace\Marketplace	stock	ReplaceableTextures\CommandButtons\BTNSpellBookBLS.blp	-	-	-	-	-	-	Avul	-
+hZ51	main	used	building	League Office	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNArcaneVault.blp	-	-	-	-	-	-	Avul	-
+hZ52	main	used	building	League Smith	(Brann)	nmrk	human	war3mapImported\Unit_DwarfEngineer.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfEngineer.blp	-	-	-	-	-	-	Avul	-
 hZb0	main	used	building	Coral Forge	(Nzoth)	hlum	naga	war3mapImported\OceanReef1_2.mdl	main	ReplaceableTextures\CommandButtons\BTNOceanReef.blp	-	nZbe	-	-	R04R,R09X,RZb6,Rhar,Rhme	-	Arlm	-
 hZb1	main	used	unit	Naga Sea Witch	(Nzoth Elite)	hcth	naga	units\naga\HeroNagaSeawitch\HeroNagaSeawitch.mdl	stock	ReplaceableTextures\CommandButtons\BTNNagaSeaWitch.blp	-	nZb0,nZb1,nZb2,nZb3	-	-	-	-	A00I,A08P,A0FZ,ACcw,AZbd,Aien	nZb2
 hZb2	main	used	unit	Immortal Guardian	(Nzoth)	hcth	naga	war3mapImported\NyalothaNaga.mdl	main	ReplaceableTextures\CommandButtons\BTNFacelessMadness.blp	-	nZb9	-	-	-	-	A0YE,ACce,ACrk,ANbh,AZbe,AZbf,Aiun	RZb2
@@ -659,8 +662,8 @@ hZj5	main	used	unit	V0-L7R-0N (empty)	(Titan)	hmtt	human	units\human\WarWagon\Wa
 hZj6	main	used	unit	Wreck of V0-L7R-0N	(Titan Wreck)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	Avul	hcas
 hZj7	main	used	unit	Expedition Beacon	(Brann)	oeye	human	units\orc\WatcherWard\WatcherWard.mdl	stock	ReplaceableTextures\CommandButtons\BTNFlare.blp	-	-	-	-	-	-	AZj7,Adt1,Aeth	-
 hZja	main	used	unit	Titan Watcher	(Brann)	ngst	human	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	AZj6	-
-hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	war3mapImported\DwarvenPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	Apit,Avul	-
-hZjg	main	used	unit	Route Master	(Brann)	hpea	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
+hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	war3mapImported\DwarvenPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	AZ5t,AZ5u,Aall,Apit,Avul	-
+hZjg	main	used	building	Travel Master	(Brann)	nmrk	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
 hZjh	main	used	unit	Survey Marker	(Brann)	oeye	human	Objects\InventoryItems\TreasureChest\treasurechest.mdl	stock	ReplaceableTextures\CommandButtons\BTNSpy.blp	-	-	-	-	-	-	Aeth,Avul	-
 hZjt	main	used	unit	Test Titan Chassis	(bt1)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSeigeEngine.blp	-	-	-	-	-	-	AZe2	hcas
 hZjw	main	used	unit	Ward Stone	(TH-3)	oeye	human	units\orc\StasisTotem\StasisTotem.mdl	stock	ReplaceableTextures\CommandButtons\BTNStasisTrap.blp	-	-	-	-	-	-	-	-
@@ -698,26 +701,26 @@ hZz2	main	used	unit	Chieftain	(Dark Iron)	hfoo	human	war3mapImported\KingBloodst
 hZz3	main	used	unit	Magma Tank	(Dark Iron)	hmtt	human	war3mapImported\SteamTankDarkIronV1_00.mdl	main	ReplaceableTextures\CommandButtons\BTNDarkIronTank.blp	-	hZi9	-	-	-	-	A0F5,AZz5,AZz6,Aroc,S01F,S01G,S01H	-
 hZz4	main	used	unit	Shadowcaster	(Dark Iron)	hrif	human	war3mapImported\Unit_DarkIronCaster.mdl	main	ReplaceableTextures\CommandButtons\BTNDarkIronCaster.blp	-	hZi8	-	-	-	-	AZz7,AZz8,AZz9,Aihn	-
 hZz5	main	used	unit	Gyrocopter	(Dark Iron)	hgyr	human	units\human\Gyrocopter\Gyrocopter	stock	ReplaceableTextures\CommandButtons\BTNFlyingMachine.blp	-	hZi9	-	-	-	-	Aflk,Agyb,Agyv	-
-halt	main	used	building	Altar of Kings	(Lordaeron Altar)	halt	human	buildings\human\AltarofKings\AltarofKings	stock	ReplaceableTextures\CommandButtons\BTNAltarOfKings.blp	Lordaeron	hpea,nZg0,nZjv,nZu0	H01J,Hart,Hlgr,Huth,hZd0	-	-	-	-	-
-harm	main	used	building	Workshop	(Ironforge Specialist)	harm	human	war3mapImported\DwarvenWorkshop.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarvenWorkshop.blp	Ironforge	h019,hpea,nZg0,nZjv,nZu0	h01P,n02D,n0CZ,tp01,tp02	-	R00T,R010,TP28,TP29,TP38	-	-	h07F
-hars	main	used	building	Arcane Sanctum	(Stormwind Magic)	hars	human	war3mapImported\StormwindArcaneSanctum.mdl	main	ReplaceableTextures\CommandButtons\BTNArcaneSanctum.blp	Stormwind	hpea,nZg0,nZjv,nZu0	h00J,n05L,n093	-	R005,R02E	-	-	h06M
+halt	main	used	building	Altar of Kings	(Lordaeron Altar)	halt	human	buildings\human\AltarofKings\AltarofKings	stock	ReplaceableTextures\CommandButtons\BTNAltarOfKings.blp	Lordaeron	hpea,nZg0,nZu0	H01J,Hart,Hlgr,Huth,hZd0	-	-	-	-	-
+harm	main	used	building	Workshop	(Ironforge Specialist)	harm	human	war3mapImported\DwarvenWorkshop.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarvenWorkshop.blp	Ironforge	h019,hpea,nZg0,nZu0	h01P,n02D,n0CZ,tp01,tp02	-	R00T,R010,TP28,TP29,TP38	-	-	h07F
+hars	main	used	building	Arcane Sanctum	(Stormwind Magic)	hars	human	war3mapImported\StormwindArcaneSanctum.mdl	main	ReplaceableTextures\CommandButtons\BTNArcaneSanctum.blp	Stormwind	hpea,nZg0,nZu0	h00J,n05L,n093	-	R005,R02E	-	-	h06M
 hatw	main	used	building	Arcane Tower	(Lordaeron Tower)	hatw	human	buildings\human\HumanTower\HumanTower	stock	ReplaceableTextures\CommandButtons\BTNHumanArcaneTower.blp	-	-	-	-	-	-	Afbt	-
-hbar	main	used	building	Barracks	(Lordaeron Barracks)	hbar	human	buildings\human\HumanBarracks\HumanBarracks	stock	ReplaceableTextures\CommandButtons\BTNHumanBarracks.blp	Lordaeron	hpea,nZg0,nZjv,nZu0	h01C,h029,h0CP,h0CQ,hfoo,hkni	-	R00B,R01P,R04A,Rhan	-	-	-
-hbla	main	used	building	Blacksmith	(Lordaeron Research)	hbla	human	buildings\human\Blacksmith\Blacksmith	stock	ReplaceableTextures\CommandButtons\BTNBlacksmith.blp	Lordaeron	hpea,nZg0,nZjv,nZu0	-	-	R006,R00C,R04R,R09X,Rhac,Rhar,Rhme	-	-	-
+hbar	main	used	building	Barracks	(Lordaeron Barracks)	hbar	human	buildings\human\HumanBarracks\HumanBarracks	stock	ReplaceableTextures\CommandButtons\BTNHumanBarracks.blp	Lordaeron	hpea,nZg0,nZu0	h01C,h029,h0CP,h0CQ,hfoo,hkni	-	R00B,R01P,R04A,Rhan	-	-	-
+hbla	main	used	building	Blacksmith	(Lordaeron Research)	hbla	human	buildings\human\Blacksmith\Blacksmith	stock	ReplaceableTextures\CommandButtons\BTNBlacksmith.blp	Lordaeron	hpea,nZg0,nZu0	-	-	R006,R00C,R04R,R09X,Rhac,Rhar,Rhme	-	-	-
 hbot	main	used	unit	Transport Ship	(Alliance)	hbot	human	war3mapImported\Unit_HumanTransportShip.mdl	main	ReplaceableTextures\CommandButtons\BTNTransportShip1.blp	Dalaran,Gilneas,Ironforge,Kul'tiras,Lordaeron,Quel'thalas,Scarlet Crusade,Stormwind,Sunfury	h03H,h06D,h076,h077,h07D,h07W,h09X,h0AK,+3	-	-	-	-	Sch5,Sdro,Slo3	R04R
 hcas	main	used	building	Castle	(Lordaeron T3)	hcas	human	war3mapImported\LordaeronPalace.mdl	main	ReplaceableTextures\CommandButtons\BTNLordaeronPalace.blp	Lordaeron	-	h00F,hpea	-	-	-	A0GA	halt
 hcth	main	used	unit	Silver Hand Squire	(Lordaeron)	hcth	human	Royal Captain.mdl	main	ReplaceableTextures\CommandButtons\BTNCrusader.blp	Lordaeron	h00T,h035	-	-	-	-	A020,A07C,A0MI,Aihn	halt
 hctw	main	used	building	Cannon Tower	(Lordaeron Tower)	hctw	human	buildings\human\HumanTower\HumanTower	stock	ReplaceableTextures\CommandButtons\BTNCannonTower.blp	Lordaeron	-	-	-	-	-	-	hcas
 hdhw	main	used	unit	Dragonhawk Rider	(Quelthalas)	hdhw	human	units\human\BloodElfDragonHawk\BloodElfDragonHawk	stock	ReplaceableTextures\CommandButtons\BTNDragonHawk.blp	Quel'thalas	h03J	-	-	-	-	Aclf,Amls	R09X
 hfoo	main	used	unit	Footman	(Lordaeron)	hfoo	human	units\human\Footman\Footman	stock	ReplaceableTextures\CommandButtons\BTNFootman.blp	Lordaeron	hbar	-	-	-	-	A0BG,Adef,Aihn,S01I	-
-hgra	main	used	building	Gryphon Aviary	(Ironforge Air)	hgra	human	war3mapImported\DwarvenAviary.mdl	main	ReplaceableTextures\CommandButtons\BTNGryphonAviary.blp	Ironforge	h019,nZg0,nZjv,nZu0	hgry	-	R02K,Rhhb,VP31	-	-	h07G
+hgra	main	used	building	Gryphon Aviary	(Ironforge Air)	hgra	human	war3mapImported\DwarvenAviary.mdl	main	ReplaceableTextures\CommandButtons\BTNGryphonAviary.blp	Ironforge	h019,nZg0,nZu0	hgry	-	R02K,Rhhb,VP31	-	-	h07G
 hgry	main	used	unit	Gryphon Rider	(Ironforge)	hgry	human	units\human\GryphonRider\GryphonRider	stock	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	Ironforge	hgra	-	-	-	-	A07C,A09C,A0CL,A10J,Asth	R09X
 hgtw	main	used	building	Guard Tower	(Lordaeron Tower)	hgtw	human	buildings\human\HumanTower\HumanTower	stock	ReplaceableTextures\CommandButtons\BTNGuardTower.blp	Lordaeron	-	-	-	-	-	-	-
 hhes	main	used	unit	Swordsman	(Quelthalas)	hhes	human	units\human\TheCaptain\TheCaptain	stock	ReplaceableTextures\CommandButtons\BTNTheCaptain.blp	Quel'thalas	nheb	-	-	-	-	A020,A0E2,Adef,Aihn,S007	-
-hhou	main	used	building	Farm	(Lordaeron Farm)	hhou	human	buildings\human\Farm\Farm	stock	ReplaceableTextures\CommandButtons\BTNFarm.blp	Lordaeron	hpea,nZg0,nZjv,nZu0	-	-	-	-	-	-
+hhou	main	used	building	Farm	(Lordaeron Farm)	hhou	human	buildings\human\Farm\Farm	stock	ReplaceableTextures\CommandButtons\BTNFarm.blp	Lordaeron	hpea,nZg0,nZu0	-	-	-	-	-	-
 hkee	main	used	building	Keep	(Lordaeron T2)	hkee	human	war3mapImported\LordaeronPalace.mdl	main	ReplaceableTextures\CommandButtons\BTNLordaeronCitadel.blp	Lordaeron	-	h00F,hpea	-	-	-	A0GA	-
 hkni	main	used	unit	Knight	(Lordaeron)	hkni	human	units\human\Knight\Knight	stock	ReplaceableTextures\CommandButtons\BTNKnight.blp	Lordaeron	hbar	-	-	-	-	A020,A02Y,Aihn,S001	hlum,hcas,hbla
-hlum	main	used	building	Lumber Mill	-	hlum	human	buildings\human\HumanLumbermill\HumanLumbermill	stock	ReplaceableTextures\CommandButtons\BTNHumanLumberMill.blp	-	hpea,nZg0,nZjv,nZu0	-	-	Rhac,Rhlh	-	Abds,Arlm	-
+hlum	main	used	building	Lumber Mill	-	hlum	human	buildings\human\HumanLumbermill\HumanLumbermill	stock	ReplaceableTextures\CommandButtons\BTNHumanLumberMill.blp	-	hpea,nZg0,nZu0	-	-	Rhac,Rhlh	-	Abds,Arlm	-
 hmil	main	used	unit	Militia	(Lordaeron Garrison)	hmil	human	units\human\Militia\Militia	stock	ReplaceableTextures\CommandButtons\BTNMilitia.blp	-	-	-	-	-	-	-	-
 hmpr	main	used	unit	Priest	(Quelthalas)	hmpr	human	units\human\Priest\Priest	stock	ReplaceableTextures\CommandButtons\BTNPriest.blp	Quel'thalas	h034	-	-	-	-	Adis,Ahea,Aihn,Ainf	-
 hmtm	main	used	unit	Mortar Team	(Ironforge)	hmtm	human	units\human\MortarTeam\MortarTeam	stock	ReplaceableTextures\CommandButtons\BTNMortarTeam.blp	Ironforge	h07C	-	-	-	-	A13J,Afla,Afsh,Aihn	harm
@@ -728,10 +731,10 @@ hrif	main	used	unit	Rifleman	(Ironforge)	hrif	human	units\human\Rifleman\Riflema
 hshy	main	used	building	Shipyard	(Lordaeron Shipyard)	hshy	human	buildings\human\HumanShipyard\HumanShipyard	stock	ReplaceableTextures\CommandButtons\BTNHumanShipyard.blp	Lordaeron	hpea	h0AN,h0AR,h0AX,h0B0,h0B3,h0B6,h0B7,hbot	-	R06F	-	-	R04R
 hsor	main	used	unit	Sorceress	(Quelthalas)	hsor	human	units\human\Sorceress\Sorceress	stock	ReplaceableTextures\CommandButtons\BTNSorceress.blp	Quel'thalas	h034	-	-	-	-	A02C,A09V,Aihn,Aslo	-
 hspt	main	used	unit	Spellbreaker	(Quelthalas)	hspt	human	units\human\BloodElfSpellThief\BloodElfSpellThief	stock	ReplaceableTextures\CommandButtons\BTNSpellBreaker.blp	Quel'thalas	h03J	-	-	-	-	A0T2,Acmg,Afbk,Aihn,Asps	-
-htow	main	used	building	Town Hall	(Lordaeron T1)	htow	human	war3mapImported\LordaeronPalace.mdl	main	ReplaceableTextures\CommandButtons\BTNLordaeronTownCenter.blp	Lordaeron	hpea,nZg0,nZjv,nZu0	h00F,hpea	-	-	-	-	R09E
-hvlt	main	used	building	Arcane Vault	(Dalaran Shop)	hvlt	human	buildings\human\ArcaneVault\ArcaneVault	stock	ReplaceableTextures\CommandButtons\BTNArcaneVault.blp	Dalaran	h022,hpea,nZg0,nZjv,nZu0	-	-	-	-	Aall,Apit	-
+htow	main	used	building	Town Hall	(Lordaeron T1)	htow	human	war3mapImported\LordaeronPalace.mdl	main	ReplaceableTextures\CommandButtons\BTNLordaeronTownCenter.blp	Lordaeron	hpea,nZg0,nZu0	h00F,hpea	-	-	-	-	R09E
+hvlt	main	used	building	Arcane Vault	(Dalaran Shop)	hvlt	human	buildings\human\ArcaneVault\ArcaneVault	stock	ReplaceableTextures\CommandButtons\BTNArcaneVault.blp	Dalaran	h022,hpea,nZg0,nZu0	-	-	-	-	Aall,Apit	-
 hwt3	main	used	unit	Water Lord Elemental	(Dalaran-Jaina)	hwt3	human	units\human\WaterElemental\WaterElemental	stock	ReplaceableTextures\CommandButtons\BTNSummonWaterElemental.blp	-	-	-	-	-	-	A00S,ANbh	-
-hwtw	main	used	building	Scout Tower	(Lordaeron Tower)	hwtw	human	buildings\human\HumanTower\HumanTower	stock	ReplaceableTextures\CommandButtons\BTNHumanWatchTower.blp	Lordaeron	hpea,nZg0,nZjv,nZu0	-	-	-	-	-	-
+hwtw	main	used	building	Scout Tower	(Lordaeron Tower)	hwtw	human	buildings\human\HumanTower\HumanTower	stock	ReplaceableTextures\CommandButtons\BTNHumanWatchTower.blp	Lordaeron	hpea,nZg0,nZu0	-	-	-	-	-	-
 ls05	main	used	unit	Shaper	(Skywall worker)	ewsp	naga	war3mapImported\Unit_Shaper.mdl	main	ReplaceableTextures\CommandButtons\BTNShaper.blp	Skywall	n05Q,n05W,n06R,nELC	-	eLFA,h03I,h07X,n05Q,n078,n07J,n07N,n08A,n08B,n08L	-	-	Adtn,Ahrp	-
 ls06	main	used	unit	Efreet	(Skywall)	uobs	naga	war3mapImported\Efreet.mdl	main	ReplaceableTextures\CommandButtons\BTNEfreetIcon.blp	Skywall	n08B	-	-	-	-	A03E,AEFS,WMTP	-
 mD06	main	used	unit	Diadon2 - 8v8 season 2 champion	(Patrons)	npig	critters	Doodads\Cityscape\Props\City_Statue\City_Statue.mdl	stock	ReplaceableTextures\CommandButtons\BTNPig.blp	-	-	-	-	-	-	Avul	-
@@ -1159,6 +1162,7 @@ nNya	main	used	building	Ny'alotha, the Waking City	-	ncop	creeps	buildings\other
 nTFW	main	used	building	Throne of the Four Winds	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NS	-
 nTWL	main	used	building	Twilight Landing	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0MW	-
 nVXP	main	used	building	The Vortex Pinnacle	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NS	-
+nZ50	main	used	unit	Regional Militia	(League, bow)	earc	human	units\nightelf\Archer\Archer	stock	ReplaceableTextures\CommandButtons\BTNArcher.blp	-	-	-	-	-	-	-	-
 nZa1	main	used	unit	Corrupted Wisp	(Satyrs Worker)	ewsp	nightelf	units\creeps\CorruptedEnt\CorruptedEnt	stock	ReplaceableTextures\CommandButtons\BTNCorruptedEnt.blp	-	eZa2,eZo0,eZo1,oZs0	-	eZa3,eZa4,eZa5,eZo0	-	-	Aren	-
 nZa2	main	used	unit	Corrupted Ent	(Satyrs)	nenc	creeps	units\creeps\CorruptedEnt\CorruptedEnt	stock	ReplaceableTextures\CommandButtons\BTNCorruptedEnt.blp	-	eZa4	-	-	-	-	-	RZa5
 nZa3	main	used	building	Void Rift	(Dimensius)	nbsm	human	war3mapImported\BlackEmpireSiphoningCrystal.mdl	main	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	-	-	-	-	-	-	AZa3	-
@@ -1244,7 +1248,7 @@ nZjq	main	used	unit	Insurgent Raider	(Insurgency)	nban	creeps	units\creeps\Bandi
 nZjr	main	used	unit	Walking Bomb	(Thermaplugg)	ncgb	creeps	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	-	-
 nZjs	main	used	unit	Supply Wagon	(TH-2)	hmtt	creeps	units\critters\PackHorse\PackHorse.mdl	stock	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-	-	-	-	-	-	hcas
 nZju	main	used	unit	Unseen Stalker	(bt3)	nban	creeps	units\creeps\Bandit\Bandit	stock	ReplaceableTextures\CommandButtons\BTNBandit.blp	-	-	-	-	-	-	Agho,Apiv	-
-nZjv	main	used	unit	Regional Militia	(League)	hmil	human	units\human\Militia\Militia	stock	ReplaceableTextures\CommandButtons\BTNMilitia.blp	-	-	-	halt,harm,hars,hbar,hbla,hgra,hhou,hlum,htow,hvlt,hwtw	-	-	-	-
+nZjv	main	used	unit	Regional Militia	(League)	hfoo	human	units\human\Militia\Militia.mdl	stock	ReplaceableTextures\CommandButtons\BTNMilitia.blp	-	-	-	-	-	-	-	-
 nZjw	main	used	unit	Commander Sivara	(Boss B11a)	nnsw	naga	units\naga\NagaSiren\NagaSiren.mdl	stock	ReplaceableTextures\CommandButtons\BTNSeaWitch.blp	-	-	-	-	-	-	-	-
 nZjx	main	used	unit	Blackwater Behemoth	(Boss B11b)	nsel	naga	units\creeps\SeaElemental\SeaElemental.mdl	stock	ReplaceableTextures\CommandButtons\BTNSeaElemental.blp	-	-	-	-	-	-	-	-
 nZjy	main	used	unit	Sjonnir the Ironshaper	(Boss B12)	ngst	creeps	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	-	-

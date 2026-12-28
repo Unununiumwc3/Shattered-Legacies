@@ -79,6 +79,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int WalkingBombId;
     internal static int SupplyWagonId;
     internal static int MilitiaUnitId;
+    internal static int MilitiaArcherId;
     internal static int SpringspindleUnitId;
     internal static int WitnessUnitId;
     internal static int WardStoneId;  // 0.89.1: TH-3
@@ -109,7 +110,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int TimedLifeBuffId;
     // Stop 2 abilities
     internal static int HourglassCommissionId;
-    internal static int FieldJournalId;
     internal static int CloakActiveId;
     // Stop 3 abilities
     internal static int TitanWeaponsOnlineId;
@@ -118,6 +118,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int TitanMinesId;
     internal static int TitanOrbitalDropId;
     internal static int HourglassRumoursId;
+
+    // 0.89.2: buildings with buttons (Brann/CommandButtons.cs)
+    internal static int BoardUnitId;
+    internal static int OfficeUnitId;
+    internal static int SmithUnitId;
+    internal static int[] BoardButtonIds;
+    internal static int[] OfficeButtonIds;
+    internal static int[] TravelButtonIds;
+    internal static int[] SmithButtonIds;
+    internal static int DigButtonId;
+    internal static int OddJobButtonId;
+    internal static int TalkButtonId;
+    internal static int TitanBoardId;
 
     internal static int ClawItemId;
     internal static int CloakClassicItemId;
@@ -155,6 +168,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       WalkingBombId = FourCC("nZjr");
       SupplyWagonId = FourCC("nZjs");
       MilitiaUnitId = FourCC("nZjv");
+      MilitiaArcherId = FourCC("nZ50");
       SpringspindleUnitId = FourCC("eZj2");
       WitnessUnitId = FourCC("eZj3");
       WardStoneId = FourCC("hZjw");
@@ -185,7 +199,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TimedLifeBuffId = FourCC("BTLF");
 
       HourglassCommissionId = FourCC("AZja");
-      FieldJournalId = FourCC("AZjb");
       CloakActiveId = FourCC("AZjc");
 
       TitanWeaponsOnlineId = FourCC("AZjd");
@@ -194,6 +207,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TitanMinesId = FourCC("AZjg");
       TitanOrbitalDropId = FourCC("AZjh");
       HourglassRumoursId = FourCC("AZji");
+
+      BoardUnitId = FourCC("hZ50");
+      OfficeUnitId = FourCC("hZ51");
+      SmithUnitId = FourCC("hZ52");
+      BoardButtonIds = Ids("AZ5", "0123456789ab");
+      OfficeButtonIds = Ids("AZ5", "cdefghijklmnop");
+      TravelButtonIds = Ids("AZ5", "qrs");
+      SmithButtonIds = Ids("AZ6", "01234567");
+      DigButtonId = FourCC("AZ5t");
+      OddJobButtonId = FourCC("AZ5u");
+      TalkButtonId = FourCC("AZ68");
+      TitanBoardId = FourCC("AZ69");
 
       ClawItemId = FourCC("IZj0");
       CloakClassicItemId = FourCC("IZja");
@@ -208,6 +233,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),
         FourCC("IZj5"), FourCC("IZj6"), FourCC("IZj7"), FourCC("IZj8"),
       };
+    }
+
+    private static int[] Ids(string prefix, string last)
+    {
+      var ids = new int[last.Length];
+      for (var i = 0; i < ids.Length; i++)
+      {
+        ids[i] = FourCC(prefix + last.Substring(i, 1));
+      }
+
+      return ids;
     }
   }
 }

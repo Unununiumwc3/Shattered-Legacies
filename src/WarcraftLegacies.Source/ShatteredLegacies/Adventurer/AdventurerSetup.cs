@@ -33,6 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       // once per game and never again.
       AiApi.Every("brann clock", 1f, () => AdventurerState.Clock += 1f);
       AiApi.Every("brann stories", 5f, Tell.PlayWaitingStory);
+      AiApi.Every("brann notes", 0.5f, () => Tell.TickNotes(0.5f));
       AdventurerDump.Setup();
       InsurgencyDirector.Setup();
       NazjatarAlarmBot.Setup();
@@ -61,12 +62,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
       if (AdventurerState.IsHuman)
       {
+        CommandButtons.Setup();
         Dig.Setup();
         Workshops.Setup();
-        Routes.Setup();
+        TravelMasters.Setup();
         Cast.Setup();
         ContractEngine.Setup();
         Board.Setup();
+        ContractBoard.Setup();
+        LeagueOffice.Setup();
+        BrannTracker.Setup();
         JournalStop2.Setup();
         HuntDirector.Setup();
         BrannDungeons.Setup();

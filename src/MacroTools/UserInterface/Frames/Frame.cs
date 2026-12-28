@@ -46,6 +46,19 @@ public class Frame
     set => Handle.Visible = value;
   }
 
+  /// <summary>[SL] 0.89.2: gives the keyboard back to the game; a clicked button keeps it, and hotkeys do nothing.</summary>
+  public void ReleaseFocus()
+  {
+    Handle.Enabled = false;
+    Handle.Enabled = true;
+  }
+
+  /// <summary>[SL] 0.89.2: clicks go through to the game behind it (a text frame swallows them otherwise).</summary>
+  public void IgnoreMouse()
+  {
+    Handle.Enabled = false;
+  }
+
   public string Texture
   {
     set => Handle.SetTexture(value, 0, true);

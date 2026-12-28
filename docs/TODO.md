@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.1.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.2.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -14,27 +14,28 @@ keep their IDs (B1, I3, C4 ...).
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
-## Check now (0.89.1 playtest list, in this order)
+## Check now (0.89.2 playtest list, in this order)
 
-1. [you] **Two players for 2 minutes** (19 players, force "Explorers' League" on P18): no desync, also when Brann's F9 log
-   fills up (J1 at the start, J2 at turn 3).
-2. [you] **Bots alone for 10 minutes**: income and CPs of the bots unchanged when P18 is a computer or closed.
-3. [you] **`-testkit brann`** (`-autopilot off`): learn Q, W, E, R to level 2 by hand before long games.
-4. [you] **20 minutes as a good faction with a human Brann**: the Hourglass button shows four cards that change every 3
-   turns; Brann accepts in the Field Journal (G), finds the witness, sees blue symbols where he has to work, and the client
-   gets what the card says. Any contract without waiting: `-testkit post EV-3 5` (code, then the client's player number).
-5. [you] **TH-2 wagons and IN-6 naga**: do they walk the whole way to the control point? (`-testkit post TH-2 1`,
-   `-testkit insurgency IN-6`)
-6. [you] **Bosses**: `-testkit boss b2`: Stitches walks 5 points to Goldshire without getting stuck; `boss b3`: the bombs
-   explode; a Footman stun or Storm Bolt takes a pip off the Break Bar.
-7. [you] **`-testkit bt1` to `-testkit bt10`**: the engine checks (cargo hold, warning circle, Unseen, boss armor, rank boost,
-   level loss, capture hook, impostor, ability fields).
-8. [you] **A long bot game with `-autodump`**: the `BRANN` section, Old Gods kill times with boss armor, at least 5 contract
-   postings of bots in 60 minutes.
+The normal build is the 3.0 map now.
+
+1. [you] **Start as Brann, 5 minutes**: `patch3Bag=1` in the dump; the backpack opens bag and equipment; the tracker stands left
+   of the scoreboard and below the timers, its two buttons open Contract Board and League Office; no worker icon.
+2. [you] **Buy at the League Workshop in Ironforge**: an arrow over Brann, boots and potions can be bought. Smith below it.
+3. [you] **Level 6 with all skills**: Q W E R stand in the bottom row.
+4. [you] **Accept a contract on the board, give one up, choose a finding** (`-testkit post EV-1 3`), all without a window.
+5. [you] **Travel**: ship from Menethil, gryphon from Ironforge, zeppelin from Ratchet: does the model look the right way, is the
+   height right?
+6. [you] **Free a control point in Kalimdor**: militia that looks like the faction's own workers, and they fight.
+7. [you] **Two players for 2 minutes** (19 players, force "Explorers' League" on P18): no desync, also when F9 fills up.
+8. [you] **As Stormwind, as the Cartel, as the Legion**: tax, oil, nothing in the tracker.
+9. [you] **TH-2 wagons and IN-6 naga**: do they walk the whole way? (`-testkit post TH-2 1`, `-testkit insurgency IN-6`)
+10. [you] **Bosses**: `-testkit boss b2`: Stitches walks 5 points to Goldshire without getting stuck; `boss b3`: the bombs
+    explode; a Footman stun or Storm Bolt takes a pip off the Break Bar.
+11. [you] **`-testkit bt1` to `-testkit bt10`**: the engine checks. **A long bot game with `-autodump`**: the `BRANN` section.
 
 ### The maintainer's next steps for Brann (*decided* 2026-12-28)
 
-- [you] **Step 2, pick the 3.0 items**: 3.0 map, `-testkit 30 shop`, buy what fits, `-testkit 30 keep` -> `kept_items.txt`.
+- [you] **Step 2, pick the 3.0 items**: `-testkit 30 shop`, buy what fits, `-testkit 30 keep` -> `kept_items.txt`.
   Then [ai]: they replace the 33 pieces of `EquipCatalog` / `ItemData.patch3/IZ10..IZ1x`, **whose numbers are only text
   today** (the item gives nothing by itself), with real stats, slots and tiers; and the small bonuses of the plan (faster
   mounting and digging, less boss damage) come with them. Smith, limits and gadgets are ready for it.
@@ -43,9 +44,9 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
   Brann is a Rifleman and the titan a steam tank.
 - [you] **Step 3, switch on the rest one part at a time** (`Rules/Features.cs`; for one game `-testkit feature ...`):
   (1) `hunt`: get killed by each evil faction once; (2) `endgame`: 6 obelisks, key, tomb, titan -- quick: `-testkit titan`, then
-  board with Load and with the Field Journal; (3) `naga`: `-nagawake` and `-nagahome` twice with bots running: the slot is free
+  board with Load and with its button; (3) `naga`: `-nagawake` and `-nagahome` twice with bots running: the slot is free
   again, the gates are shut, nobody is locked in.
-- [you] **3.0 map without owning the campaign**: does the shop open, does the backpack work, do worn items survive dying?
+- [you] **3.0 map without owning the campaign** (important now that it is the default; if it fails, publish `--variant classic` as well): does the shop open, does the backpack work, do worn items survive dying?
 
 ### Open / deferred Brann follow-ups
 
@@ -53,7 +54,7 @@ with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) ->
 
 ## Check now (0.88.3)
 
-- [you] **Patch 3.0 test, map built with `--variant patch3`**: note the colored line of `-testkit 30` and any orange FREEZE line; then `levi`, `garek`, `themes`, `explorers`, `shop` (one group at a time, `clear` between). **`explorers`, the fourth hero**: does the backpack open bag and equipment, are five places free, do items work after dying and reviving? That is how Brann will have it. Look for: missing models, icons or texts, spells that do nothing, level 4 values, items that do not fit the bag, crashes. Once online with a player who does not own the campaign.
+- [you] **Patch 3.0 test**: note the colored line of `-testkit 30` and any orange FREEZE line; then `levi`, `garek`, `themes`, `explorers`, `shop` (one group at a time, `clear` between). **`explorers`, the fourth hero**: does the backpack open bag and equipment, are five places free, do items work after dying and reviving? That is how Brann will have it. Look for: missing models, icons or texts, spells that do nothing, level 4 values, items that do not fit the bag, crashes. Once online with a player who does not own the campaign.
 - [ai] **After the 3.0 test**: final kits (Garek, Levi, Anya), fix for the freeze once it is named, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids.
 - [you] **Ironforge builds at home (`-autodump`)**: Mustering Hall north of the Mining Colony (~`12192,-2976`), next big building south of it (~`12192,-3808`), then right across the bridge (~`12960,-2912`); taverns / towers on the island. No `home full ... overflow anchor` for the first ~15 buildings, units still leave the island and the shipyard. `buildFail=(searching home for ...)` for up to ~1 min is normal.
 - [you] **Other bots after 0.88.3**: home is now the hall, not the first worker, and stays there when a quest hands over another hall; confirm nobody stops building (a besieged HQ waits 90 s before it builds elsewhere).

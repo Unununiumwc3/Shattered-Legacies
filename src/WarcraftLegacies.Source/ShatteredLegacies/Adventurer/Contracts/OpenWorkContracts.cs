@@ -70,8 +70,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       if (code == "OP-5")
       {
+        // 0.89.2: never declare an `out` variable behind || or ?: when it is used later -- CSharp.lua declares it inside
+        // that branch and it is nil afterwards (OP-5 stopped all bot postings of the turn, OP-6 had no goal). LESSONS 37.
         var partner = ContractSites.AcrossTheSpan(client);
-        if (partner == null || !ContractSites.HomeOf(client, out _, out var cy))
+        var hasHome = ContractSites.HomeOf(client, out _, out var cy);
+        if (partner == null || !hasHome)
         {
           return false;
         }
@@ -85,7 +88,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (code == "OP-6")
       {
         c.AllyTargetSlot = ContractCatalogue.FindDistressedAlly(client);
-        if (c.AllyTargetSlot < 0 || !ContractSites.HomeOf(Player(c.AllyTargetSlot), out var ax, out var ay))
+        if (c.AllyTargetSlot < 0)
+        {
+          return false;
+        }
+
+        var allyHome = ContractSites.HomeOf(Player(c.AllyTargetSlot), out var ax, out var ay);
+        if (!allyHome)
         {
           return false;
         }
