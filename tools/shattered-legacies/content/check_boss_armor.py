@@ -1,6 +1,6 @@
 """Verify that ONLY designated bosses have Divine (Boss) armor across UnitData, UnitData.patch3 and War3Api stock bases.
 
-0.89.0 (Stop 2, 6.2 / BRANN_PLAN.md 7.2):
+0.89.0:
 - 7 boss-like WL/fork heroes keep Divine armor: U00R (C'Thun), U01Z (N'Zoth), UZa7 (Avatar of Sargeras),
   UZa9 (Iso'rath), U004 (Kil'jaeden), Uwar (Archimonde), N023 (Lich King).
 - 6 non-bosses moved from Divine to Hero (Ecen, u000, ZBFT, nglm, nemi, o01U).
@@ -18,10 +18,10 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 
 ALLOWED_DIVINE = {
-    # 7 existing boss-like heroes (BRANN_PLAN.md D15 / 7.2 / Q11)
+    # 7 existing boss-like heroes
     "U00R", "U01Z", "UZa7", "UZa9", "U004", "Uwar", "N023",
-    # Brann bosses (Stop 2: B1-B3; Stop 3: B4-B12 & V0-L7R-0N)
-    "nZjn", "nZjo", "nZjp", "hZj5",
+    # Brann bosses (Stop 2: B1-B3; Stop 3: B11a/b, B12 & V0-L7R-0N)
+    "nZjn", "nZjo", "nZjp", "nZjw", "nZjx", "nZjy", "hZj5",
 }
 
 

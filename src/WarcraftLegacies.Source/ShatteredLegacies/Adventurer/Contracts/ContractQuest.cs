@@ -4,7 +4,7 @@ using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Light-blue minimap objective for Brann contracts (BRANN_PLAN.md 4.4, Objective.cs [SL] RGB).
+  // 0.89.0: Light-blue minimap objective for Brann contracts.
   internal sealed class ContractStepObjective : Objective
   {
     internal ContractStepObjective(string desc, float x, float y, bool showPos)

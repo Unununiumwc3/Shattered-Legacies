@@ -9,7 +9,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 {
-  // 0.89.0: Shared boss encounter framework (BRANN_PLAN.md 7.2, 7.6, PLAN_0.89 6.2).
+  // 0.89.0: Shared boss encounter framework.
   // Handles Telegraphs (cap 12), Break Bar (1-3 pips, 20 s non-Brann stun ICD), Weak Point (4% max HP / +25% allies),
   // Phase Gates (66%/33%), Rotating Beam (0.1 s timer cleanly stopped/destroyed), Leash/Reset, Credit, Core drops.
   internal sealed class BossEncounter

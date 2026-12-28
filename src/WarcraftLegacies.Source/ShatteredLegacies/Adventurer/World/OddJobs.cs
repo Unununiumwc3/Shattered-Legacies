@@ -3,7 +3,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: Odd Jobs -- "Boundary Stones for the Royal Surveyors" (BRANN_PLAN.md 5.7).
+  // 0.89.0: Odd Jobs -- "Boundary Stones for the Royal Surveyors".
   // Always available at any open workshop, no timer, no failure, no guards. Found only by Survey (D).
   // Pays 1 Favor + 15 gold (no XP, no relic).
   internal static class OddJobs

@@ -2,11 +2,12 @@ using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Brann revives at his last visited workshop (default Ironforge) without an altar (BRANN_PLAN.md 2.5).
+  // 0.89.0: Brann revives at his last visited workshop (default Ironforge) without an altar.
   // Delay: min(90, 20 + 4 * level) seconds. Cost: 5 * level gold (clamped to current gold so he can never soft-lock).
   // Tracks its single one-shot timer cleanly so leaving/dying/reviving leave zero timers behind, and preserves items.
   internal static class Revival
@@ -81,6 +82,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.Mounted = false;
       Loadout.SnapshotItemsOnDeath(hero);
       BossFrame.OnBrannDied();
+      if (HuntDirector.OnBrannKilled(hero, killer))
+      {
+        // Scourge Butcher holds Brann's body for 90 s rescue window instead of normal revival
+        return;
+      }
 
       var killerLabel = "unknown";
       if (killer != null && GetUnitTypeId(killer) != 0)

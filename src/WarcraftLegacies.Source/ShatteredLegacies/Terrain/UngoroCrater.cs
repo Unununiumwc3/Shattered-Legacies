@@ -57,6 +57,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     private static float _spread = SpreadStart;
     private static int _ticks;
     private static unit? _stunCaster;
+    private static int _ev7Mode;        // 0=normal, 1=Wrath (200 dmg, 260 rad, 3s), 2=Sleep (0 dmg)
+    private static int _ev7UntilTurn;
+
+    // 0.89.0 (EV-7 Heart of the Volcano): switches Un'Goro eruption intensity for 10 turns
+    internal static void SetContractMode(int mode, int turns)
+    {
+      _ev7Mode = mode;
+      _ev7UntilTurn = GameTimeManager.Turn + turns;
+    }
 
     internal static void Setup()
     {
@@ -129,7 +138,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
         return;
       }
 
-      if (_ticks % HazardEvery == 0)
+      if (_ev7Mode != 0 && GameTimeManager.Turn >= _ev7UntilTurn)
+      {
+        _ev7Mode = 0;
+      }
+
+      if (_ev7Mode == 2)
+      {
+        return; // EV-7 Sleep: eruption stops
+      }
+
+      var every = _ev7Mode == 1 ? 6 : HazardEvery; // EV-7 Wrath: every 3 s (6 ticks) instead of 4 s (8 ticks)
+      if (_ticks % every == 0)
       {
         Launch(true);
       }
@@ -187,7 +207,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
           return;
         }
 
-        foreach (var u in GlobalGroup.EnumUnitsInRange(MissileX, MissileY, HazardRadius))
+        var rad = _ev7Mode == 1 ? 260f : HazardRadius;
+        var dmg = _ev7Mode == 1 ? 200f : HazardDamage;
+        foreach (var u in GlobalGroup.EnumUnitsInRange(MissileX, MissileY, rad))
         {
           if (GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f || IsUnitType(u, UNIT_TYPE_STRUCTURE) ||
               BlzIsUnitInvulnerable(u) || IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE))
@@ -196,7 +218,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
           }
 
           // life below 0.405 kills (no bounty: the volcano is nobody's)
-          var life = GetUnitState(u, UNIT_STATE_LIFE) - HazardDamage;
+          var life = GetUnitState(u, UNIT_STATE_LIFE) - dmg;
           SetUnitState(u, UNIT_STATE_LIFE, life > 0f ? life : 0f);
           // 0.86.0 (N78): stun surviving victims briefly (1.25 s unit / 0.75 s hero) via AZh0 dummy cast
           if (life > 0.405f && _stunCaster != null)

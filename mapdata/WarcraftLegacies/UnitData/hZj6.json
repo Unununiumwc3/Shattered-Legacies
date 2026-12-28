@@ -1,0 +1,80 @@
+{
+  "OldId": "hmtt",
+  "NewId": "hZj6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Wreck of V0-L7R-0N"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Titan Wreck)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1000
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "usid",
+      "Value": 400
+    },
+    {
+      "Id": "usin",
+      "Value": 400
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 48.0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteamTank.blp"
+    },
+    {
+      "Id": "uclr",
+      "Value": 120
+    },
+    {
+      "Id": "uclg",
+      "Value": 120
+    },
+    {
+      "Id": "uclb",
+      "Value": 120
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.5
+    }
+  ]
+}

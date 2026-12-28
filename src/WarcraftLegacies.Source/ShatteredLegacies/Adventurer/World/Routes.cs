@@ -9,7 +9,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Events;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: Brann's paid travel routes (BRANN_PLAN.md 11, step 2: R1, R2, R5, R6, R7).
+  // 0.89.0: Brann's paid travel routes.
   // 3 s channel -> hero hidden (AdventurerUtil.Hide) -> moving visual along line -> Show at destination -> 3 s attack lock.
   internal static class Routes
   {
@@ -107,6 +107,42 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Ax = 15744f, Ay = -800f, Bx = 15744f, By = 1216f,
         CpA = UNIT_N017_DUN_MODR, CpB = UNIT_N01A_HINTERLANDS,
         FavorCost = 1, DurationSec = 12f, OnlyWhileSpanSealed = true, GryphonOrLedge = true, LineKey = "dock.r7"
+      });
+      // Stop 3 remaining routes
+      _defs.Add(new RouteDef
+      {
+        Id = "R3", NameA = "Menethil Harbour", NameB = "Howling Fjord",
+        Ax = 12992f, Ay = -2048f, Bx = 6528f, By = 14848f,
+        CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N02J_HOWLING_FJORDS,
+        FavorCost = 2, DurationSec = 30f, LineKey = "dock.r1"
+      });
+      _defs.Add(new RouteDef
+      {
+        Id = "R4", NameA = "Stormwind Harbour", NameB = "Borean Tundra",
+        Ax = 7872f, Ay = -10016f, Bx = -8608f, By = 15456f,
+        CpA = UNIT_N010_STORMWIND_CITY, CpB = UNIT_N00G_BOREAN_TUNDRA,
+        FavorCost = 2, DurationSec = 40f, LineKey = "dock.r1"
+      });
+      _defs.Add(new RouteDef
+      {
+        Id = "R8", NameA = "Gadgetzan", NameB = "Uldum",
+        Ax = -7904f, Ay = -13952f, Bx = -14784f, By = -18496f,
+        CpA = UNIT_N05C_GADGETZAN, CpB = UNIT_N05C_GADGETZAN,
+        FavorCost = 3, DurationSec = 25f, LineKey = "dock.r5"
+      });
+      _defs.Add(new RouteDef
+      {
+        Id = "R10", NameA = "Menethil Harbour", NameB = "Boralus",
+        Ax = 12992f, Ay = -2048f, Bx = 5088f, By = -7584f,
+        CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N01W_BORALUS,
+        FavorCost = 2, DurationSec = 25f, LineKey = "dock.r1"
+      });
+      _defs.Add(new RouteDef
+      {
+        Id = "R11", NameA = "Dalaran", NameB = "Area 52",
+        Ax = 8960f, Ay = 5312f, Bx = 1152f, By = -22208f,
+        CpA = UNIT_N01B_DALARAN, CpB = UNIT_N07Q_AREA_52,
+        FavorCost = 3, DurationSec = 10f, LineKey = "dock.r6"
       });
     }
 

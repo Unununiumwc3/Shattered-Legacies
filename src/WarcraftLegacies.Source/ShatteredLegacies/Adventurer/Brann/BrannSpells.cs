@@ -8,7 +8,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 {
   // 0.89.0: Q Concussive Blunderbuss, W Expedition Beacon (+ Recall & Light of the League), R Awaken Titan Watcher (+ Slam),
-  // D Survey dispatch, F Saddle Up dispatch (BRANN_PLAN.md 9.2).
+  // D Survey dispatch, F Saddle Up dispatch.
   internal static class BrannSpells
   {
     private static trigger _castTrig;

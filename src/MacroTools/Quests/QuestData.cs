@@ -326,7 +326,7 @@ public abstract class QuestData
     }
   }
 
-  // [SL] (0.89.0): allows dynamic Brann contract quests to switch off cleanly in F9 once finished (BRANN_PLAN.md step 3)
+  // [SL] (0.89.0): allows dynamic Brann contract quests to switch off cleanly in F9 once finished
   public void SetEnabled(bool enabled)
   {
     Quest.IsEnabled = enabled;

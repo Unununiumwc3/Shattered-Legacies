@@ -3,7 +3,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 {
-  // 0.89.0: D -- Survey (BRANN_PLAN.md 12.4).
+  // 0.89.0: D -- Survey.
   // Red (>1400, +-70 deg), Yellow (600-1400, +-30 deg), Green (150-600, +-10 deg), Glitter (<=150: 3 s dig channel).
   internal static class Survey
   {

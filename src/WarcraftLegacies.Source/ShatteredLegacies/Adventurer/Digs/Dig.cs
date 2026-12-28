@@ -7,7 +7,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 {
-  // 0.89.0: Dig sites & 3 Stop 1 site types (BRANN_PLAN.md 12.1, 12.2, step 2):
+  // 0.89.0: Dig sites & 3 Stop 1 site types:
   //   0 = Rune path (5 hidden runes revealed in Beacon light, step in order 1..5)
   //   1 = Sleeping guardian (nZjk with 1-pip Break Bar)
   //   2 = Broken statue (3 guarded pieces around the anchor)
@@ -17,7 +17,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
     internal const int TypeRunePath = 0;
     internal const int TypeSleepingGuardian = 1;
     internal const int TypeBrokenStatue = 2;
-    private const int SiteTypeCount = 3;
+    internal const int TypeTwoCrystals = 3;
+    internal const int TypeTrappedCorridor = 4;
+    internal const int TypeHauntedCamp = 5;
+    private const int SiteTypeCount = 6;
 
     internal static bool HasActive;
     internal static bool SiteRevealed;
@@ -235,6 +238,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         _guardianBarActive = true;
         Tell.NoteBrann("A Sleeping Guardian awakens! Use Concussive Blunderbuss [Q] to break its 1-pip Break Bar and defeat it.");
       }
+      else if (SiteType == TypeTwoCrystals)
+      {
+        _nodeX[0] = AnchorX - 240f; _nodeY[0] = AnchorY; _nodeDone[0] = false;
+        _nodeX[1] = AnchorX + 240f; _nodeY[1] = AnchorY; _nodeDone[1] = false;
+        _nodeFx[0] = AddSpecialEffect("Abilities\\Spells\\NightElf\\Starfall\\StarfallTarget.mdl", _nodeX[0], _nodeY[0]);
+        _nodeFx[1] = AddSpecialEffect("Abilities\\Spells\\NightElf\\Starfall\\StarfallTarget.mdl", _nodeX[1], _nodeY[1]);
+        Tell.NoteBrann("Two Crystals uncovered! Place one Expedition Beacon so its light covers both crystals.");
+      }
+      else if (SiteType == TypeTrappedCorridor)
+      {
+        _nodeX[0] = AnchorX + 360f; _nodeY[0] = AnchorY; _nodeDone[0] = false;
+        _nodeFx[0] = AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl", AnchorX + 180f, AnchorY);
+        Tell.NoteBrann("Trapped Corridor uncovered! Reach the far relic cache past the rhythm flames.");
+      }
+      else if (SiteType == TypeHauntedCamp)
+      {
+        SpawnGuards(3);
+        Tell.NoteBrann("Haunted Camp uncovered! Hold inside your Expedition Beacon light for 20 seconds.");
+      }
       else
       {
         for (var i = 0; i < 3; i++)
@@ -363,6 +385,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         if (_guardian == null || !AdventurerUtil.IsAlive(_guardian))
         {
           CompleteDig();
+        }
+      }
+      else if (SiteType == TypeTwoCrystals)
+      {
+        if (BrannSpells.IsInBeaconLight(_nodeX[0], _nodeY[0]) && BrannSpells.IsInBeaconLight(_nodeX[1], _nodeY[1]))
+        {
+          CompleteDig();
+        }
+      }
+      else if (SiteType == TypeTrappedCorridor)
+      {
+        if (AdventurerUtil.DistSq(hx, hy, _nodeX[0], _nodeY[0]) <= 160f * 160f)
+        {
+          CompleteDig();
+        }
+      }
+      else if (SiteType == TypeHauntedCamp)
+      {
+        if (BrannSpells.IsInBeaconLight(hx, hy))
+        {
+          _stepProgress++;
+          if (_stepProgress >= 40)
+          {
+            CompleteDig();
+          }
         }
       }
       else

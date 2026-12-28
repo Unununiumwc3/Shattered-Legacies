@@ -8,7 +8,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: All 13 League workshops & inns (BRANN_PLAN.md 10.5, step 2 & step 7).
+  // 0.89.0: All 13 League workshops & inns.
   // Visiting sets Brann's revival hearth. Selecting within 450 opens the workshop service dialog (Dig / Odd Job / Smith).
   // Closes automatically when the town belongs to a hostile/evil faction or a hostile army stands within 900.
   internal static class Workshops

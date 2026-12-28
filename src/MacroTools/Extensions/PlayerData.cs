@@ -266,6 +266,8 @@ public sealed class PlayerData
 
     if (newTeam == null)
     {
+      // [SL] (0.89.0): clear Team reference when a temporary bot slot returns to the pool (SlotPool.Release)
+      Team = null;
       return;
     }
 

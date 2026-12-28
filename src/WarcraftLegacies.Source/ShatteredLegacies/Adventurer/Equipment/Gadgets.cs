@@ -6,7 +6,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 {
-  // 0.89.0: Active gadgets & classic Cloak of Shadows (BRANN_PLAN.md 10.4, EV-4).
+  // 0.89.0: Active gadgets & classic Cloak of Shadows.
   // Cloak of Shadows (AZjc on IZja classic item AND IZ1r 3.0 trinket): adds Apiv for 45 s to up to 6 friendly
   // non-combat units within 400 (never Brann, never heroes; removed if they attack or cast).
   internal static class Gadgets

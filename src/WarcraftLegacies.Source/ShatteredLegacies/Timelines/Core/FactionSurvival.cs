@@ -165,7 +165,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         var pd = p.GetPlayerData();
         var fac = pd.Faction;
         if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated || !AiApi.IsActive(p)
-            || fac.Name == BrannFaction.FactionName)
+            || fac.Name == BrannFaction.FactionName
+            || SlotPool.RoleOf(pid) == SlotPool.RoleNazjatar)
         {
           _zeroSecs[pid] = 0f;
           continue;

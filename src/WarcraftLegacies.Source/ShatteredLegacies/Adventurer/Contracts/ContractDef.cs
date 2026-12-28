@@ -3,7 +3,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Contract definitions, sizes, states and active instance records (BRANN_PLAN.md 4.1-4.6, 5).
+  // 0.89.0: Contract definitions, sizes, states and active instance records.
   internal static class ContractKind
   {
     internal const int OpenWork = 0;    // OP-*

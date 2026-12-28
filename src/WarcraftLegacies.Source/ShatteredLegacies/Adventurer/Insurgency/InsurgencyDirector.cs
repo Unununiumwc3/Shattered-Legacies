@@ -4,10 +4,11 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
 {
-  // 0.89.0: Staged Insurgency Director (BRANN_PLAN.md 6.1-6.4, step 4: IN-3 Raven Hill & IN-7 Leper Revolt).
+  // 0.89.0: Staged Insurgency Director.
   // Stages: 0 Omen (3t) -> 1 Camp (3t) -> 2 Raids (6t) -> 3 Siege (8t, boss) -> End.
   // Works identically with Brann or in local mode without him (G22). Raid size R = min(36, 6 + 0.6 * turn).
   internal static class InsurgencyDirector
@@ -84,20 +85,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
         return null;
       }
 
+      if (code == "IN-6" && NazjatarFallback.IsPermanentFallbackActive)
+      {
+        return null; // B 6.3: IN-6 disabled once Naga of Azshara exist as a fallback
+      }
+
       var isIn3 = code == "IN-3";
+      var isIn6 = code == "IN-6";
       var ins = new ActiveInsurgency
       {
         Code = code,
         Stage = StageOmen,
         StageStartTurn = GameTimeManager.Turn,
         LastRaidTurn = GameTimeManager.Turn,
-        X = isIn3 ? BossConfig.B2StartX : BossConfig.B3X,
-        Y = isIn3 ? BossConfig.B2StartY : BossConfig.B3Y,
-        TargetCpX = isIn3 ? BossConfig.B2DarkshireX : AdventurerConfig.IronforgeX,
-        TargetCpY = isIn3 ? BossConfig.B2DarkshireY : AdventurerConfig.IronforgeY
+        X = isIn3 ? BossConfig.B2StartX : (isIn6 ? -4556f : BossConfig.B3X),
+        Y = isIn3 ? BossConfig.B2StartY : (isIn6 ? 1400f : BossConfig.B3Y),
+        TargetCpX = isIn3 ? BossConfig.B2DarkshireX : (isIn6 ? -4556f : AdventurerConfig.IronforgeX),
+        TargetCpY = isIn3 ? BossConfig.B2DarkshireY : (isIn6 ? 1400f : AdventurerConfig.IronforgeY)
       };
       Running.Add(ins);
-      BroadcastGood(isIn3 ? "in3.omen" : "in7.omen", ins.X, ins.Y);
+      BroadcastGood(isIn3 ? "in3.omen" : (isIn6 ? "in6.omen" : "in7.omen"), ins.X, ins.Y);
       AiApi.LogPin("insurgency started: " + code + " turn=" + I2S(GameTimeManager.Turn));
       return ins;
     }
@@ -106,18 +113,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
     {
       var turn = GameTimeManager.Turn;
 
-      // First roll at turn 6, then every 8 turns (half frequency if Brann slot closed)
+      // First roll at turn 6, stop new insurgencies after turn 54 (B 14.2)
       var cadence = AdventurerState.Active ? 8 : 16;
-      if (turn >= 6 && turn - _lastRollTurn >= cadence && Running.Count < 2)
+      if (turn >= 6 && turn <= 54 && turn - _lastRollTurn >= cadence && Running.Count < 2)
       {
         _lastRollTurn = turn;
-        var pick = GetRandomInt(0, 1) == 0 ? "IN-3" : "IN-7";
-        if (IsActive(pick))
+        var roll = GetRandomInt(0, turn >= 24 && !NazjatarFallback.IsPermanentFallbackActive ? 2 : 1);
+        var pick = roll == 0 ? "IN-3" : (roll == 1 ? "IN-7" : "IN-6");
+        if (!IsActive(pick))
         {
-          pick = pick == "IN-3" ? "IN-7" : "IN-3";
+          Start(pick);
         }
-
-        Start(pick);
       }
 
       for (var i = Running.Count - 1; i >= 0; i--)
@@ -166,7 +172,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
           ins.Stage = StageRaids;
           ins.StageStartTurn = turn;
           ins.LastRaidTurn = turn - 2;
-          BroadcastGood(ins.Code == "IN-3" ? "in3.break" : "in7.break", ins.X, ins.Y);
+          BroadcastGood(ins.Code == "IN-3" ? "in3.out" : (ins.Code == "IN-6" ? "in6.out" : "in7.out"), ins.X, ins.Y);
         }
       }
       else if (ins.Stage == StageRaids)
@@ -185,6 +191,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
           {
             BossesStop2.WakeStitches(ins.Stage0Solved);
           }
+          else if (ins.Code == "IN-6")
+          {
+            BossesStop2.WakeSivara();
+          }
           else
           {
             BossesStop2.WakeThermaplugg();
@@ -193,7 +203,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
       }
       else if (ins.Stage == StageSiege)
       {
-        var bossCode = ins.Code == "IN-3" ? "B2" : "B3";
+        var bossCode = ins.Code == "IN-3" ? "B2" : (ins.Code == "IN-6" ? "B11a" : "B3");
         if (BossFrame.FindByCode(bossCode) == null || elapsed >= 8)
         {
           EndInsurgency(ins);

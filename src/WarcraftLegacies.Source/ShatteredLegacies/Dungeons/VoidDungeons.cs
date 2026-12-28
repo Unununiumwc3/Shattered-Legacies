@@ -1,5 +1,6 @@
 using MacroTools.PreplacedWidgets;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WCSharp.Shared.Data;
@@ -136,7 +137,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     {
       if (dungeon != null && !dungeon.IsOpen)
       {
+        BrannDungeons.Evict(dungeon);
         dungeon.Open(Player(PLAYER_NEUTRAL_PASSIVE));
+      }
+    }
+
+    // 0.89.0: shuts a void dungeon's gates again (used when temporary Awakened Nazjatar withdraws)
+    internal static void Close(Instance dungeon)
+    {
+      if (dungeon != null)
+      {
+        dungeon.ResetClosed();
       }
     }
   }

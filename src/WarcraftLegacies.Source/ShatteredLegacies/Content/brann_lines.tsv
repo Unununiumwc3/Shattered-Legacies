@@ -1,5 +1,5 @@
 # key	speaker	channel	audience	text
-# Stop 1 story lines for Brann Bronzebeard (BRANN_PLAN.md 17.4, 17.8, 12.4, step 1 & step 2)
+# Stop 1 story lines for Brann Bronzebeard
 n1.intro	High Explorer Magellas	Say	brann	The League has no gold, no army and one working ram, Brann. Try to bring back at least the ram.
 j1.open	Brann Bronzebeard	Page	brann	Bought a map of the whole world for two silver. Now I know why. Half of it is holes. Well. Somebody has to fill them in, and I've got a pick.
 j1.done	Brann Bronzebeard	Page	brann	Under the dust in Loch Modan: a metal frame, sixteen fields, all empty. It hums when I hold it north. I do not think a dwarf made this.
@@ -31,7 +31,7 @@ clue.human.2	Field Note	Note	brann	Cellar stones from a burned manor -- the stro
 clue.titan.1	Field Note	Note	brann	Same metal, same hum. Cut on a bench older than the mountains around it.
 clue.titan.2	Field Note	Note	brann	Geometric grooves in the bedrock -- too straight for nature, too deep for dwarves.
 bag.tip	High Explorer Magellas	Note	brann	Tip: Your backpack holds 30 spare items and 9 equipment slots. Items in the bag give no bonus until equipped.
-# Stop 2 story lines: contracts, witnesses, J2/J3/J4, bosses B1-B3, insurgencies IN-3/IN-7, extra workshops (BRANN_PLAN.md 17.4, 17.8, 17.9)
+# Stop 2 story lines: contracts, witnesses, J2/J3/J4, bosses B1-B3, insurgencies IN-3/IN-7, extra workshops
 board.first	Explorers' League	Story	good	The Explorers' League takes contracts at the Hourglass of Fate.
 contract.fail	Explorers' League	Note	client	Brann comes back empty-handed. Half the fee is yours again.
 j2.open	Brann Bronzebeard	Page	brann	Two villages, two halves of one staff, and each swears the other one stole it. They are both right.
@@ -91,3 +91,71 @@ ws.everlook	Everlook Peddler	Say	brann	Cold rounds, warm compass. Cash only, no 
 ws.boralus	Boralus Shipwright	Say	brann	Salt ruins cheap iron. Good thing this isn't cheap.
 ws.fjord	Fjord Quartermaster	Say	brann	If the vrykul drop a chain, we turn it into a flail.
 ws.area52	Area 52 Broker	Say	brann	One rare piece every ten turns, fresh off the Netherstorm. Do not ask whose it was.
+
+# Stop 3: Hunt, End Game (Obelisks, Tomb, V0-L7R-0N), Nazjatar Bells & remaining contracts
+hunt.og.1	The Whisper	Say	brann	Little digger. You left the door open behind you.
+hunt.og.2	The Whisper	Say	brann	You signed the contract. We both did.
+hunt.og.3	The Whisper	Say	brann	We like your clients. You walk there so often. Walk there again.
+hunt.og.clean	Purification Keeper	Say	brann	The light does not take it away. It only shows it the door.
+hunt.il.steal	Illidan	Say	brann	You dig things up and carry them about. I use them.
+hunt.sc.butcher	Explorers' League	Alarm	all	Doctor Krastinov has Brann Bronzebeard on the table in Scholomance! 90 seconds to rescue him!
+hunt.sc.saved	Explorers' League	Alarm	all	Doctor Krastinov is down! Brann Bronzebeard escaped the table.
+hunt.sc.raised	The Butcher's Work	Story	all	Brann Bronzebeard did not return from Scholomance. Something wearing his coat now answers the Scourge.
+hunt.lg.unmask	Explorers' League	Alarm	all	The impostor in Brann's coat has been unmasked as a dreadlord of the Burning Legion!
+ob.mimiron.1	Voice of Mimiron	Say	brann	Log entry one. If you are not Loken, keep reading. If you are Loken, step slightly to the left.
+ob.mimiron.6	Voice of Mimiron	Say	brann	All six pieces. The key lies under the X. Bring it to my tomb in the Storm Peaks.
+tomb.open	Mimiron's Tomb	Story	all	Six runes blaze in the Storm Peaks. Brann Bronzebeard has opened Mimiron's tomb!
+titan.wake	V0-L7R-0N Awakens	Story	all	A bronze giant rises from the snow of the Storm Peaks. V0-L7R-0N walks for the Explorers' League!
+naza.bell.1	Karnik	Say	brann	That was one bell. Queen Azshara has heard one before. Go on, but go softly.
+naza.bell.2	Karnik	Say	brann	Two bells. She is sitting up. Brann, I have your luggage ready.
+naza.bell.3	Azshara is Awake	Story	all	Three bells ring under the sea, and Queen Azshara opens her eyes. Nazjatar marches against every coast!
+naza.gate.shut	The Tide Gate is Shut	Story	all	The tide gate of Nazjatar is sealed once more. The naga host withdraws beneath the waves.
+b11a.wake	Commander Sivara	Alarm	arena	Blue or green, land-walker. Choose quickly.
+b11a.bar	Commander Sivara	Alarm	arena	My tide!
+b11a.die	Commander Sivara	Alarm	arena	The Queen ... has other ... hands.
+b11b.wake	Blackwater Behemoth	Alarm	arena	The light goes out across the Lightless Cavern.
+b11b.bar	Blackwater Behemoth	Alarm	arena	It turns away from the lamp!
+b11b.die	Blackwater Behemoth	Alarm	arena	The cavern jellyfish light up, all of them at once.
+b12.wake	Sjonnir the Ironshaper	Alarm	arena	The console is not for flesh!
+b12.bar	Sjonnir the Ironshaper	Alarm	arena	The forge! Not the forge!
+b12.die	Sjonnir the Ironshaper	Alarm	arena	Loken ... said ... nobody ... would come.
+c.ev1.w	Tirisfal Gravedigger	Say	brann	People here buy grain and stop talking. I write down who. Nobody asked me until now.
+c.ev1.ok	Explorers' League	Note	client	The ledger names wells, dates and names. For some places it came in time.
+c.ev2.w	Tower Apprentice	Say	brann	The seal is not broken. It is tired. You can lend it a little.
+c.ev2.ok	Explorers' League	Note	client	The stones hold. Not for ever. For exactly as long as he said.
+c.ev3.w	Water Spirit	Say	brann	FIRE COMES. CARRY US. DO NOT SPILL US.
+c.ev3.ok	Explorers' League	Note	client	The runes are cold. What marches will march a little smaller.
+c.ev5.w	Tauren Herbalist	Say	brann	The boars do not run from the fire. That is how you know they are already dead.
+c.ev5.ok	Explorers' League	Note	client	The sick mothers are burned. Fewer will come, and later.
+c.ev6.w	Half-Buried Construct	Say	brann	Function: stand. Status: standing. Request: please.
+c.ev6.ok	Explorers' League	Note	client	The old guards stand straighter. They looked at the sand, and then at us.
+c.ev7.w	Goblin Geologist	Say	brann	She breathes in, she breathes out. You can teach her to hold it. Or to cough.
+c.ev7.ok	Explorers' League	Note	client	The mountain does what you asked. It does it to everybody.
+c.ev8.w	Nervous Sapper	Say	brann	Light it, walk away, do not look brave. The brave ones are in the wall.
+c.ev8.ok	Explorers' League	Note	client	The tunnel is shut. You can hear them scratching. Far away.
+c.th3.w	Young Mason	Say	brann	Three stones, sir. My father set them. He said they hold as long as somebody cares.
+c.th3.ok	Explorers' League	Note	client	The stones burned long enough. The gate still stands.
+c.th4.w	Torn-Coat Librarian	Say	brann	They burned the shelves. They did not find the boxes, because I did not tell them.
+c.th4.ok	Explorers' League	Note	client	What you knew is still yours. He carried it out under his coat.
+c.dw2.w	Sunburnt Porter	Say	brann	Two digs, one continent, no shade. Whoever planned this lives in a mountain.
+c.dw2.ok	Explorers' League	Note	client	Two crates from Kalimdor. One hums. We put it in the back.
+c.dw3.w	Goblin Pilot	Say	brann	I drop you, I leave. If the sun moves in there, it is not the sun.
+c.dw3.ok	Explorers' League	Note	client	He came back from Uldum with sand in everything and a legend in a sack.
+c.op4.w	One-Armed Hunter	Say	brann	Do not kill them all. Kill the one they look at.
+c.op4.ok	Explorers' League	Note	client	The pack has no head any more. The rest is your work.
+c.op5.w	Border Guard	Say	brann	I see nothing. My colleague over there also sees nothing. We have not spoken for years.
+c.op5.ok	Explorers' League	Note	client	The letter arrived. The answer is longer than the question.
+c.op7.w	Packing Spy	Say	brann	The table with the flags. Look, remember, leave. I only managed two of those.
+c.op7.ok	Explorers' League	Note	client	He drew it from memory. The coffee stain is part of the plan.
+c.in6.w	Shipwrecked Sailor	Say	brann	The tide came in at noon and did not go out. Then it had arms.
+c.in6.ok	Explorers' League	Note	client	The idol is broken. The sea goes home, twice a day, as it should.
+in6.omen	Coastal Watch	Alarm	region	Low tide lasts too long on three coasts.
+in6.out	Coastal Watch	Alarm	region	The sea stands up. Naga on three beaches at once.
+c.sc1.w	Scourge Cultist	Say	brann	Fill the wells. I am sorry, Magni. Fill the wells.
+c.sc1.ok	Scourge Command	Note	client	Three wells poisoned. Their troops will not mend.
+c.sc2.w	Scourge Cultist	Say	brann	They still know your face. Silence their tower.
+c.sc2.ok	Scourge Command	Note	client	The tower stands silent for ninety seconds.
+c.sc3.w	Scourge Cultist	Say	brann	Gather the fallen from the field.
+c.sc3.ok	Scourge Command	Note	client	Six skeletons rise to serve the Scourge.
+c.sc4.w	Scourge Cultist	Say	brann	Bring the League's archive back to Scholomance.
+c.sc4.ok	Scourge Command	Note	client	Fifteen Knowledge claimed from their own shelves.

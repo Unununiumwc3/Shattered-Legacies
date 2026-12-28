@@ -2,7 +2,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 {
-  // 0.89.0: Explorers' League cast (BRANN_PLAN.md 17.2). Stop 1 spawns N1 High Explorer Magellas.
+  // 0.89.0: Explorers' League cast. Stop 1 spawns N1 High Explorer Magellas.
   // Not created when a bot or nobody plays Brann; removed cleanly before leaver hand-over (P16).
   internal static class Cast
   {

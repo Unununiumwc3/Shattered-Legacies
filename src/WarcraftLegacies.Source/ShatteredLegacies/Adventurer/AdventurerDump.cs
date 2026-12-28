@@ -2,14 +2,17 @@ using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: BRANN dump section (BRANN_PLAN.md C.6 rule 9, step 1-4, PLAN_0.89 6).
+  // 0.89.0: BRANN dump section.
   // Reports level, gold, Favor, deaths/killers, distance, digs, contracts, loyalty, bosses, equipment & escrow status.
   internal static class AdventurerDump
   {
@@ -64,6 +67,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
                 + " equip=" + I2S(Loadout.EquippedCount())
                 + "(titan=" + I2S(Loadout.CountTitanEquipped())
                 + ",active=" + I2S(Loadout.CountActiveEquipped()) + ")");
+
+      lines.Add("hunt=scourge:" + I2S(AdventurerState.KillsByScourge)
+                + " corrupt:" + I2S(AdventurerState.Corruption)
+                + " felDrains:" + I2S(FelHordeDrain.DrainsDone)
+                + " illidanStolen:" + I2S(IllidanThief.ItemsStolenCount)
+                + " obelisks=" + I2S(ObelisksAndKey.ObelisksRead) + "/6"
+                + " key=" + (ObelisksAndKey.HasKey ? "1" : "0")
+                + " voltron=" + (TitanVoltron.Titan != null ? "alive" : (TitanVoltron.Wreck != null ? "wreck" : "none"))
+                + " nazjatar=" + (NazjatarAlarmBot.IsAwake ? "bot" : (NazjatarAlarmBot.LandingsActive ? "landings" : "dormant")));
 
       var loy = Loyalty.FormatScoreboardLine();
       if (!string.IsNullOrEmpty(loy))

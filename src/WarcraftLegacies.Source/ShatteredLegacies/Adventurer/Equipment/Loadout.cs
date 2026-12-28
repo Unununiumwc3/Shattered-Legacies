@@ -6,7 +6,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 {
-  // 0.89.0: Brann's equipment loadout manager & guardrails (BRANN_PLAN.md 10.1-10.4, G12, G14, PLAN_0.89 6.3).
+  // 0.89.0: Brann's equipment loadout manager & guardrails.
   // Enforces:
   // - Max 3 Titan items equipped (4th refused)
   // - Max 2 items with an active ability equipped (3rd refused)
@@ -198,7 +198,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       return true;
     }
 
-    // Called on Brann death BEFORE revive to guarantee every classic + equipped item survives death (PLAN_0.89 6.3).
+    // Called on Brann death BEFORE revive to guarantee every classic + equipped item survives death.
     internal static void SnapshotItemsOnDeath(unit hero)
     {
       SavedClassicItemIds.Clear();

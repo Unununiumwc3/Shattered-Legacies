@@ -7,7 +7,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Aid Ledger (BRANN_PLAN.md 15.2, G8).
+  // 0.89.0: Aid Ledger.
   // Rolling 20-turn Aid Value (AV) per team. Teams above average pay +25% / +50% (and lose L contracts);
   // teams >200 below average get -25%. Difference goes to/from the League, not Brann.
   internal static class AidLedger

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.PreplacedWidgets;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
@@ -70,6 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
 
     private static readonly int[] ArmyCounts = { 12, 4, 4, 2 };
     private static readonly List<unit> _base = new();
+    internal static bool IsPermanentFallbackActive;
 
     internal const string ArrivalText =
       "|cffffcc00N'Zoth has fallen.|r Queen Azshara was the Old God's chosen consort -- with her master broken, she "
@@ -126,55 +128,69 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       TimerStart(t, 1f, false, () =>
       {
         DestroyTimer(t);
-        var waiting = Player(26); // Neutral Extra: WL cleans up Neutral Passive units in its regions (README)
-        for (var i = 0; i < BaseTypes.Length; i++)
-        {
-          var u = CreateUnit(waiting, BaseTypes[i], BaseX[i], BaseY[i], 270f);
-          SetUnitInvulnerable(u, true);
-          _base.Add(u);
-          if (BaseTypes[i] == NazjatarObjects.TidalGuardian)
-          {
-            _towers.Add(u);
-            continue;
-          }
-
-          var district = DistrictOf(i);
-          if (district == DungeonObjects.EternalPalace)
-          {
-            _beachhead.Add(u);
-          }
-          else
-          {
-            if (!_districts.TryGetValue(district, out var list))
-            {
-              list = new List<unit>();
-              _districts[district] = list;
-            }
-            list.Add(u);
-          }
-        }
+        BuildDormantBaseUnits();
       });
       LastConqueror.Watch(UNIT_U01Z_OLD_GOD_NZOTH, "Black Empire");
     }
 
-    private static void Run(player p, TurningPointDef def)
+    // 0.89.0 (7.4): builds or rebuilds the Neutral Extra invulnerable dormant base from BaseTypes/BaseX/BaseY.
+    internal static void RebuildDormantBase()
     {
-      var keep = new List<unit>();
-      var glass = Hourglass.Get(GetPlayerId(p));
-      if (glass != null)
+      for (var i = 0; i < _base.Count; i++)
       {
-        keep.Add(glass);
+        var u = _base[i];
+        if (u != null && GetUnitTypeId(u) != 0)
+        {
+          RemoveUnit(u);
+        }
       }
 
-      var naga = new NazjatarFaction();
-      SwapFaction.Run(p, naga);
-      LeaveBehind.RemoveHeroes(p, keep);
-      LeaveBehind.ToNeutralHostile(p, keep);
-      // Grant only the Eternal Palace beachhead on arrival; outer districts transfer when their CP is captured.
+      _base.Clear();
+      _beachhead.Clear();
+      _towers.Clear();
+      _districts.Clear();
+      _claimedDistricts.Clear();
+      BuildDormantBaseUnits();
+    }
+
+    private static void BuildDormantBaseUnits()
+    {
+      var waiting = Player(26); // Neutral Extra: WL cleans up Neutral Passive units in its regions (README)
+      for (var i = 0; i < BaseTypes.Length; i++)
+      {
+        var u = CreateUnit(waiting, BaseTypes[i], BaseX[i], BaseY[i], 270f);
+        SetUnitInvulnerable(u, true);
+        _base.Add(u);
+        if (BaseTypes[i] == NazjatarObjects.TidalGuardian)
+        {
+          _towers.Add(u);
+          continue;
+        }
+
+        var district = DistrictOf(i);
+        if (district == DungeonObjects.EternalPalace)
+        {
+          _beachhead.Add(u);
+        }
+        else
+        {
+          if (!_districts.TryGetValue(district, out var list))
+          {
+            list = new List<unit>();
+            _districts[district] = list;
+          }
+          list.Add(u);
+        }
+      }
+    }
+
+    // 0.89.0 (7.4): shared setup for both Black Empire's permanent fallback and Awakened Nazjatar's temporary bot wake.
+    internal static void GrantBaseAndArmy(player p)
+    {
       for (var i = 0; i < _beachhead.Count; i++)
       {
         var u = _beachhead[i];
-        if (GetUnitTypeId(u) != 0)
+        if (u != null && GetUnitTypeId(u) != 0)
         {
           SetUnitOwner(u, p, true);
           SetUnitInvulnerable(u, IsHall(u));
@@ -199,10 +215,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       }
 
       Spawn.Units(p, 11040f, -30824f, army.ToArray());
+      ProtectHalls(p);
+    }
+
+    private static void Run(player p, TurningPointDef def)
+    {
+      // 0.89.0 (7.4): if N'Zoth falls while temporary Awakened Nazjatar is awake, send them home first so Black Empire gets a fresh base
+      if (NazjatarAlarmBot.IsAwake)
+      {
+        NazjatarAlarmBot.GoHomeNow("N'Zoth has fallen -- temporary alarm host recalled.");
+      }
+
+      IsPermanentFallbackActive = true;
+      var keep = new List<unit>();
+      var glass = Hourglass.Get(GetPlayerId(p));
+      if (glass != null)
+      {
+        keep.Add(glass);
+      }
+
+      var naga = new NazjatarFaction();
+      SwapFaction.Run(p, naga);
+      LeaveBehind.RemoveHeroes(p, keep);
+      LeaveBehind.ToNeutralHostile(p, keep);
+      GrantBaseAndArmy(p);
+
       var oldTeam = p.GetPlayerData().Team;
       var overlord = LastConqueror.ResolveMaster(p, "Black Empire", oldTeam, DungeonObjects.EternalPalace);
       Conquest.Register(p, DungeonObjects.EternalPalace, overlord);
-      ProtectHalls(p);
       RosterSwap.Announce(ArrivalText);
 
       p.RepositionCamera(new Point(10840f, -30624f));
@@ -333,10 +373,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CHANGE_OWNER, null);
       TriggerAddAction(t, () =>
       {
-        var unit = GetTriggerEventId() == EVENT_PLAYER_UNIT_CONSTRUCT_FINISH ? GetConstructedStructure() : GetTriggerUnit();
-        if (unit != null && GetOwningPlayer(unit) == p && IsHall(unit))
+        var trgUnit = GetTriggerEventId() == EVENT_PLAYER_UNIT_CONSTRUCT_FINISH ? GetConstructedStructure() : GetTriggerUnit();
+        if (trgUnit != null && GetOwningPlayer(trgUnit) == p && IsHall(trgUnit))
         {
-          SetUnitInvulnerable(unit, true);
+          SetUnitInvulnerable(trgUnit, true);
         }
       });
     }

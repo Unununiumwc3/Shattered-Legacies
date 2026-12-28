@@ -1251,14 +1251,12 @@ nobody owns it.
 - For the trolls: a fifth tribe like the other four. Two units (*default*, stock models): Dark Troll Berserker, Atal'ai Priest; hero *Jammal'an
   the Prophet*; a Loa pact of Hakkar. Its price fits the story: Hakkar's gift brings the trolls closer to the Void path (Zul).
 
-#### 19.16 The 3.0 inventory (*decided* 2026-12-28 for Brann; not tested by us)
+#### 19.16 The 3.0 inventory (*decided* 2026-12-28 for Brann; implemented in 0.89.0, not yet tested in WC3 3.0)
 
-- As the Forsaken Kingdom campaign does it: the hero keeps the **normal inventory** (`AInv`), and a **backpack item** (`ebua`) in one of the six places brings the
-  bag (`AIni`, 30 places), nine equipment places (`AEqu`) and the panel with his values (`ASde`). **Five places stay free.**
-- Without the bag nothing can be equipped. Items in the bag give no bonus. The backpack cannot be dropped.
-- Never give bag and equipment to a hero as abilities next to `AInv`: bonuses can leak out of the bag (a reported crash was withdrawn later).
-- An equipment item with "actively used" (`iusa`) counts twice. A hero who changes his unit type loses the bag unless the new type has it, too.
-- Only in the 3.0 map (`--variant patch3`). `-testkit 30 explorers`: `HZt4` shows this way, `HZt1` - `HZt3` the other ones.
+- Implemented in `ShatteredLegacies/Rules/HeroBag.cs`: the hero keeps the **normal inventory** (`AInv`), and the undroppable **backpack item** (`ebua`) brings the 30-slot bag (`AIni`), 9 equipment slots (`AEqu`) and stats panel (`ASde`) in `--variant patch3` builds (`HeroBag.IsPatch3` probes `Ugrk` + `ebua` once deterministically). Normal builds never touch 3.0 natives or `.patch3` folders.
+- All Patch 3.0 Blz equipment natives (`BlzUnitItemInEquipmentSlot`, `BlzUnitEquipItem`, `BlzUnitUnequipItemFromSlot`, `BlzGetItemEquipmentType`) use `/// @CSharpLua.Template` extern wrappers in `HeroBag.cs` (verified verbatim in transpiled `war3map.lua`).
+- All 33 Brann equipment items in `ItemData.patch3/IZ10..IZ1x.json` omit `iusa` (enforced by `check_json.py`); active gadgets run through `Adventurer/Equipment/Gadgets.cs` via Field Journal so the 3.0 permanent-ability bug cannot occur.
+- Undead Brann uses `BlzSetUnitSkin` (`HZj3`) on the same hero handle so backpack and equipped items survive without copying.
 - Sources: hiveworkshop.com threads 374193, 374119, 374131.
 
 ---
@@ -1645,3 +1643,27 @@ needs no HQ recovery; it is not a promise that the faction's unit production its
 Exact build-menu data generation, building-specific footprints/pathing masks and corridor checks, direct rescue
 of abandoned incomplete structures, richer construction failure instrumentation, worker transport between islands,
 and broader quest/objective-driven construction. Debug commands remain enabled for development and are a 1.0 gate.
+
+---
+
+## Brann Bronzebeard & the Explorers' League (0.89.0)
+
+### Core design decisions (2026-12-28)
+
+- **Slot & Force:** Brann owns **P18 (index 17)** in his own solo force `"Explorers' League"` (`Info.json` "19 Players"), colour Snow, `FoodMaximum = 10`, skipped by `FactionSurvival` and `TeamVictory`. **P15 (index 14)** stays undefined in the lobby for the Legion impostor. The `SlotPool` holds P11 (10) and P14 (13) with `reserveForForsaken` so temporary Awakened Nazjatar never starves the Forsaken betrayal split.
+- **Neutral-rework readiness:** Every Brann module queries `Diplomacy.MayHire(p)` and `Diplomacy.Hunts(p)` rather than `Alignment.IsEvil` directly.
+- **Boss armor (Divine -> Boss):** Column 7 in `war3mapMisc.txt` set to `Normal/Pierce/Magic=0.50, Siege=0.40, Chaos=0.55, Hero=1.00, Spells=0.60`. Seven boss-like heroes (`U00R`, `U01Z`, `UZa7`, `UZa9`, `U004`, `Uwar`, `N023`) plus Brann's bosses (`nZjn`, `nZjo`, `nZjp`, `nZjw`, `nZjx`, `nZjy`, `hZj5`) keep Divine; six non-bosses (`Ecen`, `u000`, `ZBFT`, `nglm`, `nemi`, `o01U`) moved to Hero (`check_boss_armor.py`).
+- **Safe engine-test defaults (T1–T10):** V0-L7R-0N uses `AZe2` cargo hold with 0.25 s polling + script-hide fallback (T1); standard telegraph circle 350 / 2.0 s as constants in `BossConfig.cs` (T2); Unseen use `Agho + Apiv` (T3); Map Window uses Plan B text dialog while picture frames wait behind `Features.BrannMapWindow` (T4); Old Gods awakening uses Plan B hero-name ranks (`Awakened I..X`) + script stat scaling instead of raising `MaxHeroLevel` above 20 (T6); Fel Horde level drain uses `UnitStripHeroLevel` on Brann only with skill memory (T7); Legion impostor uses P15 script movement without shared control (T9).
+- **Hourglass layout:** `(2, 0)` and `(3, 0)` belong to Fel Horde Demon Gates; `(3, 1)` is reserved for Brann's `AZja` (*Commission the Explorers' League* for good clients) and `AZji` (*Rumours of the Dwarf* for evil hunters).
+- **Contract guardrails & weights:** Escrow conserved across all 4 ends (Complete/Failed/Abandoned/Void) + Expired; max 2 active contracts, max 1 Regional; Distress >= 35 required for Regional Contracts (<= 15 for 2 turns stabilises); pair lock 15 turns, region lock 4 turns, client cooldown 10 turns, abandon type lock 10 turns; 20-turn Aid Ledger adjusts fees (-25% to +50% / blocks L); weighted loyalty `S=1, M=2, L=3` (Ironforge DW commissions = half weight).
+
+### Healthy balance targets (measure via `-autodump` `BRANN` section)
+
+| Metric | Target band (60 min game) | Dial |
+|---|---|---|
+| Brann level at turns 10 / 25 / 40 / 60 | 5 / 10 / 14 / 17 | Contract/boss XP, catch-up rule |
+| Favor income / spend | ~80 in / ~74 out, cap 15 | Route & smith Favor costs |
+| Contracts completed | 10–15 (at least 5 bot postings in 60 min) | `BotClients` gold threshold (3x fee) |
+| Boss fight duration (Tier I–IV) | Brann alone ~185–205 s; 40 units + Brann ~52–116 s | `BossConfig.BossPower`, Weak Point 4%, Divine col 7 |
+| V0-L7R-0N wake time | Turn 38–48 (key + level 14) | Tomb level requirement, 6 obelisks |
+| Nazjatar temporary bot wake | Cleans up in <= 12 turns; 0 leaked units/CPs/slots | `NazjatarAlarmBot.MaxAwakeTurns`, `SlotPool.Release` |

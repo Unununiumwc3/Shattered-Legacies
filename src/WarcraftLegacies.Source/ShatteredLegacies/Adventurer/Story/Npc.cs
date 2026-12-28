@@ -4,7 +4,7 @@ using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 {
-  // 0.89.0: proximity & click trigger for Explorers' League NPCs (BRANN_PLAN.md 17.3).
+  // 0.89.0: proximity & click trigger for Explorers' League NPCs.
   // One repeating 0.5 s check across all registered NPCs; no per-NPC regions or triggers.
   internal sealed class Npc
   {

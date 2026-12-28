@@ -4,7 +4,7 @@ using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Lightweight per-player modal dialog helper (BRANN_PLAN.md 4.2, P8).
+  // 0.89.0: Lightweight per-player modal dialog helper.
   // Replaces ChoiceDialogPresenter for Brann and contract clients: creates one dialog per player,
   // destroys dialog and trigger cleanly on click or close so no handles leak.
   internal static class MenuDialog

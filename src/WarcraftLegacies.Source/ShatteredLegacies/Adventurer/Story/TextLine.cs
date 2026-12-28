@@ -4,7 +4,7 @@ using MacroTools.Localization;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 {
-  // 0.89.0: caption-only IHasPlayableDialogue without a sound file (BRANN_PLAN.md 17.1).
+  // 0.89.0: caption-only IHasPlayableDialogue without a sound file.
   // Integrates with QueueDialogue so two speakers never overlap and respects -captions off.
   internal sealed class TextLine : IHasPlayableDialogue
   {

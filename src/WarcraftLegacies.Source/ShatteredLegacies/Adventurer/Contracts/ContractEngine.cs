@@ -6,6 +6,8 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
@@ -14,7 +16,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Contract state machine (BRANN_PLAN.md 4.1-4.6, 5.1-5.5, PLAN_0.89 6.1).
+  // 0.89.0: Contract state machine.
   // States: Posted -> (5t) Expired | Active -> Complete / Failed / Abandoned / Void.
   // Escrow conservation is guaranteed in every transition; all timers & spawned entities stop cleanly on leave/end.
   internal static class ContractEngine
@@ -370,7 +372,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         ContractCatalogue.ApplyClientReward(c);
-        Loyalty.RecordContractComplete(c.ClientSlot, c.Def.Kind == ContractKind.Dwarven);
+        Loyalty.RecordContractComplete(c.ClientSlot, c.Def.Size, c.Def.Kind == ContractKind.Dwarven);
+        TombAndSide.LastCompletedClientSlot = c.ClientSlot;
+        var clientFacName = client.GetPlayerData().Faction?.Name ?? ("P" + I2S(c.ClientSlot + 1));
+        OldGodsWhisper.OnContractCompleted(clientFacName);
         Locks.LockClient(c.ClientSlot, turn);
         Locks.RecordSweetener(c.ClientSlot, c.Sweetener);
 
@@ -479,6 +484,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         var code = c.Def.Code;
         if ((bossCode == "B1" && code == "DW-4")
             || (bossCode == "B2" && code == "IN-3")
+            || (bossCode == "B11a" && code == "IN-6")
             || (bossCode == "B3" && (code == "DW-5" || code == "IN-7")))
         {
           EndContract(c, ContractStatus.Complete);
@@ -543,9 +549,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         BossesStop2.WakeStitches(0);
         c.BrannQuest?.UpdateStep("Defeat Stitches before he destroys Darkshire");
       }
+      else if (code == "IN-6")
+      {
+        BossesStop2.WakeSivara();
+        c.BrannQuest?.UpdateStep("Defeat Commander Sivara and claim the Tidestone");
+      }
       else if (code == "EV-4")
       {
         c.BrannQuest?.UpdateStep("Escort at least 4 of 5 tax mules safely to Dalaran");
+      }
+      else if (code == "DW-2" || code == "DW-3")
+      {
+        Dig.StartDigBySiteName(c.Def.TargetSite);
+        c.BrannQuest?.UpdateStep("Complete the dig in " + c.Def.TargetSite);
+      }
+      else
+      {
+        // Channel 6 s at site for remaining Event / Open / Regional / Scourge contracts
+        c.ChannelingSec = 0f;
+        c.BrannQuest?.UpdateStep("Complete objective at the marked site");
       }
     }
 
@@ -671,6 +693,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       else if (code == "TH-2")
       {
         TickTh2(c);
+      }
+      else if (code != "OP-1" && code != "DW-1" && code != "DW-2" && code != "DW-3" && code != "DW-4"
+               && code != "DW-5" && code != "DW-6" && code != "EV-4" && code != "IN-3" && code != "IN-6" && code != "IN-7")
+      {
+        if (heroAlive && AdventurerUtil.DistSq(hx, hy, c.TargetX, c.TargetY) <= 320f * 320f)
+        {
+          c.ChannelingSec += 1f;
+          if (c.ChannelingSec >= 6f)
+          {
+            EndContract(c, ContractStatus.Complete);
+          }
+        }
       }
     }
 
@@ -809,7 +843,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
     }
 
-    private static void OnTaxConvoyEnded(bool passed, int arrived, int total)
+    private static void OnTaxConvoyEnded(float ratio, int arrived, int total)
     {
       for (var i = Active.Count - 1; i >= 0; i--)
       {

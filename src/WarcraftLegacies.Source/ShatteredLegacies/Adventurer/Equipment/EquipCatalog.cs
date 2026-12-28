@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 {
-  // 0.89.0: Catalog of all 33 Patch 3.0 Brann equipment items (BRANN_PLAN.md 10.2-10.4, PLAN_0.89 6.3).
+  // 0.89.0: Catalog of all 33 Patch 3.0 Brann equipment items.
   // Kept in code so -dump, Smith, Loadout limits (max 3 Titan, max 2 active), and -testkit 30 shop have one source of truth.
   internal static class EquipCatalog
   {

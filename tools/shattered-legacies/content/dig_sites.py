@@ -3,7 +3,7 @@
   python3 tools/shattered-legacies/content/dig_sites.py
 
 Writes src/WarcraftLegacies.Source/ShatteredLegacies/Adventurer/Digs/Anchors.g.cs from the 31 pre-checked dig sites
-(6 anchors each = 186 anchors) and 8 relic themes in docs/BRANN_PLAN.md (section 12.6, Appendix B).
+(6 anchors each = 186 anchors) and 8 relic themes across Azeroth.
 """
 from pathlib import Path
 

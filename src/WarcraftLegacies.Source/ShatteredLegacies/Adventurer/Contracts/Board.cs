@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
@@ -11,7 +12,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
   // 0.89.0: Contract Board UI (Hourglass button AZja at (3,1) for clients, Field Journal AZjb for Brann)
-  // and BotClients auto-posting (BRANN_PLAN.md 4.2, 5.2, 5.3, step 3).
+  // and BotClients auto-posting.
   internal static class Board
   {
     private static trigger _hourglassTrig;
@@ -206,6 +207,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       labels.Add("Use Equipped Gadget / Trinket");
       actions.Add(1);
+      if (Rules.Features.BrannEndGame)
+      {
+        labels.Add("Keeper's Map (Obelisks: " + I2S(ObelisksAndKey.ObelisksRead) + "/6" + (ObelisksAndKey.HasKey ? ", KEY" : "") + ")");
+        actions.Add(2);
+        if (TitanVoltron.Wreck != null)
+        {
+          labels.Add("Rebuild V0-L7R-0N (200g, 2 Favor)");
+          actions.Add(3);
+        }
+      }
 
       MenuDialog.Show(owner, "Brann's Field Journal (Active: " + I2S(ContractEngine.Active.Count) + "/2)", labels, idx =>
       {
@@ -218,6 +229,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         if (act == 1)
         {
           Gadgets.OpenGadgetMenu();
+        }
+        else if (act == 2)
+        {
+          ObelisksAndKey.OpenMapBook();
+        }
+        else if (act == 3)
+        {
+          TitanVoltron.TryRebuildWreck();
         }
         else if (act >= 1000)
         {

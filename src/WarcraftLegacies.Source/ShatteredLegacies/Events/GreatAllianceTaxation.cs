@@ -104,7 +104,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     internal static int LastWindowLost => _windowMulesLost;
     internal static bool SuppressNextAmbush;
     internal static System.Action<float, float, int> OnConvoyDispatched;
-    internal static System.Action<bool, int, int> OnConvoyEnded;
+    internal static System.Action<float, int, int> OnConvoyEnded;
 
     internal static void Activate()
     {
@@ -698,7 +698,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
           if (convoy.Total > 0)
           {
-            OnConvoyEnded?.Invoke(convoy.Arrived >= 4, convoy.Arrived, convoy.Total);
+            OnConvoyEnded?.Invoke(convoy.Total > 0 ? convoy.Arrived / (float)convoy.Total : 0f, convoy.Arrived, convoy.Total);
           }
 
           _convoys.RemoveAt(ci);

@@ -4,7 +4,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: Journal Chapter J1 -- "A Map with Holes in It" (BRANN_PLAN.md 13.6, 17.4).
+  // 0.89.0: Journal Chapter J1 -- "A Map with Holes in It".
   // Tutorial chapter started by Magellas (N1): one dig in Loch Modan, visit/use the Ironforge workshop, ride once.
   // Reward: 300 XP, 2 Favor, Excavator's Claw (IZj0).
   internal static class JournalJ1

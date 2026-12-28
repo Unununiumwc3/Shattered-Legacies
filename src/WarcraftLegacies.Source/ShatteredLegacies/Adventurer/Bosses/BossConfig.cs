@@ -1,6 +1,6 @@
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 {
-  // 0.89.0: ALL boss tuning numbers as constants in ONE file (PLAN_0.89 6.2, BRANN_PLAN.md 7.2, 7.6).
+  // 0.89.0: ALL boss tuning numbers as constants in ONE file.
   // Dial 1: war3mapMisc.txt Divine column. Dial 2: BossPower. Dial 3: WeakPointPct.
   internal static class BossConfig
   {

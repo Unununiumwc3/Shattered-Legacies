@@ -1,0 +1,82 @@
+{
+  "OldId": "nnsw",
+  "NewId": "nZjw",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Commander Sivara"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Boss B11a)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "naga"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 50000
+    },
+    {
+      "Id": "udef",
+      "Value": 0
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "divine"
+    },
+    {
+      "Id": "ua1b",
+      "Value": 180
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.8
+    },
+    {
+      "Id": "umvs",
+      "Value": 260
+    },
+    {
+      "Id": "usid",
+      "Value": 1200
+    },
+    {
+      "Id": "usin",
+      "Value": 900
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\naga\\NagaSiren\\NagaSiren.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSeaWitch.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.55
+    }
+  ]
+}

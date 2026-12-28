@@ -3,7 +3,7 @@ using MacroTools.ControlPoints;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Maps all 204 map Control Points into the 8 contract regions of BRANN_PLAN.md 4.5 & Appendix A.
+  // 0.89.0: Maps all 204 map Control Points into the 8 contract regions of Azeroth.5 & Appendix A.
   // Region 0 = Own Zone (Argus, Deepholm, Ahn'Qiraj, Ny'alotha, Void Dungeons, Trading Posts -- never Regional Contracts).
   internal static class RegionsTable
   {

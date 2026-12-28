@@ -1,0 +1,58 @@
+{
+  "OldId": "ches",
+  "NewId": "IZjf",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Abyssal Pearl"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGem.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Abyssal Pearl"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Boss core dropped by the Blackwater Behemoth. Strongest core for the Ironforge great forge."
+    }
+  ]
+}

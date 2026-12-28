@@ -54,7 +54,7 @@ for low, entries in sorted(by_lower.items()):
         bad += 1
         desc = ", ".join(f"{folder}/{oid}" for folder, oid, _ in entries)
         print(f"PATCH3 ID COLLISION: {desc}")
-# 0.89.0 (PLAN_0.89 section 3): equipment items must never set iusa (actively used), which doubles their bonus in 3.0.
+# 0.89.0: equipment items must never set iusa (actively used), which doubles their bonus in 3.0.
 iusa_bad = 0
 EQUIP_FIELDS = {"ieqt", "iequ", "ieqs"}
 for f in all_files:

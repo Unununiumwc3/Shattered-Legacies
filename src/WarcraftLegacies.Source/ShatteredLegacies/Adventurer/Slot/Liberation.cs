@@ -10,7 +10,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Control Point liberation (BRANN_PLAN.md 2.4, G1, G2).
+  // 0.89.0: Control Point liberation.
   // Brann never owns a CP. When his attack reduces a CP below capture threshold, ControlPointManager calls
   // ResolveCaptureOwner BEFORE SetOwner so the CP changes owner exactly ONCE.
   // Limit: 0.5x CP damage normally, 0x for 4 turns after liberating a CP.

@@ -1,9 +1,9 @@
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: all ids, slots and tuning numbers for Brann Bronzebeard (BRANN_PLAN.md sections 2, 3, 9, 10, 11, 12, C.5).
+  // 0.89.0: all ids, slots and tuning numbers for Brann Bronzebeard.
   internal static class AdventurerConfig
   {
-    // X2 (PLAN_0.89): Brann owns P18 (index 17) as his lobby slot; P15 (index 14) is reserved for the Legion impostor
+    // X2: Brann owns P18 (index 17) as his lobby slot; P15 (index 14) is reserved for the Legion impostor
     // (undefined in the lobby, Stop 3). The slot pool keeps P11 (10), P14 (13), P21 (20), P22 (21).
     internal const int BrannSlot = 17;
     internal const int ImpostorSlot = 14;
@@ -81,6 +81,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int MilitiaUnitId;
     internal static int SpringspindleUnitId;
     internal static int WitnessUnitId;
+    // Stop 3 units
+    internal static int TitanVoltronId;
+    internal static int TitanWreckId;
+    internal static int UndeadBrannId;
+    internal static int ImpostorUnitId;
+    internal static int CustodianUnitId;
+    internal static int PurifierUnitId;
+    internal static int KrastinovUnitId;
+    internal static int ScoutUnitId;
+    internal static int BossSivaraId;
+    internal static int BossBehemothId;
+    internal static int BossSjonnirId;
 
     internal static int BlunderbussId;
     internal static int BeaconAbilId;
@@ -97,12 +109,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int HourglassCommissionId;
     internal static int FieldJournalId;
     internal static int CloakActiveId;
+    // Stop 3 abilities
+    internal static int TitanWeaponsOnlineId;
+    internal static int TitanRocketId;
+    internal static int TitanLaserId;
+    internal static int TitanMinesId;
+    internal static int TitanOrbitalDropId;
+    internal static int HourglassRumoursId;
 
     internal static int ClawItemId;
     internal static int CloakClassicItemId;
     internal static int CoreIronayaId;
     internal static int CoreStitchesId;
     internal static int CoreThermapluggId;
+    internal static int TidestoneItemId;
+    internal static int CoreBehemothId;
     internal static int[] RelicItemIds;
 
     internal static void EnsureIds()
@@ -134,6 +155,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       SpringspindleUnitId = FourCC("eZj2");
       WitnessUnitId = FourCC("eZj3");
 
+      TitanVoltronId = FourCC("hZj5");
+      TitanWreckId = FourCC("hZj6");
+      UndeadBrannId = FourCC("HZj3");
+      ImpostorUnitId = FourCC("HZj4");
+      CustodianUnitId = FourCC("eZj4");
+      PurifierUnitId = FourCC("eZj5");
+      KrastinovUnitId = FourCC("eZj6");
+      ScoutUnitId = FourCC("eZj7");
+      BossSivaraId = FourCC("nZjw");
+      BossBehemothId = FourCC("nZjx");
+      BossSjonnirId = FourCC("nZjy");
+
       BlunderbussId = FourCC("AZj0");
       BeaconAbilId = FourCC("AZj1");
       RelicSavantId = FourCC("AZj2");
@@ -150,11 +183,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       FieldJournalId = FourCC("AZjb");
       CloakActiveId = FourCC("AZjc");
 
+      TitanWeaponsOnlineId = FourCC("AZjd");
+      TitanRocketId = FourCC("AZje");
+      TitanLaserId = FourCC("AZjf");
+      TitanMinesId = FourCC("AZjg");
+      TitanOrbitalDropId = FourCC("AZjh");
+      HourglassRumoursId = FourCC("AZji");
+
       ClawItemId = FourCC("IZj0");
       CloakClassicItemId = FourCC("IZja");
       CoreIronayaId = FourCC("IZjb");
       CoreStitchesId = FourCC("IZjc");
       CoreThermapluggId = FourCC("IZjd");
+      TidestoneItemId = FourCC("IZje");
+      CoreBehemothId = FourCC("IZjf");
       RelicItemIds = new[]
       {
         FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),

@@ -3,7 +3,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: shared state for Brann Bronzebeard (BRANN_PLAN.md C.2).
+  // 0.89.0: shared state for Brann Bronzebeard.
   // All fields are internal static without readonly (CSharp.lua limit rule, LESSONS 7).
   internal static class AdventurerState
   {

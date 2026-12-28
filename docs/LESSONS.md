@@ -83,6 +83,20 @@ Terrain (0.85.1)
     `SetPausedEx(false)` on a unit paused by `CinematicMode` (first 59 s) prematurely unpauses it. Guard every
     rescue-pause with an idempotent `HashSet<unit>` (`Add`/`Contains`/`Remove` only -- never iterate) and never call
     unpaired `SetPausedEx(false)`.
+33. **Patch 3.0 equipment (`HeroBag`, 0.89.0)**: never attach `AIni`/`AEqu`/`ASde` directly to a hero (items can leak
+    bonuses from the bag); grant the undroppable backpack item `ebua` instead. Never set `iusa=1` ("Actively Used") on
+    an equipment item in `ItemData.patch3` (its ability can stick permanently on the hero; enforced by `check_json.py`).
+34. **Releasing a leased player slot (`SlotPool.Release`, 0.89.0)**: never call `Faction.Defeat()` (it removes the
+    player). `PlayerData.SetTeam(null)` originally returned without clearing `Team` (fixed `[SL]`), and
+    `FactionManager` keeps faction/team names forever until `FactionManager.Unregister` is called. Always verify all
+    five post-conditions (0 units, 0 CPs, null faction, null team, bot stopped) before marking a slot free.
+35. **CSharp.lua delegate prefixes include `Func<bool>` and `Func<int>` (0.89.0)**: any `Action<int, ...>` or
+    `Action<bool, ...>` collides with WCSharp's `System.Delegate(System.Int32)` or `System.Delegate(System.Boolean)`.
+    Lead multi-arg callbacks with a non-colliding type (e.g. `float` or a domain class) and always verify
+    `delegate_check.py artifacts/war3map.lua` after building.
+36. **Boss armor (Divine) ownership (0.89.0)**: `war3mapMisc.txt` column 7 is Boss armor now; run
+    `tools/shattered-legacies/content/check_boss_armor.py` after any unit-data edit so non-bosses never inherit Divine
+    from a stock base (like `Ecen`).
 
 ## Engine freezes
 

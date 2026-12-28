@@ -1,10 +1,11 @@
 using MacroTools.ControlPoints;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 {
-  // 0.89.0: single damage handler for Brann and his Titan Watcher (BRANN_PLAN.md 9.2 Relic Savant, 9.4 Damage Rules).
+  // 0.89.0: single damage handler for Brann and his Titan Watcher.
   // Pure multiplier helpers allow headless verification without the WC3 engine.
   internal static class DamageRules
   {
@@ -117,6 +118,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (dst == AdventurerState.Hero)
       {
         SaddleUp.OnHeroDamaged();
+        HuntDirector.NoteHeroDamagedBy(src);
       }
 
       if (srcType == AdventurerConfig.BrannHeroId && GetOwningPlayer(src) == AdventurerState.Owner)

@@ -6,7 +6,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 {
-  // 0.89.0: single story output channel for Brann (BRANN_PLAN.md 17.1, 17.10, 17.11).
+  // 0.89.0: single story output channel for Brann.
   // Enforces audience rules, 60 s per-kind alarm cooldown, and max 1 Brann Story per turn (G38).
   internal static class Tell
   {

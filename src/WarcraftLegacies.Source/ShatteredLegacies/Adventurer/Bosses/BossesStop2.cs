@@ -4,7 +4,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 {
-  // 0.89.0: First three bosses of Stop 2 (BRANN_PLAN.md 7.4, step 4):
+  // 0.89.0: First three bosses of Stop 2:
   // - B1 Ironaya (Uldaman 18044,-11204): Arcing Smash cone (miss -> Weak Point), Lens rotating beam (Bar 1), Wake the Stone at 50%.
   // - B2 Stitches (Duskwood 10304,-16512 -> 4 graves -> Darkshire -> Goldshire): Hook line, Gorge (Bar 2), Rot Cloud.
   // - B3 Mekgineer Thermaplugg (Gnomeregan 7996,-5572): 6 bomb chutes (nZjr), Steam Purge (Bar 1), Wrench Throw, Overload at 33%.
@@ -31,7 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       return BossFrame.Spawn(
         "B1", "Ironaya", AdventurerConfig.BossIronayaId, tierOverride, local, false,
         BossConfig.B1X, BossConfig.B1Y, BossConfig.B1Half,
-        AdventurerConfig.CoreIronayaId, "b1.wake", "b1.break", "b1.fall",
+        AdventurerConfig.CoreIronayaId, "b1.wake", "b1.bar", "b1.die",
         TickIronaya, _ => JournalStop2.NoteIronayaDefeated());
     }
 
@@ -45,7 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var enc = BossFrame.Spawn(
         "B2", "Stitches", AdventurerConfig.BossStitchesId, tierOverride, local, true,
         BossConfig.B2StartX, BossConfig.B2StartY, 420f,
-        AdventurerConfig.CoreStitchesId, "b2.wake", "b2.break", "b2.fall",
+        AdventurerConfig.CoreStitchesId, "b2.wake", "b2.bar", "b2.die",
         TickStitches, null);
 
       if (partsFoundInStage0 >= 2 && enc?.Unit != null)
@@ -79,8 +79,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       return BossFrame.Spawn(
         "B3", "Mekgineer Thermaplugg", AdventurerConfig.BossThermapluggId, tierOverride, local, false,
         BossConfig.B3X, BossConfig.B3Y, BossConfig.B3Half,
-        AdventurerConfig.CoreThermapluggId, "b3.wake", "b3.break", "b3.fall",
+        AdventurerConfig.CoreThermapluggId, "b3.wake", "b3.bar", "b3.die",
         TickThermaplugg, null);
+    }
+
+    internal static BossEncounter WakeSivara(int tierOverride = 2)
+    {
+      AdventurerConfig.EnsureIds();
+      var local = !AdventurerState.Active || !AdventurerState.IsHuman;
+      return BossFrame.Spawn(
+        "B11a", "Commander Sivara", AdventurerConfig.BossSivaraId, tierOverride, local, false,
+        -4556f, 1400f, 450f,
+        AdventurerConfig.TidestoneItemId, "b11a.wake", "b11a.bar", "b11a.die",
+        null, null);
     }
 
     private static void TickIronaya(BossEncounter enc)

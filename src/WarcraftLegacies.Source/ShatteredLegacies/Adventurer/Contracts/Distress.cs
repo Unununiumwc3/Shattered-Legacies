@@ -9,7 +9,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Per-turn Distress Score & Named Aggressor tracking (BRANN_PLAN.md 4.5, G4).
+  // 0.89.0: Per-turn Distress Score & Named Aggressor tracking.
   // Distress = 60 * loss + seat(20) + weakTeam(0..20)
   // >= 35 enables Regional Contracts; <= 15 for 2 consecutive turns marks a faction stabilised.
   internal static class Distress

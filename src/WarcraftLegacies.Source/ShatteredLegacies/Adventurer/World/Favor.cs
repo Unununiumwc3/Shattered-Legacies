@@ -3,7 +3,7 @@ using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: Favor = lumber of Brann's player, capped at 15 (BRANN_PLAN.md 3.2), plus 10 g/turn League stipend (3.1).
+  // 0.89.0: Favor = lumber of Brann's player, capped at 15, plus 10 g/turn League stipend (3.1).
   // One method Favor.Pay(cost, reason) is used by every Brann system.
   internal static class Favor
   {

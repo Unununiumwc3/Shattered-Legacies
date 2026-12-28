@@ -142,6 +142,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
       }
     }
 
+    // 0.89.0: closes both gates and marks the instance closed again so a later fallback can re-open it cleanly
+    internal void ResetClosed()
+    {
+      _open = false;
+      Close();
+    }
+
     // 0.87.0: the entrance stands at (x, y) now, the inner gate puts you out at (exitX, exitY); both gates open again
     // (only if the instance was opened before)
     internal void MoveEntrance(float x, float y, float exitX, float exitY)

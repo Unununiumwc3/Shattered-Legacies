@@ -28,20 +28,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     internal const float EastOutX = -14900f;
     internal const float EastOutY = -17478f;
 
+    private static unit _westGate;
+    private static unit _eastGate;
+
     internal static void Setup()
     {
       var passive = Player(PLAYER_NEUTRAL_PASSIVE);
-      var west = CreateUnit(passive, DungeonObjects.AqirTunnel, WestX, WestY, WestFacing);
-      var east = CreateUnit(passive, DungeonObjects.AqirTunnelCave, EastX, EastY, EastFacing);
-      SetUnitInvulnerable(west, true);
-      SetUnitInvulnerable(east, true);
-      WaygateSetDestination(west, EastOutX, EastOutY);
-      WaygateActivate(west, true);
+      _westGate = CreateUnit(passive, DungeonObjects.AqirTunnel, WestX, WestY, WestFacing);
+      _eastGate = CreateUnit(passive, DungeonObjects.AqirTunnelCave, EastX, EastY, EastFacing);
+      SetUnitInvulnerable(_westGate, true);
+      SetUnitInvulnerable(_eastGate, true);
+      WaygateSetDestination(_westGate, EastOutX, EastOutY);
+      WaygateActivate(_westGate, true);
       // 0.85.7 (N84): west crater ramp stands on unwalkable cell 0x4E; register walkable approach point at WestOut
       // without moving the visible gate unit so bots route through the tunnel both ways.
-      AiApi.SetPortalApproach(west, WestOutX, WestOutY);
-      WaygateSetDestination(east, WestOutX, WestOutY);
-      WaygateActivate(east, true);
+      AiApi.SetPortalApproach(_westGate, WestOutX, WestOutY);
+      WaygateSetDestination(_eastGate, WestOutX, WestOutY);
+      WaygateActivate(_eastGate, true);
+    }
+
+    // 0.89.0 (EV-8 Cave-In): seals the aqir tunnel in both directions for the given number of turns
+    internal static void CloseForTurns(int turns)
+    {
+      if (_westGate == null || _eastGate == null || turns <= 0)
+      {
+        return;
+      }
+
+      WaygateActivate(_westGate, false);
+      WaygateActivate(_eastGate, false);
+      var t = CreateTimer();
+      TimerStart(t, turns * 60f, false, () =>
+      {
+        PauseTimer(t);
+        DestroyTimer(t);
+        WaygateActivate(_westGate, true);
+        WaygateActivate(_eastGate, true);
+      });
     }
   }
 }

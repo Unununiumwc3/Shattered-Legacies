@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Pure gold escrow ledger for Brann contracts (BRANN_PLAN.md 4.1, 4.3, PLAN_0.89 6.1).
+  // 0.89.0: Pure gold escrow ledger for Brann contracts.
   // Guarantees exact gold conservation across all four contract ends (Complete, Failed, Abandoned, Void)
   // plus Posted -> Expired. Every deposit matches exactly one settlement.
   internal static class Escrow

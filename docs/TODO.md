@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.0 (Stop 2).
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.0.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -14,13 +14,26 @@ keep their IDs (B1, I3, C4 ...).
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
-**Next: 0.89.0** (Brann and the 3.0 inventory) has its own work order, too big for this list: `docs/PLAN_0.89.md`. It is temporary; when it is
-done, its open points come back here and the file is deleted.
+## Check now (0.89.0 playtest list, in this order)
+
+1. [you] **Two players for 2 minutes** (19 players, new `"Explorers' League"` force on P18, sync check).
+2. [you] **Bots alone for 10 minutes** (verify no change in bot income/CPs when P18 is computer or closed).
+3. [you] **`-testkit brann`** (`-autopilot off`): learn every new skill (Q, W, E, R) to level 2 by hand before long games.
+4. [you] **`-testkit bt1` to `-testkit bt10`**: verify the 10 engine checks (transporter cargo hold, 350/2.0 s circle vs 40 footmen, Unseen `Agho+Apiv`, Plan B book map, Divine vs Hero boss armor, Plan B rank boost, `UnitStripHeroLevel`, CP liberation hook, P15 impostor, ability field readback).
+5. [you] **`-nagawake` and `-nagahome` twice with bots running**: verify Nazjatar wakes as a real bot faction, returns home cleanly, rebuilds dormant base, shuts gates, and frees its pool slot without disturbing Forsaken or Black Empire fallback.
+6. [you] **A long bot game with `-autodump`**: inspect the `BRANN` dump section, check Old Gods kill times with Divine boss armor (Sentinels / Warsong), and verify at least 5 bot contract postings in 60 minutes.
+7. [you] **The 3.0 map (`...-patch3.w3x`) with a player who does not own the campaign**: check `-testkit 30 shop`, `HeroBag` (`ebua` backpack + 5 free classic slots), 3.0 equipment persistence across death/revive, and 3rd-active / 4th-Titan limits.
+8. [you] **60 minutes as Brann**: digs, routes, contracts, bosses B1–B3, Hunt effects, 6 obelisks -> key -> Mimiron's Tomb -> V0-L7R-0N -> Pick a Side.
+
+### Open / deferred Brann follow-ups (cut from 0.89.0)
+
+- [you] **Brann custom model (`HZj0`)**: download TurieL's base dwarf model + ZethHolyblade's `BrahnBronzebeard.blp` texture into `/home/agent/inbox/assets`, install via `wl_install_model.py`, and credit both authors in `docs/ASSETS.md` and `InfoQuests.cs` (currently uses stock Rifleman placeholder).
+- [ai] **Deferred 0.89.0 content (follow-up drops)**: (1) Deadmines and Shadowforge as solo dormant dungeons (`B9 Magmus`), (2) Raid contracts `RA-1` to `RA-6` (Ragnaros, Tomb of Sargeras, Yogg-Saron, Dragons of Nightmare, Broodmother, Dimensius), (3) secondary insurgencies `IN-1, 2, 4, 5, 8, 9, 10, 11` and bosses `B4`–`B8`, `B10` (`Gahz'rilla`, `Firallon`, `Ingvar`, `Atal'alarion`, `Elemental Lords`, `Anhuur`), (4) `Features.BrannMapWindow` 256x256 BLP parchment-tile frame popup (currently Plan B text dialog).
 
 ## Check now (0.88.3)
 
 - [you] **Patch 3.0 test, map built with `--variant patch3`**: note the colored line of `-testkit 30` and any orange FREEZE line; then `levi`, `garek`, `themes`, `explorers`, `shop` (one group at a time, `clear` between). **`explorers`, the fourth hero**: does the backpack open bag and equipment, are five places free, do items work after dying and reviving? That is how Brann will have it. Look for: missing models, icons or texts, spells that do nothing, level 4 values, items that do not fit the bag, crashes. Once online with a player who does not own the campaign.
-- [ai] **After the 3.0 test**: final kits (Garek, Levi, Anya), fix for the freeze once it is named, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids. The 3.0 inventory comes with Brann (`docs/PLAN_0.89.md`).
+- [ai] **After the 3.0 test**: final kits (Garek, Levi, Anya), fix for the freeze once it is named, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids.
 - [you] **Ironforge builds at home (`-autodump`)**: Mustering Hall north of the Mining Colony (~`12192,-2976`), next big building south of it (~`12192,-3808`), then right across the bridge (~`12960,-2912`); taverns / towers on the island. No `home full ... overflow anchor` for the first ~15 buildings, units still leave the island and the shipyard. `buildFail=(searching home for ...)` for up to ~1 min is normal.
 - [you] **Other bots after 0.88.3**: home is now the hall, not the first worker, and stays there when a quest hands over another hall; confirm nobody stops building (a besieged HQ waits 90 s before it builds elsewhere).
 - [you] **Food and difficulty (0.88.3)**: the text after the vote names both food rules; the food column shows 60 + 4 per CP for you and less for bots (never below 40); do Soldier and Recruit still field an army?
@@ -63,7 +76,7 @@ the new factions and pairings (one drop per step, playtest after each).
 
 **The slot pool** (19.1)
 
-- [ai] **N97 -- Steps 2 to 5**: `SlotPool` leasing (P11/P14, Forsaken first user) and N96 per-slot audit done in 0.89.0 Stop 1 (`DESIGN.md` 19.1). Remaining: release/return (7.4 Nazjatar), handover queue, kinds; P21 and P22 join after the check in game (19.1). P15 and P18 belong to Brann.
+- [ai] **N97 -- Steps 2 to 5**: `SlotPool` leasing + release (P11/P14, Forsaken + Awakened Nazjatar) and N96 per-slot audit done in 0.89.0 (`DESIGN.md` 19.1). Remaining: handover queue, kinds; P21 and P22 join after the check in game (19.1). P15 and P18 belong to Brann.
 - [ai] **N98 -- Step 6: Argent Dawn against the Scarlet Crusade** (19.3): Hearthglen against Tyr's Hand, second bases Light's Hope and Scarlet Harbour.
   [you] a place for the chapel (a screenshot is enough); the team: alone or North Alliance?
 

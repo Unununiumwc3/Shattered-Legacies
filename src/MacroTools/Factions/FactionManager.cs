@@ -197,6 +197,36 @@ public static class FactionManager
     }
   }
 
+  // [SL] (0.89.0): lets a temporary leased bot faction (e.g. Awakened Nazjatar) return cleanly to SlotPool
+  public static void Unregister(Faction faction)
+  {
+    if (faction == null)
+    {
+      return;
+    }
+
+    faction.NameChanged -= OnFactionNameChange;
+    _factionsByName.Remove(faction.Name.ToLower());
+    foreach (var nickname in faction.Nicknames)
+    {
+      _factionsByName.Remove(nickname.ToLower());
+    }
+
+    _allFactions.Remove(faction);
+  }
+
+  // [SL] (0.89.0): unregisters a temporary solo team when its leased slot is released
+  public static void Unregister(Team team)
+  {
+    if (team == null)
+    {
+      return;
+    }
+
+    _teamsByName.Remove(team.Name.ToLower());
+    _allTeams.Remove(team);
+  }
+
   /// <summary>
   /// Executes all <see cref="FactionDependentInitializer"/>s related to the provided <see cref="Faction"/>, which have
   /// satisfied their dependencies and which have not already been executed.

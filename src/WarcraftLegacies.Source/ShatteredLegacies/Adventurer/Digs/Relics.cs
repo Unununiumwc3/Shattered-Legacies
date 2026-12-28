@@ -2,7 +2,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 {
-  // 0.89.0: 8 relic collections of 3 pieces each (BRANN_PLAN.md 12.6).
+  // 0.89.0: 8 relic collections of 3 pieces each.
   // Completing a collection grants +1% Relic Savant (max +8%) plus its theme bonus.
   internal static class Relics
   {

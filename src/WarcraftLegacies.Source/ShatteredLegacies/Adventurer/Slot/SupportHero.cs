@@ -5,13 +5,16 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Support hero mode when a bot plays Brann or a human leaves (BRANN_PLAN.md 2.7, P15, P16).
+  // 0.89.0: Support hero mode when a bot plays Brann or a human leaves.
   // Follows Ironforge's strongest living hero (or nearest good hero if Ironforge fell/became Dark Iron),
   // casts Blunderbuss/Beacon/Watcher, retreats below 35% HP, and gets 1 shop item every 8 turns.
   internal static class SupportHero
@@ -49,6 +52,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.IsHuman = false;
       ContractEngine.StopAndVoidAll();
       JournalStop2.Stop();
+      HuntDirector.Stop();
+      BrannDungeons.Stop();
+      ObelisksAndKey.Stop();
+      TombAndSide.Stop();
+      TitanVoltron.Stop();
       BossFrame.StopAll();
       Loadout.Stop();
       Gadgets.Stop();

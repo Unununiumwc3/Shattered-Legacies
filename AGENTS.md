@@ -37,7 +37,6 @@ drop; map data (JSON) cannot hold comments -- it is only listed. Find them with
 | Question | File |
 |---|---|
 | What is open, what must be checked next? | `docs/TODO.md` |
-| Work on 0.89.0 (Brann, the 3.0 inventory): order, three stops, contradictions | `docs/PLAN_0.89.md` (order), `docs/BRANN_PLAN.md` (Brann's rules and numbers) -- **temporary**, deleted when 0.89.0 is done |
 | What changed in which version? | `CHANGELOG.md` (from 0.80.0; older: `docs/history/`) |
 | What must I not do -- what went wrong before? | `docs/LESSONS.md` (read the "Rules at a glance" before every code drop) |
 | How do I test a build, which chat commands exist, what do I send after a game? | `docs/TESTING.md` |
@@ -64,8 +63,9 @@ They are large; an agent that reads them by default wastes its context.
 ```
 src/WarcraftLegacies.Source/        the map's code (C# -> Lua)
   Ai/                               the bot (README, WORKAROUNDS, ROUTES, MEASUREMENTS + code)
-  ShatteredLegacies/                the fork's features: Timelines/ (turning points, factions), Dungeons/, Rules/,
-                                    Bot/ (the fork's bot data through AiApi), Testing/ (-testkit), Content/ (index)
+  ShatteredLegacies/                the fork's features: Timelines/ (turning points, factions), Adventurer/ (Brann
+                                    Bronzebeard & Explorers' League), Dungeons/, Rules/, Bot/ (fork bot data via AiApi),
+                                    Testing/ (-testkit), Content/ (index)
   everything else                   Warcraft Legacies 4.8.2 (+ marked changes)
 src/WarcraftLegacies.Shared/        object ids and limits (WL; the fork's in ShatteredLegacies/)
 src/MacroTools/                     WL's engine library
@@ -116,7 +116,7 @@ The full list with the reasons is `docs/LESSONS.md`; these are the ones every dr
   maintainer builds `src/WarcraftLegacies.Source` first).
 - Bot data: `check_build_data.py`, `gen_spells.py --check`, `gen_upgrade_reqs.py --check`.
 - Map data changes: `tools/shattered-legacies/content/check_json.py` (types, unknown ids, `check_ability_levels.py`),
-  `check_model_paths.py`, `check_dummy_orders.py`, `check_24p_concepts.py` (the marks in `docs/24P_CONCEPTS.md`), `check_semicolons.py` (fork-only default, gating since 0.87.1), `check_case_collisions.py`,
+  `check_boss_armor.py` (only bosses keep Divine), `check_model_paths.py`, `check_dummy_orders.py`, `check_24p_concepts.py` (the marks in `docs/24P_CONCEPTS.md`), `check_semicolons.py` (fork-only default, gating since 0.87.1), `check_case_collisions.py`,
   `void_dungeons.py --check`, `dungeon_content.py --check`, `food_rules.py --check` (heroes cost no food, CP
   tooltips; re-run `food_rules.py` after any generator that writes heroes or CPs).
 - Lua: `reentry_guard_check.lua`, `startup_check.lua` (`tools/shattered-legacies/ai/`); after a build,
@@ -138,9 +138,9 @@ object limits, id constants, main-map equivalents; sets FORSAKEN, KEZAN, DARK_IR
 fallbacks' objects), `dark_iron.py`, `content_088.py` (run after `import_24p.py`), `void_dungeons.py` (dungeon
 objects), `dungeon_content.py` (creeps and props -> `Units/Dungeon_Content.json`), `terrain/copy_area.py` (24p terrain
 into the void), `gen_ai_data.py`, `gen_build_data.py`, `gen_upgrade_reqs.py`, `gen_routes.py`, `gen_lanes.py`,
-`gen_spells.py` (rules in `spell_rules.txt`), `content_index.py` (`Content/`), `patch3_catalog.py` (3.0 map: `*.patch3`
-folders, `Patch3Catalog.g.cs`), `content_0883.py` (Demon Gates without upgrade buttons). `terrain/exodar_move.py` was a one-shot
-(0.87.0).
+`gen_spells.py` (rules in `spell_rules.txt`), `content_index.py` (`Content/`), `patch3_catalog.py` (3.0 map: `*.patch3` folders, `Patch3Catalog.g.cs`), `content_0883.py` (Demon Gates without upgrade
+buttons), `adventurer.py` (Brann units, abilities, items, 3.0 equipment, `LinesCore.g.cs`), `dig_sites.py` (31 dig sites
+-> `Anchors.g.cs`). `terrain/exodar_move.py` was a one-shot (0.87.0).
 
 ## How we work
 

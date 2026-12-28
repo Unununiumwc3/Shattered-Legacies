@@ -75,6 +75,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static QuestData? _portalQuest;
     private static QuestData? _stormwindQuest;
 
+    // 0.89.0 (EV-2 Khadgar's Last Seal, checked against 0.88.3 Demon Gates): pauses one gate for N turns
+    internal static void ShutOneGateForTurns(int turns)
+    {
+      if (turns <= 0)
+      {
+        return;
+      }
+
+      for (var i = 0; i < _gates.Length; i++)
+      {
+        var g = _gates[i];
+        if (g != null && GetUnitTypeId(g) != 0 && GetUnitState(g, UNIT_STATE_LIFE) > 0.405f)
+        {
+          PauseUnit(g, true);
+          var keep = g;
+          var t = CreateTimer();
+          TimerStart(t, turns * 60f, false, () =>
+          {
+            PauseTimer(t);
+            DestroyTimer(t);
+            if (GetUnitTypeId(keep) != 0)
+            {
+              PauseUnit(keep, false);
+            }
+          });
+          return;
+        }
+      }
+    }
+
     internal static void Setup()
     {
       var trig = CreateTrigger();

@@ -6,7 +6,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Brann's diplomacy table (BRANN_PLAN.md 2.3, C.2, C.4, X5).
+  // 0.89.0: Brann's diplomacy table.
   // Only Diplomacy.Refresh() ever sets alliances for Brann's slot.
   // All Brann code asks MayHire(p) and Hunts(p) instead of querying Alignment.IsEvil directly (X5).
   internal static class Diplomacy
@@ -142,7 +142,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       var helpAndSpells = rel == RelAllyNoVision || rel == RelSwornAlly;
       var vision = rel == RelSwornAlly;
 
-      // Never set SharedExperience for Brann (BRANN_PLAN.md P9 / 2.3)
+      // Never set SharedExperience for Brann
       SetBoth(brann, other, ALLIANCE_PASSIVE, passive);
       SetBoth(brann, other, ALLIANCE_HELP_REQUEST, helpAndSpells);
       SetBoth(brann, other, ALLIANCE_HELP_RESPONSE, helpAndSpells);

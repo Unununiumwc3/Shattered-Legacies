@@ -10,7 +10,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: Debug test commands for Brann (BRANN_PLAN.md step 0 bt1..bt10, step 1 brann, step 2 dig/routes, 17.11 story).
+  // 0.89.0: Debug test commands for Brann.
   // Dispatched from Testing/TestKit.cs under "-testkit ...".
   internal static class BrannTests
   {
@@ -249,7 +249,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Say(p, "|cffffcc00bt3 (T3 Unseen):|r Unseen Stalker (Agho+Apiv) attacking footman. Check if it remains hidden until Beacon True Sight.");
     }
 
-    // T4: Plan B book-text map window preview (PLAN_0.89 section 8)
+    // T4: Plan B book-text map window preview
     private static void RunBt4(player p)
     {
       var d = DialogCreate();
@@ -281,7 +281,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Say(p, "|cffffcc00bt5 (T5 boss armor):|r spawned C'Thun (Divine) vs Brann (Hero dmg) and 4 footmen (Normal dmg).");
     }
 
-    // T6: Plan B rank/stat boost on level-20 hero (PLAN_0.89 X9)
+    // T6: Plan B rank/stat boost on level-20 hero
     private static void RunBt6(player p, float x, float y)
     {
       var u = CreateUnit(p, FourCC("U00R"), x, y, 270f);

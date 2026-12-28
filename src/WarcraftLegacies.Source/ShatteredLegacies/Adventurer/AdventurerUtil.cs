@@ -4,7 +4,7 @@ using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: paired Hide/Show helper (BRANN_PLAN.md C.6 rule 7, LESSONS 32) and 0-s deferred callback helper (LESSONS 4).
+  // 0.89.0: paired Hide/Show helper and 0-s deferred callback helper (LESSONS 4).
   internal static class AdventurerUtil
   {
     private static HashSet<unit> _hidden = new();

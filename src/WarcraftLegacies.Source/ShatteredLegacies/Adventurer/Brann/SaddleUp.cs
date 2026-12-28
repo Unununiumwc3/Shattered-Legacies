@@ -2,7 +2,7 @@ using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 {
-  // 0.89.0: F -- Saddle Up (BRANN_PLAN.md 9.2, 10.1: NOT a morph -- changes speed to 400 + attaches effect).
+  // 0.89.0: F -- Saddle Up.
   // 3 s mount channel, then speed 400 until Brann attacks, casts or takes damage. 15 s cooldown after dismounting.
   internal static class SaddleUp
   {

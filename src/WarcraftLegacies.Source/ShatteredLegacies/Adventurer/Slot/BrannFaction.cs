@@ -8,7 +8,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Brann Bronzebeard's faction on P18 (index 17), team "Explorers' League", colour Snow (BRANN_PLAN.md 2.1).
+  // 0.89.0: Brann Bronzebeard's faction on P18 (index 17), team "Explorers' League", colour Snow.
   // FoodMaximum = 10 (X6: caps his food cap below 40 while fitting Brann + companions/summons).
   public sealed class BrannFaction : Faction
   {

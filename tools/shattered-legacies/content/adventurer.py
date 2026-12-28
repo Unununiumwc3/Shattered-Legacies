@@ -286,9 +286,91 @@ def write_abilities():
         field("aub1", "Shrouds up to 6 nearby non-combat units (mules, workers, companions) within 400 in invisibility for 45 seconds. Never hides Brann or heroes.", TEXT, 1),
     ])
 
+    # Stop 3 abilities: V0-L7R-0N (AZjd..AZjh) + Hunter Rumours (AZji)
+    # AZjd: Weapons Online (passive info icon showing damage/range/armor while Brann is inside V0-L7R-0N)
+    write_obj("AbilityData", "AZjd", "Aamk", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Weapons Online", TEXT), field("ansf", "(V0-L7R-0N)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNSteamTank.blp", TEXT),
+        field("abpx", 0), field("abpy", 1),
+        field("Istr", 0, INT, 1, 1), field("Iagi", 0, INT, 1, 2), field("Iint", 0, INT, 1, 3),
+        field("atp1", "Weapons Online (Brann Inside)", TEXT, 1),
+        field("aub1", "V0-L7R-0N's cannons are online: 180 Chaos splash damage, 600 range, 8 Boss armor, 230 move speed.", TEXT, 1),
+    ])
+
+    # AZje: Rocket Strike (point target, 14 s cd, 300 radius, 2.0 s delay, 250 dmg)
+    write_obj("AbilityData", "AZje", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Rocket Strike", TEXT), field("ansf", "(V0-L7R-0N)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNClusterRockets.blp", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 2, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "clusterrockets", TEXT, 1, 6),
+        field("acdn", 14.0, UNREAL, 1), field("amcs", 0, INT, 1), field("aran", 900.0, UNREAL, 1),
+        field("atp1", "Rocket Strike [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Fires a delayed salvo at target area (300 radius, 2.0 s warning, 250 damage).", TEXT, 1),
+    ])
+
+    # AZjf: Laser Barrage (point target, 35 s cd, 120 deg sweep for 3 s, 100 dmg/contact)
+    write_obj("AbilityData", "AZjf", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Laser Barrage", TEXT), field("ansf", "(V0-L7R-0N)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNStarfall.blp", TEXT),
+        field("abpx", 1), field("abpy", 2), field("ahky", "W", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 2, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "shockwave", TEXT, 1, 6),
+        field("acdn", 35.0, UNREAL, 1), field("amcs", 0, INT, 1), field("aran", 700.0, UNREAL, 1),
+        field("atp1", "Laser Barrage [|cffffcc00W|r]", TEXT, 1),
+        field("aub1", "Sweeps a titan beam through 120 degrees over 3 seconds, dealing 100 damage per contact.", TEXT, 1),
+    ])
+
+    # AZjg: Proximity Mines (instant, 30 s cd, 6 mines around titan, 150 dmg each)
+    write_obj("AbilityData", "AZjg", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Proximity Mines", TEXT), field("ansf", "(V0-L7R-0N)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGoblinLandMine.blp", TEXT),
+        field("abpx", 2), field("abpy", 2), field("ahky", "E", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "stasis", TEXT, 1, 6),
+        field("acdn", 30.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Proximity Mines [|cffffcc00E|r]", TEXT, 1),
+        field("aub1", "Deploys 6 visible proximity mines around V0-L7R-0N (150 damage each on detonation).", TEXT, 1),
+    ])
+
+    # AZjh: Orbital Drop (point target, 600 s cd, 10 s channel, 3 Favor after first free drop)
+    write_obj("AbilityData", "AZjh", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Orbital Drop", TEXT), field("ansf", "(V0-L7R-0N)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNInfernalFlameCannon.blp", TEXT),
+        field("abpx", 3), field("abpy", 2), field("ahky", "R", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 2, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "massteleport", TEXT, 1, 6),
+        field("acdn", 600.0, UNREAL, 1), field("amcs", 0, INT, 1), field("aran", 99999.0, UNREAL, 1),
+        field("atp1", "Orbital Drop [|cffffcc00R|r]", TEXT, 1),
+        field("aub1", "Channels 10 s (first drop free to sworn capital, then 3 Favor) to drop V0-L7R-0N onto a friendly CP or capital.", TEXT, 1),
+    ])
+
+    # AZji: Rumours (Hourglass (3, 1) button for evil hunters: 30 gold, 3 turns cd, reveals Brann's region)
+    write_obj("AbilityData", "AZji", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Rumours of the Dwarf", TEXT), field("ansf", "(Hourglass Hunter)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", TEXT),
+        field("abpx", 3), field("abpy", 1), field("ahky", "X", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "farsight", TEXT, 1, 6),
+        field("acdn", 180.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Rumours of the Dwarf [|cffffcc00X|r]", TEXT, 1),
+        field("aub1", "Pay 30 gold (once per 3 turns) to learn which region Brann Bronzebeard was last seen in.", TEXT, 1),
+    ])
+
 
 def write_units():
-    # HZj0: Brann Bronzebeard (base Hvwd; values from BRANN_PLAN.md 9.1; ufoo=0)
+    # HZj0: Brann Bronzebeard
     write_obj("UnitData", "HZj0", "Hvwd", [
         field("unam", "High Explorer", TEXT),
         field("upro", "Brann Bronzebeard", TEXT),
@@ -532,6 +614,133 @@ def write_units():
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp", TEXT),
     ])
 
+    # Stop 3 units: V0-L7R-0N (hZj5), Wreck (hZj6), Undead Brann skin (HZj3), Legion Impostor (HZj4),
+    # Custodian (eZj4), Purifier (eZj5), Krastinov (eZj6), Obelisk Scout (eZj7), Sivara (nZjw), Behemoth (nZjx), Sjonnir (nZjy)
+    write_obj("UnitData", "hZj5", "hmtt", [
+        field("unam", "V0-L7R-0N (empty)", TEXT), field("unsf", "(Titan)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 9000), field("udef", 8), field("udty", "divine", TEXT),
+        field("ua1b", 180), field("ua1d", 1), field("ua1s", 1), field("ua1c", 1.6, UNREAL),
+        field("ua1r", 600), field("ua1t", "chaos", TEXT), field("ua1g", "ground,structure,debris,air", TEXT),
+        field("umvs", 230), field("ucol", 64.0, UNREAL),
+        field("usid", 1200), field("usin", 900),
+        field("uabi", "AZe2,Adro", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSteamTank.blp", TEXT),
+        field("usca", 1.6, REAL),
+        field("utub", "Mimiron's ancient combat titan. Requires Brann Bronzebeard aboard to move and fire.", TEXT),
+    ])
+
+    write_obj("UnitData", "hZj6", "hmtt", [
+        field("unam", "Wreck of V0-L7R-0N", TEXT), field("unsf", "(Titan Wreck)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 1000), field("uaen", 0), field("umvs", 0),
+        field("usid", 400), field("usin", 400), field("ucol", 48.0, UNREAL),
+        field("uabi", "Avul", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSteamTank.blp", TEXT),
+        field("uclr", 120), field("uclg", 120), field("uclb", 120),
+        field("usca", 1.5, REAL),
+    ])
+
+    write_obj("UnitData", "HZj3", "Hvwd", [
+        field("unam", "Risen Explorer", TEXT), field("upro", "Brann Bronzebeard, Risen", TEXT),
+        field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
+        field("urac", "undead", TEXT), field("ufoo", 0),
+        field("uhpm", 275), field("umvs", 255),
+        field("uabi", "AInv,AZj4,AZj5,AZjb", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
+        field("uclr", 135), field("uclg", 165), field("uclb", 185),
+        field("usca", 1.15, REAL),
+    ])
+
+    write_obj("UnitData", "HZj4", "Hvwd", [
+        field("unam", "High Explorer", TEXT), field("upro", "Brann Bronzebeard", TEXT),
+        field("upru", 1), field("unsf", "(Legion Impostor)", TEXT),
+        field("urac", "demon", TEXT), field("ufoo", 0),
+        field("uhpm", 600), field("ua1b", 40), field("umvs", 270),
+        field("uabi", "", TEXT), field("uhab", "", TEXT),
+        field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
+        field("usca", 1.15, REAL),
+    ])
+
+    write_obj("UnitData", "eZj4", "ncgb", [
+        field("unam", "The Custodian", TEXT), field("unsf", "(Mimiron's Tomb)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 500), field("uaen", 0), field("umvs", 0),
+        field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
+        field("uabi", "Avul", TEXT),
+        field("uclr", 180), field("uclg", 180), field("uclb", 180),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNClockWerkGoblin.blp", TEXT),
+    ])
+
+    write_obj("UnitData", "eZj5", "hmpr", [
+        field("unam", "Purification Keeper", TEXT), field("unsf", "(Brann)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 500), field("uaen", 0), field("umvs", 0),
+        field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
+        field("uabi", "Avul", TEXT),
+        field("umdl", "units\\human\\Priest\\Priest.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNPriest.blp", TEXT),
+    ])
+
+    write_obj("UnitData", "eZj6", "unec", [
+        field("unam", "Doctor Krastinov", TEXT), field("unsf", "(The Butcher)", TEXT),
+        field("urac", "undead", TEXT), field("ufoo", 0),
+        field("uhpm", 3000), field("udef", 4), field("ua1b", 45), field("umvs", 220),
+        field("usid", 900), field("usin", 900),
+        field("uabi", "", TEXT),
+        field("umdl", "units\\undead\\Necromancer\\Necromancer.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNNecromancer.blp", TEXT),
+        field("usca", 1.35, REAL),
+    ])
+
+    write_obj("UnitData", "eZj7", "hrif", [
+        field("unam", "League Scout", TEXT), field("unsf", "(Obelisk)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 400), field("uaen", 0), field("umvs", 0),
+        field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
+        field("uabi", "Avul", TEXT),
+        field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
+    ])
+
+    write_obj("UnitData", "nZjw", "nnsw", [
+        field("unam", "Commander Sivara", TEXT), field("unsf", "(Boss B11a)", TEXT),
+        field("urac", "naga", TEXT), field("ufoo", 0),
+        field("uhpm", 50000), field("udef", 0), field("udty", "divine", TEXT),
+        field("ua1b", 180), field("ua1c", 1.8, UNREAL), field("umvs", 260),
+        field("usid", 1200), field("usin", 900),
+        field("uabi", "", TEXT),
+        field("umdl", "units\\naga\\NagaSiren\\NagaSiren.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSeaWitch.blp", TEXT),
+        field("usca", 1.55, REAL),
+    ])
+
+    write_obj("UnitData", "nZjx", "nsel", [
+        field("unam", "Blackwater Behemoth", TEXT), field("unsf", "(Boss B11b)", TEXT),
+        field("urac", "naga", TEXT), field("ufoo", 0),
+        field("uhpm", 75000), field("udef", 0), field("udty", "divine", TEXT),
+        field("ua1b", 240), field("ua1c", 2.0, UNREAL), field("umvs", 220),
+        field("usid", 1200), field("usin", 900),
+        field("uabi", "", TEXT),
+        field("umdl", "units\\creeps\\SeaElemental\\SeaElemental.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSeaElemental.blp", TEXT),
+        field("usca", 1.9, REAL),
+    ])
+
+    write_obj("UnitData", "nZjy", "ngst", [
+        field("unam", "Sjonnir the Ironshaper", TEXT), field("unsf", "(Boss B12)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 75000), field("udef", 0), field("udty", "divine", TEXT),
+        field("ua1b", 240), field("ua1c", 1.8, UNREAL), field("umvs", 250),
+        field("usid", 1200), field("usin", 900),
+        field("uabi", "", TEXT),
+        field("umdl", "units\\creeps\\GolemStatue\\GolemStatue", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
+        field("usca", 1.9, REAL),
+    ])
+
 
 def write_items():
     # IZj0: Excavator's Claw (J1 reward: classic item, +3 damage, iusa=0)
@@ -578,11 +787,13 @@ def write_items():
         field("utub", "Hides up to 6 friendly non-combat units (mules, workers, companions) within 400 for 45 seconds. 5 charges.", TEXT),
     ])
 
-    # IZjb..IZjd: Stop 2 Boss Cores (undroppable, iusa=0, only Brann can pick up)
+    # IZjb..IZjf: Boss Cores & Tidestone Key (undroppable, iusa=0, only Brann can pick up)
     cores = [
         ("IZjb", "Lens of the Makers", "Boss core dropped by Ironaya. Used at the Ironforge great forge to craft a Titan item."),
         ("IZjc", "Stitched Heart", "Boss core dropped by Stitches. Used at the Ironforge great forge to craft a Titan item."),
         ("IZjd", "Pocket Reactor", "Boss core dropped by Mekgineer Thermaplugg. Used at the Ironforge great forge to craft a Titan item."),
+        ("IZje", "Tidestone of Golganneth", "Key item dropped by Commander Sivara. Unlocks the diving bell into dormant Nazjatar for Brann alone."),
+        ("IZjf", "Abyssal Pearl", "Boss core dropped by the Blackwater Behemoth. Strongest core for the Ironforge great forge."),
     ]
     for code, name, tip in cores:
         write_obj("ItemData", code, "ches", [

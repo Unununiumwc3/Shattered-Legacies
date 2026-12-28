@@ -1,0 +1,70 @@
+{
+  "OldId": "Aamk",
+  "NewId": "AZjd",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Weapons Online"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(V0-L7R-0N)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSteamTank.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "Istr",
+      "Level": 1,
+      "Pointer": 1,
+      "Value": 0
+    },
+    {
+      "Id": "Iagi",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 0
+    },
+    {
+      "Id": "Iint",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Weapons Online (Brann Inside)"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "V0-L7R-0N's cannons are online: 180 Chaos splash damage, 600 range, 8 Boss armor, 230 move speed."
+    }
+  ]
+}

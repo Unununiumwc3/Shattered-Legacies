@@ -6,7 +6,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 {
-  // 0.89.0: Workshop Smith for Patch 3.0 equipment conversions (BRANN_PLAN.md 10.2, 10.5, PLAN_0.89 6.3).
+  // 0.89.0: Workshop Smith for Patch 3.0 equipment conversions.
   // Field: classic item + 40g at any workshop.
   // Relic: Field + relic + 120g + 2 Favor at master workshop (or Ironforge +50% gold if closed), needs 3 contracts.
   // Titan: Relic + boss core + 250g + 4 Favor at Ironforge (or Thorium Point if Ironforge closed), needs 8 contracts.

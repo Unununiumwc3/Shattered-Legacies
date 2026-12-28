@@ -1,4 +1,5 @@
 using MacroTools.Extensions;
+using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 
@@ -101,6 +102,116 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       var s = Player(pid);
       return s.GetPlayerData().Faction == null
              && (GetPlayerSlotState(s) != PLAYER_SLOT_STATE_PLAYING || GetPlayerController(s) == MAP_CONTROL_COMPUTER);
+    }
+
+    // 0.89.0 (7.4): releases a leased slot back to the pool ONLY after verifying:
+    // no units, no control points, no faction, no team, no bot. Never calls Faction.Defeat() (removes player).
+    internal static bool Release(player slot, Team tempTeam = null)
+    {
+      if (slot == null)
+      {
+        return false;
+      }
+
+      var pid = GetPlayerId(slot);
+      if (pid < 0 || pid >= 24)
+      {
+        return false;
+      }
+
+      // 1. Stop bot & clear bot state
+      AiApi.StopBot(slot);
+      AiApi.ResetOnSwap(slot);
+
+      // 2. Hand any CPs held by this slot to Neutral Hostile
+      var pd = slot.GetPlayerData();
+      var nh = Player(PLAYER_NEUTRAL_AGGRESSIVE);
+      var cps = new System.Collections.Generic.List<MacroTools.ControlPoints.ControlPoint>(pd.ControlPoints);
+      for (var i = 0; i < cps.Count; i++)
+      {
+        if (cps[i]?.Unit != null)
+        {
+          SetUnitOwner(cps[i].Unit, nh, true);
+        }
+      }
+
+      // 3. Remove all remaining units of this slot
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, slot, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (GetUnitTypeId(u) != 0)
+        {
+          RemoveUnit(u);
+        }
+      }
+
+      DestroyGroup(g);
+
+      // 4. Take faction, team and name off the slot (and unregister faction/tempTeam so future wakes reuse cleanly)
+      var oldFac = pd.Faction;
+      if (oldFac != null)
+      {
+        pd.Faction = null;
+        FactionManager.Unregister(oldFac);
+      }
+
+      pd.SetTeam(null);
+      if (tempTeam != null)
+      {
+        FactionManager.Unregister(tempTeam);
+      }
+
+      SetPlayerState(slot, PLAYER_STATE_RESOURCE_GOLD, 0);
+      SetPlayerState(slot, PLAYER_STATE_RESOURCE_LUMBER, 0);
+      SetPlayerName(slot, "NPC");
+
+      // 5. Post-check: free ONLY if no units, no CPs, no faction, no team, no bot
+      var remainingUnits = CountUnitsOf(slot);
+      var clean = remainingUnits == 0
+                  && pd.ControlPoints.Count == 0
+                  && pd.Faction == null
+                  && pd.Team == null
+                  && !AiApi.IsBot(slot);
+
+      if (clean)
+      {
+        var oldRole = _roles[pid] ?? "";
+        _roles[pid] = null;
+        AiApi.LogPin("SlotPool.Release(" + oldRole + ") -> P" + I2S(pid + 1) + " FREE");
+      }
+      else
+      {
+        AiApi.LogPin("SlotPool.Release FAILED post-check on P" + I2S(pid + 1)
+                     + " units=" + I2S(remainingUnits)
+                     + " cps=" + I2S(pd.ControlPoints.Count)
+                     + " fac=" + (pd.Faction != null ? "1" : "0")
+                     + " team=" + (pd.Team != null ? "1" : "0")
+                     + " bot=" + (AiApi.IsBot(slot) ? "1" : "0"));
+      }
+
+      return clean;
+    }
+
+    private static int CountUnitsOf(player slot)
+    {
+      var count = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, slot, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (GetUnitTypeId(u) != 0)
+        {
+          count++;
+        }
+      }
+
+      DestroyGroup(g);
+      return count;
     }
 
     internal static void ResetForTest()

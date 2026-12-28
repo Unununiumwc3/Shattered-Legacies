@@ -4,7 +4,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 {
-  // 0.89.0: Stop 2 Journal Chapters (BRANN_PLAN.md 13.6, 17.4, step 3 & 4):
+  // 0.89.0: Stop 2 Journal Chapters:
   // - J2: The Two Halves of the Staff (turn 3+, Badlands & Loch Modan -> Ironaya B1 -> 500 XP)
   // - J3: The Tinker's Distress Call (turn 6+, rescue Springspindle Fizzlegear N2 -> Gadgetzan, 500 XP)
   // - J4: Across the Great Sea (turn 9+, 2 Kalimdor digs + 1 Kalimdor workshop -> 700 XP, 3 Favor)

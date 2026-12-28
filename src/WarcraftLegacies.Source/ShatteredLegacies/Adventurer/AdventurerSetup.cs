@@ -3,7 +3,10 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
@@ -12,8 +15,8 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: entry point for Brann Bronzebeard & the Explorers' League (PLAN_0.89.md 5.3, 5.4, 6.1-6.3).
-  // When Features.Brann is false, no Brann code runs. Insurgencies run in local mode when Brann's slot is closed (G22).
+  // 0.89.0: entry point for Brann Bronzebeard & the Explorers' League.
+  // When Features.Brann is false, no Brann code runs. Insurgencies and Nazjatar alarm remain available when enabled.
   internal static class AdventurerSetup
   {
     private static bool _initialized;
@@ -28,6 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       AdventurerConfig.EnsureIds();
       AdventurerDump.Setup();
       InsurgencyDirector.Setup();
+      NazjatarAlarmBot.Setup();
     }
 
     // Called from BrannFaction.OnRegistered() once P18 is created (only when slot is occupied in lobby).
@@ -59,6 +63,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         ContractEngine.Setup();
         Board.Setup();
         JournalStop2.Setup();
+        HuntDirector.Setup();
+        BrannDungeons.Setup();
+        ObelisksAndKey.Setup();
+        TombAndSide.Setup();
       }
       else
       {

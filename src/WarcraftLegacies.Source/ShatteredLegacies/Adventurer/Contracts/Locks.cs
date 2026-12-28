@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Anti-abuse lock table for Brann contracts (BRANN_PLAN.md 4.1, 4.5, G3-G6).
+  // 0.89.0: Anti-abuse lock table for Brann contracts.
   // - Max 2 active contracts, max 1 active Regional Contract (G3)
   // - Pair lock (client <-> aggressor, both directions, all regions): 15 turns (G5)
   // - Region lock (everybody): 4 turns (G5)
