@@ -1,0 +1,48 @@
+{
+  "OldId": "ebof",
+  "NewId": "IZ1a",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ram-Leather Boots (Relic)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Ram-Leather Boots (Relic)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Boots (Relic): +25 Move Speed, Saddle Up in 2 s."
+    }
+  ]
+}

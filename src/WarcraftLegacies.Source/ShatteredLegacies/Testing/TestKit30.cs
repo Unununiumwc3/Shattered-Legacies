@@ -58,6 +58,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       else if (what == "shop")
       {
         Shops(p, x, y);
+        Adventurer.Equipment.Smith.PrintShopList(p);
       }
       else if (what.Length > 6 && what.Substring(0, 6) == "items ")
       {

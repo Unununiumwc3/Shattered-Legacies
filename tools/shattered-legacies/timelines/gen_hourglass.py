@@ -24,6 +24,8 @@ WL_RESEARCHES = ["R0XZ"]  # WL's own turning-point researches on the Hourglass (
 ICONS = "ReplaceableTextures\\CommandButtons\\"
 # 0.88.2: bottom-to-top Hourglass layout (row 2 y=2 first, then row 1 y=1, then row 0 y=0).
 # Default primary turning point is (0, 2); secondary turning points on the same faction use (1, 2).
+# 0.89.0: (2, 0) and (3, 0) belong to the Fel Horde's Demon Gates; (3, 1) is free and used by Brann's
+# Explorers' League commission ability (AZja, added dynamically when Brann is active).
 BUTTONS = {"Forsaken": (1, 2), "LordaeronScarletHarbour": (1, 2), "HourOfMadness": (1, 2)}
 
 # 0.88.0 (maintainer): ELITE CHOICES. WL's own (one of two elite types per faction, ResearchManager.RegisterIncompatibleSet)

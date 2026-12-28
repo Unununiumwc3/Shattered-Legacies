@@ -2,7 +2,10 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
@@ -44,10 +47,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       }
 
       AdventurerState.IsHuman = false;
+      ContractEngine.StopAndVoidAll();
+      JournalStop2.Stop();
+      BossFrame.StopAll();
+      Loadout.Stop();
+      Gadgets.Stop();
+      Revival.CancelPending();
       Cast.ClearAll();
       Workshops.ClearAll();
       Routes.ClearAll();
-      Dig.CancelActive();
+      Dig.StopTask();
       OddJobs.CancelActive();
       Start();
       AiApi.LogPin("brann human left -> switched to support hero");

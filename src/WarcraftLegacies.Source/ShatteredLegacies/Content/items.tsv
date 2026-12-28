@@ -73,6 +73,10 @@ IZj5	main	used	Highborne Relic	ches	Campaign	ReplaceableTextures\CommandButtons\
 IZj6	main	used	Tol'vir Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
 IZj7	main	used	Lost Kingdoms Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
 IZj8	main	used	Titan Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
+IZja	main	used	Cloak of Shadows	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	AZjc	-
+IZjb	main	used	Lens of the Makers	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
+IZjc	main	used	Stitched Heart	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
+IZjd	main	used	Pocket Reactor	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZk0	main	used	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	AZkh	oZkb,oZo0
 IZk1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZki	oZkb,oZo0
 IZm0	main	used	Summon Cultist	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNEbonBladePeasant.blp	AZm9	uZm0
@@ -367,7 +371,7 @@ ram2	stock	unused	Ring of the Archmagi	ram2	Miscellaneous	ReplaceableTextures\Co
 ram3	stock	unused	Ring of the Archmagi	ram3	Permanent	ReplaceableTextures\CommandButtons\BTNRingJadeFalcon.blp	AIx3	-
 ram4	stock	unused	Ring of the Archmagi	ram4	Miscellaneous	ReplaceableTextures\CommandButtons\BTNRingJadeFalcon.blp	AIba,AIx3	-
 rat3	stock	used	Claws of Attack +3	rat3	Miscellaneous	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AIat	nZt3
-rat6	stock	unused	Claws of Attack +5	rat6	Permanent	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AItj	-
+rat6	stock	used	Claws of Attack +5	rat6	Permanent	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AItj	-
 rat9	stock	used	Claws of Attack +8	rat9	Permanent	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AIt9	-
 ratc	stock	used	Claws of Attack +12	ratc	Permanent	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AItc	-
 ratf	stock	unused	Claws of Attack +15	ratf	Artifact	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AItf	-

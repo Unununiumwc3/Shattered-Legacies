@@ -205,6 +205,16 @@ public sealed class ControlPointManager
     playerData.BaseIncome += controlPoint.Value;
   }
 
+  /// <summary>
+  /// [SL] (0.89.0): optional damage multiplier for an attacker damaging a Control Point (return 0 to block damage).
+  /// </summary>
+  public static Func<player, ControlPoint, float>? CaptureDamageFactor { get; set; }
+
+  /// <summary>
+  /// [SL] (0.89.0): optional recipient override when a Control Point is captured (null keeps attacker.Owner).
+  /// </summary>
+  public static Func<player, ControlPoint, player?>? ResolveCaptureOwner { get; set; }
+
   private static void OnControlPointDamaged(ControlPoint controlPoint)
   {
     try
@@ -216,6 +226,21 @@ public sealed class ControlPointManager
         return;
       }
 
+      if (CaptureDamageFactor != null)
+      {
+        var factor = CaptureDamageFactor(attacker.Owner, controlPoint);
+        if (factor <= 0f)
+        {
+          @event.Damage = 0;
+          return;
+        }
+
+        if (factor < 0.999f || factor > 1.001f)
+        {
+          @event.Damage *= factor;
+        }
+      }
+
       var hitPoints = controlPoint.Unit.Life - @event.Damage;
       if (hitPoints > 1)
       {
@@ -223,7 +248,8 @@ public sealed class ControlPointManager
       }
 
       @event.Damage = 0;
-      controlPoint.Unit.SetOwner(attacker.Owner);
+      var newOwner = ResolveCaptureOwner?.Invoke(attacker.Owner, controlPoint) ?? attacker.Owner;
+      controlPoint.Unit.SetOwner(newOwner);
       controlPoint.Unit.SetLifePercent(100);
     }
     catch (Exception ex)

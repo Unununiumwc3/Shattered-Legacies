@@ -1,0 +1,69 @@
+{
+  "OldId": "uabo",
+  "NewId": "nZjo",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Stitches"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Boss B2)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "divine"
+    },
+    {
+      "Id": "udef",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 20000
+    },
+    {
+      "Id": "ua1b",
+      "Value": 90
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.9
+    },
+    {
+      "Id": "umvs",
+      "Value": 150
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.6
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The hermit's terrifying abomination marching on Darkshire. Boss armor."
+    }
+  ]
+}

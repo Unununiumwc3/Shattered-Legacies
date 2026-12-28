@@ -1,0 +1,48 @@
+{
+  "OldId": "ephf",
+  "NewId": "IZ1x",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Purging Torch"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Purging Torch"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Primary (Relic, Active): Removes poison and burns graves, eggs and webs."
+    }
+  ]
+}

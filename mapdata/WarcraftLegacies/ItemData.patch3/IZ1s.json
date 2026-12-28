@@ -1,0 +1,48 @@
+{
+  "OldId": "eigc",
+  "NewId": "IZ1s",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Lucky Compass"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Lucky Compass"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Trinket (Active): Next Survey reveals the exact spot (180-120 s cd)."
+    }
+  ]
+}

@@ -146,6 +146,11 @@
     {
       "Id": "ufoo",
       "Value": 0
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "hero"
     }
   ]
 }

@@ -1404,6 +1404,9 @@ AZj6	main	used	Titan Slam	(Titan Watcher)	ANcl	-	-	creeps	ReplaceableTextures\Co
 AZj7	main	used	Recall Brann	(Expedition Beacon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	hZj7
 AZj8	main	used	Concussive Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
 AZj9	main	used	Watcher Slam Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
+AZja	main	used	Commission the Explorers' League	(Hourglass)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
+AZjb	main	used	Field Journal	(Brann)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNManual.blp	HZj0
+AZjc	main	used	Cloak of Shadows	(Brann Gadget)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	IZja
 AZk0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZk1,oZk2
 AZk1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZk8
 AZk2	main	used	Fuel Refill	(goblin Fuel Tank)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNGoblinFuelSpill.blp	hZk1,uZk0
@@ -3658,7 +3661,7 @@ AItf	stock	used	Item Damage Bonus	(+15)	AItf	-	yes	other	ReplaceableTextures\Com
 AItg	stock	used	Item Damage Bonus	(+1)	AItg	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	IZj0
 AIth	stock	unused	Item Damage Bonus	(+2)	AIth	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	-
 AIti	stock	unused	Item Damage Bonus	(+4)	AIti	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	-
-AItj	stock	unused	Item Damage Bonus	(+5)	AItj	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	asbl
+AItj	stock	used	Item Damage Bonus	(+5)	AItj	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	asbl
 AItk	stock	unused	Item Damage Bonus	(+7)	AItk	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	-
 AItl	stock	unused	Item Damage Bonus	(+8)	AItl	-	yes	other	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	-
 AItm	stock	unused	Item Intelligence Gain	(+2)	AItm	-	yes	other	ReplaceableTextures\CommandButtons\BTNTome.blp	-
@@ -3929,7 +3932,7 @@ Augh	stock	used	Shade	(Icon)	Augh	-	-	undead	ReplaceableTextures\PassiveButtons\
 Ausm	stock	used	Skeletal Mastery	(Icon)	Ausm	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNSkeletonMage.blp	-
 Auuf	stock	used	Incite Unholy Frenzy	-	Auuf	-	-	undead	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 Avng	stock	used	Spirit of Vengeance	-	Avng	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAvengingWatcherOn.blp	-
-Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,el06,even,h00O,h01O,+94
+Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,el06,even,+96
 Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	-
 Awh2	stock	unused	Gather	(Wisp Gold and Lumber - Ancient Spirits)	Awh2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZy3

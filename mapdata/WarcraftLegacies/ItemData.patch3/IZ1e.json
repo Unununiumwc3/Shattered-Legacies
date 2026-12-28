@@ -1,0 +1,48 @@
+{
+  "OldId": "eeh3",
+  "NewId": "IZ1e",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Eye of the Makers (Titan)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Eye of the Makers (Titan)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Head (Titan): +10 Intelligence, reveals traps and hidden doors within 600."
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using MacroTools.DummyCasters;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 {
@@ -33,12 +35,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (u != null)
       {
         _lastHitAt[u] = AdventurerState.Clock;
-        if (_recalling && u == AdventurerState.Hero)
+        if (u == AdventurerState.Hero)
         {
-          _recalling = false;
-          if (AdventurerState.IsHuman)
+          Loadout.NoteCombat();
+          if (_recalling)
           {
-            DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5, "|cffff6600Beacon Recall interrupted by damage.|r");
+            _recalling = false;
+            if (AdventurerState.IsHuman)
+            {
+              DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5, "|cffff6600Beacon Recall interrupted by damage.|r");
+            }
           }
         }
       }
@@ -104,6 +110,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         SaddleUp.Cast(caster);
       }
+      else if (abil == AdventurerConfig.CloakActiveId)
+      {
+        Gadgets.CastCloakOfShadows(caster);
+      }
     }
 
     private static void OnBlunderbuss(unit caster, unit target)
@@ -135,8 +145,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           caster, AdventurerConfig.BlunderbussStunId, ORDER_CREEP_THUNDERBOLT, stunLvl, target, DummyCastOriginType.Target);
       }
 
-      // Notify active dig site (e.g. Sleeping Guardian 1-pip Break Bar)
+      // Notify active dig site & boss Break Bar / Weak Point
       Dig.OnBreakPip(target);
+      BossFrame.OnBreakPip(target, true);
     }
 
     private static void OnPlaceBeacon(unit caster, float x, float y)
@@ -263,6 +274,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
 
         Dig.OnBreakPip(u);
+        BossFrame.OnBreakPip(u, true);
         if (GetPlayerId(GetOwningPlayer(u)) >= 24 && !IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE))
         {
           DummyCasterManager.GetGlobalDummyCaster().CastUnit(
@@ -306,7 +318,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
 
         var isBrann = u == AdventurerState.Hero;
-        if (!isBrann)
+        var isTaxMule = GetUnitTypeId(u) == FourCC("nZg0");
+        if (!isBrann && !isTaxMule)
         {
           if (healedAllies >= AdventurerConfig.BeaconMaxAllies || !IsUnitAlly(u, AdventurerState.Owner))
           {
@@ -314,7 +327,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           }
         }
 
-        if (_lastHitAt.TryGetValue(u, out var hitAt) && AdventurerState.Clock - hitAt < 3f)
+        if (!isTaxMule && _lastHitAt.TryGetValue(u, out var hitAt) && AdventurerState.Clock - hitAt < 3f)
         {
           continue;
         }
@@ -323,9 +336,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var hp = GetUnitState(u, UNIT_STATE_LIFE);
         if (hp < maxHp)
         {
-          var next = hp + maxHp * pct;
+          // EV-4: Beacon heals Imperial Tax Mules by 5%/s (B 5.3)
+          var healRate = isTaxMule ? 0.05f : pct;
+          var next = hp + maxHp * healRate;
           SetUnitState(u, UNIT_STATE_LIFE, next < maxHp ? next : maxHp);
-          if (!isBrann)
+          if (!isBrann && !isTaxMule)
           {
             healedAllies++;
           }

@@ -1,14 +1,19 @@
 using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
   // 0.89.0: Brann revives at his last visited workshop (default Ironforge) without an altar (BRANN_PLAN.md 2.5).
   // Delay: min(90, 20 + 4 * level) seconds. Cost: 5 * level gold (clamped to current gold so he can never soft-lock).
+  // Tracks its single one-shot timer cleanly so leaving/dying/reviving leave zero timers behind, and preserves items.
   internal static class Revival
   {
     private static trigger _deathTrig;
+    private static timer _reviveTimer;
+    internal static int PendingReviveTimers;
 
     internal static void Setup()
     {
@@ -32,6 +37,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       });
     }
 
+    internal static void CancelPending()
+    {
+      if (_reviveTimer != null)
+      {
+        PauseTimer(_reviveTimer);
+        DestroyTimer(_reviveTimer);
+        _reviveTimer = null;
+        PendingReviveTimers = 0;
+      }
+
+      AdventurerState.Reviving = false;
+    }
+
     internal static float ComputeDelay(int level)
     {
       var lvl = level < 1 ? 1 : level;
@@ -51,7 +69,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       return cost;
     }
 
-    private static void OnBrannDied(unit hero, unit killer)
+    internal static void OnBrannDied(unit hero, unit killer)
     {
       if (AdventurerState.Reviving)
       {
@@ -61,6 +79,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.Reviving = true;
       AdventurerState.Deaths++;
       AdventurerState.Mounted = false;
+      Loadout.SnapshotItemsOnDeath(hero);
+      BossFrame.OnBrannDied();
 
       var killerLabel = "unknown";
       if (killer != null && GetUnitTypeId(killer) != 0)
@@ -91,10 +111,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
           + " in " + I2S(R2I(delay)) + " s (" + I2S(cost) + " gold).");
       }
 
-      AdventurerUtil.After(delay, "brann revive", () => CompleteRevive(hero));
+      CancelPending();
+      AdventurerState.Reviving = true;
+      var t = CreateTimer();
+      _reviveTimer = t;
+      PendingReviveTimers = 1;
+      TimerStart(t, delay, false, () =>
+      {
+        CancelPending();
+        AiApi.Safe("brann revive", () => CompleteRevive(hero));
+      });
     }
 
-    private static void CompleteRevive(unit hero)
+    internal static void CompleteRevive(unit hero)
     {
       AdventurerState.Reviving = false;
       if (!AdventurerState.Active || hero == null || GetUnitTypeId(hero) == 0)
@@ -107,7 +136,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       ReviveHero(hero, rx, ry, true);
       SetUnitState(hero, UNIT_STATE_LIFE, GetUnitState(hero, UNIT_STATE_MAX_LIFE));
       SetUnitState(hero, UNIT_STATE_MANA, GetUnitState(hero, UNIT_STATE_MAX_MANA));
-      HeroBag.Give(hero);
+      Loadout.VerifyItemsAfterRevive(hero);
       AdventurerState.LastPosX = rx;
       AdventurerState.LastPosY = ry;
       AdventurerState.HasLastPos = true;

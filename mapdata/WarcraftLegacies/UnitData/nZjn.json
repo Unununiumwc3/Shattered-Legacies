@@ -1,0 +1,79 @@
+{
+  "OldId": "ngst",
+  "NewId": "nZjn",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ironaya"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Boss B1)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "divine"
+    },
+    {
+      "Id": "udef",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 20000
+    },
+    {
+      "Id": "ua1b",
+      "Value": 90
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.8
+    },
+    {
+      "Id": "umvs",
+      "Value": 230
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\GolemStatue\\GolemStatue"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.8
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Titan guardian of the Uldaman map chamber. Boss armor (takes half damage from armies, full from heroes)."
+    }
+  ]
+}

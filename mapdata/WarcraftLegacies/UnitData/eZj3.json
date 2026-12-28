@@ -1,0 +1,73 @@
+{
+  "OldId": "hpea",
+  "NewId": "eZj3",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Local Witness"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Contract)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 400
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "usid",
+      "Value": 400
+    },
+    {
+      "Id": "usin",
+      "Value": 400
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 16.0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "ubui",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp"
+    }
+  ]
+}

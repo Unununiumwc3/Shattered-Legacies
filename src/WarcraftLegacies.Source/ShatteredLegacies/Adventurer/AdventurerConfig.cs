@@ -71,6 +71,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int StalkerUnitId;
     internal static int TestTransporterId;
     internal static int TestUnseenId;
+    // Stop 2 units
+    internal static int BossIronayaId;
+    internal static int BossStitchesId;
+    internal static int BossThermapluggId;
+    internal static int InsurgentRaiderId;
+    internal static int WalkingBombId;
+    internal static int SupplyWagonId;
+    internal static int MilitiaUnitId;
+    internal static int SpringspindleUnitId;
+    internal static int WitnessUnitId;
 
     internal static int BlunderbussId;
     internal static int BeaconAbilId;
@@ -83,8 +93,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int BlunderbussStunId;
     internal static int WatcherStunId;
     internal static int TimedLifeBuffId;
+    // Stop 2 abilities
+    internal static int HourglassCommissionId;
+    internal static int FieldJournalId;
+    internal static int CloakActiveId;
 
     internal static int ClawItemId;
+    internal static int CloakClassicItemId;
+    internal static int CoreIronayaId;
+    internal static int CoreStitchesId;
+    internal static int CoreThermapluggId;
     internal static int[] RelicItemIds;
 
     internal static void EnsureIds()
@@ -106,6 +124,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TestTransporterId = FourCC("hZjt");
       TestUnseenId = FourCC("nZju");
 
+      BossIronayaId = FourCC("nZjn");
+      BossStitchesId = FourCC("nZjo");
+      BossThermapluggId = FourCC("nZjp");
+      InsurgentRaiderId = FourCC("nZjq");
+      WalkingBombId = FourCC("nZjr");
+      SupplyWagonId = FourCC("nZjs");
+      MilitiaUnitId = FourCC("nZjv");
+      SpringspindleUnitId = FourCC("eZj2");
+      WitnessUnitId = FourCC("eZj3");
+
       BlunderbussId = FourCC("AZj0");
       BeaconAbilId = FourCC("AZj1");
       RelicSavantId = FourCC("AZj2");
@@ -118,7 +146,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       WatcherStunId = FourCC("AZj9");
       TimedLifeBuffId = FourCC("BTLF");
 
+      HourglassCommissionId = FourCC("AZja");
+      FieldJournalId = FourCC("AZjb");
+      CloakActiveId = FourCC("AZjc");
+
       ClawItemId = FourCC("IZj0");
+      CloakClassicItemId = FourCC("IZja");
+      CoreIronayaId = FourCC("IZjb");
+      CoreStitchesId = FourCC("IZjc");
+      CoreThermapluggId = FourCC("IZjd");
       RelicItemIds = new[]
       {
         FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),

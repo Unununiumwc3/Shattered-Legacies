@@ -1,0 +1,48 @@
+{
+  "OldId": "ecmg",
+  "NewId": "IZ1g",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Hands of the Earthen (Titan)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Hands of the Earthen (Titan)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Gloves (Titan): +18% Attack Speed, all channels 25% faster."
+    }
+  ]
+}

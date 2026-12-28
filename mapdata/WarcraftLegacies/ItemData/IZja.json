@@ -1,0 +1,62 @@
+{
+  "OldId": "sreg",
+  "NewId": "IZja",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Cloak of Shadows"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AZjc"
+    },
+    {
+      "Id": "igol",
+      "Value": 120
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iuse",
+      "Value": 5
+    },
+    {
+      "Id": "iusa",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 1
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Cloak of Shadows"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Hides up to 6 friendly non-combat units (mules, workers, companions) within 400 for 45 seconds. 5 charges."
+    }
+  ]
+}

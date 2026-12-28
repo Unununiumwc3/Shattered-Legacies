@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: BRANN dump section (BRANN_PLAN.md C.6 rule 9, step 1).
-  // Reports level, gold, Favor, deaths and killers, distance walked, digs, Odd Jobs and Patch3 bag state.
+  // 0.89.0: BRANN dump section (BRANN_PLAN.md C.6 rule 9, step 1-4, PLAN_0.89 6).
+  // Reports level, gold, Favor, deaths/killers, distance, digs, contracts, loyalty, bosses, equipment & escrow status.
   internal static class AdventurerDump
   {
     private static bool _registered;
@@ -22,7 +26,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       AiApi.AddDumpSection("BRANN", Write);
     }
 
-    private static void Write(List<string> lines, int turn)
+    internal static void Write(List<string> lines, int turn)
     {
       if (!AdventurerState.Active || AdventurerState.Owner == null)
       {
@@ -47,6 +51,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
                 + " collections=" + I2S(AdventurerState.CollectionsCompleted)
                 + " patch3Bag=" + (HeroBag.IsPatch3 ? "1" : "0")
                 + " hearth=" + AdventurerState.LastWorkshopName);
+
+      lines.Add("contracts=done:" + I2S(ContractEngine.TotalCompleted)
+                + "/fail:" + I2S(ContractEngine.TotalFailed)
+                + "/abnd:" + I2S(ContractEngine.TotalAbandoned)
+                + "/void:" + I2S(ContractEngine.TotalVoided)
+                + " active=" + I2S(ContractEngine.Active.Count)
+                + " posted=" + I2S(ContractEngine.Posted.Count)
+                + " escrowBalanced=" + (Escrow.IsBalanced() ? "1" : "0")
+                + " liberatedCps=" + I2S(Liberation.LiberationsCount)
+                + " bosses=" + I2S(BossFrame.BossesDefeatedCount)
+                + " equip=" + I2S(Loadout.EquippedCount())
+                + "(titan=" + I2S(Loadout.CountTitanEquipped())
+                + ",active=" + I2S(Loadout.CountActiveEquipped()) + ")");
+
+      var loy = Loyalty.FormatScoreboardLine();
+      if (!string.IsNullOrEmpty(loy))
+      {
+        lines.Add("loyalty=" + loy);
+      }
 
       if (AdventurerState.Killers.Count > 0)
       {

@@ -1,6 +1,10 @@
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
@@ -8,8 +12,8 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 {
-  // 0.89.0: entry point for Brann Bronzebeard & the Explorers' League (PLAN_0.89.md 5.3, 5.4).
-  // When Features.Brann is false or P18 is closed in the lobby, no Brann code runs.
+  // 0.89.0: entry point for Brann Bronzebeard & the Explorers' League (PLAN_0.89.md 5.3, 5.4, 6.1-6.3).
+  // When Features.Brann is false, no Brann code runs. Insurgencies run in local mode when Brann's slot is closed (G22).
   internal static class AdventurerSetup
   {
     private static bool _initialized;
@@ -23,6 +27,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
       AdventurerConfig.EnsureIds();
       AdventurerDump.Setup();
+      InsurgencyDirector.Setup();
     }
 
     // Called from BrannFaction.OnRegistered() once P18 is created (only when slot is occupied in lobby).
@@ -40,6 +45,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       BrannSpells.Setup();
       SaddleUp.Setup();
       Favor.Setup();
+      BossFrame.Setup();
+      Loadout.Setup();
+      Gadgets.Setup();
       AiApi.Every("brann track", 2f, TrackDistance);
 
       if (AdventurerState.IsHuman)
@@ -48,6 +56,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         Workshops.Setup();
         Routes.Setup();
         Cast.Setup();
+        ContractEngine.Setup();
+        Board.Setup();
+        JournalStop2.Setup();
       }
       else
       {

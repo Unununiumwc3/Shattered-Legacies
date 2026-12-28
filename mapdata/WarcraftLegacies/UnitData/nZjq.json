@@ -1,0 +1,50 @@
+{
+  "OldId": "nban",
+  "NewId": "nZjq",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Insurgent Raider"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Insurgency)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1000
+    },
+    {
+      "Id": "ua1b",
+      "Value": 28
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.4
+    },
+    {
+      "Id": "udef",
+      "Value": 2
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

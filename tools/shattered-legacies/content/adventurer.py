@@ -245,6 +245,47 @@ def write_abilities():
         field("atar", "ground,air,enemy,neutral,organic,mechanical", TEXT, 1),
     ])
 
+    # AZja: Commission the Explorers' League (Hourglass button (3, 1), instant ANcl)
+    write_obj("AbilityData", "AZja", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Commission the Explorers' League", TEXT), field("ansf", "(Hourglass)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", TEXT),
+        field("abpx", 3), field("abpy", 1), field("ahky", "X", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "cloudoffog", TEXT, 1, 6),
+        field("acdn", 1.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Commission the Explorers' League [|cffffcc00X|r]", TEXT, 1),
+        field("aub1", "Opens the Explorers' League contract board to hire Brann Bronzebeard for regional, open or event work.", TEXT, 1),
+    ])
+
+    # AZjb: Field Journal (Brann innate button (1, 1), hotkey G, opens contract & journal dialog anywhere)
+    write_obj("AbilityData", "AZjb", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Field Journal", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNManual.blp", TEXT),
+        field("abpx", 1), field("abpy", 1), field("ahky", "G", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "bookofthedead", TEXT, 1, 6),
+        field("acdn", 1.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Field Journal [|cffffcc00G|r]", TEXT, 1),
+        field("aub1", "Opens Brann's Field Journal to view and accept posted contracts, check loyalty standing, or inspect gadgets.", TEXT, 1),
+    ])
+
+    # AZjc: Cloak of Shadows item active (instant ANcl, item ability aite=1, hides up to 6 non-combat units for 45 s)
+    write_obj("AbilityData", "AZjc", "ANcl", [
+        field("aher", 0), field("aite", 1), field("alev", 1),
+        field("anam", "Cloak of Shadows", TEXT), field("ansf", "(Brann Gadget)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "invisibility", TEXT, 1, 6),
+        field("acdn", 45.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Cloak of Shadows", TEXT, 1),
+        field("aub1", "Shrouds up to 6 nearby non-combat units (mules, workers, companions) within 400 in invisibility for 45 seconds. Never hides Brann or heroes.", TEXT, 1),
+    ])
+
 
 def write_units():
     # HZj0: Brann Bronzebeard (base Hvwd; values from BRANN_PLAN.md 9.1; ufoo=0)
@@ -268,7 +309,7 @@ def write_units():
         field("uma1", 0.0, UNREAL), field("udp1", 0.17, UNREAL), field("ubs1", 0.5, UNREAL),
         field("umvs", 255), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uabi", "AInv,AZj4,AZj5", TEXT),
+        field("uabi", "AInv,AZj4,AZj5,AZjb", TEXT),
         field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
         field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
@@ -396,6 +437,101 @@ def write_units():
         field("utub", "Test Unseen attacker for -testkit bt3 (Ghost + Permanent Invisibility).", TEXT),
     ])
 
+    # ---- Stop 2 Bosses (Divine = Boss armor, 0 armor points, Tier I = 20000 HP, 90 dmg) ----
+    # nZjn: B1 Ironaya (Uldaman, GolemStatue scale 1.8)
+    write_obj("UnitData", "nZjn", "ngst", [
+        field("unam", "Ironaya", TEXT), field("unsf", "(Boss B1)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("udty", "divine", TEXT), field("udef", 0),
+        field("uhpm", 20000), field("ua1b", 90), field("ua1c", 1.8, UNREAL),
+        field("umvs", 230), field("uabi", "", TEXT),
+        field("umdl", "units\\creeps\\GolemStatue\\GolemStatue", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
+        field("usca", 1.8, REAL),
+        field("utub", "Titan guardian of the Uldaman map chamber. Boss armor (takes half damage from armies, full from heroes).", TEXT),
+    ])
+
+    # nZjo: B2 Stitches (Duskwood IN-3, Abomination scale 1.6, speed 60)
+    write_obj("UnitData", "nZjo", "uabo", [
+        field("unam", "Stitches", TEXT), field("unsf", "(Boss B2)", TEXT),
+        field("urac", "undead", TEXT), field("ufoo", 0),
+        field("udty", "divine", TEXT), field("udef", 0),
+        field("uhpm", 20000), field("ua1b", 90), field("ua1c", 1.9, UNREAL),
+        field("umvs", 150), field("uabi", "", TEXT),
+        field("usca", 1.6, REAL),
+        field("utub", "The hermit's terrifying abomination marching on Darkshire. Boss armor.", TEXT),
+    ])
+
+    # nZjp: B3 Mekgineer Thermaplugg (Gnomeregan IN-7 / DW-5, Tinker Robot / Gyrocopter scale 1.5)
+    write_obj("UnitData", "nZjp", "ngir", [
+        field("unam", "Mekgineer Thermaplugg", TEXT), field("unsf", "(Boss B3)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("udty", "divine", TEXT), field("udef", 0),
+        field("uhpm", 20000), field("ua1b", 90), field("ua1c", 1.8, UNREAL),
+        field("umvs", 240), field("uabi", "", TEXT),
+        field("usca", 1.5, REAL),
+        field("utub", "Usurper of Gnomeregan commanding six bomb chutes. Boss armor.", TEXT),
+    ])
+
+    # nZjq: Insurgent Raider (B 6.1 median: 1000 HP, 20 dps)
+    write_obj("UnitData", "nZjq", "nban", [
+        field("unam", "Insurgent Raider", TEXT), field("unsf", "(Insurgency)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 1000), field("ua1b", 28), field("ua1c", 1.4, UNREAL),
+        field("udef", 2), field("uabi", "", TEXT),
+    ])
+
+    # nZjr: Walking Bomb (B3 Thermaplugg chute spawn)
+    write_obj("UnitData", "nZjr", "ncgb", [
+        field("unam", "Walking Bomb", TEXT), field("unsf", "(Thermaplugg)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 280), field("ua1b", 12), field("umvs", 240),
+        field("uabi", "", TEXT),
+    ])
+
+    # nZjs: Supply Wagon (TH-2, 700 HP, neutral)
+    write_obj("UnitData", "nZjs", "hmtt", [
+        field("unam", "Supply Wagon", TEXT), field("unsf", "(TH-2)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 700), field("udef", 2), field("uaen", 0),
+        field("umvs", 210), field("uabi", "", TEXT),
+        field("umdl", "units\\critters\\PackHorse\\PackHorse.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNChestOfGold.blp", TEXT),
+        field("usca", 1.1, REAL),
+    ])
+
+    # nZjv: League Militia / Captive Soldier (Liberation 4 militia, TH-1 muster horn, OP-2 prisoners)
+    write_obj("UnitData", "nZjv", "hmil", [
+        field("unam", "Regional Militia", TEXT), field("unsf", "(League)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 420), field("ua1b", 16), field("udef", 2),
+        field("uabi", "", TEXT),
+    ])
+
+    # eZj2: Springspindle Fizzlegear (N2, Unit_DwarfEngineer.mdl)
+    write_obj("UnitData", "eZj2", "hpea", [
+        field("unam", "Springspindle Fizzlegear", TEXT), field("unsf", "(Explorers' League)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 500), field("uaen", 0), field("umvs", 0),
+        field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
+        field("uabi", "Avul", TEXT), field("ubui", "", TEXT),
+        field("umdl", "war3mapImported\\Unit_DwarfEngineer.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarfEngineer.blp", TEXT),
+        field("usca", 0.85, REAL),
+        field("utub", "Explorers' League engineer. Crafts tier II and III gadgets in Gadgetzan once rescued.", TEXT),
+    ])
+
+    # eZj3: Contract Witness (N11, villager renamed per contract)
+    write_obj("UnitData", "eZj3", "hpea", [
+        field("unam", "Local Witness", TEXT), field("unsf", "(Contract)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 400), field("uaen", 0), field("umvs", 0),
+        field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
+        field("uabi", "Avul", TEXT), field("ubui", "", TEXT),
+        field("umdl", "units\\critters\\VillagerMan\\VillagerMan.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp", TEXT),
+    ])
+
 
 def write_items():
     # IZj0: Excavator's Claw (J1 reward: classic item, +3 damage, iusa=0)
@@ -430,6 +566,96 @@ def write_items():
             field("utip", name, TEXT),
             field("utub", tip, TEXT),
         ])
+
+    # IZja: Cloak of Shadows (classic item with 5 charges, works in both normal and 3.0 maps, EV-4 default)
+    write_obj("ItemData", "IZja", "sreg", [
+        field("unam", "Cloak of Shadows", TEXT),
+        field("iabi", "AZjc", TEXT),
+        field("igol", 120), field("ilum", 0),
+        field("iuse", 5), field("iusa", 1), field("iper", 1), field("idro", 0), field("ipaw", 0),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp", TEXT),
+        field("utip", "Cloak of Shadows", TEXT),
+        field("utub", "Hides up to 6 friendly non-combat units (mules, workers, companions) within 400 for 45 seconds. 5 charges.", TEXT),
+    ])
+
+    # IZjb..IZjd: Stop 2 Boss Cores (undroppable, iusa=0, only Brann can pick up)
+    cores = [
+        ("IZjb", "Lens of the Makers", "Boss core dropped by Ironaya. Used at the Ironforge great forge to craft a Titan item."),
+        ("IZjc", "Stitched Heart", "Boss core dropped by Stitches. Used at the Ironforge great forge to craft a Titan item."),
+        ("IZjd", "Pocket Reactor", "Boss core dropped by Mekgineer Thermaplugg. Used at the Ironforge great forge to craft a Titan item."),
+    ]
+    for code, name, tip in cores:
+        write_obj("ItemData", code, "ches", [
+            field("unam", name, TEXT),
+            field("iabi", "", TEXT),
+            field("igol", 0), field("ilum", 0),
+            field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
+            field("iico", "ReplaceableTextures\\CommandButtons\\BTNGem.blp", TEXT),
+            field("utip", name, TEXT),
+            field("utub", tip, TEXT),
+        ])
+
+
+def write_patch3_items():
+    """6.3: Brann's Patch 3.0 equipment items in ItemData.patch3 (X16: IZ10..IZ1k, NEVER sets iusa=1)."""
+    # Clear old generated IZ1* files in ItemData.patch3
+    p3_dir = MAP / "ItemData.patch3"
+    p3_dir.mkdir(parents=True, exist_ok=True)
+    for old in p3_dir.glob("IZ1*.json"):
+        old.unlink()
+
+    # (code, 3.0 base item from patch3_objects.tsv, name, tooltip)
+    # Bases chosen per equipment slot from patch3_objects.tsv so WC3 3.0 equips them in the right slot.
+    # None of these set iusa (check_json.py enforces iusa==0 on every ItemData.patch3 item).
+    equip_items = [
+        # 8 Field items (tier 1)
+        ("IZ10", "eeh1", "Miner's Goggles (Field)", "Head (Field): +3 Intelligence."),
+        ("IZ11", "ebtv", "Expedition Coat (Field)", "Chest (Field): +100 Life."),
+        ("IZ12", "eclg", "Rune-Reader's Gloves (Field)", "Gloves (Field): +8% Attack Speed."),
+        ("IZ13", "ebhb", "Ram-Leather Boots (Field)", "Boots (Field): +15 Move Speed."),
+        ("IZ14", "ecrr", "League Band (Field)", "Ring (Field): +1 All Attributes."),
+        ("IZ15", "ephf", "Scoped Blunderbuss (Field)", "Primary (Field): +5 Attack Damage."),
+        ("IZ16", "efgc", "Excavator's Claw (Field)", "Offhand (Field): +3 Attack Damage."),
+        # 7 Relic items (tier 2)
+        ("IZ17", "eeh2", "Miner's Goggles (Relic)", "Head (Relic): +6 Intelligence, Survey cooldown -1 s."),
+        ("IZ18", "ebtv", "Expedition Coat (Relic)", "Chest (Relic): +200 Life, +1 Armor."),
+        ("IZ19", "efrg", "Rune-Reader's Gloves (Relic)", "Gloves (Relic): +12% Attack Speed, runes and marks 1 s faster."),
+        ("IZ1a", "ebof", "Ram-Leather Boots (Relic)", "Boots (Relic): +25 Move Speed, Saddle Up in 2 s."),
+        ("IZ1b", "eres", "League Band (Relic)", "Ring (Relic): +2 All Attributes."),
+        ("IZ1c", "ephf", "Scoped Blunderbuss (Relic)", "Primary (Relic): +12 Attack Damage, +50 Range."),
+        ("IZ1d", "epfc", "Excavator's Claw (Relic)", "Offhand (Relic): +6 Attack Damage, digging takes 1 s."),
+        # 7 Titan items (tier 3, max 3 equipped)
+        ("IZ1e", "eeh3", "Eye of the Makers (Titan)", "Head (Titan): +10 Intelligence, reveals traps and hidden doors within 600."),
+        ("IZ1f", "ebtv", "Mithril Longcoat (Titan)", "Chest (Titan): +350 Life, +2 Armor, 15% less boss cast damage."),
+        ("IZ1g", "ecmg", "Hands of the Earthen (Titan)", "Gloves (Titan): +18% Attack Speed, all channels 25% faster."),
+        ("IZ1h", "eboi", "Ley-Walker's Boots (Titan)", "Boots (Titan): +35 Move Speed, immune to cold/mud slow."),
+        ("IZ1i", "ersb", "Signet of the Three Brothers (Titan)", "Ring (Titan): +4 All Attributes."),
+        ("IZ1j", "ephf", "Titan-Bored Blunderbuss (Titan)", "Primary (Titan): +22 Attack Damage, +100 Range."),
+        ("IZ1k", "epfc", "Claw of Ironaya (Titan)", "Offhand (Titan): +10 Attack Damage, once per boss removes 1 Break Bar pip."),
+        # 7 Trinkets (active gadgets, max 2 active items equipped -- triggered via Field Journal / Gadget bar, iusa=0)
+        ("IZ1m", "eigc", "Flash Powder", "Trinket (Active): Enemies within 250 miss for 1.0-1.5 s (60 s cd)."),
+        ("IZ1n", "eigc", "Gnomish Net", "Trinket (Active): Roots a non-hero unit for 2-3 s (45 s cd)."),
+        ("IZ1o", "eigc", "Stoneform Charm", "Trinket (Active): Takes 50% less damage for 3-4 s, cannot attack (60 s cd)."),
+        ("IZ1p", "eigc", "Titan Key", "Trinket (Active): Removes 1 Break Bar pip from target boss (45-35 s cd)."),
+        ("IZ1q", "eigc", "Signal Flare", "Trinket (Active): Reveals 900-1300 area with True Sight for 12 s (60 s cd)."),
+        ("IZ1r", "eigc", "Cloak of Shadows (Trinket)", "Trinket (Active): Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd)."),
+        ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active): Next Survey reveals the exact spot (180-120 s cd)."),
+        # 5 Forsaken Kingdom specialty items (Relic tier, active/passive, iusa=0; no random stun like erfl)
+        ("IZ1t", "eicc", "Frostbite Rounds", "Ring (Relic): Shots slow enemies by 30% for 3 s."),
+        ("IZ1u", "ephf", "Flail of the Deep", "Offhand (Relic, Active): Hits creeps within 250 (no Break Bar pip)."),
+        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active): Dashes 350 forward in a line (40 s cd)."),
+        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active): Healing tether + 250 light."),
+        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active): Removes poison and burns graves, eggs and webs."),
+    ]
+    for code, base, name, tip in equip_items:
+        write_obj("ItemData.patch3", code, base, [
+            field("unam", name, TEXT),
+            field("igol", 0), field("ilum", 0),
+            field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
+            field("utip", name, TEXT),
+            field("utub", tip, TEXT),
+        ])
+    return len(equip_items)
 
 
 def esc_cs(s):
@@ -510,7 +736,9 @@ def main():
     write_abilities()
     write_units()
     write_items()
+    p3_count = write_patch3_items()
     generate_lines()
+    print(f"adventurer.py: wrote {p3_count} patch3 equipment items in ItemData.patch3.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
@@ -41,6 +42,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static button _btnCancel;
     private static RouteDef _pendingRoute;
     private static bool _pendingFromA;
+    private static AiRepeat _transitTask;
 
     internal static void Setup()
     {
@@ -134,6 +136,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal static void ClearAll()
     {
       CloseDialog();
+      _transitTask?.Stop();
+      _transitTask = null;
+      AdventurerState.InTransit = false;
       for (var i = 0; i < _defs.Count; i++)
       {
         var r = _defs[i];
@@ -176,6 +181,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         {
           return 0;
         }
+      }
+
+      // Open Doors sweetener (B 4.6): routes touching client land are free for 8 turns
+      var dockA = AiApi.SafeCp(r.CpA);
+      var dockB = AiApi.SafeCp(r.CpB);
+      if ((dockA?.Unit != null && ContractEngine.HasOpenDoorsOn(GetPlayerId(GetOwningPlayer(dockA.Unit))))
+          || (dockB?.Unit != null && ContractEngine.HasOpenDoorsOn(GetPlayerId(GetOwningPlayer(dockB.Unit)))))
+      {
+        return 0;
       }
 
       return r.FavorCost;
@@ -337,14 +351,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
         var elapsed = 0f;
         var fx = AddSpecialEffect("Abilities\\Spells\\Human\\CloudOfFog\\CloudOfFog.mdl", sx, sy);
-        AiRepeat step = null;
-        step = AiApi.Every("brann route transit", 0.5f, () =>
+        _transitTask?.Stop();
+        _transitTask = AiApi.Every("brann route transit", 0.5f, () =>
         {
           elapsed += 0.5f;
           var t = elapsed / travelSec;
           if (t >= 1f)
           {
-            step?.Stop();
+            _transitTask?.Stop();
+            _transitTask = null;
             DestroyEffect(fx);
             Arrive(hero, tx, ty, destName, destCp);
             return;

@@ -120,6 +120,9 @@ AZj4   skip     -      -    -       -      Survey (Brann, 0.89.0): human-only di
 AZj5   skip     -      -    -       -      Saddle Up (Brann, 0.89.0): human-only mount channel
 AZj6   instant  enemy  2    320     -      Titan Slam (Brann Watcher, 0.89.0): AoE creep stun / Break Bar pip
 AZj7   skip     -      -    -       -      Recall Brann (Expedition Beacon, 0.89.0): human-only recall channel
+AZja   skip     -      -    -       -      Commission Explorers' League (Hourglass, 0.89.0): human contract dialog
+AZjb   skip     -      -    -       -      Field Journal (Brann, 0.89.0): human contract & gadget menu
+AZjc   skip     -      -    -       -      Cloak of Shadows (Brann gadget, 0.89.0): human convoy stealth item
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

@@ -1,0 +1,48 @@
+{
+  "OldId": "eigc",
+  "NewId": "IZ1p",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Titan Key"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Titan Key"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Trinket (Active): Removes 1 Break Bar pip from target boss (45-35 s cd)."
+    }
+  ]
+}

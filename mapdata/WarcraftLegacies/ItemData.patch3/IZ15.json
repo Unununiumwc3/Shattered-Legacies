@@ -1,0 +1,48 @@
+{
+  "OldId": "ephf",
+  "NewId": "IZ15",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Scoped Blunderbuss (Field)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Scoped Blunderbuss (Field)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Primary (Field): +5 Attack Damage."
+    }
+  ]
+}

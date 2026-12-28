@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
@@ -36,17 +37,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
     private static List<unit> _spawns = new();
     private static unit _guardian;
     private static bool _guardianBarActive;
-    private static bool _startedTick;
+    private static AiRepeat _tickTask;
 
     internal static void Setup()
     {
-      if (_startedTick)
+      if (_tickTask != null)
       {
         return;
       }
 
-      _startedTick = true;
-      AiApi.Every("brann dig tick", 0.5f, Tick);
+      _tickTask = AiApi.Every("brann dig tick", 0.5f, Tick);
+    }
+
+    internal static void StopTask()
+    {
+      CancelActive();
+      _tickTask?.Stop();
+      _tickTask = null;
     }
 
     // Pure anchor selector helper for headless verification (checks 5 rules without repeating site or type).
@@ -404,6 +411,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
       Relics.Award(theme);
       JournalJ1.NoteDigCompleted(siteName);
+      JournalStop2.NoteKalimdorDig(siteName);
+      ContractEngine.NotifyDigCompleted(siteName);
       Tell.NoteBrann("Dig complete at " + siteName + "! +" + I2S(AdventurerConfig.DigXp) + " XP, +"
                      + I2S(AdventurerConfig.DigFavor) + " Favor, " + Anchors.ThemeNames[theme] + " Relic.");
     }

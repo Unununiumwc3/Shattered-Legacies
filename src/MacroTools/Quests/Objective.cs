@@ -92,6 +92,11 @@ public abstract class Objective
   /// </summary>
   protected string PingPath { get; init; } = "MinimapQuestObjectivePrimary";
 
+  // [SL] (0.89.0): minimap icon RGB colour (default yellow 255, 255, 0; light blue for Brann contracts)
+  public int IconRed { get; init; } = 255;
+  public int IconGreen { get; init; } = 255;
+  public int IconBlue { get; init; } = 0;
+
   /// <summary>
   /// Initializes a new instance of the <see cref="Objective"/> class.
   /// </summary>
@@ -152,7 +157,7 @@ public abstract class Objective
 
     if (_minimapIcon == null && DisplaysPosition && Position != null)
     {
-      _minimapIcon = minimapicon.Create(Position.X, Position.Y, 255, 255, 0, SkinManagerGetLocalPath(PingPath), fogstate.Masked);
+      _minimapIcon = minimapicon.Create(Position.X, Position.Y, IconRed, IconGreen, IconBlue, SkinManagerGetLocalPath(PingPath), fogstate.Masked);
     }
     else if (_minimapIcon != null)
     {

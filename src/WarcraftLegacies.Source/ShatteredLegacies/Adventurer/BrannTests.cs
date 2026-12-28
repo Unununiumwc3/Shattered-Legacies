@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
@@ -40,6 +43,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       {
         var arg = what.Length > 6 ? what.Substring(6) : "all";
         TestStory(p, arg);
+        return true;
+      }
+
+      if (what.Length > 5 && what.Substring(0, 5) == "post ")
+      {
+        TestPost(p, what.Substring(5));
+        return true;
+      }
+
+      if (what == "distress" || (what.Length > 9 && what.Substring(0, 9) == "distress "))
+      {
+        var pid = what.Length > 9 ? S2I(what.Substring(9)) - 1 : GetPlayerId(p);
+        if (pid < 0 || pid >= 24) pid = GetPlayerId(p);
+        Distress.ForceForTest(pid, 50);
+        Say(p, "|cffffcc00-testkit distress:|r forced Distress=50 for P" + I2S(pid + 1) + ".");
+        return true;
+      }
+
+      if (what.Length > 5 && what.Substring(0, 5) == "boss ")
+      {
+        TestBoss(p, what.Substring(5));
+        return true;
+      }
+
+      if (what == "army 40")
+      {
+        for (var i = 0; i < 40; i++)
+        {
+          _spawned.Add(CreateUnit(p, FourCC("hfoo"), x - 280f + 70f * (i % 8), y - 160f + 70f * (i / 8), 270f));
+        }
+
+        Say(p, "|cffffcc00-testkit army 40:|r spawned 40 footmen at camera.");
+        return true;
+      }
+
+      if (what == "equip")
+      {
+        Smith.PrintShopList(p);
         return true;
       }
 
@@ -275,10 +316,46 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
              + I2S(GetUnitAbilityLevel(h, AdventurerConfig.BlunderbussId)));
     }
 
-    // T8: CP capture redirect diagnostic (hook lands in Stop 2)
+    // T8: CP capture redirect diagnostic (wired to ControlPointManager in Stop 2)
     private static void RunBt8(player p)
     {
-      Say(p, "|cffffcc00bt8 (T8 capture hook):|r verified headless in Stop 1. ControlPointManager redirect hook lands in Stop 2 (6.1).");
+      Say(p, "|cffffcc00bt8 (T8 capture hook):|r ControlPointManager.ResolveCaptureOwner & CaptureDamageFactor active (liberated="
+             + I2S(Slot.Liberation.LiberationsCount) + ").");
+    }
+
+    private static void TestPost(player p, string args)
+    {
+      var sp = args.IndexOf(' ');
+      var code = sp > 0 ? args.Substring(0, sp) : args;
+      var slot = sp > 0 ? S2I(args.Substring(sp + 1)) - 1 : GetPlayerId(p);
+      if (slot < 0 || slot >= 24) slot = GetPlayerId(p);
+      var inst = ContractEngine.Post(Player(slot), code, "open_doors", true);
+      Say(p, inst != null
+        ? "|cffffcc00-testkit post:|r posted No. " + I2S(inst.Id) + " (" + code + ") for P" + I2S(slot + 1) + "."
+        : "|cffff6600-testkit post:|r failed for '" + code + "' (check Brann human active & contract code).");
+    }
+
+    private static void TestBoss(player p, string args)
+    {
+      var sp = args.IndexOf(' ');
+      var id = (sp > 0 ? args.Substring(0, sp) : args).ToLower();
+      var tier = sp > 0 ? S2I(args.Substring(sp + 1)) - 1 : 0;
+      if (tier < 0) tier = 0;
+      if (tier > 3) tier = 3;
+
+      BossEncounter enc = null;
+      if (id == "b1" || id == "ironaya") enc = BossesStop2.WakeIronaya(tier);
+      else if (id == "b2" || id == "stitches") enc = BossesStop2.WakeStitches(0, tier);
+      else if (id == "b3" || id == "thermaplugg") enc = BossesStop2.WakeThermaplugg(tier);
+
+      if (enc != null && GetLocalPlayer() == p)
+      {
+        PanCameraToTimed(enc.HomeX, enc.HomeY, 0.2f);
+      }
+
+      Say(p, enc != null
+        ? "|cffffcc00-testkit boss:|r spawned " + enc.Name + " (Tier " + I2S(tier + 1) + ")."
+        : "|cffff6600-testkit boss:|r use b1, b2 or b3 [tier 1..4].");
     }
 
     // T9: Impostor on P15 (index 14), passive to good players

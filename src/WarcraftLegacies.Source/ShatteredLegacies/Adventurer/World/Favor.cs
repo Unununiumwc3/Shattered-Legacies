@@ -97,6 +97,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       return true;
     }
 
+    internal static void SpendUpTo(int amount)
+    {
+      if (amount <= 0 || AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      var cur = Get();
+      var next = cur > amount ? cur - amount : 0;
+      SetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_LUMBER, next);
+    }
+
     private static void Tick()
     {
       if (!AdventurerState.Active || AdventurerState.Owner == null)

@@ -326,6 +326,20 @@ public abstract class QuestData
     }
   }
 
+  // [SL] (0.89.0): allows dynamic Brann contract quests to switch off cleanly in F9 once finished (BRANN_PLAN.md step 3)
+  public void SetEnabled(bool enabled)
+  {
+    Quest.IsEnabled = enabled;
+    if (!enabled)
+    {
+      foreach (var objective in Objectives)
+      {
+        objective.HideLocal();
+        objective.HideSync();
+      }
+    }
+  }
+
   /// <summary>Disables the synchronous aspects of all child QuestItems.</summary>
   internal void HideSync()
   {

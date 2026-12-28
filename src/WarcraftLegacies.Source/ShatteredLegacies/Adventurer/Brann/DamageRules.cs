@@ -1,5 +1,6 @@
 using MacroTools.ControlPoints;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 {
@@ -120,6 +121,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       if (srcType == AdventurerConfig.BrannHeroId && GetOwningPlayer(src) == AdventurerState.Owner)
       {
+        Loadout.NoteCombat();
         var dstOwner = GetPlayerId(GetOwningPlayer(dst));
         var isPlayer = dstOwner >= 0 && dstOwner < 24;
         var isCp = AiApi.SafeCp(dstType) != null;

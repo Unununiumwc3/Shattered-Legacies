@@ -10,10 +10,10 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2201 | 27 | 491 | 1045 | 391 | 65 | 278 |
-| abilities | 1933 | 51 | 709 | 505 | 243 | 255 | 256 |
+| units | 2210 | 27 | 491 | 1047 | 391 | 65 | 278 |
+| abilities | 1936 | 51 | 709 | 505 | 243 | 256 | 255 |
 | upgrades | 647 | 0 | 147 | 133 | 72 | 38 | 8 |
-| items | 133 | 14 | 80 | 29 | 3 | 18 | 209 |
+| items | 137 | 14 | 80 | 29 | 3 | 19 | 208 |
 
 ## Unused in the main map
 

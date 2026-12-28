@@ -79,6 +79,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       internal readonly List<TaxHorse> Horses = new();
       internal readonly List<fogmodifier> Vision = new();
       internal float NextPing;
+      internal int Arrived;
+      internal int Total;
     }
 
     private sealed class TaxHorse
@@ -95,6 +97,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private static readonly List<Convoy> _convoys = new();
     private static readonly Dictionary<unit, TaxHorse> _byUnit = new();
+
+    // 0.89.0 (EV-4 The King's Coin): optional hooks for Brann's convoy contract (no effect when unset)
+    internal static bool IsActiveAndStanding => _active && !_stopped && GreatAlliance.Standing;
+    internal static int LastWindowArrived => _windowArrived;
+    internal static int LastWindowLost => _windowMulesLost;
+    internal static bool SuppressNextAmbush;
+    internal static System.Action<float, float, int> OnConvoyDispatched;
+    internal static System.Action<bool, int, int> OnConvoyEnded;
 
     internal static void Activate()
     {
@@ -526,7 +536,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return;
       }
 
-      var convoy = new Convoy();
+      var convoy = new Convoy { Total = MulesPerConvoy };
       _convoys.Add(convoy);
       for (var h = 0; h < MulesPerConvoy; h++)
       {
@@ -540,33 +550,40 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
       // Defias ambush at 1 of 3 random sites ahead of the convoy (capped at MaxAmbushPerSite living units / site)
       var site = GetRandomInt(0, 2);
-      var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
       var ax = AmbushX[site];
       var ay = AmbushY[site];
-      var siteList = _siteUnits[site];
-      for (var i = siteList.Count - 1; i >= 0; i--)
+      var skipAmbush = SuppressNextAmbush;
+      SuppressNextAmbush = false;
+      if (!skipAmbush)
       {
-        if (GetUnitTypeId(siteList[i]) == 0 || GetUnitState(siteList[i], UNIT_STATE_LIFE) <= 0.405f)
+        var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
+        var siteList = _siteUnits[site];
+        for (var i = siteList.Count - 1; i >= 0; i--)
         {
-          siteList.RemoveAt(i);
+          if (GetUnitTypeId(siteList[i]) == 0 || GetUnitState(siteList[i], UNIT_STATE_LIFE) <= 0.405f)
+          {
+            siteList.RemoveAt(i);
+          }
+        }
+
+        if (siteList.Count < MaxAmbushPerSite)
+        {
+          var hero = CreateUnit(hostile, AmbushHero[site], ax, ay, 225f);
+          SetHeroLevel(hero, 5, false);
+          siteList.Add(hero);
+          for (var k = 0; k < 2 && siteList.Count < MaxAmbushPerSite; k++)
+          {
+            siteList.Add(CreateUnit(hostile, BanditKnight, ax - 80f + 160f * k, ay - 60f, 225f));
+          }
+
+          for (var k = 0; k < 3 && siteList.Count < MaxAmbushPerSite; k++)
+          {
+            siteList.Add(CreateUnit(hostile, Bandit, ax - 100f + 100f * k, ay + 80f, 225f));
+          }
         }
       }
 
-      if (siteList.Count < MaxAmbushPerSite)
-      {
-        var hero = CreateUnit(hostile, AmbushHero[site], ax, ay, 225f);
-        SetHeroLevel(hero, 5, false);
-        siteList.Add(hero);
-        for (var k = 0; k < 2 && siteList.Count < MaxAmbushPerSite; k++)
-        {
-          siteList.Add(CreateUnit(hostile, BanditKnight, ax - 80f + 160f * k, ay - 60f, 225f));
-        }
-
-        for (var k = 0; k < 3 && siteList.Count < MaxAmbushPerSite; k++)
-        {
-          siteList.Add(CreateUnit(hostile, Bandit, ax - 100f + 100f * k, ay + 80f, 225f));
-        }
-      }
+      OnConvoyDispatched?.Invoke(ax, ay, site);
 
       for (var i = 0; i < 24; i++)
       {
@@ -679,6 +696,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             DestroyFogModifier(convoy.Vision[f]);
           }
 
+          if (convoy.Total > 0)
+          {
+            OnConvoyEnded?.Invoke(convoy.Arrived >= 4, convoy.Arrived, convoy.Total);
+          }
+
           _convoys.RemoveAt(ci);
         }
       }
@@ -750,6 +772,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       horse.Done = true;
       _byUnit.Remove(u);
       _windowArrived++;
+      if (horse.Convoy != null)
+      {
+        horse.Convoy.Arrived++;
+      }
       SetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD,
         GetPlayerState(_lordaeron, PLAYER_STATE_RESOURCE_GOLD) + horse.Gold);
       RemoveUnit(u);

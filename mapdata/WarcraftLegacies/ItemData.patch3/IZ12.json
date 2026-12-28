@@ -1,0 +1,48 @@
+{
+  "OldId": "eclg",
+  "NewId": "IZ12",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Rune-Reader's Gloves (Field)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Rune-Reader's Gloves (Field)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Gloves (Field): +8% Attack Speed."
+    }
+  ]
+}

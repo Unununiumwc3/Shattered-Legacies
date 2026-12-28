@@ -1,0 +1,48 @@
+{
+  "OldId": "eicc",
+  "NewId": "IZ1t",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Frostbite Rounds"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Frostbite Rounds"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Ring (Relic): Shots slow enemies by 30% for 3 s."
+    }
+  ]
+}

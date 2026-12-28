@@ -3,6 +3,7 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.UnitTypes;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
@@ -95,6 +96,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       _x[GetPlayerId(p)] = x;
       _y[GetPlayerId(p)] = y;
       TrollLoaPacts.SyncHourglass(p);
+      Board.SyncHourglassFor(p);
     }
 
     // 0.55: a player who gets a faction mid-game (the free slot of a split) gets an Hourglass of his own, showing that
@@ -117,6 +119,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       {
         RefreshChase(p);
         TrollLoaPacts.SyncHourglass(p);
+        Board.SyncHourglassFor(p);
         SetLimits(p, fac == null ? new List<TurningPointDef>() : TimelineCatalog.FindAll(fac.Name));
       }
     }
@@ -188,6 +191,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       }
 
       AiApi.Log("timelines: " + I2S(_building.Count) + " Hourglass building(s) created");
+      Board.EnsureGoodHourglasses();
       TimelineSystem.ArmAll();
       // 0.63.1 (maintainer: the Illidari had no Hourglass): a faction picked AFTER this moment (a slow pick in its
       // dialog) got none -- every later faction change now gives the player one if his faction has a turning point

@@ -27,18 +27,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
     private const float ReachDist = 300f;
     private const float LeaveDist = 600f;
     private static List<Npc> _all = new();
-    private static bool _started;
+    private static AiRepeat _tickTask;
     private static trigger _selectTrig;
 
     internal static void Setup()
     {
-      if (_started || !AdventurerState.IsHuman || AdventurerState.Owner == null)
+      if (_tickTask != null || !AdventurerState.IsHuman || AdventurerState.Owner == null)
       {
         return;
       }
 
-      _started = true;
-      AiApi.Every("brann npcs", 0.5f, Tick);
+      _tickTask = AiApi.Every("brann npcs", 0.5f, Tick);
 
       _selectTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(_selectTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SELECTED, null);
@@ -103,8 +102,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       }
     }
 
+    internal static void Remove(Npc npc)
+    {
+      if (npc == null)
+      {
+        return;
+      }
+
+      if (npc.ExclamationFx != null)
+      {
+        DestroyEffect(npc.ExclamationFx);
+        npc.ExclamationFx = null;
+      }
+
+      if (npc.Unit != null && GetUnitTypeId(npc.Unit) != 0)
+      {
+        RemoveUnit(npc.Unit);
+      }
+
+      _all.Remove(npc);
+    }
+
     internal static void ClearAll()
     {
+      _tickTask?.Stop();
+      _tickTask = null;
       for (var i = 0; i < _all.Count; i++)
       {
         var npc = _all[i];

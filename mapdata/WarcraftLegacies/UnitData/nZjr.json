@@ -1,0 +1,45 @@
+{
+  "OldId": "ncgb",
+  "NewId": "nZjr",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Walking Bomb"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Thermaplugg)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 280
+    },
+    {
+      "Id": "ua1b",
+      "Value": 12
+    },
+    {
+      "Id": "umvs",
+      "Value": 240
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "OldId": "ebtv",
+  "NewId": "IZ1f",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Mithril Longcoat (Titan)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Mithril Longcoat (Titan)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Chest (Titan): +350 Life, +2 Armor, 15% less boss cast damage."
+    }
+  ]
+}

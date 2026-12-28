@@ -1,0 +1,48 @@
+{
+  "OldId": "eboi",
+  "NewId": "IZ1h",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ley-Walker's Boots (Titan)"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Ley-Walker's Boots (Titan)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Boots (Titan): +35 Move Speed, immune to cold/mud slow."
+    }
+  ]
+}

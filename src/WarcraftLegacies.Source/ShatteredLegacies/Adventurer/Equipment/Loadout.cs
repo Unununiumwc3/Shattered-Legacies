@@ -1,0 +1,391 @@
+using System.Collections.Generic;
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
+{
+  // 0.89.0: Brann's equipment loadout manager & guardrails (BRANN_PLAN.md 10.1-10.4, G12, G14, PLAN_0.89 6.3).
+  // Enforces:
+  // - Max 3 Titan items equipped (4th refused)
+  // - Max 2 items with an active ability equipped (3rd refused)
+  // - Gear swap allowed only after 10 s out of combat and never inside a boss arena
+  // - All Brann equipment and boss cores survive death and cannot be used by other heroes
+  internal static class Loadout
+  {
+    internal const int MaxTitanEquipped = 3;
+    internal const int MaxActiveEquipped = 2;
+    internal const float OutOfCombatSwapSec = 10f;
+
+    internal static int[] EquippedItemIds = new int[HeroBag.EquipmentSlots];
+    internal static List<int> BagItemIds = new();
+    internal static List<int> SavedClassicItemIds = new();
+    internal static float LastCombatClock = -99f;
+
+    private static trigger _pickupTrig;
+    private static AiRepeat _syncTask;
+
+    internal static void Setup()
+    {
+      if (_pickupTrig != null)
+      {
+        return;
+      }
+
+      EquipCatalog.EnsureLoaded();
+      _pickupTrig = CreateTrigger();
+      for (var i = 0; i < 24; i++)
+      {
+        TriggerRegisterPlayerUnitEvent(_pickupTrig, Player(i), EVENT_PLAYER_UNIT_PICKUP_ITEM, null);
+      }
+
+      TriggerAddAction(_pickupTrig, () => AiApi.Safe("brann pickup guard", OnAnyPickup));
+      _syncTask = AiApi.Every("brann loadout sync", 1f, SyncFromEngineBag);
+    }
+
+    internal static void Stop()
+    {
+      _syncTask?.Stop();
+      _syncTask = null;
+    }
+
+    internal static void NoteCombat()
+    {
+      LastCombatClock = AdventurerState.Clock;
+    }
+
+    // Pure rule checks for headless verification (G14, B 10.4)
+    internal static bool CanSwapPure(bool inBossArena, float nowClock, float lastCombatClock)
+    {
+      if (inBossArena)
+      {
+        return false;
+      }
+
+      return nowClock - lastCombatClock >= OutOfCombatSwapSec;
+    }
+
+    internal static int CountTitanEquipped()
+    {
+      EquipCatalog.EnsureLoaded();
+      var n = 0;
+      for (var i = 0; i < EquippedItemIds.Length; i++)
+      {
+        var d = EquipCatalog.Get(EquippedItemIds[i]);
+        if (d != null && d.Tier == EquipCatalog.TierTitan)
+        {
+          n++;
+        }
+      }
+
+      return n;
+    }
+
+    internal static int CountActiveEquipped()
+    {
+      EquipCatalog.EnsureLoaded();
+      var n = 0;
+      for (var i = 0; i < EquippedItemIds.Length; i++)
+      {
+        var d = EquipCatalog.Get(EquippedItemIds[i]);
+        if (d != null && d.HasActive)
+        {
+          n++;
+        }
+      }
+
+      return n;
+    }
+
+    internal static bool IsEquipped(string idStr)
+    {
+      var def = EquipCatalog.GetByStr(idStr);
+      if (def == null)
+      {
+        return false;
+      }
+
+      for (var i = 0; i < EquippedItemIds.Length; i++)
+      {
+        if (EquippedItemIds[i] == def.ItemId)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    // Pure equip check + state mutation: returns false and sets reason when a limit is violated (3rd active or 4th Titan).
+    internal static bool TryEquipPure(int itemId, bool inBossArena, float nowClock, out string reason)
+    {
+      reason = "";
+      EquipCatalog.EnsureLoaded();
+      var def = EquipCatalog.Get(itemId);
+      if (def == null)
+      {
+        reason = "Unknown equipment item.";
+        return false;
+      }
+
+      if (!CanSwapPure(inBossArena, nowClock, LastCombatClock))
+      {
+        reason = inBossArena ? "Cannot swap gear inside a boss arena." : "Wait 10 s out of combat before swapping gear.";
+        return false;
+      }
+
+      var targetSlot = def.Slot;
+      // Ring 1 / Ring 2 fallback
+      if (targetSlot == EquipCatalog.SlotRing1 && EquippedItemIds[EquipCatalog.SlotRing1] != 0
+          && EquippedItemIds[EquipCatalog.SlotRing2] == 0)
+      {
+        targetSlot = EquipCatalog.SlotRing2;
+      }
+
+      var replacing = EquipCatalog.Get(EquippedItemIds[targetSlot]);
+      var nextTitans = CountTitanEquipped()
+                       - (replacing != null && replacing.Tier == EquipCatalog.TierTitan ? 1 : 0)
+                       + (def.Tier == EquipCatalog.TierTitan ? 1 : 0);
+      if (nextTitans > MaxTitanEquipped)
+      {
+        reason = "Limit reached: at most 3 Titan items may be equipped.";
+        return false;
+      }
+
+      var nextActives = CountActiveEquipped()
+                        - (replacing != null && replacing.HasActive ? 1 : 0)
+                        + (def.HasActive ? 1 : 0);
+      if (nextActives > MaxActiveEquipped)
+      {
+        reason = "Limit reached: at most 2 items with an active ability may be equipped.";
+        return false;
+      }
+
+      if (replacing != null)
+      {
+        BagItemIds.Add(replacing.ItemId);
+      }
+
+      BagItemIds.Remove(itemId);
+      EquippedItemIds[targetSlot] = itemId;
+      return true;
+    }
+
+    internal static bool TryEquip(unit hero, int itemId, out string reason)
+    {
+      var ok = TryEquipPure(itemId, BossFrame.IsHeroInAnyBossArena(), AdventurerState.Clock, out reason);
+      if (!ok)
+      {
+        if (!string.IsNullOrEmpty(reason))
+        {
+          Tell.NoteBrann(reason);
+        }
+
+        return false;
+      }
+
+      if (hero != null && HeroBag.IsPatch3)
+      {
+        var it = UnitAddItemById(hero, itemId);
+        if (it != null)
+        {
+          SetItemDroppable(it, false);
+          HeroBag.Equip(hero, it);
+        }
+      }
+
+      return true;
+    }
+
+    // Called on Brann death BEFORE revive to guarantee every classic + equipped item survives death (PLAN_0.89 6.3).
+    internal static void SnapshotItemsOnDeath(unit hero)
+    {
+      SavedClassicItemIds.Clear();
+      if (hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      for (var i = 0; i < 6; i++)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it != null && GetItemTypeId(it) != 0 && !HeroBag.IsBackpackItem(it))
+        {
+          SetItemDroppable(it, false);
+          SavedClassicItemIds.Add(GetItemTypeId(it));
+        }
+      }
+    }
+
+    // Called right after ReviveHero to verify every item survived and re-grant anything lost.
+    internal static void VerifyItemsAfterRevive(unit hero)
+    {
+      if (hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      HeroBag.Give(hero);
+      for (var i = 0; i < SavedClassicItemIds.Count; i++)
+      {
+        var id = SavedClassicItemIds[i];
+        if (!HeroHasClassicItem(hero, id))
+        {
+          var it = UnitAddItemById(hero, id);
+          if (it != null)
+          {
+            SetItemDroppable(it, false);
+          }
+        }
+      }
+
+      if (HeroBag.IsPatch3)
+      {
+        for (var s = 0; s < HeroBag.EquipmentSlots; s++)
+        {
+          var expected = EquippedItemIds[s];
+          if (expected == 0)
+          {
+            continue;
+          }
+
+          var cur = HeroBag.Equipped(hero, s);
+          if (cur == null || GetItemTypeId(cur) != expected)
+          {
+            var it = UnitAddItemById(hero, expected);
+            if (it != null)
+            {
+              SetItemDroppable(it, false);
+              HeroBag.Equip(hero, it);
+            }
+          }
+        }
+      }
+    }
+
+    private static void SyncFromEngineBag()
+    {
+      if (!AdventurerState.Active || !HeroBag.IsPatch3 || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        return;
+      }
+
+      var hero = AdventurerState.Hero;
+      var titans = 0;
+      var actives = 0;
+
+      for (var s = 0; s < HeroBag.EquipmentSlots; s++)
+      {
+        var eq = HeroBag.Equipped(hero, s);
+        if (eq == null || GetItemTypeId(eq) == 0)
+        {
+          EquippedItemIds[s] = 0;
+          continue;
+        }
+
+        var id = GetItemTypeId(eq);
+        var def = EquipCatalog.Get(id);
+        if (def != null)
+        {
+          if (def.Tier == EquipCatalog.TierTitan)
+          {
+            titans++;
+            if (titans > MaxTitanEquipped)
+            {
+              HeroBag.Unequip(hero, s);
+              EquippedItemIds[s] = 0;
+              Tell.NoteBrann("Limit reached: at most 3 Titan items may be equipped.");
+              continue;
+            }
+          }
+
+          if (def.HasActive)
+          {
+            actives++;
+            if (actives > MaxActiveEquipped)
+            {
+              HeroBag.Unequip(hero, s);
+              EquippedItemIds[s] = 0;
+              Tell.NoteBrann("Limit reached: at most 2 items with an active ability may be equipped.");
+              continue;
+            }
+          }
+        }
+
+        EquippedItemIds[s] = id;
+      }
+    }
+
+    private static void OnAnyPickup()
+    {
+      var u = GetTriggerUnit();
+      var it = GetManipulatedItem();
+      if (u == null || it == null)
+      {
+        return;
+      }
+
+      var id = GetItemTypeId(it);
+      var isBrannItem = EquipCatalog.Get(id) != null || EquipCatalog.IsBrannCore(id);
+      if (!isBrannItem)
+      {
+        return;
+      }
+
+      if (u != AdventurerState.Hero)
+      {
+        // Only Brann can pick up his equipment and boss cores (G12, B 7.2 rule 10)
+        var x = GetUnitX(u);
+        var y = GetUnitY(u);
+        UnitRemoveItem(u, it);
+        SetItemPosition(it, x, y);
+        Tell.Note(GetOwningPlayer(u), "Only Brann Bronzebeard can use Explorers' League equipment and boss cores.");
+        return;
+      }
+
+      SetItemDroppable(it, false);
+    }
+
+    private static bool HeroHasClassicItem(unit hero, int itemId)
+    {
+      for (var i = 0; i < 6; i++)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it != null && GetItemTypeId(it) == itemId)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    internal static int EquippedCount()
+    {
+      var n = 0;
+      for (var i = 0; i < EquippedItemIds.Length; i++)
+      {
+        if (EquippedItemIds[i] != 0)
+        {
+          n++;
+        }
+      }
+
+      return n;
+    }
+
+    internal static void ResetForTest()
+    {
+      Stop();
+      for (var i = 0; i < EquippedItemIds.Length; i++)
+      {
+        EquippedItemIds[i] = 0;
+      }
+
+      BagItemIds.Clear();
+      SavedClassicItemIds.Clear();
+      LastCombatClock = -99f;
+    }
+  }
+}
