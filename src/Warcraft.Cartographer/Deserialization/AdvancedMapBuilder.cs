@@ -34,7 +34,7 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
 
     foreach (var additionalFileDirectory in additionalFileDirectories)
     {
-      mapBuilder.AddFiles(additionalFileDirectory.Path, additionalFileDirectory.SearchPattern ?? "*", SearchOption.AllDirectories);
+      AddFiles(mapBuilder, additionalFileDirectory.Path, additionalFileDirectory.SearchPattern ?? "*");
     }
 
     var archiveCreateOptions = new MpqArchiveCreateOptions
@@ -54,6 +54,23 @@ public sealed class AdvancedMapBuilder(AdvancedMapBuilderOptions options)
     }
 
     Console.WriteLine($"Published map archive to {Path.GetFullPath(options.PublishedMapPath)}.");
+  }
+
+  /// <summary>
+  /// [SL] 0.89.3: <see cref="MapBuilder"/> names the files with the separator of the operating system. Warcraft 3 only finds
+  /// imports whose name has a backslash, so a map built on Mac or Linux had none of its models, textures and icons.
+  /// </summary>
+  private static void AddFiles(MapBuilder mapBuilder, string directory, string searchPattern)
+  {
+    mapBuilder.AddFiles(directory, searchPattern, SearchOption.TopDirectoryOnly);
+    foreach (var file in Directory.EnumerateFiles(directory, searchPattern, SearchOption.AllDirectories))
+    {
+      var name = Path.GetRelativePath(directory, file).Replace(Path.DirectorySeparatorChar, '\\');
+      if (name.Contains('\\'))
+      {
+        mapBuilder.AddFiles(MpqFile.New(File.OpenRead(file), name));
+      }
+    }
   }
 
   /// <summary>

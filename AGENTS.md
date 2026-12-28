@@ -189,6 +189,10 @@ buttons), `adventurer.py` (Brann units, abilities, items, 3.0 equipment, `LinesC
 - New models and textures come from `/home/agent/inbox/assets/<asset>`. Existing `.mdx` and `.blp` files are small
   Git LFS placeholders here: never change, move or delete them. Do not run `git lfs install`. Importing:
   `docs/MODEL_IMPORT.md`.
+- The real files behind these placeholders are in the maintainer's repo, mounted read-only at `/run/sandbox/source`
+  (same paths, e.g. `/run/sandbox/source/mapdata/WarcraftLegacies/Imports/war3mapImported`). Read them there or copy
+  them to `/tmp` for previews and conversions, never into this clone. A file of about 130 bytes there is still a
+  placeholder: ask the maintainer to run `git lfs pull`.
 
 ## Getting the code (without sbx sandbox)
 
