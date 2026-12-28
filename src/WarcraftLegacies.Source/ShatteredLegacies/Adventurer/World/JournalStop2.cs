@@ -23,9 +23,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal static bool J4Completed;
     internal static int KalimdorDigs;
     internal static bool KalimdorWorkshopVisited;
+    internal static bool AlteracGryphonStarted;
+    internal static bool AlteracGryphonDone;
 
     private const float CampX = 8000f;
     private const float CampY = -5650f;
+    private const float AlteracPerchX = 11264f;
+    private const float AlteracPerchY = 6208f;
 
     private static Npc _springspindle;
     private static AiRepeat _turnTask;
@@ -33,9 +37,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static JournalQuest _q2;
     private static JournalQuest _q3;
     private static JournalQuest _q4;
+    private static JournalQuest _qGryphon;
     private static MarkSet _staff;  // the two halves
     private static MarkSet _vault;  // the door of Uldaman
     private static MarkSet _camp;   // J3
+    private static MarkSet _perch;  // Alterac gryphon roost
     private static List<unit> _guards = new();
 
     internal static void Setup()
@@ -59,6 +65,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _staff = null;
       _vault?.Remove();
       _vault = null;
+      _perch?.Remove();
+      _perch = null;
       EndCamp();
       if (_springspindle != null)
       {
@@ -78,6 +86,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       if (!J2Started && turn >= 3)
       {
         StartStaffHunt();
+      }
+
+      if (!AlteracGryphonStarted && !AlteracGryphonDone && !AdventurerState.GryphonUnlocked && turn >= 4)
+      {
+        StartAlteracGryphon();
       }
 
       if (!J3Started && turn >= 6)
@@ -111,6 +124,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _staff = new MarkSet(5f);
       _staff.Add(16576f, -8192f, true);
       _staff.Add(15296f, -6784f, true);
+    }
+
+    private static void StartAlteracGryphon()
+    {
+      AlteracGryphonStarted = true;
+      _qGryphon = new JournalQuest("Wings of Alterac",
+        "Wildhammer outriders abandoned a mountain roost near Alterac. Reach the perch and claim a gryphon for the Explorers' League (also completes Ironforge's DW-7 contract if active).",
+        "Unlocks Brann's flying Gryphon mount (Saddle Up [F]) and 400 XP.",
+        "Visit the Wildhammer perch in Alterac Mountains (blue symbol, 5 s without taking damage)", "", "");
+      _perch = new MarkSet(5f);
+      _perch.Add(AlteracPerchX, AlteracPerchY, true);
+    }
+
+    internal static void NoteAlteracGryphonDone()
+    {
+      if (AlteracGryphonDone)
+      {
+        return;
+      }
+
+      AlteracGryphonStarted = true;
+      AlteracGryphonDone = true;
+      _perch?.Remove();
+      _perch = null;
+      _qGryphon?.Finish("The Wildhammer roost in Alterac is secured. Brann's Saddle Up [F] now calls a flying Gryphon!");
     }
 
     private static void StartDistressCall()
@@ -162,6 +200,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       if (_camp != null)
       {
         TickCamp();
+      }
+
+      if (_perch != null && _perch.Tick(1f))
+      {
+        NoteAlteracGryphonDone();
+        if (AdventurerUtil.IsAlive(AdventurerState.Hero))
+        {
+          AddHeroXP(AdventurerState.Hero, 400, true);
+        }
+
+        Brann.SaddleUp.UnlockGryphon();
+        for (var i = ContractEngine.Active.Count - 1; i >= 0; i--)
+        {
+          if (ContractEngine.Active[i].Def.Code == "DW-7")
+          {
+            ContractEngine.Complete(ContractEngine.Active[i]);
+          }
+        }
       }
     }
 
@@ -323,6 +379,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _q2 = null;
       _q3 = null;
       _q4 = null;
+      _qGryphon = null;
       J2Started = false;
       J2Completed = false;
       J3Started = false;
@@ -332,6 +389,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       J4Completed = false;
       KalimdorDigs = 0;
       KalimdorWorkshopVisited = false;
+      AlteracGryphonStarted = false;
+      AlteracGryphonDone = false;
     }
   }
 }

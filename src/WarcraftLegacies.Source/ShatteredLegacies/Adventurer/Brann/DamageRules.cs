@@ -144,6 +144,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       if (src == AdventurerState.Hero)
       {
+        BrannAnim.OnAttackTarget(src, dst);
         SaddleUp.Dismount(); // he fights: off the ram (a right-click attack is the order "smart", not "attack")
         Gadgets.OnBrannHit(dst);
       }

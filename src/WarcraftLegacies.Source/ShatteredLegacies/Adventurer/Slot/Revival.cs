@@ -81,6 +81,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
       AdventurerState.Reviving = true;
       AdventurerState.Deaths++;
+      Brann.BrannAnim.StopAll();
+      Brann.SaddleUp.CancelChannel();
       AdventurerState.Mounted = false;
       Loadout.SnapshotItemsOnDeath(hero);
       BossFrame.OnBrannDied();
@@ -146,6 +148,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.InTransit = false;
       AdventurerUtil.Show(hero);
       ReviveHero(hero, rx, ry, true);
+      BlzSetUnitSkin(hero, Brann.SaddleUp.FootSkinId()); // restore foot look (or undead look) if he fell in the saddle
+      Brann.BrannAnim.ApplyDefaultStance(hero);
       SetUnitMoveSpeed(hero, GetUnitDefaultMoveSpeed(hero)); // never the ram's speed after a death in the saddle
       SetUnitState(hero, UNIT_STATE_LIFE, GetUnitState(hero, UNIT_STATE_MAX_LIFE));
       SetUnitState(hero, UNIT_STATE_MANA, GetUnitState(hero, UNIT_STATE_MAX_MANA));

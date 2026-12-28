@@ -38,6 +38,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static unit WatcherUnit;
     internal static bool WatcherSlamUsed;
     internal static bool Mounted;
+    internal static bool GryphonUnlocked;
+    internal static unit GryphonUnit;
     internal static bool InTransit;
     internal static bool InArenaOrDungeon;
     internal static float Clock;
@@ -107,6 +109,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       WatcherUnit = null;
       WatcherSlamUsed = false;
       Mounted = false;
+      GryphonUnlocked = false;
+      GryphonUnit = null;
       InTransit = false;
       InArenaOrDungeon = false;
       Clock = 0f;

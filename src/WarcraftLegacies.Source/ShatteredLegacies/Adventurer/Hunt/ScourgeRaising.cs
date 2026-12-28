@@ -101,7 +101,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         // Rescued in time!
         Stop();
         AdventurerState.KillsByScourge = 1;
-        Revival.CompleteRevive(hero);
+        Brann.SaddleUp.CancelChannel();
+      AdventurerState.Mounted = false;
+      Revival.CompleteRevive(hero);
         for (var i = 0; i < 24; i++)
         {
           if (Diplomacy.MayHire(Player(i)) || i == AdventurerConfig.BrannSlot)
@@ -146,10 +148,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         ContractEngine.EndContract(ContractEngine.Active[i], ContractStatus.Void);
       }
 
+      Brann.SaddleUp.Stop();
       Revival.CompleteRevive(hero);
       if (hero != null && GetUnitTypeId(hero) != 0)
       {
         BlzSetUnitSkin(hero, AdventurerConfig.UndeadBrannId);
+        Brann.BrannAnim.ApplyDefaultStance(hero);
         BlzSetHeroProperName(hero, "Brann Bronzebeard, Risen");
         HeroBag.Give(hero);
       }

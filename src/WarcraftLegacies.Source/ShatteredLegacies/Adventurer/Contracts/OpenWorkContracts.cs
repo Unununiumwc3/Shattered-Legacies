@@ -44,6 +44,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return UseSite(c, Anchors.FindSite(pick == 0 ? "Loch Modan" : pick == 1 ? "Wetlands" : "Searing Gorge"));
       }
 
+      if (code == "DW-7")
+      {
+        c.TargetX = 11840f;
+        c.TargetY = 4800f;
+        AdventurerUtil.FindWalkable(ref c.TargetX, ref c.TargetY);
+        return true;
+      }
+
       if (code == "OP-2" || code == "OP-3")
       {
         var site = ContractSites.SiteNear(client, 4);
@@ -170,6 +178,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         TryDig(c);
       }
+      else if (code == "DW-7")
+      {
+        c.Marks = new MarkSet(5f);
+        c.Marks.Add(11264f, 6208f, true);
+        c.Step("Hold the Wildhammer aviary perch in Alterac Mountains (5 s without being hit)");
+        c.PingBrann(11264f, 6208f);
+      }
       else if (code == "OP-2")
       {
         StartCamp(c);
@@ -225,6 +240,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         if (!Dig.HasActive)
         {
           TryDig(c);
+        }
+
+        return;
+      }
+
+      if (code == "DW-7")
+      {
+        if (c.Marks.Tick(dt))
+        {
+          ContractEngine.Complete(c);
         }
 
         return;
@@ -435,6 +460,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (code == "OP-1")
       {
         AdventurerUtil.AddKnowledge(client, 8);
+      }
+      else if (code == "DW-7")
+      {
+        c.Marks = new MarkSet(5f);
+        c.Marks.Add(11264f, 6208f, true);
+        c.Step("Hold the Wildhammer aviary perch in Alterac Mountains (5 s without being hit)");
+        c.PingBrann(11264f, 6208f);
       }
       else if (code == "OP-2")
       {

@@ -52,6 +52,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           if (_recalling)
           {
             _recalling = false;
+            BrannAnim.StopChannel("recall");
             if (AdventurerState.IsHuman)
             {
               DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5, "|cffff6600Beacon Recall interrupted by damage.|r");
@@ -120,6 +121,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       else if (abil == AdventurerConfig.SaddleUpId)
       {
         SaddleUp.Cast(caster);
+      }
+      else if (abil == AdventurerConfig.LandGryphonId)
+      {
+        SaddleUp.TryLandGryphon(caster);
       }
       else if (abil == AdventurerConfig.CloakActiveId)
       {
@@ -210,7 +215,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       _recalling = true;
       _recallEndAt = AdventurerState.Clock + AdventurerConfig.BeaconRecallChannel;
+      SaddleUp.Dismount();
       IssueImmediateOrder(hero, "stop");
+      BrannAnim.StartChannel(hero, "recall");
       DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl", GetUnitX(hero), GetUnitY(hero)));
       if (AdventurerState.IsHuman)
       {
@@ -219,6 +226,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       AdventurerUtil.After(AdventurerConfig.BeaconRecallChannel, "brann beacon recall", () =>
       {
+        BrannAnim.StopChannel("recall");
         if (!_recalling || !AdventurerUtil.IsAlive(hero) || !AdventurerUtil.IsAlive(beacon))
         {
           _recalling = false;

@@ -58,6 +58,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         ContractKind.Dwarven, ContractSize.Medium, "[Construct, Poison]", "c.dw5.w", "c.dw5.ok", 180, "", 8700f, -6300f, RegionsTable.SouthAlliance);
       Add("DW-6", "Ore Survey", "Dig in Khaz Modan (+0.5 CP level/turn for 5 turns).",
         ContractKind.Dwarven, ContractSize.Small, "", "c.dw6.w", "c.dw6.ok", 60, "Loch Modan", 14656f, -7424f, RegionsTable.SouthAlliance);
+      Add("DW-7", "Wings of Alterac", "Hold the Wildhammer aviary perch in Alterac Mountains (10 Knowledge, 2 Gryphon Riders, and Brann's Gryphon mount).",
+        ContractKind.Dwarven, ContractSize.Medium, "", "c.dw7.w", "c.dw7.ok", 160, "", 11264f, 6208f, RegionsTable.NorthAlliance);
 
       Add("TH-1", "Reclaim the Banner", "Complete 2 of 3 marks near a lost CP and reclaim it.",
         ContractKind.Regional, ContractSize.Medium, "[Chase]", "c.th1.w", "c.th1.ok", 200, "", 0f, 0f, 0);
@@ -192,7 +194,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (def.Kind == ContractKind.Dwarven)
       {
         return Diplomacy.IsIronforgeAlive(client) && (code == "DW-6" || !ContractEngine.WasCompleted(code))
-               && (code != "DW-4" || !Bosses.BossFrame.DefeatedCodes.Contains("B1"));
+               && (code != "DW-4" || !Bosses.BossFrame.DefeatedCodes.Contains("B1"))
+               && (code != "DW-7" || (turn >= 4 && !AdventurerState.GryphonUnlocked));
       }
 
       if (def.Kind == ContractKind.Regional)
@@ -408,6 +411,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       else if (code == "DW-6")
       {
         ContractEffects.RaiseControl(client, 0.5f, 5);
+      }
+      else if (code == "DW-7")
+      {
+        AdventurerUtil.AddKnowledge(client, 10);
+        ContractEffects.GiveUnits(client, FourCC("hgry"), AdventurerConfig.IronforgeX, AdventurerConfig.IronforgeY, 2, 0f);
+        Brann.SaddleUp.UnlockGryphon();
+        World.JournalStop2.NoteAlteracGryphonDone();
       }
     }
 

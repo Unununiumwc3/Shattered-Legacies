@@ -102,9 +102,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       if (at < 0)
       {
+        BrannAnim.StopChannel("mark");
         return false;
       }
 
+      BrannAnim.StartChannel(hero, "mark");
       _channel += dt;
       if (_channel < Seconds)
       {
@@ -140,6 +142,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     private void Reset()
     {
+      if (_at >= 0)
+      {
+        BrannAnim.StopChannel("mark");
+      }
+
       _at = -1;
       _channel = 0f;
     }

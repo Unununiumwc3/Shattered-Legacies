@@ -34,12 +34,12 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
     },
     {
       "Id": "arar",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
     },
     {
       "Id": "abpx",

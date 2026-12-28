@@ -98,6 +98,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       return false;
     }
 
+    internal static bool IsClearWalkable(float x, float y)
+    {
+      if (!Open(x, y))
+      {
+        return false;
+      }
+
+      var blocked = false;
+      var r = Rect(x - 96f, y - 96f, x + 96f, y + 96f);
+      EnumDestructablesInRect(r, null, () =>
+      {
+        var d = GetEnumDestructable();
+        if (d != null && GetDestructableLife(d) > 0.405f)
+        {
+          blocked = true;
+        }
+      });
+      RemoveRect(r);
+      return !blocked;
+    }
+
+    internal static unit ActiveUnit()
+    {
+      if (AdventurerState.Mounted && IsAlive(AdventurerState.GryphonUnit))
+      {
+        return AdventurerState.GryphonUnit;
+      }
+
+      return AdventurerState.Hero;
+    }
+
     private static bool Open(float x, float y)
     {
       // IsTerrainPathable is reversed: true = NOT walkable
@@ -144,7 +175,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     // ", about 2 min on foot" from the hero to (x, y); roads are never straight, so a third is added
     internal static string WayFromHero(float x, float y)
     {
-      var hero = AdventurerState.Hero;
+      var hero = ActiveUnit();
       if (!IsAlive(hero))
       {
         return "";
@@ -159,8 +190,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       return seconds < 45f ? ", close by" : ", about " + I2S(R2I(seconds / 60f + 0.5f)) + " min on foot";
     }
 
-    internal static bool HeroWithin(float x, float y, float range) => IsAlive(AdventurerState.Hero)
-      && DistSq(GetUnitX(AdventurerState.Hero), GetUnitY(AdventurerState.Hero), x, y) <= range * range;
+    internal static bool HeroWithin(float x, float y, float range)
+    {
+      var u = ActiveUnit();
+      return IsAlive(u) && DistSq(GetUnitX(u), GetUnitY(u), x, y) <= range * range;
+    }
 
     internal static void PingForBrann(float x, float y)
     {

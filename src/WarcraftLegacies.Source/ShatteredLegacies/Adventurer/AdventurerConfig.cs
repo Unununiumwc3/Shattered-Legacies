@@ -56,6 +56,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
     internal const float SaddleChannelSec = 3f;
     internal const float SaddleSpeed = 400f;
+    internal const float GryphonSpeed = 440f;
     internal const float BaseSpeed = 255f;
     internal const float SaddleCooldownSec = 15f;
 
@@ -87,6 +88,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     // Stop 3 units
     internal static int TitanVoltronId;
     internal static int TitanWreckId;
+    internal static int MountedBrannId;
+    internal static int GryphonMountId;
     internal static int UndeadBrannId;
     internal static int ImpostorUnitId;
     internal static int CustodianUnitId;
@@ -118,6 +121,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int TitanMinesId;
     internal static int TitanOrbitalDropId;
     internal static int HourglassRumoursId;
+    internal static int LandGryphonId;
 
     // 0.89.2: buildings with buttons (Brann/CommandButtons.cs)
     internal static int BoardUnitId;
@@ -176,6 +180,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
       TitanVoltronId = FourCC("hZj5");
       TitanWreckId = FourCC("hZj6");
+      MountedBrannId = FourCC("HZj1");
+      GryphonMountId = FourCC("hZj9");
       UndeadBrannId = FourCC("HZj3");
       ImpostorUnitId = FourCC("HZj4");
       CustodianUnitId = FourCC("eZj4");
@@ -207,6 +213,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TitanMinesId = FourCC("AZjg");
       TitanOrbitalDropId = FourCC("AZjh");
       HourglassRumoursId = FourCC("AZji");
+      LandGryphonId = FourCC("AZjj");
 
       BoardUnitId = FourCC("hZ50");
       OfficeUnitId = FourCC("hZ51");

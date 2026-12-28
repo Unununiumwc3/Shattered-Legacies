@@ -141,8 +141,8 @@ def write_abilities():
     write_obj("AbilityData", "AZj3", "ANcl", [
         field("aher", 1), field("alev", 3), field("arlv", 6), field("alsk", 6),
         field("anam", "Awaken Titan Watcher", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
-        field("arar", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", TEXT),
+        field("arar", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", TEXT),
         field("abpx", 3), field("abpy", 2), field("arpx", 3), field("arpy", 0),
         field("ahky", "R", TEXT), field("arhk", "R", TEXT),
         field("aret", "Learn Awaken Titan Watcher - [|cffffcc00Level %d|r]", TEXT),
@@ -167,7 +167,7 @@ def write_abilities():
     write_obj("AbilityData", "AZj4", "ANcl", [
         field("aher", 0), field("alev", 1),
         field("anam", "Survey", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
         field("abpx", 2), field("abpy", 1), field("ahky", "D", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
@@ -177,19 +177,33 @@ def write_abilities():
         field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone. Red (>1400), yellow (600-1400), green (<600), or digs when within 150.", TEXT, 1),
     ])
 
-    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + speed 400). 0.89.2: at (1,1): five
+    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount). 0.89.2: at (1,1): five
     # orders + learn + D + F + QWER are exactly the twelve places of the command card, nothing else fits on the hero
     write_obj("AbilityData", "AZj5", "ANcl", [
         field("aher", 0), field("alev", 1),
         field("anam", "Saddle Up", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonRider.blp", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBloodstoneBearRiderElite.blp", TEXT),
         field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "berserk", TEXT, 1, 6),
         field("acdn", 15.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Saddle Up [|cffffcc00F|r]", TEXT, 1),
-        field("aub1", "After a 3-second mount channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (15 s cooldown after dismounting). Not usable in dungeons or boss arenas.", TEXT, 1),
+        field("aub1", "After a 3-second mount channel, Brann rides at 400 speed until he attacks, casts or takes damage (15 s cooldown after dismounting). Upgrades to a flying Gryphon after Wings of Alterac. Not usable in dungeons or boss arenas.", TEXT, 1),
+    ])
+
+    # AZjj: F -- Land (on Brann's Gryphon hZj9, unit ANcl, 1 level, instant)
+    write_obj("AbilityData", "AZjj", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Land", TEXT), field("ansf", "(Brann Gryphon)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp", TEXT),
+        field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "unimmolation", TEXT, 1, 6),
+        field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Land [|cffffcc00F|r]", TEXT, 1),
+        field("aub1", "Lands Brann Bronzebeard on clear walkable ground (15 s cooldown before mounting again).", TEXT, 1),
     ])
 
     # AZj6: Watcher Slam (unit ANcl, 1 level, instant)
@@ -431,25 +445,35 @@ def write_units():
         field("ustr", 19), field("ustp", 1.9, UNREAL),
         field("uagi", 17), field("uagp", 1.5, UNREAL),
         field("uint", 24), field("uinp", 2.9, UNREAL),
+        field("uaen", 3),
+        field("ua1t", "hero", TEXT),
         field("ua1b", 20), field("ua1d", 1), field("ua1s", 6),
         field("ua1c", 1.9, UNREAL), field("ua1r", 650), field("uacq", 700.0, UNREAL),
-        field("ua1g", "ground,structure,debris,air,item,ward", TEXT),
+        field("ua1g", "ground,air,debris,item,ward", TEXT),
         field("ua1w", "instant", TEXT),
         field("ua1m", "Abilities\\Weapons\\Rifle\\RifleImpact.mdl", TEXT),
         field("uma1", 0.0, UNREAL), field("udp1", 0.17, UNREAL), field("ubs1", 0.5, UNREAL),
+        field("ua2t", "siege", TEXT),
+        field("ua2b", 28), field("ua2d", 1), field("ua2s", 8),
+        field("ua2c", 1.7, UNREAL), field("ua2r", 128),
+        field("ua2g", "structure,tree,wall", TEXT),
+        field("ua2w", "normal", TEXT),
+        field("ua2m", "", TEXT),
+        field("uma2", 0.0, UNREAL), field("udp2", 0.35, UNREAL), field("ubs2", 0.55, UNREAL),
+        field("ucs2", "MetalHeavySlice", TEXT),
         field("umvs", 255), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
         field("uabi", "AInv,AZj4,AZj5", TEXT),
         field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
-        field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
-        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
+        field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("usnd", "Rifleman", TEXT),
-        field("usca", 1.15, REAL), field("ussc", 1.1, REAL),
+        field("usca", 0.9, REAL), field("ussc", 1.1, REAL),
         field("utip", "Brann Bronzebeard", TEXT),
         field("uawt", "Revive Brann Bronzebeard", TEXT),
         field("utpr", "Revive Brann Bronzebeard", TEXT),
-        field("utub", "Intelligence explorer and mercenary of the Explorers' League. Can learn Concussive Blunderbuss, Expedition Beacon, Relic Savant and Awaken Titan Watcher.", TEXT),
+        field("utub", "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures and walls. Can learn Concussive Blunderbuss, Expedition Beacon, Relic Savant and Awaken Titan Watcher.", TEXT),
     ])
 
     # hZj7: Expedition Beacon (ward, 300 HP, True Sight, Recall)
@@ -754,16 +778,53 @@ def write_units():
         field("usca", 1.5, REAL),
     ])
 
+    write_obj("UnitData", "HZj1", "Hvwd", [
+        field("unam", "High Explorer", TEXT), field("upro", "Brann Bronzebeard", TEXT),
+        field("upru", 1), field("unsf", "(Mounted Skin)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 275), field("umvs", 400),
+        field("uabi", "AInv,AZj4,AZj5", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("umdl", "war3mapImported\\Hero Dwarven Rider.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("usnd", "HeroAvatarMountainKing", TEXT),
+        field("usca", 1.15, REAL), field("ussc", 1.1, REAL),
+    ])
+
+    write_obj("UnitData", "hZj9", "hgry", [
+        field("unam", "Brann Bronzebeard", TEXT), field("unsf", "(Gryphon)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 450), field("udef", 2), field("umvs", 440),
+        field("umvt", "fly", TEXT), field("umvh", 160.0, UNREAL), field("umvf", 160.0, UNREAL),
+        field("utar", "air", TEXT), field("ucol", 16.0, UNREAL),
+        field("usid", 1200), field("usin", 900),
+        field("uaen", 1), field("ua1t", "normal", TEXT),
+        field("ua1b", 12), field("ua1d", 1), field("ua1s", 4),
+        field("ua1c", 2.0, UNREAL), field("ua1r", 450), field("uacq", 500.0, UNREAL),
+        field("ua1g", "ground,air,structure,debris", TEXT),
+        field("ua1w", "missile", TEXT),
+        field("ua1m", "Abilities\\Weapons\\GryphonRiderMissile\\GryphonRiderMissile.mdl", TEXT),
+        field("uma1", 900.0, UNREAL), field("udp1", 0.3, UNREAL), field("ubs1", 0.5, UNREAL),
+        field("uabi", "AZjj", TEXT),
+        field("umdl", "units\\human\\GryphonRider\\GryphonRider.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp", TEXT),
+        field("usnd", "GryphonRider", TEXT),
+        field("usca", 1.05, REAL), field("ussc", 1.2, REAL),
+        field("utub", "Brann Bronzebeard riding a Wildhammer gryphon. Flies over units and trees (still bound by map flight barriers) with a light hammer throw. Use Land [F] on walkable ground to dismount.", TEXT),
+    ])
+
     write_obj("UnitData", "HZj3", "Hvwd", [
         field("unam", "Risen Explorer", TEXT), field("upro", "Brann Bronzebeard, Risen", TEXT),
         field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 255),
         field("uabi", "AInv,AZj4,AZj5", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
-        field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
+        field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("uclr", 135), field("uclg", 165), field("uclb", 185),
-        field("usca", 1.15, REAL),
+        field("usca", 0.9, REAL),
     ])
 
     write_obj("UnitData", "HZj4", "Hvwd", [
@@ -772,9 +833,10 @@ def write_units():
         field("urac", "demon", TEXT), field("ufoo", 0),
         field("uhpm", 600), field("ua1b", 40), field("umvs", 270),
         field("uabi", "", TEXT), field("uhab", "", TEXT),
-        field("umdl", "units\\human\\Rifleman\\Rifleman.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp", TEXT),
-        field("usca", 1.15, REAL),
+        field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("usca", 0.9, REAL),
     ])
 
     write_obj("UnitData", "eZj4", "ncgb", [

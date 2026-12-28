@@ -184,6 +184,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       EndFlight();
       _channelling = false;
+      Brann.BrannAnim.StopAll();
+      Brann.SaddleUp.Stop();
       if (AdventurerState.InTransit)
       {
         AdventurerUtil.Show(AdventurerState.Hero); // the player left in mid-air: the hero must not stay hidden for ever
@@ -288,10 +290,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       var channelSec = freeTest ? 0.5f : 3f;
       var travelSec = freeTest ? 2f : r.DurationSec;
+      Brann.SaddleUp.Dismount();
       IssueImmediateOrder(hero, "stop");
+      Brann.BrannAnim.StartChannel(hero, "route");
 
       AdventurerUtil.After(channelSec, "brann route embark", () =>
       {
+        Brann.BrannAnim.StopChannel("route");
         if (!_channelling)
         {
           return; // the player left

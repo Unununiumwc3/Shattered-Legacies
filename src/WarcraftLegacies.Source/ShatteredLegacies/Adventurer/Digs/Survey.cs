@@ -99,11 +99,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         _digging = true;
         var serial = Dig.Serial;
         IssueImmediateOrder(hero, "stop");
+        Brann.BrannAnim.StartChannel(hero, "dig");
         Tell.NoteBrann("The ground glitters here. Digging (3 s)...");
         var fx = AddSpecialEffect("Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl", tx, ty);
         AdventurerUtil.After(3f, "brann survey dig", () =>
         {
           _digging = false;
+          Brann.BrannAnim.StopChannel("dig");
           DestroyEffect(fx);
           if (!AdventurerUtil.IsAlive(hero)
               || AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), tx, ty) > 300f * 300f)

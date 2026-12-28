@@ -199,8 +199,20 @@ for f, line, frm, cls, m in refs:
         print(f"API  {f}:{line}  {cls}.{m} used outside Ai/ -- go through {API_CLASS}"); bad += 1
 # 0.39.2: an unqualified call to a method that is NOT in the calling class but IS a member of another of our
 # classes does not compile (CS0103, "name does not exist in the current context") -- the 0.39.2 build broke on
-# IsActive(...) used inside QuestAutoComplete. WC3 natives are global and never members of our classes.
+# IsActive(...) used inside QuestAutoComplete. WC3 natives are global and never treated as unqualified member calls.
+natives = {"FourCC", "UnitAlive", "GetPlayerUnitTypeCount", "GetUnitGoldCost", "GetUnitWoodCost",
+           "BlzGetAbilityId", "BlzGetUnitMovementType", "BlzGetUnitOrderCount",
+           "BlzQueuePointOrderById", "BlzQueueTargetOrderById", "BlzGetItemEquipmentType",
+           "BlzUnitEquipItem", "BlzUnitItemInEquipmentSlot", "BlzUnitUnequipItemFromSlot"}
+for jf in ("common.j", "blizzard.j"):
+    jp = os.path.join(ROOT, "build", jf)
+    if os.path.isfile(jp):
+        with open(jp, encoding="utf-8", errors="replace") as fh:
+            natives |= set(re.findall(r"(?m)^\s*(?:constant\s+)?(?:native|function)\s+(\w+)", fh.read()))
+
 for f, line, frm, name in unqualified:
+    if name in natives:
+        continue
     if frm in members and name not in members[frm]:
         owners = [c for c, ms in members.items() if name in ms and c != frm]
         if owners:

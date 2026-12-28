@@ -18,6 +18,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
   internal static class BrannTests
   {
     private static List<unit> _spawned = new();
+    private static unit _mountTestHero;
+    private static bool _mountTestOn;
 
     internal static bool TryHandle(player p, string what, float x, float y)
     {
@@ -109,6 +111,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         return true;
       }
 
+      if (what == "mount" || (what.Length > 6 && what.Substring(0, 6) == "mount "))
+      {
+        var arg = what.Length > 6 ? what.Substring(6).Trim().ToLower() : "";
+        TestMount(p, arg, x, y);
+        return true;
+      }
+
+      if (what == "gryphon")
+      {
+        TestGryphon(p, x, y);
+        return true;
+      }
+
+      if (what == "channel")
+      {
+        TestChannel(p, x, y);
+        return true;
+      }
+
       if (what == "bt1") { RunBt1(p, x, y); return true; }
       if (what == "bt2") { RunBt2(p, x, y); return true; }
       if (what == "bt3") { RunBt3(p, x, y); return true; }
@@ -190,6 +211,88 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       }
 
       Say(p, "|cffffcc00-testkit dig:|r started dig at " + siteName + " (" + I2S(R2I(Dig.AnchorX)) + ", " + I2S(R2I(Dig.AnchorY)) + ").");
+    }
+
+    private static void TestMount(player p, string arg, float x, float y)
+    {
+      var hero = AdventurerState.Hero;
+      var isRealBrann = AdventurerUtil.IsAlive(hero);
+      if (!isRealBrann)
+      {
+        if (!AdventurerUtil.IsAlive(_mountTestHero))
+        {
+          _mountTestHero = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
+          HeroBag.Give(_mountTestHero);
+          _mountTestOn = false;
+          _spawned.Add(_mountTestHero);
+        }
+
+        hero = _mountTestHero;
+      }
+
+      if (arg == "undead")
+      {
+        AdventurerState.Standing = AdventurerState.Standing == AdventurerState.StandingUndead
+          ? AdventurerState.StandingNeutral
+          : AdventurerState.StandingUndead;
+        _mountTestOn = false;
+        Brann.SaddleUp.SetMountedForTest(hero, false, false);
+        Say(p, "|cffffcc00-testkit mount undead:|r Standing="
+               + (AdventurerState.Standing == AdventurerState.StandingUndead ? "Undead (HZj3)" : "Normal (HZj0)")
+               + ". Dismounted to show foot look. Run -testkit mount again to ride.");
+        return;
+      }
+
+      if (arg == "hit")
+      {
+        _mountTestOn = true;
+        Brann.SaddleUp.SetMountedForTest(hero, true, false);
+        var foe = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), GetUnitX(hero) + 140f, GetUnitY(hero), 180f);
+        _spawned.Add(foe);
+        IssueTargetOrder(foe, "attack", hero);
+        Say(p, "|cffffcc00-testkit mount hit:|r mounted Brann + hostile footman attacking him (verifies deferred dismount skin swap).");
+        return;
+      }
+
+      var cur = isRealBrann ? AdventurerState.Mounted : _mountTestOn;
+      var next = arg == "on" ? true : arg == "off" ? false : !cur;
+      _mountTestOn = next;
+      Brann.SaddleUp.SetMountedForTest(hero, next, false);
+      Say(p, "|cffffcc00-testkit mount:|r " + (next ? "mounted (HZj1 Hero Dwarven Rider, speed 400)" : "dismounted (foot look)")
+             + ". Also: -testkit mount on|off|undead|hit, -testkit gryphon, -testkit channel.");
+    }
+
+    private static void TestGryphon(player p, float x, float y)
+    {
+      if (AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        var want = AdventurerState.GryphonUnit == null;
+        Brann.SaddleUp.SetMountedForTest(AdventurerState.Hero, want, true);
+        Say(p, "|cffffcc00-testkit gryphon:|r "
+               + (want ? "unlocked and mounted hZj9 Gryphon (Land [F] on walkable ground, survives if killed)." : "landed Gryphon."));
+        return;
+      }
+
+      var g = CreateUnit(p, AdventurerConfig.GryphonMountId, x, y, 270f);
+      BlzSetUnitName(g, "Brann Bronzebeard");
+      _spawned.Add(g);
+      Say(p, "|cffffcc00-testkit gryphon:|r spawned hZj9 Gryphon at camera (play as Brann P18 to test full carry/land cycle).");
+    }
+
+    private static void TestChannel(player p, float x, float y)
+    {
+      var hero = AdventurerUtil.IsAlive(AdventurerState.Hero) ? AdventurerState.Hero : _mountTestHero;
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        _mountTestHero = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
+        Brann.BrannAnim.ApplyDefaultStance(_mountTestHero);
+        _spawned.Add(_mountTestHero);
+        hero = _mountTestHero;
+      }
+
+      Brann.BrannAnim.StartChannel(hero, "test");
+      AdventurerUtil.After(5f, "testkit channel end", () => Brann.BrannAnim.StopChannel("test"));
+      Say(p, "|cffffcc00-testkit channel:|r playing Brann's channeling movement for 5 s.");
     }
 
     private static void TestRoutes(player p)

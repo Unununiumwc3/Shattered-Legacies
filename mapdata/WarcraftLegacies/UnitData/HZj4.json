@@ -58,17 +58,22 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\human\\Rifleman\\Rifleman.mdl"
+      "Value": "war3mapImported\\BrahnBronzebeard.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp"
+    },
+    {
+      "Id": "ussi",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp"
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.15
+      "Value": 0.9
     }
   ]
 }

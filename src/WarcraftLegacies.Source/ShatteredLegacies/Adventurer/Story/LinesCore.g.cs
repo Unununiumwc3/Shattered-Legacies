@@ -78,6 +78,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       Add("c.dw5.ok", "Explorers' League", "Note", "client", "Gnomeregan is quiet. The ticking has stopped. They miss it, a little.");
       Add("c.dw6.w", "Prospector with a Dog", "Say", "brann", "The dog finds the ore. I find the dog. You find me. It is a system.");
       Add("c.dw6.ok", "Explorers' League", "Note", "client", "Good stone, close to the road. The masons are already singing.");
+      Add("c.dw7.w", "Wildhammer Outrider", "Say", "brann", "Lost a brood-feather perch up by Alterac Mountains. Clear the ridge, hold the roost five seconds, and one of our gryphons is yours.");
+      Add("c.dw7.ok", "Explorers' League", "Note", "client", "The Alterac roost is safe again. Two Wildhammer riders report for duty at Ironforge, and Brann has earned his wings.");
+      Add("mount.gryphon", "Brann Bronzebeard", "Say", "brann", "Beats walking and beats the ram! Mind the cliffs and oceans though -- these mountain winds do not forgive fools.");
       Add("c.op1.w", "Clerk with a List", "Say", "brann", "Item one: something old. Item two: a receipt.");
       Add("c.op1.ok", "Explorers' League", "Note", "client", "Something old, as ordered. The receipt is in troll.");
       Add("c.op2.w", "Wounded Scout", "Say", "brann", "Eight of us. They count them every hour. So they need them alive. Hurry before they stop counting.");

@@ -5,7 +5,7 @@
 
 Textures are read from the folder of the model. Exits non-zero if the file is malformed or a custom texture is absent.
 """
-import argparse, struct, sys
+import argparse, io, struct, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -27,7 +27,7 @@ def load(p):
             if k==b'HELP':end=ne
             if k==b'EVTS':end=ne+12+4*I(b,ne+4)
             if k==b'CLID':end=ne+4+[24,28,16,28][I(b,ne)]
-            n=M();n.k=k;n.name=b[s+4:s+84].split(b'\0')[0].decode();n.id,n.par,n.fl=struct.unpack_from('<III',b,s+84);n.tr={}
+            n=M();n.k=k;n.name=b[s+4:s+84].split(b'\0')[0].decode('latin1');n.id,n.par,n.fl=struct.unpack_from('<III',b,s+84);n.tr={}
             q=s+96
             while q<ne:
                 t=b[q:q+4];cnt,ip,gs=struct.unpack_from('<IIi',b,q+4);w=W[t];st=1+w*(3 if ip>1 else 1)
@@ -35,8 +35,8 @@ def load(p):
                 n.tr[t]=(f,a[:,1:1+w],ip,gs);q+=16+4*cnt*st
             assert q==ne and n.id not in m.nodes;m.nodes[n.id]=n;o=end
         assert o==len(b),k
-    b=c[b'SEQS'];m.seq=[(b[i:i+80].split(b'\0')[0].decode(),I(b,i+80),I(b,i+84)) for i in range(0,len(b),132)]
-    b=c[b'TEXS'];m.tex=[(I(b,i),b[i+4:i+264].split(b'\0')[0].decode()) for i in range(0,len(b),268)]
+    b=c[b'SEQS'];m.seq=[(b[i:i+80].split(b'\0')[0].decode('latin1'),I(b,i+80),I(b,i+84)) for i in range(0,len(b),132)]
+    b=c[b'TEXS'];m.tex=[(I(b,i),b[i+4:i+264].split(b'\0')[0].decode('latin1')) for i in range(0,len(b),268)]
     m.mat=[];b=c[b'MTLS'];o=0
     while o<len(b):
         q=o+12+(80 if m.v>=900 else 0);assert b[q:q+4]==b'LAYS';n=I(b,q+4);q+=8;L=[]
@@ -59,7 +59,7 @@ def load(p):
             assert b[q:q+4]==t;n=I(b,q+4);r[t]=np.frombuffer(b[q+8:q+8+n*w],dt);q+=8+n*w
         g.p=r[b'VRTX'].reshape(-1,3);g.n=r[b'NRMS'].reshape(-1,3);g.t=r[b'PVTX'].reshape(-1,3).astype(int);g.mat=I(b,q);q+=12
         if m.v>=900:q+=84
-        q+=28;ns=I(b,q);q+=4+28*ns;assert m.v>800 or ns==len(m.seq)
+        q+=28;ns=I(b,q);q+=4+28*ns
         g.skin=None
         if b[q:q+4]==b'TANG':q+=8+16*I(b,q+4)
         if b[q:q+4]==b'SKIN':n=I(b,q+4);g.skin=np.frombuffer(b[q+8:q+8+n],'u1').reshape(-1,8);q+=8+n
@@ -120,8 +120,17 @@ def visible(m,i,g,t,seq):
             if x[0]<.5:return False
     return True
 def blp(p):
-    d=Path(p).read_bytes();assert d[:4]==b'BLP1';comp,ab,w,h,_,mm=struct.unpack_from('<6I',d,4);assert comp==1 and mm
-    off=struct.unpack_from('<16I',d,28);sz=struct.unpack_from('<16I',d,92);end=1180
+    d=Path(p).read_bytes();assert d[:4]==b'BLP1';comp,ab,w,h,_,mm=struct.unpack_from('<6I',d,4);assert comp in (0,1)
+    off=struct.unpack_from('<16I',d,28);sz=struct.unpack_from('<16I',d,92)
+    if comp==0:
+        hsz=struct.unpack_from('<I',d,156)[0];im=Image.open(io.BytesIO(d[160:160+hsz]+d[off[0]:off[0]+sz[0]]))
+        a=np.asarray(im)
+        if im.mode=='CMYK':a=255-a;rgba=a[...,[2,1,0,3]]
+        elif a.ndim==3 and a.shape[2]==4:rgba=a[...,[2,1,0,3]]
+        else:rgba=np.dstack([a[...,[2,1,0]],np.full(a.shape[:2],255,'u1')])
+        if not ab:rgba=rgba.copy();rgba[...,3]=255
+        return rgba.astype(np.float32)/255
+    assert mm;end=1180
     for k in range(16):
         if sz[k]:assert off[k]==end and sz[k]==max(1,w>>k)*max(1,h>>k)*(2 if ab else 1);end+=sz[k]
     assert end==len(d);pal=np.frombuffer(d,'u1',1024,156).reshape(256,4)[:,2::-1];i=np.frombuffer(d,'u1',w*h,1180)

@@ -39,9 +39,8 @@ The normal build is the 3.0 map now.
   Then [ai]: they replace the 33 pieces of `EquipCatalog` / `ItemData.patch3/IZ10..IZ1x`, **whose numbers are only text
   today** (the item gives nothing by itself), with real stats, slots and tiers; and the small bonuses of the plan (faster
   mounting and digging, less boss damage) come with them. Smith, limits and gadgets are ready for it.
-- [you] **Step 3, the two models**: Brann (TurieL's base dwarf + ZethHolyblade's `BrahnBronzebeard.blp`) and V0-L7R-0N into
-  `/home/agent/inbox/assets`, install with `wl_install_model.py`, credits in `docs/ASSETS.md` and `InfoQuests.cs`. Until then
-  Brann is a Rifleman and the titan a steam tank.
+- [you] **Step 3, the remaining model**: V0-L7R-0N into
+  `/home/agent/inbox/assets`, install with `wl_install_model.py`, credits in `docs/ASSETS.md` and `InfoQuests.cs`. (Brann's TurieL + ZethHolyblade model is installed.) Until then the titan stays a steam tank.
 - [you] **Step 3, switch on the rest one part at a time** (`Rules/Features.cs`; for one game `-testkit feature ...`):
   (1) `hunt`: get killed by each evil faction once; (2) `endgame`: 6 obelisks, key, tomb, titan -- quick: `-testkit titan`, then
   board with Load and with its button; (3) `naga`: `-nagawake` and `-nagahome` twice with bots running: the slot is free
@@ -124,7 +123,6 @@ the new factions and pairings (one drop per step, playtest after each).
 
 - [you] **N107 -- Temple of Atal'Hakkar (second part)**: first part (`vP31` Neutral Hostile) done in 0.89.0 Stop 1. Second part: the Atal'ai as
   the fifth tribe with two units and a hero ([you] yes?).
-- [you] **Brann custom model/texture (0.89.0)**: `HZj0` currently uses `24p:H04Q`'s stock Rifleman model (`units\human\Rifleman\Rifleman.mdl`). Drop the Hiveworkshop Brann texture (`BrahnBronzebeard.blp`) + TurieL base model into `/home/agent/inbox/assets` when ready to install.
 
 ## Planned concepts (TODO.md only -- not yet implemented)
 

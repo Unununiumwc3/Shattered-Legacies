@@ -94,7 +94,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         return;
       }
 
-      var hero = AdventurerState.Hero;
+      var hero = AdventurerUtil.ActiveUnit();
       if (!AdventurerUtil.IsAlive(hero) || IsUnitHidden(hero))
       {
         return;

@@ -5,3 +5,5 @@ Custom models and icons imported into Shattered Legacies (outside Warcraft Legac
 | Asset | Author | Link | Use | Conditions |
 |---|---|---|---|---|
 | Lord Marrowgar (`LordMarrowgar.mdx`, `LordMarrowgar_Portrait.mdx`, `BTNLordMarrowgar.blp`, textures) | LRAC | https://www.hiveworkshop.com/threads/lord-marrowgar.333737/#resource-99041 | Unit (`UZaa`, Scourge hero) | None stated |
+| Brahnn Bronzebeard (`BrahnBronzebeard.mdx`, `BrahnBronzebeard_Portrait.mdx`, `BTNHeroBrahnBronzebeard.blp`, `DISBTNHeroBrahnBronzebeard.blp`) | TurieL | https://www.hiveworkshop.com/threads/brahnnbronzebeard.49782/ | Hero (`HZj0`, `HZj3`, `HZj4`, Brann Bronzebeard) | None stated |
+| Brann Bronzebeard skin (`Textures/BrahnBronzebeard.blp`) | ZethHolyblade | https://www.hiveworkshop.com/threads/brann-bronzebeard.350035/ | Hero texture (`HZj0`, `HZj3`, `HZj4`, Brann Bronzebeard) | None stated |

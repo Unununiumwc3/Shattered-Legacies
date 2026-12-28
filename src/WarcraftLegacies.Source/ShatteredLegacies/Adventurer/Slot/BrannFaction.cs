@@ -4,6 +4,7 @@ using MacroTools.Legends;
 using MacroTools.Localization;
 using WCSharp.Shared.Data;
 using WarcraftLegacies.Source.Setup;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
@@ -17,7 +18,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
     public LegendaryHero Brann { get; private set; }
 
     public BrannFaction()
-      : base(FactionName, playercolor.Snow, @"ReplaceableTextures\CommandButtons\BTNRifleman.blp")
+      : base(FactionName, playercolor.Snow, @"ReplaceableTextures\CommandButtons\BTNHeroBrahnBronzebeard.blp")
     {
       AdventurerConfig.EnsureIds();
       TraditionalTeam = TeamSetup.ExplorersLeague;
@@ -71,6 +72,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       if (hero != null)
       {
         HeroBag.Give(hero);
+        BrannAnim.ApplyDefaultStance(hero);
         AdventurerState.LastPosX = GetUnitX(hero);
         AdventurerState.LastPosY = GetUnitY(hero);
         AdventurerState.HasLastPos = true;

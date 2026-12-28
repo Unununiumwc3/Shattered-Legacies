@@ -69,6 +69,15 @@
       "Value": 2.9
     },
     {
+      "Id": "uaen",
+      "Value": 3
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "hero"
+    },
+    {
       "Id": "ua1b",
       "Value": 20
     },
@@ -97,7 +106,7 @@
     {
       "Id": "ua1g",
       "Type": 3,
-      "Value": "ground,structure,debris,air,item,ward"
+      "Value": "ground,air,debris,item,ward"
     },
     {
       "Id": "ua1w",
@@ -123,6 +132,67 @@
       "Id": "ubs1",
       "Type": 2,
       "Value": 0.5
+    },
+    {
+      "Id": "ua2t",
+      "Type": 3,
+      "Value": "siege"
+    },
+    {
+      "Id": "ua2b",
+      "Value": 28
+    },
+    {
+      "Id": "ua2d",
+      "Value": 1
+    },
+    {
+      "Id": "ua2s",
+      "Value": 8
+    },
+    {
+      "Id": "ua2c",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "ua2r",
+      "Value": 128
+    },
+    {
+      "Id": "ua2g",
+      "Type": 3,
+      "Value": "structure,tree,wall"
+    },
+    {
+      "Id": "ua2w",
+      "Type": 3,
+      "Value": "normal"
+    },
+    {
+      "Id": "ua2m",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uma2",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "udp2",
+      "Type": 2,
+      "Value": 0.35
+    },
+    {
+      "Id": "ubs2",
+      "Type": 2,
+      "Value": 0.55
+    },
+    {
+      "Id": "ucs2",
+      "Type": 3,
+      "Value": "MetalHeavySlice"
     },
     {
       "Id": "umvs",
@@ -154,17 +224,17 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\human\\Rifleman\\Rifleman.mdl"
+      "Value": "war3mapImported\\BrahnBronzebeard.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp"
     },
     {
       "Id": "ussi",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRifleman.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp"
     },
     {
       "Id": "usnd",
@@ -174,7 +244,7 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.15
+      "Value": 0.9
     },
     {
       "Id": "ussc",
@@ -199,7 +269,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Intelligence explorer and mercenary of the Explorers' League. Can learn Concussive Blunderbuss, Expedition Beacon, Relic Savant and Awaken Titan Watcher."
+      "Value": "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures and walls. Can learn Concussive Blunderbuss, Expedition Beacon, Relic Savant and Awaken Titan Watcher."
     }
   ]
 }

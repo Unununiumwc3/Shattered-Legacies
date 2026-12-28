@@ -121,13 +121,16 @@ AZj5   skip     -      -    -       -      Saddle Up (Brann, 0.89.0): human-only
 AZj6   instant  enemy  2    320     -      Titan Slam (Brann Watcher, 0.89.0): AoE creep stun / Break Bar pip
 AZj7   skip     -      -    -       -      Recall Brann (Expedition Beacon, 0.89.0): human-only recall channel
 AZja   skip     -      -    -       -      Commission Explorers' League (Hourglass, 0.89.0): human contract dialog
-AZjb   skip     -      -    -       -      Field Journal (Brann, 0.89.0): human contract & gadget menu
 AZjc   skip     -      -    -       -      Cloak of Shadows (Brann gadget, 0.89.0): human convoy stealth item
+AZ5t   skip     -      -    -       -      Dig (League Workshop, 0.89.2): human button
+AZ5u   skip     -      -    -       -      Odd Job (League Workshop, 0.89.2): human button
+AZ68   skip     -      -    -       -      Talk (Explorers' League NPCs, 0.89.2): human button
 AZje   skip     -      -    -       -      Rocket Strike (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjf   skip     -      -    -       -      Laser Barrage (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjg   skip     -      -    -       -      Proximity Mines (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjh   skip     -      -    -       -      Orbital Drop (V0-L7R-0N, 0.89.0): human-piloted titan
 AZji   skip     -      -    -       -      Rumours of the Dwarf (Hourglass, 0.89.0): hunter info button
+AZjj   skip     -      -    -       -      Land (Brann Gryphon, 0.89.2): human-only dismount
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #
