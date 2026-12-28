@@ -13,6 +13,8 @@ public static class TeamSetup
   public static Team Outland { get; private set; }
   public static Team OldGods { get; private set; }
   public static Team Kalimdor { get; private set; }
+  // [SL] (0.89.0): solo team for Brann Bronzebeard (P18); created only when Features.Brann is on
+  public static Team ExplorersLeague { get; private set; }
   public static void Setup()
   {
     Alliance = new Team("Alliance")
@@ -68,6 +70,16 @@ public static class TeamSetup
       VictoryMusic = "HeroicVictory"
     };
     FactionManager.Register(Kalimdor);
+
+    // [SL] (0.89.0): Explorers' League solo team for Brann (P18)
+    if (WarcraftLegacies.Source.ShatteredLegacies.Rules.Features.Brann)
+    {
+      ExplorersLeague = new Team("Explorers' League")
+      {
+        VictoryMusic = "HeroicVictory"
+      };
+      FactionManager.Register(ExplorersLeague);
+    }
   }
 
 }

@@ -1,0 +1,107 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZj6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Titan Slam"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Titan Watcher)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 1,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 1,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 1,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "stomp"
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 45.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Titan Slam [|cffffcc00Q|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Once per summon, slams the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second."
+    }
+  ]
+}

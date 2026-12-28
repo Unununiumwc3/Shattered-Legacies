@@ -8,16 +8,16 @@ namespace MacroTools.Localization;
 public static class SlText
 {
   // game start (DisplayIntroText)
-  public const string Title = "Shattered Legacies";
+  public const string Title = "Azeroth Coop: Shattered Legacies";
   public const string IntroNotice = "Unofficial map based on Warcraft Legacies. Not the official version.";
   public const string IntroTurningPoints =
     "Losing your capital is not the end. When a turning point appears, choose your path in the Hourglass of Fate (top right).";
   public const string IntroNewPlayer =
-    "New player? Open the Quest log (F9) to see your objectives and how Shattered Legacies works.";
+    "New player? Open the Quest log (F9) to see your objectives and how Azeroth Coop: Shattered Legacies works.";
 
   // F9: the guide quest (InfoQuests)
-  public const string GuideTitle = "How Shattered Legacies works";
-  public const string GuideHistory = "History in Shattered Legacies can change.";
+  public const string GuideTitle = "How Azeroth Coop: Shattered Legacies works";
+  public const string GuideHistory = "History in Azeroth Coop: Shattered Legacies can change.";
   public const string GuideFallbacks =
     "Fallbacks: when a faction loses its capital, it can fall back and return as a new faction.";
   public const string GuideBetrayals = "Betrayals: some factions can turn on their allies or leave their team.";
@@ -33,7 +33,7 @@ public static class SlText
   // F9: credits (InfoQuests)
   public const string CreditsTitle = "Credits";
   public const string CreditsNotice =
-    "Shattered Legacies is an unofficial exploration/prototype based on Warcraft Legacies. It is not the official version and is not affiliated with the Warcraft Legacies team. It experiments with a graph-based bot system built with the help of LLMs.";
+    "Azeroth Coop: Shattered Legacies is an unofficial exploration/prototype based on Warcraft Legacies. It is not the official version and is not affiliated with the Warcraft Legacies team. It experiments with a graph-based bot system built with the help of LLMs.";
   public const string CreditsThanks = "The Warcraft Legacies team sends an enormous thank you to...";
 
   // hints (HintSetup)

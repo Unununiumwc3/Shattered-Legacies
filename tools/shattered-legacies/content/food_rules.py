@@ -49,7 +49,8 @@ def set_food_zero(text):
 def main(argv):
     check = "--check" in argv
     problems, heroes, cps = [], 0, 0
-    for path in sorted(glob.glob(os.path.join(UNITS, "*.json"))):
+    unit_paths = sorted(glob.glob(os.path.join(UNITS, "*.json"))) + sorted(glob.glob(os.path.join(UNITS + ".patch3", "*.json")))
+    for path in unit_paths:
         code = os.path.basename(path)[:-5]
         raw = open(path, encoding="utf-8").read()
         text = raw

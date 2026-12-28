@@ -909,6 +909,55 @@ Dawn against the Scarlet Crusade, the Cult of the Damned, a naga kingdom late in
 - **Cost**: each more bot makes all bots slower (18 bots: a combat turn every 9 s; 22 bots: every 11 s) and may own more
   units. *Default*: at most two short-lived factions at the same time.
 
+##### N96 -- Per-slot state inventory (audited 0.89.0, Stop 1)
+
+Every static field keyed by player id (`pid` 0..23), theatre slot (`AiTheatres.S(pid)`), or `player` handle that must
+be cleared or reset when a leased slot is returned to `SlotPool`:
+
+| File | Per-slot fields | How to clear on release |
+|---|---|---|
+| `MacroTools/Extensions/PlayerData.cs` | `Faction`, `Team`, `ControlPoints`, `BaseIncome`, `BonusIncome`, `_dialogueQueue` | Clear `Faction = null`; fix `SetTeam(null)` (`[SL]`) to null `Team` and remove from old `Team`; transfer CPs to Neutral Hostile; zero `BonusIncome`; clear queue |
+| `MacroTools/Factions/FactionManager.cs` | `_factionsByName`, `_allFactions` | Add `[SL]` `Unregister(Faction)` so a returning name (e.g. `"Nazjatar"`) can register again |
+| `MacroTools/UserInterface/FactionMultiboard.cs` | faction rows, food column | Refresh multiboard rows after faction removal |
+| `ShatteredLegacies/Rules/FoodCap.cs` | `_shown[24]` | Zero `_shown[pid]` |
+| `Timelines/Core/SlotPool.cs` | `_roles[24]` | Clear `_roles[pid] = null` after post-release invariant check |
+| `Timelines/Core/Conquest.cs` | `Vassals`, `Holders`, `ConquestTexts`, `AlignmentHandlers` | Remove `slot` entries from all four collections |
+| `Timelines/Core/FactionSurvival.cs` | `_zeroSecs[24]`, `_lastRefugee[24]`, `_seatOwner` | Zero `_zeroSecs[pid]`, reset `_lastRefugee[pid] = -RefugeeCooldown` |
+| `Timelines/Core/Hourglass.cs` | `_building[pid]`, `_x[pid]`, `_y[pid]` | Remove Hourglass unit if alive; remove `pid` keys |
+| `Timelines/Core/LastConqueror.cs` | `_lastEnemyBreaker[pid]`, `_watched[pid]` | Remove `pid` keys and any values pointing to `slot` |
+| `Timelines/Core/RosterSwap.cs` | `NamePlayers`, `SkinPlayers`, `LegendPlayers`, `PlayerEvil` | Remove `slot` entries |
+| `Timelines/Core/TemptationManager.cs` | `PeakCps[24]`, `CapitalAttackedUntil[24]`, `SwapGraceUntil[24]` | Zero all three at `[pid]` |
+| `Ai/AiSystem.cs` | `Bots`, `Committed`, `CommitTime`, `Cand`, `BotArmy`, `BotLm`, `BotFac`, `BotState`, `BotTargetName`, `Diag`, `LastPtX/Y`, `LastIssueTime`, `_bSpent`, `_cpCaptures`, `NextSavingWindow`, `SaveUntil` | `AiApi.StopBot(slot)` removes from `Bots`; remove `pid` keys from all dicts and zero `[pid]` arrays |
+| `Ai/AiState.cs` | `StuckTarget/Since/Hp/Owner`, `BlackUnits/Until`, `StuckCount`, `TakenOver`, `Reserved`, `KillTargetUnit/Done/Since`, `ClearDone/Active/Since`, `Autopilot*` | Remove `pid` from all sets/dicts; re-add `pid` to `Reserved` |
+| `Ai/AiAltars.cs` | `HeroJobs[24]`, `ReviveCursor`, `HeroAccepted/Started/Finished/Cancelled/Expired/Refused`, `AltarCount`, `FoodNeeded`, `UnstartedType`, `AltarReason` | Clear `HeroJobs[pid]`; zero all `[pid]` counters |
+| `Ai/AiArmy.cs` | `_group`, `_whole`, `_hasStage`, `_stageX/Y/Name`, `_need`, `_groupFood`, `_armyFood`, `_hasFinal`, `_fx/fy`, `IdleBy`, `RestBy`, `StallSeenBy`, `StallBy`, `_sx/sy/sl` | Clear/zero for every theatre index `s = pid + 24 * t` |
+| `Ai/AiAutocast.cs` | `SwitchedBy[24]` | Zero `[pid]` |
+| `Ai/AiBuilder.cs` | `States[24]`, `Ready` | Reset `States[pid] = null`; remove `slot` from `Ready` |
+| `Ai/AiCastLog.cs` | `_byBot[24]` | Zero `[pid]` |
+| `Ai/AiDebug.cs` | `On1`, `On2`, `On3`, `On4` | Remove `pid` |
+| `Ai/AiDefense.cs` | `_current`, `_since`, `_ended` | Clear/zero for every theatre slot `s = pid + 24 * t` |
+| `Ai/AiDiag.cs` | `_hbPerPlayer[24]` | Zero `[pid]` |
+| `Ai/AiGameStats.cs` | `_killsUnits/Heroes/Buildings`, `_lostUnits/Heroes/Buildings`, `_built`, `_researched`, `_casts` | Zero all `[pid]` entries |
+| `Ai/AiGoals.cs` | `_byPlayer[24]` | `AiGoals.ClearAll(slot)` |
+| `Ai/AiHeroRevive.cs` | `Revived[24]` | Zero `[pid]` |
+| `Ai/AiHeroVisits.cs` | `_hero`, `_since`, `_pauseUntil`, `_bestHeroCache[24]`, `_bestHeroAt[24]` | Remove `pid` keys; null `_bestHeroCache[pid]`, zero `_bestHeroAt[pid]` |
+| `Ai/AiHomeFirst.cs` | `FilteredBy[24]` | Zero `[pid]` |
+| `Ai/AiIncome.cs` | `_partial[24]`, `Paid[24]` | Zero `[pid]` |
+| `Ai/AiLoad.cs` | `Budget`, `Army`, `CappedTurns`, `Returns`, `_leftNext`, `Skipped`, `Active`, `Peaked`, `Entered` | Zero/false all `[pid]` |
+| `Ai/AiMissions.cs` | `Escorts`, `EscortGoalX`, `EscortGoalY` | Remove `pid` keys |
+| `Ai/AiProduction.cs` | `Trainers[24]`, `Queued[24]`, `Why[24]` | Zero/null `[pid]` |
+| `Ai/AiRecall.cs` | `_ownNext`, `_helpNext`, `_hqCache`, `_hqCacheAt`, `_hqCacheFac` | `AiRecall.Invalidate(pid)` and zero cooldowns |
+| `Ai/AiRoutes.cs` | `WpX/Y`, `_lastTarget/Wp/Hops/Cost/Front/Quest`, `CommitKeptBy`, `_why`, `_path`, `_pathCost`, `_step`, `_planAt`, `_gatherFor/Node/Start/Init`, `_waitNode` | Clear/zero for every theatre slot `s = pid + 24 * t` |
+| `Ai/AiScheduler.cs` | `TargetSwitch[24]`, `StateSwitch[24]` | Zero `[pid]` |
+| `Ai/AiSpells.cs` | `CastsBy[24]` | Zero `[pid]` |
+| `Ai/AiStats.cs` | `_trained[pid]`, `Pending[24]` | Remove `_trained[pid]`; clear `Pending[pid]` |
+| `Ai/AiTech.cs` | `GateChoice[24]` | Zero `[pid]` |
+| `Ai/AiTheatres.cs` | `_mainIdle`, `_doneComp`, `_doneUntil`, `_nothing`, `_switchTo`, `_switchSince` | Clear/zero for `[pid]` and theatre slots |
+| `Ai/AiTrack.cs` | `_walks`, `_swapBusy`, `_swapBack`, `_restBack` | Zero `[pid]` |
+| `Ai/AiWake.cs` | `WokenBy[24]` | Zero `[pid]` |
+
+*(Also checked and confirmed global/type-keyed rather than per-slot: `AiConfig`, `AiFerries`, `AiLegion`, `AiQuestAutoComplete`, `AiQuestCreeps`, `AiUpgrades`, `AiBotGates`, `AiBuildGrid`, `AiBuildSites`.)*
+
 #### 19.2 What happens to a beaten faction (*open* -- on purpose no general rule)
 
 The proposal of one fate table for all (first fall = fallback, second fall = serve or end, survivors to the kin) is **not

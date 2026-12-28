@@ -1,0 +1,377 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZj1",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "arlv",
+      "Value": 1
+    },
+    {
+      "Id": "alsk",
+      "Value": 2
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Expedition Beacon"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 1
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Expedition Beacon - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Plants a shining League Beacon with True Sight that reveals hidden runes and Unseen foes, and heals Brann and up to 8 allied units out of combat. Brann can recall to his Beacon from within 3000 range.|n|n|cffffcc00Level 1|r - 500 radius, 60 s, 1.0% HP/s.|n|cffffcc00Level 2|r - 550 radius, 75 s, 1.5% HP/s.|n|cffffcc00Level 3|r - 600 radius, 90 s, 2.0% HP/s.|n|cffffcc00Level 4|r - 650 radius, 105 s, 2.5% HP/s."
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 2,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 3,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 4,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 2,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 3,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 4,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 2,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 3,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 4,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 1,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 2,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 3,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 4,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 1,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 2,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 3,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 4,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 1,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "ward"
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 2,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "ward"
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 3,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "ward"
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 4,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "ward"
+    },
+    {
+      "Id": "aran",
+      "Level": 1,
+      "Type": 2,
+      "Value": 400.0
+    },
+    {
+      "Id": "aran",
+      "Level": 2,
+      "Type": 2,
+      "Value": 400.0
+    },
+    {
+      "Id": "aran",
+      "Level": 3,
+      "Type": 2,
+      "Value": 400.0
+    },
+    {
+      "Id": "aran",
+      "Level": 4,
+      "Type": 2,
+      "Value": 400.0
+    },
+    {
+      "Id": "aare",
+      "Level": 1,
+      "Type": 2,
+      "Value": 500.0
+    },
+    {
+      "Id": "aare",
+      "Level": 2,
+      "Type": 2,
+      "Value": 550.0
+    },
+    {
+      "Id": "aare",
+      "Level": 3,
+      "Type": 2,
+      "Value": 600.0
+    },
+    {
+      "Id": "aare",
+      "Level": 4,
+      "Type": 2,
+      "Value": 650.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 60.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 2,
+      "Type": 2,
+      "Value": 60.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 3,
+      "Type": 2,
+      "Value": 60.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 4,
+      "Type": 2,
+      "Value": 60.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 75
+    },
+    {
+      "Id": "amcs",
+      "Level": 2,
+      "Value": 75
+    },
+    {
+      "Id": "amcs",
+      "Level": 3,
+      "Value": 75
+    },
+    {
+      "Id": "amcs",
+      "Level": 4,
+      "Value": 75
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Expedition Beacon - [|cffffcc00Level 1|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 2,
+      "Type": 3,
+      "Value": "Expedition Beacon - [|cffffcc00Level 2|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 3,
+      "Type": 3,
+      "Value": "Expedition Beacon - [|cffffcc00Level 3|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 4,
+      "Type": 3,
+      "Value": "Expedition Beacon - [|cffffcc00Level 4|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Places a Beacon (500 radius, 60 s) granting True Sight, Light of the League, and 1.0% HP/s out-of-combat healing to Brann and up to 8 client units."
+    },
+    {
+      "Id": "aub1",
+      "Level": 2,
+      "Type": 3,
+      "Value": "Places a Beacon (550 radius, 75 s) granting True Sight, Light of the League, and 1.5% HP/s out-of-combat healing to Brann and up to 8 client units."
+    },
+    {
+      "Id": "aub1",
+      "Level": 3,
+      "Type": 3,
+      "Value": "Places a Beacon (600 radius, 90 s) granting True Sight, Light of the League, and 2.0% HP/s out-of-combat healing to Brann and up to 8 client units."
+    },
+    {
+      "Id": "aub1",
+      "Level": 4,
+      "Type": 3,
+      "Value": "Places a Beacon (650 radius, 105 s) granting True Sight, Light of the League, and 2.5% HP/s out-of-combat healing to Brann and up to 8 client units."
+    }
+  ]
+}

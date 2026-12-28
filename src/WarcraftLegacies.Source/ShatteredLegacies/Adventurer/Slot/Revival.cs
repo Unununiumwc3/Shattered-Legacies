@@ -1,0 +1,122 @@
+using MacroTools.Extensions;
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
+{
+  // 0.89.0: Brann revives at his last visited workshop (default Ironforge) without an altar (BRANN_PLAN.md 2.5).
+  // Delay: min(90, 20 + 4 * level) seconds. Cost: 5 * level gold (clamped to current gold so he can never soft-lock).
+  internal static class Revival
+  {
+    private static trigger _deathTrig;
+
+    internal static void Setup()
+    {
+      if (_deathTrig != null || AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      _deathTrig = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(_deathTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_DEATH, null);
+      TriggerAddAction(_deathTrig, () =>
+      {
+        var dead = GetTriggerUnit();
+        var killer = GetKillingUnit();
+        if (dead == null || dead != AdventurerState.Hero)
+        {
+          return;
+        }
+
+        AdventurerUtil.Defer("brann death", () => OnBrannDied(dead, killer));
+      });
+    }
+
+    internal static float ComputeDelay(int level)
+    {
+      var lvl = level < 1 ? 1 : level;
+      var sec = AdventurerConfig.ReviveBaseSeconds + AdventurerConfig.RevivePerLevelSeconds * lvl;
+      return sec > AdventurerConfig.ReviveMaxSeconds ? AdventurerConfig.ReviveMaxSeconds : sec;
+    }
+
+    internal static int ComputeCost(int level, int currentGold)
+    {
+      var lvl = level < 1 ? 1 : level;
+      var cost = AdventurerConfig.ReviveGoldPerLevel * lvl;
+      if (cost > currentGold)
+      {
+        cost = currentGold > 0 ? currentGold : 0;
+      }
+
+      return cost;
+    }
+
+    private static void OnBrannDied(unit hero, unit killer)
+    {
+      if (AdventurerState.Reviving)
+      {
+        return;
+      }
+
+      AdventurerState.Reviving = true;
+      AdventurerState.Deaths++;
+      AdventurerState.Mounted = false;
+
+      var killerLabel = "unknown";
+      if (killer != null && GetUnitTypeId(killer) != 0)
+      {
+        var kp = GetOwningPlayer(killer);
+        var kpid = GetPlayerId(kp);
+        var kfac = kpid < 24 ? kp.GetPlayerData().Faction?.Name : "Neutral";
+        killerLabel = (kfac ?? ("P" + I2S(kpid + 1))) + ":" + GetUnitName(killer);
+      }
+
+      AdventurerState.Killers.Add(killerLabel);
+      AiApi.LogPin("brann died #" + I2S(AdventurerState.Deaths) + " killer=" + killerLabel);
+
+      var lvl = GetHeroLevel(hero);
+      var delay = ComputeDelay(lvl);
+      var owner = AdventurerState.Owner;
+      var gold = GetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD);
+      var cost = ComputeCost(lvl, gold);
+      if (cost > 0)
+      {
+        SetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD, gold - cost);
+      }
+
+      if (AdventurerState.IsHuman)
+      {
+        DisplayTimedTextToPlayer(owner, 0, 0, 12,
+          "|cffffcc00Brann Bronzebeard|r fell and will revive at " + AdventurerState.LastWorkshopName
+          + " in " + I2S(R2I(delay)) + " s (" + I2S(cost) + " gold).");
+      }
+
+      AdventurerUtil.After(delay, "brann revive", () => CompleteRevive(hero));
+    }
+
+    private static void CompleteRevive(unit hero)
+    {
+      AdventurerState.Reviving = false;
+      if (!AdventurerState.Active || hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      var rx = AdventurerState.LastWorkshopX;
+      var ry = AdventurerState.LastWorkshopY;
+      ReviveHero(hero, rx, ry, true);
+      SetUnitState(hero, UNIT_STATE_LIFE, GetUnitState(hero, UNIT_STATE_MAX_LIFE));
+      SetUnitState(hero, UNIT_STATE_MANA, GetUnitState(hero, UNIT_STATE_MAX_MANA));
+      HeroBag.Give(hero);
+      AdventurerState.LastPosX = rx;
+      AdventurerState.LastPosY = ry;
+      AdventurerState.HasLastPos = true;
+
+      if (AdventurerState.IsHuman)
+      {
+        DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 10,
+          "|cffffcc00Brann Bronzebeard|r has revived at " + AdventurerState.LastWorkshopName + ".");
+      }
+    }
+  }
+}

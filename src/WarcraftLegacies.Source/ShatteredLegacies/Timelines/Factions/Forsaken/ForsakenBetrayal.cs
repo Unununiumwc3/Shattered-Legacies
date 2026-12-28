@@ -124,7 +124,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       }
 
       CancelDecisionTimer();
-      var slot = SplitFaction.FindFreeSlot();
+      var slot = SlotPool.Lease(SlotPool.RoleForsaken);
       if (slot == null)
       {
         DisplayTimedTextToPlayer(p, 0, 0, 20, "|cffff6600No free player slot is left:|r the Forsaken cannot break away.");
@@ -158,7 +158,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken
       }
 
       TimelineSystem.CloseDecision(def, quelPlayer);
-      var slot = SplitFaction.FindFreeSlot();
+      var slot = SlotPool.Lease(SlotPool.RoleForsaken);
       if (slot == null)
       {
         DisplayTimedTextToPlayer(quelPlayer, 0, 0, 20,

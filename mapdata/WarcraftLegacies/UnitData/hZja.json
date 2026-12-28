@@ -1,0 +1,77 @@
+{
+  "OldId": "ngst",
+  "NewId": "hZja",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Titan Watcher"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Brann)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1200
+    },
+    {
+      "Id": "ua1b",
+      "Value": 30
+    },
+    {
+      "Id": "udef",
+      "Value": 5
+    },
+    {
+      "Id": "usid",
+      "Value": 600
+    },
+    {
+      "Id": "usin",
+      "Value": 600
+    },
+    {
+      "Id": "umvs",
+      "Value": 270
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZj6"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\GolemStatue\\GolemStatue"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.9
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "An awakened Titan construct. Blocks boss beams behind it and can cast Titan Slam once per summon."
+    }
+  ]
+}

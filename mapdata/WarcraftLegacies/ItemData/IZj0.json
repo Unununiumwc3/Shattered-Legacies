@@ -1,0 +1,54 @@
+{
+  "OldId": "rat6",
+  "NewId": "IZj0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Excavator's Claw"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AItg"
+    },
+    {
+      "Id": "igol",
+      "Value": 80
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNClawsOfAttack.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Excavator's Claw"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A reinforced dwarven digging claw awarded by the Explorers' League. Grants bonus attack damage."
+    }
+  ]
+}

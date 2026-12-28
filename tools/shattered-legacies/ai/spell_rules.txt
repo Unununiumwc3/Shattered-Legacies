@@ -113,6 +113,13 @@ AZal   skip     -      -    -       -      Nightmare (Iso'rath, 0.87.0 N8): 4100
 AZam   skip     -      -    -       -      Digestive Acid (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
 AZap   instant  enemy  2    450     -      Bone Spike (Lord Marrowgar, 0.88.3): 360-degree Impale ring + stun
 AZaq   instant  enemy  2    325     -      Cold Flame (Lord Marrowgar, 0.88.3): self-heal + AoE blue flamestrike
+AZj0   skip     -      -    -       -      Concussive Blunderbuss (Brann, 0.89.0): cast by Adventurer/Slot/SupportHero.cs
+AZj1   skip     -      -    -       -      Expedition Beacon (Brann, 0.89.0): placed by Adventurer/Slot/SupportHero.cs
+AZj3   skip     -      -    -       -      Awaken Titan Watcher (Brann, 0.89.0): summoned by Adventurer/Slot/SupportHero.cs
+AZj4   skip     -      -    -       -      Survey (Brann, 0.89.0): human-only dig survey tripod
+AZj5   skip     -      -    -       -      Saddle Up (Brann, 0.89.0): human-only mount channel
+AZj6   instant  enemy  2    320     -      Titan Slam (Brann Watcher, 0.89.0): AoE creep stun / Break Bar pip
+AZj7   skip     -      -    -       -      Recall Brann (Expedition Beacon, 0.89.0): human-only recall channel
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

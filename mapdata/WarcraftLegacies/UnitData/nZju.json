@@ -1,0 +1,50 @@
+{
+  "OldId": "nban",
+  "NewId": "nZju",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Unseen Stalker"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(bt3)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 600
+    },
+    {
+      "Id": "ua1b",
+      "Value": 25
+    },
+    {
+      "Id": "udef",
+      "Value": 1
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Agho,Apiv"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Test Unseen attacker for -testkit bt3 (Ghost + Permanent Invisibility)."
+    }
+  ]
+}

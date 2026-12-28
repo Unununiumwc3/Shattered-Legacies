@@ -11,7 +11,9 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 bad = 0
 files = glob.glob(os.path.join(ROOT, "mapdata", "WarcraftLegacies", "*Data", "*.json"))
-for f in files:
+patch3_files = glob.glob(os.path.join(ROOT, "mapdata", "WarcraftLegacies", "*Data.patch3", "*.json"))
+all_files = files + patch3_files
+for f in all_files:
     d = json.load(open(f, encoding="utf-8-sig"))
     for m in d.get("Modifications", []):
         t, v = m.get("Type"), m.get("Value")
@@ -25,7 +27,7 @@ for f in files:
 from collections import Counter, defaultdict
 seen = defaultdict(Counter)
 where = []
-for f in files:
+for f in all_files:
     for m in json.load(open(f, encoding="utf-8-sig")).get("Modifications", []):
         t = m.get("Type") or 0
         seen[m["Id"]][t] += 1
@@ -38,6 +40,34 @@ for f, fid, t in where:
         odd += 1
         bad += 1
         print(f"{os.path.relpath(f, ROOT)}: {fid} Type={t}, the map uses Type={top} ({n} of {sum(c.values())})")
+# 0.89.0 (5.2.4): every object in a *.patch3 folder must have an id free in ALL data folders (normal + patch3,
+# case-insensitive), including DoodadData and DestructableData (e.g. AZrf collided with a buff/doodad earlier).
+by_lower = defaultdict(list)
+for f in all_files:
+    folder = os.path.basename(os.path.dirname(f))
+    oid = os.path.basename(f)[:-5]
+    by_lower[oid.lower()].append((folder, oid, f))
+patch3_collisions = 0
+for low, entries in sorted(by_lower.items()):
+    if len(entries) > 1 and any(folder.endswith(".patch3") for folder, _, _ in entries):
+        patch3_collisions += 1
+        bad += 1
+        desc = ", ".join(f"{folder}/{oid}" for folder, oid, _ in entries)
+        print(f"PATCH3 ID COLLISION: {desc}")
+# 0.89.0 (PLAN_0.89 section 3): equipment items must never set iusa (actively used), which doubles their bonus in 3.0.
+iusa_bad = 0
+EQUIP_FIELDS = {"ieqt", "iequ", "ieqs"}
+for f in all_files:
+    folder = os.path.basename(os.path.dirname(f))
+    if folder not in ("ItemData", "ItemData.patch3"):
+        continue
+    mods_list = json.load(open(f, encoding="utf-8-sig")).get("Modifications", [])
+    mod_map = {m["Id"]: m.get("Value") for m in mods_list}
+    is_equip = folder == "ItemData.patch3" or any(k in mod_map for k in EQUIP_FIELDS)
+    if is_equip and mod_map.get("iusa", 0) not in (0, False, None):
+        iusa_bad += 1
+        bad += 1
+        print(f"{os.path.relpath(f, ROOT)}: equipment item sets iusa={mod_map.get('iusa')!r} (doubles bonus in 3.0)")
 # 0.86.1: every ability a unit or item names must exist -- a stock ability (War3Api's AbilityType) or one in the
 # map's AbilityData. The CLI's tooltip / hero-priority migrations read each unit's ability lists, and an unknown id
 # stopped the publish step ("Could not find object with key 'A0PD'": a 24p id left in the Nazjatar copy of Azshara).
@@ -68,15 +98,36 @@ for f in files:
                     missing += 1
                     bad += 1
                     print(f"{os.path.relpath(f, ROOT)}: {m['Id']} names {t!r}, which does not exist")
-for f in files:
-    kind = os.path.basename(os.path.dirname(f))
+# Patch 3.0 stock object ids (for validating *.patch3 files whose bases/refs come from 3.0 data)
+p3_tsv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch3_objects.tsv")
+p3_stock = defaultdict(set)
+# Patch 3.0 melee/tavern additions (Forsaken Paladin hero + 4 spells, not in campaign-only patch3_objects.tsv)
+p3_stock["UnitData"].add("Npal")
+p3_stock["AbilityData"].update({"ANcp", "AHcr", "AHpa", "AHcl"})
+if os.path.isfile(p3_tsv):
+    kind_map = {"unit": "UnitData", "ability": "AbilityData", "item": "ItemData", "buff": "BuffData"}
+    for line in open(p3_tsv, encoding="utf-8"):
+        if line and not line.startswith("#"):
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 2 and parts[1] in kind_map:
+                p3_stock[kind_map[parts[1]]].add(parts[0])
+p3_custom = {
+    k: {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(ROOT, "mapdata", "WarcraftLegacies", f"{k}.patch3", "*.json"))}
+    for k in ("UnitData", "AbilityData", "ItemData", "BuffData")
+}
+
+for f in all_files:
+    folder = os.path.basename(os.path.dirname(f))
+    is_p3 = folder.endswith(".patch3")
+    kind = folder[:-7] if is_p3 else folder
     fields = {"UnitData": ("uabi", "uhab"), "ItemData": ("iabi",)}.get(kind)
     if not fields or not stock:
         continue
+    valid_abils = stock | custom | (p3_stock["AbilityData"] | p3_custom["AbilityData"] if is_p3 else set())
     for m in json.load(open(f, encoding="utf-8-sig")).get("Modifications", []):
         if m["Id"] in fields and isinstance(m.get("Value"), str):
             for t in (x.strip() for x in m["Value"].split(",")):
-                if t and (len(t) != 4 or (t not in stock and t not in custom)):
+                if t and (len(t) != 4 or t not in valid_abils):
                     missing += 1
                     bad += 1
                     print(f"{os.path.relpath(f, ROOT)}: {m['Id']} names the ability {t!r}, which does not exist")
@@ -90,10 +141,15 @@ stock_of = {}
 for kind, enum_name in BASES.items():
     e = glob.glob(os.path.join(ROOT, "src", "War3Api.Object", "Generated", "*", "Enums", enum_name))
     stock_of[kind] = set(re.findall(r"\('(\w{4})'\)", open(e[0], encoding="utf-8").read())) if e else None
-for f in files:
-    kind = os.path.basename(os.path.dirname(f))
+for f in all_files:
+    folder = os.path.basename(os.path.dirname(f))
+    is_p3 = folder.endswith(".patch3")
+    kind = folder[:-7] if is_p3 else folder
     old_id = json.load(open(f, encoding="utf-8-sig")).get("OldId")
-    if kind in stock_of and stock_of[kind] and old_id and old_id not in stock_of[kind]:
+    allowed = stock_of.get(kind)
+    if allowed and is_p3:
+        allowed = allowed | p3_stock.get(kind, set())
+    if kind in stock_of and allowed and old_id and old_id not in allowed:
         missing += 1
         bad += 1
         print(f"{os.path.relpath(f, ROOT)}: based on {old_id!r}, which is no stock object of its kind")
@@ -109,5 +165,7 @@ for line in periodic:
     print(f"mapdata/WarcraftLegacies/AbilityData/{line}")
 periodic_bad = len(periodic)
 bad += periodic_bad
-print(f"json check: {len(files)} files, {bad} issues ({odd} unusual field types, {missing} unknown object ids, {periodic_bad} periodic-level gaps)")
+print(f"json check: {len(all_files)} files ({len(patch3_files)} patch3), {bad} issues "
+      f"({odd} unusual field types, {missing} unknown object ids, {patch3_collisions} patch3 collisions, "
+      f"{iusa_bad} equipment iusa, {periodic_bad} periodic-level gaps)")
 sys.exit(1 if bad else 0)

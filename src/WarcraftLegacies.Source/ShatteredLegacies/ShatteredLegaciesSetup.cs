@@ -43,6 +43,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies
       Testing.LayoutTest.Setup(); // 0.85.1: "-testlayout" -- opens Un'Goro / the Veil of Uldum early
       Testing.RegressionDump.Setup(); // 0.85.6: -autodump regression lines (nVXP/nTFW at 65 s, rescue pauses, Orc Hourglass techs)
       Events.EventsSetup.Setup(); // 0.88.0: Theramore / Jaina, Kalecgos, bosses, elite choices, crossing, plague (Events/)
+      Adventurer.AdventurerSetup.Setup(); // 0.89.0: Brann Bronzebeard & Explorers' League (Adventurer/)
     }
   }
 }

@@ -15,49 +15,50 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
   //    6 AZaj Penance -- instant enemy; on EZa1
   //    7 AZap Bone Spike -- instant enemy; on UZaa
   //    8 AZaq Cold Flame -- instant enemy; on UZaa
-  //    9 AZl6 Gale Winds -- instant ally; on nZl5
-  //   10 AZs6 Dark Lady's Command -- point enemy; on UZa2 UZa3
-  //   11 AZu0 Ancestral Totem -- point ally; on OZu0
-  //   12 AZu1 Bear's Charge -- point enemy; on OZu0
-  //   13 AZa6 Summon Zombies -- summon (AOsf); on uZa0
-  //   14 AZc3 Summon Mana Wraith -- summon (ACsf); on nZc3
-  //   15 AZfa Summon Zombie -- summon (AHwe); on hZfa
-  //   16 AZxc Animal Companion -- summon (ACsf); on oZxe
+  //    9 AZj6 Titan Slam -- instant enemy; on hZja
+  //   10 AZl6 Gale Winds -- instant ally; on nZl5
+  //   11 AZs6 Dark Lady's Command -- point enemy; on UZa2 UZa3
+  //   12 AZu0 Ancestral Totem -- point ally; on OZu0
+  //   13 AZu1 Bear's Charge -- point enemy; on OZu0
+  //   14 AZa6 Summon Zombies -- summon (AOsf); on uZa0
+  //   15 AZc3 Summon Mana Wraith -- summon (ACsf); on nZc3
+  //   16 AZfa Summon Zombie -- summon (AHwe); on hZfa
+  //   17 AZxc Animal Companion -- summon (ACsf); on oZxe
   internal static class SlAiSpells
   {
     // ability id
     internal static int[] Id = new int[]
     {
-      1093685579, 1096442167, 1096442168, 1096442211, 1096442212, 1096442216, 1096442218, 1096442224, 1096442225, 1096444982,
-      1096446774, 1096447280, 1096447281, 1096442166, 1096442675, 1096443489, 1096448099,
+      1093685579, 1096442167, 1096442168, 1096442211, 1096442212, 1096442216, 1096442218, 1096442224, 1096442225, 1096444470,
+      1096444982, 1096446774, 1096447280, 1096447281, 1096442166, 1096442675, 1096443489, 1096448099,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
     internal static int[] Kind = new int[]
     {
       2, 3, 3, 3, 1, 3, 3, 3, 3, 3,
-      2, 2, 2, 3, 3, 3, 3,
+      3, 2, 2, 2, 3, 3, 3, 3,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
     internal static int[] Who = new int[]
     {
-      2, 1, 1, 1, 1, 3, 1, 1, 1, 2,
-      1, 2, 1, 3, 3, 3, 3,
+      2, 1, 1, 1, 1, 3, 1, 1, 1, 1,
+      2, 1, 2, 1, 3, 3, 3, 3,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
     internal static int[] Min = new int[]
     {
-      3, 3, 4, 2, 0, 0, 3, 2, 2, 3,
-      4, 3, 0, 2, 2, 2, 2,
+      3, 3, 4, 2, 0, 0, 3, 2, 2, 2,
+      3, 4, 3, 0, 2, 2, 2, 2,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
     internal static int[] Radius = new int[]
     {
-      0, 1000, 900, 500, 0, 400, 500, 450, 325, 600,
-      0, 0, 0, 900, 900, 900, 900,
+      0, 1000, 900, 500, 0, 400, 500, 450, 325, 320,
+      600, 0, 0, 0, 900, 900, 900, 900,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
@@ -65,41 +66,41 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
     internal static int[] Flags = new int[]
     {
       0, 0, 0, 0, 8, 2, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
     internal static string[] Order = new string[]
     {
       "channel", "starfall", "tranquility", "spiritwolf", "chainlightning", "divineshield",
-      "roar", "stomp", "howlofterror", "roar", "stampede", "ward",
-      "shockwave", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
+      "roar", "stomp", "howlofterror", "stomp", "roar", "stampede",
+      "ward", "shockwave", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
     };
 
     // who carries what: unit type -> row (one entry per pair)
     internal static int[] CarrierType = new int[]
     {
-      1431986485, 1431986487, 1431986487, 1213882674, 1213882674, 1213882674, 1163551025, 1431986529, 1431986529, 1851419701,
-      1431986482, 1431986483, 1331328304, 1331328304, 1968857392, 1851417395, 1750754913, 1868200037,
+      1431986485, 1431986487, 1431986487, 1213882674, 1213882674, 1213882674, 1163551025, 1431986529, 1431986529, 1750755937,
+      1851419701, 1431986482, 1431986483, 1331328304, 1331328304, 1968857392, 1851417395, 1750754913, 1868200037,
     };
 
     internal static int[] CarrierRow = new int[]
     {
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
-      10, 10, 11, 12, 13, 14, 15, 16,
+      10, 11, 11, 12, 13, 14, 15, 16, 17,
     };
 
     // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement
     internal static int[] ReqId = new int[]
     {
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 1381656117, 1381660722,
+      0, 0, 0, 0, 0, 0, 1381656117, 1381660722,
     };
 
     internal static int[] ReqLvl = new int[]
     {
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 2, 1,
+      0, 0, 0, 0, 0, 0, 2, 1,
     };
   }
 }

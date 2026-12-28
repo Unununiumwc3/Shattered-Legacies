@@ -1,4 +1,4 @@
-# Shattered Legacies -- start here (AI agents and developers)
+# Azeroth Coop: Shattered Legacies -- start here (AI agents and developers)
 
 This file explains the repository, says which document answers which question, and holds the working rules. It is
 the only context file: read it first, then the file the task needs (table below). "AI" in file and class names means
@@ -7,7 +7,7 @@ the **bots**; this file is about **AI assistants** working on the code. People w
 
 ## The project
 
-**Shattered Legacies: Botified Realm** is an unofficial fork of **Warcraft Legacies 4.8.2**
+**Azeroth Coop: Shattered Legacies** is an unofficial fork of **Warcraft Legacies 4.8.2**
 (`https://github.com/AzerothWarsLR/WarcraftLegacies`, tag `4.8.2`), a Warcraft III Reforged map written in C# with
 WCSharp and transpiled to Lua by **CSharp.lua**. It stays on 4.8.2 because 5.x removed the Old Gods; changes from WL
 5.x come in by cherry-pick only (`docs/WARCRAFT_LEGACIES_UPSTREAM.md`). Repo:
@@ -212,14 +212,14 @@ git sparse-checkout set docs src/WarcraftLegacies.Source/Ai src/WarcraftLegacies
 ## Releasing
 
 1. Bump the version in both places, write the `CHANGELOG.md` entry.
-2. Build the map (`docs/TESTING.md`, "Build"); the lobby shows "Shattered Legacies: Botified Realm v<version>",
-   `-version` the same build. Published file: `maps/published/ShatteredLegacies-BotifiedRealm-v<version>.w3x`.
+2. Build the map (`docs/TESTING.md`, "Build"); the lobby shows "Azeroth Coop: Shattered Legacies v<version>",
+   `-version` the same build. Published file: `maps/published/AzerothCoop-ShatteredLegacies-v<version>.w3x`.
 3. Commit, push, tag (Mac, maintainer only; push only named tags, never `--tags`):
    ```
    git add <changed files>        # check with git status first
    git commit -m "<version>: <one line>"
    git push
-   git tag -a v<version> -m "Shattered Legacies: Botified Realm v<version>"
+   git tag -a v<version> -m "Azeroth Coop: Shattered Legacies v<version>"
    git push origin v<version>
    ```
 The map name lives in `mapdata/WarcraftLegacies/Info.json`; the version is appended on publish.

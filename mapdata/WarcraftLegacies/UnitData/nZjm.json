@@ -1,0 +1,45 @@
+{
+  "OldId": "nban",
+  "NewId": "nZjm",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ruins Stalker"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Dig Site)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 450
+    },
+    {
+      "Id": "ua1b",
+      "Value": 16
+    },
+    {
+      "Id": "udef",
+      "Value": 1
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

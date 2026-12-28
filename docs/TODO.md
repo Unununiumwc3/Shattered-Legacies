@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.88.3.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.0 (Stop 1).
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -63,10 +63,7 @@ the new factions and pairings (one drop per step, playtest after each).
 
 **The slot pool** (19.1)
 
-- [ai] **N96 -- Step 1: the list** (**READY**): every place that keeps something per slot -- file, field, how it is cleared. Plus the debug
-  line for P21 and P22. No change of behaviour.
-- [ai] **N97 -- Steps 2 to 5**: pool with P11 / P14, handover queue, giving back, kinds. P21 and P22 join after the check in game (19.1). P15 and P18
-  belong to Brann.
+- [ai] **N97 -- Steps 2 to 5**: `SlotPool` leasing (P11/P14, Forsaken first user) and N96 per-slot audit done in 0.89.0 Stop 1 (`DESIGN.md` 19.1). Remaining: release/return (7.4 Nazjatar), handover queue, kinds; P21 and P22 join after the check in game (19.1). P15 and P18 belong to Brann.
 - [ai] **N98 -- Step 6: Argent Dawn against the Scarlet Crusade** (19.3): Hearthglen against Tyr's Hand, second bases Light's Hope and Scarlet Harbour.
   [you] a place for the chapel (a screenshot is enough); the team: alone or North Alliance?
 
@@ -90,24 +87,9 @@ the new factions and pairings (one drop per step, playtest after each).
 
 **Bugs, cause found**
 
-- [ai] **N107 -- Temple of Atal'Hakkar** (`vP31`, 17792 / -15680; **READY** for the first part, 19.15): a capturable capital in the code (`NeutralLegends.SunkenTemple`), but Neutral Passive
-  on the map: units do not attack it by themselves, its aura has no owner, and bots skip it. Make it Neutral Hostile and capturable like the four other troll sites. Second part: the Atal'ai as
+- [you] **N107 -- Temple of Atal'Hakkar (second part)**: first part (`vP31` Neutral Hostile) done in 0.89.0 Stop 1. Second part: the Atal'ai as
   the fifth tribe with two units and a hero ([you] yes?).
-- [ai] **N108 -- Archaedas (`HZa2`), Shatter and Earthmeld** (**READY**):
-  - *Shatter* (`AZaf`) is made from the game's Reincarnation (`AOre`) and is ALSO done by our code: two systems for one death. The game's own
-    one can bring him back although all fragments died, or while ours is on cooldown. Base it on a passive without effect.
-  - Our code compares the damage BEFORE armor with his life, so he shatters from hits he would have survived. Use the final damage.
-  - The fragments may reform by hand only after 10 s, and after 12 s it happens by itself: the button is useful for 2 s. *Default*: by hand after
-    5 s, by itself after 15 s.
-  - *Earthmeld* (`AZah`) pauses him, so he cannot walk. *Default*: 8 s instead of 4, he walks (30% slower, through units), cannot attack or cast,
-    stays invulnerable, heals 30 per second instead of 60 (the same 240 in all).
-
-**Rebrand**
-
-- [ai] **N109 -- "Azeroth Coop: Shattered Legacies"** (**READY**, *decided*): with the next code drop. `Info.json` (map name, loading screen title; also
-  `zhCN`), `SlText.Title` and the guide's texts with their translations, `appsettings.json` (file name; *default* `AzerothCoop-ShatteredLegacies`), `README.md`,
-  `AGENTS.md`, `docs/TESTING.md`. "Botified Realm" goes. Stays: folders, namespaces, the log folder `ShatteredLegacies` (old logs and tools), the
-  notice that the map is an unofficial version of Warcraft Legacies.
+- [you] **Brann custom model/texture (0.89.0)**: `HZj0` currently uses `24p:H04Q`'s stock Rifleman model (`units\human\Rifleman\Rifleman.mdl`). Drop the Hiveworkshop Brann texture (`BrahnBronzebeard.blp`) + TurieL base model into `/home/agent/inbox/assets` when ready to install.
 
 ## Planned concepts (TODO.md only -- not yet implemented)
 

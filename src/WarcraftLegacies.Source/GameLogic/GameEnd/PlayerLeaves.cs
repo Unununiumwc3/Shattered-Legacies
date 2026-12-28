@@ -28,6 +28,13 @@ public static class PlayerLeaves
         player.DisplayTextTo(message);
       }
 
+      // [SL] (0.89.0): if a human Brann leaves, clean up his world NPCs/digs and switch him to support hero before bot takeover
+      if (WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot.SupportHero.TakeOver(triggerPlayer))
+      {
+        WarcraftLegacies.Source.Ai.AiAutopilot.TakeOverLeaver(triggerPlayer);
+        return;
+      }
+
       // [BOT] (0.39.2): the AI takes over the slot instead of defeating the faction -- the game stays
       // alive for the remaining players (Ai/AiAutopilot.cs). Falls back to WL's defeat if the AI declines.
       if (playerFaction != null && playerFaction.ScoreStatus != ScoreStatus.Defeated

@@ -89,6 +89,8 @@ internal sealed class MapBuildContext : MapCommandContext
       System.IO.Path.GetFileNameWithoutExtension(output) + "-" + Variant + System.IO.Path.GetExtension(output));
     AdvancedMapBuilderOptions.Patch3UnitDataPath = Paths.MapDataPathOptions.UnitDataPath + "." + Variant;
     AdvancedMapBuilderOptions.Patch3AbilityDataPath = Paths.MapDataPathOptions.AbilityDataPath + "." + Variant;
+    AdvancedMapBuilderOptions.Patch3ItemDataPath = Paths.MapDataPathOptions.ItemDataPath + "." + Variant;
+    AdvancedMapBuilderOptions.Patch3BuffDataPath = Paths.MapDataPathOptions.BuffDataPath + "." + Variant;
     Console.WriteLine("Building the patch 3.0 variant (game data version Forsaken Kingdom).");
   }
 }

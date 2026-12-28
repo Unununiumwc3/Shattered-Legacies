@@ -1,0 +1,156 @@
+using MacroTools.ControlPoints;
+using WarcraftLegacies.Source.Ai;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
+{
+  // 0.89.0: single damage handler for Brann and his Titan Watcher (BRANN_PLAN.md 9.2 Relic Savant, 9.4 Damage Rules).
+  // Pure multiplier helpers allow headless verification without the WC3 engine.
+  internal static class DamageRules
+  {
+    private static trigger _dmgTrig;
+
+    internal static void Setup()
+    {
+      if (_dmgTrig != null)
+      {
+        return;
+      }
+
+      AdventurerConfig.EnsureIds();
+      _dmgTrig = CreateTrigger();
+      for (var i = 0; i < 24; i++)
+      {
+        TriggerRegisterPlayerUnitEvent(_dmgTrig, Player(i), EVENT_PLAYER_UNIT_DAMAGING, null);
+      }
+
+      TriggerRegisterPlayerUnitEvent(_dmgTrig, Player(PLAYER_NEUTRAL_AGGRESSIVE), EVENT_PLAYER_UNIT_DAMAGING, null);
+      TriggerAddAction(_dmgTrig, () => AiApi.Safe("brann damage rules", OnDamaging));
+    }
+
+    internal static float ComputeBrannOutgoing(bool targetIsPlayer, bool targetIsHero, bool targetIsStructure,
+      bool targetIsCp, int relicLevel, int collectionsDone)
+    {
+      if (targetIsCp)
+      {
+        return AdventurerConfig.DmgVsCp;
+      }
+
+      if (targetIsPlayer)
+      {
+        if (targetIsStructure)
+        {
+          return AdventurerConfig.DmgVsStructure;
+        }
+
+        return targetIsHero ? AdventurerConfig.DmgVsPlayerHero : AdventurerConfig.DmgVsPlayerUnit;
+      }
+
+      // PvE: creeps, constructs, bosses -> Relic Savant applies (B 9.2, G10)
+      var bonus = 0f;
+      if (relicLevel >= 1 && relicLevel <= AdventurerConfig.RelicBonusDmg.Length)
+      {
+        bonus = AdventurerConfig.RelicBonusDmg[relicLevel - 1];
+      }
+
+      var col = collectionsDone > AdventurerConfig.MaxCollectionBonusPct
+        ? AdventurerConfig.MaxCollectionBonusPct
+        : (collectionsDone < 0 ? 0 : collectionsDone);
+      return 1f + bonus + col * 0.01f;
+    }
+
+    internal static float ComputeBrannIncoming(bool attackerIsPlayer, int relicLevel, int collectionsDone)
+    {
+      if (attackerIsPlayer)
+      {
+        return 1f;
+      }
+
+      var red = 0f;
+      if (relicLevel >= 1 && relicLevel <= AdventurerConfig.RelicReduceTaken.Length)
+      {
+        red = AdventurerConfig.RelicReduceTaken[relicLevel - 1];
+      }
+
+      var col = collectionsDone > AdventurerConfig.MaxCollectionBonusPct
+        ? AdventurerConfig.MaxCollectionBonusPct
+        : (collectionsDone < 0 ? 0 : collectionsDone);
+      var factor = 1f - red - col * 0.01f;
+      return factor < 0.5f ? 0.5f : factor;
+    }
+
+    internal static float ComputeWatcherOutgoing(bool targetIsPlayer, bool targetIsStructure)
+    {
+      if (targetIsStructure)
+      {
+        return 0f;
+      }
+
+      return targetIsPlayer ? AdventurerConfig.WatcherVsPlayerUnit : 1f;
+    }
+
+    private static void OnDamaging()
+    {
+      if (!AdventurerState.Active)
+      {
+        return;
+      }
+
+      var src = GetEventDamageSource();
+      var dst = BlzGetEventDamageTarget();
+      if (src == null || dst == null)
+      {
+        return;
+      }
+
+      var dmg = GetEventDamage();
+      if (dmg <= 0f)
+      {
+        return;
+      }
+
+      var srcType = GetUnitTypeId(src);
+      var dstType = GetUnitTypeId(dst);
+
+      // Track combat timestamps for Beacon out-of-combat heal and dismount Saddle Up on damage
+      BrannSpells.NoteUnitDamaged(dst);
+      if (dst == AdventurerState.Hero)
+      {
+        SaddleUp.OnHeroDamaged();
+      }
+
+      if (srcType == AdventurerConfig.BrannHeroId && GetOwningPlayer(src) == AdventurerState.Owner)
+      {
+        var dstOwner = GetPlayerId(GetOwningPlayer(dst));
+        var isPlayer = dstOwner >= 0 && dstOwner < 24;
+        var isCp = AiApi.SafeCp(dstType) != null;
+        var isHero = IsUnitType(dst, UNIT_TYPE_HERO);
+        var isStruct = IsUnitType(dst, UNIT_TYPE_STRUCTURE);
+        var lvl = GetUnitAbilityLevel(src, AdventurerConfig.RelicSavantId);
+        var mult = ComputeBrannOutgoing(isPlayer, isHero, isStruct, isCp, lvl, AdventurerState.CollectionsCompleted);
+        BlzSetEventDamage(dmg * mult);
+        return;
+      }
+
+      if (srcType == AdventurerConfig.WatcherUnitId && GetOwningPlayer(src) == AdventurerState.Owner)
+      {
+        var dstOwner = GetPlayerId(GetOwningPlayer(dst));
+        var isPlayer = dstOwner >= 0 && dstOwner < 24;
+        var isStruct = IsUnitType(dst, UNIT_TYPE_STRUCTURE);
+        BlzSetEventDamage(dmg * ComputeWatcherOutgoing(isPlayer, isStruct));
+        return;
+      }
+
+      if (dstType == AdventurerConfig.BrannHeroId && GetOwningPlayer(dst) == AdventurerState.Owner)
+      {
+        var srcOwner = GetPlayerId(GetOwningPlayer(src));
+        var isPlayer = srcOwner >= 0 && srcOwner < 24;
+        var lvl = GetUnitAbilityLevel(dst, AdventurerConfig.RelicSavantId);
+        var mult = ComputeBrannIncoming(isPlayer, lvl, AdventurerState.CollectionsCompleted);
+        if (mult < 0.999f)
+        {
+          BlzSetEventDamage(dmg * mult);
+        }
+      }
+    }
+  }
+}

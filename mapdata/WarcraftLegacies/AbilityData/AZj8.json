@@ -1,0 +1,111 @@
+{
+  "OldId": "ACtb",
+  "NewId": "AZj8",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 2
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Concussive Stun"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Dummy)"
+    },
+    {
+      "Id": "Ctb1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ctb1",
+      "Level": 2,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "adur",
+      "Level": 1,
+      "Type": 2,
+      "Value": 0.4
+    },
+    {
+      "Id": "adur",
+      "Level": 2,
+      "Type": 2,
+      "Value": 0.25
+    },
+    {
+      "Id": "ahdu",
+      "Level": 1,
+      "Type": 2,
+      "Value": 0.25
+    },
+    {
+      "Id": "ahdu",
+      "Level": 2,
+      "Type": 2,
+      "Value": 0.25
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "amcs",
+      "Level": 2,
+      "Value": 0
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 2,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "aran",
+      "Level": 1,
+      "Type": 2,
+      "Value": 9999.0
+    },
+    {
+      "Id": "aran",
+      "Level": 2,
+      "Type": 2,
+      "Value": 9999.0
+    },
+    {
+      "Id": "atar",
+      "Level": 1,
+      "Type": 3,
+      "Value": "ground,air,enemy,neutral,organic,mechanical"
+    },
+    {
+      "Id": "atar",
+      "Level": 2,
+      "Type": 3,
+      "Value": "ground,air,enemy,neutral,organic,mechanical"
+    }
+  ]
+}

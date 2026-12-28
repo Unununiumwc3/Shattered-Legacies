@@ -1,0 +1,63 @@
+using System.Collections.Generic;
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
+{
+  // 0.89.0: BRANN dump section (BRANN_PLAN.md C.6 rule 9, step 1).
+  // Reports level, gold, Favor, deaths and killers, distance walked, digs, Odd Jobs and Patch3 bag state.
+  internal static class AdventurerDump
+  {
+    private static bool _registered;
+
+    internal static void Setup()
+    {
+      if (_registered)
+      {
+        return;
+      }
+
+      _registered = true;
+      AiApi.AddDumpSection("BRANN", Write);
+    }
+
+    private static void Write(List<string> lines, int turn)
+    {
+      if (!AdventurerState.Active || AdventurerState.Owner == null)
+      {
+        lines.Add("brann=inactive (slot closed or Features.Brann=false)");
+        return;
+      }
+
+      var owner = AdventurerState.Owner;
+      var hero = AdventurerState.Hero;
+      var lvl = hero != null && GetUnitTypeId(hero) != 0 ? GetHeroLevel(hero) : 0;
+      var gold = GetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD);
+      var favor = Favor.Get();
+
+      lines.Add("mode=" + (AdventurerState.IsHuman ? "human" : "support-bot")
+                + " level=" + I2S(lvl)
+                + " gold=" + I2S(gold)
+                + " favor=" + I2S(favor)
+                + " deaths=" + I2S(AdventurerState.Deaths)
+                + " distance=" + I2S(R2I(AdventurerState.DistanceWalked))
+                + " digs=" + I2S(AdventurerState.DigsCompleted)
+                + " oddJobs=" + I2S(AdventurerState.OddJobsCompleted)
+                + " collections=" + I2S(AdventurerState.CollectionsCompleted)
+                + " patch3Bag=" + (HeroBag.IsPatch3 ? "1" : "0")
+                + " hearth=" + AdventurerState.LastWorkshopName);
+
+      if (AdventurerState.Killers.Count > 0)
+      {
+        var list = "";
+        for (var i = 0; i < AdventurerState.Killers.Count; i++)
+        {
+          list += (i > 0 ? ", " : "") + AdventurerState.Killers[i];
+        }
+
+        lines.Add("killers=" + list);
+      }
+    }
+  }
+}

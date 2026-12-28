@@ -1,0 +1,33 @@
+# key	speaker	channel	audience	text
+# Stop 1 story lines for Brann Bronzebeard (BRANN_PLAN.md 17.4, 17.8, 12.4, step 1 & step 2)
+n1.intro	High Explorer Magellas	Say	brann	The League has no gold, no army and one working ram, Brann. Try to bring back at least the ram.
+j1.open	Brann Bronzebeard	Page	brann	Bought a map of the whole world for two silver. Now I know why. Half of it is holes. Well. Somebody has to fill them in, and I've got a pick.
+j1.done	Brann Bronzebeard	Page	brann	Under the dust in Loch Modan: a metal frame, sixteen fields, all empty. It hums when I hold it north. I do not think a dwarf made this.
+ws.ironforge	Forge Master	Say	brann	The great forge is warm, Master Bronzebeard. Bring us old iron and we will make it honest again.
+ws.dalaran	Dalaran Quartermaster	Say	brann	Keep the mud off the carpets, Brann. The Kirin Tor still remembers the last time you brought a box from Uldaman.
+ws.bootybay	Booty Bay Tinker	Say	brann	Coin up front, questions never. If it ticks, point it away from the harbour.
+ws.gadgetzan	Gadgetzan Smith	Say	brann	Sand in the gears is extra, dwarf. Still cheaper than dying in Tanaris.
+dock.r1	Menethil Harbourmaster	Say	brann	Ferry to Theramore leaves on the tide. Two Favor, no luggage that bites.
+dock.r2	Booty Bay Captain	Say	brann	Cross to Ratchet? Keep your hat down and your hands off the rum.
+dock.r5	Goblin Aeronaut	Say	brann	Ratchet to Gadgetzan! Mostly in one piece, usually on the same day.
+dock.r6	Gryphon Master	Say	brann	Aerie Peak and back. Ironforge pays the feed while both towers stand.
+dock.r7	Ledge Guide	Say	brann	The Span is shut, not the goat path below it. Keep your feet inside the rope.
+odd.witness	Royal Surveyor	Say	brann	Boundary stones. Four of them. No, there is no treasure under them. People always ask.
+odd.done	Royal Surveyor	Say	brann	Four stones logged. One Favor, fifteen gold, and a very dull page in the ledger.
+clue.dwarven.1	Field Note	Note	brann	An old Khaz Modan survey mark -- follow the stone road into the hills and bring your tripod.
+clue.dwarven.2	Field Note	Note	brann	Dwarven chisel marks in the cliff wall point toward a buried cache nearby.
+clue.troll.1	Field Note	Note	brann	Where the serpent sleeps under green water, six stones still bow to it.
+clue.troll.2	Field Note	Note	brann	Weathered sandstone steps and mossy masks mark a forgotten troll shrine.
+clue.kaldorei.1	Field Note	Note	brann	Silver pillars half swallowed by roots -- older than any human kingdom.
+clue.kaldorei.2	Field Note	Note	brann	Moon-carved marble lies beneath the canopy; the Beacon will wake its runes.
+clue.vrykul.1	Field Note	Note	brann	Iron rings hammered into frozen rock by hands twice the size of mine.
+clue.vrykul.2	Field Note	Note	brann	A northman cairn overlooking the snow -- something sleeps beneath the stones.
+clue.highborne.1	Field Note	Note	brann	Cracked arcane tiles still hum when you step across them in the right order.
+clue.highborne.2	Field Note	Note	brann	Blue glass shards from the Sundering point straight toward an intact vault.
+clue.tolvir.1	Field Note	Note	brann	Sun-bleached obelisk fragments half buried in the desert wind.
+clue.tolvir.2	Field Note	Note	brann	Cat-headed stonework aligned to noon -- somebody hid a reliquary here.
+clue.human.1	Field Note	Note	brann	A rusted crest of the old kingdoms, nailed to a fence post nobody mends anymore.
+clue.human.2	Field Note	Note	brann	Cellar stones from a burned manor -- the strongbox is still under the ash.
+clue.titan.1	Field Note	Note	brann	Same metal, same hum. Cut on a bench older than the mountains around it.
+clue.titan.2	Field Note	Note	brann	Geometric grooves in the bedrock -- too straight for nature, too deep for dwarves.
+bag.tip	High Explorer Magellas	Note	brann	Tip: Your backpack holds 30 spare items and 9 equipment slots. Items in the bag give no bonus until equipped.

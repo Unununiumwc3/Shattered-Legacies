@@ -130,44 +130,48 @@ public sealed class IronforgeFaction : Faction
     });
     AddQuest(questDarkIron);
 
-    var explorersLeagueOne = new QuestExplorersLeagueFoundation();
-    explorersLeagueOne.AddObjective(new ObjectiveQuestComplete(questDominion)
+    // [SL] (0.89.0): when a human plays Brann (P18), the three Explorers' League quests are replaced by Brann's system
+    if (!WarcraftLegacies.Source.ShatteredLegacies.Adventurer.AdventurerState.IsHumanInLobby())
     {
-      Progress = QuestProgress.Undiscovered,
-      ShowsInQuestLog = false,
-      ShowsInPopups = false
-    });
+      var explorersLeagueOne = new QuestExplorersLeagueFoundation();
+      explorersLeagueOne.AddObjective(new ObjectiveQuestComplete(questDominion)
+      {
+        Progress = QuestProgress.Undiscovered,
+        ShowsInQuestLog = false,
+        ShowsInPopups = false
+      });
 
-    AddQuest(explorersLeagueOne);
+      AddQuest(explorersLeagueOne);
 
-    var explorersLeagueTwo = new QuestExplorersLeagueKalimdorExpedition();
-    explorersLeagueTwo.AddObjective(new ObjectiveQuestComplete(explorersLeagueOne)
-    {
-      Progress = QuestProgress.Undiscovered,
-      ShowsInQuestLog = false,
-      ShowsInPopups = false
-    });
+      var explorersLeagueTwo = new QuestExplorersLeagueKalimdorExpedition();
+      explorersLeagueTwo.AddObjective(new ObjectiveQuestComplete(explorersLeagueOne)
+      {
+        Progress = QuestProgress.Undiscovered,
+        ShowsInQuestLog = false,
+        ShowsInPopups = false
+      });
 
-    AddQuest(explorersLeagueTwo);
+      AddQuest(explorersLeagueTwo);
 
-    var missingArtifacts = new int[]
-    {
-      ITEM_I01A_DEMON_SOUL,
-      ITEM_I00F_GLOVES_OF_AHN_QIRAJ,
-      ITEM_I00Z_THUNDERFURY,
-      ITEM_I01T_FANDRAL_S_FLAMESCYTHE
-    };
+      var missingArtifacts = new int[]
+      {
+        ITEM_I01A_DEMON_SOUL,
+        ITEM_I00F_GLOVES_OF_AHN_QIRAJ,
+        ITEM_I00Z_THUNDERFURY,
+        ITEM_I01T_FANDRAL_S_FLAMESCYTHE
+      };
 
-    var questExpedition = new QuestExpedition(
-      missingArtifacts[GetRandomInt(0, missingArtifacts.Length - 1)]);
+      var questExpedition = new QuestExpedition(
+        missingArtifacts[GetRandomInt(0, missingArtifacts.Length - 1)]);
 
-    questExpedition.AddObjective(new ObjectiveQuestComplete(explorersLeagueOne)
-    {
-      Progress = QuestProgress.Undiscovered,
-      ShowsInQuestLog = false,
-      ShowsInPopups = false
-    });
-    AddQuest(questExpedition);
+      questExpedition.AddObjective(new ObjectiveQuestComplete(explorersLeagueOne)
+      {
+        Progress = QuestProgress.Undiscovered,
+        ShowsInQuestLog = false,
+        ShowsInPopups = false
+      });
+      AddQuest(questExpedition);
+    }
 
     AddQuest(new QuestExtractSunwellVial(
       AllLegends.Quel.Sunwell,

@@ -2,7 +2,22 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ashtongue;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Centaur;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Dragonmaw;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.EbonBlade;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Ethereals;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnterprise;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Zandalari;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 {
@@ -58,37 +73,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         { "Druids", UNIT_N01P_NORDRASSIL },
         { "Sentinels", UNIT_N09D_AUBERDINE },
         { "Orcish Horde", UNIT_N07P_ORGRIMMAR },
+        { "Frostwolf", UNIT_N07P_ORGRIMMAR },
+        { "Warsong", UNIT_N07P_ORGRIMMAR },
         { "Tauren Tribes", UNIT_N03M_THUNDERBLUFF },
-        { "Darkspear Tribe", UNIT_N02V_ECHO_ISLES },
-        { "Zandalari Empire", UNIT_N050_ZULDAZAR },
+        { ZandalariFaction.FactionName, UNIT_N02V_ECHO_ISLES },
+        { ZandalariFaction.ZandalariName, UNIT_N050_ZULDAZAR },
         { "Scourge", UNIT_N04R_ICECROWN_CITADEL },
         { "Legion", DungeonObjects.LegionStronghold },
         { "Fel Horde", UNIT_N09Y_KIL_SORROW_FORTRESS },
         { "Illidan", UNIT_N00I_BLACK_TEMPLE },
         { "Black Empire", FourCC("nNya") },
         { "Ahn'qiraj", FourCC("nLSE") },
-        { "Twillight", DungeonObjects.DeepholmCore },
+        { TwilightHammerFaction.FactionName, DungeonObjects.DeepholmCore },
         { "Sunfury", UNIT_N02O_NETHERSTORM },
         { "Gilneas", UNIT_N046_GILNEAS_CITY },
         { "Scarlet Crusade", UNIT_N02W_TYR_S_HAND },
         { "Corrupted Crusade", UNIT_N02W_TYR_S_HAND },
-        { "Forsaken", DungeonObjects.Undercity },
-        { "Bilgewater Cartel", UNIT_N04Z_KEZAN },
-        { "Dark Iron", DungeonObjects.ThroneRoom },
-        { "Dragonmaw Clan", UNIT_N08T_DRAGONMAW_PORT },
-        { "Ashtongue Deathsworn", UNIT_N00I_BLACK_TEMPLE },
-        { "Naga of Azshara", DungeonObjects.EternalPalace },
+        { ForsakenConfig.Name, DungeonObjects.Undercity },
+        { KezanEnterpriseConfig.Name, UNIT_N04Z_KEZAN },
+        { DarkIronFaction.FactionName, DungeonObjects.ThroneRoom },
+        { DragonmawFaction.FactionName, UNIT_N08T_DRAGONMAW_PORT },
+        { AshtongueConfig.Name, UNIT_N00I_BLACK_TEMPLE },
+        { AshtongueConfig.FinalName, UNIT_N00I_BLACK_TEMPLE },
+        { NazjatarFaction.FactionName, DungeonObjects.EternalPalace },
         { "Skywall", UNIT_NVXP_THE_VORTEX_PINNACLE },
-        { "Draenei", UNIT_N02O_NETHERSTORM },
+        { "The Exodar", UNIT_N0BL_EXODAR_REGALIS },
+        { SatyrConfig.Name, SatyrConfig.SeatCp },
+        { EtherealFaction.FactionName, UNIT_N02O_NETHERSTORM },
       };
 
-      // Camp/hero-only fallbacks that do not rely on standard town halls
+      // Camp/hero-only fallbacks and factions that do not rely on standard town halls
       _noHallFactions = new HashSet<string>
       {
-        "Knights of the Ebon Blade",
-        "Defias Brotherhood",
-        "Centaur Khans",
-        "Furbolgs",
+        EbonBladeFaction.FactionName,
+        DefiasFaction.FactionName,
+        CentaurFaction.FactionName,
+        FurbolgFaction.FactionName,
+        BrannFaction.FactionName,
       };
 
       _extraHalls = new HashSet<int>
@@ -143,7 +164,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         var p = Player(pid);
         var pd = p.GetPlayerData();
         var fac = pd.Faction;
-        if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated || !AiApi.IsActive(p))
+        if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated || !AiApi.IsActive(p)
+            || fac.Name == BrannFaction.FactionName)
         {
           _zeroSecs[pid] = 0f;
           continue;

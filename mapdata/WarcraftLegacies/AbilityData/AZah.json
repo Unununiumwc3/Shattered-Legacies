@@ -105,7 +105,7 @@
     {
       "Level": 1,
       "Id": "aub1",
-      "Value": "Archaedas sinks into the stone beneath him for 4 seconds, becoming invulnerable and regenerating 60 hit points per second.",
+      "Value": "Archaedas melds with the stone for 8 seconds, becoming invulnerable, regenerating 30 hit points per second, and walking 30% slower through units without attacking or casting.",
       "Type": 3
     }
   ]

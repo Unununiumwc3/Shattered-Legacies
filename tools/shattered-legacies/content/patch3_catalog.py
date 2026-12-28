@@ -129,7 +129,7 @@ def main(args):
         import_index(args[1])
     data = rows()
     known = {r[0]: r for r in data}
-    taken = {p.stem for f in ("UnitData", "AbilityData", "ItemData", "UpgradeData", "BuffData") for p in (MAP / f).glob("*.json")}
+    taken = {p.stem.lower() for f in ("UnitData", "AbilityData", "ItemData", "UpgradeData", "BuffData", "DoodadData", "DestructableData") for p in (MAP / f).glob("*.json")}
     for folder in ("UnitData.patch3", "AbilityData.patch3"):
         for old in (MAP / folder).glob("*.json"):
             old.unlink()
@@ -138,12 +138,12 @@ def main(args):
     n = 0
     used = set()
     for hero, (base, title, name, inventory, spells) in HEROES.items():
-        assert hero not in taken, hero
+        assert hero.lower() not in taken, hero
         ids = []
         for source, key, extra in spells:
             code = "AZ4" + digits[n]  # AZr? until 0.88.3: AZrf is a buff of ours; a digit has no lower-case twin
             n += 1
-            assert code not in taken, code
+            assert code.lower() not in taken, code
             used.add(source)
             x, y = KEYS[key]
             slot = len(ids)

@@ -1,0 +1,58 @@
+{
+  "OldId": "ches",
+  "NewId": "IZj6",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Tol'vir Relic"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 80
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNChestOfGold.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Tol'vir Relic"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "A gilded desert seal from Uldum. Counts toward the Tol'vir collection. Spare relics sell for 40 gold."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
+{
+  // 0.89.0: all ids, slots and tuning numbers for Brann Bronzebeard (BRANN_PLAN.md sections 2, 3, 9, 10, 11, 12, C.5).
+  internal static class AdventurerConfig
+  {
+    // X2 (PLAN_0.89): Brann owns P18 (index 17) as his lobby slot; P15 (index 14) is reserved for the Legion impostor
+    // (undefined in the lobby, Stop 3). The slot pool keeps P11 (10), P14 (13), P21 (20), P22 (21).
+    internal const int BrannSlot = 17;
+    internal const int ImpostorSlot = 14;
+
+    internal const float IronforgeX = 11232f;
+    internal const float IronforgeY = -4736f;
+    internal const float MagellasX = 11072f;
+    internal const float MagellasY = -4736f;
+
+    // Resources (B 3.1, 3.2)
+    internal const int StartGold = 50;
+    internal const int StipendPerTurn = 10;
+    internal const int StartFavor = 3;
+    internal const int FavorCap = 15;
+    internal const int DigFavor = 1;
+    internal const int DigXp = 150;
+    internal const int OddJobFavor = 1;
+    internal const int OddJobGold = 15;
+
+    // Revival (B 2.5)
+    internal const float ReviveBaseSeconds = 20f;
+    internal const float RevivePerLevelSeconds = 4f;
+    internal const float ReviveMaxSeconds = 90f;
+    internal const int ReviveGoldPerLevel = 5;
+
+    // Damage multipliers (B 9.4)
+    internal const float DmgVsPlayerUnit = 0.7f;
+    internal const float DmgVsPlayerHero = 0.6f;
+    internal const float DmgVsStructure = 0.25f;
+    internal const float DmgVsCp = 0.5f;
+    internal const float DmgVsBoss = 1.0f;
+    internal const float WatcherVsPlayerUnit = 0.5f;
+
+    // Kit numbers (B 9.2)
+    internal static int[] BlunderbussDamage = { 100, 160, 220, 280 };
+    internal static float[] BeaconRadius = { 500f, 550f, 600f, 650f };
+    internal static float[] BeaconDuration = { 60f, 75f, 90f, 105f };
+    internal static float[] BeaconHealPct = { 0.01f, 0.015f, 0.02f, 0.025f };
+    internal const int BeaconMaxAllies = 8;
+    internal const float BeaconRecallRange = 3000f;
+    internal const float BeaconRecallChannel = 4f;
+
+    internal static float[] RelicBonusDmg = { 0.16f, 0.24f, 0.32f, 0.40f };
+    internal static float[] RelicReduceTaken = { 0.05f, 0.10f, 0.15f, 0.20f };
+    internal const int MaxCollectionBonusPct = 8;
+
+    internal static int[] WatcherHp = { 1200, 2000, 2800 };
+    internal static int[] WatcherDamage = { 30, 45, 60 };
+    internal const float WatcherDuration = 40f;
+
+    internal const float SaddleChannelSec = 3f;
+    internal const float SaddleSpeed = 400f;
+    internal const float BaseSpeed = 255f;
+    internal const float SaddleCooldownSec = 15f;
+
+    // Cached FourCC ids (non-readonly for CSharp.lua)
+    internal static int BrannHeroId;
+    internal static int BeaconUnitId;
+    internal static int WatcherUnitId;
+    internal static int WorkshopUnitId;
+    internal static int DockMasterUnitId;
+    internal static int MarkerUnitId;
+    internal static int MagellasUnitId;
+    internal static int GuardianUnitId;
+    internal static int StalkerUnitId;
+    internal static int TestTransporterId;
+    internal static int TestUnseenId;
+
+    internal static int BlunderbussId;
+    internal static int BeaconAbilId;
+    internal static int RelicSavantId;
+    internal static int WatcherAbilId;
+    internal static int SurveyAbilId;
+    internal static int SaddleUpId;
+    internal static int WatcherSlamId;
+    internal static int BeaconRecallId;
+    internal static int BlunderbussStunId;
+    internal static int WatcherStunId;
+    internal static int TimedLifeBuffId;
+
+    internal static int ClawItemId;
+    internal static int[] RelicItemIds;
+
+    internal static void EnsureIds()
+    {
+      if (BrannHeroId != 0)
+      {
+        return;
+      }
+
+      BrannHeroId = FourCC("HZj0");
+      BeaconUnitId = FourCC("hZj7");
+      WatcherUnitId = FourCC("hZja");
+      WorkshopUnitId = FourCC("hZjb");
+      DockMasterUnitId = FourCC("hZjg");
+      MarkerUnitId = FourCC("hZjh");
+      MagellasUnitId = FourCC("eZj1");
+      GuardianUnitId = FourCC("nZjk");
+      StalkerUnitId = FourCC("nZjm");
+      TestTransporterId = FourCC("hZjt");
+      TestUnseenId = FourCC("nZju");
+
+      BlunderbussId = FourCC("AZj0");
+      BeaconAbilId = FourCC("AZj1");
+      RelicSavantId = FourCC("AZj2");
+      WatcherAbilId = FourCC("AZj3");
+      SurveyAbilId = FourCC("AZj4");
+      SaddleUpId = FourCC("AZj5");
+      WatcherSlamId = FourCC("AZj6");
+      BeaconRecallId = FourCC("AZj7");
+      BlunderbussStunId = FourCC("AZj8");
+      WatcherStunId = FourCC("AZj9");
+      TimedLifeBuffId = FourCC("BTLF");
+
+      ClawItemId = FourCC("IZj0");
+      RelicItemIds = new[]
+      {
+        FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),
+        FourCC("IZj5"), FourCC("IZj6"), FourCC("IZj7"), FourCC("IZj8"),
+      };
+    }
+  }
+}

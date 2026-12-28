@@ -30,8 +30,8 @@ cd $repo
 ### The patch 3.0 variant (0.88.3)
 
 `dotnet WarcraftLegacies.CLI.dll json-to-w3x publish WarcraftLegacies --variant patch3` builds
-`ShatteredLegacies-BotifiedRealm-v<version>-patch3.w3x` beside the normal map: game data version "Forsaken Kingdom" plus the
-units and abilities of `mapdata/WarcraftLegacies/UnitData.patch3` and `AbilityData.patch3` (written by
+`AzerothCoop-ShatteredLegacies-v<version>-patch3.w3x` beside the normal map: game data version "Forsaken Kingdom" plus the
+objects of `mapdata/WarcraftLegacies/{UnitData,AbilityData,ItemData,BuffData}.patch3` (written by
 `tools/shattered-legacies/content/patch3_catalog.py`, which rewrites both folders: change the script, not the files). These are added after the object data migrations (War3Api.Object does not
 know 3.0 objects), so state every field there by hand. Works together with `--locale`.
 

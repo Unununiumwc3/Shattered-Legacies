@@ -1,0 +1,157 @@
+{
+  "OldId": "AEev",
+  "NewId": "AZj2",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "arlv",
+      "Value": 1
+    },
+    {
+      "Id": "alsk",
+      "Value": 2
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Relic Savant"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\PassiveButtons\\PASBTNElunesBlessing.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNElunesBlessing.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 2
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Relic Savant - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Brann deals bonus damage to creeps, constructs and bosses and takes reduced damage from them. Has no effect against player units. Each completed relic collection adds +1% to both (up to +8%).|n|n|cffffcc00Level 1|r - +16% damage, -5% taken.|n|cffffcc00Level 2|r - +24% damage, -10% taken.|n|cffffcc00Level 3|r - +32% damage, -15% taken.|n|cffffcc00Level 4|r - +40% damage, -20% taken."
+    },
+    {
+      "Id": "Eev1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Eev1",
+      "Level": 2,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Eev1",
+      "Level": 3,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Eev1",
+      "Level": 4,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Relic Savant - [|cffffcc00Level 1|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 2,
+      "Type": 3,
+      "Value": "Relic Savant - [|cffffcc00Level 2|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 3,
+      "Type": 3,
+      "Value": "Relic Savant - [|cffffcc00Level 3|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 4,
+      "Type": 3,
+      "Value": "Relic Savant - [|cffffcc00Level 4|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Deals +16% damage to creeps, constructs and bosses and takes 5% less damage from them. No effect against player units."
+    },
+    {
+      "Id": "aub1",
+      "Level": 2,
+      "Type": 3,
+      "Value": "Deals +24% damage to creeps, constructs and bosses and takes 10% less damage from them. No effect against player units."
+    },
+    {
+      "Id": "aub1",
+      "Level": 3,
+      "Type": 3,
+      "Value": "Deals +32% damage to creeps, constructs and bosses and takes 15% less damage from them. No effect against player units."
+    },
+    {
+      "Id": "aub1",
+      "Level": 4,
+      "Type": 3,
+      "Value": "Deals +40% damage to creeps, constructs and bosses and takes 20% less damage from them. No effect against player units."
+    }
+  ]
+}

@@ -8,11 +8,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   /// 0.87.0 (N48 Archaedas): Runtime spell handlers for Archaedas (HZa2):
   ///   - Q AZac Awaken the Watchers: summons 1/2/2/3 Stone Watchers (nZa8, 45 s timed life).
   ///   - W AZad Bouncing Boulder: bounces across 2/3/4/5 enemies, damaging and stunning with AZh0 (ORDER_CREEP_THUNDERBOLT).
-  ///   - R AZaf Shatter + AZag Reform: on fatal blow (120 s cd), hides Archaedas and spawns 2/3/4 Earthen Fragments (nZa7)
-  ///     with no Earthmeld; fragments younger than 10 s cannot split or reform early; surviving fragments reform Archaedas
-  ///     via Reform (AZag, autocast) or after 12 s.
-  ///   - Z AZah Earthmeld (small default): 4 s invulnerable stone burrow + 60 HP/s heal WITHOUT disabling pathing or
-  ///     crossing void.
+  ///   - R AZaf Shatter + AZag Reform: passive hero base (AEev 0% evasion) so engine Reincarnation cannot double-fire.
+  ///     On fatal post-armor blow (EVENT_PLAYER_UNIT_DAMAGED, 120 s cd), hides Archaedas and spawns 2/3/4 Earthen
+  ///     Fragments (nZa7); fragments can reform manually after 5 s via Reform (AZag) or automatically after 15 s.
+  ///   - Z AZah Earthmeld: 8 s invulnerable stone-walk (30% slower, walks through units via Aeth, cannot attack or cast)
+  ///     healing 30 HP/s (240 HP total).
   /// </summary>
   internal static class ArchaedasSpells
   {
@@ -25,14 +25,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static readonly int FragmentId = FourCC("nZa7");
     private static readonly int WatcherId = FourCC("nZa8");
     private static readonly int TimedLifeBuff = FourCC("BTLF");
+    private static readonly int GhostVisibleId = FourCC("Aeth");
 
     private const float ShatterCooldown = 120f;
-    private const float FragmentMinAge = 10f;
-    private const float ReformAutoTime = 12f;
+    private const float FragmentMinAge = 5f;
+    private const float ReformAutoTime = 15f;
+    private const float EarthmeldDuration = 8f;
+    private const float EarthmeldSlowFactor = 0.7f;
+    private const float EarthmeldHealPerTick = 15f; // 30 HP/s at 0.5 s ticks = 240 HP over 8 s
 
     private static float _clock;
     private static float _shatterReadyAt;
     private static bool _shattered;
+    private static bool _earthmelded;
     private static unit? _shatteredHero;
     private static float _shatterStart;
     private static readonly List<unit> Fragments = new();
@@ -48,7 +53,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         var p = Player(i);
         TriggerRegisterPlayerUnitEvent(castTrig, p, EVENT_PLAYER_UNIT_SPELL_EFFECT, null);
-        TriggerRegisterPlayerUnitEvent(dmgTrig, p, EVENT_PLAYER_UNIT_DAMAGING, null);
+        // N108: EVENT_PLAYER_UNIT_DAMAGED compares final post-armor damage against remaining life
+        TriggerRegisterPlayerUnitEvent(dmgTrig, p, EVENT_PLAYER_UNIT_DAMAGED, null);
       }
 
       TriggerAddAction(castTrig, () =>
@@ -217,42 +223,60 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       });
     }
 
-    // Small Earthmeld default: 4 s invulnerable stone burrow + 60 HP/s heal WITHOUT disabling pathing or crossing void.
+    // 0.89.0 (N108): 8 s invulnerable stone-walk (30% slower, walks through units via Aeth, cannot attack or cast,
+    // heals 30 HP/s = 240 HP total).
     private static void OnEarthmeld()
     {
       var caster = GetTriggerUnit();
-      if (caster == null || GetUnitTypeId(caster) != ArchaedasEvent.ArchaedasId)
+      if (caster == null || GetUnitTypeId(caster) != ArchaedasEvent.ArchaedasId || _earthmelded)
       {
         return;
       }
 
-      PauseUnit(caster, true);
+      _earthmelded = true;
+      var baseSpeed = GetUnitDefaultMoveSpeed(caster);
       SetUnitInvulnerable(caster, true);
+      UnitAddAbility(caster, GhostVisibleId);
+      SetUnitMoveSpeed(caster, baseSpeed * EarthmeldSlowFactor);
+      BlzSetUnitWeaponBooleanField(caster, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, false);
+      BlzSetUnitWeaponBooleanField(caster, UNIT_WEAPON_BF_ATTACKS_ENABLED, 1, false);
+      BlzUnitDisableAbility(caster, AwakenId, true, false);
+      BlzUnitDisableAbility(caster, BoulderId, true, false);
+      BlzUnitDisableAbility(caster, EarthmeldId, true, false);
       SetUnitVertexColor(caster, 140, 140, 140, 150);
       DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl",
         GetUnitX(caster), GetUnitY(caster)));
 
       var ticks = 0;
+      var maxTicks = R2I(EarthmeldDuration * 2f); // 16 ticks = 8 s
       AiRepeat? poll = null;
       poll = AiApi.Every("archaedas earthmeld", 0.5f, () =>
       {
         ticks++;
         if (caster == null || GetUnitTypeId(caster) == 0 || GetUnitState(caster, UNIT_STATE_LIFE) <= 0.405f)
         {
+          _earthmelded = false;
           poll?.Stop();
           return;
         }
 
         var maxHp = GetUnitState(caster, UNIT_STATE_MAX_LIFE);
-        var next = GetUnitState(caster, UNIT_STATE_LIFE) + 30f; // 60 HP/s
+        var next = GetUnitState(caster, UNIT_STATE_LIFE) + EarthmeldHealPerTick;
         SetUnitState(caster, UNIT_STATE_LIFE, next < maxHp ? next : maxHp);
 
-        if (ticks >= 8) // 4 seconds
+        if (ticks >= maxTicks)
         {
+          _earthmelded = false;
           poll?.Stop();
           SetUnitVertexColor(caster, 255, 255, 255, 255);
+          UnitRemoveAbility(caster, GhostVisibleId);
+          SetUnitMoveSpeed(caster, baseSpeed);
+          BlzSetUnitWeaponBooleanField(caster, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, true);
+          BlzSetUnitWeaponBooleanField(caster, UNIT_WEAPON_BF_ATTACKS_ENABLED, 1, true);
+          BlzUnitDisableAbility(caster, AwakenId, false, false);
+          BlzUnitDisableAbility(caster, BoulderId, false, false);
+          BlzUnitDisableAbility(caster, EarthmeldId, false, false);
           SetUnitInvulnerable(caster, false);
-          PauseUnit(caster, false);
           DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl",
             GetUnitX(caster), GetUnitY(caster)));
         }

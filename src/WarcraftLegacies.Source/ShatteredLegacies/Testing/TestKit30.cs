@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
 {
@@ -196,7 +197,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
     {
       for (var i = 0; i < _units.Count; i++)
       {
-        if (GetUnitTypeId(_units[i]) == FourCC("HZt4") && UnitAddItemById(_units[i], FourCC("ebua")) == null)
+        if (GetUnitTypeId(_units[i]) == FourCC("HZt4") && !HeroBag.Give(_units[i]))
         {
           _missing++;
         }

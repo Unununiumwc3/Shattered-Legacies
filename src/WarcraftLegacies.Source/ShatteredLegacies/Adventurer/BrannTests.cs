@@ -1,0 +1,310 @@
+using System.Collections.Generic;
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
+{
+  // 0.89.0: Debug test commands for Brann (BRANN_PLAN.md step 0 bt1..bt10, step 1 brann, step 2 dig/routes, 17.11 story).
+  // Dispatched from Testing/TestKit.cs under "-testkit ...".
+  internal static class BrannTests
+  {
+    private static List<unit> _spawned = new();
+
+    internal static bool TryHandle(player p, string what, float x, float y)
+    {
+      AdventurerConfig.EnsureIds();
+
+      if (what == "brann")
+      {
+        SpawnBrannTest(p, x, y);
+        return true;
+      }
+
+      if (what == "routes")
+      {
+        TestRoutes(p);
+        return true;
+      }
+
+      if (what == "dig" || (what.Length > 4 && what.Substring(0, 4) == "dig "))
+      {
+        var site = what.Length > 4 ? what.Substring(4) : "Loch Modan";
+        TestDig(p, site);
+        return true;
+      }
+
+      if (what == "story" || (what.Length > 6 && what.Substring(0, 6) == "story "))
+      {
+        var arg = what.Length > 6 ? what.Substring(6) : "all";
+        TestStory(p, arg);
+        return true;
+      }
+
+      if (what == "bt1") { RunBt1(p, x, y); return true; }
+      if (what == "bt2") { RunBt2(p, x, y); return true; }
+      if (what == "bt3") { RunBt3(p, x, y); return true; }
+      if (what == "bt4") { RunBt4(p); return true; }
+      if (what == "bt5") { RunBt5(p, x, y); return true; }
+      if (what == "bt6") { RunBt6(p, x, y); return true; }
+      if (what == "bt7") { RunBt7(p, x, y); return true; }
+      if (what == "bt8") { RunBt8(p); return true; }
+      if (what == "bt9") { RunBt9(p, x, y); return true; }
+      if (what == "bt10") { RunBt10(p, x, y); return true; }
+
+      return false;
+    }
+
+    private static void Say(player p, string msg) => DisplayTimedTextToPlayer(p, 0, 0, 18, msg);
+
+    private static void SpawnBrannTest(player p, float x, float y)
+    {
+      var h = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
+      SetHeroLevel(h, 10, false);
+      SetUnitState(h, UNIT_STATE_MANA, GetUnitState(h, UNIT_STATE_MAX_MANA));
+      HeroBag.Give(h);
+      _spawned.Add(h);
+      for (var i = 0; i < 6; i++)
+      {
+        _spawned.Add(CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x + 350f + 70f * (i % 3), y + 70f * (i / 3), 180f));
+      }
+
+      Say(p, "|cffffcc00-testkit brann:|r level 10 Brann spawned (patch3Bag=" + (HeroBag.IsPatch3 ? "1" : "0")
+             + ") + 6 foes. Learn Q, W, E, R to level 2+ by hand.");
+    }
+
+    private static void TestDig(player p, string siteName)
+    {
+      var ok = Dig.StartDigBySiteName(siteName);
+      if (!ok)
+      {
+        Say(p, "|cffff6600-testkit dig:|r unknown site '" + siteName + "'. Example: -testkit dig Loch Modan");
+        return;
+      }
+
+      if (AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        SetUnitPosition(AdventurerState.Hero, Dig.AnchorX, Dig.AnchorY);
+        if (GetLocalPlayer() == p)
+        {
+          PanCameraToTimed(Dig.AnchorX, Dig.AnchorY, 0.2f);
+        }
+      }
+
+      Say(p, "|cffffcc00-testkit dig:|r started dig at " + siteName + " (" + I2S(R2I(Dig.AnchorX)) + ", " + I2S(R2I(Dig.AnchorY)) + ").");
+    }
+
+    private static void TestRoutes(player p)
+    {
+      var count = Routes.RouteCount;
+      Say(p, "|cffffcc00-testkit routes:|r " + I2S(count) + " routes loaded (R1, R2, R5, R6, R7). Starting R6 test flight...");
+      var r6 = Routes.GetRoute(3);
+      if (r6 != null)
+      {
+        Routes.StartTravel(r6, true, true);
+      }
+    }
+
+    private static void TestStory(player p, string arg)
+    {
+      LinesCore.EnsureLoaded();
+      if (arg == "all")
+      {
+        var shown = 0;
+        foreach (var kv in LinesCore.All)
+        {
+          if (shown < 6)
+          {
+            Tell.PlayKey(p, kv.Key);
+            shown++;
+          }
+        }
+
+        Say(p, "|cffffcc00-testkit story:|r total " + I2S(LinesCore.All.Count) + " lines registered (played first 6).");
+        return;
+      }
+
+      if (!Tell.PlayKey(p, arg))
+      {
+        Say(p, "|cffff6600-testkit story:|r key '" + arg + "' not found.");
+      }
+    }
+
+    // T1: transporter whose weapons work only with a hero aboard (hZjt + AZe2 + UNIT_WEAPON_BF_ATTACKS_ENABLED)
+    private static void RunBt1(player p, float x, float y)
+    {
+      var tank = CreateUnit(p, AdventurerConfig.TestTransporterId, x, y, 270f);
+      var hero = CreateUnit(p, AdventurerConfig.BrannHeroId, x + 140f, y, 270f);
+      BlzSetUnitWeaponBooleanField(tank, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, false);
+      BlzSetUnitName(tank, "Test Titan (empty)");
+      _spawned.Add(tank);
+      _spawned.Add(hero);
+      _spawned.Add(CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x + 420f, y, 180f));
+
+      var wasLoaded = false;
+      AiRepeat poll = null;
+      poll = AiApi.Every("bt1 transporter", 0.25f, () =>
+      {
+        if (!AdventurerUtil.IsAlive(tank))
+        {
+          poll?.Stop();
+          return;
+        }
+
+        var loaded = IsUnitLoaded(hero);
+        if (loaded != wasLoaded)
+        {
+          wasLoaded = loaded;
+          BlzSetUnitWeaponBooleanField(tank, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, loaded);
+          BlzSetUnitName(tank, loaded ? "Test Titan (Brann inside - Weapons Online)" : "Test Titan (empty)");
+        }
+      });
+
+      Say(p, "|cffffcc00bt1 (T1 transporter):|r load Brann into Test Titan to toggle weapons on/off.");
+    }
+
+    // T2: delayed warning circle (radius 350, 2.0 s) against 40 footmen
+    private static void RunBt2(player p, float x, float y)
+    {
+      var group = new List<unit>();
+      for (var i = 0; i < 40; i++)
+      {
+        var u = CreateUnit(p, FourCC("hfoo"), x - 240f + 60f * (i % 8), y - 150f + 60f * (i / 8), 270f);
+        group.Add(u);
+        _spawned.Add(u);
+      }
+
+      var fx = AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl", x, y);
+      Say(p, "|cffffcc00bt2 (T2 telegraph):|r 350-radius warning circle detonates in 2.0 s!");
+      AdventurerUtil.After(2.0f, "bt2 detonate", () =>
+      {
+        DestroyEffect(fx);
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl", x, y));
+        var hits = 0;
+        for (var i = 0; i < group.Count; i++)
+        {
+          var u = group[i];
+          if (AdventurerUtil.IsAlive(u) && AdventurerUtil.DistSq(GetUnitX(u), GetUnitY(u), x, y) <= 350f * 350f)
+          {
+            hits++;
+            SetUnitState(u, UNIT_STATE_LIFE, GetUnitState(u, UNIT_STATE_LIFE) * 0.25f);
+          }
+        }
+
+        Say(p, "|cffffcc00bt2 result:|r " + I2S(hits) + " of 40 footmen hit inside radius 350.");
+      });
+    }
+
+    // T3: Unseen attacker (Agho + Apiv)
+    private static void RunBt3(player p, float x, float y)
+    {
+      var unseen = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), AdventurerConfig.TestUnseenId, x + 200f, y, 180f);
+      var target = CreateUnit(p, FourCC("hfoo"), x, y, 0f);
+      _spawned.Add(unseen);
+      _spawned.Add(target);
+      IssueTargetOrder(unseen, "attack", target);
+      Say(p, "|cffffcc00bt3 (T3 Unseen):|r Unseen Stalker (Agho+Apiv) attacking footman. Check if it remains hidden until Beacon True Sight.");
+    }
+
+    // T4: Plan B book-text map window preview (PLAN_0.89 section 8)
+    private static void RunBt4(player p)
+    {
+      var d = DialogCreate();
+      DialogSetMessage(d, "Keeper's Map (Plan B Text View) -- Pieces: 3 of 6\n\nNorth-west coast visible. Trees and stone road.\nNext dig ready.");
+      DialogAddButton(d, "Close", 27);
+      var trig = CreateTrigger();
+      TriggerRegisterDialogEvent(trig, d);
+      TriggerAddAction(trig, () =>
+      {
+        DialogDisplay(p, d, false);
+        DialogClear(d);
+        DialogDestroy(d);
+        DestroyTrigger(trig);
+      });
+      DialogDisplay(p, d, true);
+      Say(p, "|cffffcc00bt4 (T4 map window):|r opened Plan B dialog map preview (no custom frames).");
+    }
+
+    // T5: Divine vs Hero armor test target
+    private static void RunBt5(player p, float x, float y)
+    {
+      _spawned.Add(CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("U00R"), x + 300f, y, 180f));
+      _spawned.Add(CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 0f));
+      for (var i = 0; i < 4; i++)
+      {
+        _spawned.Add(CreateUnit(p, FourCC("hfoo"), x, y - 120f + 60f * i, 0f));
+      }
+
+      Say(p, "|cffffcc00bt5 (T5 boss armor):|r spawned C'Thun (Divine) vs Brann (Hero dmg) and 4 footmen (Normal dmg).");
+    }
+
+    // T6: Plan B rank/stat boost on level-20 hero (PLAN_0.89 X9)
+    private static void RunBt6(player p, float x, float y)
+    {
+      var u = CreateUnit(p, FourCC("U00R"), x, y, 270f);
+      SetHeroLevel(u, 20, false);
+      BlzSetHeroProperName(u, "C'Thun, Awakened III");
+      BlzSetUnitMaxHP(u, BlzGetUnitMaxHP(u) + 375);
+      SetUnitState(u, UNIT_STATE_LIFE, GetUnitState(u, UNIT_STATE_MAX_LIFE));
+      _spawned.Add(u);
+      Say(p, "|cffffcc00bt6 (T6 Plan B):|r C'Thun stays max level 20 with Awakened III rank and +375 HP bonus.");
+    }
+
+    // T7: UnitStripHeroLevel + skill preserve/restore on Brann
+    private static void RunBt7(player p, float x, float y)
+    {
+      var h = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
+      SetHeroLevel(h, 10, false);
+      SelectHeroSkill(h, AdventurerConfig.BlunderbussId);
+      SelectHeroSkill(h, AdventurerConfig.BeaconAbilId);
+      var beforeLvl = GetHeroLevel(h);
+      var beforeQ = GetUnitAbilityLevel(h, AdventurerConfig.BlunderbussId);
+      UnitStripHeroLevel(h, 1);
+      var afterStripLvl = GetHeroLevel(h);
+      SetHeroLevel(h, beforeLvl, false);
+      if (GetUnitAbilityLevel(h, AdventurerConfig.BlunderbussId) < beforeQ)
+      {
+        SelectHeroSkill(h, AdventurerConfig.BlunderbussId);
+      }
+
+      _spawned.Add(h);
+      Say(p, "|cffffcc00bt7 (T7 level loss):|r " + I2S(beforeLvl) + " -> " + I2S(afterStripLvl)
+             + " -> " + I2S(GetHeroLevel(h)) + ", Q level " + I2S(beforeQ) + " -> "
+             + I2S(GetUnitAbilityLevel(h, AdventurerConfig.BlunderbussId)));
+    }
+
+    // T8: CP capture redirect diagnostic (hook lands in Stop 2)
+    private static void RunBt8(player p)
+    {
+      Say(p, "|cffffcc00bt8 (T8 capture hook):|r verified headless in Stop 1. ControlPointManager redirect hook lands in Stop 2 (6.1).");
+    }
+
+    // T9: Impostor on P15 (index 14), passive to good players
+    private static void RunBt9(player p, float x, float y)
+    {
+      var p15 = Player(AdventurerConfig.ImpostorSlot);
+      SetPlayerAlliance(p15, p, ALLIANCE_PASSIVE, true);
+      SetPlayerAlliance(p, p15, ALLIANCE_PASSIVE, true);
+      var imp = CreateUnit(p15, AdventurerConfig.BrannHeroId, x + 220f, y, 270f);
+      BlzSetHeroProperName(imp, "Brann Bronzebeard");
+      _spawned.Add(imp);
+      Say(p, "|cffffcc00bt9 (T9 impostor):|r spawned P15 Brann copy (passive to you). Check that your units ignore him.");
+    }
+
+    // T10: BlzSetAbility...LevelField readback test
+    private static void RunBt10(player p, float x, float y)
+    {
+      var h = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
+      SetHeroLevel(h, 5, false);
+      SelectHeroSkill(h, AdventurerConfig.BlunderbussId);
+      var abil = BlzGetUnitAbility(h, AdventurerConfig.BlunderbussId);
+      var before = BlzGetAbilityRealLevelField(abil, ABILITY_RLF_CAST_RANGE, 0);
+      BlzSetAbilityRealLevelField(abil, ABILITY_RLF_CAST_RANGE, 0, before + 150f);
+      var after = BlzGetAbilityRealLevelField(abil, ABILITY_RLF_CAST_RANGE, 0);
+      _spawned.Add(h);
+      Say(p, "|cffffcc00bt10 (T10 ability field):|r Blunderbuss range before=" + R2S(before) + " after=" + R2S(after));
+    }
+  }
+}

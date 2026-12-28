@@ -76,6 +76,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
         return;
       }
 
+      if (Adventurer.BrannTests.TryHandle(p, what, x, y))
+      {
+        return;
+      }
+
       if (what == "flyers")
       {
         Flyers(p, x, y);

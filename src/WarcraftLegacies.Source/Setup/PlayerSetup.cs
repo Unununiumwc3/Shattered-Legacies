@@ -35,6 +35,13 @@ public static class PlayerSetup
     SetupPlayer(player.Create(11), new DruidsFaction());
     SetupPlayer(player.Create(12), new BlackEmpireFaction());
     SetupPlayer(player.Create(16), new AhnqirajFaction());
+    // [SL] (0.89.0, X2): P18 (index 17) is Brann Bronzebeard (Explorers' League); P15 (index 14) stays undefined in
+    // the lobby and is reserved for the Legion's impostor (AdventurerConfig.ImpostorSlot). If P18 is closed in the
+    // lobby or Features.Brann is off, nothing runs for Brann.
+    if (WarcraftLegacies.Source.ShatteredLegacies.Adventurer.AdventurerState.IsSlotPlayingInLobby())
+    {
+      SetupPlayer(player.Create(17), new WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot.BrannFaction());
+    }
     // [SL] (0.89.0): Twilight's Hammer on P20 -- one of the fork's free NPC slots (ShatteredLegacies/Timelines/Factions/
     // TwilightHammer/TwilightStart.cs: its base is placed one second in)
     SetupPlayer(player.Create(19), new WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightHammer.TwilightHammerFaction());

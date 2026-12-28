@@ -1,0 +1,232 @@
+using MacroTools.Extensions;
+using MacroTools.Factions;
+using MacroTools.GameTime;
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
+
+namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
+{
+  // 0.89.0: Support hero mode when a bot plays Brann or a human leaves (BRANN_PLAN.md 2.7, P15, P16).
+  // Follows Ironforge's strongest living hero (or nearest good hero if Ironforge fell/became Dark Iron),
+  // casts Blunderbuss/Beacon/Watcher, retreats below 35% HP, and gets 1 shop item every 8 turns.
+  internal static class SupportHero
+  {
+    private static bool _running;
+    private static int _lastGearTurn;
+    private static AiRepeat _escortTask;
+    private static AiRepeat _combatTask;
+    private static int[] _gearItems;
+
+    internal static void Start()
+    {
+      if (_running || !AdventurerState.Active || AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      _running = true;
+      _gearItems = new[] { FourCC("bspd"), FourCC("rwiz"), FourCC("ciri"), FourCC("brac"), FourCC("rde3"), FourCC("rag1") };
+      AiApi.RegisterHeroOnlyFaction(BrannFaction.FactionName);
+      RegisterEscortTarget();
+      _escortTask = AiApi.Every("brann escort", 5f, RegisterEscortTarget);
+      _combatTask = AiApi.Every("brann support", 2f, CombatTick);
+      AiApi.LogPin("brann support hero active (P" + I2S(GetPlayerId(AdventurerState.Owner) + 1) + ")");
+    }
+
+    // Called from PlayerLeaves BEFORE AiAutopilot.TakeOverLeaver (B 2.7, P16).
+    internal static bool TakeOver(player leaving)
+    {
+      if (!AdventurerState.Active || leaving == null || leaving != AdventurerState.Owner)
+      {
+        return false;
+      }
+
+      AdventurerState.IsHuman = false;
+      Cast.ClearAll();
+      Workshops.ClearAll();
+      Routes.ClearAll();
+      Dig.CancelActive();
+      OddJobs.CancelActive();
+      Start();
+      AiApi.LogPin("brann human left -> switched to support hero");
+      return true;
+    }
+
+    internal static void RegisterEscortTarget()
+    {
+      if (!AdventurerState.Active || AdventurerState.IsHuman || AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      // P15: AiMissions.EscortTarget clears on death, so re-register every 5 s
+      AiApi.RegisterEscort(AdventurerState.Owner, FindEscortTarget);
+    }
+
+    internal static unit FindEscortTarget(player brannOwner)
+    {
+      // If sworn/undead, follow the sworn player's strongest living hero
+      if (AdventurerState.SideSlot >= 0)
+      {
+        var sworn = BestHeroOf(Player(AdventurerState.SideSlot));
+        if (sworn != null)
+        {
+          return sworn;
+        }
+      }
+
+      // Otherwise Ironforge first if alive and not Dark Iron
+      for (var i = 0; i < 24; i++)
+      {
+        var p = Player(i);
+        if (Diplomacy.IsIronforgeAlive(p))
+        {
+          var h = BestHeroOf(p);
+          if (h != null)
+          {
+            return h;
+          }
+        }
+      }
+
+      // Fallback: nearest good faction hero
+      var hero = AdventurerState.Hero;
+      var hx = hero != null ? GetUnitX(hero) : AdventurerConfig.IronforgeX;
+      var hy = hero != null ? GetUnitY(hero) : AdventurerConfig.IronforgeY;
+      unit best = null;
+      var bestDist = 1e12f;
+      for (var i = 0; i < 24; i++)
+      {
+        var p = Player(i);
+        if (!Diplomacy.MayHire(p))
+        {
+          continue;
+        }
+
+        var cand = BestHeroOf(p);
+        if (cand == null)
+        {
+          continue;
+        }
+
+        var d = AdventurerUtil.DistSq(hx, hy, GetUnitX(cand), GetUnitY(cand));
+        if (d < bestDist)
+        {
+          bestDist = d;
+          best = cand;
+        }
+      }
+
+      return best;
+    }
+
+    private static unit BestHeroOf(player p)
+    {
+      if (p == null)
+      {
+        return null;
+      }
+
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, p, null);
+      unit best = null;
+      var bestLvl = -1;
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!IsUnitType(u, UNIT_TYPE_HERO) || !AdventurerUtil.IsAlive(u) || IsUnitHidden(u))
+        {
+          continue;
+        }
+
+        if (GetUnitMoveSpeed(u) <= 1f)
+        {
+          continue;
+        }
+
+        var lvl = GetHeroLevel(u);
+        if (lvl > bestLvl)
+        {
+          bestLvl = lvl;
+          best = u;
+        }
+      }
+
+      DestroyGroup(g);
+      return best;
+    }
+
+    private static void CombatTick()
+    {
+      if (!AdventurerState.Active || AdventurerState.IsHuman)
+      {
+        return;
+      }
+
+      var hero = AdventurerState.Hero;
+      if (!AdventurerUtil.IsAlive(hero) || IsUnitHidden(hero))
+      {
+        return;
+      }
+
+      // One Field shop item every 8 turns (B 2.7)
+      var turn = GameTimeManager.Turn;
+      if (turn >= 8 && turn - _lastGearTurn >= 8 && _gearItems != null && _gearItems.Length > 0)
+      {
+        var idx = (_lastGearTurn / 8) % _gearItems.Length;
+        _lastGearTurn = turn;
+        UnitAddItemById(hero, _gearItems[idx]);
+      }
+
+      var maxHp = GetUnitState(hero, UNIT_STATE_MAX_LIFE);
+      if (maxHp > 0f && GetUnitState(hero, UNIT_STATE_LIFE) / maxHp < 0.35f)
+      {
+        IssuePointOrder(hero, "move", AdventurerConfig.IronforgeX, AdventurerConfig.IronforgeY);
+        return;
+      }
+
+      // Scan nearby enemies within 700
+      var hx = GetUnitX(hero);
+      var hy = GetUnitY(hero);
+      var owner = AdventurerState.Owner;
+      var enemies = 0;
+      unit priorityTarget = null;
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, hx, hy, 700f, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!AdventurerUtil.IsAlive(u) || IsUnitHidden(u) || !IsUnitEnemy(u, owner) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          continue;
+        }
+
+        enemies++;
+        if (priorityTarget == null || IsUnitType(u, UNIT_TYPE_HERO))
+        {
+          priorityTarget = u;
+        }
+      }
+
+      DestroyGroup(g);
+
+      if (enemies >= 10 && GetUnitAbilityLevel(hero, AdventurerConfig.WatcherAbilId) > 0)
+      {
+        IssuePointOrder(hero, "summongrizzly", hx + 120f, hy);
+      }
+      else if (priorityTarget != null && GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId) > 0)
+      {
+        IssueTargetOrder(hero, "thunderbolt", priorityTarget);
+      }
+      else if (enemies == 0 && GetUnitAbilityLevel(hero, AdventurerConfig.BeaconAbilId) > 0
+               && !AdventurerUtil.IsAlive(AdventurerState.BeaconUnit))
+      {
+        IssuePointOrder(hero, "ward", hx, hy);
+      }
+    }
+  }
+}

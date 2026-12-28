@@ -1,0 +1,58 @@
+{
+  "OldId": "hmtt",
+  "NewId": "hZjt",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Test Titan Chassis"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(bt1)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 2000
+    },
+    {
+      "Id": "ua1b",
+      "Value": 120
+    },
+    {
+      "Id": "udef",
+      "Value": 6
+    },
+    {
+      "Id": "umvs",
+      "Value": 230
+    },
+    {
+      "Id": "ucar",
+      "Value": 1
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZe2"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Test transporter for -testkit bt1 (weapons enabled only while a hero is aboard)."
+    }
+  ]
+}
