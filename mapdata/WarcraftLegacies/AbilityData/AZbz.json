@@ -1,0 +1,119 @@
+{
+  "OldId": "ACtc",
+  "NewId": "AZbz",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Defiling Horror"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Risen Falric)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHowlOfTerror.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 12.0
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 50
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 325.0
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Ctc1",
+      "Type": 2,
+      "Value": 140.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Ctc2",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 3,
+      "Id": "Ctc3",
+      "Type": 2,
+      "Value": 0.35
+    },
+    {
+      "Level": 1,
+      "Pointer": 4,
+      "Id": "Ctc4",
+      "Type": 2,
+      "Value": 0.35
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Defiling Horror [|cffffcc00Q|r]"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Unleashes a shockwave of dread that deals 140 damage to nearby enemies and slows their movement and attack speed by 35% for 4 seconds."
+    }
+  ]
+}

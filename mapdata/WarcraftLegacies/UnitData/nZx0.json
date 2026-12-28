@@ -84,11 +84,6 @@
       "Value": 5
     },
     {
-      "Id": "utra",
-      "Type": 3,
-      "Value": "nnwa,nnwl,nnwr,nnws"
-    },
-    {
       "Id": "ures",
       "Type": 3,
       "Value": ""
@@ -124,11 +119,6 @@
       "Value": 1
     },
     {
-      "Id": "utub",
-      "Type": 3,
-      "Value": "The seat of the Spider Kingdom. Trains nerubians for its master and provides 10 food.|n|n|cffffcc00The Scourge win it in War of the Spider, Ahn\u0027Qiraj in Reclaim Azjol-Nerub.|r"
-    },
-    {
       "Id": "usca",
       "Type": 1,
       "Value": 3.4
@@ -137,6 +127,16 @@
       "Id": "upat",
       "Type": 3,
       "Value": "PathTextures\\16x16SimpleSolid.tga"
+    },
+    {
+      "Id": "utra",
+      "Type": 3,
+      "Value": "uZab,nZad,nZae,nZaf"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "The seat of the Spider Kingdom. Trains Crypt Lords, Nerubian Viziers, Nerubian Seers and Nerubian Warriors and provides 10 food.|n|n|cffffcc00The Scourge win it in War of the Spider, Ahn'Qiraj in Reclaim Azjol-Nerub.|r"
     }
   ]
 }

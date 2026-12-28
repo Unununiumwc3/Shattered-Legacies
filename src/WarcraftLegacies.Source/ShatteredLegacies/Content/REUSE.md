@@ -10,8 +10,8 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2227 | 27 | 491 | 1047 | 391 | 65 | 278 |
-| abilities | 1945 | 88 | 709 | 505 | 243 | 256 | 255 |
+| units | 2236 | 28 | 491 | 1047 | 391 | 65 | 278 |
+| abilities | 1968 | 88 | 709 | 504 | 244 | 256 | 255 |
 | upgrades | 647 | 0 | 147 | 133 | 72 | 38 | 8 |
 | items | 139 | 14 | 80 | 29 | 3 | 19 | 208 |
 
@@ -29,7 +29,7 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `nsko` | Skeletal Orc | unit | stock |  |  | unused |
 | `nsog` | Skeletal Orc Grunt | unit | stock |  |  | unused |
 
-### human (4)
+### human (5)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `n0D0` | Dalaran Shield Level 1 | unit | main |  |  | unused |
 | `n03R` | Dalaran Shield Level 2 | unit | main |  |  | unused |
 | `n0EA` | Dalaran Shield Level 3 | unit | main |  |  | unused |
+| `h031` | Royal Guard (Lordaeron-Arthas) | unit | main |  |  | unused |
 
 ### naga (2)
 

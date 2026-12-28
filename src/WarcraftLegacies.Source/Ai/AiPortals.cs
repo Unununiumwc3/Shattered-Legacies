@@ -527,9 +527,6 @@ namespace WarcraftLegacies.Source.Ai
     // (the one near 22939,-29345 -> Northrend 3587,20680; the other -> Alterac 11000,6424). Owner + allies only
     // (player-owned gate). 0.48.1 cast the spells -- the Legion never left Argus that way.
     private const int TeleporterType = 1848656453; // n0BE
-    internal static bool SummonedTargetSet;
-    internal static float SummonedTargetX;
-    internal static float SummonedTargetY;
     internal static string LegionTeleporterState = "-";
     private static QuestData _argusQuest;
 
@@ -562,7 +559,6 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var n = 0;
-      var summoned = AiRitual.Summoned();
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, legion, null);
       unit u;
@@ -586,16 +582,9 @@ namespace WarcraftLegacies.Source.Ai
         {
           continue;
         }
-        // 0.83.1 (maintainer): once the Legion is summoned the north teleporter leads the bots to Satyrnaar instead
-        // of Northrend (the edges are rebuilt on every portal check, AiRouteLive.CheckPortals; the fork tells the
-        // bot where Satyrnaar is: AiApi.SetSummonedTeleporterTarget)
-        float tx = 11000f, ty = 6424f;
-        if (north)
-        {
-          var useSummon = summoned && SummonedTargetSet;
-          tx = useSummon ? SummonedTargetX : 3587f;
-          ty = useSummon ? SummonedTargetY : 20680f;
-        }
+
+        var tx = north ? 3587f : 11000f;
+        var ty = north ? 20680f : 6424f;
 
         if (AiRouteLive.AddPortalEdgeCost(u, tx, ty, 3000f))
         {
@@ -604,7 +593,7 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       DestroyGroup(g);
-      LegionTeleporterState = "open (" + I2S(n) + " edges" + (summoned && SummonedTargetSet ? ", north -> Satyrnaar" : "") + ")";
+      LegionTeleporterState = "open (" + I2S(n) + " edges)";
     }
 
     // ---- commands and dump -------------------------------------------------------------------------------------

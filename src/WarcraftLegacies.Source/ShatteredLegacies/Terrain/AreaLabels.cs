@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
@@ -33,10 +34,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       internal readonly float SpotY;
       internal readonly Func<Instance?>? Dungeon;
       internal readonly Func<bool> Open;
+      internal readonly Func<bool>? Visible;
       internal texttag? Tag;
       internal string Shown = "";
 
-      internal Label(string name, int where, float x, float y, Func<Instance?>? dungeon, Func<bool> open)
+      internal Label(string name, int where, float x, float y, Func<Instance?>? dungeon, Func<bool> open,
+        Func<bool>? visible = null)
       {
         Name = name;
         Where = where;
@@ -44,6 +47,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
         SpotY = y;
         Dungeon = dungeon;
         Open = open;
+        Visible = visible;
       }
     }
 
@@ -67,8 +71,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       });
     }
 
-    private static void Fixed(string name, float x, float y, Func<bool> open) =>
-      Labels.Add(new Label(name, AtSpot, x, y, null, open));
+    private static void Fixed(string name, float x, float y, Func<bool> open, Func<bool>? visible = null) =>
+      Labels.Add(new Label(name, AtSpot, x, y, null, open, visible));
 
     // a dungeon: its way in (the entrance unit, once placed) and its way out inside (the inner gate)
     private static void Dungeon(Func<Instance?> dungeon, string inside, string outside)
@@ -138,6 +142,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       Fixed("Aqir Tunnel", AqirTunnel.WestX, AqirTunnel.WestY + 200f, () => true);
       Fixed("Aqir Tunnel", AqirTunnel.EastX, AqirTunnel.EastY + 200f, () => true);
 
+      // 0.89.2 (N87): Argus exit point and Legion Teleporter labels (hidden once summoned and teleporter removed)
+      Func<bool> argusOpen = () =>
+      {
+        if (!FactionManager.TryGetFactionByName("Legion", out var leg))
+        {
+          return false;
+        }
+
+        var lp = leg.Player;
+        return lp != null && GetPlayerTechCount(lp, UPGRADE_R055_QUEST_COMPLETED_ARGUS, true) > 0;
+      };
+      Func<bool> argusTeleporterExists = () => !AiApi.LegionSummoned();
+      Fixed("Portal to Azeroth", 22952f, -29964f, argusOpen, argusTeleporterExists);
+      Fixed("Legion Teleporter", 23072f, -29344f + 160f, argusOpen, argusTeleporterExists);
+
       Refresh();
       AiApi.Every("area labels", Poll, Refresh);
     }
@@ -146,6 +165,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     {
       foreach (var label in Labels)
       {
+        if (label.Visible != null && !label.Visible())
+        {
+          if (label.Tag != null)
+          {
+            SetTextTagVisibility(label.Tag, false);
+          }
+
+          continue;
+        }
+
         if (!Place(label, out var x, out var y))
         {
           continue;
@@ -160,6 +189,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
           SetTextTagPermanent(tag, true);
           SetTextTagVisibility(tag, true);
           label.Tag = tag;
+        }
+        else
+        {
+          SetTextTagVisibility(tag, true);
         }
 
         SetTextTagPos(tag, x, y, Height); // an entrance can move (Instance.MoveEntrance)

@@ -6,11 +6,6 @@
   ],
   "Modifications": [
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "A0M7"
-    },
-    {
       "Id": "ubld",
       "Value": 50
     },
@@ -129,6 +124,11 @@
       "Id": "unsf",
       "Type": 3,
       "Value": " (Legion Other)"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "A0M7,AZcd"
     }
   ]
 }

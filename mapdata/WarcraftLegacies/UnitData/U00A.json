@@ -68,10 +68,6 @@
       "Value": "always"
     },
     {
-      "Id": "umvs",
-      "Value": 270
-    },
-    {
       "Id": "ucs1",
       "Type": 3,
       "Value": "MetalHeavyBash"
@@ -194,6 +190,10 @@
       "Id": "uhot",
       "Type": 3,
       "Value": "E"
+    },
+    {
+      "Id": "umvs",
+      "Value": 290
     }
   ]
 }

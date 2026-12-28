@@ -77,6 +77,8 @@ public sealed class QuestSummonLegion : QuestData
     }
 
     whichFaction.Player.RescueGroup(_rescueUnits);
+    // [SL] 0.89.2 (N88): land Archimonde and the Twisting Nether's non-structure army at Satyrnaar in batches.
+    WarcraftLegacies.Source.ShatteredLegacies.Events.ArchimondeLandingEvent.LandAtSatyrnaar(whichFaction.Player, _rescueUnits);
     _rescueUnits.Clear();
 
     CreatePortals(whichFaction.Player);

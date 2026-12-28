@@ -1,0 +1,78 @@
+{
+  "OldId": "AUts",
+  "NewId": "AZai",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Spiked Carapace"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Crypt Lord Elite)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNThornShield.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Uts1",
+      "Type": 2,
+      "Value": 0.25
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Uts2",
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 3,
+      "Id": "Uts3",
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Spiked Carapace"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Forms barbed chitinous plates that grant 4 bonus armor and return 25% of melee attack damage to attackers."
+    }
+  ]
+}

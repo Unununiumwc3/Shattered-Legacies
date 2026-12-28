@@ -1,88 +1,25 @@
 {
-  "OldId": "AOsf",
+  "OldId": "ANcl",
   "NewId": "A056",
   "Unk": [
     0
   ],
   "Modifications": [
     {
-      "Level": 1,
-      "Id": "abuf",
-      "Type": 3,
-      "Value": "BFig"
-    },
-    {
-      "Level": 2,
-      "Id": "abuf",
-      "Type": 3,
-      "Value": "BFig"
-    },
-    {
-      "Level": 3,
-      "Id": "abuf",
-      "Type": 3,
-      "Value": "BFig"
-    },
-    {
-      "Level": 4,
-      "Id": "abuf",
-      "Type": 3,
-      "Value": "BFig"
-    },
-    {
-      "Level": 1,
-      "Id": "acdn",
-      "Type": 2,
-      "Value": 35
-    },
-    {
-      "Level": 3,
-      "Id": "acdn",
-      "Type": 2,
-      "Value": 25
-    },
-    {
-      "Level": 4,
-      "Id": "acdn",
-      "Type": 2,
-      "Value": 20
-    },
-    {
-      "Level": 1,
-      "Id": "amcs",
-      "Value": 100
-    },
-    {
-      "Level": 2,
-      "Id": "amcs",
-      "Value": 100
-    },
-    {
-      "Level": 3,
-      "Id": "amcs",
-      "Value": 100
-    },
-    {
-      "Level": 2,
-      "Pointer": 2,
-      "Id": "Osf2",
-      "Value": 3
-    },
-    {
-      "Level": 3,
-      "Pointer": 2,
-      "Id": "Osf2",
-      "Value": 4
-    },
-    {
-      "Level": 4,
-      "Pointer": 2,
-      "Id": "Osf2",
-      "Value": 5
+      "Id": "aher",
+      "Value": 1
     },
     {
       "Id": "alev",
       "Value": 4
+    },
+    {
+      "Id": "arlv",
+      "Value": 1
+    },
+    {
+      "Id": "alsk",
+      "Value": 2
     },
     {
       "Id": "arac",
@@ -90,37 +27,9 @@
       "Value": "human"
     },
     {
-      "Level": 1,
-      "Id": "Osf1",
+      "Id": "anam",
       "Type": 3,
-      "Value": "h031"
-    },
-    {
-      "Level": 2,
-      "Id": "Osf1",
-      "Type": 3,
-      "Value": "h031"
-    },
-    {
-      "Level": 3,
-      "Id": "Osf1",
-      "Type": 3,
-      "Value": "h031"
-    },
-    {
-      "Level": 4,
-      "Id": "Osf1",
-      "Type": 3,
-      "Value": "h031"
-    },
-    {
-      "Id": "aart",
-      "Type": 3,
-      "Value": "ReplaceableTextures/CommandButtons/BTNCaptain Valonforth.blp"
-    },
-    {
-      "Id": "abpx",
-      "Value": 1
+      "Value": "Call the Captains"
     },
     {
       "Id": "ansf",
@@ -128,23 +37,35 @@
       "Value": "(Arthas)"
     },
     {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCaptainFalric.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCaptainFalric.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
       "Id": "ahky",
       "Type": 3,
       "Value": "W"
     },
     {
-      "Id": "anam",
-      "Type": 3,
-      "Value": "Call Royal Guard"
-    },
-    {
-      "Id": "arar",
-      "Type": 3,
-      "Value": "ReplaceableTextures/CommandButtons/BTNCaptain Valonforth.blp"
-    },
-    {
       "Id": "arpx",
       "Value": 1
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
     },
     {
       "Id": "arhk",
@@ -152,62 +73,387 @@
       "Value": "W"
     },
     {
+      "Id": "aani",
+      "Type": 3,
+      "Value": "spell"
+    },
+    {
       "Id": "aret",
       "Type": 3,
-      "Value": "Learn Call Royal Guard - [|cffffcc00Level %d|r]"
+      "Value": "Learn Call the Captains - [|cffffcc00Level %d|r]"
     },
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Arthas calls for his elite bodyguards for defense. Has Defend, Taunt and Resistant skin. |nReinforcements last 60 seconds. |n|n|cffffcc00Level 1|r - 2 Royal Guards.|n|cffffcc00Level 2|r - 3 Royal Guards.|n|cffffcc00Level 3|r - 4 Royal Guards. |n|cffffcc00Level 4|r - 5 Royal Guards."
+      "Value": "Arthas summons Captains Falric and Marwyn to fight beside him for 60 seconds. Leveling this spell unlocks their abilities (0 to 3 as Captains). Upon becoming High King, they promote to Royal Commanders with higher stats and 1 extra unlocked ability at every level (up to 4).|n|n|cffffcc00Level 1|r - Base stats (Captains: 0 spells / Commanders: 1 passive).|n|cffffcc00Level 2|r - \u002B100 HP, \u002B4 dmg (Captains: 1 passive / Commanders: 2 passives).|n|cffffcc00Level 3|r - \u002B200 HP, \u002B8 dmg (Captains: 2 passives / Commanders: 2 passives \u002B 1 active).|n|cffffcc00Level 4|r - \u002B300 HP, \u002B12 dmg (Captains: 2 passives \u002B 1 active / Commanders: 2 passives \u002B 2 actives)."
+    },
+    {
+      "Level": 1,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 35.0
+    },
+    {
+      "Level": 1,
+      "Id": "amcs",
+      "Value": 100
+    },
+    {
+      "Level": 1,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 1,
+      "Id": "Ncl1",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 2,
+      "Id": "Ncl2",
+      "Value": 0
+    },
+    {
+      "Level": 1,
+      "Pointer": 3,
+      "Id": "Ncl3",
+      "Value": 1
+    },
+    {
+      "Level": 1,
+      "Pointer": 4,
+      "Id": "Ncl4",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 1,
+      "Pointer": 5,
+      "Id": "Ncl5",
+      "Value": 0
+    },
+    {
+      "Level": 1,
+      "Pointer": 6,
+      "Id": "Ncl6",
+      "Type": 3,
+      "Value": "spiritwolf"
     },
     {
       "Level": 1,
       "Id": "atp1",
       "Type": 3,
-      "Value": "Call Royal Guard - [|cffffcc00Level 1|r]"
-    },
-    {
-      "Level": 2,
-      "Id": "atp1",
-      "Type": 3,
-      "Value": "Call Royal Guard - [|cffffcc00Level 2|r]"
-    },
-    {
-      "Level": 3,
-      "Id": "atp1",
-      "Type": 3,
-      "Value": "Call Royal Guard - [|cffffcc00Level 3|r]"
-    },
-    {
-      "Level": 4,
-      "Id": "atp1",
-      "Type": 3,
-      "Value": "Call Royal Guard - [|cffffcc00Level 4|r]"
+      "Value": "Call the Captains - [|cffffcc00Level 1|r]"
     },
     {
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth 2 Royal Guards."
+      "Value": "Calls forth Captains Falric and Marwyn for 60 seconds. Captains start with 0 abilities (Royal Commanders start with 1 passive and bonus stats)."
+    },
+    {
+      "Level": 2,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 30.0
+    },
+    {
+      "Level": 2,
+      "Id": "amcs",
+      "Value": 100
+    },
+    {
+      "Level": 2,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 1,
+      "Id": "Ncl1",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 2,
+      "Id": "Ncl2",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Pointer": 3,
+      "Id": "Ncl3",
+      "Value": 1
+    },
+    {
+      "Level": 2,
+      "Pointer": 4,
+      "Id": "Ncl4",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 2,
+      "Pointer": 5,
+      "Id": "Ncl5",
+      "Value": 0
+    },
+    {
+      "Level": 2,
+      "Pointer": 6,
+      "Id": "Ncl6",
+      "Type": 3,
+      "Value": "spiritwolf"
+    },
+    {
+      "Level": 2,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Call the Captains - [|cffffcc00Level 2|r]"
     },
     {
       "Level": 2,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth 3 Royal Guards."
+      "Value": "Calls forth Captains Falric and Marwyn (\u002B100 HP, \u002B4 dmg) for 60 seconds. Captains unlock Stalwart Plating and Executioner\u0027s Cleave (Royal Commanders also unlock First Legion Bulwark and Captain\u0027s Precision)."
+    },
+    {
+      "Level": 3,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 25.0
+    },
+    {
+      "Level": 3,
+      "Id": "amcs",
+      "Value": 100
+    },
+    {
+      "Level": 3,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 1,
+      "Id": "Ncl1",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 2,
+      "Id": "Ncl2",
+      "Value": 0
+    },
+    {
+      "Level": 3,
+      "Pointer": 3,
+      "Id": "Ncl3",
+      "Value": 1
+    },
+    {
+      "Level": 3,
+      "Pointer": 4,
+      "Id": "Ncl4",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 3,
+      "Pointer": 5,
+      "Id": "Ncl5",
+      "Value": 0
+    },
+    {
+      "Level": 3,
+      "Pointer": 6,
+      "Id": "Ncl6",
+      "Type": 3,
+      "Value": "spiritwolf"
+    },
+    {
+      "Level": 3,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Call the Captains - [|cffffcc00Level 3|r]"
     },
     {
       "Level": 3,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth 4 Royal Guards."
+      "Value": "Calls forth Captains Falric and Marwyn (\u002B200 HP, \u002B8 dmg) for 60 seconds. Captains unlock First Legion Bulwark and Captain\u0027s Precision (Royal Commanders also unlock Shield Slam and Battle Roar)."
+    },
+    {
+      "Level": 4,
+      "Id": "acdn",
+      "Type": 2,
+      "Value": 20.0
+    },
+    {
+      "Level": 4,
+      "Id": "amcs",
+      "Value": 100
+    },
+    {
+      "Level": 4,
+      "Id": "acas",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Id": "adur",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Id": "aare",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Id": "aran",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Pointer": 1,
+      "Id": "Ncl1",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Pointer": 2,
+      "Id": "Ncl2",
+      "Value": 0
+    },
+    {
+      "Level": 4,
+      "Pointer": 3,
+      "Id": "Ncl3",
+      "Value": 1
+    },
+    {
+      "Level": 4,
+      "Pointer": 4,
+      "Id": "Ncl4",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Level": 4,
+      "Pointer": 5,
+      "Id": "Ncl5",
+      "Value": 0
+    },
+    {
+      "Level": 4,
+      "Pointer": 6,
+      "Id": "Ncl6",
+      "Type": 3,
+      "Value": "spiritwolf"
+    },
+    {
+      "Level": 4,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Call the Captains - [|cffffcc00Level 4|r]"
     },
     {
       "Level": 4,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Calls forth 5 Royal Guards."
+      "Value": "Calls forth Captains Falric and Marwyn (\u002B300 HP, \u002B12 dmg) for 60 seconds. Captains unlock Shield Slam and Battle Roar (Royal Commanders also unlock Defender\u0027s Taunt and Execution Strike)."
     }
   ]
 }

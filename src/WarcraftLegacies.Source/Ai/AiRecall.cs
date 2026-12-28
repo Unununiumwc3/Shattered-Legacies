@@ -28,6 +28,7 @@ namespace WarcraftLegacies.Source.Ai
     internal int Pid;
     internal unit Hq;
     internal float At;
+    internal bool LockBotUnits = true;
     internal List<unit> Units = new();
   }
 
@@ -516,6 +517,113 @@ namespace WarcraftLegacies.Source.Ai
 
     private static int Rank(unit u) => (IsUnitType(u, UNIT_TYPE_HERO) ? 1000 : 0) + Food(u);
 
+    internal static int TriggerManual(player p, unit target, int maxUnits, bool lockBotUnits, string announceText)
+    {
+      if (p == null || !Alive(target) || maxUnits <= 0)
+      {
+        return 0;
+      }
+
+      var pid = GetPlayerId(p);
+      if (pid < 0 || pid >= 24)
+      {
+        return 0;
+      }
+
+      var call = new AiRecallCall
+      {
+        Pid = pid,
+        Hq = target,
+        At = SimpleBot.Clock + Warning,
+        LockBotUnits = lockBotUnits
+      };
+      var tx = GetUnitX(target);
+      var ty = GetUnitY(target);
+      Pick(p, tx, ty, 100000, maxUnits, call.Units, true);
+      call.Units.Remove(target);
+      if (call.Units.Count == 0)
+      {
+        return 0;
+      }
+
+      Calls++;
+      _calls.Add(call);
+      for (var i = 0; i < call.Units.Count; i++)
+      {
+        if (lockBotUnits)
+        {
+          _hold[call.Units[i]] = SimpleBot.Clock + Warning + Hold;
+        }
+
+        DestroyEffect(AddSpecialEffectTarget(FxGo, call.Units[i], "origin"));
+      }
+
+      DestroyEffect(AddSpecialEffect(FxHq, tx, ty));
+      var text = announceText;
+      if (string.IsNullOrEmpty(text))
+      {
+        var fac = p.GetPlayerData().Faction;
+        var name = fac != null ? fac.ColoredName : GetPlayerName(p);
+        text = name + " |cffffcc00calls its troops|r to " + GetUnitName(target) + ".";
+      }
+
+      NotifyTeams(p, tx, ty, text);
+      PingMinimap(tx, ty, 3f);
+      Last = SimpleBot.FacName(p) + " -> " + GetUnitName(target) + ", " + I2S(call.Units.Count)
+             + " units (manual) at " + I2S(R2I(SimpleBot.Clock)) + " s";
+      SimpleBot.LogPin("recall: " + Last);
+      return call.Units.Count;
+    }
+
+    private static void NotifyTeams(player p, float hx, float hy, string text)
+    {
+      var notify = new bool[24];
+      var defTeam = p.GetPlayerData().Team;
+      for (var k = 0; k < 24; k++)
+      {
+        var kp = Player(k);
+        if (kp == p || (defTeam != null && kp.GetPlayerData().Team == defTeam))
+        {
+          notify[k] = true;
+        }
+      }
+
+      var eg = CreateGroup();
+      GroupEnumUnitsInRange(eg, hx, hy, Radius + 400f, null);
+      unit eu;
+      while ((eu = FirstOfGroup(eg)) != null)
+      {
+        GroupRemoveUnit(eg, eu);
+        if (!Alive(eu))
+        {
+          continue;
+        }
+
+        var ep = GetOwningPlayer(eu);
+        var epid = ep != null ? GetPlayerId(ep) : 28;
+        if (epid >= 0 && epid < 24 && IsPlayerEnemy(ep, p))
+        {
+          var et = ep.GetPlayerData().Team;
+          for (var k = 0; k < 24; k++)
+          {
+            if (k == epid || (et != null && Player(k).GetPlayerData().Team == et))
+            {
+              notify[k] = true;
+            }
+          }
+        }
+      }
+
+      DestroyGroup(eg);
+      for (var k = 0; k < 24; k++)
+      {
+        if (notify[k])
+        {
+          DisplayTimedTextToPlayer(Player(k), 0, 0, 10f, text);
+        }
+      }
+    }
+
     private static void Arrive(AiRecallCall call)
     {
       var hq = call.Hq;
@@ -559,7 +667,10 @@ namespace WarcraftLegacies.Source.Ai
 
         DestroyEffect(AddSpecialEffectTarget(FxArrive, u, "origin"));
         IssuePointOrderById(u, 851983, hx, hy); // attack-move onto the HQ
-        _hold[u] = SimpleBot.Clock + Hold;
+        if (call.LockBotUnits)
+        {
+          _hold[u] = SimpleBot.Clock + Hold;
+        }
         Moved++;
         movedNow++;
       }

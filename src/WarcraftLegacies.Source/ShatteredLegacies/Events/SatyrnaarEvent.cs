@@ -50,8 +50,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       _building = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Objects0830.Satyrnaar, SatyrX, SatyrY, 270f);
       SetUnitInvulnerable(_building, true); // 0.84.0 (N61): permanently indestructible
-      // 0.83.1 / 0.88.0: teleport & trained-unit safety nudge into the open glade away from cliff & trees
-      AiApi.SetSummonedTeleporterTarget(SpawnX, SpawnY);
+      // 0.88.0: trained-unit safety nudge into the open glade away from cliff & trees
       var trainNudge = CreateTrigger();
       for (var i = 0; i < 24; i++)
       {

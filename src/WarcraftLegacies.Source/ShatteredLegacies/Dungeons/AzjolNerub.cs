@@ -97,10 +97,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         return;
       }
 
-      for (var i = 0; i < Objects0812.Nerubians.Length; i++)
+      for (var i = 0; i < Objects0893.SpiderThroneUnits.Length; i++)
       {
-        _master?.ModObjectLimit(Objects0812.Nerubians[i], -Limit(_master, i));
-        faction.ModObjectLimit(Objects0812.Nerubians[i], Limit(faction, i));
+        _master?.ModObjectLimit(Objects0893.SpiderThroneUnits[i], -Limit(_master, i));
+        faction.ModObjectLimit(Objects0893.SpiderThroneUnits[i], Limit(faction, i));
       }
 
       // the Scourge's crypt fiends: 6 without the throne, no limit with it
@@ -183,9 +183,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       return found;
     }
 
-    // Ahn'Qiraj: 3 spider lords (nnws), the others the standard limits
+    // Ahn'Qiraj: 3 Crypt Lords, Scourge/others: 4; Viziers 4, Seers 4, Warriors 12
     private static int Limit(Faction f, int i) =>
-      f.Name == AhnqirajName && Objects0812.Nerubians[i] == UNIT_NNWS_NERUBIAN_SPIDER_LORD ? 3 : Objects0812.NerubianLimits[i];
+      f.Name == AhnqirajName && Objects0893.SpiderThroneUnits[i] == Objects0893.CryptLord ? 3 : Objects0893.SpiderThroneLimits[i];
 
     private static bool IsScourge(Faction f) => f.Name == "Scourge";
 

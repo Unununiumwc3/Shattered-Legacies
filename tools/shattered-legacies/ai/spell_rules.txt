@@ -131,6 +131,9 @@ AZjg   skip     -      -    -       -      Proximity Mines (V0-L7R-0N, 0.89.0): 
 AZjh   skip     -      -    -       -      Orbital Drop (V0-L7R-0N, 0.89.0): human-piloted titan
 AZji   skip     -      -    -       -      Rumours of the Dwarf (Hourglass, 0.89.0): hunter info button
 AZjj   skip     -      -    -       -      Land (Brann Gryphon, 0.89.2): human-only dismount
+A056   instant  enemy  2    700     -      Call the Captains (Arthas, 0.89.2): summons Falric and Marwyn in combat
+AZcc   skip     -      -    -       -      Emergency Recall (Archimonde, 0.89.2 N89): human button; bot recalls automatically below 40% HP
+AZcd   skip     -      -    -       -      Recall Legion (Legion Stronghold, 0.89.2 N89): human button; bot uses AiRecall
 ZBST   point    enemy  1    300     -      Spawn Tentacle (C'Thun): summons a tentacle at the point
 ZBUE   point    ally   -    -       -      Unstable Evolution (C'Thun): empowers own non-hero units in the area
 #

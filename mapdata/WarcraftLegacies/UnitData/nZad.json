@@ -1,0 +1,178 @@
+{
+  "OldId": "nnwr",
+  "NewId": "nZad",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Nerubian Vizier"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Azjol-Nerub)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\NerubianQueen\\NerubianQueen.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNerubian Elder.blp"
+    },
+    {
+      "Id": "usnd",
+      "Type": 3,
+      "Value": "Nerubian"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.92
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "ugol",
+      "Value": 32
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "ubld",
+      "Value": 14
+    },
+    {
+      "Id": "upoi",
+      "Value": 12
+    },
+    {
+      "Id": "uhpm",
+      "Value": 950
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 0.8
+    },
+    {
+      "Id": "umpm",
+      "Value": 400
+    },
+    {
+      "Id": "umpi",
+      "Value": 400
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "ua1b",
+      "Value": 30
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 4
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.6
+    },
+    {
+      "Id": "ua1r",
+      "Value": 550
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "magic"
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "medium"
+    },
+    {
+      "Id": "udef",
+      "Value": 2
+    },
+    {
+      "Id": "umvs",
+      "Value": 270
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 12.0
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 2
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "uhrt",
+      "Type": 3,
+      "Value": "always"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZao,Arai,Acrs"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,R001,R00Q"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Nerubian Vizier [|cffffcc00W|r]"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Noble Nerubian shadowcaster of the Spider Kingdom. Casts Shadow Bolt Volley, Raise Dead and Curse. Attacks land and air units."
+    }
+  ]
+}

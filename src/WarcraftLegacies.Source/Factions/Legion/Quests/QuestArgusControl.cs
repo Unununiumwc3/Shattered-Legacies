@@ -47,5 +47,15 @@ public sealed class QuestArgusControl : QuestData
     _legionTeleporter2.SetWaygateDestination(Regions.AlteracLegionLanding.Center);
     _legionTeleporter1.WaygateActive = true;
     _legionTeleporter2.WaygateActive = true;
+    // [SL] 0.89.2 (N87): hint and yellow ping at the Legion Teleporter so human players find the exit.
+    var p = completingFaction.Player;
+    if (p != null)
+    {
+      DisplayTimedTextToPlayer(p, 0, 0, 15f, "|cffffcc00Select the teleporter and open a portal.|r");
+      if (GetLocalPlayer() == p)
+      {
+        PingMinimapEx(23072f, -29344f, 8f, 255, 204, 0, false);
+      }
+    }
   }
 }

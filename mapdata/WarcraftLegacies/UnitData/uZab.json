@@ -1,0 +1,178 @@
+{
+  "OldId": "uabo",
+  "NewId": "uZab",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Crypt Lord"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Azjol-Nerub Elite)"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\undead\\HeroCryptLord\\HeroCryptLord.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroCryptLord.blp"
+    },
+    {
+      "Id": "usnd",
+      "Type": 3,
+      "Value": "HeroCryptLord"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.92
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.35
+    },
+    {
+      "Id": "ugol",
+      "Value": 75
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "ubld",
+      "Value": 25
+    },
+    {
+      "Id": "upoi",
+      "Value": 20
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1650
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 1.2
+    },
+    {
+      "Id": "umpm",
+      "Value": 350
+    },
+    {
+      "Id": "umpi",
+      "Value": 350
+    },
+    {
+      "Id": "umpr",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "ua1b",
+      "Value": 38
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 5
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.7
+    },
+    {
+      "Id": "ua1r",
+      "Value": 128
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "hero"
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "large"
+    },
+    {
+      "Id": "udef",
+      "Value": 5
+    },
+    {
+      "Id": "umvs",
+      "Value": 240
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 16.0
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 2
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "undead"
+    },
+    {
+      "Id": "uhrt",
+      "Type": 3,
+      "Value": "always"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZab,AZai,Assp,ACrk,Aiun"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,R001,R00Q,Rguv"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Crypt Lord [|cffffcc00Q|r]"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Monstrous Nerubian elite commander. Casts Impale and bears Spiked Carapace, Resistant Skin and Spawn Spiderlings. Attacks land units."
+    }
+  ]
+}

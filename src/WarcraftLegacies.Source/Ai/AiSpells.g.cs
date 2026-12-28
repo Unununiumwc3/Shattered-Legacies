@@ -10,140 +10,141 @@ namespace WarcraftLegacies.Source.Ai
   //    1 A01F Solar Judgement -- point enemy; on Harf Hart
   //    2 A01N Mass Ensnare -- point enemy; on sgh5
   //    3 A04H Resurgent Flame Strike -- point enemy; on Hkal
-  //    4 A097 Exact Justice -- instant enemy; on Huth
-  //    5 A0DG Mass Simulacrum -- point ally; on HZq2 Hant
-  //    6 A0FA Siphoning Ritual -- point enemy; on Hkal
-  //    7 A0FD Mass Banish -- point enemy; on Hkal
-  //    8 A0GP Scattershot -- point enemy; on H05L
-  //    9 A0OD Seismic Shard -- point enemy; on E023 H08Q HZw0
-  //   10 A0YX Ancestral Legion -- point self; on Ocbh
-  //   11 A104 Storm Surge -- point enemy; on n08S
-  //   12 A10L Enchanted Bolts -- point enemy; on H09N HZq4
-  //   13 A10M Inspire Madness -- point enemy; on Utic
-  //   14 A10N Apocalypse -- point enemy; on N023 Uear
-  //   15 A13R Mass Frost Armor -- point ally; on U001 U00M Uktl
-  //   16 A14E Emerald Dream -- unit ally; on Efur
-  //   17 A14F Glaive Trap -- point enemy; on E025
-  //   18 A14G Watcher's Focus -- instant ally; on E025
-  //   19 A14K Sunfire Barrage -- point enemy; on H00Q
-  //   20 A14L Bestial Wrath -- instant self; on Orex
-  //   21 A14Q Wild Throw -- point enemy; on Orex
-  //   22 A14S Corruption Mine -- point enemy; on U00A
-  //   23 A14Y Spirit Mend -- unit ally; on TP83
-  //   24 A14Z Grimtotem Ward -- point ally; on TP83
-  //   25 A151 Wrath of the Earth Mother -- instant enemy; on TP83
-  //   26 A156 Tree of Renewal -- point ally; on E00H Ecen
-  //   27 A159 Lord of the Forest -- point enemy; on E00H Ecen
-  //   28 A15O Seed of Rebirth -- unit enemy; on Efur
-  //   29 A15R Undying Grove -- point ally; on e03H
-  //   30 A16H Light of the Goddess -- unit ally; on h04L
-  //   31 A16K Elune's Protection -- instant ally; on h04L
-  //   32 A16U Sunstrike -- unit enemy; on vP56
-  //   33 Aygf Chain Mana Burn -- unit enemy; on EZa1 Eevi Eevm
-  //   34 MD23 Chain Mana Burn -- unit enemy; on E01D
-  //   35 MD24 Siphoning Ritual -- point enemy; on U00P
-  //   36 MD28 Voodoo Hex -- point enemy; on MD25
-  //   37 MD29 Mass Banish -- point enemy; on E01D
-  //   38 TP10 Stormguard -- instant enemy; on H028
-  //   39 TP49 Muradin's Stormbolt -- point enemy; on Hmbr
-  //   40 YBBS Blink Strike -- unit enemy; on ndrn
-  //   41 ZB02 Reap -- instant enemy; on N023 Uear
-  //   42 ZB06 Mass Death Coil -- point enemy; on N023 U02D Uear
-  //   43 ZBCM Chain Mana Burn -- unit enemy; on H04F
-  //   44 ZBIM Inspire Madness -- point enemy; on U00R
-  //   45 ZBST Spawn Tentacle -- point enemy; on U00R
-  //   46 ZBUE Unstable Evolution -- point ally; on U00R
-  //   47 A027 Summon Grunts -- summon (AOsf); on o01B
-  //   48 A02C Summon Fire Elemental -- summon (AHwe); on hsor
-  //   49 A030 Call Treants -- summon (AOsf); on n006
-  //   50 A095 Summon Fel Stalker -- summon (ACsf); on nbal
-  //   51 A0BV Summon Marauder -- summon (AOsf); on o02H
-  //   52 A0G2 Summon Sea Elemental -- summon (AHwe); on h05K
-  //   53 A0GA Summon Garrison -- summon (AOsf); on h000 h01G h030 h06M ...
-  //   54 A0GD Summon Garrison -- summon (AHwe); on h00N h00X h02V h03X ...
-  //   55 A0JV Summon Initiate Mage -- summon (AOsf); on h010 h058 h068
-  //   56 A0RO Summon Queen of Suffering -- summon (AOsf); on n02F n0E3
-  //   57 A0TL Summon Earth Elemental -- summon (AHwe); on o05D oZy2 oZy5
-  //   58 A0TO Summon Garrison -- summon (AOsf); on h046 h06I
-  //   59 A0ZU Summon Mud Golem -- summon (AOsf); on h02D
-  //   60 A0ZW Animal Companion -- summon (ACsf); on h0CF hZr4
-  //   61 A12I Call to Battle -- summon (AOsf); on n03F
-  //   62 A133 Wolf Companion -- summon (AOsf); on o06P
-  //   63 A13O Summon Mystic Defenders  -- summon (AOsf); on h00D
-  //   64 ACsf Animal Companion -- summon (ACsf); on o04D
-  //   65 ACwe Summon Scorpions -- summon (ACwe); on n05L
-  //   66 AEKS Summon Elekks -- summon (AHwe); on h09U
-  //   67 AELE Summon Water Elementals -- summon (AHwe); on o079 oETL
-  //   68 ASWB Summon Swarm Beetle -- summon (ACsf); on n06I
-  //   69 SLS9 Summon Treants -- summon (AOsf); on etoa etoe
-  //   70 YBMM Summon Minion -- summon (AOsf); on n04P
-  //   71 YBRE Summon Reef Elementals -- summon (AOsf); on n05L
-  //   72 YBSB Summon Bear -- summon (AOsf); on edoc
+  //    4 A056 Call the Captains -- instant enemy; on Harf Hart
+  //    5 A097 Exact Justice -- instant enemy; on Huth
+  //    6 A0DG Mass Simulacrum -- point ally; on HZq2 Hant
+  //    7 A0FA Siphoning Ritual -- point enemy; on Hkal
+  //    8 A0FD Mass Banish -- point enemy; on Hkal
+  //    9 A0GP Scattershot -- point enemy; on H05L
+  //   10 A0OD Seismic Shard -- point enemy; on E023 H08Q HZw0
+  //   11 A0YX Ancestral Legion -- point self; on Ocbh
+  //   12 A104 Storm Surge -- point enemy; on n08S
+  //   13 A10L Enchanted Bolts -- point enemy; on H09N HZq4
+  //   14 A10M Inspire Madness -- point enemy; on Utic
+  //   15 A10N Apocalypse -- point enemy; on N023 Uear
+  //   16 A13R Mass Frost Armor -- point ally; on U001 U00M Uktl
+  //   17 A14E Emerald Dream -- unit ally; on Efur
+  //   18 A14F Glaive Trap -- point enemy; on E025
+  //   19 A14G Watcher's Focus -- instant ally; on E025
+  //   20 A14K Sunfire Barrage -- point enemy; on H00Q
+  //   21 A14L Bestial Wrath -- instant self; on Orex
+  //   22 A14Q Wild Throw -- point enemy; on Orex
+  //   23 A14S Corruption Mine -- point enemy; on U00A
+  //   24 A14Y Spirit Mend -- unit ally; on TP83
+  //   25 A14Z Grimtotem Ward -- point ally; on TP83
+  //   26 A151 Wrath of the Earth Mother -- instant enemy; on TP83
+  //   27 A156 Tree of Renewal -- point ally; on E00H Ecen
+  //   28 A159 Lord of the Forest -- point enemy; on E00H Ecen
+  //   29 A15O Seed of Rebirth -- unit enemy; on Efur
+  //   30 A15R Undying Grove -- point ally; on e03H
+  //   31 A16H Light of the Goddess -- unit ally; on h04L
+  //   32 A16K Elune's Protection -- instant ally; on h04L
+  //   33 A16U Sunstrike -- unit enemy; on vP56
+  //   34 Aygf Chain Mana Burn -- unit enemy; on EZa1 Eevi Eevm
+  //   35 MD23 Chain Mana Burn -- unit enemy; on E01D
+  //   36 MD24 Siphoning Ritual -- point enemy; on U00P
+  //   37 MD28 Voodoo Hex -- point enemy; on MD25
+  //   38 MD29 Mass Banish -- point enemy; on E01D
+  //   39 TP10 Stormguard -- instant enemy; on H028
+  //   40 TP49 Muradin's Stormbolt -- point enemy; on Hmbr
+  //   41 YBBS Blink Strike -- unit enemy; on ndrn
+  //   42 ZB02 Reap -- instant enemy; on N023 Uear
+  //   43 ZB06 Mass Death Coil -- point enemy; on N023 U02D Uear
+  //   44 ZBCM Chain Mana Burn -- unit enemy; on H04F
+  //   45 ZBIM Inspire Madness -- point enemy; on U00R
+  //   46 ZBST Spawn Tentacle -- point enemy; on U00R
+  //   47 ZBUE Unstable Evolution -- point ally; on U00R
+  //   48 A027 Summon Grunts -- summon (AOsf); on o01B
+  //   49 A02C Summon Fire Elemental -- summon (AHwe); on hsor
+  //   50 A030 Call Treants -- summon (AOsf); on n006
+  //   51 A095 Summon Fel Stalker -- summon (ACsf); on nbal
+  //   52 A0BV Summon Marauder -- summon (AOsf); on o02H
+  //   53 A0G2 Summon Sea Elemental -- summon (AHwe); on h05K
+  //   54 A0GA Summon Garrison -- summon (AOsf); on h000 h01G h030 h06M ...
+  //   55 A0GD Summon Garrison -- summon (AHwe); on h00N h00X h02V h03X ...
+  //   56 A0JV Summon Initiate Mage -- summon (AOsf); on h010 h058 h068
+  //   57 A0RO Summon Queen of Suffering -- summon (AOsf); on n02F n0E3
+  //   58 A0TL Summon Earth Elemental -- summon (AHwe); on o05D oZy2 oZy5
+  //   59 A0TO Summon Garrison -- summon (AOsf); on h046 h06I
+  //   60 A0ZU Summon Mud Golem -- summon (AOsf); on h02D
+  //   61 A0ZW Animal Companion -- summon (ACsf); on h0CF hZr4
+  //   62 A12I Call to Battle -- summon (AOsf); on n03F
+  //   63 A133 Wolf Companion -- summon (AOsf); on o06P
+  //   64 A13O Summon Mystic Defenders  -- summon (AOsf); on h00D
+  //   65 ACsf Animal Companion -- summon (ACsf); on o04D
+  //   66 ACwe Summon Scorpions -- summon (ACwe); on n05L
+  //   67 AEKS Summon Elekks -- summon (AHwe); on h09U
+  //   68 AELE Summon Water Elementals -- summon (AHwe); on o079 oETL
+  //   69 ASWB Summon Swarm Beetle -- summon (ACsf); on n06I
+  //   70 SLS9 Summon Treants -- summon (AOsf); on etoa etoe
+  //   71 YBMM Summon Minion -- summon (AOsf); on n04P
+  //   72 YBRE Summon Reef Elementals -- summon (AOsf); on n05L
+  //   73 YBSB Summon Bear -- summon (AOsf); on edoc
   internal static class AiSpellData
   {
     // ability id
     internal static int[] Id = new int[]
     {
-      1093677380, 1093677382, 1093677390, 1093678152, 1093679415, 1093682247, 1093682753, 1093682756, 1093683024, 1093685060,
-      1093687640, 1093742644, 1093742668, 1093742669, 1093742670, 1093743442, 1093743685, 1093743686, 1093743687, 1093743691,
-      1093743692, 1093743697, 1093743699, 1093743705, 1093743706, 1093743921, 1093743926, 1093743929, 1093743951, 1093743954,
-      1093744200, 1093744203, 1093744213, 1098475366, 1296314931, 1296314932, 1296314936, 1296314937, 1414541616, 1414542393,
-      1497514579, 1514287154, 1514287158, 1514292045, 1514293581, 1514296148, 1514296645, 1093677623, 1093677635, 1093677872,
-      1093679413, 1093681750, 1093682994, 1093683009, 1093683012, 1093683798, 1093685839, 1093686348, 1093686351, 1093687893,
-      1093687895, 1093743177, 1093743411, 1093743439, 1094939494, 1094940517, 1095060307, 1095060549, 1095980866, 1397510969,
-      1497517389, 1497518661, 1497518914,
+      1093677380, 1093677382, 1093677390, 1093678152, 1093678390, 1093679415, 1093682247, 1093682753, 1093682756, 1093683024,
+      1093685060, 1093687640, 1093742644, 1093742668, 1093742669, 1093742670, 1093743442, 1093743685, 1093743686, 1093743687,
+      1093743691, 1093743692, 1093743697, 1093743699, 1093743705, 1093743706, 1093743921, 1093743926, 1093743929, 1093743951,
+      1093743954, 1093744200, 1093744203, 1093744213, 1098475366, 1296314931, 1296314932, 1296314936, 1296314937, 1414541616,
+      1414542393, 1497514579, 1514287154, 1514287158, 1514292045, 1514293581, 1514296148, 1514296645, 1093677623, 1093677635,
+      1093677872, 1093679413, 1093681750, 1093682994, 1093683009, 1093683012, 1093683798, 1093685839, 1093686348, 1093686351,
+      1093687893, 1093687895, 1093743177, 1093743411, 1093743439, 1094939494, 1094940517, 1095060307, 1095060549, 1095980866,
+      1397510969, 1497517389, 1497518661, 1497518914,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
     internal static int[] Kind = new int[]
     {
-      2, 2, 2, 2, 3, 2, 2, 2, 2, 2,
-      2, 2, 2, 2, 2, 2, 1, 2, 3, 2,
-      3, 2, 2, 1, 2, 3, 2, 2, 1, 2,
-      1, 3, 1, 1, 1, 2, 2, 2, 3, 2,
-      1, 3, 2, 1, 2, 2, 2, 3, 3, 3,
+      2, 2, 2, 2, 3, 3, 2, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 1, 2, 3,
+      2, 3, 2, 2, 1, 2, 3, 2, 2, 1,
+      2, 1, 3, 1, 1, 1, 2, 2, 2, 3,
+      2, 1, 3, 2, 1, 2, 2, 2, 3, 3,
       3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
       3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3,
+      3, 3, 3, 3,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
     internal static int[] Who = new int[]
     {
-      2, 1, 1, 1, 1, 2, 1, 1, 1, 1,
-      3, 1, 1, 1, 1, 2, 2, 1, 2, 1,
-      3, 1, 1, 2, 2, 1, 2, 1, 1, 2,
-      2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
-      1, 1, 1, 1, 1, 1, 2, 3, 3, 3,
+      2, 1, 1, 1, 1, 1, 2, 1, 1, 1,
+      1, 3, 1, 1, 1, 1, 2, 2, 1, 2,
+      1, 3, 1, 1, 2, 2, 1, 2, 1, 1,
+      2, 2, 2, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 2, 3, 3,
       3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
       3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3,
+      3, 3, 3, 3,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
     internal static int[] Min = new int[]
     {
-      3, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
-      0, 1, 0, 0, 0, 0, 3, 5, 0, 3,
-      0, 3, 0, 0, 0, 0, 0, 0, 0, 1,
-      0, 0, 0, 0, 0, 1, 0, 2, 2, 2,
+      3, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+      0, 0, 1, 0, 0, 0, 0, 3, 5, 0,
+      3, 0, 3, 0, 0, 0, 0, 0, 0, 0,
+      1, 0, 0, 0, 0, 0, 1, 0, 2, 2,
       2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
       2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-      2, 2, 2,
+      2, 2, 2, 2,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
     internal static int[] Radius = new int[]
     {
-      0, 0, 0, 0, 400, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 300, 0, 0, 0, 500, 0,
-      600, 150, 0, 0, 0, 450, 0, 0, 0, 0,
-      0, 600, 0, 0, 0, 0, 0, 0, 450, 150,
-      0, 400, 0, 0, 0, 300, 0, 900, 900, 900,
+      0, 0, 0, 0, 700, 400, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 300, 0, 0, 0, 500,
+      0, 600, 150, 0, 0, 0, 450, 0, 0, 0,
+      0, 0, 600, 0, 0, 0, 0, 0, 0, 450,
+      150, 0, 400, 0, 0, 0, 300, 0, 900, 900,
       900, 900, 900, 900, 900, 900, 900, 900, 900, 900,
       900, 900, 900, 900, 900, 900, 900, 900, 900, 900,
-      900, 900, 900,
+      900, 900, 900, 900,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
@@ -151,64 +152,64 @@ namespace WarcraftLegacies.Source.Ai
     internal static int[] Flags = new int[]
     {
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
-      0, 0, 0, 2, 0, 0, 0, 0, 8, 0,
-      10, 0, 8, 9, 9, 0, 0, 0, 0, 0,
-      12, 0, 0, 9, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 2, 0, 0,
+      0, 0, 0, 0, 2, 0, 0, 0, 0, 8,
+      0, 10, 0, 8, 9, 9, 0, 0, 0, 0,
+      0, 12, 0, 0, 9, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0,
+      0, 0, 0, 0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
     internal static string[] Order = new string[]
     {
-      "blizzard", "carrionswarm", "flamestrike", "flamestrike", "corrosivebreath", "farsight",
-      "forceofnature", "deathanddecay", "flamestrike", "flamestrike", "breathoffire", "flamestrike",
-      "flamestrike", "stampede", "carrionswarm", "flamestrike", "rejuvenation", "landmine",
-      "roar", "shockwave", "roar", "shockwave", "landmine", "healingwave",
-      "healingward", "tranquility", "healingward", "earthquake", "doom", "monsoon",
-      "holybolt", "thunderclap", "firebolt", "chainlightning", "chainlightning", "forceofnature",
-      "stampede", "deathanddecay", "channel", "shockwave", "chainlightning", "howlofterror",
-      "flamestrike", "chainlightning", "stampede", "clusterrockets", "blizzard", "spiritwolf",
-      "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
-      "waterelemental", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf", "spiritwolf",
-      "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "waterelemental",
-      "waterelemental", "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf",
-      "spiritwolf",
+      "blizzard", "carrionswarm", "flamestrike", "flamestrike", "spiritwolf", "corrosivebreath",
+      "farsight", "forceofnature", "deathanddecay", "flamestrike", "flamestrike", "breathoffire",
+      "flamestrike", "flamestrike", "stampede", "carrionswarm", "flamestrike", "rejuvenation",
+      "landmine", "roar", "shockwave", "roar", "shockwave", "landmine",
+      "healingwave", "healingward", "tranquility", "healingward", "earthquake", "doom",
+      "monsoon", "holybolt", "thunderclap", "firebolt", "chainlightning", "chainlightning",
+      "forceofnature", "stampede", "deathanddecay", "channel", "shockwave", "chainlightning",
+      "howlofterror", "flamestrike", "chainlightning", "stampede", "clusterrockets", "blizzard",
+      "spiritwolf", "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf", "waterelemental",
+      "spiritwolf", "waterelemental", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
+      "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf",
+      "waterelemental", "waterelemental", "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf",
+      "spiritwolf", "spiritwolf",
     };
 
     // who carries what: unit type -> row (one entry per pair)
     internal static int[] CarrierType = new int[]
     {
-      1165261170, 1214345830, 1214345844, 1936156725, 1214996844, 1215657064, 1213886770, 1214344820, 1214996844, 1214996844,
-      1211118924, 1160786483, 1211119697, 1213888304, 1331913320, 1848653907, 1211119950, 1213886772, 1433692515, 1311781427,
-      1432707442, 1429221425, 1429221453, 1433105516, 1164342642, 1160786485, 1160786485, 1211117649, 1332897144, 1332897144,
-      1429221441, 1414543411, 1414543411, 1414543411, 1160785992, 1164141934, 1160785992, 1164141934, 1164342642, 1697657672,
-      1747989580, 1747989580, 1984967990, 1163551025, 1164277353, 1164277357, 1160786244, 1429221456, 1296314933, 1160786244,
-      1211118136, 1215128178, 1852076654, 1311781427, 1432707442, 1311781427, 1429221956, 1432707442, 1211118662, 1429221458,
-      1429221458, 1429221458, 1865429314, 1752395634, 1848651830, 1851941228, 1865429576, 1747989835, 1747988528, 1747988807,
-      1747989296, 1747990093, 1747990343, 1750754865, 1751343475, 1751868773, 1747988558, 1747988568, 1747989078, 1747989336,
-      1747989337, 1747989552, 1747989831, 1747989850, 1747990093, 1747990094, 1747990343, 1747988784, 1747989816, 1747990072,
-      1848652358, 1848657203, 1865430340, 1868200242, 1868200245, 1747989558, 1747990089, 1747989060, 1747993414, 1750757940,
-      1848652614, 1865430608, 1747988548, 1865430084, 1848653132, 1747990869, 1865430841, 1866814540, 1848653385, 1702129505,
-      1702129509, 1848652880, 1848653132, 1701080931,
+      1165261170, 1214345830, 1214345844, 1936156725, 1214996844, 1214345830, 1214345844, 1215657064, 1213886770, 1214344820,
+      1214996844, 1214996844, 1211118924, 1160786483, 1211119697, 1213888304, 1331913320, 1848653907, 1211119950, 1213886772,
+      1433692515, 1311781427, 1432707442, 1429221425, 1429221453, 1433105516, 1164342642, 1160786485, 1160786485, 1211117649,
+      1332897144, 1332897144, 1429221441, 1414543411, 1414543411, 1414543411, 1160785992, 1164141934, 1160785992, 1164141934,
+      1164342642, 1697657672, 1747989580, 1747989580, 1984967990, 1163551025, 1164277353, 1164277357, 1160786244, 1429221456,
+      1296314933, 1160786244, 1211118136, 1215128178, 1852076654, 1311781427, 1432707442, 1311781427, 1429221956, 1432707442,
+      1211118662, 1429221458, 1429221458, 1429221458, 1865429314, 1752395634, 1848651830, 1851941228, 1865429576, 1747989835,
+      1747988528, 1747988807, 1747989296, 1747990093, 1747990343, 1750754865, 1751343475, 1751868773, 1747988558, 1747988568,
+      1747989078, 1747989336, 1747989337, 1747989552, 1747989831, 1747989850, 1747990093, 1747990094, 1747990343, 1747988784,
+      1747989816, 1747990072, 1848652358, 1848657203, 1865430340, 1868200242, 1868200245, 1747989558, 1747990089, 1747989060,
+      1747993414, 1750757940, 1848652614, 1865430608, 1747988548, 1865430084, 1848653132, 1747990869, 1865430841, 1866814540,
+      1848653385, 1702129505, 1702129509, 1848652880, 1848653132, 1701080931,
     };
 
     internal static int[] CarrierRow = new int[]
     {
-      0, 1, 1, 2, 3, 4, 5, 5, 6, 7,
-      8, 9, 9, 9, 10, 11, 12, 12, 13, 14,
-      14, 15, 15, 15, 16, 17, 18, 19, 20, 21,
-      22, 23, 24, 25, 26, 26, 27, 27, 28, 29,
-      30, 31, 32, 33, 33, 33, 34, 35, 36, 37,
-      38, 39, 40, 41, 41, 42, 42, 42, 43, 44,
-      45, 46, 47, 48, 49, 50, 51, 52, 53, 53,
-      53, 53, 53, 53, 53, 53, 54, 54, 54, 54,
-      54, 54, 54, 54, 54, 54, 54, 55, 55, 55,
-      56, 56, 57, 57, 57, 58, 58, 59, 60, 60,
-      61, 62, 63, 64, 65, 66, 67, 67, 68, 69,
-      69, 70, 71, 72,
+      0, 1, 1, 2, 3, 4, 4, 5, 6, 6,
+      7, 8, 9, 10, 10, 10, 11, 12, 13, 13,
+      14, 15, 15, 16, 16, 16, 17, 18, 19, 20,
+      21, 22, 23, 24, 25, 26, 27, 27, 28, 28,
+      29, 30, 31, 32, 33, 34, 34, 34, 35, 36,
+      37, 38, 39, 40, 41, 42, 42, 43, 43, 43,
+      44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+      54, 54, 54, 54, 54, 54, 54, 54, 55, 55,
+      55, 55, 55, 55, 55, 55, 55, 55, 55, 56,
+      56, 56, 57, 57, 58, 58, 58, 59, 59, 60,
+      61, 61, 62, 63, 64, 65, 66, 67, 68, 68,
+      69, 70, 70, 71, 72, 73,
     };
 
     // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement
@@ -218,10 +219,10 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 1514291543, 0, 0, 0, 1382577012, 0,
-      0, 0, 1378889776, 0, 1378890323, 1747990073, 0, 1378891576, 0, 1378890070,
-      0, 0, 0, 1378890325, 1378889800, 0, 0, 1380273231, 0, 0,
-      1378890295, 0, 1382376547,
+      0, 0, 0, 0, 0, 1514291543, 0, 0, 0, 1382577012,
+      0, 0, 0, 1378889776, 0, 1378890323, 1747990073, 0, 1378891576, 0,
+      1378890070, 0, 0, 0, 1378890325, 1378889800, 0, 0, 1380273231, 0,
+      0, 1378890295, 0, 1382376547,
     };
 
     internal static int[] ReqLvl = new int[]
@@ -230,10 +231,10 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
-      0, 0, 1, 0, 1, 1, 0, 1, 0, 1,
-      0, 0, 0, 1, 1, 0, 0, 1, 0, 0,
-      2, 0, 2,
+      0, 0, 0, 0, 0, 1, 0, 0, 0, 1,
+      0, 0, 0, 1, 0, 1, 1, 0, 1, 0,
+      1, 0, 0, 0, 1, 1, 0, 0, 1, 0,
+      0, 2, 0, 2,
     };
   }
 }

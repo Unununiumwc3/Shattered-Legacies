@@ -35,7 +35,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       BroodmotherQuest.Setup(); // 0.84.0 (N60): neutral Stonetalon quest awarding the Broodmother wagon
       FirelandInvasionEvent.Setup(); // 0.84.0 (N64): Old Gods Fireland Invasion + uncontrollable marching Ragnaros
       ConsortiumContractEvent.Setup(); // 0.84.0 (N65): Aeris Trading Post, Void Rift Dimensius boss & Consortium's Contract
-      ChainedMagtheridonEvent.Setup(); // 0.84.0 (N70): Chained Magtheridon at Black Citadel (Legion unchain quest)
+      ChainedMagtheridonEvent.Setup(); // 0.84.0 (N70) / 0.89.2: Chained Magtheridon at Hellfire Citadel (Legion unchain quest)
       ChainedIllidanEvent.Setup();     // 0.85.5: chained Illidan south of the Black Temple's CP when the temple falls
       ScarabWallBotGoal.Setup();       // 0.86.0 (N80): AQ bot attacks Neutral Hostile Scarab Wall h02U until it dies
       LegionStrongholdQuest.Setup();   // 0.86.1 (N52): early Argus quest awarding 20g Legion Stronghold CP nZvt
@@ -50,6 +50,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       DemonGates.Setup();                 // 0.88.3 (N93): the Fel Horde's three gates wake and grow by quest, for free
       WailingCavernsEvent.Setup();        // 0.88.0 / 0.88.1: Wailing Caverns cave seal, Mutanus, Naralex & Orc quests
       SouthernHivesQuest.Setup();         // 0.88.1: Ahn'Qiraj quest for Hive'Regal & Hive'Zora
+      ArchimondeRecallEvent.Setup();      // 0.89.2 (N89): Archimonde emergency recall (human & bot) + Legion Stronghold recall
+      FalricMarwynEvent.Setup();          // 0.89.2: Call the Captains (Falric & Marwyn) + Lich King Lords of Reflection
       Timelines.Factions.EbonBlade.ScourgeEbonBladeQuest.Setup(); // 0.84.0 (N71): Early Acherus + Thassarian for Scourge
       Timelines.Factions.Quelthalas.SunfuryKiljaedenGuard.Setup(); // 0.84.0 (N73): Sunfury Kil'jaeden only while unconquered
       Timelines.Core.TemptationManager.Setup(); // 0.84.0 (N67/N68/N69): Legion temptation slot, Horde chain & Forsaken coup
