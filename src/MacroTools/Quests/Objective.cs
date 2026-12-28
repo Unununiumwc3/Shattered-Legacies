@@ -38,7 +38,21 @@ public abstract class Objective
   public int ResearchId { get; init; }
 
   /// <summary>Whether or not the <see cref="Objective" /> should display a position.</summary>
-  protected bool DisplaysPosition { get; init; }
+  protected bool DisplaysPosition { get; set; } // [SL] 0.89.1: was init (HideMarker)
+
+  /// <summary>
+  /// [SL] 0.89.1: takes the minimap symbol away for good (a contract whose witness has been met).
+  /// </summary>
+  protected void HideMarker()
+  {
+    DisplaysPosition = false;
+    HideLocal();
+    if (_minimapIcon != null)
+    {
+      DestroyMinimapIcon(_minimapIcon);
+      _minimapIcon = null;
+    }
+  }
 
   /// <summary>Overhead effects get rendered over the target widget.</summary>
   protected widget? TargetWidget { get; init; }

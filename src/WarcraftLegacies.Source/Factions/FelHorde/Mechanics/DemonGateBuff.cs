@@ -23,6 +23,11 @@ public sealed class DemonGateBuff : TickingBuff
   public int SpawnLimit { get; set; } = 12; // [SL] 0.88.3: was init (Retune)
 
   /// <summary>
+  /// [SL] 0.89.1 (Brann's contract EV-2): a shut gate summons nothing. Pausing the building does not stop this buff.
+  /// </summary>
+  public bool Shut { get; set; }
+
+  /// <summary>
   /// The progress towards spawning a new demon.
   /// </summary>
   private float Progress
@@ -95,6 +100,11 @@ public sealed class DemonGateBuff : TickingBuff
   /// <inheritdoc />
   public override void OnTick()
   {
+    if (Shut)
+    {
+      return;
+    }
+
     if (Progress < _spawnInterval)
     {
       Progress += Interval;

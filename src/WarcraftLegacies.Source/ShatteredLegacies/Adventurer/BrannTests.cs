@@ -3,7 +3,10 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
@@ -84,6 +87,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         return true;
       }
 
+      if (what.Length > 8 && what.Substring(0, 8) == "feature ")
+      {
+        SwitchOn(p, what.Substring(8));
+        return true;
+      }
+
+      if (what.Length > 11 && what.Substring(0, 11) == "insurgency ")
+      {
+        var code = what.Substring(11).ToUpper();
+        var started = (code == "IN-3" || code == "IN-6" || code == "IN-7") && InsurgencyDirector.Start(code) != null;
+        Say(p, started ? "|cffffcc00-testkit insurgency:|r " + code + " starts with its Omen."
+          : "|cffff6600-testkit insurgency:|r use IN-3, IN-6 or IN-7 (at most 2 at a time, none twice).");
+        return true;
+      }
+
+      if (what == "titan")
+      {
+        TitanVoltron.Spawn(x, y, false);
+        Say(p, "|cffffcc00-testkit titan:|r V0-L7R-0N for Brann's player. Board with Load, or in the Field Journal within 400.");
+        return true;
+      }
+
       if (what == "bt1") { RunBt1(p, x, y); return true; }
       if (what == "bt2") { RunBt2(p, x, y); return true; }
       if (what == "bt3") { RunBt3(p, x, y); return true; }
@@ -96,6 +121,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       if (what == "bt10") { RunBt10(p, x, y); return true; }
 
       return false;
+    }
+
+    // 0.89.1: the parts of stop 3, one at a time in a running game (Rules/Features.cs switches them on for good). There is
+    // no "off": the parts are not made to disappear again.
+    private static void SwitchOn(player p, string part)
+    {
+      if (part == "hunt")
+      {
+        Features.BrannHunt = true;
+        HuntDirector.Setup();
+        Board.EnsureGoodHourglasses();
+      }
+      else if (part == "endgame")
+      {
+        Features.BrannEndGame = true;
+        ObelisksAndKey.Setup();
+        TombAndSide.Setup();
+      }
+      else if (part == "naga")
+      {
+        Features.NazjatarBot = true;
+      }
+      else
+      {
+        Say(p, "|cffff6600-testkit feature:|r hunt, endgame or naga.");
+        return;
+      }
+
+      Say(p, "|cffffcc00-testkit feature:|r " + part + " is on for this game"
+             + (AdventurerState.IsHuman ? "." : " (hunt and endgame need a human Brann)."));
     }
 
     private static void Say(player p, string msg) => DisplayTimedTextToPlayer(p, 0, 0, 18, msg);
@@ -347,6 +402,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       if (id == "b1" || id == "ironaya") enc = BossesStop2.WakeIronaya(tier);
       else if (id == "b2" || id == "stitches") enc = BossesStop2.WakeStitches(0, tier);
       else if (id == "b3" || id == "thermaplugg") enc = BossesStop2.WakeThermaplugg(tier);
+      else if (id == "b11" || id == "sivara") enc = BossesStop2.WakeSivara();
 
       if (enc != null && GetLocalPlayer() == p)
       {
@@ -355,7 +411,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
       Say(p, enc != null
         ? "|cffffcc00-testkit boss:|r spawned " + enc.Name + " (Tier " + I2S(tier + 1) + ")."
-        : "|cffff6600-testkit boss:|r use b1, b2 or b3 [tier 1..4].");
+        : "|cffff6600-testkit boss:|r use b1, b2, b3 [tier 1..4] or b11.");
     }
 
     // T9: Impostor on P15 (index 14), passive to good players

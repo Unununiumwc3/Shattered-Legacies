@@ -20,9 +20,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
     }
 
+    // the first step after the meeting: from now on the places of the work have their own symbols (MarkSet)
     internal void SetText(string desc)
     {
       Description = desc;
+      if (DisplaysPosition)
+      {
+        HideMarker();
+      }
     }
 
     internal void MarkDone()

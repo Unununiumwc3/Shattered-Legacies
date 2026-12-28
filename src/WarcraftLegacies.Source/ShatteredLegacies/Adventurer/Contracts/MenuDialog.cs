@@ -12,7 +12,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     private static Dictionary<int, dialog> _dialogs = new();
     private static Dictionary<int, trigger> _triggers = new();
 
-    internal static void Show(player p, string title, List<string> labels, Action<int> onPick)
+    private const int PerPage = 9; // a dialog shows about twelve buttons; the rest is there but nobody can reach it
+
+    internal static void Show(player p, string title, List<string> labels, Action<int> onPick) => ShowFrom(p, title, labels, onPick, 0);
+
+    private static void ShowFrom(player p, string title, List<string> labels, Action<int> onPick, int from)
     {
       if (p == null || labels == null)
       {
@@ -25,11 +29,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       var d = DialogCreate();
       DialogSetMessage(d, title);
       var buttons = new List<button>();
-      for (var i = 0; i < labels.Count; i++)
+      for (var i = from; i < labels.Count && i < from + PerPage; i++)
       {
         buttons.Add(DialogAddButton(d, labels[i], 0));
       }
 
+      var more = labels.Count > PerPage ? DialogAddButton(d, "More ...", 0) : null;
       var cancel = DialogAddButton(d, "Close", 27);
       var trig = CreateTrigger();
       _dialogs[pid] = d;
@@ -46,13 +51,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           {
             if (buttons[i] == clicked)
             {
-              picked = i;
+              picked = from + i;
               break;
             }
           }
         }
 
         Close(p);
+        if (more != null && clicked == more)
+        {
+          ShowFrom(p, title, labels, onPick, from + PerPage < labels.Count ? from + PerPage : 0);
+          return;
+        }
+
         if (picked >= 0 && onPick != null)
         {
           onPick(picked);

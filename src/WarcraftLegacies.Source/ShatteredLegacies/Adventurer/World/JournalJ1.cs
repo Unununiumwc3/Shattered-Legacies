@@ -15,10 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal static bool DidWorkshop;
     internal static bool DidRide;
 
-    private static quest _quest;
-    private static questitem _itemDig;
-    private static questitem _itemShop;
-    private static questitem _itemRide;
+    private static JournalQuest _quest;
 
     internal static void EnsureStarted()
     {
@@ -28,21 +25,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       Started = true;
-      if (GetLocalPlayer() == AdventurerState.Owner)
-      {
-        _quest = quest.Create();
-        _quest.SetTitle("J1: A Map with Holes in It");
-        _quest.SetIcon(@"ReplaceableTextures\CommandButtons\BTNSpy.blp");
-        _quest.IsRequired = true;
-        _quest.SetDescription(Tell.GetText("j1.open")
-          + "\n\n|cffffcc00Reward:|r 300 XP, 2 Favor, Excavator's Claw.");
-        _itemDig = QuestCreateItem(_quest);
-        QuestItemSetDescription(_itemDig, "Complete a dig in Loch Modan (use Survey [D])");
-        _itemShop = QuestCreateItem(_quest);
-        QuestItemSetDescription(_itemShop, "Visit the League Workshop in Ironforge");
-        _itemRide = QuestCreateItem(_quest);
-        QuestItemSetDescription(_itemRide, "Mount up with Saddle Up [F] or take a travel route");
-      }
+      _quest = new JournalQuest("J1: A Map with Holes in It", Tell.GetText("j1.open"),
+        "300 XP, 2 Favor, Excavator's Claw.",
+        "Complete a dig in Loch Modan (use Survey [D])",
+        "Visit a League Workshop",
+        "Mount up with Saddle Up [F] or take a travel route");
 
       if (HeroBag.IsPatch3)
       {
@@ -55,6 +42,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
     }
 
+    // the workshop offers this dig first while the chapter needs it
+    internal static bool WantsLochModan => Started && !Completed && !DidLochModanDig;
+
     internal static void NoteDigCompleted(string siteName)
     {
       if (!Started || Completed || DidLochModanDig)
@@ -65,11 +55,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       if (siteName == "Loch Modan")
       {
         DidLochModanDig = true;
-        if (_itemDig != null)
-        {
-          QuestItemSetCompleted(_itemDig, true);
-        }
-
+        _quest?.StepDone(0);
         CheckDone();
       }
     }
@@ -82,11 +68,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       DidWorkshop = true;
-      if (_itemShop != null)
-      {
-        QuestItemSetCompleted(_itemShop, true);
-      }
-
+      _quest?.StepDone(1);
       CheckDone();
     }
 
@@ -98,11 +80,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       DidRide = true;
-      if (_itemRide != null)
-      {
-        QuestItemSetCompleted(_itemRide, true);
-      }
-
+      _quest?.StepDone(2);
       CheckDone();
     }
 
@@ -114,11 +92,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       Completed = true;
-      if (_quest != null)
-      {
-        _quest.SetDescription(Tell.GetText("j1.done"));
-        QuestSetCompleted(_quest, true);
-      }
+      _quest?.Finish(Tell.GetText("j1.done"));
 
       var hero = AdventurerState.Hero;
       if (AdventurerUtil.IsAlive(hero))
@@ -139,9 +113,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       DidWorkshop = false;
       DidRide = false;
       _quest = null;
-      _itemDig = null;
-      _itemShop = null;
-      _itemRide = null;
     }
   }
 }

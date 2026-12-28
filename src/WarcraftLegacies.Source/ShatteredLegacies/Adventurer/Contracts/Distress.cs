@@ -195,8 +195,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     // Finds the region where victimSlot lost a CP most recently (within 6 turns) and has a valid named aggressor.
     internal static int BestDistressRegion(int victimSlot, out int aggressorSlot, out int lostCpTypeId)
     {
+      // 0.89.1: the region with the most losses whose lost point the same enemy still HOLDS (it was simply the first region
+      // of the table, and the point could long be back in the client's hands)
       aggressorSlot = -1;
       lostCpTypeId = 0;
+      var best = RegionsTable.OwnZone;
+      var bestLosses = 0;
       for (var r = 1; r <= 8; r++)
       {
         if (Locks.IsRegionLocked(r, GameTimeManager.Turn))
@@ -207,13 +211,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         var agg = NamedAggressor(victimSlot, r, out var cpId);
         if (agg >= 0 && !Locks.IsPairLocked(victimSlot, agg, GameTimeManager.Turn))
         {
-          aggressorSlot = agg;
-          lostCpTypeId = cpId;
-          return r;
+          var losses = LossesTo(victimSlot, agg, r, ref cpId);
+          if (losses > bestLosses)
+          {
+            bestLosses = losses;
+            best = r;
+            aggressorSlot = agg;
+            lostCpTypeId = cpId;
+          }
         }
       }
 
-      return RegionsTable.OwnZone;
+      return best;
+    }
+
+    // how many of the victim's points in this region the aggressor took AND still holds; cpId = the last of them
+    private static int LossesTo(int victimSlot, int aggressorSlot, int region, ref int cpId)
+    {
+      var n = 0;
+      cpId = 0;
+      for (var i = 0; i < RecentLosses.Count; i++)
+      {
+        var l = RecentLosses[i];
+        if (l.VictimSlot != victimSlot || l.AggressorSlot != aggressorSlot || l.Region != region
+            || l.Turn < GameTimeManager.Turn - AggressorWindow)
+        {
+          continue;
+        }
+
+        var cp = AiApi.SafeCp(l.CpTypeId);
+        if (cp?.Unit != null && GetPlayerId(cp.Owner) == aggressorSlot)
+        {
+          n++;
+          cpId = l.CpTypeId;
+        }
+      }
+
+      return n;
     }
 
     internal static void ForceForTest(int pid, int score)

@@ -30,13 +30,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AiApi.Every("brann beacon", 1f, TickBeacon);
     }
 
+    internal static float LastHeroHit = -1f; // the clock of the last hit on him: it sets every channel back (MarkSet)
+
+    // The last-hit times are only needed while a Beacon heals. 0.89.0 kept every unit of the map that was ever hit, for the
+    // whole game, also with a bot in the slot.
+    internal static bool WatchesHealing => AdventurerState.BeaconUnit != null;
+
     internal static void NoteUnitDamaged(unit u)
     {
       if (u != null)
       {
-        _lastHitAt[u] = AdventurerState.Clock;
+        if (WatchesHealing)
+        {
+          _lastHitAt[u] = AdventurerState.Clock;
+        }
+
         if (u == AdventurerState.Hero)
         {
+          LastHeroHit = AdventurerState.Clock;
           Loadout.NoteCombat();
           if (_recalling)
           {
@@ -287,10 +298,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
     private static void TickBeacon()
     {
-      AdventurerState.Clock += 1f;
       var b = AdventurerState.BeaconUnit;
       if (!AdventurerUtil.IsAlive(b) || AdventurerState.BeaconLevel <= 0)
       {
+        if (b != null)
+        {
+          AdventurerState.BeaconUnit = null;
+          _lastHitAt.Clear();
+        }
+
         return;
       }
 

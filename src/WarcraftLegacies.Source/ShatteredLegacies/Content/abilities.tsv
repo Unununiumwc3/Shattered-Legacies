@@ -1694,7 +1694,7 @@ Aion	main	used	Unit Inventory	(Orc - Teal, Pink, Grey)	Aion	-	-	other	Replaceabl
 Aiun	main	used	Unit Inventory	(Undead - Red, Blue)	Aiun	-	-	other	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	h00H,h01N,h09F,hZb2,n009,n04H,+28
 Aliq	main	used	Liquid Fire	(Warsong-Batrider)	Aliq	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNLiquidFire.blp	otbr
 Alit	main	used	Lightning Attack	(Brown - Chimaera. Grey - Spirit Hawk)	Alit	-	-	nightelf	-	E021,U026,U02V,UZn0,e00Y,echm,+10
-Aloa	main	used	Load	(Castle)	Aloa	-	-	other	ReplaceableTextures\CommandButtons\BTNLoad.blp	n0B9,uZq0
+Aloa	main	used	Load	(Castle)	Aloa	-	-	other	ReplaceableTextures\CommandButtons\BTNLoad.blp	hZj5,n0B9,uZq0
 Alsh	main	used	Lightning Shield	(Frostwolf-Shaman)	Alsh	-	-	orc	ReplaceableTextures\CommandButtons\BTNLightningShield.blp	oshm
 Ambt	main	used	Replenish Mana and Life	(Brown - Moon Well)	Ambt	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNManaRechargeOn.blp	eZa3,emow
 Amed	main	used	Drop Corpse	(Red - Meat Wagon)	Amed	-	-	undead	ReplaceableTextures\CommandButtons\BTNUndeadUnLoad.blp	nfgl,umtw
@@ -3814,7 +3814,7 @@ Acan	stock	used	Cannibalize	-	Acan	-	-	undead	ReplaceableTextures\CommandButtons
 Acdb	stock	unused	Drunken Brawler	(Chen)	Acdb	yes	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNDrunkenDodge.blp	-
 Acdh	stock	unused	Drunken Haze	(Chen)	Acdh	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNStrongDrink.blp	-
 Acef	stock	unused	Storm, Earth, And Fire	(Chen)	Acef	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNStormEarth&Fire.blp	-
-Achd	stock	used	Cargo Hold Death	-	Achd	-	-	other	-	n0B9,uZq0
+Achd	stock	used	Cargo Hold Death	-	Achd	-	-	other	-	hZj5,n0B9,uZq0
 Achl	stock	unused	Chaos Cargo Load	-	Achl	-	-	orc	-	-
 Acn2	stock	used	Cannibalize	-	Acn2	-	-	undead	ReplaceableTextures\CommandButtons\BTNCannibalize.blp	-
 Aco2	stock	used	Mount Hippogryph	-	Aco2	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNHippogriffRider.blp	-

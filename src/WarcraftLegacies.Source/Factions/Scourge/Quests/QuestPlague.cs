@@ -26,6 +26,12 @@ public sealed class QuestPlague : QuestData
   private readonly Faction _secondaryPlagueFaction;
   private readonly PlagueParameters _plagueParameters;
 
+  // [SL] 0.89.1 (Brann's contract EV-1): what "The Cauldron Ledger" changes; defaults = WL
+  public static bool Unleashed { get; private set; }
+  public static int SparedSites { get; set; }
+  public static bool ScholomanceBlocked { get; set; }
+  public static bool HalfControlLevels { get; set; }
+
   private readonly List<unit> _deathknellUnits;
   private readonly List<unit> _coastUnits;
   private readonly List<unit> _scholomanceUnits;
@@ -70,6 +76,7 @@ public sealed class QuestPlague : QuestData
   /// <inheritdoc />
   protected override void OnComplete(Faction completingFaction)
   {
+    Unleashed = true; // [SL] 0.89.1
     completingFaction.ModObjectLimit(UPGRADE_R06I_PLAGUE_OF_UNDEATH_SCOURGE, -Faction.Unlimited);
 
     var p = completingFaction.Player;
@@ -121,6 +128,25 @@ public sealed class QuestPlague : QuestData
 
   private static void PresentInvasionDialogs()
   {
+    if (ScholomanceBlocked) // [SL] 0.89.1 (EV-1): one landing site is missing
+    {
+      new ScourgeInvasionDialogPresenter(
+          new ScourgeInvasionChoice(null, Loc.Get("No invasion"))
+          {
+            AttackTarget = null
+          },
+          new ScourgeInvasionChoice(Regions.StrathInvasion, Loc.Get("Stratholme"))
+          {
+            AttackTarget = new Point(Regions.StrathAttackTarget.Center.X, Regions.StrathAttackTarget.Center.Y)
+          },
+          new ScourgeInvasionChoice(Regions.DeathknellUnlock, Loc.Get("Deathknell"))
+          {
+            AttackTarget = new Point(Regions.King_Arthas_crown.Center.X, Regions.King_Arthas_crown.Center.Y)
+          })
+        .Run(player.Create(3));
+      return;
+    }
+
     new ScourgeInvasionDialogPresenter(
         new ScourgeInvasionChoice(null, Loc.Get("No invasion"))
         {
@@ -176,8 +202,15 @@ public sealed class QuestPlague : QuestData
       ? _secondaryPlagueFaction.Player
       : player.NeutralAggressive;
 
+    var spared = SparedSites; // [SL] 0.89.1 (EV-1): the first sites raise no army
     foreach (var plagueRect in _plagueParameters.PlagueRects)
     {
+      if (spared > 0)
+      {
+        spared--;
+        continue;
+      }
+
       var position = plagueRect.GetRandomPoint();
       position.RemoveDestructablesInRadius(250f);
 
@@ -220,7 +253,7 @@ public sealed class QuestPlague : QuestData
 
     foreach (var controlPoint in _plagueVictim.Player.GetPlayerData().ControlPoints)
     {
-      controlPoint.ControlLevel = 0;
+      controlPoint.ControlLevel = HalfControlLevels ? controlPoint.ControlLevel * 0.5f : 0; // [SL] 0.89.1 (EV-1)
     }
   }
 }

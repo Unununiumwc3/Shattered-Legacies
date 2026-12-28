@@ -9,8 +9,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal const int OpenWork = 0;    // OP-*
     internal const int Dwarven = 1;     // DW-* (Ironforge only)
     internal const int Regional = 2;    // TH-* (PvP side effects, Distress >= 35)
-    internal const int Event = 3;       // EV-* (EV-4 in Stop 2)
-    internal const int Insurgency = 4;  // IN-* (IN-3, IN-7 in Stop 2)
+    internal const int Event = 3;       // EV-* (one detail of a big event changes)
+    internal const int Insurgency = 4;  // IN-*
+    internal const int Scourge = 5;     // SC-* (undead Brann only)
   }
 
   internal static class ContractSize
@@ -52,7 +53,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal float AnchorX;
     internal float AnchorY;
     internal int FixedRegion;      // 0 = dynamic
-    internal int RequiredSteps;
   }
 
   internal sealed class ContractInstance
@@ -77,25 +77,47 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal float TargetX;
     internal float TargetY;
     internal int Progress;
-    internal int Required;
     internal bool AlertedAggressor;
 
     // Dynamic marks / spawned units owned by this contract (cleaned on every end!)
     internal List<unit> Spawns = new();
     internal List<effect> Effects = new();
     internal List<fogmodifier> FogMods = new();
-    internal float[] MarkX = new float[4];
-    internal float[] MarkY = new float[4];
-    internal bool[] MarkDone = new bool[4];
-    internal float ChannelingSec;
-    internal int ChannelingMark = -1;
-    internal float NextSpawnAt;
+    internal string Site = "";     // 0.89.1: the dig site drawn for THIS contract
+    internal string SecondSite = "";
+    internal bool DigStarted;
+    internal MarkSet Marks;        // 0.89.1: the places Brann works at (Contracts/MarkSet.cs)
+    internal int Stage;            // 0.89.1: step of a contract with several stages
+    internal float StageAt;        // clock of the last stage change / next event
+    internal float Seconds;        // counted time (wards burning, water carried)
+    internal bool GoalReached;     // 0.89.1: only the finding is still to be chosen
+    internal int Finding = -1;
+    internal bool Forced;          // -testkit post: the client is not in distress, so he cannot recover from it either
+    internal unit Prey;            // OP-4: the pack leader
+    internal List<unit> Targets = new();      // wagons (TH-2), matriarchs (EV-5), ward stones (TH-3)
+    internal List<float> TargetUntil = new(); // TH-2: the clock at which a wagon is through; TH-3: when a stone may be lit again
+    internal float RoadAx;
+    internal float RoadAy;
+    internal float RoadBx;
+    internal float RoadBy;
     internal int WagonsSpawned;
     internal int WagonsKilled;
+    internal bool ConvoySeen;      // EV-4: a convoy left while the contract ran
     internal bool LentCloak;
     internal int AllyTargetSlot = -1;
 
     // F9 Quest handles
     internal ContractQuest BrannQuest;
+
+    // what Brann has to do now (F9)
+    internal void Step(string text) => BrannQuest?.UpdateStep(text);
+
+    internal void PingBrann(float x, float y)
+    {
+      if (GetLocalPlayer() == AdventurerState.Owner)
+      {
+        PingMinimap(x, y, 6f);
+      }
+    }
   }
 }

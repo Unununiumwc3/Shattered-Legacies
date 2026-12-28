@@ -56,6 +56,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static readonly List<unit> _goneScratch = new();
     private static player _scourge;
     private static bool _started;
+
+    // 0.89.1 (EV-5 "Razorfen Quarantine"): what Brann's contract changes
+    internal static int SparedBands;
+    internal static bool LateBoars;
+    private const float LateSeconds = 90f;
+    private static bool _marchPending;
+    internal static bool Started => _started;
+
+    // the north is falling: two of the three landmarks are gone, the boars come next (the contract's window)
+    internal static bool Looming =>
+      !_started && (_dalaranFell ? 1 : 0) + (_tyrsHandFell ? 1 : 0) + (_silvermoonFell ? 1 : 0) >= 2;
+
     private static AiRepeat _watchTask;
     private static AiRepeat _spreadTask;
     private static AiRepeat _marchTask;
@@ -213,8 +225,38 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       p.GetPlayerData().Faction?.AddQuest(new QuestAmnennarAscension(lich));
       AiApi.RegisterHeroFamily(Objects088.Amnennar, QuestAmnennarAscension.AmnennarLichId);
 
+      if (LateBoars)
+      {
+        _marchPending = true;
+        for (var i = 0; i < 24; i++)
+        {
+          if (!Alignment.IsEvil(Player(i)))
+          {
+            DisplayTimedTextToPlayer(Player(i), 0, 0, 25, "|cffffcc00The League burned the sick matriarchs.|r The boars march in "
+              + "90 seconds: to Orgrimmar, Thunder Bluff, Nordrassil, Auberdine, Feathermoon and Theramore.");
+          }
+        }
+
+        var late = CreateTimer();
+        TimerStart(late, LateSeconds, false, () =>
+        {
+          DestroyTimer(late);
+          _marchPending = false;
+          AiApi.Safe("plague late boars", SpawnBands);
+        });
+      }
+      else
+      {
+        SpawnBands();
+      }
+
+      AfterBands(p);
+    }
+
+    private static void SpawnBands()
+    {
       var hostile = Player(PLAYER_NEUTRAL_AGGRESSIVE);
-      for (var b = 0; b < Bands; b++)
+      for (var b = 0; b < Bands - SparedBands; b++)
       {
         // Spawn each band outside Amnennar's immediate acquisition range, in the direction of its first waypoint.
         var dx = MidX[b] - DownsX;
@@ -244,7 +286,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
           _boars.Add(st);
         }
       }
+    }
 
+    private static void AfterBands(player p)
+    {
       _plagueCaster = DummyCasterManager.GetAbilitySpecificDummyCaster(Objects088.ZombiePlague, ORDER_FAERIE_FIRE);
       _spreadTask = AiApi.Every("plague spread", 1.5f, Spread);
       _marchTask = AiApi.Every("plague march", 2f, March);
@@ -294,7 +339,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private static void CheckDone()
     {
-      if (_boars.Count > 0)
+      if (_boars.Count > 0 || _marchPending)
       {
         return;
       }

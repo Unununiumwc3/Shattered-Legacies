@@ -655,7 +655,7 @@ hZii	main	used	unit	Dark Iron Mortar Team	(Dark Iron)	hmtm	human	units\human\Mor
 hZil	main	used	unit	Dark Iron Engineer	(Dark Iron)	hrif	human	war3mapImported\Unit_DwarfEngineer.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfEngineer.blp	-	hZiy	-	-	-	-	A07C,A0CV,A0GK,A0IL,ACrk,Aihn,TP40	hZi9
 hZix	main	used	building	Statue of Thaurissan	(Shadowforge)	hwtw	human	war3mapImported\Prop_DwarfStatue.mdl	main	ReplaceableTextures\CommandButtons\BTNStatUp.blp	-	-	-	-	-	-	Avul	-
 hZiy	main	used	building	Throne of Thaurissan	(Dark Iron)	hcas	human	Doodads\Barrens\Props\HellscreamThrone\HellscreamThrone.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	hZig,hZil	-	-	-	A0CY,A0K5	-
-hZj5	main	used	unit	V0-L7R-0N (empty)	(Titan)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	AZe2,Adro	hcas
+hZj5	main	used	unit	V0-L7R-0N (empty)	(Titan)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	AZe2,Achd,Adro,Aloa	hcas
 hZj6	main	used	unit	Wreck of V0-L7R-0N	(Titan Wreck)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	Avul	hcas
 hZj7	main	used	unit	Expedition Beacon	(Brann)	oeye	human	units\orc\WatcherWard\WatcherWard.mdl	stock	ReplaceableTextures\CommandButtons\BTNFlare.blp	-	-	-	-	-	-	AZj7,Adt1,Aeth	-
 hZja	main	used	unit	Titan Watcher	(Brann)	ngst	human	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	AZj6	-
@@ -663,6 +663,7 @@ hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	war3mapImported\Dwarv
 hZjg	main	used	unit	Route Master	(Brann)	hpea	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
 hZjh	main	used	unit	Survey Marker	(Brann)	oeye	human	Objects\InventoryItems\TreasureChest\treasurechest.mdl	stock	ReplaceableTextures\CommandButtons\BTNSpy.blp	-	-	-	-	-	-	Aeth,Avul	-
 hZjt	main	used	unit	Test Titan Chassis	(bt1)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSeigeEngine.blp	-	-	-	-	-	-	AZe2	hcas
+hZjw	main	used	unit	Ward Stone	(TH-3)	oeye	human	units\orc\StasisTotem\StasisTotem.mdl	stock	ReplaceableTextures\CommandButtons\BTNStasisTrap.blp	-	-	-	-	-	-	-	-
 hZk0	main	used	building	Intercontinental Artillery	(goblin)	hwtw	human	war3mapImported\GoblinTinkerTurret_Artillery.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfTurret.blp	-	oZke	-	-	-	-	A0RH	RZk6
 hZk1	main	used	building	Kezan Oil Supply	(Goblin)	hhou	orc	war3mapImported\Building_OilFieldV2.mdl	main	ReplaceableTextures\CommandButtons\BTNAdvancedSpikedBarricades.blp	-	-	nZk2,oZke,uZk0	-	-	-	AZk2,AZk3,AZk4,Avul	-
 hZk2	main	used	unit	Gunner	(goblin)	hrif	orc	war3mapImported\GoblinSoldier.mdl	main	ReplaceableTextures\CommandButtons\BTNGoblinMiner.blp	-	oZk4	-	-	-	-	Ahri,Aihn	oZk5
@@ -1230,6 +1231,7 @@ nZiy	main	used	building	Shadowforge Black Market	-	ngme	other	war3mapImported\Dw
 nZj0	main	used	unit	Harpy Scout	(Broodmother)	nhar	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	-	-	-	-	-	A03T,ACev	-
 nZj1	main	used	unit	Harpy Rogue	(Broodmother)	nhrr	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	-	-	-	-	-	A05H,A0EH	-
 nZj2	main	used	unit	Harpy Windwitch	(Broodmother)	nhrw	creeps	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNHarpyWitch.blp	-	-	-	-	-	-	ACff	-
+nZj3	main	used	unit	Infected Matriarch	(EV-5)	nqbh	creeps	units\creeps\Bristleback\Bristleback	stock	ReplaceableTextures\CommandButtons\BTNRazorback.blp	-	-	-	-	-	-	-	-
 nZj8	main	used	unit	Harpy Scavenger	(Broodmother)	nhar	creeps	units\creeps\Harpy\Harpy	stock	ReplaceableTextures\CommandButtons\BTNHarpy.blp	-	-	-	-	-	-	Aloc,Avul	-
 nZj9	main	used	unit	Harpy Spiritweaver	(Broodmother)	nhrw	creeps	units\creeps\HarpyWitch\HarpyWitch	stock	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	-	-	-	-	-	-	ACcy,ACr2	-
 nZjc	main	used	unit	Harpy Egg	(Broodmother)	nchg	orc	Doodads\Dungeon\Terrain\EggSack\EggSack1.mdl	stock	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	-	-

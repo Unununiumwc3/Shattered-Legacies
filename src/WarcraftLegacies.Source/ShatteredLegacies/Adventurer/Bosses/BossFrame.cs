@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
@@ -47,6 +48,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal float BarEndsAt;
     internal bool BarEverBroken;
     internal float LastNonBrannStunAt = -99f;
+    internal float LastBrannPipAt = -99f;
     internal Action<float> BarOnFinish; // passes fraction remaining (0..1)
 
     // Weak Point state
@@ -67,7 +69,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal float TotalDamageTaken;
     internal float BrannDamageDealt;
     internal int BrannBarsBroken;
-    internal Dictionary<int, int> HelperUnits = new();
+    internal Dictionary<int, int> HelperUnits = new(); // slot -> how many different units of his took part
+    internal HashSet<unit> HelpersSeen = new();
+    internal bool CollapsedByItself; // 0.89.1: B2 at the end of his march -- nobody beat him, nobody is paid
     internal List<unit> Adds = new();
     internal List<effect> TempFx = new();
 
@@ -86,6 +90,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     private static AiRepeat _tickTask;
     private static trigger _deathTrig;
     private static trigger _dmgTrig;
+    private static bool _bonusHit;   // the extra damage of a Weak Point must not count as another hit
+    private static int _stunId;
+    private static int _pauseStunId;
 
     internal static void Setup()
     {
@@ -95,6 +102,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
 
       _tickTask = AiApi.Every("brann bosses", 0.5f, TickAll);
+      if (_deathTrig != null)
+      {
+        return; // after StopAll only the clock starts again: a second pair of triggers would pay and count twice
+      }
+
+      _stunId = FourCC("BSTN");
+      _pauseStunId = FourCC("BPSE");
       _deathTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(_deathTrig, Player(PLAYER_NEUTRAL_AGGRESSIVE), EVENT_PLAYER_UNIT_DEATH, null);
       TriggerAddAction(_deathTrig, () =>
@@ -109,7 +123,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
       _dmgTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(_dmgTrig, Player(PLAYER_NEUTRAL_AGGRESSIVE), EVENT_PLAYER_UNIT_DAMAGED, null);
-      TriggerAddAction(_dmgTrig, () => AiApi.Safe("brann boss dmg", OnBossDamaged));
+      TriggerAddAction(_dmgTrig, () =>
+      {
+        if (Active.Count > 0 && !_bonusHit) // every hit on any creep of the map comes through here
+        {
+          AiApi.Safe("brann boss dmg", OnBossDamaged);
+        }
+      });
     }
 
     internal static void StopAll()
@@ -186,7 +206,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var hp = (int)(BossConfig.TierHp[idx] * BossConfig.BossPower * (localMode ? BossConfig.LocalModeHpFactor : 1f));
       var atk = (int)(BossConfig.TierAttack[idx] * BossConfig.BossPower);
 
-      var u = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), unitTypeId, x, y, 270f);
+      var u = AdventurerUtil.SpawnRoamer(unitTypeId, x, y, 270f);
       BlzSetUnitMaxHP(u, hp);
       SetUnitState(u, UNIT_STATE_LIFE, hp);
       BlzSetUnitBaseDamage(u, atk, 0);
@@ -250,6 +270,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
 
       return null;
+    }
+
+    // 0.89.1: the boss leaves (his siege is over): no reward, no core
+    internal static void Dismiss(string code)
+    {
+      var enc = FindByCode(code);
+      if (enc != null)
+      {
+        CleanupEncounter(enc, true);
+        Active.Remove(enc);
+      }
     }
 
     internal static bool IsHeroInAnyBossArena()
@@ -318,6 +349,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       if (!enc.BarOpen)
       {
         return false;
+      }
+
+      if (fromBrann)
+      {
+        enc.LastBrannPipAt = enc.Clock;
       }
 
       enc.BarPipsLeft = ApplyBreakPipPure(enc.BarPipsLeft, fromBrann, enc.Clock, ref enc.LastNonBrannStunAt, out var broken);
@@ -603,15 +639,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     {
       for (var i = Active.Count - 1; i >= 0; i--)
       {
+        if (i >= Active.Count)
+        {
+          continue; // a contract or an insurgency that ended with the boss before removed this one, too
+        }
+
         var enc = Active[i];
         if (!enc.Alive || !AdventurerUtil.IsAlive(enc.Unit))
         {
+          if (enc.Alive && GetUnitTypeId(enc.Unit) != 0)
+          {
+            HandleDefeated(enc); // dead, but the death event has not been worked off yet: the reward must not get lost
+            continue;
+          }
+
           CleanupEncounter(enc, false);
-          Active.RemoveAt(i);
+          Active.Remove(enc);
           continue;
         }
 
         enc.Clock += 0.5f;
+        PruneAdds(enc);
+
+        // a stun of anybody else takes a pip as well (B 7.2 rule 3); Brann's own shots are counted when they hit
+        if (enc.BarOpen && enc.Clock - enc.LastBrannPipAt > 3f
+            && (GetUnitAbilityLevel(enc.Unit, _stunId) > 0 || GetUnitAbilityLevel(enc.Unit, _pauseStunId) > 0))
+        {
+          OnBreakPip(enc.Unit, false);
+        }
 
         // Weak Point timeout
         if (enc.WeakPointOpen && enc.Clock >= enc.WeakPointEndsAt)
@@ -648,7 +703,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
             enc.IdleSeconds += 0.5f;
             if (enc.IdleSeconds >= BossConfig.LeashSeconds)
             {
-              IssuePointOrder(enc.Unit, "move", enc.HomeX, enc.HomeY);
+              if (AdventurerUtil.DistSq(bx, by, enc.HomeX, enc.HomeY) > 200f * 200f)
+              {
+                IssuePointOrder(enc.Unit, "move", enc.HomeX, enc.HomeY);
+              }
+
               var maxHp = GetUnitState(enc.Unit, UNIT_STATE_MAX_LIFE);
               var hp = GetUnitState(enc.Unit, UNIT_STATE_LIFE) + maxHp * BossConfig.LeashHealPerSec * 0.5f;
               SetUnitState(enc.Unit, UNIT_STATE_LIFE, hp < maxHp ? hp : maxHp);
@@ -697,11 +756,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         }
         else if (pid >= 0 && pid < 24)
         {
-          enc.HelperUnits[pid] = (enc.HelperUnits.TryGetValue(pid, out var c) ? c : 0) + 1;
+          if (enc.HelpersSeen.Add(src))
+          {
+            enc.HelperUnits[pid] = (enc.HelperUnits.TryGetValue(pid, out var c) ? c : 0) + 1;
+          }
+
           if (enc.WeakPointOpen)
           {
             // Allies deal +25% bonus while Weak Point is open
-            UnitDamageTarget(src, enc.Unit, dmg * 0.25f, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+            // (guarded: this damage is an event of its own -- without the flag it called itself until the game stopped)
+            _bonusHit = true;
+            UnitDamageTarget(src, enc.Unit, dmg * (BossConfig.WeakPointAllyBonus - 1f), false, false, ATTACK_TYPE_HERO,
+              DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+            _bonusHit = false;
           }
         }
       }
@@ -715,6 +782,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
 
       enc.Alive = false;
+      if (enc.CollapsedByItself)
+      {
+        CleanupEncounter(enc, false);
+        Active.Remove(enc);
+        return;
+      }
+
       DefeatedCodes.Add(enc.Code);
       BossesDefeatedCount++;
       NotifyArena(enc, enc.FallLine, false);
@@ -740,17 +814,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         {
           var core = CreateItem(enc.CoreItemId, bx, by);
           SetItemDroppable(core, true);
+          SetItemInvulnerable(core, true);
           Tell.NoteBrann(enc.Name + " defeated! Dropped boss core (+" + I2S(gold) + "g, +" + I2S(BossConfig.BossFavorReward) + " Favor).");
         }
       }
 
       // Helper faction gold (5g per participating unit, max 100g)
-      foreach (var kv in enc.HelperUnits)
+      for (var pid = 0; pid < 24; pid++)
       {
-        var bonus = kv.Value * BossConfig.HelperGoldPerUnit;
-        if (bonus > BossConfig.HelperGoldCap) bonus = BossConfig.HelperGoldCap;
-        var p = Player(kv.Key);
-        SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + bonus);
+        if (enc.HelperUnits.TryGetValue(pid, out var helped))
+        {
+          var bonus = helped * BossConfig.HelperGoldPerUnit;
+          AdventurerUtil.AddGold(Player(pid), bonus > BossConfig.HelperGoldCap ? BossConfig.HelperGoldCap : bonus);
+        }
       }
 
       var onDef = enc.OnDefeated;
@@ -758,6 +834,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       Active.Remove(enc);
       onDef?.Invoke(enc);
       ContractEngine.NotifyBossDefeated(enc.Code);
+      InsurgencyDirector.NoteBossDefeated(enc.Code);
+    }
+
+    private static void PruneAdds(BossEncounter enc)
+    {
+      for (var i = enc.Adds.Count - 1; i >= 0; i--)
+      {
+        if (!AdventurerUtil.IsAlive(enc.Adds[i]))
+        {
+          enc.Adds.RemoveAt(i);
+        }
+      }
     }
 
     private static void CleanupEncounter(BossEncounter enc, bool removeBossUnit)
@@ -906,7 +994,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       for (var i = 0; i < 24; i++)
       {
         var p = Player(i);
-        if (Diplomacy.MayHire(p) && HasUnitNear(p, x, y, 6000f))
+        if (Diplomacy.IsGoodSide(p) && HasUnitNear(p, x, y, 6000f))
         {
           Tell.Alarm(p, "boss_wake", msg, true, x, y);
         }

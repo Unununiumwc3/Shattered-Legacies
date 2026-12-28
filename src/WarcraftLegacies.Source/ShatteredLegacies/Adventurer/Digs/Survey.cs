@@ -1,3 +1,4 @@
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
@@ -96,6 +97,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       if (band == BandDig)
       {
         _digging = true;
+        var serial = Dig.Serial;
         IssueImmediateOrder(hero, "stop");
         Tell.NoteBrann("The ground glitters here. Digging (3 s)...");
         var fx = AddSpecialEffect("Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl", tx, ty);
@@ -103,21 +105,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         {
           _digging = false;
           DestroyEffect(fx);
-          if (!AdventurerUtil.IsAlive(hero))
+          if (!AdventurerUtil.IsAlive(hero)
+              || AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), tx, ty) > 300f * 300f)
           {
-            return;
+            return; // dead or gone
           }
 
           if (isOddJob)
           {
             OddJobs.OnStoneSurveyed();
           }
-          else
+          else if (serial == Dig.Serial)
           {
             Dig.RevealSite();
           }
         });
 
+        return;
+      }
+
+      if (Gadgets.CompassReady)
+      {
+        Gadgets.CompassReady = false;
+        if (GetLocalPlayer() == AdventurerState.Owner)
+        {
+          PingMinimap(tx, ty, 8f);
+        }
+
+        Tell.NoteBrann("The Lucky Compass points straight at it (see the minimap).");
         return;
       }
 

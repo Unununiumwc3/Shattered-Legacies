@@ -81,6 +81,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int MilitiaUnitId;
     internal static int SpringspindleUnitId;
     internal static int WitnessUnitId;
+    internal static int WardStoneId;  // 0.89.1: TH-3
+    internal static int MatriarchId;  // 0.89.1: EV-5
     // Stop 3 units
     internal static int TitanVoltronId;
     internal static int TitanWreckId;
@@ -124,6 +126,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int CoreThermapluggId;
     internal static int TidestoneItemId;
     internal static int CoreBehemothId;
+    internal static int[] CoreIds; // 0.89.1: every item that counts as a boss core
     internal static int[] RelicItemIds;
 
     internal static void EnsureIds()
@@ -154,6 +157,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       MilitiaUnitId = FourCC("nZjv");
       SpringspindleUnitId = FourCC("eZj2");
       WitnessUnitId = FourCC("eZj3");
+      WardStoneId = FourCC("hZjw");
+      MatriarchId = FourCC("nZj3");
 
       TitanVoltronId = FourCC("hZj5");
       TitanWreckId = FourCC("hZj6");
@@ -197,6 +202,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       CoreThermapluggId = FourCC("IZjd");
       TidestoneItemId = FourCC("IZje");
       CoreBehemothId = FourCC("IZjf");
+      CoreIds = new[] { CoreIronayaId, CoreStitchesId, CoreThermapluggId, CoreBehemothId };
       RelicItemIds = new[]
       {
         FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),

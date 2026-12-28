@@ -26,6 +26,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
 
     private static int _lastDrinkTurn = -1;
     private static float _breakInSec;
+    private static unit _thief;      // the hero who drinks
+    private static int _itemDmg;     // what he drank from THIS item: he loses it when the item comes back
+    private static int _itemHp;
+    private static int _waitingItemId; // on its way back while Brann lies dead
     private static AiRepeat _tickTask;
 
     internal static void Setup()
@@ -72,6 +76,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         ItemsStolenCount++;
         IllidanOwnerSlot = GetPlayerId(illidanPlayer);
         _lastDrinkTurn = GameTimeManager.Turn;
+        _thief = FindIllidanHero(illidanPlayer);
+        _itemDmg = 0;
+        _itemHp = 0;
         RemoveItem(it);
         Tell.PlayKey(AdventurerState.Owner, "hunt.il.steal");
         Tell.NoteBrann("Illidan took an item! Kill Illidan or break into the Black Temple within 5 turns to recover it.");
@@ -82,8 +89,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
 
     private static void Tick()
     {
+      if (_waitingItemId != 0 && AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        UnitAddItemById(AdventurerState.Hero, _waitingItemId);
+        _waitingItemId = 0;
+      }
+
       if (StolenItemId == 0 || IllidanOwnerSlot < 0)
       {
+        return;
+      }
+
+      if (_thief != null && !AdventurerUtil.IsAlive(_thief))
+      {
+        ReturnItem("recovered: Illidan has fallen before he could finish it!");
         return;
       }
 
@@ -110,7 +129,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       }
 
       _lastDrinkTurn = turn;
-      var illidan = FindIllidanHero(Player(IllidanOwnerSlot));
+      if (_thief == null)
+      {
+        _thief = FindIllidanHero(Player(IllidanOwnerSlot));
+      }
+
+      var illidan = _thief;
       if (illidan == null)
       {
         return;
@@ -122,12 +146,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       if (addDmg > 0)
       {
         TotalBonusDmg += addDmg;
+        _itemDmg += addDmg;
         BlzSetUnitBaseDamage(illidan, BlzGetUnitBaseDamage(illidan, 0) + addDmg, 0);
       }
 
       if (addHp > 0)
       {
         TotalBonusHp += addHp;
+        _itemHp += addHp;
         BlzSetUnitMaxHP(illidan, BlzGetUnitMaxHP(illidan) + addHp);
       }
 
@@ -136,6 +162,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       {
         StolenItemId = 0;
         DrinkStep = 0;
+        _thief = null;
         Tell.NoteBrann("Illidan finished draining your item. It is gone for good.");
       }
     }
@@ -146,10 +173,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       StolenItemId = 0;
       DrinkStep = 0;
       _breakInSec = 0f;
-      if (id != 0 && AdventurerUtil.IsAlive(AdventurerState.Hero))
+      _waitingItemId = id;
+      if (_thief != null && GetUnitTypeId(_thief) != 0)
       {
-        UnitAddItemById(AdventurerState.Hero, id);
+        BlzSetUnitBaseDamage(_thief, BlzGetUnitBaseDamage(_thief, 0) - _itemDmg, 0);
+        BlzSetUnitMaxHP(_thief, BlzGetUnitMaxHP(_thief) - _itemHp);
+        TotalBonusDmg -= _itemDmg;
+        TotalBonusHp -= _itemHp;
       }
+
+      _thief = null;
+      _itemDmg = 0;
+      _itemHp = 0;
 
       Tell.NoteBrann("Your stolen item was " + reason);
     }
@@ -163,10 +198,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (IsUnitType(u, UNIT_TYPE_HERO) && AdventurerUtil.IsAlive(u))
+        if (IsUnitType(u, UNIT_TYPE_HERO) && AdventurerUtil.IsAlive(u) && (found == null || GetUnitTypeId(u) == UNIT_EEVI_DEMON_HUNTER_ILLIDARI_HYBRID_ILLIDAN))
         {
-          found = u;
-          break;
+          found = u; // Illidan himself, or the faction's first hero if he is not there
         }
       }
 

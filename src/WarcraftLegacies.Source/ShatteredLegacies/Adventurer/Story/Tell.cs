@@ -12,6 +12,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
   {
     private static Dictionary<string, float> _lastAlarm = new();
     private static int _lastStoryTurn = -99;
+    private static List<string> _waitingHead = new();
+    private static List<string> _waitingText = new();
 
     internal static void Say(player to, string speaker, string text)
     {
@@ -72,14 +74,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 
     internal static void Story(string headline, string fullText)
     {
+      // G38: at most one Brann Story line per turn. 0.89.1: a second one waits (it was lost: the tomb, the titan and the
+      // side he picks come in the same moment), at most three wait.
       var turn = GameTimeManager.Turn;
       if (turn == _lastStoryTurn)
       {
-        return; // G38: at most one Brann Story line per turn
+        if (_waitingHead.Count < 3)
+        {
+          _waitingHead.Add(headline);
+          _waitingText.Add(fullText);
+        }
+
+        return;
       }
 
       _lastStoryTurn = turn;
       Announcer.Story("|cffffcc00" + Loc.Get(headline) + ":|r " + Loc.Get(fullText), "|cffffcc00" + Loc.Get(headline) + "|r");
+    }
+
+    internal static void PlayWaitingStory()
+    {
+      if (_waitingHead.Count == 0 || GameTimeManager.Turn == _lastStoryTurn)
+      {
+        return;
+      }
+
+      var head = _waitingHead[0];
+      var text = _waitingText[0];
+      _waitingHead.RemoveAt(0);
+      _waitingText.RemoveAt(0);
+      Story(head, text);
     }
 
     internal static bool PlayKey(player to, string key)

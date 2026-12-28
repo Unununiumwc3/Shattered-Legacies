@@ -124,7 +124,14 @@ every port bundle):
 - `30` (only in the patch 3.0 map): `-testkit 30` says whether the 3.0 data is active and lists the options: `heroes`,
   `units` (every new one, id in the name), `themes` (six test heroes that carry the new hero spells), `levi`, `garek`
   (ours beside the game's), `spells` (unit spells on three footmen), `explorers` (three heroes with bag and equipment as abilities, the fourth with the campaign's backpack item), `shop`
-  (all items in 38 shops), `items 1`..`items 10` (on the ground), `foes`, `clear`. Heroes are level 20.
+  (all items in 38 shops), `keep` (0.89.1), `items 1`..`items 10` (on the ground), `foes`, `clear`. Heroes are level 20.
+  **Picking items**: after `shop`, everything you buy (or pick up from `items N`) goes on a list. `-testkit 30 keep` shows the
+  last 12 and writes all of them with id, equipment type and shop to `kept_items.txt` in the log folder (the message names
+  the path); `keep <id>` takes one off, `keep clear` empties the list. A full bag is no problem: drop it, it stays listed.
+- **Brann** (0.89.1; most need a human on P18): `brann` (level 10 test hero), `dig <site>`, `routes`, `story [key]`,
+  `post <code> [player]` (any contract, whatever the turn or the client's gold; e.g. `post TH-2 1`), `distress <player>`,
+  `insurgency IN-3|IN-6|IN-7`, `boss b1|b2|b3 [tier]` or `boss b11`, `army 40`, `equip`, `bt1`..`bt10`, `titan` (V0-L7R-0N beside
+  you), `feature hunt|endgame|naga` (switches that part on for this game; there is no off).
 
 **Freeze lines** (`Ai/AiStall.cs`, not in release builds): an orange "FREEZE x s ..." names the bot task that took the
 time, or says that it was outside the bot. Pausing the game or a window in the background can cause one too.

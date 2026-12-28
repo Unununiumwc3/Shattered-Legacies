@@ -3,6 +3,7 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 {
@@ -204,14 +205,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
       else if (def.IdStr == "IZ1o")
       {
-        // Stoneform Charm: brief defensive shelter (3.5 s invulnerable, paused attack)
-        SetUnitInvulnerable(hero, true);
+        // Stoneform Charm: 3.5 s with half the damage (DamageRules) and no attack
+        StoneformActive = true;
         BlzSetUnitWeaponBooleanField(hero, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, false);
         AdventurerUtil.After(3.5f, "brann stoneform end", () =>
         {
-          if (AdventurerUtil.IsAlive(hero))
+          StoneformActive = false;
+          if (GetUnitTypeId(hero) != 0) // also when he fell meanwhile: he comes back with this body
           {
-            SetUnitInvulnerable(hero, false);
             BlzSetUnitWeaponBooleanField(hero, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, true);
           }
         });
@@ -220,7 +221,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       {
         // Battering Boots: dash 350 forward along facing
         var ang = GetUnitFacing(hero) * 0.01745329f;
-        SetUnitPosition(hero, hx + 350f * Cos(ang), hy + 350f * Sin(ang));
+        var reach = 0f; // as far as the ground carries him, never into a wall
+        while (reach < 350f && !IsTerrainPathable(hx + (reach + 50f) * Cos(ang), hy + (reach + 50f) * Sin(ang), PATHING_TYPE_WALKABILITY))
+        {
+          reach += 50f;
+        }
+
+        SetUnitPosition(hero, hx + reach * Cos(ang), hy + reach * Sin(ang));
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl", hx, hy));
       }
       else if (def.IdStr == "IZ1u")
@@ -247,11 +254,172 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         var max = GetUnitState(hero, UNIT_STATE_MAX_LIFE);
         var next = GetUnitState(hero, UNIT_STATE_LIFE) + max * 0.25f;
         SetUnitState(hero, UNIT_STATE_LIFE, next < max ? next : max);
+        var w = AdventurerState.WatcherUnit;
+        if (AdventurerUtil.IsAlive(w))
+        {
+          var wMax = GetUnitState(w, UNIT_STATE_MAX_LIFE);
+          var wNext = GetUnitState(w, UNIT_STATE_LIFE) + wMax * 0.25f;
+          SetUnitState(w, UNIT_STATE_LIFE, wNext < wMax ? wNext : wMax);
+        }
+      }
+      else if (def.IdStr == "IZ1m")
+      {
+        // Flash Powder: enemies within 250 cannot attack for 1.25 s
+        Dazzle(Near(hx, hy, 250f), 1.25f);
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", hx, hy));
+      }
+      else if (def.IdStr == "IZ1n")
+      {
+        // Gnomish Net: the nearest enemy within 600 that is no hero stands still for 2.5 s
+        var prey = Nearest(Near(hx, hy, 600f), hx, hy);
+        if (prey == null)
+        {
+          _cooldownUntil[def.IdStr] = 0f;
+          Tell.NoteBrann("No prey for the net within 600 (heroes tear it).");
+          return;
+        }
+
+        SlowDown(prey, 0f, 2.5f);
+        var net = AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Ensnare\\ensnareTarget.mdl", prey, "origin");
+        AdventurerUtil.After(2.5f, "brann net", () => DestroyEffect(net));
+      }
+      else if (def.IdStr == "IZ1s")
+      {
+        // Lucky Compass: the next Survey shows the exact spot
+        CompassReady = true;
+        Tell.NoteBrann("The needle is steady: your next Survey shows the exact spot.");
+      }
+      else if (def.IdStr == "IZ1x")
+      {
+        // Purging Torch: burns every harmful effect off him and off the Watcher
+        UnitRemoveBuffs(hero, false, true);
+        if (AdventurerUtil.IsAlive(AdventurerState.WatcherUnit))
+        {
+          UnitRemoveBuffsEx(AdventurerState.WatcherUnit, false, true, true, true, false, false, false); // not its timed life
+        }
+
+        DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\InnerFire\\InnerFireTarget.mdl", hero, "origin"));
+      }
+    }
+
+    internal static bool StoneformActive;
+    internal static bool CompassReady; // read and used up by Survey
+
+    // Frostbite Rounds (IZ1t, worn): his shots slow by 30% for 3 s
+    internal static void OnBrannHit(unit target)
+    {
+      if (_frostId == 0)
+      {
+        _frostId = FourCC("IZ1t");
+      }
+
+      if (target == null || IsUnitType(target, UNIT_TYPE_STRUCTURE) || !HeroBag.IsPatch3)
+      {
+        return;
+      }
+
+      for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
+      {
+        if (Loadout.EquippedItemIds[i] == _frostId)
+        {
+          SlowDown(target, 0.7f, 3f);
+          return;
+        }
+      }
+    }
+
+    private static int _frostId;
+    private static HashSet<unit> _slowed = new();
+
+    private static void SlowDown(unit u, float factor, float seconds)
+    {
+      if (!_slowed.Add(u))
+      {
+        return; // one at a time: the end gives back the normal speed
+      }
+
+      var root = factor <= 0f;
+      if (root)
+      {
+        SetUnitPropWindow(u, 0f); // cannot turn or walk, can still fight
       }
       else
       {
-        Tell.NoteBrann("Activated " + def.Name + ".");
+        SetUnitMoveSpeed(u, GetUnitMoveSpeed(u) * factor);
       }
+
+      AdventurerUtil.After(seconds, "brann slow", () =>
+      {
+        _slowed.Remove(u);
+        if (AdventurerUtil.IsAlive(u))
+        {
+          if (root)
+          {
+            SetUnitPropWindow(u, GetUnitDefaultPropWindow(u));
+          }
+          else
+          {
+            SetUnitMoveSpeed(u, GetUnitDefaultMoveSpeed(u));
+          }
+        }
+      });
+    }
+
+    private static void Dazzle(List<unit> targets, float seconds)
+    {
+      for (var i = 0; i < targets.Count; i++)
+      {
+        BlzSetUnitWeaponBooleanField(targets[i], UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, false);
+      }
+
+      AdventurerUtil.After(seconds, "brann flash", () =>
+      {
+        for (var i = 0; i < targets.Count; i++)
+        {
+          if (GetUnitTypeId(targets[i]) != 0)
+          {
+            BlzSetUnitWeaponBooleanField(targets[i], UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, true);
+          }
+        }
+      });
+    }
+
+    // enemies around a point that carry a weapon (a unit without one must not get one afterwards)
+    private static List<unit> Near(float x, float y, float radius)
+    {
+      var list = new List<unit>();
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, x, y, radius, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (AdventurerUtil.IsAlive(u) && IsUnitEnemy(u, AdventurerState.Owner) && !IsUnitType(u, UNIT_TYPE_STRUCTURE)
+            && BlzGetUnitWeaponBooleanField(u, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0) && !BlzIsUnitInvulnerable(u))
+        {
+          list.Add(u);
+        }
+      }
+
+      DestroyGroup(g);
+      return list;
+    }
+
+    private static unit Nearest(List<unit> list, float x, float y)
+    {
+      unit best = null;
+      var bestDist = 1e14f;
+      for (var i = 0; i < list.Count; i++)
+      {
+        var d = AdventurerUtil.DistSq(x, y, GetUnitX(list[i]), GetUnitY(list[i]));
+        if (!IsUnitType(list[i], UNIT_TYPE_HERO) && d < bestDist)
+        {
+          bestDist = d;
+          best = list[i];
+        }
+      }
+
+      return best;
     }
 
     private static void TickCloakedUnits()

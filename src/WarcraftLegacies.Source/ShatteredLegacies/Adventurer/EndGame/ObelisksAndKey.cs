@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
@@ -174,10 +175,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       return false;
     }
 
+    internal const float KeyDigSeconds = 8f;
+    private static bool _keyDigging;
+
+    // 0.89.1: 8 s on the spot (B 13.4); a step away or a hit breaks it off and costs no cooldown
     internal static void DigForKeyNow()
     {
       var hero = AdventurerState.Hero;
-      if (!AdventurerUtil.IsAlive(hero)) return;
+      if (!AdventurerUtil.IsAlive(hero) || IsUnitHidden(hero) || _keyDigging) return;
+      if (HasKey || ObelisksRead < 1 || GameTimeManager.Turn < NextKeyDigTurn)
+      {
+        TryDigKeyPure(0f, 0f, GameTimeManager.Turn, out var why); // says why not
+        Tell.NoteBrann(why);
+        return;
+      }
+
+      _keyDigging = true;
+      IssueImmediateOrder(hero, "stop");
+      var x = GetUnitX(hero);
+      var y = GetUnitY(hero);
+      var hitBefore = BrannSpells.LastHeroHit;
+      Tell.NoteBrann("Digging for the key (8 s) ...");
+      AdventurerUtil.After(KeyDigSeconds, "brann key dig", () =>
+      {
+        _keyDigging = false;
+        if (!AdventurerUtil.IsAlive(hero) || BrannSpells.LastHeroHit > hitBefore
+            || AdventurerUtil.DistSq(x, y, GetUnitX(hero), GetUnitY(hero)) > 100f * 100f)
+        {
+          Tell.NoteBrann("The dig was broken off.");
+          return;
+        }
+
+        FinishKeyDig();
+      });
+    }
+
+    private static void FinishKeyDig()
+    {
+      var hero = AdventurerState.Hero;
       var ok = TryDigKeyPure(GetUnitX(hero), GetUnitY(hero), GameTimeManager.Turn, out var msg);
       Tell.NoteBrann(msg);
       if (ok)

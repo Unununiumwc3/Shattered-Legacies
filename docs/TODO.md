@@ -3,7 +3,7 @@
 Open work and checks only. `[you]` = needs a decision or in-game data from the maintainer, `[ai]` = implementation
 work. A finished item is deleted here and recorded in `CHANGELOG.md`; designs and ideas go to `docs/DESIGN.md`; how to
 test: `docs/TESTING.md`. The older lists (playtest lists 0.46 - 0.72, phase plans, old bug lists) are in
-`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.0.
+`docs/history/TODO-archive.md` -- partly reviewed in 0.80.3, see "Next round". Current version: 0.89.1.
 
 **Categories** (0.80.3): *bug, cause found* (ready to fix) -- *bug, to investigate* -- *concept, mostly complete*
 (direction set, details may change while building; no concept here is complete) -- *concept, needs more thought* --
@@ -14,20 +14,41 @@ keep their IDs (B1, I3, C4 ...).
 **Order**: "Check now" (the 0.80.5 playtest first: Great Alliance fixes, food cap, difficulty) -> I1-I19 (one game
 with `-autodump`) -> T1 / T2 (the measurements; C4, the difficulty, is built) -> the concepts -> N items.
 
-## Check now (0.89.0 playtest list, in this order)
+## Check now (0.89.1 playtest list, in this order)
 
-1. [you] **Two players for 2 minutes** (19 players, new `"Explorers' League"` force on P18, sync check).
-2. [you] **Bots alone for 10 minutes** (verify no change in bot income/CPs when P18 is computer or closed).
-3. [you] **`-testkit brann`** (`-autopilot off`): learn every new skill (Q, W, E, R) to level 2 by hand before long games.
-4. [you] **`-testkit bt1` to `-testkit bt10`**: verify the 10 engine checks (transporter cargo hold, 350/2.0 s circle vs 40 footmen, Unseen `Agho+Apiv`, Plan B book map, Divine vs Hero boss armor, Plan B rank boost, `UnitStripHeroLevel`, CP liberation hook, P15 impostor, ability field readback).
-5. [you] **`-nagawake` and `-nagahome` twice with bots running**: verify Nazjatar wakes as a real bot faction, returns home cleanly, rebuilds dormant base, shuts gates, and frees its pool slot without disturbing Forsaken or Black Empire fallback.
-6. [you] **A long bot game with `-autodump`**: inspect the `BRANN` dump section, check Old Gods kill times with Divine boss armor (Sentinels / Warsong), and verify at least 5 bot contract postings in 60 minutes.
-7. [you] **The 3.0 map (`...-patch3.w3x`) with a player who does not own the campaign**: check `-testkit 30 shop`, `HeroBag` (`ebua` backpack + 5 free classic slots), 3.0 equipment persistence across death/revive, and 3rd-active / 4th-Titan limits.
-8. [you] **60 minutes as Brann**: digs, routes, contracts, bosses B1–B3, Hunt effects, 6 obelisks -> key -> Mimiron's Tomb -> V0-L7R-0N -> Pick a Side.
+1. [you] **Two players for 2 minutes** (19 players, force "Explorers' League" on P18): no desync, also when Brann's F9 log
+   fills up (J1 at the start, J2 at turn 3).
+2. [you] **Bots alone for 10 minutes**: income and CPs of the bots unchanged when P18 is a computer or closed.
+3. [you] **`-testkit brann`** (`-autopilot off`): learn Q, W, E, R to level 2 by hand before long games.
+4. [you] **20 minutes as a good faction with a human Brann**: the Hourglass button shows four cards that change every 3
+   turns; Brann accepts in the Field Journal (G), finds the witness, sees blue symbols where he has to work, and the client
+   gets what the card says. Any contract without waiting: `-testkit post EV-3 5` (code, then the client's player number).
+5. [you] **TH-2 wagons and IN-6 naga**: do they walk the whole way to the control point? (`-testkit post TH-2 1`,
+   `-testkit insurgency IN-6`)
+6. [you] **Bosses**: `-testkit boss b2`: Stitches walks 5 points to Goldshire without getting stuck; `boss b3`: the bombs
+   explode; a Footman stun or Storm Bolt takes a pip off the Break Bar.
+7. [you] **`-testkit bt1` to `-testkit bt10`**: the engine checks (cargo hold, warning circle, Unseen, boss armor, rank boost,
+   level loss, capture hook, impostor, ability fields).
+8. [you] **A long bot game with `-autodump`**: the `BRANN` section, Old Gods kill times with boss armor, at least 5 contract
+   postings of bots in 60 minutes.
 
-### Open / deferred Brann follow-ups (cut from 0.89.0)
+### The maintainer's next steps for Brann (*decided* 2026-12-28)
 
-- [you] **Brann custom model (`HZj0`)**: download TurieL's base dwarf model + ZethHolyblade's `BrahnBronzebeard.blp` texture into `/home/agent/inbox/assets`, install via `wl_install_model.py`, and credit both authors in `docs/ASSETS.md` and `InfoQuests.cs` (currently uses stock Rifleman placeholder).
+- [you] **Step 2, pick the 3.0 items**: 3.0 map, `-testkit 30 shop`, buy what fits, `-testkit 30 keep` -> `kept_items.txt`.
+  Then [ai]: they replace the 33 pieces of `EquipCatalog` / `ItemData.patch3/IZ10..IZ1x`, **whose numbers are only text
+  today** (the item gives nothing by itself), with real stats, slots and tiers; and the small bonuses of the plan (faster
+  mounting and digging, less boss damage) come with them. Smith, limits and gadgets are ready for it.
+- [you] **Step 3, the two models**: Brann (TurieL's base dwarf + ZethHolyblade's `BrahnBronzebeard.blp`) and V0-L7R-0N into
+  `/home/agent/inbox/assets`, install with `wl_install_model.py`, credits in `docs/ASSETS.md` and `InfoQuests.cs`. Until then
+  Brann is a Rifleman and the titan a steam tank.
+- [you] **Step 3, switch on the rest one part at a time** (`Rules/Features.cs`; for one game `-testkit feature ...`):
+  (1) `hunt`: get killed by each evil faction once; (2) `endgame`: 6 obelisks, key, tomb, titan -- quick: `-testkit titan`, then
+  board with Load and with the Field Journal; (3) `naga`: `-nagawake` and `-nagahome` twice with bots running: the slot is free
+  again, the gates are shut, nobody is locked in.
+- [you] **3.0 map without owning the campaign**: does the shop open, does the backpack work, do worn items survive dying?
+
+### Open / deferred Brann follow-ups
+
 - [ai] **Deferred 0.89.0 content (follow-up drops)**: (1) Deadmines and Shadowforge as solo dormant dungeons (`B9 Magmus`), (2) Raid contracts `RA-1` to `RA-6` (Ragnaros, Tomb of Sargeras, Yogg-Saron, Dragons of Nightmare, Broodmother, Dimensius), (3) secondary insurgencies `IN-1, 2, 4, 5, 8, 9, 10, 11` and bosses `B4`–`B8`, `B10` (`Gahz'rilla`, `Firallon`, `Ingvar`, `Atal'alarion`, `Elemental Lords`, `Anhuur`), (4) `Features.BrannMapWindow` 256x256 BLP parchment-tile frame popup (currently Plan B text dialog).
 
 ## Check now (0.88.3)

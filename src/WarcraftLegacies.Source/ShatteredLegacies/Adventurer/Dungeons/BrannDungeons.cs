@@ -201,7 +201,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       var hy = GetUnitY(hero);
 
       // Check Diving Bell entrance at Zin-Azshari mosaic circle (-4556, 1400)
-      if (!BrannInsideNazjatar && !NazjatarClosedForBrann && !NazjatarFallback.IsPermanentFallbackActive)
+      // (while Azshara's host is awake the gate itself stands open for everybody: no diving bell, no second Behemoth)
+      if (!BrannInsideNazjatar && !NazjatarClosedForBrann && !NazjatarFallback.IsPermanentFallbackActive
+          && !NazjatarAlarmBot.IsAwake)
       {
         if (AdventurerUtil.DistSq(hx, hy, EntryX, EntryY) <= 260f * 260f && HasTidestone(hero))
         {
@@ -211,7 +213,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       }
 
       // If Nazjatar Alarm Bot is awake, Brann can enter to pull 3 tide-gate levers and send them home (B 8.7)
-      if (NazjatarAlarmBot.IsAwake)
+      if (NazjatarAlarmBot.IsAwake || NazjatarAlarmBot.LandingsActive)
       {
         for (var i = 0; i < 3; i++)
         {
@@ -223,6 +225,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
             if (TideLeversClosed >= 3)
             {
               NazjatarAlarmBot.GoHomeNow("Brann closed the tide gate!");
+              return;
             }
           }
         }
@@ -274,16 +277,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         BehemothX, BehemothY, 800f, AdventurerConfig.CoreBehemothId,
         "b11b.wake", "b11b.bar", "b11b.die", null, _ =>
         {
-          if (NazjatarAlarmBot.IsAwake)
+          if (NazjatarAlarmBot.IsAwake || NazjatarAlarmBot.LandingsActive)
           {
             NazjatarAlarmBot.GoHomeNow("The Blackwater Behemoth has fallen!");
           }
         });
     }
 
-    private static void HideNazjatarCreeps()
+    // 0.89.1: also when the naga wake -- the creeps go out of the way and come back unhurt when the gates shut
+    internal static void HideNazjatarCreeps()
     {
-      _hiddenCreeps.Clear();
+      RestoreNazjatarCreeps();
       var g = CreateGroup();
       var r = Rect(9472f, -32000f, 17280f, -26624f);
       GroupEnumUnitsInRect(g, r, null);
@@ -292,7 +296,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (GetOwningPlayer(u) == Player(PLAYER_NEUTRAL_AGGRESSIVE) && AdventurerUtil.IsAlive(u))
+        if (GetOwningPlayer(u) == Player(PLAYER_NEUTRAL_AGGRESSIVE) && AdventurerUtil.IsAlive(u)
+            && !IsUnitType(u, UNIT_TYPE_STRUCTURE)) // never the control points
         {
           AdventurerUtil.Hide(u);
           _hiddenCreeps.Add(u);
@@ -319,6 +324,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
 
     private static void CleanupEncounterUnits()
     {
+      BossFrame.Dismiss("B11b"); // the Behemoth belongs to his visit
       for (var i = 0; i < _encounterUnits.Count; i++)
       {
         var u = _encounterUnits[i];
@@ -329,6 +335,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       }
 
       _encounterUnits.Clear();
+    }
+
+    // whoever is inside when the gates shut stands outside again (0.89.0 locked armies in for the rest of the game)
+    internal static void SendEverybodyOut()
+    {
+      var r = Rect(9472f, -32000f, 17280f, -26624f);
+      var g = CreateGroup();
+      GroupEnumUnitsInRect(g, r, null);
+      RemoveRect(r);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (GetPlayerId(GetOwningPlayer(u)) < 24 && AdventurerUtil.IsAlive(u) && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          SetUnitPosition(u, EntryX, EntryY);
+        }
+      }
+
+      DestroyGroup(g);
     }
 
     private static bool HasTidestone(unit hero)

@@ -534,3 +534,10 @@ What cost the most games to find out. Details and numbers: `src/WarcraftLegacies
 - **Offline replay beats guessing**: the Dark Portal bug (0.48.5) was found by replaying the planner's two Dijkstra
   searches in Python on `AiRoutes.g.cs` + the dump's NODES / portal list (owner names with spaces broke the first regex
   -- parse `own=(.*?) unc=`).
+- **A creep that must walk somewhere needs `RemoveGuardPosition` (0.89.1)**: a Neutral Hostile unit remembers where it was
+  made; after some distance it turns round and goes home, and it sleeps at night. Raiders, wagons and marching bosses of
+  0.89.0 never arrived. Use `AdventurerUtil.SpawnRoamer`.
+- **`UnitDamageTarget` inside a damage event raises the same event again (0.89.1)**: extra damage needs a flag around the
+  call, or it calls itself until the game stops.
+- **A menu that shows "the first N that are possible" hides all others for good (0.89.0)**: collect everything that is
+  possible, then choose; and let a test ask for every entry of the table once.

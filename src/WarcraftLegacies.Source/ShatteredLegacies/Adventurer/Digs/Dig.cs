@@ -107,6 +107,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
     internal static bool StartNextDig()
     {
+      // 0.89.1: the Journal comes first (a chapter could wait for ever for a random dig), then the map
+      if (JournalJ1.WantsLochModan)
+      {
+        return StartDigBySiteName("Loch Modan");
+      }
+
+      if (JournalStop2.WantsKalimdorDig && AdventurerUtil.IsAlive(AdventurerState.Hero) && GetUnitX(AdventurerState.Hero) < -5000f)
+      {
+        return StartKalimdorDig();
+      }
+
       // Pick a theme and one of its 5 sites (never same site twice in a row)
       var theme = GetRandomInt(0, Anchors.ThemeCount - 1);
       var pick = GetRandomInt(0, 4);
@@ -117,6 +128,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
 
       return StartDigAt(theme, site);
+    }
+
+    private static bool StartKalimdorDig()
+    {
+      var from = GetRandomInt(0, Anchors.SiteCount - 1);
+      for (var i = 0; i < Anchors.SiteCount; i++)
+      {
+        var site = (from + i) % Anchors.SiteCount;
+        if (site != AdventurerState.LastSiteIndex && JournalStop2.IsKalimdorSite(Anchors.SiteNames[site]))
+        {
+          return StartDigBySiteName(Anchors.SiteNames[site]);
+        }
+      }
+
+      return false;
     }
 
     internal static bool StartDigBySiteName(string siteName)
@@ -183,13 +209,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       var clueKey = "clue." + Anchors.ThemeKeys[themeIndex] + "." + I2S(clueVariant);
       Tell.PlayKey(AdventurerState.Owner, clueKey);
       ReportStatus();
-      if (GetLocalPlayer() == AdventurerState.Owner)
-      {
-        PingMinimap(AnchorX, AnchorY, 6f);
-      }
 
+      // the middle of the search circle, not the place itself: finding it is what Survey is for
+      Serial++;
+      var angle = GetRandomReal(0f, 6.283f);
+      var off = GetRandomReal(250f, 800f);
+      SearchX = AnchorX + off * Cos(angle);
+      SearchY = AnchorY + off * Sin(angle);
+      PingSearchCircle();
       return true;
     }
+
+    internal static int Serial; // the number of this dig: a channel of the one before must not open it
+    internal static float SearchX;
+    internal static float SearchY;
+
+    internal static void PingSearchCircle()
+    {
+      if (HasActive && GetLocalPlayer() == AdventurerState.Owner)
+      {
+        PingMinimap(SearchX, SearchY, 6f);
+      }
+    }
+
+    internal static string TypeName(int type) => type == TypeRunePath ? "Rune Path"
+      : type == TypeSleepingGuardian ? "Sleeping Guardian"
+      : type == TypeTwoCrystals ? "Two Crystals"
+      : type == TypeTrappedCorridor ? "Trapped Corridor"
+      : type == TypeHauntedCamp ? "Haunted Camp"
+      : "Broken Statue";
 
     internal static void ReportStatus()
     {
@@ -199,10 +247,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
-      var typeLabel = SiteType == TypeRunePath ? "Rune Path"
-        : SiteType == TypeSleepingGuardian ? "Sleeping Guardian"
-        : "Broken Statue";
-      var stage = SiteRevealed ? "active (" + typeLabel + ")" : "search with Survey [D]";
+      var stage = SiteRevealed ? "active (" + TypeName(SiteType) + ")" : "search with Survey [D]";
       Tell.NoteBrann("Dig Site: " + Anchors.SiteNames[SiteIndex] + " [" + Anchors.ThemeNames[ThemeIndex] + "] -- " + stage + ".");
     }
 
@@ -224,6 +269,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
           var ang = i * 1.256637f;
           _nodeX[i] = AnchorX + 260f * Cos(ang);
           _nodeY[i] = AnchorY + 260f * Sin(ang);
+          AdventurerUtil.FindWalkable(ref _nodeX[i], ref _nodeY[i]); // no rune in a rock
           _nodeDone[i] = false;
           _nodeFx[i] = null;
         }
@@ -248,9 +294,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
       else if (SiteType == TypeTrappedCorridor)
       {
-        _nodeX[0] = AnchorX + 360f; _nodeY[0] = AnchorY; _nodeDone[0] = false;
-        _nodeFx[0] = AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl", AnchorX + 180f, AnchorY);
-        Tell.NoteBrann("Trapped Corridor uncovered! Reach the far relic cache past the rhythm flames.");
+        _nodeX[0] = AnchorX; _nodeY[0] = AnchorY; _nodeDone[0] = false;
+        if (AdventurerUtil.IsAlive(AdventurerState.Hero)) // the cache lies on the other side of the flames, wherever he stands
+        {
+          var away = Atan2(AnchorY - GetUnitY(AdventurerState.Hero), AnchorX - GetUnitX(AdventurerState.Hero));
+          _nodeX[0] = AnchorX + 420f * Cos(away);
+          _nodeY[0] = AnchorY + 420f * Sin(away);
+        }
+
+        AdventurerUtil.FindWalkable(ref _nodeX[0], ref _nodeY[0]);
+        _nodeFx[0] = AddSpecialEffect("Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl", _nodeX[0], _nodeY[0]);
+        Tell.NoteBrann("Trapped Corridor uncovered! A ring of flames guards the relic cache: every second flame burns, then the others. Walk through where it is dark.");
       }
       else if (SiteType == TypeHauntedCamp)
       {
@@ -264,6 +318,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
           var ang = i * 2.094395f;
           _nodeX[i] = AnchorX + 400f * Cos(ang);
           _nodeY[i] = AnchorY + 400f * Sin(ang);
+          AdventurerUtil.FindWalkable(ref _nodeX[i], ref _nodeY[i]);
           _nodeDone[i] = false;
           var path = GetLocalPlayer() == AdventurerState.Owner
             ? "Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl"
@@ -396,7 +451,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
       else if (SiteType == TypeTrappedCorridor)
       {
-        if (AdventurerUtil.DistSq(hx, hy, _nodeX[0], _nodeY[0]) <= 160f * 160f)
+        TickFlames(hero, hx, hy);
+        if (AdventurerUtil.DistSq(hx, hy, _nodeX[0], _nodeY[0]) <= 90f * 90f)
         {
           CompleteDig();
         }
@@ -438,6 +494,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
               return;
             }
           }
+        }
+      }
+    }
+
+    // six flames in a ring (240) round the cache; every 1.5 s the even or the odd ones burn (12% of his life, never the last)
+    private static void TickFlames(unit hero, float hx, float hy)
+    {
+      _stepProgress++;
+      if (_stepProgress % 3 != 0)
+      {
+        return;
+      }
+
+      var odd = _stepProgress / 3 % 2;
+      for (var i = odd; i < 6; i += 2)
+      {
+        var a = i * 1.0472f;
+        var fx = _nodeX[0] + 240f * Cos(a);
+        var fy = _nodeY[0] + 240f * Sin(a);
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl", fx, fy));
+        if (AdventurerUtil.DistSq(hx, hy, fx, fy) <= 120f * 120f)
+        {
+          var life = GetUnitState(hero, UNIT_STATE_LIFE) - GetUnitState(hero, UNIT_STATE_MAX_LIFE) * 0.12f;
+          SetUnitState(hero, UNIT_STATE_LIFE, life > 1f ? life : 1f);
+          SaddleUp.OnHeroDamaged();
         }
       }
     }

@@ -194,6 +194,14 @@ namespace WarcraftLegacies.Source.Ai
     // off in a release build). The command text is read with GetEventPlayerChatString inside the action.
     public static void RegisterDebugCommand(string cmd, System.Action act) => AiDebug.RegisterControl(cmd, act);
 
+    // 0.89.1: lines of a debug command of the fork as a file in the bot's log folder, on `p`'s machine; returns its path
+    // below CustomMapData (each call writes the file new)
+    public static string WriteLogFile(player p, List<string> lines, string file)
+    {
+      AiDiag.Write(p, lines, file);
+      return AiDiag.PathOf(file);
+    }
+
     // 0.79.0: a bot's caster-research pace (SimpleBot's tech pool: 2 + one step per 2 min + one per CP captured)
     public static int CpCaptures(player p) =>
       SimpleBot._cpCaptures.TryGetValue(GetPlayerId(p), out var n) ? n : 0;

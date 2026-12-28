@@ -7,7 +7,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
   internal static class Relics
   {
     internal const int PiecesPerCollection = 3;
-    internal static int[] Counts = new int[Anchors.ThemeCount];
+    internal static int[] Counts = new int[Anchors.ThemeCount]; // ever found (for the collections)
+    internal static int[] Stock = new int[Anchors.ThemeCount];  // 0.89.1: still in the pack (the smith takes them)
     internal static bool[] Completed = new bool[Anchors.ThemeCount];
 
     internal static bool IsComplete(int themeIndex)
@@ -23,17 +24,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
 
       AdventurerConfig.EnsureIds();
+      // 0.89.1: counted in the Field Journal, no item: after six digs his whole inventory was full of old stones
       Counts[themeIndex]++;
-
-      var hero = AdventurerState.Hero;
-      if (AdventurerUtil.IsAlive(hero) && themeIndex < AdventurerConfig.RelicItemIds.Length)
-      {
-        var it = UnitAddItemById(hero, AdventurerConfig.RelicItemIds[themeIndex]);
-        if (it == null)
-        {
-          CreateItem(AdventurerConfig.RelicItemIds[themeIndex], GetUnitX(hero), GetUnitY(hero));
-        }
-      }
+      Stock[themeIndex]++;
 
       if (!Completed[themeIndex] && Counts[themeIndex] >= PiecesPerCollection)
       {
@@ -44,6 +37,38 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
                        + " (" + I2S(AdventurerState.CollectionsCompleted) + " of " + I2S(Anchors.ThemeCount)
                        + "). +1% Relic Savant and collection bonus unlocked.");
       }
+    }
+
+    internal static int TotalStock()
+    {
+      var n = 0;
+      for (var i = 0; i < Stock.Length; i++)
+      {
+        n += Stock[i];
+      }
+
+      return n;
+    }
+
+    // the smith takes one: of the kind he has most of
+    internal static bool TakeOne()
+    {
+      var best = -1;
+      for (var i = 0; i < Stock.Length; i++)
+      {
+        if (Stock[i] > 0 && (best < 0 || Stock[i] > Stock[best]))
+        {
+          best = i;
+        }
+      }
+
+      if (best < 0)
+      {
+        return false;
+      }
+
+      Stock[best]--;
+      return true;
     }
 
     private static void ApplyCollectionBonus(int themeIndex)
@@ -66,6 +91,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       for (var i = 0; i < Counts.Length; i++)
       {
         Counts[i] = 0;
+        Stock[i] = 0;
         Completed[i] = false;
       }
     }

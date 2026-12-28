@@ -49,7 +49,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
 
       UnitStripHeroLevel(hero, 1);
 
-      // Re-grant any over-stripped skill points cleanly when he levels back
+      // One level costs one skill point. The engine may take more skills than that: whatever points are free now go back into
+      // the skills he had, the ultimate last.
+      Relearn(hero, AdventurerConfig.BlunderbussId, qLvl);
+      Relearn(hero, AdventurerConfig.BeaconAbilId, wLvl);
+      Relearn(hero, AdventurerConfig.RelicSavantId, eLvl);
+      Relearn(hero, AdventurerConfig.WatcherAbilId, rLvl);
+
       var heroes = new List<unit>();
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, felHorde, null);
@@ -77,7 +83,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       }
 
       Tell.NoteBrann("Fel Horde Soul Drain! Lost 1 level (" + I2S(DrainsDone) + " of " + I2S(MaxDrainsPerGame)
-                     + " max, skills " + I2S(qLvl) + "/" + I2S(wLvl) + "/" + I2S(eLvl) + "/" + I2S(rLvl) + " noted).");
+                     + " at most).");
+    }
+
+    private static void Relearn(unit hero, int abil, int level)
+    {
+      for (var i = GetUnitAbilityLevel(hero, abil); i < level && GetHeroSkillPoints(hero) > 0; i++)
+      {
+        SelectHeroSkill(hero, abil);
+      }
     }
 
     internal static void ResetForTest()

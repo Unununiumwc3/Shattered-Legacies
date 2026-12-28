@@ -1,5 +1,6 @@
 using MacroTools.ControlPoints;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 
@@ -26,7 +27,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       TriggerRegisterPlayerUnitEvent(_dmgTrig, Player(PLAYER_NEUTRAL_AGGRESSIVE), EVENT_PLAYER_UNIT_DAMAGING, null);
-      TriggerAddAction(_dmgTrig, () => AiApi.Safe("brann damage rules", OnDamaging));
+      // 0.89.1: this runs for EVERY hit on the map -- first the cheap question whether it is any of our business
+      TriggerAddAction(_dmgTrig, () =>
+      {
+        if (Concerns(GetEventDamageSource(), BlzGetEventDamageTarget()))
+        {
+          AiApi.Safe("brann damage rules", OnDamaging);
+        }
+      });
+    }
+
+    private static bool Concerns(unit src, unit dst)
+    {
+      return dst == AdventurerState.Hero || src == AdventurerState.Hero || src == AdventurerState.WatcherUnit
+             || dst == AdventurerState.BeaconUnit || BrannSpells.WatchesHealing
+             || (ContractEffects.ShieldOwner != null && GetOwningPlayer(dst) == ContractEffects.ShieldOwner);
     }
 
     internal static float ComputeBrannOutgoing(bool targetIsPlayer, bool targetIsHero, bool targetIsStructure,
@@ -110,6 +125,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
+      if (ContractEffects.IsShielded(dst))
+      {
+        BlzSetEventDamage(dmg * ContractEffects.ShieldFactor); // TH-3: three ward stones burn round the seat
+        return;
+      }
+
       var srcType = GetUnitTypeId(src);
       var dstType = GetUnitTypeId(dst);
 
@@ -121,16 +142,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         HuntDirector.NoteHeroDamagedBy(src);
       }
 
+      if (src == AdventurerState.Hero)
+      {
+        SaddleUp.Dismount(); // he fights: off the ram (a right-click attack is the order "smart", not "attack")
+        Gadgets.OnBrannHit(dst);
+      }
+
       if (srcType == AdventurerConfig.BrannHeroId && GetOwningPlayer(src) == AdventurerState.Owner)
       {
         Loadout.NoteCombat();
         var dstOwner = GetPlayerId(GetOwningPlayer(dst));
         var isPlayer = dstOwner >= 0 && dstOwner < 24;
-        var isCp = AiApi.SafeCp(dstType) != null;
+        if (AiApi.SafeCp(dstType) != null)
+        {
+          return; // Liberation halves his damage to control points; doing it here too left him a quarter
+        }
+
         var isHero = IsUnitType(dst, UNIT_TYPE_HERO);
         var isStruct = IsUnitType(dst, UNIT_TYPE_STRUCTURE);
         var lvl = GetUnitAbilityLevel(src, AdventurerConfig.RelicSavantId);
-        var mult = ComputeBrannOutgoing(isPlayer, isHero, isStruct, isCp, lvl, AdventurerState.CollectionsCompleted);
+        var mult = ComputeBrannOutgoing(isPlayer, isHero, isStruct, false, lvl, AdventurerState.CollectionsCompleted);
         BlzSetEventDamage(dmg * mult);
         return;
       }
@@ -153,6 +184,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         if (mult < 0.999f)
         {
           BlzSetEventDamage(dmg * mult);
+        }
+
+        if (Gadgets.StoneformActive)
+        {
+          BlzSetEventDamage(GetEventDamage() * 0.5f);
         }
       }
     }

@@ -58,10 +58,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       else if (what == "shop")
       {
         Shops(p, x, y);
-        Adventurer.Equipment.Smith.PrintShopList(p);
+        KeepList.Watch(p);
+        Say(p, "Buy what you like: every item goes on a list. |cffffcc00-testkit 30 keep|r shows it and writes it to a file.");
+      }
+      else if (what == "keep" || (what.Length > 5 && what.Substring(0, 5) == "keep "))
+      {
+        KeepList.Run(p, what.Length > 5 ? what.Substring(5) : "");
+        return;
       }
       else if (what.Length > 6 && what.Substring(0, 6) == "items ")
       {
+        KeepList.Watch(p);
         Items(S2I(what.Substring(6)), x, y);
       }
       else if (what == "foes")
@@ -95,7 +102,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
       Say(p, data && shop ? "|cff40ff403.0 map, 3.0 game data is active.|r"
         : shop ? "|cffff40403.0 map, but the game did NOT load the 3.0 data (header problem) -- please report this line.|r"
         : "|cffffcc00This is the normal map. The 3.0 one is the file ending in -patch3.w3x.|r");
-      Say(p, "-testkit 30 heroes / units / themes / levi / garek / spells / explorers / shop / items 1.."
+      Say(p, "-testkit 30 heroes / units / themes / levi / garek / spells / explorers / shop / keep / items 1.."
              + I2S((ItemCount() + ItemsPerPage - 1) / ItemsPerPage) + " / foes / clear");
     }
 

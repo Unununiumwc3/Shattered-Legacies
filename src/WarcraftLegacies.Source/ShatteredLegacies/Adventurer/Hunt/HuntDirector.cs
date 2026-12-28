@@ -176,7 +176,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
 
     internal static void SyncHunterHourglass(player p)
     {
-      if (!Features.BrannHunt || !AdventurerState.Active || !AdventurerState.IsHuman || p == null)
+      if (!Features.BrannHunt || p == null)
       {
         return;
       }
@@ -187,7 +187,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         return;
       }
 
-      var isHunter = Diplomacy.Hunts(p);
+      var isHunter = AdventurerState.Active && AdventurerState.IsHuman && Diplomacy.Hunts(p);
       var has = GetUnitAbilityLevel(glass, AdventurerConfig.HourglassRumoursId) > 0;
       if (isHunter && !has)
       {

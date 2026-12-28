@@ -85,6 +85,48 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       return false;
     }
 
+    internal static bool IsAtOpenWorkshop(float x, float y)
+    {
+      for (var i = 0; i < _entries.Count; i++)
+      {
+        if (!_entries[i].Closed && AdventurerUtil.DistSq(x, y, _entries[i].X, _entries[i].Y) <= 400f * 400f)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    // 0.89.1: where he wakes up -- the last workshop he visited; if enemies hold it now, the open one nearest to it
+    internal static void FindHearth(ref float x, ref float y, ref string name)
+    {
+      if (_entries.Count == 0 || !IsWorkshopClosed(name))
+      {
+        return;
+      }
+
+      WorkshopEntry best = null;
+      var bestDist = 1e14f;
+      for (var i = 0; i < _entries.Count; i++)
+      {
+        var e = _entries[i];
+        var d = AdventurerUtil.DistSq(x, y, e.X, e.Y);
+        if (!e.Closed && d < bestDist)
+        {
+          bestDist = d;
+          best = e;
+        }
+      }
+
+      if (best != null)
+      {
+        x = best.X;
+        y = best.Y;
+        name = best.Name;
+      }
+    }
+
     private static void Add(string name, float x, float y, int cpId, string lineKey)
     {
       var u = CreateUnit(AdventurerState.Owner, AdventurerConfig.WorkshopUnitId, x, y, 270f);

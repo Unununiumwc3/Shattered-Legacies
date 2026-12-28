@@ -120,7 +120,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         return;
       }
 
+      // only what this rank adds to the one before (0.89.0 paid the whole step again with every contract)
+      var before = _givenRank.TryGetValue(unitTypeId, out var r0) ? r0 : 0;
+      if (rank <= before)
+      {
+        return;
+      }
+
       var factor = PowerFactorPure(rank);
+      var step = factor / PowerFactorPure(before);
+      var found = false;
       var g = CreateGroup();
       for (var i = 0; i < 24; i++)
       {
@@ -132,8 +141,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
           if (GetUnitTypeId(u) == unitTypeId && AdventurerUtil.IsAlive(u))
           {
             BlzSetHeroProperName(u, baseName + ", Awakened " + _roman[rank]);
-            BlzSetUnitMaxHP(u, BlzGetUnitMaxHP(u) + hpPerRank);
-            var dmg = (int)(BlzGetUnitBaseDamage(u, 0) * (1f + 0.04f));
+            found = true;
+            BlzSetUnitMaxHP(u, BlzGetUnitMaxHP(u) + hpPerRank * (rank - before));
+            var dmg = R2I(BlzGetUnitBaseDamage(u, 0) * step);
             BlzSetUnitBaseDamage(u, dmg, 0);
             Tell.Note(GetOwningPlayer(u), baseName + " Awakened " + _roman[rank] + " (power x" + R2S(factor) + ").");
           }
@@ -141,7 +151,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       }
 
       DestroyGroup(g);
+      if (found)
+      {
+        _givenRank[unitTypeId] = rank; // not in the game yet, or dead now: he gets it at the next contract
+      }
     }
+
+    private static Dictionary<int, int> _givenRank = new();
 
     private static void StartVessel(int seconds, string clientName)
     {
@@ -231,6 +247,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
     {
       Stop();
       PurificationsDone = 0;
+      _givenRank.Clear();
       CthunProgressThirds = 0;
       NzothProgressThirds = 0;
       AdventurerState.Corruption = 0;

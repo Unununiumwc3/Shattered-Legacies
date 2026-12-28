@@ -29,6 +29,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       }
 
       AdventurerConfig.EnsureIds();
+      // 0.89.1: the clock of this folder. It ran inside Brann's Beacon, so without Brann it stood still: every alarm came
+      // once per game and never again.
+      AiApi.Every("brann clock", 1f, () => AdventurerState.Clock += 1f);
+      AiApi.Every("brann stories", 5f, Tell.PlayWaitingStory);
       AdventurerDump.Setup();
       InsurgencyDirector.Setup();
       NazjatarAlarmBot.Setup();
@@ -48,6 +52,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       DamageRules.Setup();
       BrannSpells.Setup();
       SaddleUp.Setup();
+      Liberation.Setup(); // also for the support hero of a bot: he frees control points, he never owns one
       Favor.Setup();
       BossFrame.Setup();
       Loadout.Setup();

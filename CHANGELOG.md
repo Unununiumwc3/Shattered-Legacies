@@ -5,6 +5,42 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.89.1 - Brann repaired: every contract can be offered, played and finished; bosses, insurgencies, digs, Journal and smith fixed; the "keep" list for the 3.0 items
+
+Checked with a simulated game (all of `Adventurer/` running against a stand-in for the WC3 functions, on the real map's
+walkable ground, for more than 80 turns), not in the game itself. **Still switched off** (`Rules/Features.cs`): the Hunt, the end game
+with V0-L7R-0N and the Awakened Nazjatar bot. Models are unchanged (Brann = Rifleman, V0-L7R-0N = steam tank).
+
+**What the 0.89.0 entry claimed and what was not so**: only OP-1 to OP-4 were ever offered to anybody; 16 of the 32
+contracts were "stand there for 6 seconds"; DW-2, DW-3 and Journal chapter J2 could not be completed; the smith asked for
+no relic and no boss core and kept the old piece; four gadgets did nothing. The numbers on the 33 Brann items of the 3.0 map
+are still only text (see `TODO.md`).
+
+### Map
+
+- **Contract menu**: `ContractCatalogue.EligibleFor` returns everything a faction could post now; `OfferFor` picks the four cards: urgent first (help in distress, insurgency, event), then what only this faction has, then Open Work, changing every 3 turns. A contract that has no place right now costs nothing (`Prepare` before the fee). The Hourglass button is synced every turn, so late factions and changed sides get or lose it. Menus have pages ("More ..."), so nothing is cut off.
+- **All 16 placeholders built** (`Contracts/OpenWorkContracts.cs`, `RegionalContracts.cs`, `EventContracts.cs`; places and channels: `MarkSet.cs`, `ContractSites.cs`, effects for the client: `ContractEffects.cs`):
+  - *OP-4* the leader of a creep camp; *OP-5* letters over the sealed Thandol Span; *OP-7* read an enemy war table and get away.
+  - *TH-3* three ward stones (new unit `hZjw`) burn for 150 s round the capital: buildings take 25% less damage; *TH-4* two of three strongboxes out of the lost capital to a workshop.
+  - *EV-1* cauldron ledgers, *EV-2* Khadgar's seal, *EV-3* Hydraxian water, *EV-5* infected matriarchs (new unit `nZj3`), *EV-6* titan cores, *EV-7* the vents of Un'Goro: at the end Brann **chooses** what changes in the big event (a (+) choice costs 3 Favor; after 60 s the first one counts); *EV-8* closes the aqir tunnel for 4 turns.
+  - *SC-1 to SC-4* for the undead Brann (only with the Hunt on).
+- **Hooks for those events**: Plague (spared sites, Scholomance landing, half the control levels), Dark Portal (1-2 turns later), Demon Gates (one stays shut for 4 turns), Fireland Invasion (smaller wave, weaker Ragnaros, later march), quilboar boars (fewer or later), Uldum's constructs (+50% life, +30% damage), Un'Goro (sleep or wrath).
+- **Contracts, other fixes**: TH-2 wagons that got through no longer count as destroyed, and the contract is only offered where a road exists; EV-4 ignores a convoy that was on its way before Brann took the job; a second dig no longer kills the first; rewards are paid before the contract's places are removed; DW-1 pays its 5 gold per turn, DW-3 digs up one of the four artifacts of "Secrets of Uldum", DW-6 raises control levels by 0.5 for 5 turns; distress looks at the region with the most losses that the enemy still holds.
+- **Creeps that walk home (raiders, wagons, marching bosses, bombs, naga landings)**: they had a guard position and turned round. They now walk to their goal and do not sleep (`AdventurerUtil.SpawnRoamer`).
+- **Insurgencies**: the Omen has three marked places; all three end it, each one weakens the boss. IN-6 lands on three coasts and marches to the nearest control point (it attacked its own landing place). At most 40 raiders alive. The boss leaves when his siege ends; a boss beaten early ends the insurgency; its contract is completed or refunded with it.
+- **Bosses**: the +25% damage of an open Weak Point called itself without end; helpers are paid per unit, not per hit; stuns of allies count for the Break Bar; a dead boss can no longer vanish without its reward; Stitches' path had two graves inside a hill, and his collapse in Goldshire pays nobody; Thermaplugg's bombs explode (100 to units, 400 to buildings).
+- **Speed and memory**: Brann's damage rules ran in full for every hit on the map and remembered every unit that was ever hit; now one cheap question first, and the list exists only while a Beacon stands.
+- **Brann**: his damage to control points was halved twice; attacking dismounts; if the last workshop is in enemy hands he revives at the nearest open one, with normal speed; a missed boat gives the Favor back; a player who leaves in mid-air no longer leaves an invisible hero; the bot's Brann frees control points for others instead of owning them; the clock for alarms runs without Brann as well.
+- **Digs and Journal**: the ping shows a search area (was: the exact spot); site types are named correctly; the trapped corridor has its flames; relics and boss cores are counted (Journal, smith) instead of filling the inventory. J1 to J4 stand in F9 (J1's quest existed on one computer only: desync risk) and can be finished: the workshop offers the dig a chapter needs, J2 has its two staff halves and the vault, J3 its own camp at Gnomeregan; the first crossing is free. A second story message in the same turn waits instead of being lost.
+- **Smith and gadgets (3.0 map)**: Relic pieces need 1 relic, Titan pieces 1 boss core, and the old piece becomes the new one; spare relics sell for 40 gold (every map). Flash Powder, Gnomish Net, Lucky Compass, Purging Torch and Frostbite Rounds work; Stoneform halves damage (was: invulnerable); Battering Boots stop at walls.
+- **Switched-off parts, repaired for later**: V0-L7R-0N can be boarded (Load, or "Board" in the Field Journal within 400) and keeps its cooldowns; his wreck cannot be destroyed; digging for the key takes 8 s; Illidan's death returns the item and its bonus; the Old Gods get each rank once; Soul Drain gives free skill points back; when Nazjatar shuts, everybody inside is put outside and the creeps return; the naga bot joins in the same order as other late factions. After Brann has sworn himself to a side, only that side can hire him.
+- **`-testkit 30 keep`** (3.0 map, debug builds): everything bought in `-testkit 30 shop` goes on a list with ids; `keep` shows it and writes `kept_items.txt`, `keep <id>` takes one off, `keep clear` empties it (`Testing/KeepList.cs`).
+- **`-testkit feature hunt | endgame | naga`**, **`-testkit titan`**, **`-testkit insurgency IN-3 | IN-6 | IN-7`** (debug builds): the switched-off parts one at a time in a running game.
+
+### Bot
+
+- `AiApi.WriteLogFile`: a debug command of the map can write its lines into the bot's log folder. Nothing else changed.
+
 ## 0.89.0 - Azeroth Coop: Shattered Legacies, 3.0 items & HeroBag, Brann Bronzebeard (full adventurer slot, contracts, bosses, Hunt, V0-L7R-0N, Awakened Nazjatar bot), survival fixes, slot lending
 
 ### Map

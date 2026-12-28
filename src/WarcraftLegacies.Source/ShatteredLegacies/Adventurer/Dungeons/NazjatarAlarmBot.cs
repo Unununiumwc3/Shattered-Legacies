@@ -3,10 +3,12 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
@@ -52,7 +54,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         var p = GetTriggerPlayer();
         var ok = Wake(true);
         DisplayTimedTextToPlayer(p, 0, 0, 12, ok
-          ? "|cffffcc00-nagawake:|r Awakened Nazjatar active (slot P" + I2S(GetPlayerId(LeasedSlot) + 1) + ", bot=" + (Features.NazjatarBot ? "1" : "0") + ")."
+          ? "|cffffcc00-nagawake:|r " + (LeasedSlot != null
+            ? "Awakened Nazjatar plays on slot P" + I2S(GetPlayerId(LeasedSlot) + 1) + "."
+            : "no slot free -- coastal landings instead.")
           : "|cffff6600-nagawake:|r could not wake (already awake, permanent fallback active, or no slot free).");
       }));
 
@@ -81,7 +85,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       _wokeAtTurn = GameTimeManager.Turn;
       BrannDungeons.ResetLevers();
 
-      if (Features.NazjatarBot && SlotPool.CanLease(reserveForForsaken: true))
+      // -nagawake tries the bot even while the switch is off: that is what the command is for
+      if ((Features.NazjatarBot || forceDebug) && SlotPool.CanLease(reserveForForsaken: true))
       {
         var slot = SlotPool.Lease(SlotPool.RoleNazjatar, reserveForForsaken: true);
         if (slot != null)
@@ -92,25 +97,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
 
           _soloTeam = new Team("Awakened Nazjatar");
           FactionManager.Register(_soloTeam);
+
+          // the order of SplitFaction: player first, then the registration (its quests need a player), then the bot
           var nagaFac = new NazjatarFaction();
-          FactionManager.Register(nagaFac);
-          slot.GetPlayerData().Faction = nagaFac;
           slot.GetPlayerData().SetTeam(_soloTeam);
-          SetPlayerName(slot, nagaFac.Name);
+          slot.GetPlayerData().Faction = nagaFac;
+          SwapFaction.NameSlot(slot, nagaFac);
+          SplitFaction.UnallyOutsideTeam(slot); // hostile to everybody
           SetPlayerState(slot, PLAYER_STATE_RESOURCE_GOLD, 600);
           SetPlayerState(slot, PLAYER_STATE_RESOURCE_LUMBER, 0);
 
-          // Hostile to everybody
-          for (var i = 0; i < 24; i++)
-          {
-            if (i == GetPlayerId(slot)) continue;
-            var other = Player(i);
-            SetPlayerAlliance(slot, other, ALLIANCE_PASSIVE, false);
-            SetPlayerAlliance(other, slot, ALLIANCE_PASSIVE, false);
-          }
-
+          SwapFaction.RegisterArriving(nagaFac);
+          BrannDungeons.HideNazjatarCreeps();
           NazjatarFallback.GrantBaseAndArmy(slot);
-          AiApi.TakeOver(slot);
+          if (!AiApi.TakeOver(slot))
+          {
+            AiApi.LogPin("NazjatarAlarmBot: the bot could not take over P" + I2S(GetPlayerId(slot) + 1));
+          }
 
           Tell.Story("Azshara is Awake", "Three bells ring under the sea, and Queen Azshara opens her eyes. Nazjatar marches against every coast!");
           StartWatch();
@@ -147,6 +150,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         IsAwake = false;
 
         var released = SlotPool.Release(slot, team);
+        BrannDungeons.SendEverybodyOut();
         NazjatarFallback.RebuildDormantBase();
         BrannDungeons.RestoreNazjatarCreeps();
         VoidDungeons.Close(VoidDungeons.Nazjatar);
@@ -192,11 +196,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         var cx = _coastX[_coastIdx % _coastX.Length];
         var cy = _coastY[_coastIdx % _coastY.Length];
         _coastIdx++;
-        var nh = Player(PLAYER_NEUTRAL_AGGRESSIVE);
+        var cp = ContractSites.NearestCp(cx, cy, c => GetPlayerId(c.Owner) < 24);
         for (var i = 0; i < 8; i++)
         {
-          var u = CreateUnit(nh, FourCC("nmyr"), cx + (i % 4) * 70f, cy + (i / 4) * 70f, 270f);
+          var u = AdventurerUtil.SpawnRoamer(FourCC("nmyr"), cx + (i % 4) * 70f, cy + (i / 4) * 70f, 270f);
           UnitApplyTimedLife(u, AdventurerConfig.TimedLifeBuffId, 120f);
+          if (cp != null)
+          {
+            IssuePointOrder(u, "attack", GetUnitX(cp.Unit), GetUnitY(cp.Unit));
+          }
         }
       }
     }

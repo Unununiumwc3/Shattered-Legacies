@@ -22,31 +22,45 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AiApi.Every("brann diplomacy", 5f, Refresh);
     }
 
-    // X5: good-aligned factions that may hire Brann (neutral-rework ready).
+    // X5: factions that may hire Brann (neutral-rework ready). 0.89.1: neutral Brann works for the good side; once he is
+    // sworn to somebody (undead, or his choice at the end) he works for that player's team and is hunted by all others.
     internal static bool MayHire(player p)
     {
-      if (p == null)
+      if (!IsPlaying(p))
       {
         return false;
       }
 
-      var pid = GetPlayerId(p);
-      if (pid < 0 || pid >= 24 || pid == AdventurerConfig.BrannSlot)
-      {
-        return false;
-      }
-
-      var fac = p.GetPlayerData().Faction;
-      if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated)
-      {
-        return false;
-      }
-
-      return !Alignment.IsEvil(p);
+      return IsSworn ? IsOnHisSide(p) : !Alignment.IsEvil(p);
     }
 
-    // X5: evil-aligned factions that are hostile to Brann and hunt him.
     internal static bool Hunts(player p)
+    {
+      if (!IsPlaying(p))
+      {
+        return false;
+      }
+
+      return IsSworn ? !IsOnHisSide(p) : Alignment.IsEvil(p);
+    }
+
+    // the good side of the map, whatever Brann is (warnings about bosses and insurgencies)
+    internal static bool IsGoodSide(player p) => IsPlaying(p) && !Alignment.IsEvil(p);
+
+    private static bool IsSworn => AdventurerState.Standing != AdventurerState.StandingNeutral && AdventurerState.SideSlot >= 0;
+
+    private static bool IsOnHisSide(player p)
+    {
+      if (GetPlayerId(p) == AdventurerState.SideSlot)
+      {
+        return true;
+      }
+
+      var team = Player(AdventurerState.SideSlot).GetPlayerData().Team;
+      return team != null && p.GetPlayerData().Team == team;
+    }
+
+    private static bool IsPlaying(player p)
     {
       if (p == null)
       {
@@ -60,12 +74,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       }
 
       var fac = p.GetPlayerData().Faction;
-      if (fac == null || fac.ScoreStatus == ScoreStatus.Defeated)
-      {
-        return false;
-      }
-
-      return Alignment.IsEvil(p);
+      return fac != null && fac.ScoreStatus != ScoreStatus.Defeated;
     }
 
     internal static bool IsIronforgeAlive(player p)

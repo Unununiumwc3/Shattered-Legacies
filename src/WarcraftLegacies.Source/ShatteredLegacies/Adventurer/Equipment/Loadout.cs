@@ -22,6 +22,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     internal static List<int> BagItemIds = new();
     internal static List<int> SavedClassicItemIds = new();
     internal static float LastCombatClock = -99f;
+    internal static Dictionary<int, int> Cores = new(); // 0.89.1: boss cores he carries, counted -- they fill no slot
 
     private static trigger _pickupTrig;
     private static AiRepeat _syncTask;
@@ -187,15 +188,88 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       if (hero != null && HeroBag.IsPatch3)
       {
-        var it = UnitAddItemById(hero, itemId);
-        if (it != null)
-        {
-          SetItemDroppable(it, false);
-          HeroBag.Equip(hero, it);
-        }
+        GiveAndWear(hero, itemId);
       }
 
       return true;
+    }
+
+    // 0.89.1: the smith makes `itemId` OUT OF the piece he wears: the old one is gone, the new one sits in its slot. When a
+    // limit forbids it, nothing changes.
+    internal static bool Upgrade(unit hero, string oldIdStr, int itemId)
+    {
+      var old = EquipCatalog.GetByStr(oldIdStr);
+      var slot = -1;
+      for (var i = 0; i < EquippedItemIds.Length; i++)
+      {
+        if (old != null && EquippedItemIds[i] == old.ItemId)
+        {
+          slot = i;
+          break;
+        }
+      }
+
+      if (slot < 0)
+      {
+        return false;
+      }
+
+      EquippedItemIds[slot] = 0;
+      if (!TryEquipPure(itemId, BossFrame.IsHeroInAnyBossArena(), AdventurerState.Clock, out var reason))
+      {
+        EquippedItemIds[slot] = old.ItemId;
+        Tell.NoteBrann(reason);
+        return false;
+      }
+
+      if (hero != null && HeroBag.IsPatch3)
+      {
+        var worn = HeroBag.Unequip(hero, slot);
+        if (worn != null)
+        {
+          RemoveItem(worn);
+        }
+
+        GiveAndWear(hero, itemId);
+      }
+
+      return true;
+    }
+
+    private static void GiveAndWear(unit hero, int itemId)
+    {
+      var it = UnitAddItemById(hero, itemId);
+      if (it != null)
+      {
+        SetItemDroppable(it, false);
+        HeroBag.Equip(hero, it);
+      }
+    }
+
+    internal static int CoreCount()
+    {
+      var n = 0;
+      for (var i = 0; i < AdventurerConfig.CoreIds.Length; i++)
+      {
+        n += Cores.TryGetValue(AdventurerConfig.CoreIds[i], out var c) ? c : 0;
+      }
+
+      return n;
+    }
+
+    internal static bool TakeCore()
+    {
+      for (var i = 0; i < AdventurerConfig.CoreIds.Length; i++)
+      {
+        var id = AdventurerConfig.CoreIds[i];
+        if (Cores.TryGetValue(id, out var c) && c > 0)
+        {
+          Cores[id] = c - 1;
+          return true;
+        }
+      }
+
+      return false;
     }
 
     // Called on Brann death BEFORE revive to guarantee every classic + equipped item survives death.
@@ -344,6 +418,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return;
       }
 
+      if (EquipCatalog.IsBrannCore(id))
+      {
+        Cores[id] = (Cores.TryGetValue(id, out var c) ? c : 0) + 1;
+        Tell.NoteBrann(GetItemName(it) + " is in your pack (the smith's list shows it). Cores: " + I2S(CoreCount()) + ".");
+        AdventurerUtil.Defer("brann core", () => RemoveItem(it)); // not inside its own pickup event
+        return;
+      }
+
       SetItemDroppable(it, false);
     }
 
@@ -384,6 +466,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
 
       BagItemIds.Clear();
+      Cores.Clear();
       SavedClassicItemIds.Clear();
       LastCombatClock = -99f;
     }

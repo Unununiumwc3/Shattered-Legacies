@@ -9,6 +9,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
@@ -51,6 +52,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
       AdventurerState.IsHuman = false;
       ContractEngine.StopAndVoidAll();
+      InsurgencyDirector.DropPlaces();
       JournalStop2.Stop();
       HuntDirector.Stop();
       BrannDungeons.Stop();
@@ -139,6 +141,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       return best;
     }
 
+    private static bool HasFreeSlot(unit hero)
+    {
+      for (var i = 0; i < UnitInventorySize(hero); i++)
+      {
+        if (UnitItemInSlot(hero, i) == null)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
     private static unit BestHeroOf(player p)
     {
       if (p == null)
@@ -195,7 +210,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       {
         var idx = (_lastGearTurn / 8) % _gearItems.Length;
         _lastGearTurn = turn;
-        UnitAddItemById(hero, _gearItems[idx]);
+        if (HasFreeSlot(hero)) // a full pack would only litter the ground
+        {
+          UnitAddItemById(hero, _gearItems[idx]);
+        }
       }
 
       var maxHp = GetUnitState(hero, UNIT_STATE_MAX_LIFE);

@@ -2,11 +2,14 @@ using System.Collections.Generic;
 using MacroTools.Extensions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
@@ -42,11 +45,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     {
       _botClientTask?.Stop();
       _botClientTask = null;
+      for (var i = 0; i < 24; i++)
+      {
+        SyncHourglassFor(Player(i)); // nobody answers any more: the button goes away
+        HuntDirector.SyncHunterHourglass(Player(i));
+      }
     }
 
     internal static void SyncHourglassFor(player p)
     {
-      if (!AdventurerState.Active || !AdventurerState.IsHuman || p == null)
+      if (p == null)
       {
         return;
       }
@@ -58,9 +66,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
-      var canPost = Diplomacy.MayHire(p);
+      var canPost = AdventurerState.Active && AdventurerState.IsHuman && Diplomacy.MayHire(p);
       var has = GetUnitAbilityLevel(glass, AdventurerConfig.HourglassCommissionId) > 0;
-      if (canPost && !has)
+      if (canPost && !has) // (and it goes away again when he swears himself to the other side)
       {
         UnitAddAbility(glass, AdventurerConfig.HourglassCommissionId);
       }
@@ -83,9 +91,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         var p = Player(i);
         if (Diplomacy.MayHire(p))
         {
-          Hourglass.Give(p);
-          SyncHourglassFor(p);
+          // Give syncs the button itself; the glass is given once (0.89.0 did this once at second 62, so whoever arrived
+          // later or changed sides never saw the button)
+          if (Hourglass.Get(i) == null)
+          {
+            Hourglass.Give(p);
+          }
         }
+
+        SyncHourglassFor(p);
+        HuntDirector.SyncHunterHourglass(p);
       }
     }
 
@@ -103,7 +118,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       else if (abil == AdventurerConfig.FieldJournalId)
       {
         var caster = GetTriggerUnit();
-        if (caster == AdventurerState.Hero)
+        if (caster == AdventurerState.Hero || (caster != null && caster == TitanVoltron.Titan))
         {
           OpenBrannJournal();
         }
@@ -137,7 +152,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
-      var eligible = ContractCatalogue.EligibleFor(client, false);
+      var eligible = ContractCatalogue.OfferFor(client);
       if (eligible.Count == 0)
       {
         Tell.Note(client, "No contracts are currently available for your faction.");
@@ -187,9 +202,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       var labels = new List<string>();
-      var actions = new List<int>(); // >= 1000 accept id, <= -1000 abandon -id, 1 gadgets
+      var actions = new List<int>(); // >= 1000 accept id, <= -1000 abandon -id, below: the fixed entries
 
-      for (var i = 0; i < ContractEngine.Posted.Count && labels.Count < 4; i++)
+      // a finding that waits for his choice comes first
+      for (var i = 0; i < ContractEngine.Active.Count; i++)
+      {
+        var done = ContractEngine.Active[i];
+        if (done.GoalReached)
+        {
+          labels.Add("|cffffcc00Choose what your findings do: " + done.Def.Title + "|r");
+          actions.Add(100 + i);
+        }
+      }
+
+      for (var i = 0; i < ContractEngine.Posted.Count; i++) // the menu has pages
       {
         var p = ContractEngine.Posted[i];
         var fac = Player(p.ClientSlot).GetPlayerData().Faction?.Name ?? ("P" + I2S(p.ClientSlot + 1));
@@ -205,8 +231,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         actions.Add(-1000 - a.Id);
       }
 
-      labels.Add("Use Equipped Gadget / Trinket");
-      actions.Add(1);
+      if (HeroBag.IsPatch3)
+      {
+        labels.Add("Use Equipped Gadget / Trinket");
+        actions.Add(1);
+      }
+
+      labels.Add(Dig.HasActive ? "Dig: " + Anchors.SiteNames[Dig.SiteIndex] + (Dig.SiteRevealed ? " (open)" : " (show search area)")
+        : "Relics " + I2S(Relics.TotalStock()) + ", boss cores " + I2S(Loadout.CoreCount()) + ", collections "
+          + I2S(AdventurerState.CollectionsCompleted) + "/" + I2S(Anchors.ThemeCount));
+      actions.Add(4);
       if (Rules.Features.BrannEndGame)
       {
         labels.Add("Keeper's Map (Obelisks: " + I2S(ObelisksAndKey.ObelisksRead) + "/6" + (ObelisksAndKey.HasKey ? ", KEY" : "") + ")");
@@ -215,6 +249,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         {
           labels.Add("Rebuild V0-L7R-0N (200g, 2 Favor)");
           actions.Add(3);
+        }
+        else if (TitanVoltron.CanBoardOrLeave())
+        {
+          labels.Add(TitanVoltron.BrannInside ? "Leave V0-L7R-0N" : "Board V0-L7R-0N");
+          actions.Add(5);
         }
       }
 
@@ -237,6 +276,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         else if (act == 3)
         {
           TitanVoltron.TryRebuildWreck();
+        }
+        else if (act == 4)
+        {
+          if (Dig.HasActive)
+          {
+            Dig.ReportStatus();
+            Dig.PingSearchCircle();
+          }
+        }
+        else if (act == 5)
+        {
+          TitanVoltron.BoardOrLeave();
+        }
+        else if (act >= 100 && act < 1000)
+        {
+          if (act - 100 < ContractEngine.Active.Count && ContractEngine.Active[act - 100].GoalReached)
+          {
+            EventContracts.ShowChoice(ContractEngine.Active[act - 100]);
+          }
         }
         else if (act >= 1000)
         {
@@ -328,7 +386,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       // Prefer Regional > Insurgency > Dwarven > OpenWork
       for (var i = 0; i < eligible.Count; i++)
       {
-        if (eligible[i].Kind == ContractKind.Regional || eligible[i].Kind == ContractKind.Insurgency)
+        if (eligible[i].Kind == ContractKind.Regional || eligible[i].Kind == ContractKind.Insurgency
+            || (eligible[i].Kind == ContractKind.Event && eligible[i].Code != "EV-8")) // its window is short
         {
           return eligible[i];
         }

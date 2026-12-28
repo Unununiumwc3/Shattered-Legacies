@@ -29,6 +29,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
     private const float Margin = 96f;
     private const float CheckEvery = 5f;
     private static readonly int Veil = FourCC("BZv0");
+    private static readonly int TitanGuard = FourCC("nZua");
+    private static bool _strengthened;
     private static AiRepeat? _watch;
 
     internal static bool IsOpen { get; private set; }
@@ -90,6 +92,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       RosterSwap.Announce(message ?? "|cffffcc00The Veil of Uldum fails.|r The titans' cloak no longer hides Uldum " +
         "-- its gates to Tanaris lie open.");
       AiApi.LogPin("veil of uldum: open");
+    }
+
+    /// <summary>0.89.1 (EV-6 "The Titans Must Stand"): the constructs that keep the cloak get +50% life and +30% damage; with
+    /// `reawaken` one fallen Colossus rises again. Once per game.</summary>
+    internal static void StrengthenConstructs(bool reawaken)
+    {
+      if (_strengthened)
+      {
+        return;
+      }
+
+      _strengthened = true;
+      if (reawaken)
+      {
+        CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), Objects0881.TitanColossus, -16611f, -21236f, 270f);
+      }
+
+      var n = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsOfPlayer(g, Player(PLAYER_NEUTRAL_AGGRESSIVE), null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        var type = GetUnitTypeId(u);
+        if ((type != Objects0881.TitanColossus && type != TitanGuard) || !UnitAlive(u))
+        {
+          continue;
+        }
+
+        BlzSetUnitMaxHP(u, R2I(BlzGetUnitMaxHP(u) * 1.5f));
+        SetUnitState(u, UNIT_STATE_LIFE, GetUnitState(u, UNIT_STATE_MAX_LIFE));
+        BlzSetUnitBaseDamage(u, R2I(BlzGetUnitBaseDamage(u, 0) * 1.3f), 0);
+        n++;
+      }
+
+      DestroyGroup(g);
+      AiApi.LogPin("veil of uldum: " + I2S(n) + " constructs strengthened (EV-6)");
     }
 
     private static int Each(bool kill)

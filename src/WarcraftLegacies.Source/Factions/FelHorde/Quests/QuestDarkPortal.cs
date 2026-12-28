@@ -10,6 +10,10 @@ namespace WarcraftLegacies.Source.Factions.FelHorde.Quests;
 
 public sealed class QuestDarkPortal : QuestData
 {
+  // [SL] 0.89.1 (Brann's contract EV-2 "Khadgar's Last Seal"): the seal holds this many turns longer; default = WL
+  public static bool Opened { get; private set; }
+  public static int SealedTurns { get; set; }
+
   private readonly unit _innerWaygate1;
   private readonly unit _innerWaygate2;
   private readonly unit _innerWaygate3;
@@ -61,7 +65,25 @@ public sealed class QuestDarkPortal : QuestData
     + Loc.Get(SlText.DemonGatesPortalReward);
 
   /// <inheritdoc />
-  protected override void OnComplete(Faction completingFaction) => OpenPortal();
+  protected override void OnComplete(Faction completingFaction)
+  {
+    if (SealedTurns <= 0)
+    {
+      OpenPortal();
+      return;
+    }
+
+    // [SL] 0.89.1 (EV-2): complete, but the seal still holds
+    WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.RosterSwap.Announce(
+      "|cffffcc00Khadgar's seal still holds!|r The Dark Portal glows, but it opens only "
+      + (SealedTurns == 1 ? "one turn" : "two turns") + " from now.");
+    var t = timer.Create();
+    t.Start(SealedTurns * 60f, false, () =>
+    {
+      t.Dispose();
+      OpenPortal();
+    });
+  }
 
   /// <inheritdoc />
   protected override void OnAdd(Faction whichFaction) =>
@@ -69,6 +91,7 @@ public sealed class QuestDarkPortal : QuestData
 
   private void OpenPortal()
   {
+    Opened = true; // [SL] 0.89.1
     _innerWaygate1.IsVisible = true;
     _innerWaygate1
       .SetWaygateDestination(Regions.Dark_Portal_Exit_1.Center);

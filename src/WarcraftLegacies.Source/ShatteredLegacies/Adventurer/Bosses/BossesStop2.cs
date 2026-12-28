@@ -20,12 +20,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     private static int _b3RecentCloses;
     private static float _b3LastCloseAt;
 
-    private static float[] _b2PathX = { 10816f, 11584f, 12100f, 12448f, 10720f };
-    private static float[] _b2PathY = { -16100f, -15700f, -15400f, -15200f, -13664f };
+    private static float _b2NextOrderAt;
+
+    // 0.89.1: every point stands on open ground and is reached from the one before (two graves of 0.89.0 were in a hill)
+    private static float[] _b2PathX = { 10816f, 11584f, 12800f, 12448f, 10720f };
+    private static float[] _b2PathY = { -17088f, -14656f, -14656f, -15200f, -13664f };
+    private const float BombRadius = 150f;
+    private const float BombUnitDamage = 100f;
+    private const float BombStructureDamage = 400f;
 
     internal static BossEncounter WakeIronaya(int tierOverride = 0)
     {
       AdventurerConfig.EnsureIds();
+      if (AlreadyAwake("B1", out var awake))
+      {
+        return awake;
+      }
+
       _b1WakeStoneDone = false;
       var local = !AdventurerState.Active || !AdventurerState.IsHuman;
       return BossFrame.Spawn(
@@ -38,7 +49,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal static BossEncounter WakeStitches(int partsFoundInStage0, int tierOverride = 0)
     {
       AdventurerConfig.EnsureIds();
+      if (AlreadyAwake("B2", out var awake))
+      {
+        return awake; // the contract and the insurgency wake the same one: his march does not begin again
+      }
+
       _b2Stage = 0;
+      _b2NextOrderAt = 0f;
       _b2PartsMissing = partsFoundInStage0;
       _b2GraveWaitUntil = 0f;
       var local = !AdventurerState.Active || !AdventurerState.IsHuman;
@@ -66,6 +83,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal static BossEncounter WakeThermaplugg(int tierOverride = 0)
     {
       AdventurerConfig.EnsureIds();
+      if (AlreadyAwake("B3", out var awake))
+      {
+        return awake;
+      }
+
       for (var i = 0; i < 6; i++)
       {
         _b3ChuteOpen[i] = false;
@@ -92,6 +114,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         -4556f, 1400f, 450f,
         AdventurerConfig.TidestoneItemId, "b11a.wake", "b11a.bar", "b11a.die",
         null, null);
+    }
+
+    private static bool AlreadyAwake(string code, out BossEncounter enc)
+    {
+      enc = BossFrame.FindByCode(code);
+      return enc != null && enc.Alive && AdventurerUtil.IsAlive(enc.Unit);
     }
 
     private static void TickIronaya(BossEncounter enc)
@@ -160,6 +188,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         if (AdventurerUtil.DistSq(bx, by, tx, ty) <= 220f * 220f)
         {
           _b2Stage++;
+          _b2NextOrderAt = 0f;
           if (_b2Stage <= 4)
           {
             // Stops at each of 4 graves for 25 s and casts Gorge (Bar 2, heals 2%/s for 6 s)
@@ -177,13 +206,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           }
           else
           {
-            // Reached Goldshire -> collapses by himself (B 7.4)
-            SetUnitState(enc.Unit, UNIT_STATE_LIFE, 0f);
+            // Reached Goldshire -> collapses by himself (B 7.4): nobody beat him, so no core and no gold
+            enc.CollapsedByItself = true;
+            Tell.NoteBrann("Stitches fell apart in Goldshire. Nobody will pay for that.");
+            KillUnit(enc.Unit);
             return;
           }
         }
-        else
+        else if (enc.Clock >= _b2NextOrderAt)
         {
+          // every 4 s, not every tick: a new order twice a second broke off each of his own attacks
+          _b2NextOrderAt = enc.Clock + 4f;
           IssuePointOrder(enc.Unit, "attack", tx, ty);
         }
       }
@@ -273,7 +306,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         if (enc.Clock >= _b3ChuteNextBomb[i] && enc.Adds.Count < 12)
         {
           _b3ChuteNextBomb[i] = enc.Clock + 4f;
-          var bomb = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), AdventurerConfig.WalkingBombId, cx, cy, 270f);
+          var bomb = AdventurerUtil.SpawnRoamer(AdventurerConfig.WalkingBombId, cx, cy, 270f);
           UnitApplyTimedLife(bomb, AdventurerConfig.TimedLifeBuffId, 20f);
           if (heroAlive)
           {
@@ -283,6 +316,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           enc.Adds.Add(bomb);
         }
       }
+
+      TickBombs(enc, heroAlive, hx, hy);
 
       // Steam Purge every 20 s (Bar 1 -> if unbroken opens all 6 chutes!)
       if (!enc.BarOpen && enc.Clock >= enc.NextAttack2At)
@@ -308,6 +343,58 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var dir = heroAlive ? Atan2(hy - by, hx - bx) : 0f;
         BossFrame.TelegraphCone(enc, dir, 600f, 0.2f, 1.2f, 180f, null);
       }
+    }
+
+    // 0.89.1: the bombs of 0.89.0 had no explosion at all. One goes off next to an enemy; it hits hard on walls.
+    private static void TickBombs(BossEncounter enc, bool heroAlive, float hx, float hy)
+    {
+      for (var i = enc.Adds.Count - 1; i >= 0; i--)
+      {
+        var b = enc.Adds[i];
+        if (!AdventurerUtil.IsAlive(b) || GetUnitTypeId(b) != AdventurerConfig.WalkingBombId)
+        {
+          continue;
+        }
+
+        var x = GetUnitX(b);
+        var y = GetUnitY(b);
+        if (Explodes(enc, b, x, y))
+        {
+          DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Mortar\\MortarMissile.mdl", x, y));
+          KillUnit(b);
+          enc.Adds.RemoveAt(i);
+        }
+        else if (heroAlive && R2I(enc.Clock * 2f) % 4 == 0)
+        {
+          IssuePointOrder(b, "move", hx, hy); // it follows him
+        }
+      }
+    }
+
+    private static bool Explodes(BossEncounter enc, unit bomb, float x, float y)
+    {
+      var near = new List<unit>();
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, x, y, BombRadius, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (AdventurerUtil.IsAlive(u) && GetPlayerId(GetOwningPlayer(u)) < 24 && !BlzIsUnitInvulnerable(u))
+        {
+          near.Add(u);
+        }
+      }
+
+      DestroyGroup(g);
+      for (var i = 0; i < near.Count; i++)
+      {
+        var dmg = IsUnitType(near[i], UNIT_TYPE_STRUCTURE) ? BombStructureDamage : BombUnitDamage;
+        UnitDamageTarget(bomb, near[i], enc.LocalMode ? dmg * BossConfig.LocalModeAoeFactor : dmg, false, false,
+          ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+      }
+
+      return near.Count > 0;
     }
   }
 }

@@ -71,38 +71,40 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static readonly bool[] _open = { false, false };
     private static readonly bool[] _asked = { false, false };
     private static bool _portalOpen;
+    private const int SealedGate = 0;
+    private static int _sealTurns; // EV-2: waits until the gate wakes
     private static int _forced; // -demongates: steps done by hand
-    private static QuestData? _portalQuest;
     private static QuestData? _stormwindQuest;
 
-    // 0.89.0 (EV-2 Khadgar's Last Seal, checked against 0.88.3 Demon Gates): pauses one gate for N turns
-    internal static void ShutOneGateForTurns(int turns)
+    // 0.89.1 (EV-2 "Khadgar's Last Seal"): one gate stays shut for some turns. The contract is done BEFORE the Dark Portal
+    // opens, so the time counts from the moment the gate wakes. (0.89.0 paused the building -- its buff went on summoning.)
+    internal static void SealOneGate(int turns)
     {
+      _sealTurns = turns;
+      if (_buffs[SealedGate] != null)
+      {
+        ApplySeal();
+      }
+    }
+
+    private static void ApplySeal()
+    {
+      var turns = _sealTurns;
+      _sealTurns = 0;
       if (turns <= 0)
       {
         return;
       }
 
-      for (var i = 0; i < _gates.Length; i++)
+      var buff = _buffs[SealedGate];
+      buff.Shut = true;
+      AiApi.LogPin("demon gates: gate " + I2S(SealedGate + 1) + " sealed for " + I2S(turns) + " turns");
+      var t = CreateTimer();
+      TimerStart(t, turns * 60f, false, () =>
       {
-        var g = _gates[i];
-        if (g != null && GetUnitTypeId(g) != 0 && GetUnitState(g, UNIT_STATE_LIFE) > 0.405f)
-        {
-          PauseUnit(g, true);
-          var keep = g;
-          var t = CreateTimer();
-          TimerStart(t, turns * 60f, false, () =>
-          {
-            PauseTimer(t);
-            DestroyTimer(t);
-            if (GetUnitTypeId(keep) != 0)
-            {
-              PauseUnit(keep, false);
-            }
-          });
-          return;
-        }
-      }
+        DestroyTimer(t);
+        buff.Shut = false;
+      });
     }
 
     internal static void Setup()
@@ -146,14 +148,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         FindGates();
       }
 
-      if (_portalQuest == null)
+      if (_stormwindQuest == null)
       {
         FindQuests(); // the faction arrives with its slot's pick
       }
 
       if (!_portalOpen)
       {
-        if (!Done(_portalQuest) && _forced < 1)
+        if (!QuestDarkPortal.Opened && _forced < 1) // 0.89.1: not the quest -- the seal may hold longer (EV-2)
         {
           return;
         }
@@ -218,11 +220,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       var quests = fel.GetAllQuests();
       for (var i = 0; i < quests.Count; i++)
       {
-        if (quests[i] is QuestDarkPortal)
-        {
-          _portalQuest = quests[i];
-        }
-        else if (quests[i] is QuestFelHordeKillStormwind)
+        if (quests[i] is QuestFelHordeKillStormwind)
         {
           _stormwindQuest = quests[i];
         }
@@ -282,6 +280,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       BuffSystem.Add(buff);
       _buffs[i] = buff;
       Look(i, d);
+      if (i == SealedGate)
+      {
+        ApplySeal();
+      }
+
       Tell(i, Loc.Get(SlText.DemonGateWakes));
     }
 

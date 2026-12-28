@@ -3,7 +3,7 @@ using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
-using WarcraftLegacies.Source.ShatteredLegacies.Rules;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
@@ -139,7 +139,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
       var rx = AdventurerState.LastWorkshopX;
       var ry = AdventurerState.LastWorkshopY;
+      var place = AdventurerState.LastWorkshopName;
+      Workshops.FindHearth(ref rx, ref ry, ref place);
+      AdventurerState.InTransit = false;
+      AdventurerUtil.Show(hero);
       ReviveHero(hero, rx, ry, true);
+      SetUnitMoveSpeed(hero, GetUnitDefaultMoveSpeed(hero)); // never the ram's speed after a death in the saddle
       SetUnitState(hero, UNIT_STATE_LIFE, GetUnitState(hero, UNIT_STATE_MAX_LIFE));
       SetUnitState(hero, UNIT_STATE_MANA, GetUnitState(hero, UNIT_STATE_MAX_MANA));
       Loadout.VerifyItemsAfterRevive(hero);
@@ -150,7 +155,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       if (AdventurerState.IsHuman)
       {
         DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 10,
-          "|cffffcc00Brann Bronzebeard|r has revived at " + AdventurerState.LastWorkshopName + ".");
+          "|cffffcc00Brann Bronzebeard|r has revived at " + place + ".");
       }
     }
   }

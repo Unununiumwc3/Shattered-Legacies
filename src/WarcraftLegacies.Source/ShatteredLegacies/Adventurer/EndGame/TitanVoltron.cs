@@ -10,7 +10,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
   // 0.89.0: V0-L7R-0N combat titan transporter.
   // - Empty: speed 0, weapons off, grey tint, "V0-L7R-0N (empty)".
   // - Loaded: speed 230, weapons on, normal/frost tint, 4 abilities + Weapons Online passive.
-  // - Checks cargo hold every 0.25 s (T1); script-hide boarding fallback if cargo hold fails.
+  // - Two ways in: the cargo hold (Load, object data) and "Board" in the Field Journal within 400 (0.89.1: he is hidden and
+  //   carried along by the script; the titan has the journal too, there he leaves again).
   // - Wreck (hZj6) left on destruction; rebuildable by Brann (200g, 2 Favor, 3+losses turns).
   internal static class TitanVoltron
   {
@@ -47,6 +48,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       Titan = CreateUnit(owner, AdventurerConfig.TitanVoltronId, x, y, 270f);
       BrannInside = false;
       _scriptBoarded = false;
+      AddWeapons();
       ApplyEmptyState(undeadTint);
 
       if (_castTrig == null)
@@ -87,6 +89,55 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       BrannInside = false;
     }
 
+    internal static bool CanBoardOrLeave()
+    {
+      var hero = AdventurerState.Hero;
+      if (!AdventurerUtil.IsAlive(Titan) || !AdventurerUtil.IsAlive(hero) || AdventurerState.InTransit)
+      {
+        return false;
+      }
+
+      return _scriptBoarded || (!BrannInside && !IsUnitHidden(hero)
+        && AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), GetUnitX(Titan), GetUnitY(Titan)) <= BoardRange * BoardRange);
+    }
+
+    internal static void BoardOrLeave()
+    {
+      if (!CanBoardOrLeave())
+      {
+        return;
+      }
+
+      var hero = AdventurerState.Hero;
+      if (_scriptBoarded)
+      {
+        _scriptBoarded = false;
+        AdventurerUtil.Show(hero);
+        SetUnitPosition(hero, GetUnitX(Titan) + 120f, GetUnitY(Titan));
+        Select(hero);
+      }
+      else
+      {
+        Brann.SaddleUp.Dismount();
+        _scriptBoarded = true;
+        AdventurerUtil.Hide(hero);
+        Select(Titan);
+      }
+
+      PollCargo();
+    }
+
+    private static void Select(unit u)
+    {
+      if (GetLocalPlayer() == AdventurerState.Owner)
+      {
+        ClearSelection();
+        SelectUnit(u, true);
+      }
+    }
+
+    private const float BoardRange = 400f;
+
     // Pure boarding state transition for headless tests (T1)
     internal static bool ComputeLoadedStatePure(bool cargoLoaded, bool scriptBoarded)
     {
@@ -115,6 +166,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       }
 
       var hero = AdventurerState.Hero;
+      if (_scriptBoarded && hero != null)
+      {
+        SetUnitX(hero, GetUnitX(Titan)); // he travels along: whoever asks where Brann is finds him here
+        SetUnitY(hero, GetUnitY(Titan));
+      }
+
       var loaded = ComputeLoadedStatePure(hero != null && IsUnitLoaded(hero), _scriptBoarded);
       if (loaded != BrannInside)
       {
@@ -137,11 +194,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       SetUnitMoveSpeed(Titan, 0f);
       SetUnitVertexColor(Titan, 130, 130, 130, 255);
       BlzSetUnitName(Titan, undead ? "V0-L7R-0N, Bound in Ice (empty)" : "V0-L7R-0N (empty)");
-      UnitRemoveAbility(Titan, AdventurerConfig.TitanWeaponsOnlineId);
-      UnitRemoveAbility(Titan, AdventurerConfig.TitanRocketId);
-      UnitRemoveAbility(Titan, AdventurerConfig.TitanLaserId);
-      UnitRemoveAbility(Titan, AdventurerConfig.TitanMinesId);
-      UnitRemoveAbility(Titan, AdventurerConfig.TitanOrbitalDropId);
+      SetWeapons(false);
+    }
+
+    // The weapons are his all the time and only switched off while he stands empty: taking them away and giving them back
+    // (0.89.0) also reset every cooldown -- in and out was a new salvo.
+    private static void AddWeapons()
+    {
+      UnitAddAbility(Titan, AdventurerConfig.FieldJournalId);
+      UnitAddAbility(Titan, AdventurerConfig.TitanWeaponsOnlineId);
+      UnitAddAbility(Titan, AdventurerConfig.TitanRocketId);
+      UnitAddAbility(Titan, AdventurerConfig.TitanLaserId);
+      UnitAddAbility(Titan, AdventurerConfig.TitanMinesId);
+      UnitAddAbility(Titan, AdventurerConfig.TitanOrbitalDropId);
+      _weaponsOff = false;
+    }
+
+    private static bool _weaponsOff;
+
+    private static void SetWeapons(bool on)
+    {
+      if (_weaponsOff == !on)
+      {
+        return; // BlzUnitDisableAbility counts: twice off needs twice on
+      }
+
+      _weaponsOff = !on;
+      BlzUnitDisableAbility(Titan, AdventurerConfig.TitanWeaponsOnlineId, !on, !on);
+      BlzUnitDisableAbility(Titan, AdventurerConfig.TitanRocketId, !on, !on);
+      BlzUnitDisableAbility(Titan, AdventurerConfig.TitanLaserId, !on, !on);
+      BlzUnitDisableAbility(Titan, AdventurerConfig.TitanMinesId, !on, !on);
+      BlzUnitDisableAbility(Titan, AdventurerConfig.TitanOrbitalDropId, !on, !on);
     }
 
     private static void ApplyLoadedState(bool undead)
@@ -152,11 +235,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       if (undead) SetUnitVertexColor(Titan, 150, 195, 255, 255);
       else SetUnitVertexColor(Titan, 255, 255, 255, 255);
       BlzSetUnitName(Titan, undead ? "V0-L7R-0N, Bound in Ice" : "V0-L7R-0N (Brann inside)");
-      UnitAddAbility(Titan, AdventurerConfig.TitanWeaponsOnlineId);
-      UnitAddAbility(Titan, AdventurerConfig.TitanRocketId);
-      UnitAddAbility(Titan, AdventurerConfig.TitanLaserId);
-      UnitAddAbility(Titan, AdventurerConfig.TitanMinesId);
-      UnitAddAbility(Titan, AdventurerConfig.TitanOrbitalDropId);
+      SetWeapons(true);
     }
 
     private static void OnTitanDestroyed()
@@ -187,6 +266,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       }
 
       Wreck = CreateUnit(AdventurerState.Owner, AdventurerConfig.TitanWreckId, tx, ty, 270f);
+      SetUnitInvulnerable(Wreck, true); // nobody can take the repair away from him
       Tell.Story("V0-L7R-0N Falls", "The great titan collapses in a shower of bronze sparks. Its wreck can still be rebuilt.");
     }
 

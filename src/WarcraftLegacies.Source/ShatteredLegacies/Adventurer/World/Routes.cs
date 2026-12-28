@@ -36,6 +36,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static List<RouteDef> _defs = new();
     private static trigger _selectTrig;
     private static bool _channelling;
+    private static effect _transitFx;
     private static dialog _dialog;
     private static trigger _dlgTrig;
     private static button _btnTravel;
@@ -43,6 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static RouteDef _pendingRoute;
     private static bool _pendingFromA;
     private static AiRepeat _transitTask;
+    internal static bool CrossedOnce;
 
     internal static void Setup()
     {
@@ -174,6 +176,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       CloseDialog();
       _transitTask?.Stop();
       _transitTask = null;
+      _channelling = false;
+      if (_transitFx != null)
+      {
+        DestroyEffect(_transitFx);
+        _transitFx = null;
+      }
+
+      if (AdventurerState.InTransit)
+      {
+        AdventurerUtil.Show(AdventurerState.Hero); // the player left in mid-air: the hero must not stay hidden for ever
+      }
+
       AdventurerState.InTransit = false;
       for (var i = 0; i < _defs.Count; i++)
       {
@@ -202,6 +216,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       // Dwarven relic collection bonus (B 12.6): gryphon & ledge routes are free
       if (r.GryphonOrLedge && Relics.IsComplete(0))
+      {
+        return 0;
+      }
+
+      // J4: the first crossing is free (B 13.6)
+      if ((r.Id == "R1" || r.Id == "R2") && JournalStop2.J4Started && !JournalStop2.J4Completed && !CrossedOnce)
       {
         return 0;
       }
@@ -357,6 +377,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         return false;
       }
 
+      if (r.Id == "R1" || r.Id == "R2")
+      {
+        CrossedOnce = CrossedOnce || JournalStop2.J4Started;
+      }
+
       _channelling = true;
       var sx = fromA ? r.Ax : r.Bx;
       var sy = fromA ? r.Ay : r.By;
@@ -376,9 +401,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       AdventurerUtil.After(channelSec, "brann route embark", () =>
       {
-        _channelling = false;
-        if (!AdventurerUtil.IsAlive(hero))
+        if (!_channelling)
         {
+          return; // the player left
+        }
+
+        _channelling = false;
+        if (!AdventurerUtil.IsAlive(hero) || AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), sx, sy) > 700f * 700f)
+        {
+          Favor.Add(cost, "refund: he did not board");
           return;
         }
 
@@ -387,6 +418,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
         var elapsed = 0f;
         var fx = AddSpecialEffect("Abilities\\Spells\\Human\\CloudOfFog\\CloudOfFog.mdl", sx, sy);
+        _transitFx = fx;
         _transitTask?.Stop();
         _transitTask = AiApi.Every("brann route transit", 0.5f, () =>
         {
@@ -397,6 +429,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
             _transitTask?.Stop();
             _transitTask = null;
             DestroyEffect(fx);
+            _transitFx = null;
             Arrive(hero, tx, ty, destName, destCp);
             return;
           }

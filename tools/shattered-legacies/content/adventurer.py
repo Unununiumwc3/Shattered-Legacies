@@ -582,6 +582,29 @@ def write_units():
         field("usca", 1.1, REAL),
     ])
 
+    # hZjw: Ward Stone (TH-3, 0.89.1). Not invulnerable: the besiegers are meant to break it; a target like any ground unit
+    write_obj("UnitData", "hZjw", "oeye", [
+        field("unam", "Ward Stone", TEXT), field("unsf", "(TH-3)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 600), field("udef", 2), field("uaen", 0), field("ucol", 16.0, UNREAL),
+        field("usid", 400), field("usin", 400), field("utar", "ground", TEXT),
+        field("uabi", "", TEXT),
+        field("umdl", "units\\orc\\StasisTotem\\StasisTotem.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp", TEXT),
+        field("usca", 1.6, REAL),
+        field("utub", "Three of these, burning at the same time, take a quarter off every blow against the seat.", TEXT),
+    ])
+
+    # nZj3: Infected Matriarch (EV-5, 0.89.1)
+    write_obj("UnitData", "nZj3", "nqbh", [
+        field("unam", "Infected Matriarch", TEXT), field("unsf", "(EV-5)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 1400), field("ua1b", 34), field("udef", 3),
+        field("uabi", "", TEXT), field("usca", 1.4, REAL),
+        field("uclr", 170), field("uclg", 255), field("uclb", 150),
+        field("utub", "The plague began in her litter. She does not leave it.", TEXT),
+    ])
+
     # nZjv: League Militia / Captive Soldier (Liberation 4 militia, TH-1 muster horn, OP-2 prisoners)
     write_obj("UnitData", "nZjv", "hmil", [
         field("unam", "Regional Militia", TEXT), field("unsf", "(League)", TEXT),
@@ -624,7 +647,7 @@ def write_units():
         field("ua1r", 600), field("ua1t", "chaos", TEXT), field("ua1g", "ground,structure,debris,air", TEXT),
         field("umvs", 230), field("ucol", 64.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uabi", "AZe2,Adro", TEXT),
+        field("uabi", "AZe2,Achd,Aloa,Adro", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNSteamTank.blp", TEXT),
         field("usca", 1.6, REAL),
         field("utub", "Mimiron's ancient combat titan. Requires Brann Bronzebeard aboard to move and fire.", TEXT),

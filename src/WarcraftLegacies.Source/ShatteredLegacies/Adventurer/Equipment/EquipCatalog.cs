@@ -134,9 +134,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     internal static bool IsBrannCore(int itemId)
     {
       AdventurerConfig.EnsureIds();
-      return itemId == AdventurerConfig.CoreIronayaId
-             || itemId == AdventurerConfig.CoreStitchesId
-             || itemId == AdventurerConfig.CoreThermapluggId;
+      for (var i = 0; i < AdventurerConfig.CoreIds.Length; i++)
+      {
+        if (AdventurerConfig.CoreIds[i] == itemId)
+        {
+          return true;
+        }
+      }
+
+      return false;
     }
   }
 }

@@ -31,6 +31,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
     private static List<unit> _sulfuronUnits = new();
     private static bool _launched;
+
+    // 0.89.1 (EV-3 "Hydraxian Waters"): what Brann's contract changes about the invasion
+    internal static bool SmallerWave;
+    internal static bool WeakerRagnaros;
+    internal static bool LateMarch;
+    private const float LateSeconds = 60f;
+    private static bool _held; // the march has not begun yet
+    internal static bool Launched => _launched;
+
     private static bool _darkIronRewarded;
     private static unit _ragnarosUnit;
     private static AiRepeat _marchRepeat;
@@ -147,6 +156,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       }
 
+      _held = LateMarch;
+      if (_held)
+      {
+        var hold = CreateTimer();
+        TimerStart(hold, LateSeconds, false, () =>
+        {
+          DestroyTimer(hold);
+          _held = false;
+          AiApi.Safe("fireland late march", OrderRagnarosMarch);
+        });
+      }
+
       // Spawn invasion waves across Hyjal (no Skywall workers)
       var rects = new[]
       {
@@ -157,8 +178,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         var pos = rects[i].GetRandomPoint();
         pos.RemoveDestructablesInRadius(250f);
-        SpawnWaveGroup(invader, UNIT_N0CG_CORE_HOUND_RAGNAROS, 3, pos.X, pos.Y);
-        SpawnWaveGroup(invader, UNIT_VSW0_FIRE_ELEMENTAL_SKYWALL, 3, pos.X, pos.Y);
+        var perGroup = SmallerWave ? 2 : 3;
+        SpawnWaveGroup(invader, UNIT_N0CG_CORE_HOUND_RAGNAROS, perGroup, pos.X, pos.Y);
+        SpawnWaveGroup(invader, UNIT_VSW0_FIRE_ELEMENTAL_SKYWALL, perGroup, pos.X, pos.Y);
       }
 
       SpawnRagnaros(invader);
@@ -174,7 +196,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         if (u != null)
         {
           RemoveGuardPosition(u);
-          IssuePointOrder(u, "attack", NordrassilX, NordrassilY);
+          if (!_held)
+          {
+            IssuePointOrder(u, "attack", NordrassilX, NordrassilY);
+            continue;
+          }
+
+          var late = CreateTimer();
+          TimerStart(late, LateSeconds, false, () =>
+          {
+            DestroyTimer(late);
+            if (UnitAlive(u))
+            {
+              IssuePointOrder(u, "attack", NordrassilX, NordrassilY);
+            }
+          });
         }
       }
     }
@@ -213,6 +249,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       RemoveGuardPosition(_ragnarosUnit);
+      if (WeakerRagnaros)
+      {
+        BlzSetUnitMaxHP(_ragnarosUnit, R2I(BlzGetUnitMaxHP(_ragnarosUnit) * 0.85f));
+      }
+
       DestroyEffect(AddSpecialEffect(@"Abilities\Spells\Other\BreathOfFire\BreathOfFireMissile.mdl",
         RagnarosSpawnX, RagnarosSpawnY));
       OrderRagnarosMarch();
@@ -252,6 +293,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       _issuingOrder = true;
+      if (_held)
+      {
+        IssueImmediateOrder(_ragnarosUnit, "holdposition"); // EV-3: he stands at the spire until the runes are hot again
+        _issuingOrder = false;
+        return;
+      }
+
       IssuePointOrder(_ragnarosUnit, "attack", NordrassilX, NordrassilY);
       _issuingOrder = false;
     }
