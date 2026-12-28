@@ -11,8 +11,9 @@ that does the work **with shell access**. The maintainer applies patches, commit
 Marks: *decided* = the maintainer said so. *default* = take this unless the shell shows something better. **[check]**
 = look it up first. "B 13.8" = section 13.8 of `docs/BRANN_PLAN.md`.
 
-**Not part of this plan** (*decided*): new factions from the 24p map, new fallback pairings, the slot pool. They are
-in `docs/TODO.md`, "The faction rework".
+**Not part of this plan** (*decided*): new factions from the 24p map, new fallback pairings, and most of the slot pool.
+They are in `docs/TODO.md`, "The faction rework". **One small piece of the pool is part of it** (*decided*
+2026-12-28): the naga of Nazjatar as a real bot faction for some turns (5.5 and 7.4).
 
 ---
 
@@ -29,7 +30,7 @@ in `docs/TODO.md`, "The faction rework".
 
 ### 1.2 Files you need
 
-`docs/BRANN_PLAN.md` (about 2,000 lines) is the specification. This file only says when each part comes and what has
+`docs/BRANN_PLAN.md` (about 3,300 lines) is the specification. This file only says when each part comes and what has
 changed since it was written. **If it is missing, stop and ask for it. Never rebuild it from memory.**
 
 ### 1.3 What a stop is
@@ -53,7 +54,7 @@ Each stop must leave a map that is **not worse than before**, even if a new part
 |---|---|
 | **Evidence, in this order** | (E1) `compile_check.sh`; dotnet 10 is in Ubuntu's packages (`dotnet-sdk-10.0`). (E2) all checks of `AGENTS.md`. (E3) a Lua build with `startup_check.lua`, `lua_check.py`, `delegate_check.py`, where NuGet is reachable. (E4) state machines run against fake natives: a small C# project that includes the real class files and stubs the natives they call. (E5) the game, later |
 | **Say what you have** | in the changelog, a new feature ends with "not seen in game" unless it reached E5 |
-| **Switches** | one small class, *default* `ShatteredLegacies/Rules/Features.cs`: `Brann`, `BrannHunt`, `BrannEndGame`, `BrannMapWindow`. Off = the map behaves as before this version |
+| **Switches** | one small class, *default* `ShatteredLegacies/Rules/Features.cs`: `Brann`, `BrannHunt`, `BrannEndGame`, `BrannMapWindow`, `NazjatarBot`. Off = the map behaves as before this version |
 | **Plan B first** | where the engine's behaviour is unknown, build what the map already does; the nicer variant goes behind a switch (section 8) |
 | **Crashes come first** | a hero skill with a wrong field can freeze the game (`LESSONS.md`, "Engine freezes"): `check_ability_levels.py` clean, hero bases only |
 | **No other balance changes** | 0.88.3 has just changed food, Demon Gates and Outland. Only values that Brann needs |
@@ -71,7 +72,8 @@ STOP 1  the ground, Brann exists         STOP 2  Brann, a complete mercenary    
 5.1 survival names, two bugs, the name   6.1 contracts          (B step 3)        7.1 the Hunt           (B step 5)
 5.2 3.0: items, one inventory class  --> 6.2 bosses             (B step 4)   -->  7.2 the end game       (B step 6)
 5.3 slot, hero, diplomacy (B step 1) --> 6.3 equipment          (B step 7)        7.3 the other contracts(B step 8)
-5.4 the world             (B step 2) -->                                          7.4 dungeons           (B step 9)
+5.4 the world             (B step 2) -->                                          7.4 dungeons, naga bot (B step 9)
+5.5 lend a slot           (N96)      -------------------------------------------> 7.4
                                                                                   7.5 cleanup, delete this file
 ------------------------------------     ------------------------------------     ------------------------------------
 commit 1                                 commit 2                                 commit 3, then the tag
@@ -122,7 +124,7 @@ For each one: check, decide, write one line into section 10. The *default* count
 | # | Contradiction | *Default* | By |
 |---|---|---|---|
 | **X1** | `BRANN_PLAN.md` was checked against commit `1c2d5220`. Since then `TestKit.cs`, `EventsSetup.cs`, `EliteChoices.cs`, `SlBotSetup.cs`, `SlText.cs`, `AiApi.cs`, `AiDifficulty.cs`, `FoodCap.cs`, `gen_hourglass.py` and others changed (`git diff --stat 1c2d5220 -- src tools`) | look up every file, line and class before using it. All files of its table C.3 still exist | all |
-| **X2** | **Slots.** Brann needs P18 for himself and P15 for the Legion's impostor. The planned slot pool wanted both | Brann gets both (*decided*: he has priority). The pool keeps P11, P14, P21 and P22; the reasons are in `DESIGN.md` 19.1. Leave a comment at both slots | 5.3 |
+| **X2** | **Slots.** Brann needs P18 for himself and P15 for the Legion's impostor. The planned slot pool wanted both | Brann gets both (*decided*: he has priority). The pool keeps P11, P14, P21 and P22 (`DESIGN.md` 19.1). 0.89.0 needs only P11 and P14: one for the Forsaken, one for the naga. Leave a comment at both slots | 5.3 |
 | **X3** | `FactionSurvival.cs` holds seven names that no faction has: six from B.2, and `"Ashtongue Deathsworn"` (really `"Ashtongue"`, later `"Karabor"`) | fix all, with the `FactionName` constants (5.1) | 5.1 |
 | **X4** | **"Nobody is wiped out"** (`FactionSurvival`) against a faction without halls and control points | survival skips Brann. He cannot be defeated, only killed and revived | 5.3 |
 | **X5** | **Good and evil.** Brann hires and hunts by `Alignment.IsEvil`. The later rework wants neutral factions | his code only asks `MayHire(player)` and `Hunts(player)` (B C.4) | 5.3 |
@@ -131,7 +133,7 @@ For each one: check, decide, write one line into section 10. The *default* count
 | **X8** | **"One step = one delivery"** (B C.6, about 20 drops) against 3 commits | work and check step by step, deliver once per stop | all |
 | **X9** | **`MaxHeroLevel` 30** for two Old Gods (B 16.5) is a value of the whole map | it stays 20. The gods get ranks in their name and stronger stats by script (plan B of test T6) | 7.1 |
 | **X10** | **Contract time limits** against N42 in `TODO.md` (*decided*: no quest fails because time runs out) | a contract is an offer, not a faction's quest: limits stay, but failing costs nothing except the reward | 6.1 |
-| **X11** | **Nazjatar as a real bot faction** (B 8.7) needs the slot pool, which is not built | the alarm calls neutral invaders. The other version goes to `TODO.md` | 7.4 |
+| **X11** | **Nazjatar as a real bot faction** (B 8.7) needs the slot pool, which is not built | *decided* 2026-12-28: **build it.** Only the small piece it needs: lend a slot (5.5), take it back (7.4). Neutral landings stay as plan B: no slot free, or switch `NazjatarBot` off | 5.5, 7.4 |
 | **X12** | **Mercenaries three times**: the tavern (N6), the "liege" idea of 24p, Brann's contracts | only the contracts. N6 stays in `TODO.md` and points to `ContractDef` | 7.5 |
 | **X13** | **Two maps.** Equipment exists only in the 3.0 one (section 3) | stops 1 and 2 are complete in the normal map without 6.3 | 6.3 |
 | **X14** | **The name**: `AGENTS.md` and `appsettings.json` say "Shattered Legacies: Botified Realm"; *decided* on 12-23 is "Azeroth Coop: Shattered Legacies" (N109) | rename in stop 1, before new texts are written | 5.1 |
@@ -191,12 +193,24 @@ First read parts I and II of `BRANN_PLAN.md` once, completely, and compare its n
 As written. Favor is the lumber of his player. Workers no longer harvest lumber since 0.88.2; **[check]** quests and
 commands that give lumber to a team.
 
+### 5.5 Lend a slot (the first piece of the pool, for 7.4)
+
+No change of play yet; the Forsaken work exactly as before.
+
+1. **N96**: the list of everything that is kept per slot (file, field, how it is cleared). About 38 files in `Ai/`,
+   plus `Timelines/Core`. Write it into `DESIGN.md` 19.1. 7.4 works through this list.
+2. **`Timelines/Core/SlotPool.cs`** (*default*) around what exists already: `SplitFaction.FindFreeSlot`,
+   `FreeSlotOrder` (P11, P14) and `SpawnBotSuccessor`. `CanLease()`, `Lease(role)`, `RoleOf(slot)`; every step goes to
+   the pinned log. First user: the Forsaken.
+3. **They must always find a slot.** The naga ask with "leave one for the Forsaken" as long as their split can still
+   happen.
+
 **Done when (stop 1):** with `Brann` off, factions, alliances and object limits are the same as before (compare two
 dumps or two headless starts). With him on: no refugee camp for him, no good unit attacks him, ten digs can be
-reached.
+reached. The Forsaken split takes the same slot as before.
 
 **Commit 1:** `0.89.0 (1/3): Brann Bronzebeard (slot, hero, digs, routes), 3.0 items and inventory, survival names,
-new map name`
+slot lending, new map name`
 
 ---
 
@@ -240,19 +254,42 @@ has its `BRANN` section.
 | **7.1 The Hunt** | B step 5, switch `BrannHunt` | order 5a, 5b, 5c, 5d. No higher level limit (X9). Undead Brann keeps backpack and items (section 3) |
 | **7.2 The end game** | B step 6, switch `BrannEndGame` | first V0-L7R-0N alone (6b), then obelisks and key (6a), then the tomb (6c). The map window starts as the book with text; pictures behind `BrannMapWindow` |
 | **7.3 The other contracts** | B step 8 | EV-4 is done. **[check]** the event contracts against the Demon Gates and the food cap of 0.88.3 |
-| **7.4 Dungeons** | B step 9 | the alarm calls neutral invaders (X11) |
+| **7.4 Dungeons** | B step 9 | Nazjatar first, then Shadowforge, then the Deadmines. The third bell wakes a real bot faction, see below (X11) |
 | **Weights** | B step 10 | only the default weights (S 1, M 2, L 3; Ironforge's commissions half), in one table. No second adventurer |
+
+### 7.4 The naga wake up (B 8.7, switch `NazjatarBot`)
+
+**What the maintainer wants:** the third bell brings the naga as a real bot faction. When the tide gate is closed, they
+are gone and the slot is free again. The start is easy (`SpawnBotSuccessor` exists); **the end is the work**, because
+nothing in the map ever gives a slot back today.
+
+| Step | What (*default*) | Seen in the code |
+|---|---|---|
+| **Wake** | lease a slot, `NazjatarFaction`, the base in Nazjatar, the Eternal Palace, the gates open. The setup is `NazjatarFallback.Run` without what belongs to a beaten player (`SwapFaction`, `LeaveBehind`, camera): share one method, do not copy it | `Run(player, def)` mixes both |
+| **Side** | alone, hostile to everybody, evil coasts too. **No vassal**: no `Conquest.Register`. No refugee camp, not counted for the team victory | the fallback serves the slayer of N'Zoth |
+| **Brann** | he is put outside when they wake, and may go in again to close the gate | B 8.4 |
+| **Going home** | when the gate is closed, the Behemoth is dead, or after 12 turns: announce, stop the bot, remove its units over some seconds, control points outside to Neutral Hostile, clear everything on the list of 5.5, take faction, team and name off the slot. Free only after a check: no units, no control points, no faction, no team, no bot | never `Faction.Defeat()`: it removes the player. `PlayerData.SetTeam(null)` leaves `Team` set. `FactionManager` cannot forget a name; a second "Nazjatar" would fail. Small `[SL]` changes |
+| **The dungeon after it** | as at the start of the game: base rebuilt from the tables of `NazjatarFallback`, neutral and invulnerable, creeps back, gates shut | `VoidDungeons` has `Open`, but no way to shut a gate again |
+| **N'Zoth falls while they are awake** | first they go home, then the normal fallback runs; the Black Empire's player gets a fresh base | the same base serves both |
+| **The naga are a fallback already** | the alarm cannot start | B 8.7 |
+
+Debug commands `-nagawake` and `-nagahome`.
+
+**Done when:** in the headless test, wake and home three times in a row leave the same state as before the first one;
+the Black Empire's fallback works before, while and after they are awake; the Forsaken still find a slot.
 
 **7.5 Cleanup:** section 9, every line.
 
-**If it gets too big**, cut in this order; what is cut goes to `TODO.md`: (1) 7.4 dungeons, (2) raids 8d, (3)
-insurgencies 8c, (4) the impostor 5c, (5) the drop from orbit and the repair of the titan, (6) undead Brann 5d. Never
-cut 5.1, the switches or 7.5.
+**If it gets too big**, cut in this order; what is cut goes to `TODO.md`: (1) the Deadmines and Shadowforge as
+solo dungeons, (2) raids 8d, (3) insurgencies 8c except IN-6 (it opens Nazjatar), (4) the impostor 5c, (5) the drop
+from orbit and the repair of the titan, (6) undead Brann 5d. Never cut 5.1, Nazjatar (7.4), the switches or 7.5. If only
+the way home of the naga cannot be made safe, leave `NazjatarBot` off (landings instead) and say so.
 
 **Stop at once and ask** (one question) only if a stock object that others depend on would change, if the normal map
 can no longer be built the same, or if `BRANN_PLAN.md` is missing.
 
-**Commit 3:** `0.89.0 (3/3): Brann: the Hunt, the titan V0-L7R-0N, all contracts, dungeons; plan files removed`
+**Commit 3:** `0.89.0 (3/3): Brann: the Hunt, the titan V0-L7R-0N, all contracts, dungeons, the naga as a bot
+faction; plan files removed`
 
 ---
 
@@ -282,7 +319,8 @@ can no longer be built the same, or if `BRANN_PLAN.md` is missing.
       was tested); new traps -> `LESSONS.md`.
 - [ ] `TODO.md`: finished items deleted; the playtest list added, in this order: two players for 2 minutes (19
       players, a new force); bots alone for 10 minutes; `-testkit brann` and every new skill to level 2 by hand;
-      `-testkit bt1` - `bt10` with the table of B step 0; a long bot game with `-autodump`; the 3.0 map with a player
+      `-testkit bt1` - `bt10` with the table of B step 0; `-nagawake` and `-nagahome` twice with bots running; a long
+      bot game with `-autodump`; the 3.0 map with a player
       who does not own the campaign; 60 minutes as Brann.
 - [ ] `AGENTS.md`: new generators and the folder `Adventurer/`. `WARCRAFT_LEGACIES_UPSTREAM.md`: a row for every
       changed WL file. Credits in `ASSETS.md` and `InfoQuests.cs`.

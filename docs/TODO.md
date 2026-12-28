@@ -44,7 +44,7 @@ done, its open points come back here and the file is deleted.
 ## The faction rework (2026-12-23)
 
 Design, numbers and reasons: `docs/DESIGN.md`, "Timelines" 19. **READY** = can be built with the defaults there. **After 0.89.0** (Brann comes
-first, *decided* 2026-12-28), except N107 - N109, which are part of it. Order: the small items in one drop, then the pool step by step, then
+first, *decided* 2026-12-28), except N96, N107 - N109 and the first piece of N97 (lending a slot to the naga and taking it back), which are part of it. Order: the small items in one drop, then the pool step by step, then
 the new factions and pairings (one drop per step, playtest after each).
 
 **Small items, no pool needed**

@@ -37,7 +37,7 @@ drop; map data (JSON) cannot hold comments -- it is only listed. Find them with
 | Question | File |
 |---|---|
 | What is open, what must be checked next? | `docs/TODO.md` |
-| Work on 0.89.0 (Brann, the 3.0 inventory): order, three stops, contradictions | `docs/PLAN_0.89.md` -- **temporary**, deleted when 0.89.0 is done |
+| Work on 0.89.0 (Brann, the 3.0 inventory): order, three stops, contradictions | `docs/PLAN_0.89.md` (order), `docs/BRANN_PLAN.md` (Brann's rules and numbers) -- **temporary**, deleted when 0.89.0 is done |
 | What changed in which version? | `CHANGELOG.md` (from 0.80.0; older: `docs/history/`) |
 | What must I not do -- what went wrong before? | `docs/LESSONS.md` (read the "Rules at a glance" before every code drop) |
 | How do I test a build, which chat commands exist, what do I send after a game? | `docs/TESTING.md` |
