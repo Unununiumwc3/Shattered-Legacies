@@ -165,13 +165,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AdventurerConfig.EnsureIds();
       var gryph = AdventurerState.GryphonUnlocked && AdventurerState.UseGryphonMount;
       BlzSetAbilityIcon(AdventurerConfig.SaddleUpId, gryph
-        ? "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp"
-        : "ReplaceableTextures\\CommandButtons\\BTNBloodstoneBearRiderElite.blp");
+        ? "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp"
+        : "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp");
       BlzSetAbilityTooltip(AdventurerConfig.SaddleUpId,
         gryph ? "Saddle Up: Gryphon [|cffffcc00F|r]" : "Saddle Up: Ram [|cffffcc00F|r]", 0);
+      var cdText = I2S(R2I(BrannTalents.MountCooldownSec()));
       BlzSetAbilityExtendedTooltip(AdventurerConfig.SaddleUpId, gryph
-        ? "After a 3-second channel, Brann takes flight on his Wildhammer gryphon at 440 speed (8 s cooldown after landing). Switch mount in the Explorers' League panel."
-        : "After a 3-second channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted).",
+        ? "After a channel, Brann takes flight on his Wildhammer gryphon at 440 speed (" + cdText + " s cooldown after landing). Switch mount in the Explorers' League panel."
+        : "After a channel, Brann rides his Ironforge ram at 400 speed until he attacks, casts or takes damage (" + cdText + " s cooldown after dismounting, 1 s if interrupted).",
         0);
     }
 
@@ -268,7 +269,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AdventurerState.Mounted = true;
       SetUnitMoveSpeed(hero, AdventurerConfig.SaddleSpeed);
       PlayPuff(GetUnitX(hero), GetUnitY(hero), false);
+      // Clear foot blunderbuss "alternate" tag so BrannRam.mdx plays its native Stand/Walk/Attack animations cleanly
+      AddUnitAnimationProperties(hero, "alternate", false);
       BlzSetUnitSkin(hero, AdventurerConfig.MountedBrannId);
+      Equipment.Gadgets.SyncCommandBar(hero);
     }
 
     private static void MountGryphon(unit hero)
@@ -356,7 +360,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _channelling = false;
       _gryphonSyncTask?.Stop();
       _gryphonSyncTask = null;
-      StartCooldown(8f);
+      StartCooldown(BrannTalents.MountCooldownSec());
 
       var hero = AdventurerState.Hero;
       var lx = g != null && GetUnitTypeId(g) != 0 ? GetUnitX(g) : (hero != null ? GetUnitX(hero) : AdventurerConfig.IronforgeX);
@@ -383,6 +387,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         {
           SetUnitMoveSpeed(hero, FootMoveSpeed(hero));
           BrannAnim.ApplyDefaultStance(hero);
+          Equipment.Gadgets.SyncCommandBar(hero);
         }
 
         SelectLocal(hero);
@@ -403,8 +408,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
     }
 
-    internal static void OnHeroDamaged()
+    internal static void OnHeroDamaged(float dmg = 999f)
     {
+      if (dmg > 0f && dmg < BrannTalents.DismountDamageFloor())
+      {
+        return; // Trailblazer: chip hits below 40 damage do not dismount Brann
+      }
+
       CancelChannel();
       if (AdventurerState.Mounted && AdventurerState.GryphonUnit == null)
       {
@@ -415,7 +425,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     internal static float FootMoveSpeed(unit hero)
     {
       var baseSpd = hero != null ? GetUnitDefaultMoveSpeed(hero) : AdventurerConfig.BaseSpeed;
-      return baseSpd + Digs.Relics.SpeedBonus() + Equipment.EquipEffects.SpeedBonus();
+      return baseSpd + Digs.Relics.SpeedBonus() + Equipment.EquipEffects.SpeedBonus() + BrannTalents.MoveSpeedBonus();
     }
 
     internal static void DismountWithoutCooldown()
@@ -460,7 +470,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       AdventurerState.Mounted = false;
-      StartCooldown(8f);
+      StartCooldown(BrannTalents.MountCooldownSec());
       var hero = AdventurerState.Hero;
       if (AdventurerUtil.IsAlive(hero))
       {
@@ -484,6 +494,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           PlayPuff(GetUnitX(hero), GetUnitY(hero), false);
           BlzSetUnitSkin(hero, FootSkinId());
           BrannAnim.ApplyDefaultStance(hero);
+          Equipment.Gadgets.SyncCommandBar(hero);
         }
       });
     }

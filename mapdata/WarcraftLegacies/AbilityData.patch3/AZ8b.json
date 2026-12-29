@@ -1,0 +1,59 @@
+{
+  "OldId": "AEev",
+  "NewId": "AZ8b",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Twin Watchers"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Talent)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": -11
+    },
+    {
+      "Id": "Eev1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Twin Watchers"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Awaken Titan Watcher summons 2 Watchers, each with 70% HP and 70% damage. Both block boss beams, and only the first Slam strips Break Bar pips."
+    }
+  ]
+}

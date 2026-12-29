@@ -299,7 +299,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       var channelSec = freeTest ? 0.5f : 3f;
-      var travelSec = freeTest ? 2f : r.DurationSec;
+      var travelSec = freeTest ? 2f : r.DurationSec * Brann.BrannTalents.TravelSpeedFactor();
       Brann.SaddleUp.Dismount();
       IssueImmediateOrder(hero, "stop");
       Brann.BrannAnim.StartChannel(hero, "route");

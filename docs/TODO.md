@@ -2,7 +2,7 @@
 
 Open work and playtest checks only. `[ai]` = implementation work, `[you]` = human playtest check or design decision.
 Finished items are deleted here and recorded in `CHANGELOG.md`; designs live in `docs/DESIGN.md`; testing commands
-and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archive.md`. Current version: `0.89.2`.
+and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archive.md`. Current version: `0.89.3`.
 
 ---
 
@@ -29,6 +29,13 @@ and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archiv
 ## Playtest Checklist (`[you]`)
 
 Every in-game verification item grouped by version, newest first.
+
+### 0.89.3
+- [you] **Brann 3.0 talents, E/D bar, starter kit & mount models (`-testkit kit30`, ~10 min)**:
+  1. Check `/home/agent/outbox/BrannGryphon.png` and `BrannRam.png`, then verify in-game scale, click box, animations, portraits, and sounds on `HZj1` (`-testkit mount`) and `hZj9` (`-testkit gryphon`).
+  2. Run `-testkit kit30`: verify Brann's Backpack (`IZ1z`) opens without Turn/Truce timer overlap, check whether WC3 3.0's native Talent tab displays `AZ8t`/`AZ80..AZ8h` (and verify the `Explorers' League -> Talents` tab fallback + 150g Ironforge Smith reset).
+  3. Confirm **`E`** (Titan Key / worn trinket) and **`D`** (Flail of the Deep / last-equipped active gear) persist across death/revive and Ram/Gryphon mounts, **Surveyor's Kit** (`IZj9`) works from slot 2 (including while mounted), and **Field Flask** (`IZjg`) heals/breaks on hit/refills at workshops.
+  4. Test `-testkit boss b1` with boss talents (*Rain of Lead + Crack the Shell + Weak Point Savant + Rhythmic Volley + Marksmanship*) vs players/creeps to confirm pacing, plus a 2-client min-2 MP test confirming local hiding of Turn/Truce dialogs never desyncs.
 
 ### 0.89.2
 - [you] **Brann overhaul `[game]` checklist (~15 min, drops 0–10)**:

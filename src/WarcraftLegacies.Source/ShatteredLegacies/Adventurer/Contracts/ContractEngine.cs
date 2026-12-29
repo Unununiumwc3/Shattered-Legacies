@@ -708,7 +708,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
             GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD) + pay);
         }
 
-        Favor.Add(ContractSize.Favor(c.Def.Size), "Contract " + c.Def.Code);
+        Favor.Add(ContractSize.Favor(c.Def.Size) + Brann.BrannTalents.ContractBonusFavor(), "Contract " + c.Def.Code);
         if (c.Twist == ContractInstance.TwistElite)
         {
           Relics.Award(GetRandomInt(0, Anchors.ThemeCount - 1));

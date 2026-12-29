@@ -1,0 +1,59 @@
+{
+  "OldId": "AEev",
+  "NewId": "AZ8d",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Heightened Reflexes"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Talent)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEvasion.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": -11
+    },
+    {
+      "Id": "Eev1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Heightened Reflexes"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "18% Evasion vs physical attacks. Dodging makes your next Q within 5 s cost 0 mana, deal +40% damage vs Bosses/creeps (+15% vs players), and stun creeps +0.6 s (heroes +0.15 s)."
+    }
+  ]
+}

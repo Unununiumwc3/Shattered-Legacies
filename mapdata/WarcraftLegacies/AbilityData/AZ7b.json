@@ -11,7 +11,7 @@
     },
     {
       "Id": "aite",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "alev",
@@ -25,12 +25,25 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann Proxy)"
+      "Value": "(Brann D)"
     },
     {
       "Id": "aart",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNDispelMagic.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "D"
     },
     {
       "Id": "Ncl1",
@@ -86,13 +99,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Purging Torch"
+      "Value": "Purging Torch [|cffffcc00D|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Removes harmful effects from Brann and his Titan Watcher."
+      "Value": "Gear [D]: Removes harmful effects from Brann and his Titan Watcher(s)."
     }
   ]
 }

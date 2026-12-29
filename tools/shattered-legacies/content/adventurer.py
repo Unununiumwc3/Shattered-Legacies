@@ -119,21 +119,17 @@ def write_abilities():
         ], TEXT),
     ])
 
-    # AZj2: E -- Relic Savant (hero AEev passive with 0% evasion, 4 levels, pure scripted PvE bonus)
+    # AZj2: Relic Savant (kept as hidden reference; auto-ranks at L3/7/11/15 via BrannTalents, no hero skill button)
     write_obj("AbilityData", "AZj2", "AEev", [
-        field("aher", 1), field("alev", 4), field("arlv", 1), field("alsk", 2),
-        field("anam", "Relic Savant", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aher", 0), field("alev", 4),
+        field("anam", "Relic Savant", TEXT), field("ansf", "(Brann Innate)", TEXT),
         field("aart", "ReplaceableTextures\\PassiveButtons\\PASBTNElunesBlessing.blp", TEXT),
-        field("arar", "ReplaceableTextures\\CommandButtons\\BTNElunesBlessing.blp", TEXT),
-        field("abpx", 2), field("abpy", 2), field("arpx", 2), field("arpy", 0),
-        field("ahky", "E", TEXT), field("arhk", "E", TEXT),
-        field("aret", "Learn Relic Savant - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Brann deals bonus damage to creeps, constructs and bosses and takes reduced damage from them. Has no effect against player units. Each completed relic collection adds +1% to both (up to +8%).|n|n|cffffcc00Level 1|r - +16% damage, -5% taken.|n|cffffcc00Level 2|r - +24% damage, -10% taken.|n|cffffcc00Level 3|r - +32% damage, -15% taken.|n|cffffcc00Level 4|r - +40% damage, -20% taken.", TEXT),
+        field("abpx", 0), field("abpy", -11),
         *per_level("Eev1", [0.0] * 4, UNREAL, 1),
-        *per_level("atp1", [f"Relic Savant - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
+        *per_level("atp1", [f"Relic Savant - Rank {i}" for i in range(1, 5)], TEXT),
         *per_level("aub1", [
-            f"Deals +{d}% damage to creeps, constructs and bosses and takes {r}% less damage from them. No effect against player units."
-            for d, r in ((16, 5), (24, 10), (32, 15), (40, 20))
+            f"Innate (auto-ranks at Lv 3/7/11/15): deals +{d}% damage to creeps, constructs and bosses and takes {r}% less damage from them."
+            for d, r in ((10, 3), (14, 5), (17, 8), (20, 10))
         ], TEXT),
     ])
 
@@ -163,47 +159,85 @@ def write_abilities():
         ], TEXT),
     ])
 
-    # AZj4: D -- Survey (innate unit ANcl, 1 level, instant)
+    # AZj4: Surveyor's Kit item ability (aite=1, instant ANcl on IZj9; frees D for active gear)
     write_obj("AbilityData", "AZj4", "ANcl", [
-        field("aher", 0), field("alev", 1),
-        field("anam", "Survey", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aher", 0), field("aite", 1), field("alev", 1),
+        field("anam", "Survey", TEXT), field("ansf", "(Surveyor's Kit)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
-        field("abpx", 2), field("abpy", 1), field("ahky", "D", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "farsight", TEXT, 1, 6),
         field("acdn", 3.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Survey [|cffffcc00D|r]", TEXT, 1),
+        field("atp1", "Surveyor's Kit", TEXT, 1),
         field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150.", TEXT, 1),
     ])
 
-    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount). 0.89.2: at (1,1): five
-    # orders + learn + D + F + QWER are exactly the twelve places of the command card, nothing else fits on the hero
+    # AZjm: Explorer's Field Flask item ability (aite=1, instant ANcl on IZjg, 200 HP + 60 Mana over 10 s, breaks on hit)
+    write_obj("AbilityData", "AZjm", "ANcl", [
+        field("aher", 0), field("aite", 1), field("alev", 1),
+        field("anam", "Field Flask", TEXT), field("ansf", "(Brann Flask)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "replenish", TEXT, 1, 6),
+        field("acdn", 12.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Drink Field Flask", TEXT, 1),
+        field("aub1", "Restores 200 life and 60 mana over 10 s (250 life / 75 mana with League Quartermaster). Taking damage interrupts the sip. Refills at any League Workshop.", TEXT, 1),
+    ])
+
+    # AZjn: Watcher Provoke (ANta Taunt for Ancient Vigil talent; forces creeps within 500 to attack Watcher)
+    write_obj("AbilityData", "AZjn", "ANta", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Watcher Provoke", TEXT), field("ansf", "(Brann Talent)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNTaunt.blp", TEXT),
+        field("abpx", 0), field("abpy", -11),
+        field("acdn", 8.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("aare", 500.0, UNREAL, 1),
+        field("atar", "enemies,ground,neutral", TEXT, 1),
+        field("atp1", "Provoke", TEXT, 1),
+        field("aub1", "Forces nearby neutral creeps within 500 to attack the Titan Watcher.", TEXT, 1),
+    ])
+
+    # AZjo: Explorer's Banner Aura (AOae Endurance Aura on Beacon: +15% ally attack speed in Beacon light)
+    write_obj("AbilityData", "AZjo", "AOae", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Explorer's Banner", TEXT), field("ansf", "(Brann Talent)", TEXT),
+        field("aart", "ReplaceableTextures\\PassiveButtons\\PASBTNCommand.blp", TEXT),
+        field("abpx", 0), field("abpy", -11),
+        field("Oae1", 0.0, UNREAL, 1, 1),
+        field("Oae2", 0.15, UNREAL, 1, 2),
+        field("aare", 650.0, UNREAL, 1),
+        field("atar", "air,ground,friend,self,vuln,invu", TEXT, 1),
+        field("atp1", "Explorer's Banner", TEXT, 1),
+        field("aub1", "Allies in the Beacon's light attack 15% faster and deal bonus damage to Bosses (+25%), creeps (+10%) and enemies (+6%).", TEXT, 1),
+    ])
+
+    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount).
     write_obj("AbilityData", "AZj5", "ANcl", [
         field("aher", 0), field("alev", 1),
         field("anam", "Saddle Up", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBloodstoneBearRiderElite.blp", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp", TEXT),
         field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "berserk", TEXT, 1, 6),
         field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Saddle Up [|cffffcc00F|r]", TEXT, 1),
-        field("aub1", "After a 3-second mount channel, Brann rides at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas.", TEXT, 1),
+        field("aub1", "After a 3-second mount channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas.", TEXT, 1),
     ])
 
     # AZjj: F -- Land (on Brann's Gryphon hZj9, unit ANcl, 1 level, instant)
     write_obj("AbilityData", "AZjj", "ANcl", [
         field("aher", 0), field("alev", 1),
         field("anam", "Land", TEXT), field("ansf", "(Brann Gryphon)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp", TEXT),
         field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "unimmolation", TEXT, 1, 6),
         field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Land [|cffffcc00F|r]", TEXT, 1),
-        field("aub1", "Lands Brann Bronzebeard on clear walkable ground (15 s cooldown before mounting again).", TEXT, 1),
+        field("aub1", "Lands Brann Bronzebeard on clear walkable ground (8 s cooldown before mounting again).", TEXT, 1),
     ])
 
     # AZj6: Watcher Slam (unit ANcl, 1 level, instant)
@@ -493,8 +527,8 @@ def write_units():
         field("ucs2", "MetalHeavySlice", TEXT),
         field("umvs", 255), field("uwal", 255.0, REAL), field("urun", 255.0, REAL), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uabi", "AInv,AZj4,AZj5,AZjk,AZjl", TEXT),
-        field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT),
+        field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
@@ -503,7 +537,7 @@ def write_units():
         field("utip", "Brann Bronzebeard", TEXT),
         field("uawt", "Revive Brann Bronzebeard", TEXT),
         field("utpr", "Revive Brann Bronzebeard", TEXT),
-        field("utub", "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures and walls. Can learn Concussive Blunderbuss, Expedition Beacon, Relic Savant and Awaken Titan Watcher.", TEXT),
+        field("utub", "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures and walls. Can learn Concussive Blunderbuss, Expedition Beacon and Awaken Titan Watcher. Relic Savant grows automatically at levels 3, 7, 11 and 15.", TEXT),
     ])
 
     # hZj7: Expedition Beacon (ward, 300 HP, True Sight, Recall)
@@ -815,12 +849,11 @@ def write_units():
         field("upru", 1), field("unsf", "(Mounted Skin)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 400),
-        field("uabi", "AInv,AZj4,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
-        field("umdl", "war3mapImported\\Hero Dwarven Rider.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
-        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
+        field("umdl", "war3mapImported\\BrannRam.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp", TEXT),
         field("usnd", "Rifleman", TEXT),
-        field("uclr", 200), field("uclg", 170), field("uclb", 140),
         field("usca", 0.9, REAL), field("ussc", 1.1, REAL),
     ])
 
@@ -839,9 +872,9 @@ def write_units():
         field("ua1m", "Abilities\\Weapons\\GryphonRiderMissile\\GryphonRiderMissile.mdl", TEXT),
         field("uma1", 900.0, UNREAL), field("udp1", 0.3, UNREAL), field("ubs1", 0.5, UNREAL),
         field("uabi", "AZjj", TEXT),
-        field("umdl", "units\\human\\GryphonRider\\GryphonRider.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp", TEXT),
-        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp", TEXT),
+        field("umdl", "war3mapImported\\BrannGryphon.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp", TEXT),
+        field("ussi", "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp", TEXT),
         field("usnd", "GryphonRider", TEXT),
         field("usca", 1.05, REAL), field("ussc", 1.2, REAL),
         field("utub", "Brann Bronzebeard riding a Wildhammer gryphon. Flies over units and trees (still bound by map flight barriers) with a light hammer throw. Use Land [F] on walkable ground to dismount.", TEXT),
@@ -852,7 +885,7 @@ def write_units():
         field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 255),
-        field("uabi", "AInv,AZj4,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
@@ -1016,43 +1049,156 @@ def write_items():
         ])
 
 
-    # IZ70..IZ7b + AZ70..AZ7b: classic usable proxy items in Brann's 6-slot bag for worn 3.0 active trinkets/gear
-    proxies = [
-        ("0", "Claw of Ironaya (Use)", 60.0, "BTNClawsOfAttack", "banish", "Removes 1 Break Bar pip from a nearby boss (once per boss)."),
-        ("1", "Flash Powder", 60.0, "BTNFlare", "cripple", "Enemies within 250 cannot attack for 1.25 s."),
-        ("2", "Gnomish Net", 45.0, "BTNEnsnare", "ensnare", "Roots nearest non-hero enemy within 600 for 2.5 s."),
-        ("3", "Stoneform Charm", 60.0, "BTNStoneForm", "howlofterror", "Takes 50% less damage for 3.5 s, cannot attack."),
-        ("4", "Titan Key", 45.0, "BTNChestOfGold", "innerfire", "Removes 1 Break Bar pip from a boss within 700 (no cooldown if none nearby)."),
-        ("5", "Signal Flare", 60.0, "BTNSpy", "faeriefire", "Reveals 1100 radius with True Sight for 12 s."),
-        ("6", "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Hides up to 6 friendly non-combat units within 400 for 45 s."),
-        ("7", "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Next Survey reveals the exact dig spot."),
-        ("8", "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Deals 180 damage to creeps within 250."),
-        ("9", "Battering Boots", 40.0, "BTNBootsOfSpeed", "charge", "Dashes 350 forward along Brann's facing."),
-        ("a", "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Heals Brann and his Titan Watcher by 25% max life."),
-        ("b", "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Removes harmful effects from Brann and his Titan Watcher."),
+    # IZj9: Surveyor's Kit (unlosable starter item in slot 2; replaces D Survey button, no charges)
+    write_obj("ItemData", "IZj9", "sreg", [
+        field("unam", "Surveyor's Kit", TEXT),
+        field("iabi", "AZj4", TEXT),
+        field("igol", 0), field("ilum", 0),
+        field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
+        field("utip", "Surveyor's Kit", TEXT),
+        field("utub", "Unlosable Explorers' League surveying tripod (no charges). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150. Works while mounted.", TEXT),
+    ])
+
+    # IZjg: Explorer's Field Flask (unlosable starter item in slot 3; 3 sips, refills at any League Workshop)
+    write_obj("ItemData", "IZjg", "sreg", [
+        field("unam", "Field Flask", TEXT),
+        field("iabi", "AZjm", TEXT),
+        field("igol", 0), field("ilum", 0),
+        field("iuse", 3), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", TEXT),
+        field("utip", "Field Flask", TEXT),
+        field("utub", "Unlosable dwarven canteen (3 sips, or 5 with League Quartermaster). Restores 200 life and 60 mana over 10 s. Taking damage interrupts the sip. Refills at any League Workshop.", TEXT),
+    ])
+
+    # Retire old IZ70..IZ7b bag proxy items (replaced by direct E/D command-bar abilities AZ70..AZ7c)
+    for old_proxy in (MAP / "ItemData").glob("IZ7*.json"):
+        old_proxy.unlink()
+
+    # AZ70..AZ7c: command-bar unit abilities (aite=0, aher=0) dynamically added/removed on E (trinkets) and D (gear)
+    # (suffix, slot_key, x, y, name, cd, icon, order, tip)
+    actives = [
+        ("0", "D", 2, 1, "Claw of Ironaya", 60.0, "BTNClawsOfAttack", "banish", "Gear [D]: Removes 1 Break Bar pip from a nearby boss (once per boss)."),
+        ("1", "E", 2, 2, "Flash Powder", 60.0, "BTNFlare", "cripple", "Trinket [E]: Enemies within 250 cannot attack for 1.25 s."),
+        ("2", "E", 2, 2, "Gnomish Net", 45.0, "BTNEnsnare", "ensnare", "Trinket [E]: Roots nearest non-hero enemy within 600 for 2.5 s."),
+        ("3", "E", 2, 2, "Stoneform Charm", 60.0, "BTNStoneForm", "howlofterror", "Trinket [E]: Takes 50% less damage for 3.5 s, cannot attack."),
+        ("4", "E", 2, 2, "Titan Key", 45.0, "BTNChestOfGold", "innerfire", "Trinket [E]: Removes 1 Break Bar pip from a boss within 700 (no cooldown if none nearby)."),
+        ("5", "E", 2, 2, "Signal Flare", 60.0, "BTNSpy", "faeriefire", "Trinket [E]: Reveals 1100 radius with True Sight for 12 s."),
+        ("6", "E", 2, 2, "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Trinket [E]: Hides up to 6 friendly non-combat units within 400 for 45 s."),
+        ("7", "E", 2, 2, "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Trinket [E]: Next Survey reveals the exact dig spot."),
+        ("8", "D", 2, 1, "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Gear [D]: Deals 180 damage to creeps within 250."),
+        ("9", "D", 2, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "charge", "Gear [D]: Dashes 350 forward along Brann's facing."),
+        ("a", "D", 2, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Gear [D]: Heals Brann and his Titan Watcher(s) by 25% max life."),
+        ("b", "D", 2, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Gear [D]: Removes harmful effects from Brann and his Titan Watcher(s)."),
+        ("c", "E", 2, 2, "Weathered Flash Powder", 60.0, "BTNFlare", "curse", "Starter Trinket [E]: Enemies within 250 cannot attack for 0.9 s. Replaced by any forged trinket."),
     ]
-    for suf, name, cd, icon, order, tip in proxies:
+    for suf, key, bx, by, name, cd, icon, order, tip in actives:
         aid = f"AZ7{suf}"
-        iid = f"IZ7{suf}"
         write_obj("AbilityData", aid, "ANcl", [
-            field("aher", 0), field("aite", 1), field("alev", 1),
-            field("anam", name, TEXT), field("ansf", "(Brann Proxy)", TEXT),
+            field("aher", 0), field("aite", 0), field("alev", 1),
+            field("anam", name, TEXT), field("ansf", f"(Brann {key})", TEXT),
             field("aart", f"ReplaceableTextures\\CommandButtons\\{icon}.blp", TEXT),
+            field("abpx", bx), field("abpy", by), field("ahky", key, TEXT),
             field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
             field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
             field("Ncl5", 0, INT, 1, 5), field("Ncl6", order, TEXT, 1, 6),
             field("acdn", cd, UNREAL, 1), field("amcs", 0, INT, 1),
-            field("atp1", name, TEXT, 1), field("aub1", tip, TEXT, 1),
+            field("atp1", f"{name} [|cffffcc00{key}|r]", TEXT, 1), field("aub1", tip, TEXT, 1),
         ])
-        write_obj("ItemData", iid, "sreg", [
-            field("unam", name, TEXT),
-            field("iabi", aid, TEXT),
-            field("igol", 0), field("ilum", 0),
-            field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
-            field("iico", f"ReplaceableTextures\\CommandButtons\\{icon}.blp", TEXT),
-            field("utip", name, TEXT),
-            field("utub", tip, TEXT),
+
+
+def write_patch3_talents():
+    """Brann's Patch 3.0 Backpack (IZ1z), Talent Tree (AZ8t), and 18 Talent abilities (AZ80..AZ8h)."""
+    p3_abil = MAP / "AbilityData.patch3"
+    p3_abil.mkdir(parents=True, exist_ok=True)
+    for old in p3_abil.glob("AZ8*.json"):
+        old.unlink()
+
+    # 18 talents in 6 rows x 3 cols: (code, base, icon, name, tip)
+    # Direct classic/stock icons verified in SD mode (no green squares).
+    # Bases: passive dummy (AEev 0%) so BrannTalents/BrannTalentHooks owns exact Boss/Creep/Player scaling symmetrically
+    # across both Patch 3.0 native talent window and League Panel Talents tab.
+    talents = [
+        # Row 1 (Lv 6): Opening Moves
+        ("AZ80", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp", "Rain of Lead",
+         "Attacks reduce Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players). Q deals +300 bonus Hero damage vs Bosses/Break Bars/Weak Points (+100 vs creeps, +40 vs players)."),
+        ("AZ81", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHumanArmorUpThree.blp", "Dwarven Grit",
+         "+6 Armor. Reduces damage from boss telegraphs, beams and traps by 25%, creep attacks by 10%, and player attacks by 5%."),
+        ("AZ82", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", "Ancient Vigil",
+         "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing creeps within 500 to attack it (and slowing nearby player enemies' attack speed by 15% for 2 s)."),
+        # Row 2 (Lv 8): Boss-Hunter's Craft
+        ("AZ83", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCriticalStrike.blp", "Crack the Shell",
+         "+40% damage vs Boss armor (+15% vs creeps, +8% vs players). Every 4th shot shatters for 3% max HP vs Bosses (max 900), +90 vs creeps, or +45 vs players."),
+        ("AZ84", "AEev", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", "Weak Point Savant",
+         "Weak Points last +3 s (7 s), Brann's burst rises to 8% max HP, and allies deal +50%. Q also marks targets Exposed for 4 s (+15% damage vs creeps, +8% vs players)."),
+        ("AZ85", "AEev", "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp", "Runed Carapace",
+         "Titan Watcher gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."),
+        # Row 3 (Lv 10): Expedition Mastery
+        ("AZ86", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", "Master Archaeologist",
+         "Surveyor's Kit cooldown halved (1.5 s, or 1.0 s with Goggles), passive glitter from 550 (+300 Kaldorei), 30% chance of a second relic per dig, and +50% dig XP."),
+        ("AZ87", "AEev", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", "League Quartermaster",
+         "Contracts award +1 bonus Favor, travel routes are 40% faster, and Field Flask holds 5 stronger sips (250 HP / 75 Mana) and refills beside your Beacon."),
+        ("AZ88", "AEev", "ReplaceableTextures\\CommandButtons\\BTNBootsOfSpeed.blp", "Trailblazer",
+         "+30 base move speed, Saddle Up channel -1 s (min 1 s), mount cooldown halved (4 s), and hits below 40 damage do not dismount Brann."),
+        # Row 4 (Lv 12): Under Fire
+        ("AZ89", "AEev", "ReplaceableTextures\\CommandButtons\\BTNTrueShot.blp", "Rhythmic Volley",
+         "Consecutive attacks on the same target grant +8% attack speed (max +40%, half vs players) and +10% Boss damage (+4% creeps, +2% players) per stack up to 5 stacks."),
+        ("AZ8a", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp", "Explorer's Resilience",
+         "Below 40% HP triggers Second Wind (heals 28% max HP over 6 s, cleanses slows, 65 s ICD). Also lifesteals 12% of damage vs Bosses, 10% vs creeps, and 4% vs players."),
+        ("AZ8b", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", "Twin Watchers",
+         "Awaken Titan Watcher summons 2 Watchers, each with 70% HP and 70% damage. Both block boss beams, and only the first Slam strips Break Bar pips."),
+        # Row 5 (Lv 14): Veteran's Edge
+        ("AZ8c", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMarksmanship.blp", "Marksmanship",
+         "20% chance on attacks to fire a Vital Shot dealing 2.75x damage vs Bosses, 2.0x vs creeps, and 1.35x vs player units and heroes."),
+        ("AZ8d", "AEev", "ReplaceableTextures\\CommandButtons\\BTNEvasion.blp", "Heightened Reflexes",
+         "18% Evasion vs physical attacks. Dodging makes your next Q within 5 s cost 0 mana, deal +40% damage vs Bosses/creeps (+15% vs players), and stun creeps +0.6 s (heroes +0.15 s)."),
+        ("AZ8e", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDefend.blp", "Aegis of the Keepers",
+         "Within 650 of a living Watcher, 35% of damage to Brann redirects to the Watcher. When a Watcher expires or falls, a Titan Pulse heals Brann and nearby allies for 20% max HP."),
+        # Row 6 (Lv 16): Heart of the Alliance
+        ("AZ8f", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp", "Field Hospital",
+         "Expedition Beacon heals up to 16 allies at +60% rate, and continues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."),
+        ("AZ8g", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCommand.blp", "Explorer's Banner",
+         "Allies in Beacon light gain +15% attack speed and deal +25% damage vs Boss armor (+10% vs creeps, +6% vs players)."),
+        ("AZ8h", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMassTeleport.blp", "Leave No Dwarf Behind",
+         "Beacon Recall [W] brings up to 5 nearby allied units (within 400) with Brann, cuts channel to 2.5 s, and grants +20% speed for 2 s on arrival."),
+    ]
+    for code, base, icon, name, tip in talents:
+        write_obj("AbilityData.patch3", code, base, [
+            field("aher", 0), field("alev", 1),
+            field("anam", name, TEXT), field("ansf", "(Brann Talent)", TEXT),
+            field("aart", icon, TEXT),
+            field("abpx", 0), field("abpy", -11),
+            field("Eev1", 0.0, UNREAL, 1, 1),
+            field("atp1", name, TEXT, 1),
+            field("aub1", tip, TEXT, 1),
         ])
+
+    # AZ8t: Explorers' League Talent Tree (copied from ATua, 6 rows x 3 choices)
+    rows_str = [
+        "AZ80,AZ81,AZ82",
+        "AZ83,AZ84,AZ85",
+        "AZ86,AZ87,AZ88",
+        "AZ89,AZ8a,AZ8b",
+        "AZ8c,AZ8d,AZ8e",
+        "AZ8f,AZ8g,AZ8h",
+    ]
+    write_obj("AbilityData.patch3", "AZ8t", "ATua", [
+        field("aher", 0), field("alev", 6),
+        field("anam", "Explorers' League Talents", TEXT), field("ansf", "(Brann)", TEXT),
+        *per_level("Tal1", rows_str, TEXT, 1),
+    ])
+
+    # IZ1z: Brann's Backpack (copied from ebua; swaps Anya's ATua for Brann's AZ8t, iusa=0)
+    write_obj("ItemData.patch3", "IZ1z", "ebua", [
+        field("unam", "Brann's Expedition Pack", TEXT),
+        field("iabi", "AIni,AEqu,ASde,AZ8t", TEXT),
+        field("igol", 0), field("ilum", 0),
+        field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNPackBeast.blp", TEXT),
+        field("utip", "Brann's Expedition Pack", TEXT),
+        field("utub", "Unlosable Explorers' League pack holding Brann's expanded inventory, equipment slots, and talent tree.", TEXT),
+    ])
+    return len(talents)
 
 
 def write_patch3_items():
@@ -1101,10 +1247,12 @@ def write_patch3_items():
         ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active): Next Survey reveals the exact spot (180-120 s cd)."),
         # 5 Forsaken Kingdom specialty items (Relic tier, active/passive, iusa=0; no random stun like erfl)
         ("IZ1t", "eicc", "Frostbite Rounds", "Ring (Relic): Shots slow enemies by 30% for 3 s."),
-        ("IZ1u", "ephf", "Flail of the Deep", "Offhand (Relic, Active): Hits creeps within 250 (no Break Bar pip)."),
-        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active): Dashes 350 forward in a line (40 s cd)."),
-        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active): Healing tether + 250 light."),
-        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active): Removes poison and burns graves, eggs and webs."),
+        ("IZ1u", "ephf", "Flail of the Deep", "Offhand (Relic, Active [D]): Hits creeps within 250 (no Break Bar pip)."),
+        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D]): Dashes 350 forward in a line (40 s cd)."),
+        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D]): Healing pulse + 250 personal light."),
+        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D]): Removes harmful effects from Brann and Watcher."),
+        # Starter trinket (equipped on E at game start, replaced by any forged trinket)
+        ("IZ1y", "eigc", "Weathered Flash Powder", "Starter Trinket (Active [E]): Enemies within 250 cannot attack for 0.9 s (60 s cd)."),
     ]
     for code, base, name, tip in equip_items:
         write_obj("ItemData.patch3", code, base, [
@@ -1198,8 +1346,9 @@ def main():
     write_units()
     write_items()
     p3_count = write_patch3_items()
+    t_count = write_patch3_talents()
     generate_lines()
-    print(f"adventurer.py: wrote {p3_count} patch3 equipment items in ItemData.patch3.")
+    print(f"adventurer.py: wrote {p3_count} patch3 equipment items and {t_count} patch3 talents (+ AZ8t, IZ1z).")
 
 
 if __name__ == "__main__":

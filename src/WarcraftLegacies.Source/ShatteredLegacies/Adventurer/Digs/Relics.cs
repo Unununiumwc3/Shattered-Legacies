@@ -34,7 +34,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       themeIndex >= 0 && themeIndex < Completed.Length && Completed[themeIndex];
 
     internal static float SpeedBonus() => IsComplete(ThemeTroll) ? 20f : 0f;
-    internal static float GlitterRange() => IsComplete(ThemeKaldorei) ? 600f : 300f;
+    internal static float GlitterRange() => BrannTalents.DigGlitterBase() + (IsComplete(ThemeKaldorei) ? 300f : 0f);
     internal static float TrapAndBossFactor() => IsComplete(ThemeTolvir) ? 0.75f : 1f;
     internal static int WatcherSlamPips() => IsComplete(ThemeTitan) ? 2 : 1;
 

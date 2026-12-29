@@ -689,11 +689,21 @@ function GetUnitName(u) return u and u.name or "" end
 function BlzSetHeroProperName(u, n) if u then u.properName = n end end
 function GetHeroProperName(u) return u and u.properName or "" end
 function GetHeroLevel(u) return u and u.level or 1 end
+function GetHeroSkillPoints(u) return u and (u.skillPoints or 0) or 0 end
+function UnitModifySkillPoints(u, d)
+  if not u then return false end
+  u.skillPoints = math.max(0, (u.skillPoints or 0) + d)
+  return true
+end
+function BlzGetEventIsAttack() return true end
 function SetHeroLevel(u, lvl, fx)
   if not u then return end
   local prev = u.level
   u.level = lvl
-  if lvl > prev then SIM.firePlayerUnitEvent(EVENT_PLAYER_HERO_LEVEL, u, {}) end
+  if lvl > prev then
+    u.skillPoints = (u.skillPoints or 0) + (lvl - prev)
+    SIM.firePlayerUnitEvent(EVENT_PLAYER_HERO_LEVEL, u, {})
+  end
 end
 function AddHeroXP(u, xp, fx)
   if not u then return end
@@ -2342,29 +2352,46 @@ SIM.suites["kit_equip"] = function()
   SIM.assert(hero.hiddenAbils[R] == false and hero.hiddenAbils[RSlam] == true, "Correction A: R restored after Slam used")
   RemoveUnit(w); ADV.AdventurerState.WatcherUnit = nil
 
-  -- 2) User Decision #2: Proxy bag items for worn active trinkets, NEVER doubled after death/revive!
+  -- 2) Command-bar E/D active abilities (replaces IZ7* bag proxies) + unlosable starter kit!
   ADV.Equipment.Loadout.LastCombatClock = -99
   local keyId = FourCC("IZ1p")
   local okEq, rsn = ADV.Equipment.Loadout.TryEquip(hero, keyId)
   SIM.assert(okEq, "Equipped Titan Key IZ1p: " .. tostring(rsn))
-  local function countProxyItems()
-    local cnt = 0
-    for s = 0, 5 do
-      local it = UnitItemInSlot(hero, s)
-      if it and ADV.Equipment.Gadgets.IsProxyItem(GetItemTypeId(it)) then cnt = cnt + 1 end
-    end
-    return cnt
-  end
-  SIM.assert(countProxyItems() == 1, "Titan Key proxy IZ74 added to classic bag")
-  -- Snapshot on death + revive must NOT double proxy items!
+  SIM.assert(ADV.Equipment.Gadgets.CurrentEAbilityId() == FourCC("AZ74"), "Titan Key bound to E (AZ74)")
+  local flailId = FourCC("IZ1u")
+  local okFlail, rsnF = ADV.Equipment.Loadout.TryEquip(hero, flailId)
+  SIM.assert(okFlail, "Equipped Flail of the Deep IZ1u: " .. tostring(rsnF))
+  SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ78"), "Flail of the Deep bound to D (AZ78)")
+  -- Snapshot on death + revive preserves E/D and essential items without doubling
   ADV.Equipment.Loadout.SnapshotItemsOnDeath(hero)
-  SIM.assert(ADV.Equipment.Loadout.SavedClassicItemIds:getCount() == 0, "User Decision #2: Proxy excluded from SnapshotItemsOnDeath")
+  SIM.assert(ADV.Equipment.Loadout.SavedClassicItemIds:getCount() == 0, "Essential items excluded from SnapshotItemsOnDeath")
   ADV.Equipment.Loadout.VerifyItemsAfterRevive(hero)
-  SIM.assert(countProxyItems() == 1, "Proxy count still 1 after revive (not doubled)")
+  SIM.assert(ADV.Equipment.Gadgets.CurrentEAbilityId() == FourCC("AZ74"), "E ability persists after revive")
+  SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ78"), "D ability persists after revive")
 
   -- Titan Key cast with no boss nearby refunds cooldown!
-  ADV.Equipment.Gadgets.OnProxyAbilityCast(hero, FourCC("AZ74"))
+  ADV.Equipment.Gadgets.OnCommandBarCast(hero, FourCC("AZ74"))
   SIM.assert(BlzGetUnitAbilityCooldownRemaining(hero, FourCC("AZ74")) == 0, "Titan Key without boss refunds cooldown")
+  ADV.Equipment.Loadout.UnequipSlot(hero, 7) -- clear Flail of the Deep
+
+  -- 2b) Brann Talent Tree: Relic Savant auto-ranks, 3-tier Boss/Creep/Player scaling, utility & reset
+  ADV.Brann.BrannTalents.ResetForTest()
+  ADV.AdventurerState.RelicSavantRank = 0
+  SIM.assert(ADV.Brann.BrannTalents.ComputeSavantRankForLevel(15) == 4, "Relic Savant reaches rank 4 at Lv 15")
+  SIM.assert(ADV.Brann.BrannTalents.ComputePointsForLevel(16) == 6, "6 talent points earned by Lv 16")
+  ADV.Brann.BrannTalents.SyncForLevel(hero, 16)
+  SIM.assert(ADV.AdventurerState.RelicSavantRank == 4, "SyncForLevel auto-ranked Relic Savant to 4")
+  SIM.assert(ADV.Brann.BrannTalents.UnspentPoints() == 6, "SyncForLevel granted 6 talent points")
+  SIM.assert(ADV.Brann.BrannTalents.Pick(hero, 1, 0, false), "Picked Crack the Shell (Row 2 Col 1)")
+  SIM.assert(ADV.Brann.BrannTalents.Pick(hero, 1, 1, false) == false, "Cannot pick second talent in same row")
+  local mBoss = ADV.Brann.BrannTalentHooks.ComputeOutgoingTalentMultPure(true, false, false, true, true, 5, true, true, false)
+  local mCreep = ADV.Brann.BrannTalentHooks.ComputeOutgoingTalentMultPure(false, false, false, true, true, 5, true, true, false)
+  local mPlayer = ADV.Brann.BrannTalentHooks.ComputeOutgoingTalentMultPure(false, true, false, true, true, 5, true, true, false)
+  local mStruct = ADV.Brann.BrannTalentHooks.ComputeOutgoingTalentMultPure(false, true, true, true, true, 5, true, true, false)
+  SIM.assert(mBoss > mCreep and mCreep > mPlayer and mPlayer > 1.0 and mStruct == 1.0,
+    "3-tier scaling holds: Boss(" .. mBoss .. ") > Creep(" .. mCreep .. ") > Player(" .. mPlayer .. ") > 1 == Struct(" .. mStruct .. ")")
+  SIM.assert(ADV.Brann.BrannTalents.ResetAll(hero, false), "ResetAll clears chosen talents")
+  SIM.assert(ADV.Brann.BrannTalents.UnspentPoints() == 6, "All 6 points available after reset")
 
   -- 3) User Decision #5: Exactly 8 Smiths, Everlook & Howling Fjord workshop forge labels, R11 = Portal, 3 nearest revive workshops
   ADV.World.Workshops.ClearAll()
@@ -2388,7 +2415,7 @@ SIM.suites["kit_equip"] = function()
 
   ADV.Equipment.EquipCatalog.EnsureLoaded()
   local allEq = ADV.Equipment.EquipCatalog.All
-  SIM.assert(allEq:getCount() == 33, "EquipCatalog has all 33 pieces, got " .. allEq:getCount())
+  SIM.assert(allEq:getCount() == 34, "EquipCatalog has all 34 pieces (33 + starter trinket), got " .. allEq:getCount())
   for i = 0, allEq:getCount() - 1 do
     local def = allEq:get(i)
     ADV.Equipment.Loadout.LastCombatClock = -99

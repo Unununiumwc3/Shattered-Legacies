@@ -24,6 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       _ready = true;
+      GameTimeDialog.HiddenForPlayer = AdventurerState.Owner;
       ScoreboardLines.Add(Lines);
       TrackerPanel.AddButton(AdventurerState.Owner, "Explorers' League (0)", OnPrimaryButton);
       TrackerPanel.AddButton(AdventurerState.Owner, "Office", () => CommandButtons.OpenCard(LeagueOffice.Building));
@@ -79,7 +80,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static void ForBrann(TrackerLines lines)
     {
       lines.Title = "Explorers' League";
+      var turnSec = R2I(GameTimeManager.TurnTimeRemaining);
+      if (turnSec < 0) turnSec = 0;
+      lines.Pair("Turn " + I2S(GameTimeManager.Turn), FormatClock(turnSec));
+      if (Events.GreatAlliance.InTruce)
+      {
+        lines.Pair("Truce", FormatClock(R2I(Events.GreatAlliance.TruceSecondsLeft)));
+      }
+
       lines.Pair("Favor", I2S(Favor.Get()) + " / " + I2S(AdventurerConfig.FavorCap));
+      var pts = BrannTalents.UnspentPoints();
+      if (pts > 0)
+      {
+        lines.Pair("|cffffcc00Talents|r", "|cff60ff60" + I2S(pts) + " point(s)|r");
+      }
       if (AdventurerState.InTransit && Routes.TravelSecondsLeft > 0)
       {
         lines.Sentence("Travelling to " + Routes.TravelDestName + " (" + I2S(Routes.TravelSecondsLeft) + " s, Esc frees camera).");
@@ -126,6 +140,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       {
         lines.Pair("Relics / boss cores", I2S(Relics.TotalStock()) + " / " + I2S(Loadout.CoreCount()));
       }
+    }
+
+    private static string FormatClock(int sec)
+    {
+      if (sec < 0) sec = 0;
+      var m = sec / 60;
+      var s = sec - m * 60;
+      return I2S(m) + ":" + (s < 10 ? "0" : "") + I2S(s);
     }
 
     private static void ForClient(int pid, TrackerLines lines)

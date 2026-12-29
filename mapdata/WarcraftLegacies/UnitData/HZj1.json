@@ -44,44 +44,32 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AInv,AZj4,AZj5,AZjk,AZjl"
+      "Value": "AInv,AZj5,AZjk,AZjl"
     },
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AZj0,AZj1,AZj2,AZj3,Aamk"
+      "Value": "AZj0,AZj1,AZj3,Aamk"
     },
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "war3mapImported\\Hero Dwarven Rider.mdl"
+      "Value": "war3mapImported\\BrannRam.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp"
     },
     {
       "Id": "ussi",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp"
     },
     {
       "Id": "usnd",
       "Type": 3,
       "Value": "Rifleman"
-    },
-    {
-      "Id": "uclr",
-      "Value": 200
-    },
-    {
-      "Id": "uclg",
-      "Value": 170
-    },
-    {
-      "Id": "uclb",
-      "Value": 140
     },
     {
       "Id": "usca",

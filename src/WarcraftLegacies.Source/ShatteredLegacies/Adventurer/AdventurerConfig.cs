@@ -46,8 +46,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal const float BeaconRecallRange = 3000f;
     internal const float BeaconRecallChannel = 4f;
 
-    internal static float[] RelicBonusDmg = { 0.16f, 0.24f, 0.32f, 0.40f };
-    internal static float[] RelicReduceTaken = { 0.05f, 0.10f, 0.15f, 0.20f };
+    internal static float[] RelicBonusDmg = { 0.10f, 0.14f, 0.17f, 0.20f };
+    internal static float[] RelicReduceTaken = { 0.03f, 0.05f, 0.08f, 0.10f };
     internal const int MaxCollectionBonusPct = 8;
 
     internal static int[] WatcherHp = { 1200, 2000, 2800 };
@@ -124,6 +124,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int TitanOrbitalDropId;
     internal static int HourglassRumoursId;
     internal static int LandGryphonId;
+    internal static int FieldFlaskAbilId;
+    internal static int WatcherProvokeAbilId;
+    internal static int BannerAuraAbilId;
+    internal static int StarterTrinketAbilId;
 
     // 0.89.2: buildings with buttons (Brann/CommandButtons.cs)
     internal static int BoardUnitId;
@@ -140,6 +144,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int TitanBoardId;
 
     internal static int ClawItemId;
+    internal static int SurveyKitItemId;
+    internal static int FieldFlaskItemId;
+    internal static int BrannBackpackItemId;
+    internal static int StarterTrinketItemId;
     internal static int CloakClassicItemId;
     internal static int CoreIronayaId;
     internal static int CoreStitchesId;
@@ -219,6 +227,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TitanOrbitalDropId = FourCC("AZjh");
       HourglassRumoursId = FourCC("AZji");
       LandGryphonId = FourCC("AZjj");
+      FieldFlaskAbilId = FourCC("AZjm");
+      WatcherProvokeAbilId = FourCC("AZjn");
+      BannerAuraAbilId = FourCC("AZjo");
+      StarterTrinketAbilId = FourCC("AZ7c");
 
       BoardUnitId = FourCC("hZ50");
       OfficeUnitId = FourCC("hZ51");
@@ -234,6 +246,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TitanBoardId = FourCC("AZ69");
 
       ClawItemId = FourCC("IZj0");
+      SurveyKitItemId = FourCC("IZj9");
+      FieldFlaskItemId = FourCC("IZjg");
+      BrannBackpackItemId = FourCC("IZ1z");
+      StarterTrinketItemId = FourCC("IZ1y");
       CloakClassicItemId = FourCC("IZja");
       CoreIronayaId = FourCC("IZjb");
       CoreStitchesId = FourCC("IZjc");

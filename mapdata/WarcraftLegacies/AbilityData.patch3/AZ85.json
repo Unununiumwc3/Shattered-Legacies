@@ -1,0 +1,59 @@
+{
+  "OldId": "AEev",
+  "NewId": "AZ85",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Runed Carapace"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Talent)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": -11
+    },
+    {
+      "Id": "Eev1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Runed Carapace"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Titan Watcher gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."
+    }
+  ]
+}

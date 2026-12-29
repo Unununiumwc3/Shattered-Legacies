@@ -12,7 +12,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
   internal static class BrannSpells
   {
     private static trigger _castTrig;
+    private static trigger _watcherDeathTrig;
     private static Dictionary<unit, float> _lastHitAt = new();
+    private static Dictionary<unit, bool> _lastHitWasPvp = new();
     private static bool _recalling;
     private static float _recallEndAt;
     private static bool _recallShown;
@@ -31,8 +33,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _castTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(_castTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SPELL_EFFECT, null);
       TriggerAddAction(_castTrig, () => AiApi.Safe("brann spell", OnSpellEffect));
+
+      _watcherDeathTrig = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(_watcherDeathTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_DEATH, null);
+      TriggerAddAction(_watcherDeathTrig, () => AiApi.Safe("brann watcher death", OnUnitDied));
+
       InitSwapButtons();
       AiApi.Every("brann beacon", 0.5f, TickAll);
+    }
+
+    private static void OnUnitDied()
+    {
+      var u = GetTriggerUnit();
+      if (u == null) return;
+      if (u == AdventurerState.WatcherUnit)
+      {
+        AdventurerState.WatcherUnit = null;
+        BrannTalentHooks.OnWatcherRemoved(GetUnitX(u), GetUnitY(u));
+      }
+      else if (u == AdventurerState.WatcherUnit2)
+      {
+        AdventurerState.WatcherUnit2 = null;
+        BrannTalentHooks.OnWatcherRemoved(GetUnitX(u), GetUnitY(u));
+      }
     }
 
     internal static void InitSwapButtons()
@@ -78,7 +101,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         BlzUnitDisableAbility(hero, AdventurerConfig.BrannRecallAbilId, !wantRecall, !wantRecall);
       }
 
-      var wantSlam = AdventurerUtil.IsAlive(AdventurerState.WatcherUnit) && !AdventurerState.WatcherSlamUsed;
+      var hasWatcher = AdventurerUtil.IsAlive(AdventurerState.WatcherUnit)
+                       || AdventurerUtil.IsAlive(AdventurerState.WatcherUnit2);
+      var wantSlam = hasWatcher && !AdventurerState.WatcherSlamUsed;
       if (wantSlam != _slamShown)
       {
         _slamShown = wantSlam;
@@ -104,19 +129,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     // whole game, also with a bot in the slot.
     internal static bool WatchesHealing => AdventurerState.BeaconUnit != null;
 
-    internal static void NoteUnitDamaged(unit u)
+    internal static void NoteUnitDamaged(unit u, unit attacker = null)
     {
       if (u != null)
       {
         if (WatchesHealing)
         {
           _lastHitAt[u] = AdventurerState.Clock;
+          var apid = attacker != null ? GetPlayerId(GetOwningPlayer(attacker)) : 24;
+          _lastHitWasPvp[u] = apid >= 0 && apid < 24;
         }
 
         if (u == AdventurerState.Hero)
         {
           LastHeroHit = AdventurerState.Clock;
           Loadout.NoteCombat();
+          BrannTalentHooks.InterruptFieldFlask();
           if (_recalling)
           {
             _recalling = false;
@@ -157,7 +185,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
-      if (caster == AdventurerState.Hero && abil != AdventurerConfig.SaddleUpId && abil != AdventurerConfig.SurveyAbilId)
+      if (caster == AdventurerState.Hero && abil != AdventurerConfig.SaddleUpId
+          && abil != AdventurerConfig.SurveyAbilId && abil != AdventurerConfig.FieldFlaskAbilId)
       {
         SaddleUp.Dismount();
       }
@@ -188,11 +217,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
       else if (abil == AdventurerConfig.BrannSlamAbilId)
       {
-        OnWatcherSlam(AdventurerState.WatcherUnit);
+        OnWatcherSlam(AdventurerUtil.IsAlive(AdventurerState.WatcherUnit)
+          ? AdventurerState.WatcherUnit : AdventurerState.WatcherUnit2);
       }
       else if (abil == AdventurerConfig.SurveyAbilId)
       {
         Survey.Cast(caster);
+      }
+      else if (abil == AdventurerConfig.FieldFlaskAbilId)
+      {
+        BrannTalentHooks.StartFieldFlask(caster);
       }
       else if (abil == AdventurerConfig.SaddleUpId)
       {
@@ -206,9 +240,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         Gadgets.CastCloakOfShadows(caster);
       }
-      else if (Gadgets.IsProxyAbility(abil))
+      else if (Gadgets.IsCommandBarAbility(abil))
       {
-        Gadgets.OnProxyAbilityCast(caster, abil);
+        Gadgets.OnCommandBarCast(caster, abil);
       }
     }
 
@@ -231,14 +265,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       float dmg = AdventurerConfig.BlunderbussDamage[lvl - 1];
+      var isBoss = BrannTalents.IsBossArmored(target) || BossFrame.IsBarOpen(target);
+      var dstPid = GetPlayerId(GetOwningPlayer(target));
+      var isPlayer = dstPid >= 0 && dstPid < 24;
+
+      // Rain of Lead: bonus Hero damage on Q (+300 Boss/Break Bar/Weak Point, +100 creep, +40 player)
+      if (BrannTalents.Has(BrannTalentDefs.RainOfLead))
+      {
+        dmg += isBoss ? 300f : (isPlayer ? 40f : 100f);
+      }
+
+      // Heightened Reflexes: dodging empowers next Q (0 mana, +40% PvE / +15% player dmg, longer stun)
+      var empowered = BrannTalentHooks.HasEmpoweredQ();
+      if (empowered)
+      {
+        BrannTalentHooks.ConsumeEmpoweredQ();
+        dmg *= isPlayer ? 1.15f : 1.40f;
+        var mRefund = 20f + lvl * 5f;
+        var curM = GetUnitState(caster, UNIT_STATE_MANA) + mRefund;
+        var maxM = GetUnitState(caster, UNIT_STATE_MAX_MANA);
+        SetUnitState(caster, UNIT_STATE_MANA, curM < maxM ? curM : maxM);
+      }
+
       UnitDamageTarget(caster, target, dmg, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
       DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Rifle\\RifleImpact.mdl", GetUnitX(target), GetUnitY(target)));
+      BrannTalentHooks.MarkExposed(target);
 
       if (AdventurerUtil.IsAlive(target) && !IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) && !BlzIsUnitInvulnerable(target))
       {
-        var stunLvl = IsUnitType(target, UNIT_TYPE_HERO) ? 2 : 1;
+        var isHeroTarget = IsUnitType(target, UNIT_TYPE_HERO);
+        var stunLvl = isHeroTarget ? 2 : 1;
         DummyCasterManager.GetGlobalDummyCaster().CastUnit(
           caster, AdventurerConfig.BlunderbussStunId, ORDER_CREEP_THUNDERBOLT, stunLvl, target, DummyCastOriginType.Target);
+        if (empowered && !isHeroTarget)
+        {
+          // Extended stun on creeps via WatcherStun dummy (1.0 s total)
+          DummyCasterManager.GetGlobalDummyCaster().CastUnit(
+            caster, AdventurerConfig.WatcherStunId, ORDER_CREEP_THUNDERBOLT, 1, target, DummyCastOriginType.Target);
+        }
       }
 
       // Notify active dig site, Shoot contract targets, Sjonnir forges, & boss Break Bar / Weak Point
@@ -278,6 +342,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var b = CreateUnit(AdventurerState.Owner, AdventurerConfig.BeaconUnitId, x, y, 270f);
       var dur = AdventurerConfig.BeaconDuration[lvl - 1];
       UnitApplyTimedLife(b, AdventurerConfig.TimedLifeBuffId, dur);
+      if (BrannTalents.Has(BrannTalentDefs.ExplorersBanner))
+      {
+        UnitAddAbility(b, AdventurerConfig.BannerAuraAbilId);
+      }
+
       AdventurerState.BeaconUnit = b;
       AdventurerState.BeaconLevel = lvl;
       AdventurerState.BeaconExpiresAt = AdventurerState.Clock + dur;
@@ -304,18 +373,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
+      var leaveNoDwarf = BrannTalents.Has(BrannTalentDefs.LeaveNoDwarfBehind);
+      var channelSec = leaveNoDwarf ? 2.5f : AdventurerConfig.BeaconRecallChannel;
       _recalling = true;
-      _recallEndAt = AdventurerState.Clock + AdventurerConfig.BeaconRecallChannel;
+      _recallEndAt = AdventurerState.Clock + channelSec;
       SaddleUp.Dismount();
       IssueImmediateOrder(hero, "stop");
       BrannAnim.StartChannel(hero, "recall");
       DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl", GetUnitX(hero), GetUnitY(hero)));
       if (AdventurerState.IsHuman)
       {
-        DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5, "|cff66ccffRecalling to Expedition Beacon (4 s)...|r");
+        DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5,
+          "|cff66ccffRecalling to Expedition Beacon (" + (leaveNoDwarf ? "2.5" : "4") + " s)...|r");
       }
 
-      AdventurerUtil.After(AdventurerConfig.BeaconRecallChannel, "brann beacon recall", () =>
+      AdventurerUtil.After(channelSec, "brann beacon recall", () =>
       {
         BrannAnim.StopChannel("recall");
         if (!_recalling || !AdventurerUtil.IsAlive(hero) || !AdventurerUtil.IsAlive(beacon))
@@ -325,8 +397,48 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
 
         _recalling = false;
-        SetUnitPosition(hero, GetUnitX(beacon), GetUnitY(beacon));
-        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl", GetUnitX(beacon), GetUnitY(beacon)));
+        var ox = GetUnitX(hero);
+        var oy = GetUnitY(hero);
+        var tx = GetUnitX(beacon);
+        var ty = GetUnitY(beacon);
+
+        if (leaveNoDwarf)
+        {
+          var brought = new List<unit>();
+          var g = CreateGroup();
+          GroupEnumUnitsInRange(g, ox, oy, 400f, null);
+          unit u;
+          while ((u = FirstOfGroup(g)) != null && brought.Count < 5)
+          {
+            GroupRemoveUnit(g, u);
+            if (u == hero || !AdventurerUtil.IsAlive(u) || IsUnitHidden(u)
+                || IsUnitType(u, UNIT_TYPE_STRUCTURE) || BrannTalents.IsBossArmored(u)
+                || !IsUnitAlly(u, AdventurerState.Owner))
+            {
+              continue;
+            }
+
+            SetUnitPosition(u, tx, ty);
+            brought.Add(u);
+          }
+
+          DestroyGroup(g);
+          for (var i = 0; i < brought.Count; i++)
+          {
+            var ally = brought[i];
+            SetUnitMoveSpeed(ally, GetUnitMoveSpeed(ally) * 1.20f);
+            AdventurerUtil.After(2.0f, "brann recall haste", () =>
+            {
+              if (AdventurerUtil.IsAlive(ally))
+              {
+                SetUnitMoveSpeed(ally, GetUnitDefaultMoveSpeed(ally));
+              }
+            });
+          }
+        }
+
+        SetUnitPosition(hero, tx, ty);
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl", tx, ty));
       });
     }
 
@@ -346,29 +458,64 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (AdventurerUtil.IsAlive(AdventurerState.WatcherUnit))
       {
         RemoveUnit(AdventurerState.WatcherUnit);
+        AdventurerState.WatcherUnit = null;
       }
 
-      var w = CreateUnit(AdventurerState.Owner, AdventurerConfig.WatcherUnitId, x, y, 270f);
-      BlzSetUnitMaxHP(w, AdventurerConfig.WatcherHp[lvl - 1]);
-      SetUnitState(w, UNIT_STATE_LIFE, AdventurerConfig.WatcherHp[lvl - 1]);
-      BlzSetUnitBaseDamage(w, AdventurerConfig.WatcherDamage[lvl - 1], 0);
-      var dur = AdventurerConfig.WatcherDuration + (Relics.IsComplete(3) ? 10f : 0f); // Vrykul collection: +10 s
-      UnitApplyTimedLife(w, AdventurerConfig.TimedLifeBuffId, dur);
-      AdventurerState.WatcherUnit = w;
+      if (AdventurerUtil.IsAlive(AdventurerState.WatcherUnit2))
+      {
+        RemoveUnit(AdventurerState.WatcherUnit2);
+        AdventurerState.WatcherUnit2 = null;
+      }
+
+      var twins = BrannTalents.Has(BrannTalentDefs.TwinWatchers);
+      var scale = twins ? 0.70f : 1.0f;
+      var hp = R2I(AdventurerConfig.WatcherHp[lvl - 1] * BrannTalents.WatcherHpMult() * scale);
+      var dmg = R2I(AdventurerConfig.WatcherDamage[lvl - 1] * scale);
+      var dur = BrannTalents.WatcherDurationBase() + (Relics.IsComplete(3) ? 10f : 0f); // Vrykul collection: +10 s
+
+      var w1 = SpawnOneWatcher(x - (twins ? 60f : 0f), y, hp, dmg, dur);
+      AdventurerState.WatcherUnit = w1;
+      AdventurerState.WatcherUnit2 = twins ? SpawnOneWatcher(x + 60f, y, hp, dmg, dur) : null;
       AdventurerState.WatcherSlamUsed = false;
       DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl", x, y));
       SyncSwapButtons();
     }
 
+    private static unit SpawnOneWatcher(float x, float y, int hp, int dmg, float dur)
+    {
+      var w = CreateUnit(AdventurerState.Owner, AdventurerConfig.WatcherUnitId, x, y, 270f);
+      BlzSetUnitMaxHP(w, hp);
+      SetUnitState(w, UNIT_STATE_LIFE, hp);
+      BlzSetUnitBaseDamage(w, dmg, 0);
+      UnitApplyTimedLife(w, AdventurerConfig.TimedLifeBuffId, dur);
+      return w;
+    }
+
     private static void OnWatcherSlam(unit watcher)
     {
-      if (AdventurerState.WatcherSlamUsed || watcher != AdventurerState.WatcherUnit)
+      if (AdventurerState.WatcherSlamUsed || !BrannTalentHooks.IsWatcher(watcher))
       {
         return;
       }
 
       AdventurerState.WatcherSlamUsed = true;
       SyncSwapButtons();
+      ExecuteWatcherSlam(watcher, true);
+      var other = watcher == AdventurerState.WatcherUnit ? AdventurerState.WatcherUnit2 : AdventurerState.WatcherUnit;
+      if (AdventurerUtil.IsAlive(other))
+      {
+        // Twin Watchers: second Watcher slams visually & stuns creeps, but never double-breaks Break Bar pips
+        ExecuteWatcherSlam(other, false);
+      }
+    }
+
+    private static void ExecuteWatcherSlam(unit watcher, bool stripBreakPips)
+    {
+      if (!AdventurerUtil.IsAlive(watcher))
+      {
+        return;
+      }
+
       BlzUnitDisableAbility(watcher, AdventurerConfig.WatcherSlamId, true, false);
       var wx = GetUnitX(watcher);
       var wy = GetUnitY(watcher);
@@ -385,13 +532,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           continue;
         }
 
-        Dig.OnBreakPip(u);
-        BossesStop3.OnForgeHit(u);
-        var pips = Relics.WatcherSlamPips();
-        for (var k = 0; k < pips; k++)
+        if (stripBreakPips)
         {
-          BossFrame.OnBreakPip(u, true);
+          Dig.OnBreakPip(u);
+          BossesStop3.OnForgeHit(u);
+          var pips = Relics.WatcherSlamPips();
+          for (var k = 0; k < pips; k++)
+          {
+            BossFrame.OnBreakPip(u, true);
+          }
         }
+
         if (GetPlayerId(GetOwningPlayer(u)) >= 24 && !IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE))
         {
           DummyCasterManager.GetGlobalDummyCaster().CastUnit(
@@ -423,10 +574,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       var r = AdventurerConfig.BeaconRadius[idx];
-      var pct = AdventurerConfig.BeaconHealPct[idx];
+      var fieldHosp = BrannTalents.Has(BrannTalentDefs.FieldHospital);
+      var pct = AdventurerConfig.BeaconHealPct[idx] * (fieldHosp ? 1.60f : 1.0f);
+      var maxAllies = fieldHosp ? 16 : AdventurerConfig.BeaconMaxAllies;
       var bx = GetUnitX(b);
       var by = GetUnitY(b);
       var healedAllies = 0;
+
+      // Ensure Banner aura matches talent state (e.g. if learned while Beacon is already up)
+      var wantBanner = BrannTalents.Has(BrannTalentDefs.ExplorersBanner);
+      if (wantBanner && GetUnitAbilityLevel(b, AdventurerConfig.BannerAuraAbilId) <= 0)
+      {
+        UnitAddAbility(b, AdventurerConfig.BannerAuraAbilId);
+      }
+
+      // League Quartermaster: resting beside an active Beacon refills Brann's Field Flask
+      if (BrannTalents.Has(BrannTalentDefs.LeagueQuartermaster) && AdventurerUtil.IsAlive(AdventurerState.Hero)
+          && AdventurerUtil.DistSq(GetUnitX(AdventurerState.Hero), GetUnitY(AdventurerState.Hero), bx, by) <= r * r)
+      {
+        Loadout.RefillFieldFlask(AdventurerState.Hero, true);
+      }
 
       var g = CreateGroup();
       GroupEnumUnitsInRange(g, bx, by, r, null);
@@ -443,15 +610,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var isTaxMule = GetUnitTypeId(u) == FourCC("nZg0");
         if (!isBrann && !isTaxMule)
         {
-          if (healedAllies >= AdventurerConfig.BeaconMaxAllies || !IsUnitAlly(u, AdventurerState.Owner))
+          if (healedAllies >= maxAllies || !IsUnitAlly(u, AdventurerState.Owner))
           {
             continue;
           }
         }
 
+        var combatScale = 1.0f;
         if (!isTaxMule && _lastHitAt.TryGetValue(u, out var hitAt) && AdventurerState.Clock - hitAt < 3f)
         {
-          continue;
+          if (!fieldHosp)
+          {
+            continue;
+          }
+
+          var wasPvp = _lastHitWasPvp.TryGetValue(u, out var pHit) && pHit;
+          combatScale = wasPvp ? 0.25f : 0.50f;
         }
 
         var maxHp = GetUnitState(u, UNIT_STATE_MAX_LIFE);
@@ -459,7 +633,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         if (hp < maxHp)
         {
           // EV-4: Beacon heals Imperial Tax Mules by 5%/s (B 5.3)
-          var healRate = isTaxMule ? 0.05f : pct;
+          var healRate = isTaxMule ? 0.05f : (pct * combatScale);
           var next = hp + maxHp * healRate;
           SetUnitState(u, UNIT_STATE_LIFE, next < maxHp ? next : maxHp);
           if (!isBrann && !isTaxMule)

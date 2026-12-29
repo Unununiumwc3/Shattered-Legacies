@@ -1,0 +1,59 @@
+{
+  "OldId": "AEev",
+  "NewId": "AZ8e",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Aegis of the Keepers"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Talent)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDefend.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": -11
+    },
+    {
+      "Id": "Eev1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Aegis of the Keepers"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Within 650 of a living Watcher, 35% of damage to Brann redirects to the Watcher. When a Watcher expires or falls, a Titan Pulse heals Brann and nearby allies for 20% max HP."
+    }
+  ]
+}

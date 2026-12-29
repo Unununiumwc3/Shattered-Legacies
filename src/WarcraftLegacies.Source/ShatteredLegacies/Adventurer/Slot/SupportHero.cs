@@ -236,6 +236,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         return;
       }
 
+      Brann.BrannTalents.SyncForLevel(hero, GetHeroLevel(hero));
+
       // One Field shop item every 8 turns (B 2.7)
       var turn = GameTimeManager.Turn;
       if (turn >= 8 && turn - _lastGearTurn >= 8 && _gearItems != null && _gearItems.Length > 0)

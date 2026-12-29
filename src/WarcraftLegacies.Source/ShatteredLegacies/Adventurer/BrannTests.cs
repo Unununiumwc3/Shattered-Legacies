@@ -89,6 +89,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         return true;
       }
 
+      if (what.Length > 6 && what.Substring(0, 6) == "equip ")
+      {
+        TestEquipIndex(p, S2I(what.Substring(6)));
+        return true;
+      }
+
+      if (what == "kit30")
+      {
+        TestKit30Probe(p, x, y);
+        return true;
+      }
+
+      if (what == "talent reset")
+      {
+        var okReset = Brann.BrannTalents.ResetAll(AdventurerState.Hero, false);
+        Say(p, okReset ? "|cffffcc00-testkit talent reset:|r cleared all talents." : "|cffff6600-testkit talent reset:|r no talents picked.");
+        return true;
+      }
+
+      if (what.Length > 7 && what.Substring(0, 7) == "talent ")
+      {
+        TestPickTalent(p, what.Substring(7));
+        return true;
+      }
+
       if (what.Length > 8 && what.Substring(0, 8) == "feature ")
       {
         SwitchOn(p, what.Substring(8));
@@ -259,7 +284,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         if (!AdventurerUtil.IsAlive(_mountTestHero))
         {
           _mountTestHero = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
-          HeroBag.Give(_mountTestHero);
+          HeroBag.Give(_mountTestHero, AdventurerConfig.BrannBackpackItemId);
           _mountTestOn = false;
           _spawned.Add(_mountTestHero);
         }
@@ -295,8 +320,88 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       var next = arg == "on" ? true : arg == "off" ? false : !cur;
       _mountTestOn = next;
       Brann.SaddleUp.SetMountedForTest(hero, next, false);
-      Say(p, "|cffffcc00-testkit mount:|r " + (next ? "mounted (HZj1 Hero Dwarven Rider, speed 400)" : "dismounted (foot look)")
+      Say(p, "|cffffcc00-testkit mount:|r " + (next ? "mounted (HZj1 BrannRam, speed 400)" : "dismounted (foot look)")
              + ". Also: -testkit mount on|off|undead|hit, -testkit gryphon, -testkit channel.");
+    }
+
+    private static void TestEquipIndex(player p, int oneBased)
+    {
+      EquipCatalog.EnsureLoaded();
+      if (oneBased < 1 || oneBased > EquipCatalog.All.Count)
+      {
+        Say(p, "|cffff6600-testkit equip:|r use 1.." + I2S(EquipCatalog.All.Count) + ".");
+        return;
+      }
+
+      var hero = AdventurerUtil.IsAlive(AdventurerState.Hero) ? AdventurerState.Hero : _mountTestHero;
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        Say(p, "|cffff6600-testkit equip:|r Brann is not alive (run -testkit kit30 or play P18).");
+        return;
+      }
+
+      var def = EquipCatalog.All[oneBased - 1];
+      Loadout.LastCombatClock = -99f;
+      var ok = Loadout.TryEquip(hero, def.ItemId, out var why);
+      Say(p, ok
+        ? "|cffffcc00-testkit equip " + I2S(oneBased) + ":|r equipped " + def.Name + " [" + def.IdStr + "]."
+        : "|cffff6600-testkit equip " + I2S(oneBased) + ":|r failed (" + why + ").");
+    }
+
+    private static void TestPickTalent(player p, string arg)
+    {
+      var sp = arg.IndexOf(' ');
+      if (sp <= 0)
+      {
+        Say(p, "|cffff6600-testkit talent:|r use '-testkit talent <row 1..6> <col 1..3>' or '-testkit talent reset'.");
+        return;
+      }
+
+      var row = S2I(arg.Substring(0, sp)) - 1;
+      var col = S2I(arg.Substring(sp + 1)) - 1;
+      if (Brann.BrannTalents.UnspentPoints() <= 0)
+      {
+        Brann.BrannTalents.EarnedPoints++;
+      }
+
+      var ok = Brann.BrannTalents.Pick(AdventurerState.Hero, row, col, true);
+      Say(p, ok
+        ? "|cffffcc00-testkit talent:|r learned row " + I2S(row + 1) + " col " + I2S(col + 1) + "."
+        : "|cffff6600-testkit talent:|r could not pick (row already taken or out of range).");
+    }
+
+    private static void TestKit30Probe(player p, float x, float y)
+    {
+      var hero = AdventurerState.Hero;
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        SpawnBrannTest(p, x, y);
+        hero = AdventurerState.Hero;
+      }
+
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        Say(p, "|cffff6600-testkit kit30:|r Brann hero could not be created.");
+        return;
+      }
+
+      SetUnitPosition(hero, x, y);
+      if (GetHeroLevel(hero) < 16)
+      {
+        SetHeroLevel(hero, 16, false);
+        Brann.BrannTalents.SyncForLevel(hero, 16);
+      }
+
+      Loadout.EnsureEssentialItemsFor(hero);
+      Loadout.LastCombatClock = -99f;
+      Loadout.TryEquip(hero, FourCC("IZ1p"), out _); // Titan Key -> E
+      Loadout.TryEquip(hero, FourCC("IZ1u"), out _); // Flail of the Deep -> D
+      Brann.SaddleUp.UnlockGryphon();
+      SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + 1000);
+      Say(p, "|cffffcc00-testkit kit30 ready:|r Lv16, Savant=" + I2S(AdventurerState.RelicSavantRank)
+             + ", TalentPts=" + I2S(Brann.BrannTalents.UnspentPoints())
+             + ", 3.0=" + (HeroBag.IsPatch3 ? "1" : "0")
+             + ". Check: (1) Backpack & Talents tab, (2) E=Titan Key & D=Flail, (3) Surveyor's Kit & Field Flask, (4) -testkit mount / -testkit gryphon.");
     }
 
     private static void TestGryphon(player p, float x, float y)

@@ -59,7 +59,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         _offers.RemoveAt(_offers.Count - 1);
       }
 
-      if (Relics.TotalStock() > 0)
+      if (place == "Ironforge" && BrannTalents.SpentPoints() > 0 && _offers.Count < max)
+      {
+        var goldNow = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+        var missReset = goldNow < BrannTalents.ResetGoldCost
+          ? "Needs " + I2S(BrannTalents.ResetGoldCost) + "g, you have " + I2S(goldNow)
+          : "";
+        _offers.Add(new SmithOffer
+        {
+          IsTalentReset = true,
+          GoldCost = BrannTalents.ResetGoldCost,
+          MissingReason = missReset,
+          Label = (missReset == "" ? "Reset Talents (" : "|cff888888Reset Talents (") + I2S(BrannTalents.ResetGoldCost) + "g)" + (missReset == "" ? "" : "|r"),
+          Text = "Clears all chosen Explorers' League talents so you can pick again.|n|cffffcc00Price:|r "
+                 + I2S(BrannTalents.ResetGoldCost) + " gold"
+                 + (missReset == "" ? "" : "|n|cffff6060" + missReset + "|r")
+        });
+      }
+
+      if (Relics.TotalStock() > 0 && _offers.Count < max)
       {
         _offers.Add(new SmithOffer
         {
@@ -103,7 +121,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         {
           AdventurerUtil.FloatError(AdventurerState.Hero, _offers[index].MissingReason);
         }
-        else if (_offers[index].Target != null || Relics.TotalStock() > 0)
+        else if (_offers[index].IsTalentReset || _offers[index].Target != null || Relics.TotalStock() > 0)
         {
           ExecuteOffer(AdventurerState.Hero, _offers[index]);
         }
@@ -120,6 +138,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       internal int ConsumeClassicId;
       internal bool NeedsRelic;
       internal bool NeedsCore;
+      internal bool IsTalentReset;
       internal string MissingReason = "";
       internal string Label;
       internal string Text = "";
@@ -319,6 +338,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     private static void ExecuteOffer(unit hero, SmithOffer offer)
     {
       var owner = AdventurerState.Owner;
+      if (offer.IsTalentReset)
+      {
+        BrannTalents.ResetAll(hero, true);
+        return;
+      }
+
       if (offer.Target == null)
       {
         if (Relics.TakeOne())

@@ -5,6 +5,12 @@ Each entry has a **Map** part (the fork's features, WL changes, map data) and a 
 changes is left out. Entries before 0.80.0: `docs/history/CHANGELOG-map-0.52-0.79.md` and
 `docs/history/CHANGELOG-bot-0.34-0.79.md` (the bot's file also holds the map's entries before 0.52).
 
+## 0.89.3 - Brann 3.0 talent tree, E/D active bar, starter kit & Ram/Gryphon mounts
+
+### Map
+
+- **Brann Bronzebeard talent tree, E/D command bar, unlosable starter kit & mount models** (`Brann/BrannTalentDefs.cs`, `BrannTalents.cs`, `BrannTalentHooks.cs`, `World/LeagueTalentTab.cs`, `Rules/HeroBag.cs`, `BrannTracker.cs`, `GameTimeDialog.cs`, `adventurer.py`): replaced Anya's placeholder backpack with **Brann's Expedition Pack** (`IZ1z` -> `AZ8t` / `AZ80..AZ8h`, plus a full 6×3 **Talents** tab in `LeaguePanel` working in both Patch 3.0 and Classic) featuring 18 free-choice Explorer/Boss-Hunter/Watcher/Team talents unlocked at levels 6/8/10/12/14/16 (reusing/adapting Anya, Garek & Landen talents with 3-tier Boss > Creep > Player scaling and 150g Ironforge Smith reset); made **Relic Savant** automatic at Lv 3/7/11/15 (`10/14/17/20%` dmg, `3/5/8/10%` DR, no command button), moved Survey/Dig to the unlosable **Surveyor's Kit** (`IZj9`), added the unlosable workshop-refillable **Field Flask** (`IZjg`) and starter **Weathered Flash Powder** (`IZ1y`), replaced the 12 `IZ7*` bag proxies with dynamic **`E` (trinket)** and **`D` (active gear)** command-bar abilities (`AZ70..AZ7c`), moved Turn/Truce countdowns into `BrannTracker` locally for Brann so they never cover the 3.0 window, added `-testkit kit30` / `-testkit equip 1..34` / `-testkit talent`, and imported classic **BrannRam** (`HZj1`, johnwar) and **BrannGryphon** (`hZj9`, Araven) mount models & icons (credits in `docs/ASSETS.md` and `InfoQuests.cs`).
+
 ## 0.89.2 - The 3.0 map is the default; Brann gets a Contract Board, a League Office and a tracker; shops sell; people are buildings; ships and gryphons fly
 
 Answers to the maintainer's playtest of 0.89.1. Checked with the simulated game and, for the first time, with the real C# -> Lua

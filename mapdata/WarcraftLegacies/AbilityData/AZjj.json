@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp"
     },
     {
       "Id": "abpx",
@@ -101,7 +101,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Lands Brann Bronzebeard on clear walkable ground (15 s cooldown before mounting again)."
+      "Value": "Lands Brann Bronzebeard on clear walkable ground (8 s cooldown before mounting again)."
     }
   ]
 }

@@ -7,6 +7,9 @@ public static class GameTimeDialog
 {
   private static timerdialog? _timerDialog;
 
+  /// <summary>[SL] (0.89.2): player whose top-center Turn timer dialog stays hidden (shown in BrannTracker instead so it never covers the 3.0 window).</summary>
+  public static player? HiddenForPlayer { get; set; }
+
   /// <summary>
   /// Creates the game time dialog and registers it with the turn manager.
   /// </summary>
@@ -29,7 +32,11 @@ public static class GameTimeDialog
     var delayedDisplayTimer = timer.Create();
     delayedDisplayTimer.Start(2, false, () =>
     {
-      _timerDialog.IsDisplayed = true;
+      if (HiddenForPlayer == null || GetLocalPlayer() != HiddenForPlayer)
+      {
+        _timerDialog.IsDisplayed = true;
+      }
+
       UpdateTitle();
       delayedDisplayTimer.Dispose();
     });

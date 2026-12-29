@@ -55,7 +55,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         return;
       }
 
-      // Pick first non-essential classic item (never key, backpack, boss core, Cloak, or claw)
+      // Pick first non-essential classic item (never key, backpack, Surveyor's Kit, Field Flask, boss core, Cloak, or claw)
       for (var i = 0; i < 6; i++)
       {
         var it = UnitItemInSlot(hero, i);
@@ -65,7 +65,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
         }
 
         var id = GetItemTypeId(it);
-        if (EquipCatalog.IsBrannCore(id) || id == AdventurerConfig.TidestoneItemId
+        if (Loadout.IsEssentialItem(id) || EquipCatalog.IsBrannCore(id) || id == AdventurerConfig.TidestoneItemId
             || id == AdventurerConfig.CloakClassicItemId || id == AdventurerConfig.ClawItemId)
         {
           continue;

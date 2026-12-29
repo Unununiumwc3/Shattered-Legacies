@@ -40,9 +40,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
     private static bool Concerns(unit src, unit dst)
     {
-      return dst == AdventurerState.Hero || src == AdventurerState.Hero || src == AdventurerState.WatcherUnit
+      return dst == AdventurerState.Hero || src == AdventurerState.Hero
+             || BrannTalentHooks.IsWatcher(src) || BrannTalentHooks.IsWatcher(dst)
              || dst == AdventurerState.BeaconUnit || BrannSpells.WatchesHealing
              || BossFrame.IsBarOpen(dst) // E8 / Correction C: 90% DR on open Break Bar applies to allies too
+             || (BrannTalents.Has(BrannTalentDefs.ExplorersBanner) && AdventurerState.BeaconUnit != null)
+             || BrannTalents.Has(BrannTalentDefs.WeakPointSavant)
              || (ContractEffects.ShieldOwner != null && GetOwningPlayer(dst) == ContractEffects.ShieldOwner);
     }
 
@@ -122,7 +125,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       var dmg = GetEventDamage();
-      if (dmg <= 0f)
+      if (dmg <= 0f || BrannTalentHooks.ApplyingTalentBonusHit)
       {
         return;
       }
@@ -142,12 +145,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       var srcType = GetUnitTypeId(src);
       var dstType = GetUnitTypeId(dst);
+      var isAttack = BlzGetEventIsAttack();
 
       // Track combat timestamps for Beacon out-of-combat heal and dismount Saddle Up on damage
-      BrannSpells.NoteUnitDamaged(dst);
+      BrannSpells.NoteUnitDamaged(dst, src);
       if (dst == AdventurerState.Hero)
       {
-        SaddleUp.OnHeroDamaged();
+        if (BrannTalentHooks.TryDodgeIncoming(dst, isAttack))
+        {
+          BlzSetEventDamage(0f);
+          return;
+        }
+
+        SaddleUp.OnHeroDamaged(dmg);
         World.LeaguePanel.OnBrannHit();
         HuntDirector.NoteHeroDamagedBy(src);
       }
@@ -184,9 +194,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
         var isHero = IsUnitType(dst, UNIT_TYPE_HERO);
         var isStruct = IsUnitType(dst, UNIT_TYPE_STRUCTURE);
-        var lvl = GetUnitAbilityLevel(src, AdventurerConfig.RelicSavantId);
-        var mult = ComputeBrannOutgoing(isPlayer, isHero, isStruct, false, lvl, AdventurerState.CollectionsCompleted);
-        BlzSetEventDamage(dmg * mult);
+        var isBoss = BrannTalents.IsBossArmored(dst);
+        var lvl = AdventurerState.RelicSavantRank;
+        var baseMult = ComputeBrannOutgoing(isPlayer, isHero, isStruct, false, lvl, AdventurerState.CollectionsCompleted);
+        var talentMult = BrannTalentHooks.OnBrannOutgoingHit(src, dst, dmg * baseMult, isBoss, isPlayer, isStruct, isAttack);
+        BlzSetEventDamage(dmg * baseMult * talentMult);
         return;
       }
 
@@ -199,20 +211,42 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
+      if (BrannTalentHooks.IsWatcher(dst))
+      {
+        BrannTalentHooks.OnWatcherDamaged(dst, src, dmg, isAttack);
+      }
+
       if (dstType == AdventurerConfig.BrannHeroId && GetOwningPlayer(dst) == AdventurerState.Owner)
       {
         var srcOwner = GetPlayerId(GetOwningPlayer(src));
         var isPlayer = srcOwner >= 0 && srcOwner < 24;
-        var lvl = GetUnitAbilityLevel(dst, AdventurerConfig.RelicSavantId);
+        var lvl = AdventurerState.RelicSavantRank;
         var mult = ComputeBrannIncoming(isPlayer, lvl, AdventurerState.CollectionsCompleted);
-        if (mult < 0.999f)
-        {
-          BlzSetEventDamage(dmg * mult);
-        }
-
+        var finalDmg = dmg * mult;
         if (Gadgets.StoneformActive)
         {
-          BlzSetEventDamage(GetEventDamage() * 0.5f);
+          finalDmg *= 0.5f;
+        }
+
+        finalDmg = BrannTalentHooks.OnBrannIncomingDamage(dst, src, finalDmg, isPlayer);
+        if (finalDmg < dmg - 0.01f || finalDmg > dmg + 0.01f)
+        {
+          BlzSetEventDamage(finalDmg);
+        }
+
+        return;
+      }
+
+      // Allies benefiting from Explorer's Banner (Beacon light) or Weak Point Savant (Exposed)
+      if (src != AdventurerState.Hero && !IsUnitType(dst, UNIT_TYPE_STRUCTURE))
+      {
+        var dstOwner = GetPlayerId(GetOwningPlayer(dst));
+        var dstIsPlayer = dstOwner >= 0 && dstOwner < 24;
+        var allyMult = BrannTalentHooks.AllyBannerOutgoingMult(src, dst)
+                       * BrannTalentHooks.ExposedDamageMult(dst, dstIsPlayer);
+        if (allyMult > 1.001f)
+        {
+          BlzSetEventDamage(dmg * allyMult);
         }
       }
     }

@@ -44,7 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     }
 
     internal static string Describe() => "|cffffcc00Odd Job:|r boundary stones in " + Anchors.SiteNames[SiteIndex] + " ("
-      + I2S(FoundStones) + " of " + I2S(TotalStones) + "), find them with Survey [D].";
+      + I2S(FoundStones) + " of " + I2S(TotalStones) + "), find them with your Surveyor's Kit.";
 
     internal static void ReportStatus()
     {
@@ -55,7 +55,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       Tell.NoteBrann("Odd Job -- Boundary Stones in " + Anchors.SiteNames[SiteIndex]
-                     + ": " + I2S(FoundStones) + " of " + I2S(TotalStones) + " logged. Use Survey [D] to locate the next stone.");
+                     + ": " + I2S(FoundStones) + " of " + I2S(TotalStones) + " logged. Use your Surveyor's Kit to locate the next stone.");
     }
 
     internal static void OnStoneSurveyed()

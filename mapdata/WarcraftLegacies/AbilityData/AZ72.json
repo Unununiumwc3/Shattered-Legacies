@@ -11,7 +11,7 @@
     },
     {
       "Id": "aite",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "alev",
@@ -25,12 +25,25 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann Proxy)"
+      "Value": "(Brann E)"
     },
     {
       "Id": "aart",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNEnsnare.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
     },
     {
       "Id": "Ncl1",
@@ -86,13 +99,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Gnomish Net"
+      "Value": "Gnomish Net [|cffffcc00E|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Roots nearest non-hero enemy within 600 for 2.5 s."
+      "Value": "Trinket [E]: Roots nearest non-hero enemy within 600 for 2.5 s."
     }
   ]
 }

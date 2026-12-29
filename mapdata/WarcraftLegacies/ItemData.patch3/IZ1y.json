@@ -1,6 +1,6 @@
 {
-  "OldId": "sreg",
-  "NewId": "IZ7a",
+  "OldId": "eigc",
+  "NewId": "IZ1y",
   "Unk": [
     0
   ],
@@ -8,12 +8,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Lantern of the Deep"
+      "Value": "Weathered Flash Powder"
     },
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": "AZ7a"
+      "Value": ""
     },
     {
       "Id": "igol",
@@ -24,15 +24,7 @@
       "Value": 0
     },
     {
-      "Id": "iuse",
-      "Value": 0
-    },
-    {
       "Id": "iusa",
-      "Value": 1
-    },
-    {
-      "Id": "iper",
       "Value": 0
     },
     {
@@ -44,19 +36,18 @@
       "Value": 0
     },
     {
-      "Id": "iico",
-      "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp"
+      "Id": "iper",
+      "Value": 0
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Lantern of the Deep"
+      "Value": "Weathered Flash Powder"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Heals Brann and his Titan Watcher by 25% max life."
+      "Value": "Starter Trinket (Active [E]): Enemies within 250 cannot attack for 0.9 s (60 s cd)."
     }
   ]
 }

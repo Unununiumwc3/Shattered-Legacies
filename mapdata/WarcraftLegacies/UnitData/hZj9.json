@@ -142,17 +142,17 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\human\\GryphonRider\\GryphonRider.mdl"
+      "Value": "war3mapImported\\BrannGryphon.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp"
     },
     {
       "Id": "ussi",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp"
     },
     {
       "Id": "usnd",

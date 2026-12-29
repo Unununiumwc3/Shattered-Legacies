@@ -1,6 +1,6 @@
 {
-  "OldId": "sreg",
-  "NewId": "IZ70",
+  "OldId": "ebua",
+  "NewId": "IZ1z",
   "Unk": [
     0
   ],
@@ -8,12 +8,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Claw of Ironaya (Use)"
+      "Value": "Brann's Expedition Pack"
     },
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": "AZ70"
+      "Value": "AIni,AEqu,ASde,AZ8t"
     },
     {
       "Id": "igol",
@@ -24,15 +24,7 @@
       "Value": 0
     },
     {
-      "Id": "iuse",
-      "Value": 0
-    },
-    {
       "Id": "iusa",
-      "Value": 1
-    },
-    {
-      "Id": "iper",
       "Value": 0
     },
     {
@@ -44,19 +36,23 @@
       "Value": 0
     },
     {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
       "Id": "iico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNClawsOfAttack.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNPackBeast.blp"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Claw of Ironaya (Use)"
+      "Value": "Brann's Expedition Pack"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Removes 1 Break Bar pip from a nearby boss (once per boss)."
+      "Value": "Unlosable Explorers' League pack holding Brann's expanded inventory, equipment slots, and talent tree."
     }
   ]
 }

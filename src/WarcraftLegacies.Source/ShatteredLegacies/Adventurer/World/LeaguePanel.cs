@@ -26,6 +26,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     internal static bool UseNewPanel = true;
     internal static bool IsOpen;
+    internal static bool ShowTalentsTab;
     internal static bool CloseInCombat; // Section 2 default: off
     internal static int Page;
     internal static bool Built;
@@ -39,6 +40,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static TextFrame _header;
     private static Button _closeBtn;
     private static Button _mountBtn;
+    private static Button _talentTabBtn;
 
     // 2 job rows
     private static TextFrame[] _jobL1 = new TextFrame[2];
@@ -164,8 +166,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _root = new Frame("BoxedText", ui, 10) { Width = PanelWidth, Height = PanelHeight, Visible = false };
       _root.SetAbsPoint(framepointtype.TopLeft, LeftX, TopY);
 
-      _header = MakeText(_root, 0.008f, -0.006f, 0.25f, 0.015f);
-      _mountBtn = MakeBtn(_root, 0.260f, -0.005f, 0.092f, 0.016f, "Mount: Ram", p => OnClick(p, LeagueDesk.ToggleMount));
+      _header = MakeText(_root, 0.008f, -0.006f, 0.195f, 0.015f);
+      _talentTabBtn = MakeBtn(_root, 0.205f, -0.005f, 0.072f, 0.016f, "Talents", p => OnClick(p, ToggleTalentsTab));
+      _mountBtn = MakeBtn(_root, 0.280f, -0.005f, 0.075f, 0.016f, "Ram", p => OnClick(p, LeagueDesk.ToggleMount));
       _closeBtn = MakeBtn(_root, 0.358f, -0.005f, 0.024f, 0.016f, "X", p => OnClick(p, () => SetOpen(false)));
 
       // 2 fixed Job rows
@@ -210,7 +213,57 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _oathText = MakeText(_root, 0.008f, -0.296f, 0.295f, 0.016f);
       _oathBtn = MakeBtn(_root, 0.308f, -0.295f, 0.074f, 0.017f, "Swear", p => OnClick(p, LeagueDesk.ClickSwearOath));
 
+      LeagueTalentTab.Build(_root);
       Refresh();
+    }
+
+    internal static void ToggleTalentsTab()
+    {
+      ShowTalentsTab = !ShowTalentsTab;
+      Refresh();
+    }
+
+    private static void SetBoardWidgetsVisible(bool show)
+    {
+      for (var i = 0; i < 2; i++)
+      {
+        _jobL1[i].Visible = show;
+        _jobL2[i].Visible = show;
+        if (!show)
+        {
+          _jobShow[i].Visible = false;
+          _jobGiveUp[i].Visible = false;
+        }
+      }
+
+      if (!show)
+      {
+        for (var k = 0; k < 3; k++) _choiceBtn[k].Visible = false;
+      }
+
+      _offerHead.Visible = show;
+      if (!show)
+      {
+        _prevBtn.Visible = false;
+        _nextBtn.Visible = false;
+      }
+
+      for (var i = 0; i < OffersPerPage; i++)
+      {
+        _offL1[i].Visible = show;
+        _offL2[i].Visible = show;
+        if (!show) _offAcc[i].Visible = false;
+      }
+
+      _digText.Visible = show;
+      if (!show)
+      {
+        _digShow.Visible = false;
+        _digGiveUp.Visible = false;
+      }
+
+      _oathText.Visible = show;
+      if (!show) _oathBtn.Visible = false;
     }
 
     private static List<Workshops.WorkshopEntry> _revivePicks = new();
@@ -272,6 +325,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       _closeBtn?.ReleaseFocus();
       _mountBtn?.ReleaseFocus();
+      _talentTabBtn?.ReleaseFocus();
+      LeagueTalentTab.ReleaseFocus();
       _prevBtn?.ReleaseFocus();
       _nextBtn?.ReleaseFocus();
       _digShow?.ReleaseFocus();
@@ -327,10 +382,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       var turn = GameTimeManager.Turn;
-      _header.Text = "|cffffcc00Explorers' League|r   Favor " + I2S(Favor.Get()) + "/" + I2S(AdventurerConfig.FavorCap)
-                     + "   Turn " + I2S(turn);
+      var unspent = Brann.BrannTalents.UnspentPoints();
+      _header.Text = "|cffffcc00Explorers' League|r  F:" + I2S(Favor.Get()) + "/" + I2S(AdventurerConfig.FavorCap)
+                     + "  T" + I2S(turn);
+      _talentTabBtn.Text = ShowTalentsTab ? "Board"
+        : (unspent > 0 ? "|cff60ff60Tal(" + I2S(unspent) + ")|r" : "Talents");
       _mountBtn.Visible = AdventurerState.GryphonUnlocked;
-      _mountBtn.Text = AdventurerState.UseGryphonMount ? "Mount: Gryphon" : "Mount: Ram";
+      _mountBtn.Text = AdventurerState.UseGryphonMount ? "Gryphon" : "Ram";
+
+      if (ShowTalentsTab)
+      {
+        SetBoardWidgetsVisible(false);
+        LeagueTalentTab.SetVisible(true);
+        LeagueTalentTab.RefreshLocal();
+        return;
+      }
+
+      LeagueTalentTab.SetVisible(false);
+      SetBoardWidgetsVisible(true);
 
       // 2 fixed Job rows
       var choosing = EventContracts.OpenChoice();

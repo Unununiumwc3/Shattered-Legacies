@@ -130,9 +130,10 @@ def main(args):
     data = rows()
     known = {r[0]: r for r in data}
     taken = {p.stem.lower() for f in ("UnitData", "AbilityData", "ItemData", "UpgradeData", "BuffData", "DoodadData", "DestructableData") for p in (MAP / f).glob("*.json")}
-    for folder in ("UnitData.patch3", "AbilityData.patch3"):
-        for old in (MAP / folder).glob("*.json"):
-            old.unlink()
+    for old in (MAP / "UnitData.patch3").glob("*.json"):
+        old.unlink()
+    for old in (MAP / "AbilityData.patch3").glob("AZ4*.json"):
+        old.unlink()
 
     digits = "0123456789abcdefghijklmnopqrstuvwxyz"
     n = 0

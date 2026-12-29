@@ -58,7 +58,8 @@ because they travel with the bot's pull request.
 | `MacroTools/UserInterface/Frames/Frame.cs` | `ReleaseFocus()` (a clicked button gives the keyboard back), `IgnoreMouse()` (clicks go through a text) for the tracker | 0.89.2 |
 | `Warcraft.Cartographer/Deserialization/AdvancedMapBuilder.cs`, `AdvancedMapBuilderOptions.cs`, `Variants/Patch3Data.cs`, `WarcraftLegacies.CLI/Commands/MapCommand.cs`, `Contexts/MapBuildContext.cs`, `MapCommandContext.cs` | the 3.0 data is the default for a map that has `.patch3` folders, `--variant classic` for the map without; `TitleSuffix` | 0.89.2 |
 | `mapdata/WarcraftLegacies/Imports/ArtifactBackdrop.fdf` | three text templates for the tracker (`TrackerTitle`, `TrackerLeft`, `TrackerRight`) | 0.89.2 |
-| `GameLogic/InfoQuests.cs` | added `TurieL`, `ZethHolyblade` (Brann Bronzebeard) and `Direfury` (Captain Marwyn) to `Thanks` (`[SL]`) | 0.89.2 |
+| `GameLogic/InfoQuests.cs` | added `TurieL`, `ZethHolyblade` (Brann Bronzebeard), `Direfury` (Captain Marwyn), and `Araven` (Brann Gryphon) to `Thanks` (`[SL]`) | 0.89.2 / 0.89.3 |
+| `MacroTools/GameTime/GameTimeDialog.cs` | `HiddenForPlayer`: hides the top-center Turn timer dialog locally for Brann so it does not cover the 3.0 talent/inventory window (`[SL]`) | 0.89.3 |
 | `Factions/Legion/Quests/QuestArgusControl.cs` | N87: yellow hint and minimap ping at Legion Teleporter on completion (`[SL]`) | 0.89.2 |
 | `Factions/Legion/Quests/QuestSummonLegion.cs` | N88: invoke `ArchimondeLandingEvent.LandAtSatyrnaar` right after `RescueGroup` (`[SL]`) | 0.89.2 |
 | `Factions/FelHorde/Mechanics/DemonGateBuff.cs` | `Shut`: a gate sends no demons while it is true (EV-2; the sealed gate of `DemonGates`) | 0.89.1 |

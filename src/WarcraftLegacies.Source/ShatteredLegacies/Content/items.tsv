@@ -49,18 +49,6 @@ I029	main	used	Tiny War Mill	tbar	Miscellaneous	ReplaceableTextures\CommandButto
 I0WG	main	used	Warglaives of Azzinoth	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNWarglaive_of_Azzinoth.blp	-	-
 ISGC	main	used	The Scarab Gong	ckng	Artifact	ReplaceableTextures/CommandButtons/BTNScarabMedal.blp	AIl2,vAQ1	-
 IYGL	main	used	Val'anyr, Hammer of Ancient Kings	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNNatureHammer.blp	A03X,AYGS	-
-IZ70	main	unused	Claw of Ironaya (Use)	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	AZ70	-
-IZ71	main	unused	Flash Powder	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNFlare.blp	AZ71	-
-IZ72	main	unused	Gnomish Net	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	AZ72	-
-IZ73	main	unused	Stoneform Charm	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	AZ73	-
-IZ74	main	unused	Titan Key	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	AZ74	-
-IZ75	main	unused	Signal Flare	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNSpy.blp	AZ75	-
-IZ76	main	unused	Cloak of Shadows	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	AZ76	-
-IZ77	main	unused	Lucky Compass	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	AZ77	-
-IZ78	main	unused	Flail of the Deep	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNThunderClap.blp	AZ78	-
-IZ79	main	unused	Battering Boots	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	AZ79	-
-IZ7a	main	unused	Lantern of the Deep	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	AZ7a	-
-IZ7b	main	unused	Purging Torch	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNDispelMagic.blp	AZ7b	-
 IZa0	main	used	Crest of Knowledge	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNMagicalCrystal.blp	AIi4	-
 IZa1	main	used	Sigil of Awakening	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNRunedBracers.blp	AIs4	-
 IZa2	main	used	Eye of Prophecy	ckng	Artifact	ReplaceableTextures\CommandButtons\BTNCrystalBall.blp	AIa4	-
@@ -85,12 +73,14 @@ IZj5	main	used	Highborne Relic	ches	Campaign	ReplaceableTextures\CommandButtons\
 IZj6	main	used	Tol'vir Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
 IZj7	main	used	Lost Kingdoms Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
 IZj8	main	used	Titan Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
+IZj9	main	used	Surveyor's Kit	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	AZj4	-
 IZja	main	used	Cloak of Shadows	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	AZjc	-
 IZjb	main	used	Lens of the Makers	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjc	main	used	Stitched Heart	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjd	main	used	Pocket Reactor	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZje	main	used	Tidestone of Golganneth	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjf	main	used	Abyssal Pearl	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
+IZjg	main	used	Field Flask	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	AZjm	-
 IZk0	main	used	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	AZkh	oZkb,oZo0
 IZk1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZki	oZkb,oZo0
 IZm0	main	used	Summon Cultist	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNEbonBladePeasant.blp	AZm9	uZm0

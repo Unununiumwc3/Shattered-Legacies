@@ -41,10 +41,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       }
 
       DrainsDone++;
-      // T7: remember skill levels before stripping 1 level
+      // T7: remember skill levels before stripping 1 level (Relic Savant is automatic, not a learned button)
       var qLvl = GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId);
       var wLvl = GetUnitAbilityLevel(hero, AdventurerConfig.BeaconAbilId);
-      var eLvl = GetUnitAbilityLevel(hero, AdventurerConfig.RelicSavantId);
       var rLvl = GetUnitAbilityLevel(hero, AdventurerConfig.WatcherAbilId);
 
       UnitStripHeroLevel(hero, 1);
@@ -53,7 +52,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       // the skills he had, the ultimate last.
       Relearn(hero, AdventurerConfig.BlunderbussId, qLvl);
       Relearn(hero, AdventurerConfig.BeaconAbilId, wLvl);
-      Relearn(hero, AdventurerConfig.RelicSavantId, eLvl);
       Relearn(hero, AdventurerConfig.WatcherAbilId, rLvl);
 
       var heroes = new List<unit>();

@@ -54,6 +54,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Diplomacy.Setup();
       Revival.Setup();
       DamageRules.Setup();
+      BrannTalents.Setup();
       BrannSpells.Setup();
       SaddleUp.Setup();
       Liberation.Setup(); // also for the support hero of a bot: he frees control points, he never owns one

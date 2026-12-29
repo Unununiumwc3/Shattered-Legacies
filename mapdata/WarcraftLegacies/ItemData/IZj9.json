@@ -1,6 +1,6 @@
 {
   "OldId": "sreg",
-  "NewId": "IZ74",
+  "NewId": "IZj9",
   "Unk": [
     0
   ],
@@ -8,12 +8,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Titan Key"
+      "Value": "Surveyor's Kit"
     },
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": "AZ74"
+      "Value": "AZj4"
     },
     {
       "Id": "igol",
@@ -46,17 +46,17 @@
     {
       "Id": "iico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNChestOfGold.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Titan Key"
+      "Value": "Surveyor's Kit"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Removes 1 Break Bar pip from a boss within 700 (no cooldown if none nearby)."
+      "Value": "Unlosable Explorers' League surveying tripod (no charges). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150. Works while mounted."
     }
   ]
 }

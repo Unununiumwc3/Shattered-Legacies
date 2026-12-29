@@ -1,6 +1,6 @@
 {
   "OldId": "sreg",
-  "NewId": "IZ79",
+  "NewId": "IZjg",
   "Unk": [
     0
   ],
@@ -8,12 +8,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Battering Boots"
+      "Value": "Field Flask"
     },
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": "AZ79"
+      "Value": "AZjm"
     },
     {
       "Id": "igol",
@@ -25,7 +25,7 @@
     },
     {
       "Id": "iuse",
-      "Value": 0
+      "Value": 3
     },
     {
       "Id": "iusa",
@@ -46,17 +46,17 @@
     {
       "Id": "iico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNBootsOfSpeed.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Battering Boots"
+      "Value": "Field Flask"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Dashes 350 forward along Brann's facing."
+      "Value": "Unlosable dwarven canteen (3 sips, or 5 with League Quartermaster). Restores 200 life and 60 mana over 10 s. Taking damage interrupts the sip. Refills at any League Workshop."
     }
   ]
 }

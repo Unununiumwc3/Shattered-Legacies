@@ -27,7 +27,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       Started = true;
       _quest = new JournalQuest("J1: A Map with Holes in It", Tell.GetText("j1.open"),
         "300 XP, 2 Favor, Excavator's Claw.",
-        "Complete the dig in Loch Modan (use Survey [D])",
+        "Complete the dig in Loch Modan (use your Surveyor's Kit)",
         "Show the relic to the smith in Ironforge",
         "Ride once with Saddle Up [F]");
 

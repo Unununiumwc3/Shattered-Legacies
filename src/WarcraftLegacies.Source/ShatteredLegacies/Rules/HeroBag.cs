@@ -15,6 +15,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     private static int _equipAbilId;
     private static int _statsAbilId;
     private static int _backpackItemId;
+    private static int _brannBackpackItemId;
+    private static int _talentTomeItemId;
     private static int _probeUnitId;
 
     private static bool _checked;
@@ -45,6 +47,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       _equipAbilId = FourCC("AEqu");
       _statsAbilId = FourCC("ASde");
       _backpackItemId = FourCC("ebua");
+      _brannBackpackItemId = FourCC("IZ1z");
+      _talentTomeItemId = FourCC("ttal");
       _probeUnitId = FourCC("Ugrk");
     }
 
@@ -93,7 +97,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       }
     }
 
-    // Checks whether the hero already holds the backpack item in its classic inventory.
+    // Checks whether the hero already holds a backpack item (ebua or IZ1z) in its classic inventory.
     internal static bool HasBackpack(unit hero)
     {
       if (hero == null || GetUnitTypeId(hero) == 0)
@@ -105,7 +109,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       for (var i = 0; i < ClassicSlots; i++)
       {
         var it = UnitItemInSlot(hero, i);
-        if (it != null && GetItemTypeId(it) == _backpackItemId)
+        if (it != null && IsBackpackId(GetItemTypeId(it)))
         {
           return true;
         }
@@ -114,9 +118,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       return false;
     }
 
-    // Gives the undroppable backpack item (Anya's Backpack, ebua) in the 3.0 map. In the normal map, does nothing
-    // and returns false (hero keeps its 6 classic slots). Never attaches AIni/AEqu directly to the hero unit.
-    internal static bool Give(unit hero)
+    internal static bool IsBackpackId(int itemId)
+    {
+      EnsureIds();
+      return itemId != 0 && (itemId == _backpackItemId || itemId == _brannBackpackItemId);
+    }
+
+    // Gives an undroppable backpack item (default ebua; pass IZ1z for Brann's own pack + talent tree) in the 3.0 map.
+    // In the normal map, does nothing and returns false. Never attaches AIni/AEqu/ASde directly to the hero unit.
+    internal static bool Give(unit hero, int backpackId = 0)
     {
       if (hero == null || GetUnitTypeId(hero) == 0 || !IsPatch3)
       {
@@ -135,15 +145,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
         UnitAddAbility(hero, _invId);
       }
 
-      var it = UnitAddItemById(hero, _backpackItemId);
+      var targetId = backpackId != 0 ? backpackId : _backpackItemId;
+      var it = UnitAddItemById(hero, targetId);
       if (it == null || GetItemTypeId(it) == 0)
       {
-        return false;
+        // Fallback to stock ebua if a custom pack id does not exist in this build
+        if (targetId != _backpackItemId)
+        {
+          it = UnitAddItemById(hero, _backpackItemId);
+        }
+
+        if (it == null || GetItemTypeId(it) == 0)
+        {
+          return false;
+        }
       }
 
       SetItemDroppable(it, false);
       SetItemPawnable(it, false);
       return true;
+    }
+
+    // Grants 1 native Patch 3.0 talent point via Tome of Talent (ttal powerup -> ATap).
+    internal static bool GrantTalentPoint(unit hero)
+    {
+      if (hero == null || GetUnitTypeId(hero) == 0 || !IsPatch3)
+      {
+        return false;
+      }
+
+      EnsureIds();
+      var tome = CreateItem(_talentTomeItemId, GetUnitX(hero), GetUnitY(hero));
+      if (tome == null || GetItemTypeId(tome) == 0)
+      {
+        return false;
+      }
+
+      return UnitAddItem(hero, tome);
     }
 
     // Returns the item equipped in equipment slot (0..8) in the 3.0 map, or null otherwise.
@@ -201,7 +239,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       EnsureIds();
       if (IsPatch3)
       {
-        Give(to);
+        var packId = 0;
+        for (var i = 0; i < ClassicSlots; i++)
+        {
+          var it = UnitItemInSlot(from, i);
+          if (it != null && IsBackpackId(GetItemTypeId(it)))
+          {
+            packId = GetItemTypeId(it);
+            break;
+          }
+        }
+
+        Give(to, packId);
         for (var s = 0; s < EquipmentSlots; s++)
         {
           var eq = BlzUnitItemInEquipmentSlot(from, s);
@@ -222,7 +271,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
           continue;
         }
 
-        if (GetItemTypeId(it) == _backpackItemId)
+        if (IsBackpackId(GetItemTypeId(it)))
         {
           continue;
         }
@@ -243,8 +292,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
         return false;
       }
 
-      EnsureIds();
-      return GetItemTypeId(it) == _backpackItemId;
+      return IsBackpackId(GetItemTypeId(it));
     }
 
     // Exposes the internal capability ids only for diagnostic inspection, never to be attached directly.

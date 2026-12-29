@@ -178,10 +178,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       return pipsLeft;
     }
 
-    // Pure Weak Point damage helper for headless testing (B 7.2 rule 4)
+    // Pure Weak Point damage helper for headless testing (B 7.2 rule 4 + Weak Point Savant talent)
     internal static float ComputeWeakPointDamage(float bossMaxHp, bool isBrannShot, float baseDamage)
     {
-      return isBrannShot ? bossMaxHp * BossConfig.WeakPointBrannPct : baseDamage * BossConfig.WeakPointAllyBonus;
+      return isBrannShot
+        ? bossMaxHp * Brann.BrannTalents.WeakPointBrannPct()
+        : baseDamage * Brann.BrannTalents.WeakPointAllyBonus();
     }
 
     // Pure Credit helper for headless testing (B 7.2 rule 8)
@@ -558,7 +560,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         return;
       }
 
-      var dur = durationOverride > 0f ? durationOverride : BossConfig.WeakPointDurationSec;
+      var dur = durationOverride > 0f ? durationOverride : Brann.BrannTalents.WeakPointDurationSec();
       enc.WeakPointOpen = true;
       enc.WeakPointShotUsed = false;
       enc.WeakPointEndsAt = enc.Clock + dur;
@@ -837,25 +839,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var dx = Cos(enc.BeamAngle);
       var dy = Sin(enc.BeamAngle);
 
-      // A8: Titan Watcher blocks boss beams -- anything behind the Watcher is safe; Watcher loses 5% max HP/s
+      // A8: Titan Watcher(s) block boss beams -- anything behind a Watcher is safe; Watcher loses 5% max HP/s (* Runed Carapace)
       var effLen = enc.BeamLength;
-      var watcher = AdventurerState.WatcherUnit;
-      var watcherBlocked = false;
-      if (AdventurerUtil.IsAlive(watcher))
+      unit blockingWatcher = null;
+      for (var wi = 0; wi < 2; wi++)
       {
-        var wvx = GetUnitX(watcher) - bx;
-        var wvy = GetUnitY(watcher) - by;
+        var wCand = wi == 0 ? AdventurerState.WatcherUnit : AdventurerState.WatcherUnit2;
+        if (!AdventurerUtil.IsAlive(wCand)) continue;
+        var wvx = GetUnitX(wCand) - bx;
+        var wvy = GetUnitY(wCand) - by;
         var wProj = wvx * dx + wvy * dy;
         var wPerp = wvx * dy - wvy * dx;
         if (wPerp < 0f) wPerp = -wPerp;
         if (wProj > 0f && wProj < effLen && wPerp <= BossConfig.BeamWidth * 0.75f)
         {
           effLen = wProj;
-          watcherBlocked = true;
-          var wMax = GetUnitState(watcher, UNIT_STATE_MAX_LIFE);
-          UnitDamageTarget(enc.Unit, watcher, wMax * 0.05f * BossConfig.BeamTickSec, false, false,
-            ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+          blockingWatcher = wCand;
         }
+      }
+
+      if (blockingWatcher != null)
+      {
+        var wMax = GetUnitState(blockingWatcher, UNIT_STATE_MAX_LIFE);
+        var wDmg = wMax * 0.05f * BossConfig.BeamTickSec * Brann.BrannTalents.WatcherBossAoeFactor();
+        UnitDamageTarget(enc.Unit, blockingWatcher, wDmg, false, false,
+          ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
       }
 
       for (var k = 0; k < 4; k++)
@@ -873,7 +881,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (!IsBossTarget(u) || (watcherBlocked && u == watcher))
+        if (!IsBossTarget(u) || (blockingWatcher != null && u == blockingWatcher))
         {
           continue;
         }
@@ -910,7 +918,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
         if (u == AdventurerState.Hero)
         {
-          dmg *= Digs.Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor();
+          dmg *= Digs.Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor()
+                 * Brann.BrannTalents.BossTelegraphTakenFactor();
+        }
+        else if (Brann.BrannTalentHooks.IsWatcher(u))
+        {
+          dmg *= Brann.BrannTalents.WatcherBossAoeFactor();
         }
 
         UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
@@ -1236,7 +1249,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
       if (u == AdventurerState.Hero)
       {
-        dmg *= Digs.Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor();
+        dmg *= Digs.Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor()
+               * Brann.BrannTalents.BossTelegraphTakenFactor();
+      }
+      else if (Brann.BrannTalentHooks.IsWatcher(u))
+      {
+        dmg *= Brann.BrannTalents.WatcherBossAoeFactor();
       }
 
       UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);

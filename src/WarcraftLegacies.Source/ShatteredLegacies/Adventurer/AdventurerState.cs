@@ -33,10 +33,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static bool Reviving;
 
     // Active kit state
+    internal static int RelicSavantRank;
     internal static unit BeaconUnit;
     internal static int BeaconLevel;
     internal static float BeaconExpiresAt;
     internal static unit WatcherUnit;
+    internal static unit WatcherUnit2;
     internal static bool WatcherSlamUsed;
     internal static bool Mounted;
     internal static bool GryphonUnlocked;
@@ -105,10 +107,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       LastWorkshopY = AdventurerConfig.IronforgeY;
       LastWorkshopName = "Ironforge";
       Reviving = false;
+      RelicSavantRank = 0;
       BeaconUnit = null;
       BeaconLevel = 0;
       BeaconExpiresAt = 0f;
       WatcherUnit = null;
+      WatcherUnit2 = null;
       WatcherSlamUsed = false;
       Mounted = false;
       GryphonUnlocked = false;

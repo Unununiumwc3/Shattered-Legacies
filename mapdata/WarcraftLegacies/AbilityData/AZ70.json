@@ -11,7 +11,7 @@
     },
     {
       "Id": "aite",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "alev",
@@ -20,17 +20,30 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Claw of Ironaya (Use)"
+      "Value": "Claw of Ironaya"
     },
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann Proxy)"
+      "Value": "(Brann D)"
     },
     {
       "Id": "aart",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNClawsOfAttack.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "D"
     },
     {
       "Id": "Ncl1",
@@ -86,13 +99,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Claw of Ironaya (Use)"
+      "Value": "Claw of Ironaya [|cffffcc00D|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Removes 1 Break Bar pip from a nearby boss (once per boss)."
+      "Value": "Gear [D]: Removes 1 Break Bar pip from a nearby boss (once per boss)."
     }
   ]
 }

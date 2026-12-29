@@ -379,6 +379,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
           JournalJ1.NoteWorkshopVisited(e.Name);
           JournalStop2.NoteKalimdorWorkshop(e.Name);
+          Loadout.RefillFieldFlask(AdventurerState.Hero, true);
         }
       }
     }
@@ -456,9 +457,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       CommandButtons.Text(AdventurerConfig.DigButtonId, 10, Dig.HasActive ? "Your dig" : "Start a dig",
         Dig.HasActive ? Dig.Describe() + "|n|nClick to ping the search area."
-          : "The League sends you to a dig site: relics, experience and Favor. Survey [D] leads you to the spot.", "");
+          : "The League sends you to a dig site: relics, experience and Favor. Your Surveyor's Kit leads you to the spot.", "");
       CommandButtons.Text(AdventurerConfig.OddJobButtonId, 11, OddJobs.HasActive ? "Your Odd Job" : "Take an Odd Job",
-        OddJobs.HasActive ? OddJobs.Describe() : "Quiet work: find boundary stones with Survey [D]. 1 Favor, 15 gold, no fights.", "");
+        OddJobs.HasActive ? OddJobs.Describe() : "Quiet work: find boundary stones with your Surveyor's Kit. 1 Favor, 15 gold, no fights.", "");
 
       var specLabel = Smith.SpecialtyLabelForWorkshop(e.Name, out var specTip, out _);
       CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, specLabel != "");

@@ -26,6 +26,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
     private static trigger _pickupTrig;
     private static AiRepeat _syncTask;
+    private static AiRepeat _essentialTask;
+    private static bool _starterTrinketGranted;
 
     internal static void Setup()
     {
@@ -43,12 +45,160 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       TriggerAddAction(_pickupTrig, () => AiApi.Safe("brann pickup guard", OnAnyPickup));
       _syncTask = AiApi.Every("brann loadout sync", 1f, SyncFromEngineBag);
+      _essentialTask = AiApi.Every("brann essentials", 5f, EnsureEssentialItems);
     }
 
     internal static void Stop()
     {
       _syncTask?.Stop();
       _syncTask = null;
+      _essentialTask?.Stop();
+      _essentialTask = null;
+    }
+
+    internal static bool IsEssentialItem(int itemId)
+    {
+      AdventurerConfig.EnsureIds();
+      return itemId != 0 && (HeroBag.IsBackpackId(itemId)
+                             || itemId == AdventurerConfig.SurveyKitItemId
+                             || itemId == AdventurerConfig.FieldFlaskItemId);
+    }
+
+    // Grants Brann's 3 unlosable starter items (Backpack, Surveyor's Kit, Field Flask) + starter trinket on E.
+    internal static void GrantStarterKit(unit hero)
+    {
+      if (hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      AdventurerConfig.EnsureIds();
+      EnsureEssentialItemsFor(hero);
+
+      if (HeroBag.IsPatch3 && !_starterTrinketGranted && EquippedItemIds[EquipCatalog.SlotTrinket] == 0)
+      {
+        _starterTrinketGranted = true;
+        EquippedItemIds[EquipCatalog.SlotTrinket] = AdventurerConfig.StarterTrinketItemId;
+        GiveAndWear(hero, AdventurerConfig.StarterTrinketItemId);
+        Gadgets.SyncCommandBar(hero);
+      }
+    }
+
+    internal static void EnsureEssentialItems()
+    {
+      if (!AdventurerState.Active || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        return;
+      }
+
+      EnsureEssentialItemsFor(AdventurerState.Hero);
+    }
+
+    internal static void EnsureEssentialItemsFor(unit hero)
+    {
+      if (hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      AdventurerConfig.EnsureIds();
+      if (HeroBag.IsPatch3)
+      {
+        HeroBag.Give(hero, AdventurerConfig.BrannBackpackItemId);
+      }
+
+      EnsureSingleItem(hero, AdventurerConfig.SurveyKitItemId, 0);
+      EnsureSingleItem(hero, AdventurerConfig.FieldFlaskItemId, Brann.BrannTalents.FieldFlaskMaxSips());
+    }
+
+    private static void EnsureSingleItem(unit hero, int itemId, int initialCharges)
+    {
+      var found = 0;
+      for (var i = 0; i < 6; i++)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it == null || GetItemTypeId(it) != itemId) continue;
+        found++;
+        if (found > 1)
+        {
+          RemoveItem(it);
+        }
+        else
+        {
+          SetItemDroppable(it, false);
+          SetItemPawnable(it, false);
+        }
+      }
+
+      if (found > 0)
+      {
+        return;
+      }
+
+      MakeRoomForEssential(hero);
+      var added = UnitAddItemById(hero, itemId);
+      if (added != null)
+      {
+        SetItemDroppable(added, false);
+        SetItemPawnable(added, false);
+        if (initialCharges > 0)
+        {
+          SetItemCharges(added, initialCharges);
+        }
+      }
+    }
+
+    private static void MakeRoomForEssential(unit hero)
+    {
+      var free = 0;
+      for (var i = 0; i < 6; i++)
+      {
+        if (UnitItemInSlot(hero, i) == null) free++;
+      }
+
+      if (free > 0) return;
+
+      for (var i = 5; i >= 0; i--)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it == null) continue;
+        if (!IsEssentialItem(GetItemTypeId(it)))
+        {
+          SetItemDroppable(it, true);
+          UnitRemoveItem(hero, it);
+          SetItemPosition(it, GetUnitX(hero), GetUnitY(hero));
+          return;
+        }
+      }
+    }
+
+    internal static void RefillFieldFlask(unit hero, bool announce)
+    {
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        return;
+      }
+
+      AdventurerConfig.EnsureIds();
+      var maxSips = Brann.BrannTalents.FieldFlaskMaxSips();
+      for (var i = 0; i < 6; i++)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it != null && GetItemTypeId(it) == AdventurerConfig.FieldFlaskItemId)
+        {
+          if (GetItemCharges(it) < maxSips)
+          {
+            SetItemCharges(it, maxSips);
+            if (announce && AdventurerState.IsHuman)
+            {
+              AdventurerUtil.FloatText(GetUnitX(hero), GetUnitY(hero),
+                "Field Flask refilled (" + I2S(maxSips) + ")", 120, 230, 255, 1.8f);
+            }
+          }
+
+          return;
+        }
+      }
     }
 
     internal static void NoteCombat()
@@ -186,10 +336,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return false;
       }
 
+      Gadgets.NoteGearEquipped(itemId);
       if (hero != null && HeroBag.IsPatch3)
       {
         GiveAndWear(hero, itemId);
-        Gadgets.SyncBagProxies(hero);
+        Gadgets.SyncCommandBar(hero);
       }
 
       EquipEffects.Reapply(hero);
@@ -214,7 +365,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           RemoveItem(worn);
         }
 
-        Gadgets.SyncBagProxies(hero);
+        Gadgets.SyncCommandBar(hero);
       }
 
       EquipEffects.Reapply(hero);
@@ -249,6 +400,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return false;
       }
 
+      Gadgets.NoteGearEquipped(itemId);
       if (hero != null && HeroBag.IsPatch3)
       {
         var worn = HeroBag.Unequip(hero, slot);
@@ -258,7 +410,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         }
 
         GiveAndWear(hero, itemId);
-        Gadgets.SyncBagProxies(hero);
+        Gadgets.SyncCommandBar(hero);
       }
 
       EquipEffects.Reapply(hero);
@@ -313,7 +465,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       for (var i = 0; i < 6; i++)
       {
         var it = UnitItemInSlot(hero, i);
-        if (it != null && GetItemTypeId(it) != 0 && !HeroBag.IsBackpackItem(it) && !Gadgets.IsProxyItem(GetItemTypeId(it)))
+        if (it != null && GetItemTypeId(it) != 0 && !IsEssentialItem(GetItemTypeId(it)))
         {
           SetItemDroppable(it, false);
           SavedClassicItemIds.Add(GetItemTypeId(it));
@@ -329,7 +481,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return;
       }
 
-      HeroBag.Give(hero);
+      EnsureEssentialItemsFor(hero);
       for (var i = 0; i < SavedClassicItemIds.Count; i++)
       {
         var id = SavedClassicItemIds[i];
@@ -365,9 +517,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           }
         }
 
-        Gadgets.SyncBagProxies(hero);
+        Gadgets.SyncCommandBar(hero);
       }
 
+      Brann.BrannTalents.ReapplyStaticStats(hero);
       EquipEffects.Reapply(hero);
     }
 
@@ -420,10 +573,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           }
         }
 
+        if (EquippedItemIds[s] != id)
+        {
+          Gadgets.NoteGearEquipped(id);
+        }
+
         EquippedItemIds[s] = id;
       }
 
-      Gadgets.SyncBagProxies(hero);
+      Gadgets.SyncCommandBar(hero);
       EquipEffects.Reapply(hero);
     }
 
@@ -505,6 +663,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       Cores.Clear();
       SavedClassicItemIds.Clear();
       LastCombatClock = -99f;
+      _starterTrinketGranted = false;
+      Gadgets.LastEquippedGearId = 0;
     }
   }
 }

@@ -20,111 +20,137 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     private static Dictionary<string, float> _cooldownUntil = new();
     private static Dictionary<unit, float> _cloakedUntil = new();
     private static HashSet<BossEncounter> _clawUsedOnBoss = new();
-    private static Dictionary<string, int> _proxyItemByEquip;
-    private static Dictionary<string, int> _proxyAbilByEquip;
-    private static Dictionary<int, string> _equipByProxyAbil;
-    private static HashSet<int> _allProxyItems;
+    private static Dictionary<string, int> _barAbilByEquip;
+    private static Dictionary<int, string> _equipByBarAbil;
+    private static HashSet<string> _trinketEquips;
+    private static int _shownEAbil;
+    private static int _shownDAbil;
+    internal static int LastEquippedGearId;
     private static AiRepeat _cloakTask;
 
-    internal static void EnsureProxyMaps()
+    internal static void EnsureBarMaps()
     {
-      if (_proxyItemByEquip != null)
+      if (_barAbilByEquip != null)
       {
         return;
       }
 
-      _proxyItemByEquip = new Dictionary<string, int>();
-      _proxyAbilByEquip = new Dictionary<string, int>();
-      _equipByProxyAbil = new Dictionary<int, string>();
-      _allProxyItems = new HashSet<int>();
-      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x" };
-      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b" };
+      _barAbilByEquip = new Dictionary<string, int>();
+      _equipByBarAbil = new Dictionary<int, string>();
+      _trinketEquips = new HashSet<string> { "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1y" };
+      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x", "IZ1y" };
+      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c" };
       for (var i = 0; i < eqs.Length; i++)
       {
-        var iid = FourCC("IZ7" + suf[i]);
         var aid = FourCC("AZ7" + suf[i]);
-        _proxyItemByEquip[eqs[i]] = iid;
-        _proxyAbilByEquip[eqs[i]] = aid;
-        _equipByProxyAbil[aid] = eqs[i];
-        _allProxyItems.Add(iid);
+        _barAbilByEquip[eqs[i]] = aid;
+        _equipByBarAbil[aid] = eqs[i];
       }
     }
 
-    internal static bool IsProxyItem(int itemId)
+    internal static bool IsProxyItem(int itemId) => false;
+
+    internal static bool IsCommandBarAbility(int abilId)
     {
-      EnsureProxyMaps();
-      return _allProxyItems.Contains(itemId);
+      EnsureBarMaps();
+      return _equipByBarAbil.ContainsKey(abilId);
     }
 
-    internal static bool IsProxyAbility(int abilId)
-    {
-      EnsureProxyMaps();
-      return _equipByProxyAbil.ContainsKey(abilId);
-    }
+    internal static bool IsProxyAbility(int abilId) => IsCommandBarAbility(abilId);
 
-    internal static void OnProxyAbilityCast(unit hero, int abilId)
+    internal static void OnProxyAbilityCast(unit hero, int abilId) => OnCommandBarCast(hero, abilId);
+
+    internal static void OnCommandBarCast(unit hero, int abilId)
     {
-      EnsureProxyMaps();
-      if (_equipByProxyAbil.TryGetValue(abilId, out var eqStr))
+      EnsureBarMaps();
+      if (_equipByBarAbil.TryGetValue(abilId, out var eqStr))
       {
         ActivateGadget(EquipCatalog.GetByStr(eqStr));
       }
     }
 
-    // Section 9 & User Decision #2: each worn active trinket/gear places a usable proxy item in Brann's classic bag
-    internal static void SyncBagProxies(unit hero)
+    internal static void NoteGearEquipped(int itemId)
+    {
+      var def = EquipCatalog.Get(itemId);
+      if (def != null && def.HasActive && def.Slot != EquipCatalog.SlotTrinket)
+      {
+        LastEquippedGearId = itemId;
+      }
+    }
+
+    internal static int CurrentEAbilityId() => _shownEAbil;
+    internal static int CurrentDAbilityId() => _shownDAbil;
+
+    // 0.89.2: Direct E (trinket) and D (active gear) command-bar buttons on Brann (replaces IZ7* bag proxies).
+    // If two active gear pieces are worn, the one equipped last holds D.
+    internal static void SyncCommandBar(unit hero)
     {
       if (!AdventurerUtil.IsAlive(hero) || !HeroBag.IsPatch3)
       {
         return;
       }
 
-      EnsureProxyMaps();
+      EnsureBarMaps();
       EquipCatalog.EnsureLoaded();
-      var wanted = new HashSet<int>();
+      var wantE = 0;
+      var wantD = 0;
+      var firstGear = 0;
+
       for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
       {
-        var d = EquipCatalog.Get(Loadout.EquippedItemIds[i]);
-        if (d != null && d.HasActive && _proxyItemByEquip.TryGetValue(d.IdStr, out var pid))
+        var id = Loadout.EquippedItemIds[i];
+        var d = EquipCatalog.Get(id);
+        if (d == null || !d.HasActive)
         {
-          wanted.Add(pid);
+          continue;
         }
-      }
 
-      // Remove stale proxy items
-      var present = new HashSet<int>();
-      for (var s = 0; s < 6; s++)
-      {
-        var it = UnitItemInSlot(hero, s);
-        if (it == null) continue;
-        var tid = GetItemTypeId(it);
-        if (!_allProxyItems.Contains(tid)) continue;
-        if (!wanted.Contains(tid) || present.Contains(tid))
+        if (!_barAbilByEquip.TryGetValue(d.IdStr, out var aid))
         {
-          RemoveItem(it);
+          continue;
+        }
+
+        if (_trinketEquips.Contains(d.IdStr))
+        {
+          wantE = aid;
         }
         else
         {
-          present.Add(tid);
+          if (firstGear == 0) firstGear = aid;
+          if (id == LastEquippedGearId) wantD = aid;
         }
       }
 
-      // Add missing proxy items for worn active equipment
-      for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
+      if (wantD == 0)
       {
-        var d = EquipCatalog.Get(Loadout.EquippedItemIds[i]);
-        if (d != null && d.HasActive && _proxyItemByEquip.TryGetValue(d.IdStr, out var pid) && !present.Contains(pid))
+        wantD = firstGear;
+      }
+
+      // Remove any AZ7* ability not wanted on E or D
+      foreach (var kv in _equipByBarAbil)
+      {
+        var aid = kv.Key;
+        if (aid != wantE && aid != wantD && GetUnitAbilityLevel(hero, aid) > 0)
         {
-          var added = UnitAddItemById(hero, pid);
-          if (added != null)
-          {
-            SetItemDroppable(added, false);
-            SetItemPawnable(added, false);
-            present.Add(pid);
-          }
+          UnitRemoveAbility(hero, aid);
         }
       }
+
+      if (wantE != 0 && GetUnitAbilityLevel(hero, wantE) <= 0)
+      {
+        UnitAddAbility(hero, wantE);
+      }
+
+      if (wantD != 0 && GetUnitAbilityLevel(hero, wantD) <= 0)
+      {
+        UnitAddAbility(hero, wantD);
+      }
+
+      _shownEAbil = wantE;
+      _shownDAbil = wantD;
     }
+
+    internal static void SyncBagProxies(unit hero) => SyncCommandBar(hero);
 
     internal static void Setup()
     {
@@ -305,8 +331,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         if (targetBoss == null || (def.IdStr == "IZ1k" && _clawUsedOnBoss.Contains(targetBoss)))
         {
           _cooldownUntil[def.IdStr] = 0f;
-          EnsureProxyMaps();
-          if (_proxyAbilByEquip.TryGetValue(def.IdStr, out var paid))
+          EnsureBarMaps();
+          if (_barAbilByEquip.TryGetValue(def.IdStr, out var paid))
           {
             BlzEndUnitAbilityCooldown(hero, paid);
           }
@@ -381,22 +407,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
       else if (def.IdStr == "IZ1w")
       {
-        // Lantern of the Deep: heals Brann & Watcher 25% HP
+        // Lantern of the Deep: heals Brann & Watcher(s) 25% HP
         var max = GetUnitState(hero, UNIT_STATE_MAX_LIFE);
         var next = GetUnitState(hero, UNIT_STATE_LIFE) + max * 0.25f;
         SetUnitState(hero, UNIT_STATE_LIFE, next < max ? next : max);
-        var w = AdventurerState.WatcherUnit;
-        if (AdventurerUtil.IsAlive(w))
-        {
-          var wMax = GetUnitState(w, UNIT_STATE_MAX_LIFE);
-          var wNext = GetUnitState(w, UNIT_STATE_LIFE) + wMax * 0.25f;
-          SetUnitState(w, UNIT_STATE_LIFE, wNext < wMax ? wNext : wMax);
-        }
+        HealWatcherPct(AdventurerState.WatcherUnit, 0.25f);
+        HealWatcherPct(AdventurerState.WatcherUnit2, 0.25f);
       }
-      else if (def.IdStr == "IZ1m")
+      else if (def.IdStr == "IZ1m" || def.IdStr == "IZ1y")
       {
-        // Flash Powder: enemies within 250 cannot attack for 1.25 s
-        Dazzle(Near(hx, hy, 250f), 1.25f);
+        // Flash Powder (1.25 s) / starter Weathered Flash Powder (0.9 s): enemies within 250 cannot attack
+        Dazzle(Near(hx, hy, 250f), def.IdStr == "IZ1y" ? 0.90f : 1.25f);
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", hx, hy));
       }
       else if (def.IdStr == "IZ1n")
@@ -422,14 +443,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
       else if (def.IdStr == "IZ1x")
       {
-        // Purging Torch: burns every harmful effect off him and off the Watcher
+        // Purging Torch: burns every harmful effect off him and off the Watcher(s)
         UnitRemoveBuffs(hero, false, true);
-        if (AdventurerUtil.IsAlive(AdventurerState.WatcherUnit))
-        {
-          UnitRemoveBuffsEx(AdventurerState.WatcherUnit, false, true, true, true, false, false, false); // not its timed life
-        }
+        CleanseWatcher(AdventurerState.WatcherUnit);
+        CleanseWatcher(AdventurerState.WatcherUnit2);
 
         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\InnerFire\\InnerFireTarget.mdl", hero, "origin"));
+      }
+    }
+
+    private static void HealWatcherPct(unit w, float pct)
+    {
+      if (!AdventurerUtil.IsAlive(w)) return;
+      var wMax = GetUnitState(w, UNIT_STATE_MAX_LIFE);
+      var wNext = GetUnitState(w, UNIT_STATE_LIFE) + wMax * pct;
+      SetUnitState(w, UNIT_STATE_LIFE, wNext < wMax ? wNext : wMax);
+    }
+
+    private static void CleanseWatcher(unit w)
+    {
+      if (AdventurerUtil.IsAlive(w))
+      {
+        UnitRemoveBuffsEx(w, false, true, true, true, false, false, false);
       }
     }
 

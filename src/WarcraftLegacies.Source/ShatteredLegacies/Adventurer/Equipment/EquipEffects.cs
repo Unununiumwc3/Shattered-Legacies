@@ -37,9 +37,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
     internal static int SpeedBonus() => (int)_appliedSpeed;
 
-    // Goggles (Relic/Titan): Survey cooldown -1 s (3 s -> 2 s)
-    internal static float SurveyCooldownSec() =>
-      Loadout.IsEquipped("IZ17") || Loadout.IsEquipped("IZ1e") ? 2.0f : 3.0f;
+    // Goggles (Relic/Titan): Survey cooldown -1 s (3 s -> 2 s); Master Archaeologist halves it
+    internal static float SurveyCooldownSec()
+    {
+      var baseCd = Loadout.IsEquipped("IZ17") || Loadout.IsEquipped("IZ1e") ? 2.0f : 3.0f;
+      return baseCd * BrannTalents.SurveyCooldownScale();
+    }
 
     // Eye of the Makers (Titan head): reveals traps and hidden doors within 600
     internal static bool RevealsTraps() => Loadout.IsEquipped("IZ1e");
@@ -61,9 +64,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       return baseSec;
     }
 
-    // Ram-Leather Boots (Relic/Titan): mounting takes 2 s instead of 3 s
-    internal static float MountChannelSec() =>
-      Loadout.IsEquipped("IZ1a") || Loadout.IsEquipped("IZ1h") ? 2.0f : AdventurerConfig.SaddleChannelSec;
+    // Ram-Leather Boots (Relic/Titan): mounting takes 2 s; Trailblazer reduces by 1 s (min 1 s)
+    internal static float MountChannelSec()
+    {
+      var sec = Loadout.IsEquipped("IZ1a") || Loadout.IsEquipped("IZ1h") ? 2.0f : AdventurerConfig.SaddleChannelSec;
+      sec -= BrannTalents.MountChannelReduction();
+      return sec < 1.0f ? 1.0f : sec;
+    }
 
     // Ley-Walker's Boots (Titan feet): no slowing by cold or mud
     internal static bool SlowImmune() => Loadout.IsEquipped("IZ1h");
@@ -175,6 +182,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         _appliedRange = wantRange;
       }
 
+      wantAtkSpd += BrannTalentHooks.VolleyAttackSpeedBonus();
       if (wantAtkSpd != _appliedAtkSpd)
       {
         if (_baseAtkCd <= 0f)

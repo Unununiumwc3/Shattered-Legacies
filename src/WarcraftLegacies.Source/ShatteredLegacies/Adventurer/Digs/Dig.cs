@@ -395,7 +395,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
     internal static string Describe() => Anchors.SiteNames[SiteIndex]
       + (IsOverseas ? " (overseas, 3F)" : "")
-      + ": " + (SiteRevealed ? TypeName(SiteType) : "search with Survey [D]");
+      + ": " + (SiteRevealed ? TypeName(SiteType) : "search with Surveyor's Kit");
 
     internal static void ReportStatus()
     {
@@ -405,7 +405,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
-      var stage = SiteRevealed ? "active (" + TypeName(SiteType) + ")" : "search with Survey [D]";
+      var stage = SiteRevealed ? "active (" + TypeName(SiteType) + ")" : "search with Surveyor's Kit";
       var ov = IsOverseas ? " [overseas: 3 Favor]" : "";
       Tell.NoteBrann("Dig Site: " + Anchors.SiteNames[SiteIndex] + " [" + Anchors.ThemeNames[ThemeIndex] + "]" + ov + " -- " + stage + ".");
     }
@@ -817,10 +817,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
           if (!hit && AdventurerUtil.DistSq(hx, hy, fxX, fxY) <= 120f * 120f)
           {
             hit = true;
-            var dmg = GetUnitState(hero, UNIT_STATE_MAX_LIFE) * 0.12f * Relics.TrapAndBossFactor();
+            var dmg = GetUnitState(hero, UNIT_STATE_MAX_LIFE) * 0.12f * Relics.TrapAndBossFactor() * BrannTalents.BossTelegraphTakenFactor();
             var life = GetUnitState(hero, UNIT_STATE_LIFE) - dmg;
             SetUnitState(hero, UNIT_STATE_LIFE, life > 1f ? life : 1f);
-            SaddleUp.OnHeroDamaged();
+            SaddleUp.OnHeroDamaged(dmg);
           }
         }
 
@@ -842,14 +842,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       Cue.Play(Cue.Relic, AdventurerState.Owner);
       Favor.Add(favor, "Dig at " + siteName);
       var hero = AdventurerState.Hero;
+      var digXp = R2I(AdventurerConfig.DigXp * BrannTalents.DigXpMult());
       if (AdventurerUtil.IsAlive(hero))
       {
-        AddHeroXP(hero, AdventurerConfig.DigXp, true);
+        AddHeroXP(hero, digXp, true);
       }
 
       Relics.Award(theme);
+      var bonusChance = BrannTalents.DigBonusRelicChancePct();
+      var gotExtra = bonusChance > 0 && GetRandomInt(1, 100) <= bonusChance;
+      if (gotExtra)
+      {
+        Relics.Award(theme);
+      }
+
       var countInTheme = Relics.Counts[theme];
-      var label = Anchors.ThemeNames[theme] + " Relic (" + I2S(countInTheme) + " of " + I2S(Relics.PiecesPerCollection) + ")";
+      var label = Anchors.ThemeNames[theme] + " Relic (" + I2S(countInTheme) + " of " + I2S(Relics.PiecesPerCollection) + ")"
+                  + (gotExtra ? " +Bonus Relic!" : "");
       AdventurerUtil.FloatText(rx, ry, label, 255, 220, 90, 3.0f);
       var relicFx = AddSpecialEffect(BrightFx, rx, ry);
       AdventurerUtil.After(3.0f, "dig relic visual", () => DestroyEffect(relicFx));
@@ -858,7 +867,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       JournalJ1.NoteDigCompleted(siteName);
       JournalStop2.NoteKalimdorDig(siteName);
       ContractEngine.NotifyDigCompleted(siteName);
-      Tell.NoteBrann("Dig complete at " + siteName + "! +" + I2S(AdventurerConfig.DigXp) + " XP, +"
+      Tell.NoteBrann("Dig complete at " + siteName + "! +" + I2S(digXp) + " XP, +"
                      + I2S(favor) + " Favor, " + label + ".");
 
       // B1: restore paused personal dig if a contract dig preempted it

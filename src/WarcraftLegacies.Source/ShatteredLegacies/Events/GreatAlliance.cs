@@ -36,6 +36,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     internal static Team Alliance; // the team
     internal static bool Standing;  // the Great Alliance exists
     internal static bool InTruce;   // broken, truce running
+    internal static float TruceSecondsLeft => InTruce && _truceTimer != null ? TimerGetRemaining(_truceTimer) : 0f;
     internal static bool AtWar;     // broken, truce over
 
     private static timer _clock;    // game time (started at map init)
@@ -236,7 +237,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       TimerStart(_truceTimer, end - now, false, () => AiApi.Safe("truce over", EndTruce));
       _truceDialog = CreateTimerDialog(_truceTimer);
       TimerDialogSetTitle(_truceDialog, "Truce");
-      TimerDialogDisplay(_truceDialog, true);
+      if (!Adventurer.AdventurerState.Active || !Adventurer.AdventurerState.IsHuman
+          || GetLocalPlayer() != Adventurer.AdventurerState.Owner)
+      {
+        TimerDialogDisplay(_truceDialog, true);
+      }
       var minutes = R2I((end - now + 30f) / 60f);
       var lead = customIntro ?? "|cffff6666The Great Alliance is broken!|r The southern kingdoms go their own way.";
       Tell(lead + " The North and the South Alliance keep a truce for " + I2S(minutes)
