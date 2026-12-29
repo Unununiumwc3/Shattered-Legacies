@@ -46,10 +46,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
     // 0.89.2: Brann's notes come one after the other (NoteGap), the same line not twice, at most four wait: ten lines at once
     // covered half the screen. What must be read NOW (a boss casts, an ambush) goes through Now().
     private const float NoteGap = 2.5f;
+    private const float HintGap = 20.0f;
     private const int MaxWaiting = 4;
     private static List<string> _notes = new();
+    private static List<string> _hints = new();
     private static float _noteRest;
+    private static float _hintRest;
     private static string _lastNote = "";
+
+    // Section 8: non-urgent hints wait until the last hint is 20 s old, and never arrive in combat (hit within 10 s)
+    internal static void Hint(string text)
+    {
+      if (!AdventurerState.IsHuman || AdventurerState.Owner == null || string.IsNullOrEmpty(text))
+      {
+        return;
+      }
+
+      var inCombat = Brann.BrannSpells.LastHeroHit >= 0f && AdventurerState.Clock - Brann.BrannSpells.LastHeroHit < 10f;
+      if (_hintRest <= 0f && !inCombat && _hints.Count == 0)
+      {
+        ShowHint(text);
+      }
+      else if (!_hints.Contains(text))
+      {
+        if (_hints.Count >= MaxWaiting) _hints.RemoveAt(0);
+        _hints.Add(text);
+      }
+    }
+
+    private static void ShowHint(string text)
+    {
+      _hintRest = HintGap;
+      DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 10f, "|cffffe080" + Loc.Get(text) + "|r");
+    }
 
     internal static void NoteBrann(string text)
     {
@@ -103,6 +132,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
           var next = _notes[0];
           _notes.RemoveAt(0);
           ShowNote(next);
+        }
+      }
+
+      if (_hintRest > 0f)
+      {
+        _hintRest -= dt;
+      }
+
+      if (_hintRest <= 0f && _hints.Count > 0 && AdventurerState.Owner != null)
+      {
+        var inCombat = Brann.BrannSpells.LastHeroHit >= 0f && AdventurerState.Clock - Brann.BrannSpells.LastHeroHit < 10f;
+        if (!inCombat)
+        {
+          var next = _hints[0];
+          _hints.RemoveAt(0);
+          ShowHint(next);
         }
       }
     }

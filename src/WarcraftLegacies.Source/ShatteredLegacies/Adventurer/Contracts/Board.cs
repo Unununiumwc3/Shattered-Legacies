@@ -147,12 +147,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
+      var gold = GetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD);
       var labels = new List<string>();
       for (var i = 0; i < eligible.Count; i++)
       {
         var d = eligible[i];
-        var fee = AidLedger.AdjustedFee(client, ContractSize.Fee(d.Size), out _);
-        labels.Add(d.Title + " (" + I2S(fee) + "g)");
+        var fee = AidLedger.AdjustedFee(client, ContractSize.Fee(d.Size), out var blocksLarge);
+        var label = d.Title + ", " + I2S(fee) + "g: " + LeagueDesk.ClientRewardNote(d);
+        if (blocksLarge && d.Size == ContractSize.Large)
+        {
+          label += " [blocked by Aid Ledger]";
+        }
+        else if (gold < fee)
+        {
+          label += " [needs " + I2S(fee) + "g, you have " + I2S(gold) + "]";
+        }
+
+        labels.Add(label);
       }
 
       MenuDialog.Show(client, "Commission Explorers' League (Fee held in escrow)", labels, idx =>
@@ -167,23 +178,42 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     private static void OpenSweetenerMenu(player client, ContractDef def)
     {
       var pid = GetPlayerId(client);
-      var labels = new List<string> { "No Sweetener" };
       var canOpenDoors = Locks.CanUseSweetener(pid, "open_doors");
-      if (canOpenDoors)
+      if (!canOpenDoors)
       {
-        labels.Add("Open Doors (free routes on your land for 8 turns)");
+        // A10: skip empty 1-option dialog and always show exact failure reason if Post returns null
+        var posted = ContractEngine.Post(client, def.Code, "none", false, out var why);
+        if (posted == null && !string.IsNullOrEmpty(why))
+        {
+          Cue.Play(Cue.Error, client);
+          Tell.Note(client, why);
+        }
+
+        return;
       }
+
+      var labels = new List<string>
+      {
+        "No Sweetener",
+        "Open Doors (free routes on your land for 8 turns)"
+      };
 
       MenuDialog.Show(client, "Choose Sweetener for " + def.Title, labels, idx =>
       {
-        var sw = idx == 1 && canOpenDoors ? "open_doors" : "none";
-        ContractEngine.Post(client, def.Code, sw, false);
+        var sw = idx == 1 ? "open_doors" : "none";
+        var posted = ContractEngine.Post(client, def.Code, sw, false, out var why);
+        if (posted == null && !string.IsNullOrEmpty(why))
+        {
+          Cue.Play(Cue.Error, client);
+          Tell.Note(client, why);
+        }
       });
     }
 
-    // Good bot factions post when they have 3x the fee (B 5, 5.2, 5.3). 0.89.2: ONE new posting per turn -- all of them at
-    // once filled the screen and the board; the next turn starts with the faction after the last one. A cry for help
-    // (regional contract) goes first.
+    private static bool _starterPosted;
+
+    // D13 / Correction H: one League-funded starter contract in turn 1 (0 gold taken from client),
+    // then regular bot postings from turn 3 onward.
     private static void TickBotClients()
     {
       if (!AdventurerState.Active || !AdventurerState.IsHuman)
@@ -192,6 +222,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       var turn = GameTimeManager.Turn;
+      if (!_starterPosted && turn >= 1)
+      {
+        PostStarterContract();
+      }
+
       if (turn < 3 || turn == _lastBotCheckTurn)
       {
         return;
@@ -202,6 +237,69 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         BotRound(turn, false);
       }
+    }
+
+    internal static bool PostStarterContract()
+    {
+      if (_starterPosted || !AdventurerState.Active || !AdventurerState.IsHuman)
+      {
+        return false;
+      }
+
+      player client = null;
+      var isIronforge = false;
+      for (var i = 0; i < 24; i++)
+      {
+        var p = Player(i);
+        if (Diplomacy.IsIronforgeAlive(p) && Diplomacy.MayHire(p))
+        {
+          client = p;
+          isIronforge = true;
+          break;
+        }
+      }
+
+      if (client == null)
+      {
+        // Nearest eligible good faction if Ironforge is unavailable
+        var bestDist = 1e14f;
+        for (var i = 0; i < 24; i++)
+        {
+          var p = Player(i);
+          if (!Diplomacy.MayHire(p))
+          {
+            continue;
+          }
+
+          var hasHome = ContractSites.HomeOf(p, out var hx, out var hy);
+          var d = hasHome ? AdventurerUtil.DistSq(AdventurerConfig.IronforgeX, AdventurerConfig.IronforgeY, hx, hy) : 1e12f;
+          if (d < bestDist)
+          {
+            bestDist = d;
+            client = p;
+          }
+        }
+      }
+
+      if (client == null)
+      {
+        return false;
+      }
+
+      var code = isIronforge && AiApi.IsBot(client) ? "DW-6" : "OP-1";
+      var inst = ContractEngine.Post(client, code, "none", false, out _, true);
+      if (inst == null && code != "OP-1")
+      {
+        inst = ContractEngine.Post(client, "OP-1", "none", false, out _, true);
+      }
+
+      if (inst != null)
+      {
+        _starterPosted = true;
+        return true;
+      }
+
+      return false;
     }
 
     private static int _nextBot;

@@ -84,7 +84,7 @@
       "Id": "acdn",
       "Level": 1,
       "Type": 2,
-      "Value": 15.0
+      "Value": 0.0
     },
     {
       "Id": "amcs",
@@ -101,7 +101,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "After a 3-second mount channel, Brann rides at 400 speed until he attacks, casts or takes damage (15 s cooldown after dismounting). Upgrades to a flying Gryphon after Wings of Alterac. Not usable in dungeons or boss arenas."
+      "Value": "After a 3-second mount channel, Brann rides at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas."
     }
   ]
 }

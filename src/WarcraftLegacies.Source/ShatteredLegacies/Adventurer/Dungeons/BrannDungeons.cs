@@ -5,6 +5,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar;
 
@@ -41,6 +42,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
     private static bool[] _leverDone = new bool[3];
     private static float _exitStandSec;
     private static AiRepeat _tickTask;
+    private static Npc _divingBell;
 
     internal static void Setup()
     {
@@ -49,6 +51,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         return;
       }
 
+      EnsureDivingBell();
       _tickTask = AiApi.Every("brann dungeons", 1f, Tick);
     }
 
@@ -59,8 +62,49 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         ExitNazjatar(false);
       }
 
+      if (_divingBell != null)
+      {
+        NpcManager.Remove(_divingBell);
+        _divingBell = null;
+      }
+
       _tickTask?.Stop();
       _tickTask = null;
+    }
+
+    // A11: explicit clickable Diving Bell button at the coast instead of auto-pulling Brann in on proximity
+    internal static void EnsureDivingBell()
+    {
+      if (_divingBell != null || !AdventurerState.IsHuman)
+      {
+        return;
+      }
+
+      AdventurerConfig.EnsureIds();
+      _divingBell = NpcManager.Spawn("naza.bell", "Diving Bell (3 Favor)", AdventurerConfig.DockMasterUnitId,
+        EntryX + 180f, EntryY, "", false, null, OnDivingBellClicked);
+    }
+
+    internal static void OnDivingBellClicked()
+    {
+      if (!AdventurerState.IsHuman || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        return;
+      }
+
+      if (BrannInsideNazjatar || NazjatarClosedForBrann || NazjatarFallback.IsPermanentFallbackActive || NazjatarAlarmBot.IsAwake)
+      {
+        Tell.NoteBrann("The Diving Bell cannot descend right now.");
+        return;
+      }
+
+      if (!HasTidestone(AdventurerState.Hero))
+      {
+        Tell.NoteBrann("The Diving Bell needs the Tidestone of Golganneth (3 Favor to descend).");
+        return;
+      }
+
+      TryEnterNazjatar();
     }
 
     // Called from VoidDungeons.Open(dungeon) BEFORE the fallback opens the gates (B 8.4)
@@ -200,17 +244,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       var hx = GetUnitX(hero);
       var hy = GetUnitY(hero);
 
-      // Check Diving Bell entrance at Zin-Azshari mosaic circle (-4556, 1400)
-      // (while Azshara's host is awake the gate itself stands open for everybody: no diving bell, no second Behemoth)
-      if (!BrannInsideNazjatar && !NazjatarClosedForBrann && !NazjatarFallback.IsPermanentFallbackActive
-          && !NazjatarAlarmBot.IsAwake)
-      {
-        if (AdventurerUtil.DistSq(hx, hy, EntryX, EntryY) <= 260f * 260f && HasTidestone(hero))
-        {
-          TryEnterNazjatar();
-          return;
-        }
-      }
+      // A11: Diving Bell entry is now button-driven (OnDivingBellClicked); no proximity auto-pull or 1-s Favor spam.
 
       // If Nazjatar Alarm Bot is awake, Brann can enter to pull 3 tide-gate levers and send them home (B 8.7)
       if (NazjatarAlarmBot.IsAwake || NazjatarAlarmBot.LandingsActive)
@@ -272,16 +306,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
     private static void SpawnEncounter()
     {
       AdventurerConfig.EnsureIds();
-      BossFrame.Spawn(
+      System.Action<BossEncounter> tick = null;
+      if (Features.BrannNewBosses)
+      {
+        tick = BossesStop3.TickBehemoth;
+      }
+
+      var enc = BossFrame.Spawn(
         "B11b", "Blackwater Behemoth", AdventurerConfig.BossBehemothId, 3, false, false,
         BehemothX, BehemothY, 800f, AdventurerConfig.CoreBehemothId,
-        "b11b.wake", "b11b.bar", "b11b.die", null, _ =>
+        "b11b.wake", "b11b.bar", "b11b.die", tick, _ =>
         {
+          BossesStop3.CleanupBehemoth();
           if (NazjatarAlarmBot.IsAwake || NazjatarAlarmBot.LandingsActive)
           {
             NazjatarAlarmBot.GoHomeNow("The Blackwater Behemoth has fallen!");
           }
         });
+      if (Features.BrannNewBosses && enc != null)
+      {
+        BossesStop3.InitBehemoth(enc);
+      }
     }
 
     // 0.89.1: also when the naga wake -- the creeps go out of the way and come back unhurt when the gates shut
@@ -324,6 +369,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
 
     private static void CleanupEncounterUnits()
     {
+      BossesStop3.CleanupBehemoth();
       BossFrame.Dismiss("B11b"); // the Behemoth belongs to his visit
       for (var i = 0; i < _encounterUnits.Count; i++)
       {

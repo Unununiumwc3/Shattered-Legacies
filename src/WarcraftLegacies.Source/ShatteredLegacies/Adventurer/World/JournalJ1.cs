@@ -27,14 +27,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       Started = true;
       _quest = new JournalQuest("J1: A Map with Holes in It", Tell.GetText("j1.open"),
         "300 XP, 2 Favor, Excavator's Claw.",
-        "Complete a dig in Loch Modan (use Survey [D])",
-        "Visit a League Workshop",
-        "Mount up with Saddle Up [F] or take a travel route");
-
-      if (HeroBag.IsPatch3)
-      {
-        Tell.PlayKey(AdventurerState.Owner, "bag.tip");
-      }
+        "Complete the dig in Loch Modan (use Survey [D])",
+        "Show the relic to the smith in Ironforge",
+        "Ride once with Saddle Up [F]");
 
       if (!Dig.HasActive)
       {
@@ -56,20 +51,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       {
         DidLochModanDig = true;
         _quest?.StepDone(0);
+        Tell.Hint("Show your relic to the smith in Ironforge.");
         CheckDone();
       }
     }
 
-    internal static void NoteWorkshopVisited(string workshopName)
+    internal static void NoteIronforgeSmithVisited()
     {
-      if (!Started || Completed || DidWorkshop)
+      if (!Started || Completed || DidWorkshop || !DidLochModanDig)
       {
         return;
       }
 
       DidWorkshop = true;
       _quest?.StepDone(1);
+      Tell.Hint("Try Saddle Up [F] to ride at 400 speed.");
       CheckDone();
+    }
+
+    // Kept for callers that report visiting a workshop (does NOT auto-complete J1 step 2 on spawn!)
+    internal static void NoteWorkshopVisited(string workshopName)
+    {
+      if (workshopName == "Ironforge" && DidLochModanDig)
+      {
+        NoteIronforgeSmithVisited();
+      }
     }
 
     internal static void NoteMounted()

@@ -22,12 +22,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal const float StandardCircleDelay = 2.0f;
     internal const int MaxTelegraphsPerArena = 12;
 
-    // Break Bar & Weak Point (B 7.2 rules 3 & 4)
-    internal const float NonBrannStunIcdSec = 20f;
-    internal const float WeakPointDurationSec = 3.0f;
+    // Break Bar & Weak Point (Section 7)
+    internal const float NonBrannStunIcdSec = 5f;
+    internal const float WeakPointDurationSec = 4.0f;
+    internal const float BarStunDurationSec = 4.0f;
     internal const float WeakPointBrannPct = 0.04f;   // 4% of boss max HP on Brann's next shot
     internal const float WeakPointAllyBonus = 1.25f;  // +25% ally damage while Weak Point open
-    internal const float BrannDeathBossHealPct = 0.50f;
+    internal const float BrannDeathBossHealPct = 0.25f;
 
     // Phase gates (B 7.2 rule 5)
     internal const float PhaseGate1Pct = 0.66f;

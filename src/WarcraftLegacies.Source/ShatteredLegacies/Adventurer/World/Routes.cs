@@ -37,6 +37,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal const string Ship = "units\\creeps\\HumanTransportShip\\HumanTransportShip.mdl";
     internal const string Gryphon = "units\\human\\GryphonRider\\GryphonRider.mdl";
     internal const string Zeppelin = "units\\creeps\\GoblinZeppelin\\GoblinZeppelin.mdl";
+    internal const string Portal = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl";
     private const float WaterLevel = 38f; // height of the sea (Environment.json, WaterHeight 1)
     private const string Cloud = "Abilities\\Spells\\Human\\CloudOfFog\\CloudOfFog.mdl";
 
@@ -49,6 +50,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static List<float> _py = new();
     private static float _length;
     internal static bool CrossedOnce;
+    internal static int TravelSecondsLeft;
+    internal static string TravelDestName = "";
 
     internal static bool Busy => _channelling || AdventurerState.InTransit;
 
@@ -113,7 +116,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R3", NameA = "Menethil Harbour", NameB = "Howling Fjord",
         Ax = 12992f, Ay = -2048f, Bx = 6528f, By = 14848f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N02J_HOWLING_FJORDS,
-        FavorCost = 2, DurationSec = 30f, LineKey = "dock.r1",
+        FavorCost = 2, DurationSec = 30f, LineKey = "dock.r3",
         Vehicle = Ship,
         Way = new[]
         {
@@ -127,7 +130,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R4", NameA = "Stormwind Harbour", NameB = "Borean Tundra",
         Ax = 7872f, Ay = -10016f, Bx = -8608f, By = 15456f,
         CpA = UNIT_N010_STORMWIND_CITY, CpB = UNIT_N00G_BOREAN_TUNDRA,
-        FavorCost = 2, DurationSec = 40f, LineKey = "dock.r1",
+        FavorCost = 2, DurationSec = 40f, LineKey = "dock.r4",
         Vehicle = Ship,
         Way = new[]
         {
@@ -141,14 +144,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R8", NameA = "Gadgetzan", NameB = "Uldum",
         Ax = -7904f, Ay = -13952f, Bx = -14784f, By = -18496f,
         CpA = UNIT_N05C_GADGETZAN, CpB = UNIT_N05C_GADGETZAN,
-        FavorCost = 3, DurationSec = 25f, LineKey = "dock.r5"
+        FavorCost = 3, DurationSec = 25f, LineKey = "dock.r8"
       });
       _defs.Add(new RouteDef
       {
         Id = "R10", NameA = "Menethil Harbour", NameB = "Boralus",
         Ax = 12992f, Ay = -2048f, Bx = 5088f, By = -7584f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N01W_BORALUS,
-        FavorCost = 2, DurationSec = 25f, LineKey = "dock.r1",
+        FavorCost = 2, DurationSec = 25f, LineKey = "dock.r10",
         Vehicle = Ship,
         Way = new[]
         {
@@ -161,7 +164,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Id = "R11", NameA = "Dalaran", NameB = "Area 52",
         Ax = 8960f, Ay = 5312f, Bx = 1152f, By = -22208f,
         CpA = UNIT_N01B_DALARAN, CpB = UNIT_N07Q_AREA_52,
-        FavorCost = 3, DurationSec = 10f, LineKey = "dock.r6"
+        FavorCost = 3, DurationSec = 10f, LineKey = "dock.r11", Vehicle = Portal
       });
     }
 
@@ -172,6 +175,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         InitTable();
         return _defs.Count;
       }
+    }
+
+    internal static bool SkipCamera;
+
+    internal static void SkipCameraFollow()
+    {
+      SkipCamera = true;
     }
 
     internal static RouteDef GetRoute(int idx)
@@ -310,6 +320,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         }
 
         AdventurerState.InTransit = true;
+        TravelDestName = destName;
+        TravelSecondsLeft = R2I(travelSec);
+        SkipCamera = false;
         AdventurerUtil.Hide(hero);
         BuildWay(r, fromA);
         BeginFlight(r, travelSec, () => Arrive(hero, tx, ty, destName, destCp));
@@ -350,7 +363,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static void BeginFlight(RouteDef r, float seconds, System.Action arrived)
     {
       EndFlight();
-      var flying = r.Vehicle != Ship;
+      var flying = r.Vehicle != Ship && r.Vehicle != Portal;
       var x = _px[0];
       var y = _py[0];
       _vehicleFx = AddSpecialEffect(r.Vehicle, x, y);
@@ -363,6 +376,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       TimerStart(_flight, 0.03f, true, () => AiApi.Safe("brann journey", () =>
       {
         elapsed += 0.03f;
+        var rem = R2I(seconds - elapsed + 0.99f);
+        TravelSecondsLeft = rem > 0 ? rem : 0;
         if (elapsed >= seconds)
         {
           RemoveLocation(ground);
@@ -371,20 +386,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           return;
         }
 
-        PointAt(_length * elapsed / seconds, out x, out y, out var angle);
-        MoveLocation(ground, x, y);
-        // the height of the ground differs a little between computers: only the picture depends on it
-        var z = GetLocationZ(ground); // of the sea bed, where there is water
-        z = (z < WaterLevel ? WaterLevel : z) + (flying ? 320f : 0f);
-        BlzSetSpecialEffectPosition(_vehicleFx, x, y, z);
-        BlzSetSpecialEffectYaw(_vehicleFx, angle);
-        if (_cloudFx != null)
+        if (r.Vehicle != Portal)
         {
-          BlzSetSpecialEffectPosition(_cloudFx, x, y, z - 120f);
+          PointAt(_length * elapsed / seconds, out x, out y, out var angle);
+          MoveLocation(ground, x, y);
+          // the height of the ground differs a little between computers: only the picture depends on it
+          var z = GetLocationZ(ground); // of the sea bed, where there is water
+          z = (z < WaterLevel ? WaterLevel : z) + (flying ? 320f : 0f);
+          BlzSetSpecialEffectPosition(_vehicleFx, x, y, z);
+          BlzSetSpecialEffectYaw(_vehicleFx, angle);
+          if (_cloudFx != null)
+          {
+            BlzSetSpecialEffectPosition(_cloudFx, x, y, z - 120f);
+          }
         }
 
+        // Section 9: camera follows for at most the first 2 s (free afterwards; Esc skips picture early, never the timer)
         pan -= 0.03f;
-        if (pan <= 0f)
+        if (!SkipCamera && elapsed <= 2.0f && pan <= 0f)
         {
           pan = 0.25f;
           if (GetLocalPlayer() == AdventurerState.Owner)
@@ -397,6 +416,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static void EndFlight()
     {
+      TravelSecondsLeft = 0;
       if (_flight != null)
       {
         PauseTimer(_flight);

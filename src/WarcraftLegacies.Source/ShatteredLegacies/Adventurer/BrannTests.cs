@@ -130,6 +130,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         return true;
       }
 
+      if (what == "long")
+      {
+        Features.BrannLongContracts = !Features.BrannLongContracts;
+        Say(p, "|cffffcc00-testkit long:|r long contracts are now "
+               + (Features.BrannLongContracts ? "ON (new contracts keep cut stages)." : "OFF (simple contracts)."));
+        return true;
+      }
+
+      if (what == "sounds")
+      {
+        Cue.PlayAllTest(p);
+        return true;
+      }
+
+      if (what == "oath")
+      {
+        var standing = Loyalty.FormatStandingShort(6);
+        var can = Oath.CanSwearManual(out var why);
+        var sworn = AdventurerState.SwornTeam != null ? " (Sworn to " + AdventurerState.SwornTeam.Name + ")" : "";
+        Say(p, "|cffffcc00-testkit oath:|r " + standing + sworn + (can ? " [ready]" : " [" + why + "]"));
+        return true;
+      }
+
+      if (what == "oath now")
+      {
+        var ok = Oath.Swear();
+        Say(p, ok ? "|cffffcc00-testkit oath now:|r Brann swore to " + AdventurerState.SwornTeamName + "."
+          : "|cffff6600-testkit oath now:|r could not swear (already sworn or no eligible team).");
+        return true;
+      }
+
+      if (what == "brannall")
+      {
+        StartBrannAll(p);
+        return true;
+      }
+
       if (what == "bt1") { RunBt1(p, x, y); return true; }
       if (what == "bt2") { RunBt2(p, x, y); return true; }
       if (what == "bt3") { RunBt3(p, x, y); return true; }
@@ -527,6 +564,138 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       BlzSetHeroProperName(imp, "Brann Bronzebeard");
       _spawned.Add(imp);
       Say(p, "|cffffcc00bt9 (T9 impostor):|r spawned P15 Brann copy (passive to you). Check that your units ignore him.");
+    }
+
+    private static AiRepeat _brannAllRepeat;
+    private static int _brannAllStep;
+    private static int _brannAllPass;
+    private static int _brannAllFail;
+
+    // 0.89.2: unattended in-game sweep of digs, contracts, and bosses logged to dump (Section 12).
+    private static void StartBrannAll(player p)
+    {
+      if (!AdventurerState.IsHuman || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        Say(p, "|cffff6600-testkit brannall:|r requires a living human Brann.");
+        return;
+      }
+
+      _brannAllRepeat?.Stop();
+      _brannAllStep = 0;
+      _brannAllPass = 0;
+      _brannAllFail = 0;
+      AiApi.LogPin("brannall start");
+      Say(p, "|cffffcc00-testkit brannall:|r starting unattended sweep (results go to dump).");
+
+      _brannAllRepeat = AiApi.Every("testkit brannall", 1.5f, () => StepBrannAll(p));
+    }
+
+    private static void StepBrannAll(player p)
+    {
+      if (!AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        _brannAllRepeat?.Stop();
+        _brannAllRepeat = null;
+        AiApi.LogPin("brannall aborted: hero dead");
+        return;
+      }
+
+      ContractCatalogue.EnsureLoaded();
+      var totalContracts = ContractCatalogue.All.Count;
+      var totalDigs = Anchors.SiteCount;
+      var step = _brannAllStep++;
+
+      if (step < totalDigs)
+      {
+        var name = Anchors.SiteNames[step];
+        var ok = Dig.StartDigBySiteName(name);
+        if (ok)
+        {
+          Dig.CancelActive();
+          _brannAllPass++;
+        }
+        else
+        {
+          _brannAllFail++;
+          AiApi.LogPin("brannall FAIL dig=" + name);
+        }
+
+        return;
+      }
+
+      var cIdx = step - totalDigs;
+      if (cIdx < totalContracts)
+      {
+        var def = ContractCatalogue.All[cIdx];
+        var client = FindFirstGoodPlayer();
+        if (client != null)
+        {
+          var inst = ContractEngine.Post(client, def.Code, "", true);
+          if (inst != null)
+          {
+            var accepted = ContractEngine.Accept(inst.Id);
+            if (accepted)
+            {
+              ContractEngine.EndContract(inst, ContractStatus.Void);
+              _brannAllPass++;
+            }
+            else
+            {
+              ContractEngine.EndContract(inst, ContractStatus.Void);
+              _brannAllFail++;
+              AiApi.LogPin("brannall FAIL accept=" + def.Code);
+            }
+          }
+          else
+          {
+            AiApi.LogPin("brannall SKIP post=" + def.Code);
+          }
+        }
+
+        return;
+      }
+
+      var bIdx = cIdx - totalContracts;
+      if (bIdx < 4)
+      {
+        BossEncounter enc = null;
+        if (bIdx == 0) enc = BossesStop2.WakeIronaya(0);
+        else if (bIdx == 1) enc = BossesStop2.WakeStitches(0, 0);
+        else if (bIdx == 2) enc = BossesStop2.WakeThermaplugg(0);
+        else if (bIdx == 3) enc = BossesStop2.WakeSivara();
+        if (enc != null)
+        {
+          _brannAllPass++;
+          BossFrame.ResetForTest();
+        }
+        else
+        {
+          _brannAllFail++;
+          AiApi.LogPin("brannall FAIL boss=" + I2S(bIdx));
+        }
+
+        return;
+      }
+
+      _brannAllRepeat?.Stop();
+      _brannAllRepeat = null;
+      var msg = "brannall done: pass=" + I2S(_brannAllPass) + " fail=" + I2S(_brannAllFail);
+      AiApi.LogPin(msg);
+      Say(p, "|cffffcc00-testkit brannall:|r " + msg);
+    }
+
+    private static player FindFirstGoodPlayer()
+    {
+      for (var i = 0; i < 24; i++)
+      {
+        var q = Player(i);
+        if (Slot.Diplomacy.MayHire(q))
+        {
+          return q;
+        }
+      }
+
+      return null;
     }
 
     // T10: BlzSetAbility...LevelField readback test

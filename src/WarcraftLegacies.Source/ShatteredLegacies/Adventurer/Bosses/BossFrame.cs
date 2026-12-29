@@ -7,6 +7,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 {
@@ -40,6 +41,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal float NextAttack1At;
     internal float NextAttack2At;
     internal float NextCircleAt;
+    internal float BaseFullHp;
+    internal int ScaledPlayers;
+    internal float StunEndsAt;
+    internal float LastBarFloatAt;
 
     // Break Bar state
     internal bool BarOpen;
@@ -203,7 +208,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
 
       var idx = tier < 0 ? 0 : (tier > 3 ? 3 : tier);
-      var hp = (int)(BossConfig.TierHp[idx] * BossConfig.BossPower * (localMode ? BossConfig.LocalModeHpFactor : 1f));
+      var fullHp = BossConfig.TierHp[idx] * BossConfig.BossPower * (localMode ? BossConfig.LocalModeHpFactor : 1f);
+      var players = CountPlayersNear(x, y, 1500f);
+      if (players < 1)
+      {
+        players = 1;
+      }
+
+      var hpFactor = Features.BrannNewBosses ? HelperHpFactor(players) : 1f;
+      var hp = (int)(fullHp * hpFactor);
       var atk = (int)(BossConfig.TierAttack[idx] * BossConfig.BossPower);
 
       var u = AdventurerUtil.SpawnRoamer(unitTypeId, x, y, 270f);
@@ -227,6 +240,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         BreakLine = breakLine,
         FallLine = fallLine,
         Alive = true,
+        BaseFullHp = fullHp,
+        ScaledPlayers = players,
         NextAttack1At = 6f,
         NextAttack2At = 12f,
         NextCircleAt = 8f,
@@ -309,9 +324,57 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       return false;
     }
 
-    // Called from Revival.cs when Brann dies (B 2.5: active boss heals 50%)
+    internal static bool ApplyingWeakPointBurst;
+
+    internal static bool IsBarOpen(unit u)
+    {
+      if (u == null)
+      {
+        return false;
+      }
+
+      for (var i = 0; i < Active.Count; i++)
+      {
+        var e = Active[i];
+        if (e.Alive && e.BarOpen && e.Unit == u)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    internal static bool HasOpenBarNear(unit hero)
+    {
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        return false;
+      }
+
+      var hx = GetUnitX(hero);
+      var hy = GetUnitY(hero);
+      for (var i = 0; i < Active.Count; i++)
+      {
+        var e = Active[i];
+        if (e.Alive && e.BarOpen && AdventurerUtil.IsAlive(e.Unit)
+            && AdventurerUtil.DistSq(hx, hy, GetUnitX(e.Unit), GetUnitY(e.Unit)) <= 1200f * 1200f)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    // Called from Revival.cs when Brann dies (D4: only the boss within 1500 heals, by 25%)
     internal static void OnBrannDied()
     {
+      var hero = AdventurerState.Hero;
+      var hasPos = hero != null && GetUnitTypeId(hero) != 0;
+      var hx = hasPos ? GetUnitX(hero) : 0f;
+      var hy = hasPos ? GetUnitY(hero) : 0f;
+
       for (var i = 0; i < Active.Count; i++)
       {
         var e = Active[i];
@@ -320,8 +383,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           continue;
         }
 
+        if (hasPos && AdventurerUtil.DistSq(hx, hy, GetUnitX(e.Unit), GetUnitY(e.Unit)) > 1500f * 1500f)
+        {
+          continue;
+        }
+
         var maxHp = GetUnitState(e.Unit, UNIT_STATE_MAX_LIFE);
-        var next = GetUnitState(e.Unit, UNIT_STATE_LIFE) + maxHp * BossConfig.BrannDeathBossHealPct;
+        var next = GetUnitState(e.Unit, UNIT_STATE_LIFE) + maxHp * 0.25f;
         SetUnitState(e.Unit, UNIT_STATE_LIFE, next < maxHp ? next : maxHp);
       }
     }
@@ -335,12 +403,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         return false;
       }
 
-      // If Weak Point is open and this is Brann's shot, trigger 4% max HP burst (B 7.2 rule 4)
+      // If Weak Point is open and this is Brann's shot, trigger 4% max HP burst (A14: excluded from Relic Savant)
       if (fromBrann && enc.WeakPointOpen && !enc.WeakPointShotUsed && AdventurerUtil.IsAlive(AdventurerState.Hero))
       {
         enc.WeakPointShotUsed = true;
         var burst = ComputeWeakPointDamage(GetUnitState(enc.Unit, UNIT_STATE_MAX_LIFE), true, 0f);
+        ApplyingWeakPointBurst = true;
         UnitDamageTarget(AdventurerState.Hero, enc.Unit, burst, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+        ApplyingWeakPointBurst = false;
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl", GetUnitX(enc.Unit), GetUnitY(enc.Unit)));
         Tell.Now("Weak Point hit! (" + I2S(R2I(burst)) + " damage)");
         return true;
@@ -375,16 +445,69 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         }
 
         OpenWeakPoint(enc);
+        if (Features.BrannNewBosses)
+        {
+          StunBoss(enc, BossConfig.BarStunDurationSec);
+        }
+
+        Cue.PlayNear(Cue.BarBreak, GetUnitX(enc.Unit), GetUnitY(enc.Unit));
         var cb = enc.BarOnFinish;
         enc.BarOnFinish = null;
         cb?.Invoke(0f);
       }
       else
       {
+        var hitStep = enc.BarMaxPips - enc.BarPipsLeft;
+        Cue.PlayNear(Cue.BarHit, GetUnitX(enc.Unit), GetUnitY(enc.Unit), 1500f, hitStep);
+        FloatBarPips(enc);
         NoteFight(enc, enc.Name + " Break Bar: " + I2S(enc.BarPipsLeft) + " left.");
       }
 
       return true;
+    }
+
+    internal static float HelperHpFactor(int players)
+    {
+      if (players <= 1) return 0.40f;
+      if (players == 2) return 0.70f;
+      return 1.00f;
+    }
+
+    internal static int HelperBarPips(float x, float y)
+    {
+      var others = CountOtherPlayersNear(x, y, 1500f);
+      return others >= 2 ? 5 : 3;
+    }
+
+    internal static void StunBoss(BossEncounter enc, float seconds)
+    {
+      if (enc == null || !enc.Alive || !AdventurerUtil.IsAlive(enc.Unit))
+      {
+        return;
+      }
+
+      PauseUnit(enc.Unit, true);
+      var until = enc.Clock + seconds;
+      if (until > enc.StunEndsAt)
+      {
+        enc.StunEndsAt = until;
+      }
+    }
+
+    private static void FloatBarPips(BossEncounter enc)
+    {
+      if (enc == null || !enc.BarOpen || !AdventurerUtil.IsAlive(enc.Unit))
+      {
+        return;
+      }
+
+      var s = "";
+      for (var i = 0; i < enc.BarMaxPips; i++)
+      {
+        s += i < enc.BarPipsLeft ? "|cff50c8ffO|r" : "|cff444444.|r";
+      }
+
+      AdventurerUtil.FloatText(GetUnitX(enc.Unit), GetUnitY(enc.Unit), "[" + s + "]", 80, 200, 255, 1.1f);
     }
 
     internal static void StartBreakBar(BossEncounter enc, int pips, float durationSec, bool phaseGate, Action<float> onFinish)
@@ -394,17 +517,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         return;
       }
 
+      var actualPips = Features.BrannNewBosses
+        ? HelperBarPips(GetUnitX(enc.Unit), GetUnitY(enc.Unit))
+        : (pips < 1 ? 1 : pips);
+
       enc.BarOpen = true;
-      enc.BarMaxPips = pips < 1 ? 1 : pips;
-      enc.BarPipsLeft = enc.BarMaxPips;
+      enc.BarMaxPips = actualPips;
+      enc.BarPipsLeft = actualPips;
       enc.BarEndsAt = enc.Clock + durationSec;
+      enc.LastBarFloatAt = enc.Clock;
       enc.BarOnFinish = onFinish;
       enc.InPhaseGate = phaseGate && !enc.LocalMode;
-      if (enc.InPhaseGate)
+      // E8: never make the boss invulnerable while the bar is open (Q cannot target invulnerable units);
+      // DamageRules applies 90% damage reduction to all hits while IsBarOpen(dst) is true.
+
+      // Section 7: when a Break Bar opens, Q is ready at once
+      if (Features.BrannNewBosses && AdventurerUtil.IsAlive(AdventurerState.Hero))
       {
-        SetUnitInvulnerable(enc.Unit, true);
+        BlzEndUnitAbilityCooldown(AdventurerState.Hero, AdventurerConfig.BlunderbussId);
       }
 
+      FloatBarPips(enc);
+      Cue.PlayNear(Cue.BarOpen, GetUnitX(enc.Unit), GetUnitY(enc.Unit));
       NoteFight(enc, enc.Name + " casts! Interrupt with Blunderbuss [Q], " + I2S(enc.BarMaxPips) + (enc.BarMaxPips == 1 ? " hit." : " hits."));
     }
 
@@ -417,16 +551,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
     }
 
-    internal static void OpenWeakPoint(BossEncounter enc)
+    internal static void OpenWeakPoint(BossEncounter enc, float durationOverride = 0f)
     {
       if (enc == null || !enc.Alive)
       {
         return;
       }
 
+      var dur = durationOverride > 0f ? durationOverride : BossConfig.WeakPointDurationSec;
       enc.WeakPointOpen = true;
       enc.WeakPointShotUsed = false;
-      enc.WeakPointEndsAt = enc.Clock + BossConfig.WeakPointDurationSec;
+      enc.WeakPointEndsAt = enc.Clock + dur;
       if (enc.WeakPointFx != null)
       {
         DestroyEffect(enc.WeakPointFx);
@@ -435,19 +570,36 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       enc.WeakPointFx = AddSpecialEffectTarget("Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl", enc.Unit, "overhead");
     }
 
-    // Standard delayed telegraph circle (T2: 350 radius, 2.0 s, max 12 active per arena)
-    internal static void TelegraphCircle(BossEncounter enc, float x, float y, float radius, float delay, float heroFlatDmg)
+    // D6: true-shape red-orange warning (12 lights at exact circle radius, >= 1.2 s)
+    internal static void TelegraphCircle(BossEncounter enc, float x, float y, float radius, float delay, float heroFlatDmg, Action<int> onResult = null)
     {
       if (enc == null || !enc.Alive || enc.ActiveTelegraphs >= BossConfig.MaxTelegraphsPerArena)
       {
         return;
       }
 
+      var d = delay < 1.2f ? 1.2f : delay;
       enc.ActiveTelegraphs++;
-      var fx = AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl", x, y);
-      AdventurerUtil.After(delay, "brann boss circle", () =>
+      Cue.PlayNear(Cue.BossWarn, x, y);
+      var ring = new List<effect>();
+      ring.Add(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl", x, y));
+      if (Features.BrannNewBosses)
       {
-        DestroyEffect(fx);
+        for (var k = 0; k < 12; k++)
+        {
+          var a = k * 0.5235988f;
+          ring.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+            x + radius * Cos(a), y + radius * Sin(a)));
+        }
+      }
+
+      AdventurerUtil.After(d, "brann boss circle", () =>
+      {
+        for (var k = 0; k < ring.Count; k++)
+        {
+          DestroyEffect(ring[k]);
+        }
+
         enc.ActiveTelegraphs = enc.ActiveTelegraphs > 0 ? enc.ActiveTelegraphs - 1 : 0;
         if (!enc.Alive || !AdventurerUtil.IsAlive(enc.Unit))
         {
@@ -455,11 +607,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         }
 
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl", x, y));
-        DealTelegraphDamage(enc, x, y, radius, heroFlatDmg);
+        var hits = DealTelegraphDamage(enc, x, y, radius, heroFlatDmg);
+        onResult?.Invoke(hits);
       });
     }
 
-    // Delayed telegraph cone (e.g. B1 Ironaya Arcing Smash: 120 deg, 1.2 s)
+    // D6: true-shape red-orange warning (7 lights along cone arc edge + side rays, >= 1.2 s)
     internal static void TelegraphCone(BossEncounter enc, float dirRad, float range, float halfAngleRad, float delay,
       float heroFlatDmg, Action<int> onResult)
     {
@@ -468,14 +621,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         return;
       }
 
+      var d = delay < 1.2f ? 1.2f : delay;
       enc.ActiveTelegraphs++;
       var bx = GetUnitX(enc.Unit);
       var by = GetUnitY(enc.Unit);
-      var fx = AddSpecialEffect("Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl",
-        bx + Cos(dirRad) * 180f, by + Sin(dirRad) * 180f);
-      AdventurerUtil.After(delay, "brann boss cone", () =>
+      Cue.PlayNear(Cue.BossWarn, bx, by);
+      var fxs = new List<effect>();
+      if (Features.BrannNewBosses)
       {
-        DestroyEffect(fx);
+        for (var k = 0; k < 7; k++)
+        {
+          var a = dirRad - halfAngleRad + (2f * halfAngleRad * k) / 6f;
+          fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+            bx + Cos(a) * range, by + Sin(a) * range));
+        }
+
+        fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+          bx + Cos(dirRad - halfAngleRad) * (range * 0.5f), by + Sin(dirRad - halfAngleRad) * (range * 0.5f)));
+        fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+          bx + Cos(dirRad + halfAngleRad) * (range * 0.5f), by + Sin(dirRad + halfAngleRad) * (range * 0.5f)));
+      }
+      else
+      {
+        fxs.Add(AddSpecialEffect("Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl",
+          bx + Cos(dirRad) * 180f, by + Sin(dirRad) * 180f));
+      }
+
+      AdventurerUtil.After(d, "brann boss cone", () =>
+      {
+        for (var k = 0; k < fxs.Count; k++)
+        {
+          DestroyEffect(fxs[k]);
+        }
+
         enc.ActiveTelegraphs = enc.ActiveTelegraphs > 0 ? enc.ActiveTelegraphs - 1 : 0;
         if (!enc.Alive || !AdventurerUtil.IsAlive(enc.Unit))
         {
@@ -497,6 +675,77 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           var ang = Atan2(GetUnitY(u) - by, GetUnitX(u) - bx);
           var diff = AngleDiff(ang, dirRad);
           if (diff <= halfAngleRad)
+          {
+            hits++;
+            ApplyTierHit(enc, u, heroFlatDmg);
+          }
+        }
+
+        DestroyGroup(g);
+        onResult?.Invoke(hits);
+      });
+    }
+
+    // D6: true-shape red-orange line warning (used by Stitches Hook 900 & Thermaplugg Wrench)
+    internal static void TelegraphLine(BossEncounter enc, float dirRad, float length, float halfWidth, float delay,
+      float heroFlatDmg, Action<int> onResult)
+    {
+      if (enc == null || !enc.Alive || enc.ActiveTelegraphs >= BossConfig.MaxTelegraphsPerArena)
+      {
+        return;
+      }
+
+      var d = delay < 1.2f ? 1.2f : delay;
+      enc.ActiveTelegraphs++;
+      var bx = GetUnitX(enc.Unit);
+      var by = GetUnitY(enc.Unit);
+      var dx = Cos(dirRad);
+      var dy = Sin(dirRad);
+      Cue.PlayNear(Cue.BossWarn, bx, by);
+      var fxs = new List<effect>();
+      for (var k = 1; k <= 6; k++)
+      {
+        var dist = length * k / 6f;
+        fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+          bx + dx * dist, by + dy * dist));
+      }
+
+      AdventurerUtil.After(d, "brann boss line", () =>
+      {
+        for (var k = 0; k < fxs.Count; k++)
+        {
+          DestroyEffect(fxs[k]);
+        }
+
+        enc.ActiveTelegraphs = enc.ActiveTelegraphs > 0 ? enc.ActiveTelegraphs - 1 : 0;
+        if (!enc.Alive || !AdventurerUtil.IsAlive(enc.Unit))
+        {
+          return;
+        }
+
+        var hits = 0;
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, bx, by, length, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (!IsBossTarget(u))
+          {
+            continue;
+          }
+
+          var vx = GetUnitX(u) - bx;
+          var vy = GetUnitY(u) - by;
+          var proj = vx * dx + vy * dy;
+          if (proj < 0f || proj > length)
+          {
+            continue;
+          }
+
+          var perp = vx * dy - vy * dx;
+          if (perp < 0f) perp = -perp;
+          if (perp <= halfWidth)
           {
             hits++;
             ApplyTierHit(enc, u, heroFlatDmg);
@@ -588,22 +837,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var dx = Cos(enc.BeamAngle);
       var dy = Sin(enc.BeamAngle);
 
+      // A8: Titan Watcher blocks boss beams -- anything behind the Watcher is safe; Watcher loses 5% max HP/s
+      var effLen = enc.BeamLength;
+      var watcher = AdventurerState.WatcherUnit;
+      var watcherBlocked = false;
+      if (AdventurerUtil.IsAlive(watcher))
+      {
+        var wvx = GetUnitX(watcher) - bx;
+        var wvy = GetUnitY(watcher) - by;
+        var wProj = wvx * dx + wvy * dy;
+        var wPerp = wvx * dy - wvy * dx;
+        if (wPerp < 0f) wPerp = -wPerp;
+        if (wProj > 0f && wProj < effLen && wPerp <= BossConfig.BeamWidth * 0.75f)
+        {
+          effLen = wProj;
+          watcherBlocked = true;
+          var wMax = GetUnitState(watcher, UNIT_STATE_MAX_LIFE);
+          UnitDamageTarget(enc.Unit, watcher, wMax * 0.05f * BossConfig.BeamTickSec, false, false,
+            ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+        }
+      }
+
       for (var k = 0; k < 4; k++)
       {
         if (enc.BeamFx[k] != null)
         {
-          var dist = enc.BeamLength * (k + 1) * 0.25f;
+          var dist = effLen * (k + 1) * 0.25f;
           BlzSetSpecialEffectPosition(enc.BeamFx[k], bx + dx * dist, by + dy * dist, 60f);
         }
       }
 
       var g = CreateGroup();
-      GroupEnumUnitsInRange(g, bx, by, enc.BeamLength, null);
+      GroupEnumUnitsInRange(g, bx, by, effLen, null);
       unit u;
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (!IsBossTarget(u))
+        if (!IsBossTarget(u) || (watcherBlocked && u == watcher))
         {
           continue;
         }
@@ -611,7 +881,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var vx = GetUnitX(u) - bx;
         var vy = GetUnitY(u) - by;
         var proj = vx * dx + vy * dy;
-        if (proj < 0f || proj > enc.BeamLength)
+        if (proj < 0f || proj > effLen)
         {
           continue;
         }
@@ -636,6 +906,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         if (enc.LocalMode)
         {
           dmg *= BossConfig.LocalModeAoeFactor;
+        }
+
+        if (u == AdventurerState.Hero)
+        {
+          dmg *= Digs.Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor();
         }
 
         UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
@@ -669,6 +944,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
         enc.Clock += 0.5f;
         PruneAdds(enc);
+
+        // Release Break-Bar / hook stun when expired
+        if (enc.StunEndsAt > 0f && enc.Clock >= enc.StunEndsAt)
+        {
+          enc.StunEndsAt = 0f;
+          PauseUnit(enc.Unit, false);
+        }
+
+        // Dynamic helper HP scaling: if more players join within 1500, scale max HP preserving HP%
+        if (Features.BrannNewBosses)
+        {
+          var nowPlayers = CountPlayersNear(GetUnitX(enc.Unit), GetUnitY(enc.Unit), 1500f);
+          if (nowPlayers > enc.ScaledPlayers && enc.ScaledPlayers < 3)
+          {
+            var curMax = GetUnitState(enc.Unit, UNIT_STATE_MAX_LIFE);
+            var pct = curMax > 0f ? GetUnitState(enc.Unit, UNIT_STATE_LIFE) / curMax : 1f;
+            enc.ScaledPlayers = nowPlayers > 3 ? 3 : nowPlayers;
+            var nextMax = (int)(enc.BaseFullHp * HelperHpFactor(enc.ScaledPlayers));
+            BlzSetUnitMaxHP(enc.Unit, nextMax);
+            SetUnitState(enc.Unit, UNIT_STATE_LIFE, nextMax * pct);
+          }
+
+          if (enc.BarOpen && enc.Clock - enc.LastBarFloatAt >= 1.0f)
+          {
+            enc.LastBarFloatAt = enc.Clock;
+            FloatBarPips(enc);
+          }
+        }
 
         // a stun of anybody else takes a pip as well (B 7.2 rule 3); Brann's own shots are counted when they hit
         if (enc.BarOpen && enc.Clock - enc.LastBrannPipAt > 3f
@@ -860,23 +1163,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     private static void CleanupEncounter(BossEncounter enc, bool removeBossUnit)
     {
       enc.Alive = false;
+      if (enc.StunEndsAt > 0f && enc.Unit != null && GetUnitTypeId(enc.Unit) != 0)
+      {
+        enc.StunEndsAt = 0f;
+        PauseUnit(enc.Unit, false);
+      }
+
       StopBeam(enc);
+      if (enc.Code == "B3") BossesStop2.ClearChuteFx();
+      else if (enc.Code == "B11a") BossesStop3.CleanupSivara();
+      else if (enc.Code == "B11b") BossesStop3.CleanupBehemoth();
+      else if (enc.Code == "B12") BossesStop3.CleanupSjonnir();
       if (enc.WeakPointFx != null)
       {
         DestroyEffect(enc.WeakPointFx);
         enc.WeakPointFx = null;
       }
 
-      for (var i = 0; i < enc.Adds.Count; i++)
-      {
-        var a = enc.Adds[i];
-        if (a != null && GetUnitTypeId(a) != 0)
-        {
-          RemoveUnit(a);
-        }
-      }
-
-      enc.Adds.Clear();
+      // D11: living adds flee for 5 s and fade; dead adds remain as corpses
+      AdventurerUtil.SendAway(enc.Adds);
 
       for (var i = 0; i < enc.TempFx.Count; i++)
       {
@@ -891,8 +1196,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
     }
 
-    private static void DealTelegraphDamage(BossEncounter enc, float x, float y, float radius, float heroFlatDmg)
+    private static int DealTelegraphDamage(BossEncounter enc, float x, float y, float radius, float heroFlatDmg)
     {
+      var hits = 0;
       var g = CreateGroup();
       GroupEnumUnitsInRange(g, x, y, radius, null);
       unit u;
@@ -901,14 +1207,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         GroupRemoveUnit(g, u);
         if (IsBossTarget(u))
         {
+          hits++;
           ApplyTierHit(enc, u, heroFlatDmg);
         }
       }
 
       DestroyGroup(g);
+      return hits;
     }
 
-    private static void ApplyTierHit(BossEncounter enc, unit u, float heroFlatDmg)
+    internal static void ApplyTierHit(BossEncounter enc, unit u, float heroFlatDmg)
     {
       var maxHp = GetUnitState(u, UNIT_STATE_MAX_LIFE);
       float dmg;
@@ -926,12 +1234,71 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         dmg *= BossConfig.LocalModeAoeFactor;
       }
 
+      if (u == AdventurerState.Hero)
+      {
+        dmg *= Digs.Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor();
+      }
+
       UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+    }
+
+    internal static int CountPlayersNear(float x, float y, float range)
+    {
+      var seen = new bool[24];
+      var cnt = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, x, y, range, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!AdventurerUtil.IsAlive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          continue;
+        }
+
+        var pid = GetPlayerId(GetOwningPlayer(u));
+        if (pid >= 0 && pid < 24 && !seen[pid])
+        {
+          seen[pid] = true;
+          cnt++;
+        }
+      }
+
+      DestroyGroup(g);
+      return cnt;
+    }
+
+    internal static int CountOtherPlayersNear(float x, float y, float range)
+    {
+      var seen = new bool[24];
+      var cnt = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, x, y, range, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!AdventurerUtil.IsAlive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          continue;
+        }
+
+        var pid = GetPlayerId(GetOwningPlayer(u));
+        if (pid >= 0 && pid < 24 && pid != AdventurerConfig.BrannSlot && !seen[pid])
+        {
+          seen[pid] = true;
+          cnt++;
+        }
+      }
+
+      DestroyGroup(g);
+      return cnt;
     }
 
     private static bool IsBossTarget(unit u)
     {
-      if (!AdventurerUtil.IsAlive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+      if (!AdventurerUtil.IsAlive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE) || u == AdventurerState.BeaconUnit)
       {
         return false;
       }

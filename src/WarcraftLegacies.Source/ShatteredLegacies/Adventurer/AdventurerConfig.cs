@@ -108,6 +108,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int SaddleUpId;
     internal static int WatcherSlamId;
     internal static int BeaconRecallId;
+    internal static int BrannRecallAbilId;
+    internal static int BrannSlamAbilId;
     internal static int BlunderbussStunId;
     internal static int WatcherStunId;
     internal static int TimedLifeBuffId;
@@ -133,6 +135,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int[] SmithButtonIds;
     internal static int DigButtonId;
     internal static int OddJobButtonId;
+    internal static int WorkshopForgeButtonId;
     internal static int TalkButtonId;
     internal static int TitanBoardId;
 
@@ -200,6 +203,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       SaddleUpId = FourCC("AZj5");
       WatcherSlamId = FourCC("AZj6");
       BeaconRecallId = FourCC("AZj7");
+      BrannRecallAbilId = FourCC("AZjk");
+      BrannSlamAbilId = FourCC("AZjl");
       BlunderbussStunId = FourCC("AZj8");
       WatcherStunId = FourCC("AZj9");
       TimedLifeBuffId = FourCC("BTLF");
@@ -224,6 +229,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       SmithButtonIds = Ids("AZ6", "01234567");
       DigButtonId = FourCC("AZ5t");
       OddJobButtonId = FourCC("AZ5u");
+      WorkshopForgeButtonId = FourCC("AZ5v");
       TalkButtonId = FourCC("AZ68");
       TitanBoardId = FourCC("AZ69");
 

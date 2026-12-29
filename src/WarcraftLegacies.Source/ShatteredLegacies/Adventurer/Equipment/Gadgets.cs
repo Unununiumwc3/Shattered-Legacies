@@ -19,7 +19,112 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     private static int _apivId;
     private static Dictionary<string, float> _cooldownUntil = new();
     private static Dictionary<unit, float> _cloakedUntil = new();
+    private static HashSet<BossEncounter> _clawUsedOnBoss = new();
+    private static Dictionary<string, int> _proxyItemByEquip;
+    private static Dictionary<string, int> _proxyAbilByEquip;
+    private static Dictionary<int, string> _equipByProxyAbil;
+    private static HashSet<int> _allProxyItems;
     private static AiRepeat _cloakTask;
+
+    internal static void EnsureProxyMaps()
+    {
+      if (_proxyItemByEquip != null)
+      {
+        return;
+      }
+
+      _proxyItemByEquip = new Dictionary<string, int>();
+      _proxyAbilByEquip = new Dictionary<string, int>();
+      _equipByProxyAbil = new Dictionary<int, string>();
+      _allProxyItems = new HashSet<int>();
+      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x" };
+      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b" };
+      for (var i = 0; i < eqs.Length; i++)
+      {
+        var iid = FourCC("IZ7" + suf[i]);
+        var aid = FourCC("AZ7" + suf[i]);
+        _proxyItemByEquip[eqs[i]] = iid;
+        _proxyAbilByEquip[eqs[i]] = aid;
+        _equipByProxyAbil[aid] = eqs[i];
+        _allProxyItems.Add(iid);
+      }
+    }
+
+    internal static bool IsProxyItem(int itemId)
+    {
+      EnsureProxyMaps();
+      return _allProxyItems.Contains(itemId);
+    }
+
+    internal static bool IsProxyAbility(int abilId)
+    {
+      EnsureProxyMaps();
+      return _equipByProxyAbil.ContainsKey(abilId);
+    }
+
+    internal static void OnProxyAbilityCast(unit hero, int abilId)
+    {
+      EnsureProxyMaps();
+      if (_equipByProxyAbil.TryGetValue(abilId, out var eqStr))
+      {
+        ActivateGadget(EquipCatalog.GetByStr(eqStr));
+      }
+    }
+
+    // Section 9 & User Decision #2: each worn active trinket/gear places a usable proxy item in Brann's classic bag
+    internal static void SyncBagProxies(unit hero)
+    {
+      if (!AdventurerUtil.IsAlive(hero) || !HeroBag.IsPatch3)
+      {
+        return;
+      }
+
+      EnsureProxyMaps();
+      EquipCatalog.EnsureLoaded();
+      var wanted = new HashSet<int>();
+      for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
+      {
+        var d = EquipCatalog.Get(Loadout.EquippedItemIds[i]);
+        if (d != null && d.HasActive && _proxyItemByEquip.TryGetValue(d.IdStr, out var pid))
+        {
+          wanted.Add(pid);
+        }
+      }
+
+      // Remove stale proxy items
+      var present = new HashSet<int>();
+      for (var s = 0; s < 6; s++)
+      {
+        var it = UnitItemInSlot(hero, s);
+        if (it == null) continue;
+        var tid = GetItemTypeId(it);
+        if (!_allProxyItems.Contains(tid)) continue;
+        if (!wanted.Contains(tid) || present.Contains(tid))
+        {
+          RemoveItem(it);
+        }
+        else
+        {
+          present.Add(tid);
+        }
+      }
+
+      // Add missing proxy items for worn active equipment
+      for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
+      {
+        var d = EquipCatalog.Get(Loadout.EquippedItemIds[i]);
+        if (d != null && d.HasActive && _proxyItemByEquip.TryGetValue(d.IdStr, out var pid) && !present.Contains(pid))
+        {
+          var added = UnitAddItemById(hero, pid);
+          if (added != null)
+          {
+            SetItemDroppable(added, false);
+            SetItemPawnable(added, false);
+            present.Add(pid);
+          }
+        }
+      }
+    }
 
     internal static void Setup()
     {
@@ -168,9 +273,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return;
       }
 
-      if (RemainingCooldown(def.IdStr) > 0)
+      var remCd = RemainingCooldown(def.IdStr);
+      if (remCd > 0)
       {
-        Tell.NoteBrann(def.Name + " is on cooldown.");
+        AdventurerUtil.FloatError(hero, "Ready in " + I2S(remCd) + " s");
         return;
       }
 
@@ -184,16 +290,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
       else if (def.IdStr == "IZ1p" || def.IdStr == "IZ1k")
       {
-        // Titan Key / Claw of Ironaya: removes 1 Break Bar pip on nearest active boss within 700
+        // Titan Key / Claw of Ironaya: removes 1 Break Bar pip on nearest active boss within 700; no boss near = no cooldown!
+        BossEncounter targetBoss = null;
         for (var i = 0; i < BossFrame.Active.Count; i++)
         {
           var b = BossFrame.Active[i];
           if (b.Alive && AdventurerUtil.DistSq(hx, hy, GetUnitX(b.Unit), GetUnitY(b.Unit)) <= 700f * 700f)
           {
-            BossFrame.OnBreakPip(b.Unit, true);
+            targetBoss = b;
             break;
           }
         }
+
+        if (targetBoss == null || (def.IdStr == "IZ1k" && _clawUsedOnBoss.Contains(targetBoss)))
+        {
+          _cooldownUntil[def.IdStr] = 0f;
+          EnsureProxyMaps();
+          if (_proxyAbilByEquip.TryGetValue(def.IdStr, out var paid))
+          {
+            BlzEndUnitAbilityCooldown(hero, paid);
+          }
+
+          AdventurerUtil.FloatError(hero, targetBoss == null ? "No boss nearby" : "Already used on this boss");
+          return;
+        }
+
+        if (def.IdStr == "IZ1k")
+        {
+          _clawUsedOnBoss.Add(targetBoss);
+        }
+
+        BossFrame.OnBreakPip(targetBoss.Unit, true);
       }
       else if (def.IdStr == "IZ1q")
       {

@@ -1,10 +1,11 @@
 using MacroTools.Factions;
 using MacroTools.Quests;
 using WCSharp.Shared.Data;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Light-blue minimap objective for Brann contracts.
+  // 0.89.0 / 0.89.2: Light-blue minimap objective for Brann contracts (delegated to MapIcons when BrannMapIcons is on).
   internal sealed class ContractStepObjective : Objective
   {
     internal ContractStepObjective(string desc, float x, float y, bool showPos)
@@ -13,7 +14,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       IconRed = 80;
       IconGreen = 200;
       IconBlue = 255;
-      if (showPos)
+      if (showPos && !Features.BrannMapIcons)
       {
         Position = new Point(x, y);
         DisplaysPosition = true;

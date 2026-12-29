@@ -20,6 +20,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
   internal static class AdventurerSetup
   {
     private static bool _initialized;
+    private static trigger _levelTrig;
+    private static bool _beaconHintShown;
 
     internal static void Setup()
     {
@@ -29,6 +31,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       }
 
       AdventurerConfig.EnsureIds();
+      Cue.Setup();
       // 0.89.1: the clock of this folder. It ran inside Brann's Beacon, so without Brann it stood still: every alarm came
       // once per game and never again.
       AiApi.Every("brann clock", 1f, () => AdventurerState.Clock += 1f);
@@ -71,12 +74,38 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         Board.Setup();
         ContractBoard.Setup();
         LeagueOffice.Setup();
+        LeaguePanel.Setup();
         BrannTracker.Setup();
+        MapIcons.Setup();
         JournalStop2.Setup();
         HuntDirector.Setup();
         BrannDungeons.Setup();
         ObelisksAndKey.Setup();
+        Oath.Setup();
         TombAndSide.Setup();
+
+        // Section 8: First ten minutes pacing
+        // 0:03 single intro line
+        AdventurerUtil.After(3f, "brann start intro", () =>
+          Tell.Hint("Brann works alone. Dig, help, and choose a side at the end."));
+        // 0:10 Magellas starts J1 (Loch Modan Broken Statue dig)
+        AdventurerUtil.After(10f, "brann j1 auto start", JournalJ1.EnsureStarted);
+        // First level up -> remind about Expedition Beacon [W] if unlearned
+        _levelTrig = CreateTrigger();
+        TriggerRegisterPlayerUnitEvent(_levelTrig, AdventurerState.Owner, EVENT_PLAYER_HERO_LEVEL, null);
+        TriggerAddAction(_levelTrig, () => AiApi.Safe("brann lvl hint", () =>
+        {
+          if (_beaconHintShown || GetTriggerUnit() != AdventurerState.Hero)
+          {
+            return;
+          }
+
+          _beaconHintShown = true;
+          if (GetUnitAbilityLevel(AdventurerState.Hero, AdventurerConfig.BeaconAbilId) == 0)
+          {
+            Tell.Hint("Learn Expedition Beacon [W]: it heals, and it lights digs.");
+          }
+        }));
       }
       else
       {

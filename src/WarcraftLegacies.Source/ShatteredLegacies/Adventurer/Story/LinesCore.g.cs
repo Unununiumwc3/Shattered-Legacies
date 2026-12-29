@@ -36,6 +36,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       Add("dock.r5", "Goblin Aeronaut", "Say", "brann", "Ratchet to Gadgetzan! Mostly in one piece, usually on the same day.");
       Add("dock.r6", "Gryphon Master", "Say", "brann", "Aerie Peak and back. Ironforge pays the feed while both towers stand.");
       Add("dock.r7", "Ledge Guide", "Say", "brann", "The Span is shut, not the goat path below it. Keep your feet inside the rope.");
+      Add("dock.r3", "Northrend Captain", "Say", "brann", "Menethil to Howling Fjord and back. Bring a coat, the spray freezes before it lands.");
+      Add("dock.r4", "Stormwind Captain", "Say", "brann", "Long crossing between Stormwind and Borean Tundra. Two Favor, rations are dry.");
+      Add("dock.r8", "Desert Aeronaut", "Say", "brann", "Gadgetzan to Uldum! Mind the updrafts over the sand dunes.");
+      Add("dock.r10", "Kul Tiran Skipper", "Say", "brann", "Menethil to Boralus and back. Fair wind across Baradin Bay.");
+      Add("dock.r11", "Kirin Tor Portalist", "Say", "brann", "One step from Dalaran to Area 52. Keep your pockets buttoned through the Nether.");
+      Add("n2.gadgetzan", "Springspindle Fizzlegear", "Say", "brann", "My bench in Gadgetzan is finally dry! Bring me relics and I will bolt them onto anything that ticks.");
       Add("odd.witness", "Royal Surveyor", "Say", "brann", "Boundary stones. Four of them. No, there is no treasure under them. People always ask.");
       Add("odd.done", "Royal Surveyor", "Say", "brann", "Four stones logged. One Favor, fifteen gold, and a very dull page in the ledger.");
       Add("clue.dwarven.1", "Field Note", "Note", "brann", "An old Khaz Modan survey mark -- follow the stone road into the hills and bring your tripod.");
@@ -127,7 +133,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       Add("hunt.sc.raised", "The Butcher's Work", "Story", "all", "Brann Bronzebeard did not return from Scholomance. Something wearing his coat now answers the Scourge.");
       Add("hunt.lg.unmask", "Explorers' League", "Alarm", "all", "The impostor in Brann's coat has been unmasked as a dreadlord of the Burning Legion!");
       Add("ob.mimiron.1", "Voice of Mimiron", "Say", "brann", "Log entry one. If you are not Loken, keep reading. If you are Loken, step slightly to the left.");
-      Add("ob.mimiron.6", "Voice of Mimiron", "Say", "brann", "All six pieces. The key lies under the X. Bring it to my tomb in the Storm Peaks.");
+      Add("ob.mimiron.6", "Voice of Mimiron", "Say", "brann", "All three pieces. The key lies marked on your map. Bring it to my tomb in the Storm Peaks.");
       Add("tomb.open", "Mimiron's Tomb", "Story", "all", "Six runes blaze in the Storm Peaks. Brann Bronzebeard has opened Mimiron's tomb!");
       Add("titan.wake", "V0-L7R-0N Awakens", "Story", "all", "A bronze giant rises from the snow of the Storm Peaks. V0-L7R-0N walks for the Explorers' League!");
       Add("naza.bell.1", "Karnik", "Say", "brann", "That was one bell. Queen Azshara has heard one before. Go on, but go softly.");

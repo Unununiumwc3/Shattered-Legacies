@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.Factions;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
@@ -17,9 +18,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static unit Hero;
 
     internal static int Standing;
-    internal static int SideSlot = -1;
+    internal static Team SwornTeam;
+    internal static string SwornTeamName = "";
     internal static bool[] HostileTo = new bool[24];
-    internal static int[] Points = new int[24];
 
     internal static int KillsByScourge;
     internal static int Corruption;
@@ -39,6 +40,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static bool WatcherSlamUsed;
     internal static bool Mounted;
     internal static bool GryphonUnlocked;
+    internal static bool UseGryphonMount;
     internal static unit GryphonUnit;
     internal static bool InTransit;
     internal static bool InArenaOrDungeon;
@@ -89,11 +91,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Owner = null;
       Hero = null;
       Standing = StandingNeutral;
-      SideSlot = -1;
+      SwornTeam = null;
+      SwornTeamName = "";
       for (var i = 0; i < 24; i++)
       {
         HostileTo[i] = false;
-        Points[i] = 0;
       }
 
       KillsByScourge = 0;
@@ -110,6 +112,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       WatcherSlamUsed = false;
       Mounted = false;
       GryphonUnlocked = false;
+      UseGryphonMount = false;
       GryphonUnit = null;
       InTransit = false;
       InArenaOrDungeon = false;

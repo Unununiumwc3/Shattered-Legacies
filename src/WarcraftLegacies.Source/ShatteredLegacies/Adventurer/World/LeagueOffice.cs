@@ -110,50 +110,52 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Button(Gadget + i, 8 + i, Gadgets.NameOf(i) != "", Gadgets.NameOf(i), Gadgets.StateOf(i));
       }
 
-      Button(Map, 10, Features.BrannEndGame, "Keeper's Map", ObelisksAndKey.MapText());
-      var titan = TitanVoltron.ButtonTitle();
-      Button(Titan, 11, titan != "", titan, "The old titan of the Keepers: get in, get out, or rebuild its wreck.");
+      // Section 2: old Office exposes Oath on Map slot when Endgame is off, and Mount toggle on Titan slot when Endgame is off
+      if (Features.BrannEndGame)
+      {
+        Button(Map, 10, true, "Keeper's Map", ObelisksAndKey.MapText());
+        var titan = TitanVoltron.ButtonTitle();
+        Button(Titan, 11, titan != "", titan, "The old titan of the Keepers: get in, get out, or rebuild its wreck.");
+      }
+      else
+      {
+        var showOath = Features.BrannOath && AdventurerState.SwornTeam == null;
+        var canSwear = Oath.CanSwearManual(out var why);
+        var oathTitle = !canSwear ? "The Oath (" + why + ")"
+          : LeagueDesk.IsConfirmingOath() ? "Sure? Swear the Oath" : "Swear the Oath (x2)";
+        var preview = Oath.PreviewTeam(out _);
+        Button(Map, 10, showOath, oathTitle,
+          Loyalty.FormatStandingShort(4) + "|nYou would join: " + (preview != null ? preview.Name : "Ironforge"));
+
+        var mountTitle = AdventurerState.UseGryphonMount ? "Mount: Gryphon" : "Mount: Ram";
+        Button(Titan, 11, AdventurerState.GryphonUnlocked, mountTitle,
+          "Click to switch what Saddle Up [F] calls between Ram and Gryphon.");
+      }
     }
 
     internal static string JobText(ContractInstance c) =>
-      "|cffffcc00Now:|r " + c.StepText + "|n|cffffcc00Client:|r " + AdventurerUtil.FactionName(c.ClientSlot)
+      "|cffffcc00Now:|r " + c.StepText + "|n|cffffcc00Client:|r " + LeagueDesk.ClientAndTeam(c.ClientSlot)
       + "|n|cffffcc00Time:|r " + (c.GoalReached ? "done, waiting for the choice" : ContractBoard.Turns(c.DeadlineTurn - GameTimeManager.Turn) + " left")
       + "|n|n|cff80ff80Click to ping the place.|r";
 
     private static string GiveUpText(ContractInstance c) => (ContractEngine.AbandonIsFree(c)
         ? "You have just accepted it: giving it up costs nothing now."
         : "Costs 2 Favor, and this kind of contract is not offered for 10 turns.")
-      + " The client gets his gold back.|n|n" + (IsConfirming(c) ? "|cffff4040Click again to confirm.|r" : "Click twice.");
-
-    private static bool IsConfirming(ContractInstance c) => _confirmId == c.Id && AdventurerState.Clock < _confirmUntil;
+      + " The client gets his gold back.|n|n" + (LeagueDesk.IsConfirmingGiveUp(c.Id) ? "|cffff4040Click again to confirm.|r" : "Click twice.");
 
     private static void Clicked(unit building, int index)
     {
       if (index < GiveUp)
       {
-        if (index < ContractEngine.Active.Count)
-        {
-          var c = ContractEngine.Active[index];
-          ContractEngine.Where(c, out var x, out var y);
-          c.PingBrann(x, y);
-          Tell.NoteBrann(c.Def.Title + ": " + c.StepText + ".");
-        }
+        LeagueDesk.ShowJob(index);
       }
       else if (index < FindDig)
       {
-        AskGiveUp(index - GiveUp);
+        LeagueDesk.ClickGiveUp(index - GiveUp);
       }
       else if (index == FindDig)
       {
-        Dig.PingSearchCircle();
-        if (!Dig.HasActive)
-        {
-          OddJobs.ReportStatus();
-        }
-        else
-        {
-          Dig.ReportStatus();
-        }
+        LeagueDesk.ShowDigOrWorkshop();
       }
       else if (index == FindWorkshop)
       {
@@ -165,7 +167,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
       else if (index < Gadget)
       {
-        EventContracts.Choose(index - Choice);
+        LeagueDesk.PickChoice(index - Choice);
       }
       else if (index < Map)
       {
@@ -173,34 +175,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
       else if (index == Map)
       {
-        ObelisksAndKey.DigForKeyNow();
+        if (Features.BrannEndGame)
+        {
+          ObelisksAndKey.DigForKeyNow();
+        }
+        else
+        {
+          LeagueDesk.ClickSwearOath();
+        }
       }
       else
       {
-        TitanVoltron.UseButton();
+        if (Features.BrannEndGame)
+        {
+          TitanVoltron.UseButton();
+        }
+        else
+        {
+          LeagueDesk.ToggleMount();
+        }
       }
 
       Refresh();
-    }
-
-    private static void AskGiveUp(int slot)
-    {
-      if (slot >= ContractEngine.Active.Count)
-      {
-        return;
-      }
-
-      var c = ContractEngine.Active[slot];
-      if (IsConfirming(c))
-      {
-        _confirmId = 0;
-        ContractEngine.Abandon(c.Id);
-        return;
-      }
-
-      _confirmId = c.Id;
-      _confirmUntil = AdventurerState.Clock + ConfirmSeconds;
-      Tell.NoteBrann("Click again to give up \"" + c.Def.Title + "\"" + (ContractEngine.AbandonIsFree(c) ? "." : " (-2 Favor)."));
     }
   }
 }

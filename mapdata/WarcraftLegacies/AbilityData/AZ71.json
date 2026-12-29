@@ -1,0 +1,98 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZ71",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "aite",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Flash Powder"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Proxy)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 1,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 1,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 1,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "cripple"
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 60.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Flash Powder"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Enemies within 250 cannot attack for 1.25 s."
+    }
+  ]
+}

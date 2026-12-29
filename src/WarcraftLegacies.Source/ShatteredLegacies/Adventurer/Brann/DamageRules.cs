@@ -1,5 +1,6 @@
 using MacroTools.ControlPoints;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
@@ -41,6 +42,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     {
       return dst == AdventurerState.Hero || src == AdventurerState.Hero || src == AdventurerState.WatcherUnit
              || dst == AdventurerState.BeaconUnit || BrannSpells.WatchesHealing
+             || BossFrame.IsBarOpen(dst) // E8 / Correction C: 90% DR on open Break Bar applies to allies too
              || (ContractEffects.ShieldOwner != null && GetOwningPlayer(dst) == ContractEffects.ShieldOwner);
     }
 
@@ -127,7 +129,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       if (ContractEffects.IsShielded(dst))
       {
-        BlzSetEventDamage(dmg * ContractEffects.ShieldFactor); // TH-3: three ward stones burn round the seat
+        BlzSetEventDamage(dmg * ContractEffects.ShieldFactor); // TH-3: ward stone burns round the seat
+        return;
+      }
+
+      // E8 / Correction C: boss with open Break Bar takes 90% less damage from EVERY source (not invulnerable so Q hits)
+      if (BossFrame.IsBarOpen(dst))
+      {
+        BlzSetEventDamage(dmg * 0.10f);
         return;
       }
 
@@ -139,11 +148,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (dst == AdventurerState.Hero)
       {
         SaddleUp.OnHeroDamaged();
+        World.LeaguePanel.OnBrannHit();
         HuntDirector.NoteHeroDamagedBy(src);
       }
 
       if (src == AdventurerState.Hero)
       {
+        BrannAnim.NoteOwnAttack();
         BrannAnim.OnAttackTarget(src, dst);
         SaddleUp.Dismount(); // he fights: off the ram (a right-click attack is the order "smart", not "attack")
         Gadgets.OnBrannHit(dst);
@@ -152,6 +163,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (srcType == AdventurerConfig.BrannHeroId && GetOwningPlayer(src) == AdventurerState.Owner)
       {
         Loadout.NoteCombat();
+        // A14: Weak Point burst is an exact % of boss max HP; never multiply by Relic Savant or collections
+        if (BossFrame.ApplyingWeakPointBurst)
+        {
+          return;
+        }
+
+        // D9: TH-2 supply wagons are owned by the aggressor player but take full PvE damage from Brann
+        if (dstType == AdventurerConfig.SupplyWagonId)
+        {
+          return;
+        }
+
         var dstOwner = GetPlayerId(GetOwningPlayer(dst));
         var isPlayer = dstOwner >= 0 && dstOwner < 24;
         if (AiApi.SafeCp(dstType) != null)

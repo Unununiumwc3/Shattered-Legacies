@@ -49,6 +49,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         d.Unit = CreateUnit(AdventurerState.Owner, AdventurerConfig.DockMasterUnitId, x, y, 270f);
         BlzSetUnitName(d.Unit, "Travel Master (" + d.Name + ")");
         SetUnitInvulnerable(d.Unit, true);
+        AdventurerUtil.ApplyRegionalSkin(d.Unit, x, y);
         for (var k = 0; k < d.Route.Count && k < AdventurerConfig.TravelButtonIds.Length; k++)
         {
           CommandButtons.Show(d.Unit, AdventurerConfig.TravelButtonIds[k], true);
@@ -139,8 +140,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         var r = Routes.GetRoute(d.Route[k]);
         var cost = Routes.EffectiveCost(r);
         var no = WhyNot(d, k);
-        var by = r.Vehicle == Routes.Ship ? "By ship" : r.Vehicle == Routes.Gryphon ? "By gryphon" : "By zeppelin";
-        var icon = r.Vehicle == Routes.Ship ? "BTNHumanTransport" : r.Vehicle == Routes.Gryphon ? "BTNGryphonRider" : "BTNGoblinZeppelin";
+        var by = r.Vehicle == Routes.Ship ? "By ship"
+          : r.Vehicle == Routes.Gryphon ? "By gryphon"
+          : r.Vehicle == Routes.Portal ? "By portal" : "By zeppelin";
+        var icon = r.Vehicle == Routes.Ship ? "BTNHumanTransport"
+          : r.Vehicle == Routes.Gryphon ? "BTNGryphonRider"
+          : r.Vehicle == Routes.Portal ? "BTNMassTeleport" : "BTNGoblinZeppelin";
         CommandButtons.Text(AdventurerConfig.TravelButtonIds[k], k, "Travel to " + (d.FromA[k] ? r.NameB : r.NameA),
           by + ", " + I2S(R2I(r.DurationSec)) + " s.|n|cffffcc00Price:|r " + (cost == 0 ? "free" : I2S(cost) + " Favor")
           + (no == "" ? "" : "|n|n|cffff4040" + no + "|r"), "ReplaceableTextures\\CommandButtons\\" + icon + ".blp");
@@ -158,14 +163,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       if (!AdventurerUtil.HeroWithin(d.X, d.Y, Reach))
       {
         AdventurerUtil.PingForBrann(d.X, d.Y);
-        Tell.NoteBrann("Brann has to stand beside the travel master.");
+        AdventurerUtil.FloatError(AdventurerState.Hero, "Stand beside the travel master");
         return;
       }
 
       var no = WhyNot(d, k);
       if (no != "")
       {
-        Tell.NoteBrann(no);
+        AdventurerUtil.FloatError(AdventurerState.Hero, no);
         return;
       }
 
@@ -192,6 +197,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         AdventurerUtil.PingForBrann(best.X, best.Y);
         Tell.NoteBrann("Travel master: " + best.Name + AdventurerUtil.WayFromHero(best.X, best.Y) + ".");
       }
+    }
+
+    internal static bool Nearest(float hx, float hy, out float x, out float y)
+    {
+      x = AdventurerConfig.IronforgeX;
+      y = AdventurerConfig.IronforgeY;
+      var bestDist = 1e14f;
+      var found = false;
+      for (var i = 0; i < _docks.Count; i++)
+      {
+        var d = AdventurerUtil.DistSq(hx, hy, _docks[i].X, _docks[i].Y);
+        if (d < bestDist)
+        {
+          bestDist = d;
+          x = _docks[i].X;
+          y = _docks[i].Y;
+          found = true;
+        }
+      }
+
+      return found;
     }
   }
 }

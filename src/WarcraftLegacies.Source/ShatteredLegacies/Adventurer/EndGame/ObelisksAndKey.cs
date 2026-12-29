@@ -10,13 +10,14 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
 {
-  // 0.89.0: Six Obelisks, One Key, Plan B Text Map Window.
-  // - Draws 6 obelisks (4 of first 5 regions + 2 of Northrend/Outland/Nerubian) and 1 random key anchor.
-  // - Reading an obelisk: 8 s channel, global 10 s beam, hunter alarm, +300 XP, +1 Favor, uncovers map tiles.
+  // 0.89.0 / 0.89.2 (Section 10): Three Obelisks, One Key, Keeper's Map.
+  // - Draws 3 obelisks (2 in good regions + 1 in Northrend/Outland/Nerubian) and 1 random key anchor.
+  // - Reading an obelisk: 8 s channel, global 10 s beam, hunter alarm, +300 XP, +1 Favor.
+  // - After the 3rd obelisk, the key spot is revealed via minimap ping (no raw coordinates in text).
   // - Digging for the key via the League Office: 8 s channel, 3-turn cooldown (G35), 300 hit radius -> grants HasKey.
   internal static class ObelisksAndKey
   {
-    internal const int TotalObelisks = 6;
+    internal const int TotalObelisks = 3;
     internal const int KeyDigCooldownTurns = 3;
     internal const float KeyHitRadius = 300f;
 
@@ -39,7 +40,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
     internal static string KeySiteName = "";
 
     private static AiRepeat _tickTask;
-    private static int[] _tilesForObelisks = { 0, 3, 6, 9, 12, 14, 16 };
+    private static int[] _tilesForObelisks = { 0, 5, 11, 16 };
 
     // Two checked coordinates per region from docs/FEATURES.md 13.2
     private static string[] _regNames =
@@ -90,14 +91,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       HasKey = false;
       NextKeyDigTurn = 0;
 
-      // Pick 4 of first 5 regions + 2 of last 3 (always 2 in evil land, B 13.2)
-      var skipGood = GetRandomInt(0, 4);
-      var skipEvil = 5 + GetRandomInt(0, 2);
+      // Pick 2 of first 5 good regions + 1 of last 3 evil regions (3 obelisks total, Section 10)
+      var g1 = GetRandomInt(0, 4);
+      var g2 = (g1 + GetRandomInt(1, 4)) % 5;
+      var e1 = 5 + GetRandomInt(0, 2);
+      var picks = new[] { g1, g2, e1 };
       AdventurerConfig.EnsureIds();
 
-      for (var r = 0; r < 8; r++)
+      for (var p = 0; p < picks.Length; p++)
       {
-        if (r == skipGood || r == skipEvil) continue;
+        var r = picks[p];
         var useSecond = GetRandomInt(0, 1) == 1;
         var ox = useSecond ? _opt2X[r] : _opt1X[r];
         var oy = useSecond ? _opt2Y[r] : _opt1Y[r];
@@ -224,11 +227,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
     // 0.89.2: the Keeper's Map is the tooltip of its button in the League Office; the click digs
     internal static string MapText()
     {
-      var hint = ObelisksRead >= 6
-        ? "The key lies in " + KeySiteName + " (" + I2S(R2I(KeyX)) + ", " + I2S(R2I(KeyY)) + ")."
-        : ObelisksRead >= 3 ? "The key lies somewhere in " + KeySiteName + "." : "Too faint: read more obelisks.";
-      return "Obelisks read: |cffffffff" + I2S(ObelisksRead) + " of 6|r.|n" + (HasKey ? "You carry Mimiron's Key." : hint
-        + "|n|nClick: dig for the key where Brann stands (8 s, next try in turn " + I2S(NextKeyDigTurn) + ").");
+      var hint = ObelisksRead >= TotalObelisks
+        ? "The key lies in " + KeySiteName + " (marked on your minimap)."
+        : ObelisksRead >= 2 ? "The key lies somewhere in " + KeySiteName + "." : "Too faint: read more obelisks.";
+      return "Obelisks read: |cffffffff" + I2S(ObelisksRead) + " of " + I2S(TotalObelisks) + "|r.|n"
+             + (HasKey ? "You carry Mimiron's Key." : hint
+             + "|n|nClick: dig for the key where Brann stands (8 s, next try in turn " + I2S(NextKeyDigTurn) + ").");
     }
 
     private static void Tick()
@@ -289,7 +293,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       }
 
       Tell.PlayKey(AdventurerState.Owner, ObelisksRead >= TotalObelisks ? "ob.mimiron.6" : "ob.mimiron.1");
-      Tell.NoteBrann("Obelisk read (" + I2S(ObelisksRead) + " of 6). Open tiles: " + I2S(OpenTilesCount(ObelisksRead)) + "/16.");
+      Tell.NoteBrann("Obelisk read (" + I2S(ObelisksRead) + " of " + I2S(TotalObelisks) + ").");
+      if (ObelisksRead >= TotalObelisks)
+      {
+        AdventurerUtil.PingForBrann(KeyX, KeyY);
+        Tell.NoteBrann("All 3 stones read! Mimiron's Key lies in " + KeySiteName + " (pinged on your minimap).");
+      }
     }
 
     internal static void ResetForTest()

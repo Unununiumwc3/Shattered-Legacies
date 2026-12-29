@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 {
@@ -15,7 +16,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     private static int _b2PartsMissing;
     private static float _b2GraveWaitUntil;
     private static bool[] _b3ChuteOpen = new bool[6];
+    private static effect[] _b3ChuteFx = new effect[6];
     private static float[] _b3ChuteNextBomb = new float[6];
+    private static float _b3LastTickTextAt;
     private static float _b3NextChuteOpenAt;
     private static int _b3RecentCloses;
     private static float _b3LastCloseAt;
@@ -91,9 +94,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       for (var i = 0; i < 6; i++)
       {
         _b3ChuteOpen[i] = false;
+        if (_b3ChuteFx[i] != null)
+        {
+          DestroyEffect(_b3ChuteFx[i]);
+          _b3ChuteFx[i] = null;
+        }
+
         _b3ChuteNextBomb[i] = 0f;
       }
 
+      _b3LastTickTextAt = 0f;
       _b3NextChuteOpenAt = 6f;
       _b3RecentCloses = 0;
       _b3LastCloseAt = -99f;
@@ -102,18 +112,48 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         "B3", "Mekgineer Thermaplugg", AdventurerConfig.BossThermapluggId, tierOverride, local, false,
         BossConfig.B3X, BossConfig.B3Y, BossConfig.B3Half,
         AdventurerConfig.CoreThermapluggId, "b3.wake", "b3.bar", "b3.die",
-        TickThermaplugg, null);
+        TickThermaplugg, _ => ClearChuteFx());
+    }
+
+    internal static void ClearChuteFx()
+    {
+      for (var i = 0; i < 6; i++)
+      {
+        _b3ChuteOpen[i] = false;
+        if (_b3ChuteFx[i] != null)
+        {
+          DestroyEffect(_b3ChuteFx[i]);
+          _b3ChuteFx[i] = null;
+        }
+      }
     }
 
     internal static BossEncounter WakeSivara(int tierOverride = 2)
     {
       AdventurerConfig.EnsureIds();
+      if (AlreadyAwake("B11a", out var awake))
+      {
+        return awake;
+      }
+
       var local = !AdventurerState.Active || !AdventurerState.IsHuman;
-      return BossFrame.Spawn(
+      System.Action<BossEncounter> tick = null;
+      if (Features.BrannNewBosses)
+      {
+        tick = BossesStop3.TickSivara;
+      }
+
+      var enc = BossFrame.Spawn(
         "B11a", "Commander Sivara", AdventurerConfig.BossSivaraId, tierOverride, local, false,
         -4556f, 1400f, 450f,
         AdventurerConfig.TidestoneItemId, "b11a.wake", "b11a.bar", "b11a.die",
-        null, null);
+        tick, _ => BossesStop3.CleanupSivara());
+      if (Features.BrannNewBosses && enc != null)
+      {
+        BossesStop3.InitSivara(enc);
+      }
+
+      return enc;
     }
 
     private static bool AlreadyAwake(string code, out BossEncounter enc)
@@ -206,10 +246,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           }
           else
           {
-            // Reached Goldshire -> collapses by himself (B 7.4): nobody beat him, so no core and no gold
+            // Reached Goldshire -> collapses by himself (B 7.4): nobody beat him, so no core and no gold.
+            // D7: rises again at the first grave after 2 turns if IN-3 or its contract is still active.
             enc.CollapsedByItself = true;
-            Tell.NoteBrann("Stitches fell apart in Goldshire. Nobody will pay for that.");
+            Tell.NoteBrann("Stitches fell apart in Goldshire. He will rise again at the first grave if the threat continues.");
+            var parts = _b2PartsMissing;
+            var tier = enc.Tier;
             KillUnit(enc.Unit);
+            AdventurerUtil.After(120f, "stitches rise again", () =>
+            {
+              if (!BossFrame.DefeatedCodes.Contains("B2") && BossFrame.FindByCode("B2") == null
+                  && (Insurgency.InsurgencyDirector.IsActive("IN-3") || Contracts.ContractEngine.IsRunning("IN-3")))
+              {
+                WakeStitches(parts, tier);
+              }
+            });
             return;
           }
         }
@@ -221,7 +272,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         }
       }
 
-      // Hook every 12 s (removed if >= 1 body part found in stage 0)
+      // Hook every 12 s: 900-long line; missed -> sticks in ground, stands still 4 s + Weak Point
       if (_b2PartsMissing < 1 && !enc.BarOpen && enc.Clock >= enc.NextAttack1At)
       {
         enc.NextAttack1At = enc.Clock + 12f;
@@ -229,10 +280,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         if (AdventurerUtil.IsAlive(hero) && AdventurerUtil.DistSq(bx, by, GetUnitX(hero), GetUnitY(hero)) <= 900f * 900f)
         {
           var ang = Atan2(GetUnitY(hero) - by, GetUnitX(hero) - bx);
-          BossFrame.TelegraphCone(enc, ang, 900f, 0.22f, 1.2f, 150f, hits =>
+          BossFrame.TelegraphLine(enc, ang, 900f, 95f, 1.2f, 150f, hits =>
           {
             if (hits == 0 && enc.Alive)
             {
+              if (Features.BrannNewBosses)
+              {
+                BossFrame.StunBoss(enc, 4f);
+              }
+
               BossFrame.OpenWeakPoint(enc);
             }
           });
@@ -255,19 +311,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var overload = hpPct <= 0.33f;
       var openInterval = overload ? 4f : 6f;
 
-      // Open a random chute every 6 s (4 s in Overload)
+      // Open a closed chute every 6 s (4 s in Overload); D5: visible green steam FX + ticking
       if (enc.Clock >= _b3NextChuteOpenAt)
       {
         _b3NextChuteOpenAt = enc.Clock + openInterval;
-        var pick = GetRandomInt(0, 5);
-        _b3ChuteOpen[pick] = true;
-        _b3ChuteNextBomb[pick] = enc.Clock + 2f;
+        var start = GetRandomInt(0, 5);
+        for (var k = 0; k < 6; k++)
+        {
+          var pick = (start + k) % 6;
+          if (!_b3ChuteOpen[pick])
+          {
+            OpenChute(enc, pick, enc.Clock + 2f);
+            break;
+          }
+        }
       }
 
       var hero = AdventurerState.Hero;
       var heroAlive = AdventurerUtil.IsAlive(hero);
       var hx = heroAlive ? GetUnitX(hero) : 0f;
       var hy = heroAlive ? GetUnitY(hero) : 0f;
+      var doTickText = enc.Clock - _b3LastTickTextAt >= 2.0f;
+      if (doTickText)
+      {
+        _b3LastTickTextAt = enc.Clock;
+      }
 
       for (var i = 0; i < 6; i++)
       {
@@ -280,10 +348,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var cx = BossConfig.B3X + 260f * Cos(ang);
         var cy = BossConfig.B3Y + 260f * Sin(ang);
 
+        if (doTickText)
+        {
+          AdventurerUtil.FloatText(cx, cy, "Tick...", 100, 255, 100, 1.0f);
+        }
+
         // Brann standing within 140 of an open chute closes it! Two closed within 5 s -> Weak Point
         if (heroAlive && AdventurerUtil.DistSq(hx, hy, cx, cy) <= 140f * 140f)
         {
-          _b3ChuteOpen[i] = false;
+          CloseChute(i);
           DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", cx, cy));
           if (enc.Clock - _b3LastCloseAt <= 5f)
           {
@@ -319,18 +392,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
       TickBombs(enc, heroAlive, hx, hy);
 
-      // Steam Purge every 20 s (Bar 1 -> if unbroken opens all 6 chutes!)
+      // Steam Purge every 20 s: 7 s bar in new mode (3.5 s legacy) -> unbroken opens all 6 chutes
       if (!enc.BarOpen && enc.Clock >= enc.NextAttack2At)
       {
         enc.NextAttack2At = enc.Clock + 20f;
-        BossFrame.StartBreakBar(enc, 1, 3.5f, false, frac =>
+        BossFrame.StartBreakBar(enc, 1, Features.BrannNewBosses ? 7.0f : 3.5f, false, frac =>
         {
           if (enc.Alive && frac > 0f)
           {
             for (var k = 0; k < 6; k++)
             {
-              _b3ChuteOpen[k] = true;
-              _b3ChuteNextBomb[k] = enc.Clock + 1f;
+              OpenChute(enc, k, enc.Clock + 1f);
             }
           }
         });
@@ -341,7 +413,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       {
         enc.NextAttack1At = enc.Clock + 10f;
         var dir = heroAlive ? Atan2(hy - by, hx - bx) : 0f;
-        BossFrame.TelegraphCone(enc, dir, 600f, 0.2f, 1.2f, 180f, null);
+        BossFrame.TelegraphLine(enc, dir, 600f, 90f, 1.2f, 180f, null);
+      }
+    }
+
+    private static void OpenChute(BossEncounter enc, int idx, float firstBombAt)
+    {
+      _b3ChuteOpen[idx] = true;
+      _b3ChuteNextBomb[idx] = firstBombAt;
+      if (_b3ChuteFx[idx] == null)
+      {
+        var ang = idx * 1.0472f;
+        var cx = BossConfig.B3X + 260f * Cos(ang);
+        var cy = BossConfig.B3Y + 260f * Sin(ang);
+        _b3ChuteFx[idx] = AddSpecialEffect("Abilities\\Spells\\Undead\\PlagueCloud\\PlagueCloudTarget.mdl", cx, cy);
+      }
+    }
+
+    private static void CloseChute(int idx)
+    {
+      _b3ChuteOpen[idx] = false;
+      if (_b3ChuteFx[idx] != null)
+      {
+        DestroyEffect(_b3ChuteFx[idx]);
+        _b3ChuteFx[idx] = null;
       }
     }
 

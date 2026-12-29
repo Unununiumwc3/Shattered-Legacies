@@ -57,18 +57,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       HuntDirector.Stop();
       BrannDungeons.Stop();
       ObelisksAndKey.Stop();
+      Oath.Stop();
       TombAndSide.Stop();
       TitanVoltron.Stop();
       BossFrame.StopAll();
       Loadout.Stop();
       Gadgets.Stop();
+      var wasDead = AdventurerState.Reviving;
       Revival.CancelPending();
+      if (wasDead && AdventurerState.Hero != null)
+      {
+        Revival.CompleteRevive(AdventurerState.Hero);
+      }
+
       Cast.ClearAll();
       Workshops.ClearAll();
       TravelMasters.ClearAll();
       Routes.ClearAll();
       Dig.StopTask();
       OddJobs.CancelActive();
+      LeaguePanel.Stop();
+      MapIcons.ClearAll();
       Start();
       AiApi.LogPin("brann human left -> switched to support hero");
       return true;
@@ -87,13 +96,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
     internal static unit FindEscortTarget(player brannOwner)
     {
-      // If sworn/undead, follow the sworn player's strongest living hero
-      if (AdventurerState.SideSlot >= 0)
+      // Correction D: if sworn/undead, follow the strongest living hero on SwornTeam
+      if (Diplomacy.IsSworn && AdventurerState.SwornTeam != null)
       {
-        var sworn = BestHeroOf(Player(AdventurerState.SideSlot));
-        if (sworn != null)
+        unit bestSworn = null;
+        var bestLvl = -1;
+        for (var i = 0; i < 24; i++)
         {
-          return sworn;
+          if (i == AdventurerConfig.BrannSlot)
+          {
+            continue;
+          }
+
+          var p = Player(i);
+          if (p.GetPlayerData().Team != AdventurerState.SwornTeam)
+          {
+            continue;
+          }
+
+          var h = BestHeroOf(p);
+          if (h != null && GetHeroLevel(h) > bestLvl)
+          {
+            bestLvl = GetHeroLevel(h);
+            bestSworn = h;
+          }
+        }
+
+        if (bestSworn != null)
+        {
+          return bestSworn;
         }
       }
 

@@ -60,19 +60,27 @@
       "Value": 0
     },
     {
+      "Id": "unbm",
+      "Value": 0
+    },
+    {
+      "Id": "uhom",
+      "Value": 1
+    },
+    {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Aall,Apit,Avul,AZ5t,AZ5u"
+      "Value": "Aall,Apit,Avul,AZ5t,AZ5u,AZ5v"
     },
     {
       "Id": "umki",
       "Type": 3,
-      "Value": "phea,pman,sreg,stwp,bspd,rwiz,ciri,brac,rde3,rag1"
+      "Value": "phea,pman,bspd"
     },
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "war3mapImported\\DwarvenPaladin.mdl"
+      "Value": "buildings\\human\\ArcaneVault\\ArcaneVault.mdl"
     },
     {
       "Id": "uico",
@@ -82,7 +90,7 @@
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.0
+      "Value": 0.6
     },
     {
       "Id": "ussc",

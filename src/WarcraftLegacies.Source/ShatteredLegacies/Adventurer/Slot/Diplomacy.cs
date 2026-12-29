@@ -6,24 +6,40 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.DarkIron;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Brann's diplomacy table.
+  // 0.89.0 / 0.89.2: Brann's diplomacy table.
   // Only Diplomacy.Refresh() ever sets alliances for Brann's slot.
-  // All Brann code asks MayHire(p) and Hunts(p) instead of querying Alignment.IsEvil directly (X5).
+  // E4/E5: sworn to SwornTeam (not one player); copies relations of the team (including Great Alliance truce),
+  // and hooks PlayerJoinedTeam so ALLIANCE_SHARED_XP never leaks when Brann or teammates join a team.
   internal static class Diplomacy
   {
     internal const int RelHostile = 0;
     internal const int RelPassport = 1;      // passive both ways, no vision, no shared XP
     internal const int RelAllyNoVision = 2;  // passive + help + shared spells, NO vision, NO shared XP
-    internal const int RelSwornAlly = 3;     // full ally with shared vision (after PickASide / Undead)
+    internal const int RelSwornAlly = 3;     // full ally with shared vision (NO shared XP, NO shared control)
+
+    private static bool _listening;
 
     internal static void Setup()
     {
+      if (!_listening)
+      {
+        _listening = true;
+        for (var i = 0; i < 24; i++)
+        {
+          Player(i).GetPlayerData().PlayerJoinedTeam += _ =>
+          {
+            if (AdventurerState.Active)
+            {
+              AdventurerUtil.Defer("brann team diplo", Refresh);
+            }
+          };
+        }
+      }
+
       Refresh();
       AiApi.Every("brann diplomacy", 5f, Refresh);
     }
 
-    // X5: factions that may hire Brann (neutral-rework ready). 0.89.1: neutral Brann works for the good side; once he is
-    // sworn to somebody (undead, or his choice at the end) he works for that player's team and is hunted by all others.
     internal static bool MayHire(player p)
     {
       if (!IsPlaying(p))
@@ -41,23 +57,65 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         return false;
       }
 
-      return IsSworn ? !IsOnHisSide(p) : Alignment.IsEvil(p);
-    }
-
-    // the good side of the map, whatever Brann is (warnings about bosses and insurgencies)
-    internal static bool IsGoodSide(player p) => IsPlaying(p) && !Alignment.IsEvil(p);
-
-    private static bool IsSworn => AdventurerState.Standing != AdventurerState.StandingNeutral && AdventurerState.SideSlot >= 0;
-
-    private static bool IsOnHisSide(player p)
-    {
-      if (GetPlayerId(p) == AdventurerState.SideSlot)
+      if (!IsSworn)
       {
-        return true;
+        return Alignment.IsEvil(p);
       }
 
-      var team = Player(AdventurerState.SideSlot).GetPlayerData().Team;
-      return team != null && p.GetPlayerData().Team == team;
+      if (IsOnHisSide(p))
+      {
+        return false;
+      }
+
+      // Allies of Brann's sworn team (e.g. truce counterpart) do not hunt him
+      return !IsAlliedWithSwornTeam(p);
+    }
+
+    // the good side of the map, whatever Brann is (warnings, Oath eligibility)
+    internal static bool IsGoodSide(player p) => IsPlaying(p) && !Alignment.IsEvil(p);
+
+    internal static bool IsSworn =>
+      AdventurerState.Standing != AdventurerState.StandingNeutral && AdventurerState.SwornTeam != null;
+
+    internal static bool IsOnHisSide(player p)
+    {
+      if (p == null || AdventurerState.SwornTeam == null)
+      {
+        return false;
+      }
+
+      return p.GetPlayerData().Team == AdventurerState.SwornTeam;
+    }
+
+    private static bool IsAlliedWithSwornTeam(player other)
+    {
+      var rep = FindSwornRepresentative();
+      return rep != null && other != null && GetPlayerAlliance(rep, other, ALLIANCE_PASSIVE);
+    }
+
+    private static player FindSwornRepresentative()
+    {
+      var team = AdventurerState.SwornTeam;
+      if (team == null)
+      {
+        return null;
+      }
+
+      for (var i = 0; i < 24; i++)
+      {
+        if (i == AdventurerConfig.BrannSlot)
+        {
+          continue;
+        }
+
+        var q = Player(i);
+        if (IsPlaying(q) && q.GetPlayerData().Team == team)
+        {
+          return q;
+        }
+      }
+
+      return null;
     }
 
     private static bool IsPlaying(player p)
@@ -84,13 +142,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
              && fac.ScoreStatus != ScoreStatus.Defeated;
     }
 
-    // Pure rule function so headless tests can assert every diplomacy cell directly.
-    internal static int ComputeRelation(int standing, int sideSlot, int targetPid, bool sameTeamAsSide,
-      bool isIronforge, bool mayHire, bool hunts, bool hostileOverride)
+    // Pure rule function so headless tests can assert every diplomacy cell directly (E5).
+    internal static int ComputeRelation(int standing, bool hasSwornTeam, bool sameTeamAsSworn,
+      bool alliedWithSwornTeam, bool isIronforge, bool mayHire, bool hunts, bool hostileOverride)
     {
-      if (standing != AdventurerState.StandingNeutral && sideSlot >= 0)
+      if (standing != AdventurerState.StandingNeutral && hasSwornTeam)
       {
-        return targetPid == sideSlot || sameTeamAsSide ? RelSwornAlly : RelHostile;
+        if (sameTeamAsSworn)
+        {
+          return RelSwornAlly;
+        }
+
+        return alliedWithSwornTeam ? RelAllyNoVision : RelHostile;
       }
 
       if (hostileOverride || hunts)
@@ -114,9 +177,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         return;
       }
 
-      var sideTeam = AdventurerState.SideSlot >= 0
-        ? Player(AdventurerState.SideSlot).GetPlayerData().Team
-        : null;
+      var swornTeam = AdventurerState.SwornTeam;
+      var rep = swornTeam != null ? FindSwornRepresentative() : null;
 
       for (var pid = 0; pid < 24; pid++)
       {
@@ -127,12 +189,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
         var other = Player(pid);
         var otherTeam = other.GetPlayerData().Team;
-        var sameTeamAsSide = sideTeam != null && otherTeam == sideTeam;
+        var sameTeam = swornTeam != null && otherTeam == swornTeam;
+        var alliedWithTeam = rep != null && GetPlayerAlliance(rep, other, ALLIANCE_PASSIVE);
         var rel = ComputeRelation(
           AdventurerState.Standing,
-          AdventurerState.SideSlot,
-          pid,
-          sameTeamAsSide,
+          swornTeam != null,
+          sameTeam,
+          alliedWithTeam,
           IsIronforgeAlive(other),
           MayHire(other),
           Hunts(other),
@@ -151,7 +214,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       var helpAndSpells = rel == RelAllyNoVision || rel == RelSwornAlly;
       var vision = rel == RelSwornAlly;
 
-      // Never set SharedExperience for Brann
+      // Never set SharedExperience or SharedControl for Brann
       SetBoth(brann, other, ALLIANCE_PASSIVE, passive);
       SetBoth(brann, other, ALLIANCE_HELP_REQUEST, helpAndSpells);
       SetBoth(brann, other, ALLIANCE_HELP_RESPONSE, helpAndSpells);

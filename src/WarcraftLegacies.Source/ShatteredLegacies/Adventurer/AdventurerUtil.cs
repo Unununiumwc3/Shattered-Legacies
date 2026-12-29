@@ -206,5 +206,115 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
     internal static bool IsAlive(unit u) =>
       u != null && GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f;
+
+    // 0.89.2 (D11): one rule for clearing guards/raiders when work ends:
+    // living units flee away for 5 s and fade out; dead units stay as normal corpses.
+    internal static void SendAway(List<unit> units)
+    {
+      if (units == null || units.Count == 0)
+      {
+        return;
+      }
+
+      var hero = ActiveUnit();
+      var hx = IsAlive(hero) ? GetUnitX(hero) : AdventurerConfig.IronforgeX;
+      var hy = IsAlive(hero) ? GetUnitY(hero) : AdventurerConfig.IronforgeY;
+      var fleeing = new List<unit>();
+      for (var i = 0; i < units.Count; i++)
+      {
+        var u = units[i];
+        if (!IsAlive(u))
+        {
+          continue; // dead units stay as normal corpses
+        }
+
+        SetUnitInvulnerable(u, true);
+        SetUnitVertexColor(u, 200, 200, 200, 170);
+        var ux = GetUnitX(u);
+        var uy = GetUnitY(u);
+        var ang = Atan2(uy - hy, ux - hx);
+        IssuePointOrder(u, "move", ux + 900f * Cos(ang), uy + 900f * Sin(ang));
+        fleeing.Add(u);
+      }
+
+      units.Clear();
+      if (fleeing.Count == 0)
+      {
+        return;
+      }
+
+      After(5f, "brann send away", () =>
+      {
+        for (var i = 0; i < fleeing.Count; i++)
+        {
+          var u = fleeing[i];
+          if (u != null && GetUnitTypeId(u) != 0)
+          {
+            RemoveUnit(u);
+          }
+        }
+      });
+    }
+
+    internal static void FloatText(float x, float y, string text, int r, int g, int b, float dur = 2.2f)
+    {
+      if (string.IsNullOrEmpty(text))
+      {
+        return;
+      }
+
+      var tt = CreateTextTag();
+      SetTextTagText(tt, text, 0.023f);
+      SetTextTagPos(tt, x, y, 40f);
+      SetTextTagColor(tt, r, g, b, 255);
+      SetTextTagVelocity(tt, 0f, 0.03f);
+      SetTextTagPermanent(tt, false);
+      SetTextTagLifespan(tt, dur);
+      SetTextTagFadepoint(tt, dur * 0.65f);
+      SetTextTagVisibility(tt, GetLocalPlayer() == AdventurerState.Owner);
+    }
+
+    internal static void FloatError(unit u, string text)
+    {
+      if (u != null && GetUnitTypeId(u) != 0)
+      {
+        FloatText(GetUnitX(u), GetUnitY(u), text, 255, 160, 80, 2.0f);
+      }
+
+      Story.Cue.Play(Story.Cue.Error, AdventurerState.Owner);
+    }
+
+    // Section 10: regional look for Travel Masters and Witnesses (human villager, tauren, goblin, night elf, blood elf)
+    internal static void ApplyRegionalSkin(unit u, float x, float y)
+    {
+      if (u == null || GetUnitTypeId(u) == 0)
+      {
+        return;
+      }
+
+      int skin;
+      if ((x > 9500f && y < -20000f) || (x > -10000f && x < -7000f && y < -12000f) || (x > 0f && x < 3000f && y < -20000f))
+      {
+        skin = FourCC("ngsp"); // Goblin (Booty Bay, Gadgetzan, Area 52)
+      }
+      else if (x < -1000f && y < 0f)
+      {
+        skin = FourCC("otau"); // Tauren (South Kalimdor)
+      }
+      else if (x < -1000f && y >= 0f)
+      {
+        skin = FourCC("earc"); // Night Elf (North Kalimdor)
+      }
+      else if (x > 16000f && y > 10000f)
+      {
+        skin = FourCC("hhes"); // Blood Elf (Quel'Thalas)
+      }
+      else
+      {
+        skin = FourCC("nvil"); // Human Villager (Eastern Kingdoms / Northrend)
+      }
+
+      BlzSetUnitSkin(u, skin);
+    }
   }
 }

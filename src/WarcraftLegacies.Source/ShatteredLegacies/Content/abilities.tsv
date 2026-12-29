@@ -1276,6 +1276,7 @@ AZ5r	main	unused	Travel 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\Com
 AZ5s	main	unused	Travel 3	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
 AZ5t	main	used	Dig	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	hZjb
 AZ5u	main	used	Odd Job	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	hZjb
+AZ5v	main	used	Forge Specialty	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	hZjb
 AZ60	main	unused	Smith 1	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
 AZ61	main	unused	Smith 2	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
 AZ62	main	unused	Smith 3	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
@@ -1286,6 +1287,18 @@ AZ66	main	unused	Smith 7	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\Comm
 AZ67	main	unused	Smith 8	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThoriumMelee.blp	-
 AZ68	main	used	Talk	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	eZj1,eZj2,eZj3,eZj4,eZj5,eZj7
 AZ69	main	used	Board or leave V0-L7R-0N	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNLoad.blp	-
+AZ70	main	unused	Claw of Ironaya (Use)	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	IZ70
+AZ71	main	unused	Flash Powder	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNFlare.blp	IZ71
+AZ72	main	unused	Gnomish Net	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	IZ72
+AZ73	main	unused	Stoneform Charm	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	IZ73
+AZ74	main	unused	Titan Key	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	IZ74
+AZ75	main	unused	Signal Flare	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	IZ75
+AZ76	main	unused	Cloak of Shadows	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	IZ76
+AZ77	main	unused	Lucky Compass	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	IZ77
+AZ78	main	unused	Flail of the Deep	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNThunderClap.blp	IZ78
+AZ79	main	unused	Battering Boots	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	IZ79
+AZ7a	main	unused	Lantern of the Deep	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	IZ7a
+AZ7b	main	unused	Purging Torch	(Brann Proxy)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNDispelMagic.blp	IZ7b
 AZa0	main	used	Corrupted Lightning	(Hakkar)	ANfl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	UZa5
 AZa1	main	used	Corrupting Presence	(Xavius)	ACim	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	HZn0
 AZa2	main	used	Corrupt Teldrassil	(Xavius)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStarfall.blp	HZn0
@@ -1476,6 +1489,8 @@ AZjg	main	used	Proximity Mines	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\C
 AZjh	main	used	Orbital Drop	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNInfernalFlameCannon.blp	-
 AZji	main	used	Rumours of the Dwarf	(Hourglass Hunter)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
 AZjj	main	used	Land	(Brann Gryphon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonKing.blp	hZj9
+AZjk	main	used	Recall to Beacon	(Brann W)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	HZj0,HZj1,HZj3
+AZjl	main	used	Titan Slam	(Brann R)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThunderClap.blp	HZj0,HZj1,HZj3
 AZk0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZk1,oZk2
 AZk1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZk8
 AZk2	main	used	Fuel Refill	(goblin Fuel Tank)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNGoblinFuelSpill.blp	hZk1,uZk0

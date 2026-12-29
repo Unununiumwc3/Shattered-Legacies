@@ -1,0 +1,62 @@
+{
+  "OldId": "sreg",
+  "NewId": "IZ79",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Battering Boots"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AZ79"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iuse",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBootsOfSpeed.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Battering Boots"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Dashes 350 forward along Brann's facing."
+    }
+  ]
+}

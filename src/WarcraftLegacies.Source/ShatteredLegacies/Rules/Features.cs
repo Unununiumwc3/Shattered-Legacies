@@ -10,5 +10,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     internal static bool BrannEndGame = false;
     internal static bool BrannMapWindow = false;
     internal static bool NazjatarBot = false;
+    // 0.89.2 rework switches (v3 plan)
+    internal static bool BrannOath = true;
+    internal static bool BrannSounds = true;
+    internal static bool BrannMapIcons = true;
+    internal static bool BrannPanel = true;
+    internal static bool BrannLongContracts = false;
+    internal static bool BrannNewBosses = true;
   }
 }

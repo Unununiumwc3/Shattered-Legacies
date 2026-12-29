@@ -1,21 +1,19 @@
 using System.Collections.Generic;
 using MacroTools.Extensions;
-using MacroTools.Factions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
-  // 0.89.0: Aid Ledger.
-  // Rolling 20-turn Aid Value (AV) per team. Teams above average pay +25% / +50% (and lose L contracts);
-  // teams >200 below average get -25%. Difference goes to/from the League, not Brann.
+  // 0.89.2 (E6): Aid Ledger per CLIENT FACTION (not per team), so six Great Alliance kingdoms do not share one
+  // account and a Great Alliance break or team rename never wipes history.
   internal static class AidLedger
   {
     internal const int WindowTurns = 20;
 
     internal sealed class Entry
     {
-      internal string TeamName;
+      internal string ClientName;
       internal int Turn;
       internal int Av;
     }
@@ -29,33 +27,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
-      var team = beneficiary.GetPlayerData().Team;
-      if (team == null)
-      {
-        return;
-      }
-
-      RecordForTeam(team.Name, GameTimeManager.Turn, av);
+      var fac = beneficiary.GetPlayerData().Faction;
+      var name = fac != null ? fac.Name : ("P" + I2S(GetPlayerId(beneficiary) + 1));
+      RecordForClient(name, GameTimeManager.Turn, av);
     }
 
-    internal static void RecordForTeam(string teamName, int turn, int av)
+    internal static void RecordForClient(string clientName, int turn, int av)
     {
-      if (string.IsNullOrEmpty(teamName) || av <= 0)
+      if (string.IsNullOrEmpty(clientName) || av <= 0)
       {
         return;
       }
 
-      Records.Add(new Entry { TeamName = teamName, Turn = turn, Av = av });
+      Records.Add(new Entry { ClientName = clientName, Turn = turn, Av = av });
     }
 
-    internal static int TeamAv(string teamName, int currentTurn)
+    internal static int ClientAv(string clientName, int currentTurn)
     {
       var cutoff = currentTurn - WindowTurns;
       var sum = 0;
       for (var i = 0; i < Records.Count; i++)
       {
         var r = Records[i];
-        if (r.Turn >= cutoff && r.TeamName == teamName)
+        if (r.Turn >= cutoff && r.ClientName == clientName)
         {
           sum += r.Av;
         }
@@ -64,11 +58,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       return sum;
     }
 
-    // Pure fee modifier calculation for headless verification (B 15.2)
-    // Returns fee multiplier percent: 75, 100, 125, or 150. Sets blocksLarge = true when delta > 400.
-    internal static int FeePercentPure(int teamAv, float avgGoodTeamAv, out bool blocksLarge)
+    // Pure fee modifier calculation: 75, 100, 125, or 150. Sets blocksLarge = true when delta > 400.
+    internal static int FeePercentPure(int clientAv, float avgGoodClientAv, out bool blocksLarge)
     {
-      var delta = teamAv - avgGoodTeamAv;
+      var delta = clientAv - avgGoodClientAv;
       if (delta > 400f)
       {
         blocksLarge = true;
@@ -97,14 +90,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return baseFee;
       }
 
-      var clientTeam = client.GetPlayerData().Team;
-      if (clientTeam == null)
-      {
-        return baseFee;
-      }
-
+      var fac = client.GetPlayerData().Faction;
+      var clientName = fac != null ? fac.Name : ("P" + I2S(GetPlayerId(client) + 1));
       var turn = GameTimeManager.Turn;
-      var goodTeams = new List<string>();
+      var goodClients = new List<string>();
       for (var i = 0; i < 24; i++)
       {
         var p = Player(i);
@@ -113,26 +102,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           continue;
         }
 
-        var t = p.GetPlayerData().Team;
-        if (t != null && !goodTeams.Contains(t.Name))
+        var f = p.GetPlayerData().Faction;
+        var n = f != null ? f.Name : ("P" + I2S(i + 1));
+        if (!goodClients.Contains(n))
         {
-          goodTeams.Add(t.Name);
+          goodClients.Add(n);
         }
       }
 
-      if (goodTeams.Count == 0)
+      if (goodClients.Count == 0)
       {
         return baseFee;
       }
 
       var total = 0;
-      for (var i = 0; i < goodTeams.Count; i++)
+      for (var i = 0; i < goodClients.Count; i++)
       {
-        total += TeamAv(goodTeams[i], turn);
+        total += ClientAv(goodClients[i], turn);
       }
 
-      var avg = total / (float)goodTeams.Count;
-      var pct = FeePercentPure(TeamAv(clientTeam.Name, turn), avg, out blocksLarge);
+      var avg = total / (float)goodClients.Count;
+      var pct = FeePercentPure(ClientAv(clientName, turn), avg, out blocksLarge);
       return (baseFee * pct) / 100;
     }
 

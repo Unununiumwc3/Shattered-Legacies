@@ -202,7 +202,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
         return;
       }
 
-      ins.Marks = new MarkSet(4f);
+      // Section 5: IN-3 = Touch 3 ingredients (Long: 4 s), IN-6 = Shoot 3 idols (2 pips), IN-7 = Shoot 3 valves (2 pips)
+      if (ins.Code == "IN-3")
+      {
+        ins.Marks = Rules.Features.BrannLongContracts ? new MarkSet(4f) : MarkSet.Touch();
+      }
+      else
+      {
+        ins.Marks = MarkSet.Shoot(2);
+      }
+
       var places = ins.Code == "IN-3" ? _omenIn3 : (ins.Code == "IN-6" ? _omenIn6 : _omenIn7);
       for (var i = 0; i < places.Length; i += 2)
       {
@@ -210,10 +219,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
       }
 
       Tell.NoteBrann(ins.Code == "IN-3"
-        ? "Find the hermit's three ingredients (blue symbols, 4 s each) within 3 turns: all three end it, each one weakens the monster."
+        ? "Touch the hermit's three ingredients within 3 turns: all three end it, each weakens Stitches."
         : ins.Code == "IN-6"
-          ? "Three idols call the tide (blue symbols, 4 s each). Break all three within 3 turns and no naga land."
-          : "Shut the three valves of Gnomeregan (blue symbols, 4 s each) within 3 turns and the revolt never starts.");
+          ? "Shoot the three tide idols with [Q] (2 pips each) within 3 turns and no naga land."
+          : "Shoot the three valves of Gnomeregan with [Q] (2 pips each) within 3 turns and the revolt never starts.");
     }
 
     // the human Brann left: nobody works at the places any more (the insurgencies themselves go on)
@@ -231,7 +240,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
       for (var i = Running.Count - 1; i >= 0; i--)
       {
         var ins = Running[i];
-        if (ins.Stage != StageOmen || ins.Marks == null || !ins.Marks.Tick(1f))
+        if (ins.Stage != StageOmen || ins.Marks == null)
+        {
+          continue;
+        }
+
+        ins.Marks.Tick(1f);
+        if (ins.Marks.DoneCount == ins.Stage0Solved)
         {
           continue;
         }
@@ -340,10 +355,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
     private static void SpawnRaiders(ActiveInsurgency ins, int count, float x, float y, float tx, float ty)
     {
       AdventurerConfig.EnsureIds();
+      var skin = ins.Code == "IN-6" ? FourCC("nmyr") : ins.Code == "IN-3" ? FourCC("uske") : FourCC("ncgb");
       var n = count > 18 ? 18 : count;
       for (var i = 0; i < n; i++)
       {
         var u = AdventurerUtil.SpawnRoamer(AdventurerConfig.InsurgentRaiderId, x + (i % 4) * 70f, y + (i / 4) * 70f, 270f);
+        if (u != null)
+        {
+          BlzSetUnitSkin(u, skin);
+        }
+
         IssuePointOrder(u, "attack", tx, ty);
         ins.Units.Add(u);
       }
@@ -363,6 +384,59 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
       return n;
     }
 
+    internal static bool WhereWork(string code, float hx, float hy, out float x, out float y)
+    {
+      x = 0f;
+      y = 0f;
+      var boss = BossFrame.FindByCode(BossOf(code));
+      if (boss != null && AdventurerUtil.IsAlive(boss.Unit))
+      {
+        x = GetUnitX(boss.Unit);
+        y = GetUnitY(boss.Unit);
+        return true;
+      }
+
+      for (var r = 0; r < Running.Count; r++)
+      {
+        var ins = Running[r];
+        if (ins.Code != code)
+        {
+          continue;
+        }
+
+        if (ins.Marks != null)
+        {
+          var best = 1e14f;
+          var found = false;
+          for (var i = 0; i < ins.Marks.X.Count; i++)
+          {
+            if (!ins.Marks.Done[i])
+            {
+              var d = AdventurerUtil.DistSq(hx, hy, ins.Marks.X[i], ins.Marks.Y[i]);
+              if (d < best)
+              {
+                best = d;
+                x = ins.Marks.X[i];
+                y = ins.Marks.Y[i];
+                found = true;
+              }
+            }
+          }
+
+          if (found)
+          {
+            return true;
+          }
+        }
+
+        x = ins.X;
+        y = ins.Y;
+        return true;
+      }
+
+      return false;
+    }
+
     private static void EndInsurgency(ActiveInsurgency ins, bool beaten)
     {
       if (!Running.Remove(ins))
@@ -372,16 +446,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
 
       ins.Marks?.Remove();
       ins.Marks = null;
-      for (var i = 0; i < ins.Units.Count; i++)
-      {
-        var u = ins.Units[i];
-        if (u != null && GetUnitTypeId(u) != 0)
-        {
-          RemoveUnit(u);
-        }
-      }
-
-      ins.Units.Clear();
+      // D11: living raiders flee for 5 s and fade; dead stay as corpses
+      AdventurerUtil.SendAway(ins.Units);
 
       // his siege is over: the boss does not stay on the map for ever (unless Ironforge pays for the same one, DW-5)
       if (ins.Code != "IN-7" || !ContractEngine.IsRunning("DW-5"))

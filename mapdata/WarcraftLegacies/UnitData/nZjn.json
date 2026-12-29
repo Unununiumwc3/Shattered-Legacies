@@ -66,9 +66,21 @@
       "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
     },
     {
+      "Id": "uclr",
+      "Value": 255
+    },
+    {
+      "Id": "uclg",
+      "Value": 220
+    },
+    {
+      "Id": "uclb",
+      "Value": 120
+    },
+    {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.8
+      "Value": 1.6
     },
     {
       "Id": "utub",

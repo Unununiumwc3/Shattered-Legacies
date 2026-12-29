@@ -208,10 +208,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         Tell.NoteBrann("That contract is gone.");
       }
-      else if (ContractEngine.Accept(c.Id))
+      else if (LeagueDesk.AcceptOffer(c.Id))
       {
         c.PingBrann(c.TargetX, c.TargetY);
-        Tell.NoteBrann("Accepted: " + c.Def.Title + ". The witness waits at the ping.");
+        Tell.NoteBrann("Accepted: " + c.Def.Title + ".");
       }
 
       Refresh();

@@ -2,6 +2,8 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Setup;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
@@ -11,6 +13,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   // for another team loses it. Applied 0.1 s after the team change, so the conquest's own clean-up
   // (UnallyOutsideTeam) runs first.
   // When the truce ends: war between the sides.
+  // 0.89.2: Brann's slot is skipped here; Diplomacy.Refresh() mirrors his sworn team's relations without SharedXP.
   internal static class GreatAllianceTruce
   {
     private static bool _listening;
@@ -19,6 +22,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     internal static void Apply(player p)
     {
       Listen();
+      if (GetPlayerId(p) == AdventurerConfig.BrannSlot)
+      {
+        if (AdventurerState.Active)
+        {
+          Diplomacy.Refresh();
+        }
+
+        return;
+      }
+
       var team = p.GetPlayerData().Team;
       if (!GreatAlliance.InTruce || !IsSide(team))
       {
@@ -33,6 +46,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       for (var i = 0; i < 24; i++)
       {
+        if (i == AdventurerConfig.BrannSlot)
+        {
+          continue;
+        }
+
         var q = Player(i);
         if (q != p && q.GetPlayerData().Team == team)
         {
@@ -90,6 +108,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     {
       for (var i = 0; i < 24; i++)
       {
+        if (i == AdventurerConfig.BrannSlot)
+        {
+          continue;
+        }
+
         var p = Player(i);
         if (p.GetPlayerData().Team != TeamSetup.NorthAlliance)
         {
@@ -98,6 +121,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 
         for (var j = 0; j < 24; j++)
         {
+          if (j == AdventurerConfig.BrannSlot)
+          {
+            continue;
+          }
+
           var q = Player(j);
           if (q.GetPlayerData().Team == TeamSetup.SouthAlliance)
           {
@@ -105,6 +133,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
             q.SetAllianceState(p, AllianceState.Unallied);
           }
         }
+      }
+
+      if (AdventurerState.Active)
+      {
+        Diplomacy.Refresh();
       }
     }
   }

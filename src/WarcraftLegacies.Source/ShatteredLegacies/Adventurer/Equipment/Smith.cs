@@ -45,6 +45,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return;
       }
 
+      if (place == "Ironforge" && AdventurerUtil.HeroWithin(GetUnitX(stall), GetUnitY(stall), Reach))
+      {
+        JournalJ1.NoteIronforgeSmithVisited();
+      }
+
       EquipCatalog.EnsureLoaded();
       _offers = HeroBag.IsPatch3 && AdventurerUtil.IsAlive(AdventurerState.Hero)
         ? BuildOffers(AdventurerState.Hero, place, Workshops.IsWorkshopClosed("Ironforge")) : new List<SmithOffer>();
@@ -92,7 +97,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       {
         if (!AdventurerUtil.HeroWithin(GetUnitX(stall), GetUnitY(stall), Reach))
         {
-          Tell.NoteBrann("Brann has to stand beside the smith.");
+          AdventurerUtil.FloatError(AdventurerState.Hero, "Stand beside the smith");
+        }
+        else if (!string.IsNullOrEmpty(_offers[index].MissingReason))
+        {
+          AdventurerUtil.FloatError(AdventurerState.Hero, _offers[index].MissingReason);
         }
         else if (_offers[index].Target != null || Relics.TotalStock() > 0)
         {
@@ -111,64 +120,196 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       internal int ConsumeClassicId;
       internal bool NeedsRelic;
       internal bool NeedsCore;
+      internal string MissingReason = "";
       internal string Label;
       internal string Text = "";
+    }
+
+    // User Decision #5: Everlook (IZ1t) & Howling Fjord (IZ1u) forge their specialty directly at their Workshop
+    internal static string SpecialtyLabelForWorkshop(string wsName, out string tooltip, out string missing)
+    {
+      tooltip = "";
+      missing = "";
+      var idStr = wsName == "Everlook" ? "IZ1t" : wsName == "Howling Fjord" ? "IZ1u" : "";
+      if (idStr == "")
+      {
+        return "";
+      }
+
+      EquipCatalog.EnsureLoaded();
+      var def = EquipCatalog.GetByStr(idStr);
+      if (def == null)
+      {
+        return "";
+      }
+
+      var gold = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+      missing = MissingForRelic(def, RelicGold, gold, false);
+      tooltip = "Specialty forge (" + wsName + "): 1 relic, " + I2S(RelicGold) + "g, " + I2S(RelicFavor) + " Favor, "
+                + I2S(RelicContractsReq) + " contracts."
+                + (missing == "" ? "|n|cff80ff80Ready to forge.|r" : "|n|cffff6060" + missing + "|r");
+      return "Forge " + def.Name;
+    }
+
+    internal static void ForgeWorkshopSpecialty(unit hero, string wsName)
+    {
+      var idStr = wsName == "Everlook" ? "IZ1t" : wsName == "Howling Fjord" ? "IZ1u" : "";
+      if (idStr == "" || !AdventurerUtil.IsAlive(hero))
+      {
+        return;
+      }
+
+      if (!HeroBag.IsPatch3)
+      {
+        AdventurerUtil.FloatError(hero, "Needs 3.0 map");
+        return;
+      }
+
+      EquipCatalog.EnsureLoaded();
+      var def = EquipCatalog.GetByStr(idStr);
+      var gold = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+      var missing = MissingForRelic(def, RelicGold, gold, false);
+      if (missing != "")
+      {
+        AdventurerUtil.FloatError(hero, missing);
+        return;
+      }
+
+      ExecuteOffer(hero, new SmithOffer
+      {
+        Target = def,
+        GoldCost = RelicGold,
+        FavorCost = RelicFavor,
+        NeedsRelic = true,
+        Label = "Forge " + def.Name
+      });
+    }
+
+    private static string MissingForRelic(EquipCatalog.EquipDef def, int gCost, int gold, bool needsUpgradeFrom)
+    {
+      if (Loadout.IsEquipped(def.IdStr)) return "Already equipped";
+      if (needsUpgradeFrom && !Loadout.IsEquipped(def.UpgradeFromId))
+      {
+        var prev = EquipCatalog.GetByStr(def.UpgradeFromId);
+        return "Needs " + (prev != null ? prev.Name : def.UpgradeFromId) + " equipped";
+      }
+
+      if (ContractEngine.TotalCompleted < RelicContractsReq)
+      {
+        return "Needs " + I2S(RelicContractsReq) + " contracts, you have " + I2S(ContractEngine.TotalCompleted);
+      }
+
+      if (Relics.TotalStock() <= 0) return "Needs 1 spare relic";
+      if (gold < gCost) return "Needs " + I2S(gCost) + "g, you have " + I2S(gold);
+      if (Favor.Get() < RelicFavor) return "Needs " + I2S(RelicFavor) + " Favor";
+      return "";
     }
 
     private static List<SmithOffer> BuildOffers(unit hero, string wsName, bool ironforgeClosed)
     {
       var list = new List<SmithOffer>();
+      var gold = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+
+      // 1) Ready Field conversions for any classic item currently in Brann's bag
       for (var i = 0; i < EquipCatalog.All.Count; i++)
       {
         var def = EquipCatalog.All[i];
         if (def.Tier == EquipCatalog.TierField && !string.IsNullOrEmpty(def.SourceClassicId))
         {
           var srcId = FourCC(def.SourceClassicId);
-          if (HasClassic(hero, srcId))
+          var hasSrc = HasClassic(hero, srcId);
+          if (!hasSrc && def.IdStr == "IZ16")
           {
+            srcId = FourCC("rat6"); // Boralus backup claw
+            hasSrc = HasClassic(hero, srcId);
+          }
+
+          if (hasSrc && !Loadout.IsEquipped(def.IdStr))
+          {
+            var miss = gold < FieldGold ? "Needs " + I2S(FieldGold) + "g, you have " + I2S(gold) : "";
             list.Add(new SmithOffer
             {
               Target = def,
               GoldCost = FieldGold,
               FavorCost = 0,
               ConsumeClassicId = srcId,
+              MissingReason = miss,
               Label = "Forge " + def.Name,
-              Text = "From the " + GetObjectName(srcId) + " in your inventory.|n|cffffcc00Price:|r " + I2S(FieldGold) + " gold"
+              Text = "From " + GetObjectName(srcId) + " in your bag.|n|cffffcc00Price:|r " + I2S(FieldGold) + " gold"
+                     + (miss == "" ? "" : "|n|cffff6060" + miss + "|r")
             });
           }
         }
-        else if (def.Tier == EquipCatalog.TierRelic && !string.IsNullOrEmpty(def.UpgradeFromId))
+      }
+
+      // 2) All Relic & Specialty lines mastered at THIS smith (always shown, with missing reason if unmet!)
+      for (var i = 0; i < EquipCatalog.All.Count; i++)
+      {
+        var def = EquipCatalog.All[i];
+        if (def.Tier != EquipCatalog.TierRelic)
         {
-          var masterHere = def.MasterWorkshop == wsName || (wsName == "Ironforge" && Workshops.IsWorkshopClosed(def.MasterWorkshop));
-          if (masterHere && Relics.TotalStock() > 0 && ContractEngine.TotalCompleted >= RelicContractsReq && Loadout.IsEquipped(def.UpgradeFromId))
-          {
-            var gCost = def.MasterWorkshop == wsName ? RelicGold : (RelicGold * 3) / 2;
-            list.Add(new SmithOffer
-            {
-              Target = def,
-              GoldCost = gCost,
-              FavorCost = RelicFavor,
-              NeedsRelic = true,
-              Label = "Make " + def.Name,
-              Text = "Out of the piece you wear.|n|cffffcc00Price:|r 1 relic, " + I2S(gCost) + " gold, 2 Favor"
-            });
-          }
+          continue;
         }
-        else if (def.Tier == EquipCatalog.TierTitan && !string.IsNullOrEmpty(def.UpgradeFromId))
+
+        var masterHere = def.MasterWorkshop == wsName || (wsName == "Ironforge" && Workshops.IsWorkshopClosed(def.MasterWorkshop));
+        if (!masterHere)
         {
-          var forgeHere = wsName == "Ironforge" || (ironforgeClosed && wsName == "Thorium Point");
-          if (forgeHere && Loadout.CoreCount() > 0 && ContractEngine.TotalCompleted >= TitanContractsReq && Loadout.IsEquipped(def.UpgradeFromId))
+          continue;
+        }
+
+        var gCost = def.MasterWorkshop == wsName ? RelicGold : (RelicGold * 3) / 2;
+        var needsPrev = !string.IsNullOrEmpty(def.UpgradeFromId);
+        var miss = MissingForRelic(def, gCost, gold, needsPrev);
+        list.Add(new SmithOffer
+        {
+          Target = def,
+          GoldCost = gCost,
+          FavorCost = RelicFavor,
+          NeedsRelic = true,
+          MissingReason = miss,
+          Label = (miss == "" ? "Make " : "|cff888888Make ") + def.Name + (miss == "" ? "" : "|r"),
+          Text = (needsPrev ? "Upgrades the worn Field piece." : "Specialty piece forged here.")
+                 + "|n|cffffcc00Price:|r 1 relic, " + I2S(gCost) + " gold, 2 Favor (after 3 contracts)"
+                 + (miss == "" ? "" : "|n|cffff6060" + miss + "|r")
+        });
+      }
+
+      // 3) Titan forge at Ironforge (or Thorium Point if Ironforge closed): show ready + worn Relic upgrades
+      if (wsName == "Ironforge" || (ironforgeClosed && wsName == "Thorium Point"))
+      {
+        for (var i = 0; i < EquipCatalog.All.Count; i++)
+        {
+          var def = EquipCatalog.All[i];
+          if (def.Tier != EquipCatalog.TierTitan || string.IsNullOrEmpty(def.UpgradeFromId))
           {
-            list.Add(new SmithOffer
-            {
-              Target = def,
-              GoldCost = TitanGold,
-              FavorCost = TitanFavor,
-              NeedsCore = true,
-              Label = "Titan forge: " + def.Name,
-              Text = "Out of the piece you wear.|n|cffffcc00Price:|r 1 boss core, " + I2S(TitanGold) + " gold, 4 Favor"
-            });
+            continue;
           }
+
+          if (!Loadout.IsEquipped(def.UpgradeFromId) && list.Count >= 5)
+          {
+            continue;
+          }
+
+          var miss = "";
+          if (Loadout.IsEquipped(def.IdStr)) miss = "Already equipped";
+          else if (!Loadout.IsEquipped(def.UpgradeFromId)) miss = "Needs Relic tier worn";
+          else if (ContractEngine.TotalCompleted < TitanContractsReq)
+            miss = "Needs " + I2S(TitanContractsReq) + " contracts, you have " + I2S(ContractEngine.TotalCompleted);
+          else if (Loadout.CoreCount() <= 0) miss = "Needs 1 boss core";
+          else if (gold < TitanGold) miss = "Needs " + I2S(TitanGold) + "g, you have " + I2S(gold);
+          else if (Favor.Get() < TitanFavor) miss = "Needs " + I2S(TitanFavor) + " Favor";
+
+          list.Add(new SmithOffer
+          {
+            Target = def,
+            GoldCost = TitanGold,
+            FavorCost = TitanFavor,
+            NeedsCore = true,
+            MissingReason = miss,
+            Label = (miss == "" ? "Titan: " : "|cff888888Titan: ") + def.Name + (miss == "" ? "" : "|r"),
+            Text = "Upgrades the worn Relic piece.|n|cffffcc00Price:|r 1 boss core, " + I2S(TitanGold) + " gold, 4 Favor (after 8 contracts)"
+                   + (miss == "" ? "" : "|n|cffff6060" + miss + "|r")
+          });
         }
       }
 
@@ -209,7 +350,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return;
       }
 
-      var made = offer.NeedsRelic || offer.NeedsCore
+      var made = !string.IsNullOrEmpty(offer.Target.UpgradeFromId)
         ? Loadout.Upgrade(hero, offer.Target.UpgradeFromId, offer.Target.ItemId)
         : Loadout.TryEquip(hero, offer.Target.ItemId, out _);
       if (!made)

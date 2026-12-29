@@ -1,0 +1,62 @@
+{
+  "OldId": "sreg",
+  "NewId": "IZ70",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Claw of Ironaya (Use)"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AZ70"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iuse",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNClawsOfAttack.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Claw of Ironaya (Use)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Removes 1 Break Bar pip from a nearby boss (once per boss)."
+    }
+  ]
+}

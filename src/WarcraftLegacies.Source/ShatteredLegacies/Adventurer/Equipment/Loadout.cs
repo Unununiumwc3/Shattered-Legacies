@@ -189,8 +189,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       if (hero != null && HeroBag.IsPatch3)
       {
         GiveAndWear(hero, itemId);
+        Gadgets.SyncBagProxies(hero);
       }
 
+      EquipEffects.Reapply(hero);
+      return true;
+    }
+
+    internal static bool UnequipSlot(unit hero, int slot)
+    {
+      if (slot < 0 || slot >= EquippedItemIds.Length || EquippedItemIds[slot] == 0)
+      {
+        return false;
+      }
+
+      var oldId = EquippedItemIds[slot];
+      EquippedItemIds[slot] = 0;
+      BagItemIds.Add(oldId);
+      if (hero != null && HeroBag.IsPatch3)
+      {
+        var worn = HeroBag.Unequip(hero, slot);
+        if (worn != null)
+        {
+          RemoveItem(worn);
+        }
+
+        Gadgets.SyncBagProxies(hero);
+      }
+
+      EquipEffects.Reapply(hero);
       return true;
     }
 
@@ -231,8 +258,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         }
 
         GiveAndWear(hero, itemId);
+        Gadgets.SyncBagProxies(hero);
       }
 
+      EquipEffects.Reapply(hero);
       return true;
     }
 
@@ -284,7 +313,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       for (var i = 0; i < 6; i++)
       {
         var it = UnitItemInSlot(hero, i);
-        if (it != null && GetItemTypeId(it) != 0 && !HeroBag.IsBackpackItem(it))
+        if (it != null && GetItemTypeId(it) != 0 && !HeroBag.IsBackpackItem(it) && !Gadgets.IsProxyItem(GetItemTypeId(it)))
         {
           SetItemDroppable(it, false);
           SavedClassicItemIds.Add(GetItemTypeId(it));
@@ -335,7 +364,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
             }
           }
         }
+
+        Gadgets.SyncBagProxies(hero);
       }
+
+      EquipEffects.Reapply(hero);
     }
 
     private static void SyncFromEngineBag()
@@ -389,6 +422,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
         EquippedItemIds[s] = id;
       }
+
+      Gadgets.SyncBagProxies(hero);
+      EquipEffects.Reapply(hero);
     }
 
     private static void OnAnyPickup()

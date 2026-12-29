@@ -101,7 +101,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Deploys 6 visible proximity mines around V0-L7R-0N (150 damage each on detonation)."
+      "Value": "Deploys 5 visible proximity mines around V0-L7R-0N for 60 seconds (150 damage each on detonation)."
     }
   ]
 }

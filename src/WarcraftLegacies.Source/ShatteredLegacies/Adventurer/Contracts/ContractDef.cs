@@ -93,7 +93,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal bool GoalReached;     // 0.89.1: only the finding is still to be chosen
     internal int Finding = -1;
     internal bool Forced;          // -testkit post: the client is not in distress, so he cannot recover from it either
+    internal bool LeaguePaid;      // D13 / Correction H: League-funded starter contract (0 gold taken from client)
+    internal bool HasMadeProgress; // B7: Brann actually began work before distress auto-stabilised
+    internal bool TurnLeftWarned;  // Section 3: 1-turn-left warning sound played once
+    internal bool LongMode;        // Section 5: snapshot of Features.BrannLongContracts at accept
+    internal bool Arrived;         // Correction B: enemies, wagons, waves & hold timers start only on arrival (<=1200)
+    internal int Twist;            // 0=none, 1=Rush, 2=Elite, 3=Night work
+    internal bool WitnessSpoke;    // Witness speaks once within 600; no meeting needed
+    internal bool PreyCredited;    // OP-4: only Brann's or client's kill counts
+    internal bool Wave2Spawned;    // EV-2: second wave at 10 s
     internal unit Prey;            // OP-4: the pack leader
+
+    internal const int TwistNone = 0;
+    internal const int TwistRush = 1;
+    internal const int TwistElite = 2;
+    internal const int TwistNight = 3;
+
+    internal string TwistSuffix() => Twist == TwistRush ? " [Rush]"
+      : Twist == TwistElite ? " [Elite]"
+      : Twist == TwistNight ? " [Night]" : "";
     internal List<unit> Targets = new();      // wagons (TH-2), matriarchs (EV-5), ward stones (TH-3)
     internal List<float> TargetUntil = new(); // TH-2: the clock at which a wagon is through; TH-3: when a stone may be lit again
     internal float RoadAx;

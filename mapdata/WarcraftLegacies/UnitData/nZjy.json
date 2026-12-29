@@ -66,17 +66,29 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\creeps\\GolemStatue\\GolemStatue"
+      "Value": "units\\human\\HeroMountainKing\\HeroMountainKing.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp"
+    },
+    {
+      "Id": "uclr",
+      "Value": 110
+    },
+    {
+      "Id": "uclg",
+      "Value": 110
+    },
+    {
+      "Id": "uclb",
+      "Value": 130
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.9
+      "Value": 1.7
     }
   ]
 }

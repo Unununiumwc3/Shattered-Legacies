@@ -85,6 +85,10 @@
       "Value": 0
     },
     {
+      "Id": "uhom",
+      "Value": 1
+    },
+    {
       "Id": "uico",
       "Type": 3,
       "Value": "ReplaceableTextures\\CommandButtons\\BTNSpellBookBLS.blp"

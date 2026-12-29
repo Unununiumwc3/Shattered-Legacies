@@ -44,14 +44,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return UseSite(c, Anchors.FindSite(pick == 0 ? "Loch Modan" : pick == 1 ? "Wetlands" : "Searing Gorge"));
       }
 
-      if (code == "DW-7")
-      {
-        c.TargetX = 11840f;
-        c.TargetY = 4800f;
-        AdventurerUtil.FindWalkable(ref c.TargetX, ref c.TargetY);
-        return true;
-      }
-
       if (code == "OP-2" || code == "OP-3")
       {
         var site = ContractSites.SiteNear(client, 4);
@@ -178,13 +170,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         TryDig(c);
       }
-      else if (code == "DW-7")
-      {
-        c.Marks = new MarkSet(5f);
-        c.Marks.Add(11264f, 6208f, true);
-        c.Step("Hold the Wildhammer aviary perch in Alterac Mountains (5 s without being hit)");
-        c.PingBrann(11264f, 6208f);
-      }
       else if (code == "OP-2")
       {
         StartCamp(c);
@@ -192,16 +177,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       else if (code == "OP-3")
       {
         var site = Anchors.FindSite(c.Site);
-        c.Marks = new MarkSet(1f);
+        c.Marks = c.LongMode ? new MarkSet(1f) : MarkSet.Touch();
         for (var i = 1; i <= 4; i++)
         {
           c.Marks.Add(ContractSites.AnchorX(site, i), ContractSites.AnchorY(site, i), false);
         }
 
-        c.Step("Plant 4 survey poles (0 of 4)");
+        c.Step(c.LongMode ? "Plant 4 survey poles (0 of 4, 1 s each)" : "Touch 4 survey poles (0 of 4)");
       }
       else if (code == "OP-4")
       {
+        EnsurePreyDeathHook();
         c.Step("Slay the pack leader: " + (c.Prey != null ? GetUnitName(c.Prey) : "gone"));
         if (AdventurerUtil.IsAlive(c.Prey))
         {
@@ -212,22 +198,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
       else if (code == "OP-5")
       {
-        c.Marks = new MarkSet(3f);
+        c.Marks = c.LongMode ? new MarkSet(3f) : MarkSet.Touch();
         c.Marks.Add(15744f, c.TargetY > 0f ? -1000f : 1400f, true);
-        c.Step("Carry the letters over the sealed Thandol Span (smugglers' ledge or gryphon)");
+        c.Step("Carry the letter across the Thandol Span");
       }
       else if (code == "OP-6")
       {
         c.Marks = new MarkSet(9999f); // only its symbol: the Beacon's light decides
         c.Marks.Add(c.RoadBx, c.RoadBy, true);
-        c.Step("Bring the supplies to your client's ally and light a Beacon there");
+        c.Step("Light an Expedition Beacon [W] within 400 of the ally's capital");
       }
       else if (code == "OP-7")
       {
         var cp = AiApi.SafeCp(c.TargetCpTypeId);
-        c.Marks = new MarkSet(10f) { Radius = 420f };
+        if (cp?.Unit == null)
+        {
+          ContractEngine.VoidWithRefund(c, "The war table is no longer there.");
+          return;
+        }
+
+        c.Marks = MarkSet.Quietly(10f, 420f);
         c.Marks.Add(GetUnitX(cp.Unit), GetUnitY(cp.Unit), true);
-        c.Step("Read the war table at " + cp.Name + " (stand there for 10 s without being hit)");
+        c.Step("Read the war table at " + cp.Name + " (10 s without being hit)");
       }
     }
 
@@ -240,16 +232,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         if (!Dig.HasActive)
         {
           TryDig(c);
-        }
-
-        return;
-      }
-
-      if (code == "DW-7")
-      {
-        if (c.Marks.Tick(dt))
-        {
-          ContractEngine.Complete(c);
         }
 
         return;
@@ -274,7 +256,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         if (!AdventurerUtil.IsAlive(c.Prey))
         {
-          ContractEngine.Complete(c);
+          if (c.PreyCredited)
+          {
+            ContractEngine.Complete(c);
+          }
+          else
+          {
+            ContractEngine.VoidWithRefund(c, "Someone else killed the beast before you or your client.");
+          }
         }
       }
       else if (code == "OP-5")
@@ -283,7 +272,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
       else if (code == "OP-6")
       {
-        if (BrannSpells.IsInBeaconLight(c.Marks.X[0], c.Marks.Y[0]))
+        var beacon = AdventurerState.BeaconUnit;
+        if (AdventurerUtil.IsAlive(beacon)
+            && AdventurerUtil.DistSq(GetUnitX(beacon), GetUnitY(beacon), c.Marks.X[0], c.Marks.Y[0]) <= 400f * 400f)
         {
           ContractEngine.Complete(c);
         }
@@ -298,20 +289,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     private static void TryDig(ContractInstance c)
     {
-      if (Dig.HasActive)
+      if (Dig.HasActive && Dig.IsContractDig && Anchors.SiteNames[Dig.SiteIndex] == c.Site)
       {
-        if (!c.DigStarted)
-        {
-          c.DigStarted = true; // said once
-          Tell.NoteBrann("Finish your current dig first. The dig in " + c.Site + " starts right after it.");
-          c.Step("Finish your current dig, then dig in " + c.Site);
-        }
-
+        c.DigStarted = true;
         return;
       }
 
+      // B1: Contract digs always go first; personal dig pauses and resumes afterwards automatically
       c.DigStarted = true;
-      Dig.StartDigBySiteName(c.Site);
+      Dig.StartContractDig(c.Site);
       c.Step("Complete the dig in " + c.Site);
     }
 
@@ -323,7 +309,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return false;
       }
 
-      if (c.SecondSite != "")
+      if (c.LongMode && c.SecondSite != "")
       {
         c.Site = c.SecondSite;
         c.SecondSite = "";
@@ -336,11 +322,43 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       return true;
     }
 
-    // ---- OP-2: the prisoners ----------------------------------------------------------------------------------------
+    // ---- OP-4 kill credit: only Brann's or client's kill counts -----------------------------------------------------
+
+    private static trigger _preyDeathTrig;
+
+    private static void EnsurePreyDeathHook()
+    {
+      if (_preyDeathTrig != null)
+      {
+        return;
+      }
+
+      _preyDeathTrig = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(_preyDeathTrig, Player(PLAYER_NEUTRAL_AGGRESSIVE), EVENT_PLAYER_UNIT_DEATH, null);
+      TriggerAddAction(_preyDeathTrig, () =>
+      {
+        var dead = GetTriggerUnit();
+        var killer = GetKillingUnit();
+        var kOwner = killer != null ? GetOwningPlayer(killer) : null;
+        for (var i = 0; i < ContractEngine.Active.Count; i++)
+        {
+          var c = ContractEngine.Active[i];
+          if (c.Def.Code == "OP-4" && c.Prey == dead)
+          {
+            var client = Player(c.ClientSlot);
+            if (kOwner == AdventurerState.Owner || kOwner == client)
+            {
+              c.PreyCredited = true;
+            }
+          }
+        }
+      });
+    }
+
+    // ---- OP-2: the prisoners (beat 3 scaled guards at the cage; spawn on arrival <= 1200) ---------------------------
 
     private static void StartCamp(ContractInstance c)
     {
-      // the camp lies at another spot of the same site, with a patrol around it
       var site = Anchors.FindSite(c.Site);
       var best = 0;
       var bestDist = 1e14f;
@@ -356,21 +374,56 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       c.RoadAx = ContractSites.AnchorX(site, best);
       c.RoadAy = ContractSites.AnchorY(site, best);
-      for (var i = 0; i < 4; i++)
-      {
-        var a = i * 1.570796f;
-        c.Spawns.Add(CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), AdventurerConfig.InsurgentRaiderId,
-          c.RoadAx + 230f * Cos(a), c.RoadAy + 230f * Sin(a), a * 57.29578f));
-      }
-
-      c.Marks = new MarkSet(3f) { Radius = 170f };
-      c.Marks.Add(c.RoadAx, c.RoadAy, true);
-      c.Step("Free the prisoners in the camp (sneak to them or beat the guards, 3 s)");
+      c.TargetX = c.RoadAx;
+      c.TargetY = c.RoadAy;
+      c.Step("Beat the guards at the prisoner cage (0 of 3)");
     }
 
     private static void TickCamp(ContractInstance c)
     {
-      if (c.Marks.Tick(1f))
+      // Correction B: guards spawn only when Brann arrives within 1200
+      if (!c.Arrived)
+      {
+        if (!AdventurerUtil.HeroWithin(c.RoadAx, c.RoadAy, Foes.SpawnDist))
+        {
+          return;
+        }
+
+        c.Arrived = true;
+        var count = Foes.GuardCountNear(c.RoadAx, c.RoadAy, 3);
+        var sleep = c.Twist == ContractInstance.TwistNight;
+        for (var i = 0; i < count; i++)
+        {
+          var a = i * (6.283185f / count);
+          var g = Foes.SpawnGuard(c.RoadAx + 230f * Cos(a), c.RoadAy + 230f * Sin(a), false, sleep, 0);
+          if (g != null) c.Spawns.Add(g);
+        }
+
+        if (c.Twist == ContractInstance.TwistElite)
+        {
+          var cap = Foes.SpawnCaptain(c.RoadAx + 260f, c.RoadAy, sleep, 0);
+          if (cap != null) c.Spawns.Add(cap);
+        }
+      }
+
+      var total = c.Spawns.Count;
+      var dead = 0;
+      for (var i = 0; i < total; i++)
+      {
+        if (!AdventurerUtil.IsAlive(c.Spawns[i]))
+        {
+          dead++;
+        }
+      }
+
+      if (dead != c.Progress)
+      {
+        c.Progress = dead;
+        c.HasMadeProgress = true;
+        c.Step("Beat the guards (" + I2S(dead) + " of " + I2S(total) + ")");
+      }
+
+      if (total > 0 && dead >= total)
       {
         ContractEngine.Complete(c);
       }
@@ -409,7 +462,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
-      if (c.Stage == 0)
+      if (c.Stage == 0 && c.LongMode)
       {
         c.Stage = 1;
         c.Marks.Add(c.TargetX, c.TargetY, true);
@@ -429,6 +482,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         if (c.Marks.Tick(dt))
         {
+          if (!c.LongMode)
+          {
+            ContractEngine.Complete(c);
+            return;
+          }
+
           c.Stage = 1;
           c.Step("Get away alive (" + I2S(R2I(EscapeDist)) + " from the war table)");
           Tell.NoteBrann("You know the plan by heart. Now get away alive.");
@@ -461,18 +520,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         AdventurerUtil.AddKnowledge(client, 8);
       }
-      else if (code == "DW-7")
-      {
-        c.Marks = new MarkSet(5f);
-        c.Marks.Add(11264f, 6208f, true);
-        c.Step("Hold the Wildhammer aviary perch in Alterac Mountains (5 s without being hit)");
-        c.PingBrann(11264f, 6208f);
-      }
       else if (code == "OP-2")
       {
         ContractEffects.GiveUnits(client, FourCC("hfoo"), c.RoadAx, c.RoadAy, 8, 0f);
+        Cue.Play(Cue.Rescue, AdventurerState.Owner);
+        Cue.Play(Cue.Rescue, client);
       }
-      else if (code == "OP-3")
+      else if (code == "OP-3" && c.Marks != null)
       {
         for (var i = 0; i < c.Marks.X.Count; i++)
         {

@@ -25,10 +25,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       _ready = true;
       ScoreboardLines.Add(Lines);
-      TrackerPanel.AddButton(AdventurerState.Owner, "Contracts", () => CommandButtons.OpenCard(ContractBoard.Building));
+      TrackerPanel.AddButton(AdventurerState.Owner, "Explorers' League (0)", OnPrimaryButton);
       TrackerPanel.AddButton(AdventurerState.Owner, "Office", () => CommandButtons.OpenCard(LeagueOffice.Building));
-      AdventurerUtil.After(25f, "brann tracker hint", () => Tell.NoteBrann(
-        "Top right is your tracker: what to do next, and two buttons for your Contract Board and your League Office."));
+      SyncButtons();
+      AdventurerUtil.After(25f, "brann tracker hint", () => Tell.Hint(
+        LeaguePanel.UseNewPanel
+          ? "Top right is your tracker: click Explorers' League for contracts, digs and the Oath (-panel switches views)."
+          : "Top right is your tracker: what to do next, and two buttons for your Contract Board and your League Office."));
+    }
+
+    private static void OnPrimaryButton()
+    {
+      if (LeaguePanel.UseNewPanel)
+      {
+        LeaguePanel.Toggle();
+      }
+      else
+      {
+        CommandButtons.OpenCard(ContractBoard.Building);
+      }
+    }
+
+    internal static void SyncButtons()
+    {
+      var n = ContractEngine.Posted.Count;
+      TrackerPanel.SetButtonText(0, LeaguePanel.UseNewPanel
+        ? "Explorers' League (" + I2S(n) + ")"
+        : "Contracts (" + I2S(n) + ")");
+      TrackerPanel.SetSingleWideButton(LeaguePanel.UseNewPanel);
     }
 
     private static void Lines(player reader, TrackerLines lines)
@@ -40,7 +64,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       if (reader == AdventurerState.Owner)
       {
-        TrackerPanel.SetButtonText(0, "Contracts (" + I2S(ContractEngine.Posted.Count) + ")");
+        var n = ContractEngine.Posted.Count;
+        TrackerPanel.SetButtonText(0, LeaguePanel.UseNewPanel
+          ? "Explorers' League (" + I2S(n) + ")"
+          : "Contracts (" + I2S(n) + ")");
         ForBrann(lines);
       }
       else
@@ -53,6 +80,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       lines.Title = "Explorers' League";
       lines.Pair("Favor", I2S(Favor.Get()) + " / " + I2S(AdventurerConfig.FavorCap));
+      if (AdventurerState.InTransit && Routes.TravelSecondsLeft > 0)
+      {
+        lines.Sentence("Travelling to " + Routes.TravelDestName + " (" + I2S(Routes.TravelSecondsLeft) + " s, Esc frees camera).");
+      }
+
       if (AdventurerState.Reviving && Revival.SecondsLeft > 0)
       {
         lines.Sentence("You have fallen. You wake up in " + AdventurerState.LastWorkshopName + " in " + I2S(Revival.SecondsLeft) + " s.");

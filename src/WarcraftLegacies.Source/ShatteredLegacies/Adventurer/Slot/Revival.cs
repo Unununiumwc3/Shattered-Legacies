@@ -1,20 +1,26 @@
 using MacroTools.Extensions;
+using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 {
-  // 0.89.0: Brann revives at his last visited workshop (default Ironforge) without an altar.
+  // 0.89.0 / 0.89.2: Brann revives at his last visited workshop (default Ironforge) without an altar.
   // Delay: min(90, 20 + 4 * level) seconds. Cost: 5 * level gold (clamped to current gold so he can never soft-lock).
-  // Tracks its single one-shot timer cleanly so leaving/dying/reviving leave zero timers behind, and preserves items.
+  // D14: killing Brann awards 100 gold to a hunting evil player once per 5 turns.
   internal static class Revival
   {
+    internal const int EvilBountyGold = 100;
+    internal const int EvilBountyCooldownTurns = 5;
+
     private static trigger _deathTrig;
     private static timer _reviveTimer;
     internal static int PendingReviveTimers;
+    internal static int NextBountyTurn;
 
     internal static void Setup()
     {
@@ -86,6 +92,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.Mounted = false;
       Loadout.SnapshotItemsOnDeath(hero);
       BossFrame.OnBrannDied();
+
+      // D14: evil bounty (100 gold, once per 5 turns) for any player hunting Brann
+      if (killer != null && GetUnitTypeId(killer) != 0)
+      {
+        var kp = GetOwningPlayer(killer);
+        var turn = GameTimeManager.Turn;
+        if (kp != null && Diplomacy.Hunts(kp) && turn >= NextBountyTurn)
+        {
+          NextBountyTurn = turn + EvilBountyCooldownTurns;
+          AdventurerUtil.AddGold(kp, EvilBountyGold);
+          Tell.Note(kp, "Bounty claimed: +" + I2S(EvilBountyGold) + " gold for slaying Brann Bronzebeard!");
+          Tell.NoteBrann(AdventurerUtil.FactionName(GetPlayerId(kp)) + " claimed a " + I2S(EvilBountyGold) + "g bounty on your head.");
+        }
+      }
+
       if (HuntDirector.OnBrannKilled(hero, killer))
       {
         // Scourge Butcher holds Brann's body for 90 s rescue window instead of normal revival
@@ -150,7 +171,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       ReviveHero(hero, rx, ry, true);
       BlzSetUnitSkin(hero, Brann.SaddleUp.FootSkinId()); // restore foot look (or undead look) if he fell in the saddle
       Brann.BrannAnim.ApplyDefaultStance(hero);
-      SetUnitMoveSpeed(hero, GetUnitDefaultMoveSpeed(hero)); // never the ram's speed after a death in the saddle
+      SetUnitMoveSpeed(hero, Brann.SaddleUp.FootMoveSpeed(hero)); // includes Troll collection speed bonus
+      Digs.Relics.EnsureHeroBonuses(hero); // applies Highborne +150 max mana even if Brann was dead on unlock
       SetUnitState(hero, UNIT_STATE_LIFE, GetUnitState(hero, UNIT_STATE_MAX_LIFE));
       SetUnitState(hero, UNIT_STATE_MANA, GetUnitState(hero, UNIT_STATE_MAX_MANA));
       Loadout.VerifyItemsAfterRevive(hero);

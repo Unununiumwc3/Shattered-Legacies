@@ -3,6 +3,7 @@ using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
@@ -26,10 +27,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal static bool AlteracGryphonStarted;
     internal static bool AlteracGryphonDone;
 
-    private const float CampX = 8000f;
-    private const float CampY = -5650f;
-    private const float AlteracPerchX = 11264f;
-    private const float AlteracPerchY = 6208f;
+    // B6: moved to open ground 1,100 away from Thermaplugg (verified walkable in PathingMap.json)
+    internal const float CampX = 8612f;
+    internal const float CampY = -4640f;
+    internal const float AlteracPerchX = 11264f;
+    internal const float AlteracPerchY = 6208f;
+    private static bool _oathReminderSent;
 
     private static Npc _springspindle;
     private static AiRepeat _turnTask;
@@ -43,6 +46,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static MarkSet _camp;   // J3
     private static MarkSet _perch;  // Alterac gryphon roost
     private static List<unit> _guards = new();
+    private static List<unit> _perchHarpies = new();
+    private static bool _perchHarpiesSpawned;
 
     internal static void Setup()
     {
@@ -67,6 +72,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _vault = null;
       _perch?.Remove();
       _perch = null;
+      AdventurerUtil.SendAway(_perchHarpies);
+      _perchHarpiesSpawned = false;
       EndCamp();
       if (_springspindle != null)
       {
@@ -83,17 +90,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       var turn = GameTimeManager.Turn;
-      if (!J2Started && turn >= 3)
+      var hero = AdventurerState.Hero;
+      var lvl = hero != null && GetUnitTypeId(hero) != 0 ? GetHeroLevel(hero) : 1;
+
+      // B5: J2 triggers at hero level 5 (was turn 3 at level ~2)
+      if (!J2Started && lvl >= 5)
       {
         StartStaffHunt();
       }
 
-      if (!AlteracGryphonStarted && !AlteracGryphonDone && !AdventurerState.GryphonUnlocked && turn >= 4)
+      // Section 8: Wings of Alterac at turn 5 (same work as DW-7)
+      if (!AlteracGryphonStarted && !AlteracGryphonDone && !AdventurerState.GryphonUnlocked && turn >= 5)
       {
         StartAlteracGryphon();
       }
 
-      if (!J3Started && turn >= 6)
+      // B6: J3 triggers after J2 is done AND only when neither IN-7 nor DW-5 is running
+      if (!J3Started && J2Completed
+          && !InsurgencyDirector.IsActive("IN-7")
+          && !ContractEngine.IsRunning("IN-7")
+          && !ContractEngine.IsRunning("DW-5"))
       {
         StartDistressCall();
       }
@@ -106,10 +122,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           "Visit a League Workshop in Kalimdor (Theramore, Gadgetzan, Thunder Bluff or Everlook)");
         Tell.PlayKey(AdventurerState.Owner, "j4.open");
       }
+
+      // Section 8: turn 25 Oath reminder with current standing
+      if (!_oathReminderSent && turn >= 25 && AdventurerState.SwornTeam == null)
+      {
+        _oathReminderSent = true;
+        Tell.Hint("From turn 30 you may choose a side. Standing: " + Loyalty.FormatStandingShort(3));
+      }
     }
 
-    // J2 at turn 3, or earlier because Ironforge pays for it (DW-4)
-    internal static void StartStaffHunt()
+    // J2: simple mode = touch Uldaman vault directly + beat Ironaya; long mode = 2 staff halves first
+    internal static void StartStaffHunt(bool longMode = false)
     {
       if (J2Started || BossFrame.DefeatedCodes.Contains("B1"))
       {
@@ -117,23 +140,111 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       J2Started = true;
-      _q2 = new JournalQuest("J2: The Two Halves of the Staff", Tell.GetText("j2.open"), "500 XP and the core of Ironaya.",
-        "Find both halves: Badlands and Loch Modan (blue symbols, 5 s each)",
-        "Open the vault of Uldaman (5 s at the door, east of the Badlands)", "Beat Ironaya");
-      Tell.PlayKey(AdventurerState.Owner, "j2.open");
-      _staff = new MarkSet(5f);
-      _staff.Add(16576f, -8192f, true);
-      _staff.Add(15296f, -6784f, true);
+      if (longMode)
+      {
+        _q2 = new JournalQuest("J2: The Two Halves of the Staff", Tell.GetText("j2.open"), "500 XP and the core of Ironaya.",
+          "Find both halves: Badlands and Loch Modan (5 s each)",
+          "Open the vault of Uldaman (east of the Badlands)", "Beat Ironaya");
+        Tell.PlayKey(AdventurerState.Owner, "j2.open");
+        _staff = new MarkSet(5f);
+        _staff.Add(16576f, -8192f, true);
+        _staff.Add(15296f, -6784f, true);
+      }
+      else
+      {
+        _q2 = new JournalQuest("J2: The Vault of Uldaman", Tell.GetText("j2.open"), "500 XP and the core of Ironaya.",
+          "Touch the vault door of Uldaman (17400, -9216)", "Beat Ironaya", "");
+        Tell.PlayKey(AdventurerState.Owner, "j2.open");
+        _vault = MarkSet.Touch();
+        _vault.Add(17400f, -9216f, true);
+      }
+    }
+
+    internal static void EnsureAlteracGryphonStarted()
+    {
+      if (!AlteracGryphonStarted && !AlteracGryphonDone && !AdventurerState.GryphonUnlocked)
+      {
+        StartAlteracGryphon();
+      }
+    }
+
+    internal static bool WhereStaffOrVault(float hx, float hy, out float x, out float y)
+    {
+      x = 17400f;
+      y = -9216f;
+      var best = 1e14f;
+      var found = false;
+      var sets = new[] { _staff, _vault };
+      for (var s = 0; s < sets.Length; s++)
+      {
+        var m = sets[s];
+        if (m == null)
+        {
+          continue;
+        }
+
+        for (var i = 0; i < m.X.Count; i++)
+        {
+          if (!m.Done[i])
+          {
+            var d = AdventurerUtil.DistSq(hx, hy, m.X[i], m.Y[i]);
+            if (d < best)
+            {
+              best = d;
+              x = m.X[i];
+              y = m.Y[i];
+              found = true;
+            }
+          }
+        }
+      }
+
+      return found;
+    }
+
+    internal static bool WhereAnyOpen(float hx, float hy, out float x, out float y)
+    {
+      x = 0f;
+      y = 0f;
+      var best = 1e14f;
+      var found = false;
+      var sets = new[] { _staff, _vault, _camp, _perch };
+      for (var s = 0; s < sets.Length; s++)
+      {
+        var m = sets[s];
+        if (m == null)
+        {
+          continue;
+        }
+
+        for (var i = 0; i < m.X.Count; i++)
+        {
+          if (!m.Done[i])
+          {
+            var d = AdventurerUtil.DistSq(hx, hy, m.X[i], m.Y[i]);
+            if (d < best)
+            {
+              best = d;
+              x = m.X[i];
+              y = m.Y[i];
+              found = true;
+            }
+          }
+        }
+      }
+
+      return found;
     }
 
     private static void StartAlteracGryphon()
     {
       AlteracGryphonStarted = true;
+      _perchHarpiesSpawned = false;
       _qGryphon = new JournalQuest("Wings of Alterac",
-        "Wildhammer outriders abandoned a mountain roost near Alterac. Reach the perch and claim a gryphon for the Explorers' League (also completes Ironforge's DW-7 contract if active).",
-        "Unlocks Brann's flying Gryphon mount (Saddle Up [F]) and 400 XP.",
-        "Visit the Wildhammer perch in Alterac Mountains (blue symbol, 5 s without taking damage)", "", "");
-      _perch = new MarkSet(5f);
+        "Wildhammer outriders abandoned a mountain roost near Alterac. Hold the perch for 15 s against 3 harpies (also completes DW-7).",
+        "Unlocks Brann's flying Gryphon mount (Ram / Gryphon switch) and 400 XP.",
+        "Hold the Wildhammer perch in Alterac Mountains for 15 s against 3 harpies", "", "");
+      _perch = MarkSet.Hold(15f);
       _perch.Add(AlteracPerchX, AlteracPerchY, true);
     }
 
@@ -148,7 +259,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       AlteracGryphonDone = true;
       _perch?.Remove();
       _perch = null;
-      _qGryphon?.Finish("The Wildhammer roost in Alterac is secured. Brann's Saddle Up [F] now calls a flying Gryphon!");
+      AdventurerUtil.SendAway(_perchHarpies);
+      _qGryphon?.Finish("The Wildhammer roost in Alterac is secured. Brann can now switch between Ram and Gryphon!");
     }
 
     private static void StartDistressCall()
@@ -202,20 +314,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         TickCamp();
       }
 
-      if (_perch != null && _perch.Tick(1f))
+      if (_perch != null)
       {
-        NoteAlteracGryphonDone();
-        if (AdventurerUtil.IsAlive(AdventurerState.Hero))
+        if (!_perchHarpiesSpawned && AdventurerUtil.HeroWithin(AlteracPerchX, AlteracPerchY, 1200f))
         {
-          AddHeroXP(AdventurerState.Hero, 400, true);
+          _perchHarpiesSpawned = true;
+          for (var i = 0; i < 3; i++)
+          {
+            var a = i * 2.094395f;
+            var h = Foes.SpawnGuard(AlteracPerchX + 350f * Cos(a), AlteracPerchY + 350f * Sin(a), false, false, FourCC("nhar"));
+            if (h != null) _perchHarpies.Add(h);
+          }
         }
 
-        Brann.SaddleUp.UnlockGryphon();
-        for (var i = ContractEngine.Active.Count - 1; i >= 0; i--)
+        if (_perch.Tick(1f))
         {
-          if (ContractEngine.Active[i].Def.Code == "DW-7")
+          NoteAlteracGryphonDone();
+          if (AdventurerUtil.IsAlive(AdventurerState.Hero))
           {
-            ContractEngine.Complete(ContractEngine.Active[i]);
+            AddHeroXP(AdventurerState.Hero, 400, true);
+          }
+
+          Brann.SaddleUp.UnlockGryphon();
+          for (var i = ContractEngine.Active.Count - 1; i >= 0; i--)
+          {
+            if (ContractEngine.Active[i].Def.Code == "DW-7")
+            {
+              ContractEngine.Complete(ContractEngine.Active[i]);
+            }
           }
         }
       }
@@ -226,13 +352,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       var hero = AdventurerState.Hero;
       if (_guards.Count == 0 && AdventurerUtil.IsAlive(hero)
-          && AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), CampX, CampY) <= 1400f * 1400f)
+          && AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), CampX, CampY) <= 1200f * 1200f)
       {
-        for (var i = 0; i < 5; i++)
+        var count = Foes.GuardCountNear(CampX, CampY, 3);
+        for (var i = 0; i < count; i++)
         {
-          var a = i * 1.256637f;
-          _guards.Add(CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), AdventurerConfig.InsurgentRaiderId,
-            CampX + 170f * Cos(a), CampY + 170f * Sin(a), 270f));
+          var a = i * (6.283185f / count);
+          var g = Foes.SpawnGuard(CampX + 190f * Cos(a), CampY + 190f * Sin(a), false, false, FourCC("ncgb"));
+          if (g != null) _guards.Add(g);
         }
       }
 
@@ -247,15 +374,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       _camp?.Remove();
       _camp = null;
-      for (var i = 0; i < _guards.Count; i++)
-      {
-        if (AdventurerUtil.IsAlive(_guards[i]))
-        {
-          RemoveUnit(_guards[i]);
-        }
-      }
-
-      _guards.Clear();
+      // D11: living guards flee for 5 s and fade; dead stay as corpses
+      AdventurerUtil.SendAway(_guards);
     }
 
     internal static void NoteIronayaDefeated()
@@ -391,6 +511,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       KalimdorWorkshopVisited = false;
       AlteracGryphonStarted = false;
       AlteracGryphonDone = false;
+      _oathReminderSent = false;
     }
   }
 }

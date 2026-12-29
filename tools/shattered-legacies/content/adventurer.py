@@ -172,9 +172,9 @@ def write_abilities():
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "farsight", TEXT, 1, 6),
-        field("acdn", 6.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("acdn", 3.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Survey [|cffffcc00D|r]", TEXT, 1),
-        field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone. Red (>1400), yellow (600-1400), green (<600), or digs when within 150.", TEXT, 1),
+        field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150.", TEXT, 1),
     ])
 
     # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount). 0.89.2: at (1,1): five
@@ -187,9 +187,9 @@ def write_abilities():
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "berserk", TEXT, 1, 6),
-        field("acdn", 15.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Saddle Up [|cffffcc00F|r]", TEXT, 1),
-        field("aub1", "After a 3-second mount channel, Brann rides at 400 speed until he attacks, casts or takes damage (15 s cooldown after dismounting). Upgrades to a flying Gryphon after Wings of Alterac. Not usable in dungeons or boss arenas.", TEXT, 1),
+        field("aub1", "After a 3-second mount channel, Brann rides at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas.", TEXT, 1),
     ])
 
     # AZjj: F -- Land (on Brann's Gryphon hZj9, unit ANcl, 1 level, instant)
@@ -218,6 +218,34 @@ def write_abilities():
         field("acdn", 45.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Titan Slam [|cffffcc00Q|r]", TEXT, 1),
         field("aub1", "Once per summon, slams the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second.", TEXT, 1),
+    ])
+
+    # AZjk: Brann-side Recall [W] (hidden while AZj1 is off cooldown; shown in slot (1,2) while Beacon burns & AZj1 on CD)
+    write_obj("AbilityData", "AZjk", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Recall to Beacon", TEXT), field("ansf", "(Brann W)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNMassTeleport.blp", TEXT),
+        field("abpx", 1), field("abpy", 2), field("ahky", "W", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "blink", TEXT, 1, 6),
+        field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Recall to Beacon [|cffffcc00W|r]", TEXT, 1),
+        field("aub1", "Channels 4 s to teleport Brann back to his active Expedition Beacon (up to 3000 range). Any damage cancels it.", TEXT, 1),
+    ])
+
+    # AZjl: Brann-side Titan Slam [R] (hidden when Watcher absent/used; shown in slot (3,2) while Watcher lives & Slam unused)
+    write_obj("AbilityData", "AZjl", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Titan Slam", TEXT), field("ansf", "(Brann R)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp", TEXT),
+        field("abpx", 3), field("abpy", 2), field("ahky", "R", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "roar", TEXT, 1, 6),
+        field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Titan Slam [|cffffcc00R|r]", TEXT, 1),
+        field("aub1", "Commands your Titan Watcher to slam the ground, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps.", TEXT, 1),
     ])
 
     # AZj7: Beacon Recall (on Expedition Beacon hZj7, unit ANcl, 1 level, instant)
@@ -338,7 +366,7 @@ def write_abilities():
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "stasis", TEXT, 1, 6),
         field("acdn", 30.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Proximity Mines [|cffffcc00E|r]", TEXT, 1),
-        field("aub1", "Deploys 6 visible proximity mines around V0-L7R-0N (150 damage each on detonation).", TEXT, 1),
+        field("aub1", "Deploys 5 visible proximity mines around V0-L7R-0N for 60 seconds (150 damage each on detonation).", TEXT, 1),
     ])
 
     # AZjh: Orbital Drop (point target, 600 s cd, 10 s channel, 3 Favor after first free drop)
@@ -416,6 +444,7 @@ def write_buttons():
         button(f"AZ5{c}", f"Travel {i + 1}", i, 0, i, "BTNGryphonRider")
     button("AZ5t", "Dig", 2, 2, 3, "BTNGatherGold")
     button("AZ5u", "Odd Job", 3, 2, 4, "BTNSpy")
+    button("AZ5v", "Forge Specialty", 1, 2, 18, "BTNThoriumMelee")
     button("AZ68", "Talk", 0, 0, 5, "BTNScroll")
     button("AZ69", "Board or leave V0-L7R-0N", 3, 1, 6, "BTNLoad")
     # smith: eight offers (Equipment/Smith.cs)
@@ -424,10 +453,10 @@ def write_buttons():
 
 
 # 0.89.2: people that only stand there are buildings with a unit's model: no idle-worker button, no attack, no place on the
-# ground taken, and their buttons stand alone in the command card
+# ground taken, hidden on the minimap (uhom=1, D3), and their buttons stand alone in the command card
 NPC_BUILDING = [
     field("upat", "", TEXT), field("uubs", "", TEXT), field("ushu", "Shadow", TEXT), field("ushb", "", TEXT),
-    field("umki", "", TEXT), field("usei", "", TEXT), field("useu", "", TEXT), field("unbm", 0),
+    field("umki", "", TEXT), field("usei", "", TEXT), field("useu", "", TEXT), field("unbm", 0), field("uhom", 1),
 ]
 
 
@@ -441,6 +470,7 @@ def write_units():
         field("urac", "human", TEXT),
         field("upri", 18),
         field("ufoo", 0),
+        field("upra", "INT", TEXT),
         field("uhpm", 275),
         field("ustr", 19), field("ustp", 1.9, UNREAL),
         field("uagi", 17), field("uagp", 1.5, UNREAL),
@@ -461,9 +491,9 @@ def write_units():
         field("ua2m", "", TEXT),
         field("uma2", 0.0, UNREAL), field("udp2", 0.35, UNREAL), field("ubs2", 0.55, UNREAL),
         field("ucs2", "MetalHeavySlice", TEXT),
-        field("umvs", 255), field("ucol", 16.0, UNREAL),
+        field("umvs", 255), field("uwal", 255.0, REAL), field("urun", 255.0, REAL), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uabi", "AInv,AZj4,AZj5", TEXT),
+        field("uabi", "AInv,AZj4,AZj5,AZjk,AZjl", TEXT),
         field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
@@ -511,11 +541,12 @@ def write_units():
         field("uhpm", 1000), field("uaen", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
         field("upat", "", TEXT), field("uubs", "", TEXT), field("umvs", 0),
-        field("uabi", "Aall,Apit,Avul,AZ5t,AZ5u", TEXT),
-        field("umki", "phea,pman,sreg,stwp,bspd,rwiz,ciri,brac,rde3,rag1", TEXT),
-        field("umdl", "war3mapImported\\DwarvenPaladin.mdl", TEXT),
+        field("unbm", 0), field("uhom", 1),
+        field("uabi", "Aall,Apit,Avul,AZ5t,AZ5u,AZ5v", TEXT),
+        field("umki", "phea,pman,bspd", TEXT),
+        field("umdl", "buildings\\human\\ArcaneVault\\ArcaneVault.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarvenTreasury.blp", TEXT),
-        field("usca", 1.0, REAL), field("ussc", 1.2, REAL),
+        field("usca", 0.6, REAL), field("ussc", 1.2, REAL),
         field("utub", "Explorers' League workshop and inn. Sells supplies, starts digs, offers Odd Jobs and is the place where Brann wakes up after a defeat (the last one he visited).", TEXT),
     ])
 
@@ -604,7 +635,8 @@ def write_units():
         field("umvs", 230), field("uabi", "", TEXT),
         field("umdl", "units\\creeps\\GolemStatue\\GolemStatue", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
-        field("usca", 1.8, REAL),
+        field("uclr", 255), field("uclg", 220), field("uclb", 120),
+        field("usca", 1.6, REAL),
         field("utub", "Titan guardian of the Uldaman map chamber. Boss armor (takes half damage from armies, full from heroes).", TEXT),
     ])
 
@@ -721,9 +753,9 @@ def write_units():
         field("unam", "League Smith", TEXT), field("unsf", "(Brann)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0), field("uhpm", 500), field("uaen", 0),
         field("usid", 200), field("usin", 200), field("ucol", 16.0, UNREAL), field("uabi", "Avul", TEXT), *NPC_BUILDING,
-        field("umdl", "war3mapImported\\Unit_DwarfEngineer.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarfEngineer.blp", TEXT),
-        field("usca", 0.85, REAL), field("ussc", 1.2, REAL),
+        field("umdl", "Units\\Creeps\\HeroTinker\\HeroTinker.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp", TEXT),
+        field("usca", 0.7, REAL), field("ussc", 1.2, REAL),
         field("utub", "Forges and upgrades equipment and buys spare relics. A button for everything he can do with what Brann carries.", TEXT),
     ])
 
@@ -734,9 +766,9 @@ def write_units():
         field("uhpm", 500), field("uaen", 0), field("umvs", 0),
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
         field("uabi", "Avul,AZ68", TEXT), *NPC_BUILDING, field("ussc", 1.2, REAL),
-        field("umdl", "war3mapImported\\Unit_DwarfEngineer.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarfEngineer.blp", TEXT),
-        field("usca", 0.85, REAL),
+        field("umdl", "Units\\Creeps\\HeroTinker\\HeroTinker.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp", TEXT),
+        field("usca", 0.7, REAL),
         field("utub", "Explorers' League engineer. Crafts tier II and III gadgets in Gadgetzan once rescued.", TEXT),
     ])
 
@@ -783,12 +815,13 @@ def write_units():
         field("upru", 1), field("unsf", "(Mounted Skin)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 400),
-        field("uabi", "AInv,AZj4,AZj5", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZj4,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\Hero Dwarven Rider.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
-        field("usnd", "HeroAvatarMountainKing", TEXT),
-        field("usca", 1.15, REAL), field("ussc", 1.1, REAL),
+        field("usnd", "Rifleman", TEXT),
+        field("uclr", 200), field("uclg", 170), field("uclb", 140),
+        field("usca", 0.9, REAL), field("ussc", 1.1, REAL),
     ])
 
     write_obj("UnitData", "hZj9", "hgry", [
@@ -819,7 +852,7 @@ def write_units():
         field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 255),
-        field("uabi", "AInv,AZj4,AZj5", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZj4,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj2,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
@@ -911,9 +944,10 @@ def write_units():
         field("ua1b", 240), field("ua1c", 1.8, UNREAL), field("umvs", 250),
         field("usid", 1200), field("usin", 900),
         field("uabi", "", TEXT),
-        field("umdl", "units\\creeps\\GolemStatue\\GolemStatue", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
-        field("usca", 1.9, REAL),
+        field("umdl", "units\\human\\HeroMountainKing\\HeroMountainKing.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp", TEXT),
+        field("uclr", 110), field("uclg", 110), field("uclb", 130),
+        field("usca", 1.7, REAL),
     ])
 
 
@@ -982,6 +1016,45 @@ def write_items():
         ])
 
 
+    # IZ70..IZ7b + AZ70..AZ7b: classic usable proxy items in Brann's 6-slot bag for worn 3.0 active trinkets/gear
+    proxies = [
+        ("0", "Claw of Ironaya (Use)", 60.0, "BTNClawsOfAttack", "banish", "Removes 1 Break Bar pip from a nearby boss (once per boss)."),
+        ("1", "Flash Powder", 60.0, "BTNFlare", "cripple", "Enemies within 250 cannot attack for 1.25 s."),
+        ("2", "Gnomish Net", 45.0, "BTNEnsnare", "ensnare", "Roots nearest non-hero enemy within 600 for 2.5 s."),
+        ("3", "Stoneform Charm", 60.0, "BTNStoneForm", "howlofterror", "Takes 50% less damage for 3.5 s, cannot attack."),
+        ("4", "Titan Key", 45.0, "BTNChestOfGold", "innerfire", "Removes 1 Break Bar pip from a boss within 700 (no cooldown if none nearby)."),
+        ("5", "Signal Flare", 60.0, "BTNSpy", "faeriefire", "Reveals 1100 radius with True Sight for 12 s."),
+        ("6", "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Hides up to 6 friendly non-combat units within 400 for 45 s."),
+        ("7", "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Next Survey reveals the exact dig spot."),
+        ("8", "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Deals 180 damage to creeps within 250."),
+        ("9", "Battering Boots", 40.0, "BTNBootsOfSpeed", "charge", "Dashes 350 forward along Brann's facing."),
+        ("a", "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Heals Brann and his Titan Watcher by 25% max life."),
+        ("b", "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Removes harmful effects from Brann and his Titan Watcher."),
+    ]
+    for suf, name, cd, icon, order, tip in proxies:
+        aid = f"AZ7{suf}"
+        iid = f"IZ7{suf}"
+        write_obj("AbilityData", aid, "ANcl", [
+            field("aher", 0), field("aite", 1), field("alev", 1),
+            field("anam", name, TEXT), field("ansf", "(Brann Proxy)", TEXT),
+            field("aart", f"ReplaceableTextures\\CommandButtons\\{icon}.blp", TEXT),
+            field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+            field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+            field("Ncl5", 0, INT, 1, 5), field("Ncl6", order, TEXT, 1, 6),
+            field("acdn", cd, UNREAL, 1), field("amcs", 0, INT, 1),
+            field("atp1", name, TEXT, 1), field("aub1", tip, TEXT, 1),
+        ])
+        write_obj("ItemData", iid, "sreg", [
+            field("unam", name, TEXT),
+            field("iabi", aid, TEXT),
+            field("igol", 0), field("ilum", 0),
+            field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
+            field("iico", f"ReplaceableTextures\\CommandButtons\\{icon}.blp", TEXT),
+            field("utip", name, TEXT),
+            field("utub", tip, TEXT),
+        ])
+
+
 def write_patch3_items():
     """6.3: Brann's Patch 3.0 equipment items in ItemData.patch3 (X16: IZ10..IZ1k, NEVER sets iusa=1)."""
     # Clear old generated IZ1* files in ItemData.patch3
@@ -1036,6 +1109,7 @@ def write_patch3_items():
     for code, base, name, tip in equip_items:
         write_obj("ItemData.patch3", code, base, [
             field("unam", name, TEXT),
+            field("iabi", "", TEXT),
             field("igol", 0), field("ilum", 0),
             field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
             field("utip", name, TEXT),

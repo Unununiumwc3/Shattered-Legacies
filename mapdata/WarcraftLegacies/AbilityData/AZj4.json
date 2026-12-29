@@ -84,7 +84,7 @@
       "Id": "acdn",
       "Level": 1,
       "Type": 2,
-      "Value": 6.0
+      "Value": 3.0
     },
     {
       "Id": "amcs",
@@ -101,7 +101,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Plants a surveyor's tripod pointing toward the active dig site or boundary stone. Red (>1400), yellow (600-1400), green (<600), or digs when within 150."
+      "Value": "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150."
     }
   ]
 }

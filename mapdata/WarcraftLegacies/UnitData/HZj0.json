@@ -38,6 +38,11 @@
       "Value": 0
     },
     {
+      "Id": "upra",
+      "Type": 3,
+      "Value": "INT"
+    },
+    {
       "Id": "uhpm",
       "Value": 275
     },
@@ -199,6 +204,16 @@
       "Value": 255
     },
     {
+      "Id": "uwal",
+      "Type": 1,
+      "Value": 255.0
+    },
+    {
+      "Id": "urun",
+      "Type": 1,
+      "Value": 255.0
+    },
+    {
       "Id": "ucol",
       "Type": 2,
       "Value": 16.0
@@ -214,7 +229,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AInv,AZj4,AZj5"
+      "Value": "AInv,AZj4,AZj5,AZjk,AZjl"
     },
     {
       "Id": "uhab",

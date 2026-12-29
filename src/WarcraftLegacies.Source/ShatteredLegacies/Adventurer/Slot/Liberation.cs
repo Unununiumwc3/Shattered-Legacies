@@ -27,6 +27,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
     internal static Dictionary<int, int> LastGoodOwnerByCp = new(); // cpUnitTypeId -> pid
     private static bool _hooked;
     private static AiRepeat _trackTask;
+    private static float _lastCdNoteClock = -10f;
 
     internal static void Setup()
     {
@@ -123,7 +124,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         return 0f;
       }
 
-      return DamageFactorFor(true, GameTimeManager.Turn, NextAllowedTurn);
+      var factor = DamageFactorFor(true, GameTimeManager.Turn, NextAllowedTurn);
+      if (factor <= 0f && AdventurerState.IsHuman && cp != null && cp.Unit != null
+          && AdventurerState.Clock - _lastCdNoteClock >= 3f)
+      {
+        _lastCdNoteClock = AdventurerState.Clock;
+        var left = NextAllowedTurn - GameTimeManager.Turn;
+        if (left < 1) left = 1;
+        // D10: explain the 4-turn liberation cooldown directly over the CP
+        AdventurerUtil.FloatText(GetUnitX(cp.Unit), GetUnitY(cp.Unit),
+          "Not again for " + I2S(left) + (left == 1 ? " turn" : " turns"), 255, 210, 90);
+      }
+
+      return factor;
     }
 
     private static player ResolveOwner(player attackerOwner, ControlPoint cp)
@@ -142,8 +155,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       var nearestGood = FindNearestGoodNonLeading(cp, leadTeam);
       var ifSlot = FindIronforgeSlot();
 
+      // Correction D: after the Oath (SwornTeam), freed CPs go to the last owner if he is in SwornTeam,
+      // otherwise to the nearest living teammate on SwornTeam.
+      var swornRecipient = -1;
+      if (Diplomacy.IsSworn && AdventurerState.SwornTeam != null)
+      {
+        if (lastGood >= 0 && lastGoodOk && Player(lastGood).GetPlayerData().Team == AdventurerState.SwornTeam)
+        {
+          swornRecipient = lastGood;
+        }
+        else
+        {
+          swornRecipient = FindNearestOnTeam(cp, AdventurerState.SwornTeam);
+        }
+      }
+
       var chosen = ResolveOwnerSlotPure(
-        AdventurerState.SideSlot,
+        swornRecipient,
         activeClient,
         activeClient >= 0,
         lastGood,
@@ -152,6 +180,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         ifSlot);
 
       var recipient = chosen >= 0 ? Player(chosen) : Player(PLAYER_NEUTRAL_AGGRESSIVE);
+
+      // Set cooldown synchronously to prevent same-frame double-capture
+      NextAllowedTurn = GameTimeManager.Turn + CooldownTurns;
 
       // Defer side effects (militia, gold, Favor, Aid Ledger, notifications) out of the damage event (LESSONS 4)
       var cpX = GetUnitX(cp.Unit);
@@ -181,6 +212,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       if (recipientSlot >= 0)
       {
         AidLedger.Record(recipient, cpValue * 10);
+        Cue.Play(Cue.Rescue, recipient);
         Tell.Note(recipient, "Brann Bronzebeard liberated " + cpName + " in your name. Four of the militia hold the ground.");
         Tell.NoteBrann("Freed " + cpName + " for " + AdventurerUtil.FactionName(recipientSlot) + " (+40 gold, +1 Favor, again in " + I2S(CooldownTurns) + " turns).");
       }
@@ -188,6 +220,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       {
         Tell.NoteBrann("Freed " + cpName + " for the locals (+40 gold, +1 Favor, again in " + I2S(CooldownTurns) + " turns).");
       }
+
+      Cue.Play(Cue.Rescue, AdventurerState.Owner);
 
       AiApi.LogPin("brann liberated CP=" + cpName + " -> P" + I2S(recipientSlot + 1));
     }
@@ -250,6 +284,71 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       }
 
       return bestSlot;
+    }
+
+    private static int FindNearestOnTeam(ControlPoint target, Team team)
+    {
+      if (team == null)
+      {
+        return -1;
+      }
+
+      var tx = target?.Unit != null ? GetUnitX(target.Unit) : AdventurerConfig.IronforgeX;
+      var ty = target?.Unit != null ? GetUnitY(target.Unit) : AdventurerConfig.IronforgeY;
+      var all = ControlPointManager.Instance.GetAllControlPoints();
+      var bestSlot = -1;
+      var bestDist = 1e14f;
+      for (var i = 0; i < all.Count; i++)
+      {
+        var other = all[i];
+        if (other == null || other == target || other.Unit == null)
+        {
+          continue;
+        }
+
+        var owner = other.Owner;
+        var pid = GetPlayerId(owner);
+        if (pid < 0 || pid >= 24 || pid == AdventurerConfig.BrannSlot)
+        {
+          continue;
+        }
+
+        var fac = owner.GetPlayerData().Faction;
+        if (owner.GetPlayerData().Team != team || fac == null || fac.ScoreStatus == ScoreStatus.Defeated)
+        {
+          continue;
+        }
+
+        var d = AdventurerUtil.DistSq(tx, ty, GetUnitX(other.Unit), GetUnitY(other.Unit));
+        if (d < bestDist)
+        {
+          bestDist = d;
+          bestSlot = pid;
+        }
+      }
+
+      if (bestSlot >= 0)
+      {
+        return bestSlot;
+      }
+
+      // Fallback: any undefeated player on the sworn team even if they currently hold 0 CPs
+      for (var i = 0; i < 24; i++)
+      {
+        if (i == AdventurerConfig.BrannSlot)
+        {
+          continue;
+        }
+
+        var p = Player(i);
+        var fac = p.GetPlayerData().Faction;
+        if (p.GetPlayerData().Team == team && fac != null && fac.ScoreStatus != ScoreStatus.Defeated)
+        {
+          return i;
+        }
+      }
+
+      return -1;
     }
 
     private static int FindIronforgeSlot()

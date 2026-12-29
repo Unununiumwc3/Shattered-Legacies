@@ -44,7 +44,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AInv,AZj4,AZj5"
+      "Value": "AInv,AZj4,AZj5,AZjk,AZjl"
     },
     {
       "Id": "uhab",
@@ -69,12 +69,24 @@
     {
       "Id": "usnd",
       "Type": 3,
-      "Value": "HeroAvatarMountainKing"
+      "Value": "Rifleman"
+    },
+    {
+      "Id": "uclr",
+      "Value": 200
+    },
+    {
+      "Id": "uclg",
+      "Value": 170
+    },
+    {
+      "Id": "uclb",
+      "Value": 140
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.15
+      "Value": 0.9
     },
     {
       "Id": "ussc",

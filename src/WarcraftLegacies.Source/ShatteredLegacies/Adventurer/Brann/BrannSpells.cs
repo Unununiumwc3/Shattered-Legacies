@@ -15,6 +15,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     private static Dictionary<unit, float> _lastHitAt = new();
     private static bool _recalling;
     private static float _recallEndAt;
+    private static bool _recallShown;
+    private static bool _slamShown;
+    private static bool _swapInit;
+    private static float _beaconHealAccum;
 
     internal static void Setup()
     {
@@ -27,7 +31,71 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _castTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(_castTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SPELL_EFFECT, null);
       TriggerAddAction(_castTrig, () => AiApi.Safe("brann spell", OnSpellEffect));
-      AiApi.Every("brann beacon", 1f, TickBeacon);
+      InitSwapButtons();
+      AiApi.Every("brann beacon", 0.5f, TickAll);
+    }
+
+    internal static void InitSwapButtons()
+    {
+      var hero = AdventurerState.Hero;
+      if (hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      AdventurerConfig.EnsureIds();
+      _recallShown = false;
+      _slamShown = false;
+      _swapInit = true;
+      BlzUnitDisableAbility(hero, AdventurerConfig.BrannRecallAbilId, true, true);
+      BlzUnitDisableAbility(hero, AdventurerConfig.BrannSlamAbilId, true, true);
+      BlzUnitHideAbility(hero, AdventurerConfig.BeaconAbilId, false);
+      BlzUnitHideAbility(hero, AdventurerConfig.WatcherAbilId, false);
+    }
+
+    // Correction A: AZj1/AZj3 are on cooldown while Beacon burns / Watcher lives, so hide them and show separate instant
+    // abilities (AZjk Recall [W], AZjl Titan Slam [R]) in the same command slot with the same hotkey (NO key events!).
+    // When W's cooldown expires, AZj1 returns so W places a new Beacon; Recall stays on the Beacon too.
+    internal static void SyncSwapButtons()
+    {
+      var hero = AdventurerState.Hero;
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        return;
+      }
+
+      if (!_swapInit)
+      {
+        InitSwapButtons();
+      }
+
+      var wantRecall = AdventurerUtil.IsAlive(AdventurerState.BeaconUnit)
+                       && BlzGetUnitAbilityCooldownRemaining(hero, AdventurerConfig.BeaconAbilId) > 0.1f;
+      if (wantRecall != _recallShown)
+      {
+        _recallShown = wantRecall;
+        BlzUnitHideAbility(hero, AdventurerConfig.BeaconAbilId, wantRecall);
+        BlzUnitDisableAbility(hero, AdventurerConfig.BrannRecallAbilId, !wantRecall, !wantRecall);
+      }
+
+      var wantSlam = AdventurerUtil.IsAlive(AdventurerState.WatcherUnit) && !AdventurerState.WatcherSlamUsed;
+      if (wantSlam != _slamShown)
+      {
+        _slamShown = wantSlam;
+        BlzUnitHideAbility(hero, AdventurerConfig.WatcherAbilId, wantSlam);
+        BlzUnitDisableAbility(hero, AdventurerConfig.BrannSlamAbilId, !wantSlam, !wantSlam);
+      }
+    }
+
+    private static void TickAll()
+    {
+      SyncSwapButtons();
+      _beaconHealAccum += 0.5f;
+      if (_beaconHealAccum >= 1.0f)
+      {
+        _beaconHealAccum = 0f;
+        TickBeacon();
+      }
     }
 
     internal static float LastHeroHit = -1f; // the clock of the last hit on him: it sets every channel back (MarkSet)
@@ -89,7 +157,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
-      if (caster == AdventurerState.Hero && abil != AdventurerConfig.SaddleUpId)
+      if (caster == AdventurerState.Hero && abil != AdventurerConfig.SaddleUpId && abil != AdventurerConfig.SurveyAbilId)
       {
         SaddleUp.Dismount();
       }
@@ -106,6 +174,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         OnBeaconRecall(caster);
       }
+      else if (abil == AdventurerConfig.BrannRecallAbilId)
+      {
+        OnBeaconRecall(AdventurerState.BeaconUnit);
+      }
       else if (abil == AdventurerConfig.WatcherAbilId)
       {
         OnAwakenWatcher(caster, GetSpellTargetX(), GetSpellTargetY());
@@ -113,6 +185,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       else if (abil == AdventurerConfig.WatcherSlamId)
       {
         OnWatcherSlam(caster);
+      }
+      else if (abil == AdventurerConfig.BrannSlamAbilId)
+      {
+        OnWatcherSlam(AdventurerState.WatcherUnit);
       }
       else if (abil == AdventurerConfig.SurveyAbilId)
       {
@@ -129,6 +205,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       else if (abil == AdventurerConfig.CloakActiveId)
       {
         Gadgets.CastCloakOfShadows(caster);
+      }
+      else if (Gadgets.IsProxyAbility(abil))
+      {
+        Gadgets.OnProxyAbilityCast(caster, abil);
       }
     }
 
@@ -161,9 +241,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           caster, AdventurerConfig.BlunderbussStunId, ORDER_CREEP_THUNDERBOLT, stunLvl, target, DummyCastOriginType.Target);
       }
 
-      // Notify active dig site & boss Break Bar / Weak Point
+      // Notify active dig site, Shoot contract targets, Sjonnir forges, & boss Break Bar / Weak Point
       Dig.OnBreakPip(target);
-      BossFrame.OnBreakPip(target, true);
+      var hitShoot = Contracts.MarkSet.OnBlunderbussHit(target) || BossesStop3.OnForgeHit(target);
+      var hitBoss = BossFrame.OnBreakPip(target, true);
+
+      // Section 5 & 7: during Shoot work, Sjonnir forges, or an open Break Bar, Q recharges in 2.5 s and costs no mana
+      if (hitShoot || hitBoss || Contracts.MarkSet.HasActiveShootNear(caster)
+          || BossesStop3.HasActiveForgeNear(caster) || BossFrame.HasOpenBarNear(caster))
+      {
+        BlzStartUnitAbilityCooldown(caster, AdventurerConfig.BlunderbussId, 2.5f);
+        var mana = GetUnitState(caster, UNIT_STATE_MANA) + 50f;
+        var maxMana = GetUnitState(caster, UNIT_STATE_MAX_MANA);
+        SetUnitState(caster, UNIT_STATE_MANA, mana < maxMana ? mana : maxMana);
+      }
     }
 
     private static void OnPlaceBeacon(unit caster, float x, float y)
@@ -207,7 +298,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         if (AdventurerState.IsHuman)
         {
-          DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 6, "|cffffcc00Too far from Expedition Beacon (max 3000 range).|r");
+          AdventurerUtil.FloatError(hero, "Too far (max 3000)");
         }
 
         return;
@@ -266,6 +357,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AdventurerState.WatcherUnit = w;
       AdventurerState.WatcherSlamUsed = false;
       DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl", x, y));
+      SyncSwapButtons();
     }
 
     private static void OnWatcherSlam(unit watcher)
@@ -276,6 +368,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       AdventurerState.WatcherSlamUsed = true;
+      SyncSwapButtons();
       BlzUnitDisableAbility(watcher, AdventurerConfig.WatcherSlamId, true, false);
       var wx = GetUnitX(watcher);
       var wy = GetUnitY(watcher);
@@ -293,7 +386,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
 
         Dig.OnBreakPip(u);
-        BossFrame.OnBreakPip(u, true);
+        BossesStop3.OnForgeHit(u);
+        var pips = Relics.WatcherSlamPips();
+        for (var k = 0; k < pips; k++)
+        {
+          BossFrame.OnBreakPip(u, true);
+        }
         if (GetPlayerId(GetOwningPlayer(u)) >= 24 && !IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE))
         {
           DummyCasterManager.GetGlobalDummyCaster().CastUnit(

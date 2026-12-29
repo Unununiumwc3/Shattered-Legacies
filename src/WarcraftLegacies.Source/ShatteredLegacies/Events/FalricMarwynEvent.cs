@@ -31,6 +31,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static float _botClock;
     private static float _botNextCast;
     private static AiRepeat _throneTick;
+    private static unit[] _livingFalric = new unit[24];
+    private static unit[] _livingMarwyn = new unit[24];
 
     internal static void Setup()
     {
@@ -65,13 +67,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     private static void OnSpellEffect()
     {
       var ab = GetSpellAbilityId();
+      var caster = GetTriggerUnit();
       if (ab == ABILITY_A056_CALL_ROYAL_GUARD_ARTHAS)
       {
-        AiApi.Safe("call the captains", () => CastCallCaptains(GetTriggerUnit()));
+        AiApi.Safe("call the captains", () => CastCallCaptains(caster));
       }
       else if (ab == Objects0893.SummonLordsOfReflection)
       {
-        AiApi.Safe("summon lords of reflection", () => CastThroneSummon(GetTriggerUnit()));
+        AiApi.Safe("summon lords of reflection", () => CastThroneSummon(caster));
+      }
+    }
+
+    private static void DismissCaptain(unit prev)
+    {
+      if (prev != null && GetUnitTypeId(prev) != 0 && GetUnitState(prev, UNIT_STATE_LIFE) > 0.405f)
+      {
+        // A13 / LESSONS 4: dismiss safely without synchronous RemoveUnit inside SPELL_EFFECT
+        UnitApplyTimedLife(prev, FourCC("BTLF"), 0.01f);
       }
     }
 
@@ -83,6 +95,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       }
 
       var owner = GetOwningPlayer(caster);
+      var pid = GetPlayerId(owner);
+      if (pid >= 0 && pid < 24)
+      {
+        DismissCaptain(_livingFalric[pid]);
+        DismissCaptain(_livingMarwyn[pid]);
+      }
+
       var level = GetUnitAbilityLevel(caster, ABILITY_A056_CALL_ROYAL_GUARD_ARTHAS);
       if (level < 1)
       {
@@ -94,11 +113,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       var y = GetUnitY(caster);
       var face = GetUnitFacing(caster);
 
-      SpawnLivingCaptain(owner, Objects0893.CaptainFalric, x - 75f, y, face, level, promoted, true);
-      SpawnLivingCaptain(owner, Objects0893.CaptainMarwyn, x + 75f, y, face, level, promoted, false);
+      var falric = SpawnLivingCaptain(owner, Objects0893.CaptainFalric, x - 75f, y, face, level, promoted, true);
+      var marwyn = SpawnLivingCaptain(owner, Objects0893.CaptainMarwyn, x + 75f, y, face, level, promoted, false);
+      if (pid >= 0 && pid < 24)
+      {
+        _livingFalric[pid] = falric;
+        _livingMarwyn[pid] = marwyn;
+      }
     }
 
-    private static void SpawnLivingCaptain(player owner, int unitType, float x, float y, float face,
+    private static unit SpawnLivingCaptain(player owner, int unitType, float x, float y, float face,
       int level, bool promoted, bool isFalric)
     {
       var u = CreateUnit(owner, unitType, x, y, face);
@@ -135,6 +159,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         if (unlock >= 3) UnitAddAbility(u, Objects0893.MarwynRoar);
         if (unlock >= 4) UnitAddAbility(u, Objects0893.MarwynStrike);
       }
+
+      return u;
     }
 
     internal static void UnlockLordsOfReflection(Faction scourge)

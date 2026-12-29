@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.Extensions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
@@ -126,15 +127,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
     internal static void RaiseUndeadBrann(unit hero, int scourgeSlot)
     {
       AdventurerConfig.EnsureIds();
+      var scourgeTeam = scourgeSlot >= 0 && scourgeSlot < 24 ? Player(scourgeSlot).GetPlayerData().Team : null;
       AdventurerState.Standing = AdventurerState.StandingUndead;
-      AdventurerState.SideSlot = scourgeSlot;
+      AdventurerState.SwornTeam = scourgeTeam;
+      AdventurerState.SwornTeamName = scourgeTeam != null ? scourgeTeam.Name : "Scourge";
       AdventurerState.LastWorkshopX = TableX;
       AdventurerState.LastWorkshopY = TableY;
       AdventurerState.LastWorkshopName = "Scholomance";
+      Loyalty.Clear();
       for (var i = 0; i < 24; i++)
       {
-        AdventurerState.Points[i] = 0;
         AdventurerState.HostileTo[i] = false;
+      }
+
+      if (scourgeTeam != null && AdventurerState.Owner != null)
+      {
+        AdventurerState.Owner.GetPlayerData().SetTeam(scourgeTeam);
       }
 
       // Void all open/active good contracts with full refund

@@ -1,11 +1,17 @@
+using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 {
-  // 0.89.0: D -- Survey.
-  // Red (>1400, +-70 deg), Yellow (600-1400, +-30 deg), Green (150-600, +-10 deg), Glitter (<=150: 3 s dig channel).
+  // 0.89.2 (Section 6, C5-C8, B4): D -- Survey.
+  // - Works while mounted (only digging dismounts, without the 8 s pause).
+  // - Cooldown 3 s; error angles tightened to 45 / 20 / 5 deg; 4-light line ahead for 6 s.
+  // - Overhead floating answer ("Far", "Warmer", "Hot", "Here!") + click sounds.
+  // - Digging: 3 s (1 s with Relic Claw) with overhead bar; walking > 100 away cancels ("Stopped digging"); hits do not.
+  // - With an open site, points straight to the site anchor (C8); targets nearer of Dig and Odd Job (B4).
   internal static class Survey
   {
     internal const int BandRed = 0;
@@ -14,44 +20,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
     internal const int BandDig = 3;
 
     private static bool _digging;
+    private static float _digElapsed;
+    private static float _digDuration;
+    private static float _digStartX;
+    private static float _digStartY;
+    private static int _digSerial;
+    private static bool _digIsOddJob;
+    private static effect _digFx;
+    private static AiRepeat _digTask;
 
     internal static int ClassifyDistance(float dist)
     {
-      if (dist <= 150f)
-      {
-        return BandDig;
-      }
-
-      if (dist <= 600f)
-      {
-        return BandGreen;
-      }
-
-      if (dist <= 1400f)
-      {
-        return BandYellow;
-      }
-
+      if (dist <= 150f) return BandDig;
+      if (dist <= 600f) return BandGreen;
+      if (dist <= 1400f) return BandYellow;
       return BandRed;
     }
 
     internal static float MaxErrorDegrees(int band)
     {
-      if (band == BandRed)
-      {
-        return 70f;
-      }
-
-      if (band == BandYellow)
-      {
-        return 30f;
-      }
-
-      if (band == BandGreen)
-      {
-        return 10f;
-      }
-
+      if (band == BandRed) return 45f;
+      if (band == BandYellow) return 20f;
+      if (band == BandGreen) return 5f;
       return 0f;
     }
 
@@ -62,18 +52,44 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
+      var hx = GetUnitX(hero);
+      var hy = GetUnitY(hero);
       var hasTarget = false;
       var tx = 0f;
       var ty = 0f;
       var isOddJob = false;
+      var openSitePointer = false;
 
-      if (Dig.HasActive && !Dig.SiteRevealed)
+      // B4 & C8: nearer of active Dig (even if already revealed -> points to site!) and Odd Job stone
+      var hasDig = Dig.HasActive;
+      var hasOdd = OddJobs.HasActive;
+      if (hasDig && hasOdd)
+      {
+        var dDig = AdventurerUtil.DistSq(hx, hy, Dig.AnchorX, Dig.AnchorY);
+        var dOdd = AdventurerUtil.DistSq(hx, hy, OddJobs.TargetX, OddJobs.TargetY);
+        if (dOdd < dDig)
+        {
+          hasTarget = true;
+          tx = OddJobs.TargetX;
+          ty = OddJobs.TargetY;
+          isOddJob = true;
+        }
+        else
+        {
+          hasTarget = true;
+          tx = Dig.AnchorX;
+          ty = Dig.AnchorY;
+          openSitePointer = Dig.SiteRevealed;
+        }
+      }
+      else if (hasDig)
       {
         hasTarget = true;
         tx = Dig.AnchorX;
         ty = Dig.AnchorY;
+        openSitePointer = Dig.SiteRevealed;
       }
-      else if (OddJobs.HasActive)
+      else if (hasOdd)
       {
         hasTarget = true;
         tx = OddJobs.TargetX;
@@ -83,46 +99,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
       if (!hasTarget)
       {
-        Tell.NoteBrann("Nothing to survey nearby. Visit a League workshop to start a dig or Odd Job.");
+        Cue.Play(Cue.Error, AdventurerState.Owner);
+        AdventurerUtil.FloatText(hx, hy, "No dig active", 255, 180, 80);
         return;
       }
 
-      var hx = GetUnitX(hero);
-      var hy = GetUnitY(hero);
+      // Section 8: Relic/Titan Goggles reduce Survey cooldown by 1 s (3 s -> 2 s)
+      var cd = EquipEffects.SurveyCooldownSec();
+      if (cd < 3.0f)
+      {
+        BlzStartUnitAbilityCooldown(hero, AdventurerConfig.SurveyAbilId, cd);
+      }
+
       var dx = tx - hx;
       var dy = ty - hy;
       var dist = SquareRoot(dx * dx + dy * dy);
-      var band = ClassifyDistance(dist);
+      var band = openSitePointer ? BandGreen : ClassifyDistance(dist);
 
-      if (band == BandDig)
+      if (!openSitePointer && band == BandDig)
       {
-        _digging = true;
-        var serial = Dig.Serial;
-        IssueImmediateOrder(hero, "stop");
-        Brann.BrannAnim.StartChannel(hero, "dig");
-        Tell.NoteBrann("The ground glitters here. Digging (3 s)...");
-        var fx = AddSpecialEffect("Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl", tx, ty);
-        AdventurerUtil.After(3f, "brann survey dig", () =>
-        {
-          _digging = false;
-          Brann.BrannAnim.StopChannel("dig");
-          DestroyEffect(fx);
-          if (!AdventurerUtil.IsAlive(hero)
-              || AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), tx, ty) > 300f * 300f)
-          {
-            return; // dead or gone
-          }
-
-          if (isOddJob)
-          {
-            OddJobs.OnStoneSurveyed();
-          }
-          else if (serial == Dig.Serial)
-          {
-            Dig.RevealSite();
-          }
-        });
-
+        StartDigChannel(hero, tx, ty, isOddJob);
         return;
       }
 
@@ -134,46 +130,131 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
           PingMinimap(tx, ty, 8f);
         }
 
-        Tell.NoteBrann("The Lucky Compass points straight at it (see the minimap).");
+        AdventurerUtil.FloatText(hx, hy, "Compass: exact spot!", 120, 255, 160);
         return;
       }
 
       var exactDeg = Atan2(dy, dx) * 57.29578f;
-      var err = MaxErrorDegrees(band);
-      var jitter = GetRandomReal(-err, err);
-      var shownDeg = exactDeg + jitter;
-      var dirName = CompassName(shownDeg);
-
-      var lightLabel = band == BandGreen ? "|cff40ff40GREEN|r (close)"
-        : band == BandYellow ? "|cffffcc00YELLOW|r (medium)"
-        : "|cffff4040RED|r (far)";
-
-      // Place visual survey beam 180 units ahead in the indicated direction (visible only to Brann)
+      var err = openSitePointer ? 0f : MaxErrorDegrees(band);
+      var shownDeg = exactDeg + (err > 0f ? GetRandomReal(-err, err) : 0f);
       var rad = shownDeg * 0.01745329f;
-      var px = hx + 180f * Cos(rad);
-      var py = hy + 180f * Sin(rad);
+
+      // Section 6: line of 4 lights in the indicated direction for 6 s (local to Brann)
       var path = GetLocalPlayer() == AdventurerState.Owner
         ? "Abilities\\Spells\\Human\\Flare\\FlareTarget.mdl"
         : "";
-      var marker = AddSpecialEffect(path, px, py);
-      AdventurerUtil.After(4f, "brann survey fx", () => DestroyEffect(marker));
+      for (var k = 1; k <= 4; k++)
+      {
+        var fx = AddSpecialEffect(path, hx + (k * 120f) * Cos(rad), hy + (k * 120f) * Sin(rad));
+        AdventurerUtil.After(6f, "brann survey line", () => DestroyEffect(fx));
+      }
 
-      Tell.NoteBrann("Survey: " + lightLabel + " -- tripod points " + dirName + ".");
+      if (openSitePointer)
+      {
+        Cue.Play(Cue.SurveyHot, AdventurerState.Owner);
+        AdventurerUtil.FloatText(hx, hy, "Site -> " + CompassName(shownDeg), 80, 240, 80);
+        return;
+      }
+
+      if (band == BandGreen)
+      {
+        Cue.Play(Cue.SurveyHot, AdventurerState.Owner);
+        AdventurerUtil.FloatText(hx, hy, "Hot", 80, 240, 80);
+      }
+      else if (band == BandYellow)
+      {
+        Cue.Play(Cue.SurveyWarm, AdventurerState.Owner);
+        AdventurerUtil.FloatText(hx, hy, "Warmer", 255, 220, 60);
+      }
+      else
+      {
+        Cue.Play(Cue.SurveyFar, AdventurerState.Owner);
+        AdventurerUtil.FloatText(hx, hy, "Far", 255, 70, 70);
+      }
+    }
+
+    private static void StartDigChannel(unit hero, float tx, float ty, bool isOddJob)
+    {
+      // C6: only the digging itself dismounts, without the 8 s pause
+      SaddleUp.DismountWithoutCooldown();
+      Cue.Play(Cue.SurveyHere, AdventurerState.Owner);
+      AdventurerUtil.FloatText(GetUnitX(hero), GetUnitY(hero), "Here!", 255, 255, 255);
+
+      _digging = true;
+      _digElapsed = 0f;
+      _digDuration = EquipEffects.DigDurationSec(); // 3 s base, 1 s with Relic/Titan Excavator's Claw
+      _digStartX = GetUnitX(hero);
+      _digStartY = GetUnitY(hero);
+      _digSerial = Dig.Serial;
+      _digIsOddJob = isOddJob;
+      IssueImmediateOrder(hero, "stop");
+      BrannAnim.StartChannel(hero, "dig");
+      _digFx = AddSpecialEffect("Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl", tx, ty);
+
+      _digTask?.Stop();
+      _digTask = AiApi.Every("brann dig channel", 0.5f, TickDigChannel);
+    }
+
+    private static void TickDigChannel()
+    {
+      var hero = AdventurerState.Hero;
+      if (!_digging || !AdventurerUtil.IsAlive(hero))
+      {
+        StopDigChannel(false);
+        return;
+      }
+
+      // C7: walking > 100 away stops digging with "Stopped digging"; being hit does NOT stop it
+      if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), _digStartX, _digStartY) > 100f * 100f)
+      {
+        AdventurerUtil.FloatText(GetUnitX(hero), GetUnitY(hero), "Stopped digging", 255, 140, 80);
+        StopDigChannel(false);
+        return;
+      }
+
+      _digElapsed += 0.5f;
+      var rem = _digDuration - _digElapsed;
+      if (rem > 0.05f)
+      {
+        AdventurerUtil.FloatText(GetUnitX(hero), GetUnitY(hero), "Digging " + I2S(R2I(rem + 0.5f)) + " s", 255, 230, 120, 0.7f);
+        return;
+      }
+
+      StopDigChannel(true);
+    }
+
+    private static void StopDigChannel(bool completed)
+    {
+      _digging = false;
+      _digTask?.Stop();
+      _digTask = null;
+      BrannAnim.StopChannel("dig");
+      if (_digFx != null)
+      {
+        DestroyEffect(_digFx);
+        _digFx = null;
+      }
+
+      if (!completed)
+      {
+        return;
+      }
+
+      if (_digIsOddJob)
+      {
+        OddJobs.OnStoneSurveyed();
+      }
+      else if (_digSerial == Dig.Serial)
+      {
+        Dig.RevealSite();
+      }
     }
 
     internal static string CompassName(float deg)
     {
       var a = deg;
-      while (a < 0f)
-      {
-        a += 360f;
-      }
-
-      while (a >= 360f)
-      {
-        a -= 360f;
-      }
-
+      while (a < 0f) a += 360f;
+      while (a >= 360f) a -= 360f;
       if (a < 22.5f || a >= 337.5f) return "East";
       if (a < 67.5f) return "Northeast";
       if (a < 112.5f) return "North";

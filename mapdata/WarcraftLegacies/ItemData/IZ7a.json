@@ -1,0 +1,62 @@
+{
+  "OldId": "sreg",
+  "NewId": "IZ7a",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Lantern of the Deep"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AZ7a"
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iuse",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Lantern of the Deep"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Heals Brann and his Titan Watcher by 25% max life."
+    }
+  ]
+}

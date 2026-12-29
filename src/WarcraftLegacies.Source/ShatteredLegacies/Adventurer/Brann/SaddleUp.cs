@@ -20,6 +20,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     private static float _channelStartY;
     private static float _cooldownUntil;
     private static trigger _attackTrig;
+    private static trigger _orderTrig;
     private static trigger _deathTrig;
     private static AiRepeat _gryphonSyncTask;
 
@@ -30,10 +31,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
+      // A6: EVENT_PLAYER_UNIT_ATTACKED fires on the VICTIM's owner, so listen on all players and check GetAttacker()
       _attackTrig = CreateTrigger();
-      TriggerRegisterPlayerUnitEvent(_attackTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_ATTACKED, null);
-      TriggerRegisterPlayerUnitEvent(_attackTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER, null);
+      for (var i = 0; i < 28; i++)
+      {
+        TriggerRegisterPlayerUnitEvent(_attackTrig, Player(i), EVENT_PLAYER_UNIT_ATTACKED, null);
+      }
+
       TriggerAddAction(_attackTrig, () =>
+      {
+        var attacker = GetAttacker();
+        if (attacker != AdventurerState.Hero)
+        {
+          return;
+        }
+
+        var victim = GetTriggerUnit();
+        BrannAnim.NoteOwnAttack();
+        if (victim != null)
+        {
+          BrannAnim.OnAttackTarget(attacker, victim);
+        }
+
+        Dismount();
+      });
+
+      _orderTrig = CreateTrigger();
+      TriggerRegisterPlayerUnitEvent(_orderTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER, null);
+      TriggerAddAction(_orderTrig, () =>
       {
         var u = GetTriggerUnit();
         if (u != AdventurerState.Hero)
@@ -42,14 +67,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
 
         var ord = GetIssuedOrderId();
-        if (ord == OrderId("attack"))
+        var target = GetOrderTargetUnit();
+        if (target == null)
         {
-          var target = GetOrderTargetUnit();
-          if (target != null)
-          {
-            BrannAnim.OnAttackTarget(u, target);
-          }
+          return;
+        }
 
+        if (ord == OrderId("attack")
+            || (ord == OrderId("smart") && IsUnitEnemy(target, AdventurerState.Owner)))
+        {
+          BrannAnim.NoteOwnAttack();
+          BrannAnim.OnAttackTarget(u, target);
           Dismount();
         }
       });
@@ -102,6 +130,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         _channelling = false;
         BrannAnim.StopChannel("saddle");
+        // A7: an interrupted mount attempt costs 1 s, not the full dismount cooldown
+        StartCooldown(1f);
+      }
+    }
+
+    internal static void StartCooldown(float seconds)
+    {
+      _cooldownUntil = AdventurerState.Clock + seconds;
+      if (AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        AdventurerConfig.EnsureIds();
+        BlzStartUnitAbilityCooldown(AdventurerState.Hero, AdventurerConfig.SaddleUpId, seconds);
       }
     }
 
@@ -114,13 +154,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       AdventurerConfig.EnsureIds();
       AdventurerState.GryphonUnlocked = true;
-      BlzSetAbilityIcon(AdventurerConfig.SaddleUpId, "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp");
-      BlzSetAbilityTooltip(AdventurerConfig.SaddleUpId, "Saddle Up: Gryphon [|cffffcc00F|r]", 0);
-      BlzSetAbilityExtendedTooltip(AdventurerConfig.SaddleUpId,
-        "After a 3-second channel, Brann takes flight on his Wildhammer gryphon at 440 speed (flies over units and trees, bound by map flight barriers, light hammer throw). Press Land [F] on clear walkable ground to dismount.",
-        0);
+      AdventurerState.UseGryphonMount = true;
+      RefreshMountTooltip();
       Tell.PlayKey(AdventurerState.Owner, "mount.gryphon");
-      Tell.NoteBrann("Gryphon mount unlocked! Saddle Up [F] now calls your Wildhammer gryphon.");
+      Tell.NoteBrann("Gryphon mount unlocked! Switch between Ram and Gryphon in your League panel or Office.");
+    }
+
+    internal static void RefreshMountTooltip()
+    {
+      AdventurerConfig.EnsureIds();
+      var gryph = AdventurerState.GryphonUnlocked && AdventurerState.UseGryphonMount;
+      BlzSetAbilityIcon(AdventurerConfig.SaddleUpId, gryph
+        ? "ReplaceableTextures\\CommandButtons\\BTNGryphonKing.blp"
+        : "ReplaceableTextures\\CommandButtons\\BTNBloodstoneBearRiderElite.blp");
+      BlzSetAbilityTooltip(AdventurerConfig.SaddleUpId,
+        gryph ? "Saddle Up: Gryphon [|cffffcc00F|r]" : "Saddle Up: Ram [|cffffcc00F|r]", 0);
+      BlzSetAbilityExtendedTooltip(AdventurerConfig.SaddleUpId, gryph
+        ? "After a 3-second channel, Brann takes flight on his Wildhammer gryphon at 440 speed (8 s cooldown after landing). Switch mount in the Explorers' League panel."
+        : "After a 3-second channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted).",
+        0);
     }
 
     internal static void Cast(unit hero)
@@ -134,18 +186,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         if (AdventurerState.IsHuman)
         {
-          DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5, "|cffffcc00Cannot Saddle Up inside a dungeon or boss arena.|r");
-        }
-
-        return;
-      }
-
-      if (AdventurerState.Clock < _cooldownUntil)
-      {
-        if (AdventurerState.IsHuman)
-        {
-          var rem = R2I(_cooldownUntil - AdventurerState.Clock);
-          DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 5, "|cffffcc00Saddle Up ready in " + I2S(rem) + " s.|r");
+          AdventurerUtil.FloatError(hero, "Cannot mount here");
         }
 
         return;
@@ -154,6 +195,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (AdventurerState.Mounted)
       {
         Dismount();
+        return;
+      }
+
+      if (AdventurerState.Clock < _cooldownUntil)
+      {
+        if (AdventurerState.IsHuman)
+        {
+          var rem = R2I(_cooldownUntil - AdventurerState.Clock + 0.9f);
+          AdventurerUtil.FloatText(GetUnitX(hero), GetUnitY(hero), "Ready in " + I2S(rem) + " s", 255, 200, 80);
+        }
+
         return;
       }
 
@@ -167,13 +219,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _channelStartY = GetUnitY(hero);
       IssueImmediateOrder(hero, "stop");
       BrannAnim.StartChannel(hero, "saddle");
+      var mountSec = Equipment.EquipEffects.MountChannelSec();
       if (AdventurerState.IsHuman)
       {
         DisplayTimedTextToPlayer(AdventurerState.Owner, 0, 0, 4,
-          AdventurerState.GryphonUnlocked ? "|cff66ccffCalling gryphon (3 s)...|r" : "|cff66ccffMounting up (3 s)...|r");
+          AdventurerState.GryphonUnlocked && AdventurerState.UseGryphonMount
+            ? "|cff66ccffCalling gryphon (" + I2S(R2I(mountSec)) + " s)...|r"
+            : "|cff66ccffMounting up (" + I2S(R2I(mountSec)) + " s)...|r");
       }
 
-      AdventurerUtil.After(AdventurerConfig.SaddleChannelSec, "brann saddle up", () =>
+      AdventurerUtil.After(mountSec, "brann saddle up", () =>
       {
         BrannAnim.StopChannel("saddle");
         if (!_channelling || !AdventurerUtil.IsAlive(hero) || AdventurerState.InArenaOrDungeon)
@@ -185,10 +240,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         _channelling = false;
         if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), _channelStartX, _channelStartY) > 64f * 64f)
         {
+          StartCooldown(1f);
           return;
         }
 
-        if (AdventurerState.GryphonUnlocked)
+        if (AdventurerState.GryphonUnlocked && AdventurerState.UseGryphonMount)
         {
           MountGryphon(hero);
         }
@@ -300,7 +356,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _channelling = false;
       _gryphonSyncTask?.Stop();
       _gryphonSyncTask = null;
-      _cooldownUntil = AdventurerState.Clock + AdventurerConfig.SaddleCooldownSec;
+      StartCooldown(8f);
 
       var hero = AdventurerState.Hero;
       var lx = g != null && GetUnitTypeId(g) != 0 ? GetUnitX(g) : (hero != null ? GetUnitX(hero) : AdventurerConfig.IronforgeX);
@@ -325,7 +381,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         SetUnitFacing(hero, facing);
         if (AdventurerUtil.IsAlive(hero))
         {
-          SetUnitMoveSpeed(hero, GetUnitDefaultMoveSpeed(hero));
+          SetUnitMoveSpeed(hero, FootMoveSpeed(hero));
           BrannAnim.ApplyDefaultStance(hero);
         }
 
@@ -356,6 +412,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
     }
 
+    internal static float FootMoveSpeed(unit hero)
+    {
+      var baseSpd = hero != null ? GetUnitDefaultMoveSpeed(hero) : AdventurerConfig.BaseSpeed;
+      return baseSpd + Digs.Relics.SpeedBonus() + Equipment.EquipEffects.SpeedBonus();
+    }
+
+    internal static void DismountWithoutCooldown()
+    {
+      CancelChannel();
+      if (AdventurerState.GryphonUnit != null)
+      {
+        AdventurerUtil.Defer("brann gryphon dig dismount", () =>
+        {
+          ForceLandGryphon(true);
+          _cooldownUntil = 0f;
+        });
+        return;
+      }
+
+      if (!AdventurerState.Mounted)
+      {
+        return;
+      }
+
+      AdventurerState.Mounted = false;
+      var hero = AdventurerState.Hero;
+      if (AdventurerUtil.IsAlive(hero))
+      {
+        SetUnitMoveSpeed(hero, FootMoveSpeed(hero));
+        RestoreFootSkinDeferred(hero);
+      }
+    }
+
     internal static void Dismount()
     {
       CancelChannel();
@@ -371,11 +460,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       AdventurerState.Mounted = false;
-      _cooldownUntil = AdventurerState.Clock + AdventurerConfig.SaddleCooldownSec;
+      StartCooldown(8f);
       var hero = AdventurerState.Hero;
       if (AdventurerUtil.IsAlive(hero))
       {
-        SetUnitMoveSpeed(hero, GetUnitDefaultMoveSpeed(hero));
+        SetUnitMoveSpeed(hero, FootMoveSpeed(hero));
         RestoreFootSkinDeferred(hero);
       }
     }

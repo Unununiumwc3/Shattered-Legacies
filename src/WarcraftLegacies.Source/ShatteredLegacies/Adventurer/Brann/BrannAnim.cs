@@ -16,6 +16,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     private static effect _channelFx;
     private static AiRepeat _channelTask;
     private static bool _axeStance;
+    private static float _lastOwnAttackAt = -99f;
+
+    internal static void NoteOwnAttack()
+    {
+      _lastOwnAttackAt = AdventurerState.Clock;
+    }
 
     internal static void ApplyDefaultStance(unit hero)
     {
@@ -112,6 +118,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (_channelTag == "" || !AdventurerUtil.IsAlive(hero) || AdventurerState.Mounted || IsUnitHidden(hero))
       {
         StopChannel("");
+        return;
+      }
+
+      // A5: never override facing or play kneeling pose while Brann has an order or recently attacked
+      if (GetUnitCurrentOrder(hero) != 0 || AdventurerState.Clock - _lastOwnAttackAt < 2f)
+      {
         return;
       }
 

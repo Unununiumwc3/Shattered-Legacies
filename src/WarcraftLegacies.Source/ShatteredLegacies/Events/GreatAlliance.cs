@@ -3,6 +3,9 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Setup;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
@@ -199,15 +202,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         var data = Player(i).GetPlayerData();
         if (data.Team == Alliance)
         {
-          data.SetTeam(data.Faction?.TraditionalTeam == TeamSetup.SouthAlliance
-            ? TeamSetup.SouthAlliance
-            : TeamSetup.NorthAlliance);
+          if (i == AdventurerConfig.BrannSlot)
+          {
+            // E3: if Brann swore to the Great Alliance before it broke, he goes with the half he did more contracts for
+            var target = Loyalty.PreferSouthAfterBreak() ? TeamSetup.SouthAlliance : TeamSetup.NorthAlliance;
+            data.SetTeam(target);
+            AdventurerState.SwornTeam = target;
+            AdventurerState.SwornTeamName = target.Name;
+          }
+          else
+          {
+            data.SetTeam(data.Faction?.TraditionalTeam == TeamSetup.SouthAlliance
+              ? TeamSetup.SouthAlliance
+              : TeamSetup.NorthAlliance);
+          }
         }
       }
 
       for (var i = 0; i < 24; i++)
       {
         GreatAllianceTruce.Apply(Player(i)); // members of the North / South Alliance only
+      }
+
+      if (AdventurerState.Active)
+      {
+        Diplomacy.Refresh();
       }
 
       RefreshLimits();

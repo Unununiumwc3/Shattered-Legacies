@@ -36,6 +36,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       internal int BonusHp;
       internal int BonusDmg;
       internal int BonusArmor;
+      internal int BonusInt;
+      internal int BonusAll;
+      internal float BonusAtkSpd;
+      internal float BonusSpeed;
+      internal float BonusRange;
       internal string TagHelp;
     }
 
@@ -51,51 +56,52 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
 
       // 7 Field items (IZ10..IZ16)
-      Add("IZ10", "Miner's Goggles", SlotHead, TierField, false, "rwiz", "", "Dalaran", 0f, 0, 0, 0, "");
-      Add("IZ11", "Expedition Coat", SlotChest, TierField, false, "ciri", "", "Thunder Bluff", 0f, 100, 0, 0, "");
-      Add("IZ12", "Rune-Reader's Gloves", SlotGloves, TierField, false, "brac", "", "Gadgetzan", 0f, 0, 0, 0, "");
-      Add("IZ13", "Ram-Leather Boots", SlotBoots, TierField, false, "bspd", "", "Aerie Peak", 0f, 0, 0, 0, "");
-      Add("IZ14", "League Band", SlotRing1, TierField, false, "rde3", "", "Silvermoon", 0f, 0, 0, 0, "");
-      Add("IZ15", "Scoped Blunderbuss", SlotPrimary, TierField, false, "I01P", "", "Thorium Point", 0f, 0, 5, 0, "");
-      Add("IZ16", "Excavator's Claw (Field)", SlotOffhand, TierField, false, "rat6", "", "Boralus", 0f, 0, 3, 0, "");
+      Add("IZ10", "Miner's Goggles", SlotHead, TierField, false, "rwiz", "", "Dalaran", 0f, 0, 0, 0, 3, 0, 0f, 0f, 0f, "");
+      Add("IZ11", "Expedition Coat", SlotChest, TierField, false, "ciri", "", "Thunder Bluff", 0f, 100, 0, 0, 0, 0, 0f, 0f, 0f, "");
+      Add("IZ12", "Rune-Reader's Gloves", SlotGloves, TierField, false, "brac", "", "Gadgetzan", 0f, 0, 0, 0, 0, 0, 0.08f, 0f, 0f, "");
+      Add("IZ13", "Ram-Leather Boots", SlotBoots, TierField, false, "bspd", "", "Aerie Peak", 0f, 0, 0, 0, 0, 0, 0f, 15f, 0f, "");
+      Add("IZ14", "League Band", SlotRing1, TierField, false, "rde3", "", "Silvermoon", 0f, 0, 0, 0, 0, 1, 0f, 0f, 0f, "");
+      Add("IZ15", "Scoped Blunderbuss", SlotPrimary, TierField, false, "I01P", "", "Thorium Point", 0f, 0, 5, 0, 0, 0, 0f, 0f, 0f, "");
+      Add("IZ16", "Excavator's Claw (Field)", SlotOffhand, TierField, false, "IZj0", "", "Boralus", 0f, 0, 3, 0, 0, 0, 0f, 0f, 0f, "");
 
       // 7 Relic items (IZ17..IZ1d)
-      Add("IZ17", "Relic Miner's Goggles", SlotHead, TierRelic, false, "", "IZ10", "Dalaran", 0f, 0, 0, 0, "");
-      Add("IZ18", "Relic Expedition Coat", SlotChest, TierRelic, false, "", "IZ11", "Thunder Bluff", 0f, 200, 0, 1, "");
-      Add("IZ19", "Relic Rune-Reader's Gloves", SlotGloves, TierRelic, false, "", "IZ12", "Gadgetzan", 0f, 0, 0, 0, "");
-      Add("IZ1a", "Relic Ram-Leather Boots", SlotBoots, TierRelic, false, "", "IZ13", "Aerie Peak", 0f, 0, 0, 0, "");
-      Add("IZ1b", "Relic League Band", SlotRing1, TierRelic, false, "", "IZ14", "Silvermoon", 0f, 0, 0, 0, "");
-      Add("IZ1c", "Relic Scoped Blunderbuss", SlotPrimary, TierRelic, false, "", "IZ15", "Thorium Point", 0f, 0, 12, 0, "");
-      Add("IZ1d", "Relic Excavator's Claw", SlotOffhand, TierRelic, false, "", "IZ16", "Boralus", 0f, 0, 6, 0, "");
+      Add("IZ17", "Relic Miner's Goggles", SlotHead, TierRelic, false, "", "IZ10", "Dalaran", 0f, 0, 0, 0, 6, 0, 0f, 0f, 0f, "");
+      Add("IZ18", "Relic Expedition Coat", SlotChest, TierRelic, false, "", "IZ11", "Thunder Bluff", 0f, 200, 0, 1, 0, 0, 0f, 0f, 0f, "");
+      Add("IZ19", "Relic Rune-Reader's Gloves", SlotGloves, TierRelic, false, "", "IZ12", "Gadgetzan", 0f, 0, 0, 0, 0, 0, 0.12f, 0f, 0f, "");
+      Add("IZ1a", "Relic Ram-Leather Boots", SlotBoots, TierRelic, false, "", "IZ13", "Aerie Peak", 0f, 0, 0, 0, 0, 0, 0f, 25f, 0f, "");
+      Add("IZ1b", "Relic League Band", SlotRing1, TierRelic, false, "", "IZ14", "Silvermoon", 0f, 0, 0, 0, 0, 2, 0f, 0f, 0f, "");
+      Add("IZ1c", "Relic Scoped Blunderbuss", SlotPrimary, TierRelic, false, "", "IZ15", "Thorium Point", 0f, 0, 12, 0, 0, 0, 0f, 0f, 50f, "");
+      Add("IZ1d", "Relic Excavator's Claw", SlotOffhand, TierRelic, false, "", "IZ16", "Boralus", 0f, 0, 6, 0, 0, 0, 0f, 0f, 0f, "");
 
       // 7 Titan items (IZ1e..IZ1k) -- Ironforge only (fallback Thorium Point), max 3 equipped!
-      Add("IZ1e", "Eye of the Makers", SlotHead, TierTitan, false, "", "IZ17", "Ironforge", 0f, 0, 0, 0, "[Unseen]");
-      Add("IZ1f", "Mithril Longcoat", SlotChest, TierTitan, false, "", "IZ18", "Ironforge", 0f, 350, 0, 2, "[Beam]");
-      Add("IZ1g", "Hands of the Earthen", SlotGloves, TierTitan, false, "", "IZ19", "Ironforge", 0f, 0, 0, 0, "");
-      Add("IZ1h", "Ley-Walker's Boots", SlotBoots, TierTitan, false, "", "IZ1a", "Ironforge", 0f, 0, 0, 0, "[Chase]");
-      Add("IZ1i", "Signet of the Three Brothers", SlotRing1, TierTitan, false, "", "IZ1b", "Ironforge", 0f, 0, 0, 0, "");
-      Add("IZ1j", "Titan-Bored Blunderbuss", SlotPrimary, TierTitan, false, "", "IZ1c", "Ironforge", 0f, 0, 22, 0, "[Construct]");
-      Add("IZ1k", "Claw of Ironaya", SlotOffhand, TierTitan, true, "", "IZ1d", "Ironforge", 60f, 0, 10, 0, "[Construct]");
+      Add("IZ1e", "Eye of the Makers", SlotHead, TierTitan, false, "", "IZ17", "Ironforge", 0f, 0, 0, 0, 10, 0, 0f, 0f, 0f, "[Unseen]");
+      Add("IZ1f", "Mithril Longcoat", SlotChest, TierTitan, false, "", "IZ18", "Ironforge", 0f, 350, 0, 2, 0, 0, 0f, 0f, 0f, "[Beam]");
+      Add("IZ1g", "Hands of the Earthen", SlotGloves, TierTitan, false, "", "IZ19", "Ironforge", 0f, 0, 0, 0, 0, 0, 0.18f, 0f, 0f, "");
+      Add("IZ1h", "Ley-Walker's Boots", SlotBoots, TierTitan, false, "", "IZ1a", "Ironforge", 0f, 0, 0, 0, 0, 0, 0f, 35f, 0f, "[Chase]");
+      Add("IZ1i", "Signet of the Three Brothers", SlotRing1, TierTitan, false, "", "IZ1b", "Ironforge", 0f, 0, 0, 0, 0, 4, 0f, 0f, 0f, "");
+      Add("IZ1j", "Titan-Bored Blunderbuss", SlotPrimary, TierTitan, false, "", "IZ1c", "Ironforge", 0f, 0, 22, 0, 0, 0, 0f, 0f, 100f, "[Construct]");
+      Add("IZ1k", "Claw of Ironaya", SlotOffhand, TierTitan, true, "", "IZ1d", "Ironforge", 60f, 0, 10, 0, 0, 0, 0f, 0f, 0f, "[Construct]");
 
       // 7 Active Trinkets (IZ1m..IZ1s)
-      Add("IZ1m", "Flash Powder", SlotTrinket, TierField, true, "evtl", "", "Booty Bay", 60f, 0, 0, 0, "[Chase]");
-      Add("IZ1n", "Gnomish Net", SlotTrinket, TierField, true, "dust", "", "Booty Bay", 45f, 0, 0, 0, "[Chase]");
-      Add("IZ1o", "Stoneform Charm", SlotTrinket, TierField, true, "prvt", "", "Thunder Bluff", 60f, 0, 0, 0, "[Poison]");
-      Add("IZ1p", "Titan Key", SlotTrinket, TierField, true, "spsh", "", "Theramore", 45f, 0, 0, 0, "[Construct]");
-      Add("IZ1q", "Signal Flare", SlotTrinket, TierField, true, "pomn", "", "Theramore", 60f, 0, 0, 0, "[Unseen]");
-      Add("IZ1r", "Cloak of Shadows (Gadget)", SlotTrinket, TierField, true, "clsd", "", "Gadgetzan", 90f, 0, 0, 0, "[Chase]");
-      Add("IZ1s", "Lucky Compass", SlotTrinket, TierField, true, "amrc", "", "Everlook", 180f, 0, 0, 0, "");
+      Add("IZ1m", "Flash Powder", SlotTrinket, TierField, true, "evtl", "", "Booty Bay", 60f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Chase]");
+      Add("IZ1n", "Gnomish Net", SlotTrinket, TierField, true, "dust", "", "Booty Bay", 45f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Chase]");
+      Add("IZ1o", "Stoneform Charm", SlotTrinket, TierField, true, "prvt", "", "Thunder Bluff", 60f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Poison]");
+      Add("IZ1p", "Titan Key", SlotTrinket, TierField, true, "spsh", "", "Theramore", 45f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Construct]");
+      Add("IZ1q", "Signal Flare", SlotTrinket, TierField, true, "pomn", "", "Theramore", 60f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Unseen]");
+      Add("IZ1r", "Cloak of Shadows (Gadget)", SlotTrinket, TierField, true, "clsd", "", "Gadgetzan", 90f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Chase]");
+      Add("IZ1s", "Lucky Compass", SlotTrinket, TierField, true, "amrc", "", "Everlook", 180f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "");
 
       // 5 Forsaken Kingdom specialty items (IZ1t..IZ1x) at Relic strength
-      Add("IZ1t", "Frostbite Rounds", SlotRing2, TierRelic, false, "", "", "Everlook", 0f, 0, 0, 0, "[Chase]");
-      Add("IZ1u", "Flail of the Deep", SlotOffhand, TierRelic, true, "", "", "Howling Fjord", 30f, 0, 8, 0, "[Swarm]");
-      Add("IZ1v", "Battering Boots", SlotBoots, TierRelic, true, "", "", "Aerie Peak", 40f, 0, 0, 0, "[Beam]");
-      Add("IZ1w", "Lantern of the Deep", SlotOffhand, TierRelic, true, "", "", "Boralus", 45f, 0, 0, 0, "[Dark]");
-      Add("IZ1x", "Purging Torch", SlotPrimary, TierRelic, true, "", "", "Thorium Point", 35f, 0, 10, 0, "[Poison]");
+      Add("IZ1t", "Frostbite Rounds", SlotRing2, TierRelic, false, "", "", "Everlook", 0f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Chase]");
+      Add("IZ1u", "Flail of the Deep", SlotOffhand, TierRelic, true, "", "", "Howling Fjord", 30f, 0, 8, 0, 0, 0, 0f, 0f, 0f, "[Swarm]");
+      Add("IZ1v", "Battering Boots", SlotBoots, TierRelic, true, "", "", "Aerie Peak", 40f, 0, 0, 0, 0, 0, 0f, 25f, 0f, "[Beam]");
+      Add("IZ1w", "Lantern of the Deep", SlotOffhand, TierRelic, true, "", "", "Boralus", 45f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Dark]");
+      Add("IZ1x", "Purging Torch", SlotPrimary, TierRelic, true, "", "", "Thorium Point", 35f, 0, 10, 0, 0, 0, 0f, 0f, 0f, "[Poison]");
     }
 
     private static void Add(string idStr, string name, int slot, int tier, bool hasActive, string classicSrc,
-      string upgradeFrom, string masterWs, float cd, int hp, int dmg, int armor, string tagHelp)
+      string upgradeFrom, string masterWs, float cd, int hp, int dmg, int armor, int bInt, int bAll,
+      float bAtkSpd, float bSpeed, float bRange, string tagHelp)
     {
       var def = new EquipDef
       {
@@ -112,6 +118,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         BonusHp = hp,
         BonusDmg = dmg,
         BonusArmor = armor,
+        BonusInt = bInt,
+        BonusAll = bAll,
+        BonusAtkSpd = bAtkSpd,
+        BonusSpeed = bSpeed,
+        BonusRange = bRange,
         TagHelp = tagHelp
       };
       All.Add(def);

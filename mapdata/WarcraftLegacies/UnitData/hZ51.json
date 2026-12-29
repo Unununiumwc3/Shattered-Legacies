@@ -85,6 +85,10 @@
       "Value": 0
     },
     {
+      "Id": "uhom",
+      "Value": 1
+    },
+    {
       "Id": "umdl",
       "Type": 3,
       "Value": "buildings\\human\\ArcaneVault\\ArcaneVault.mdl"

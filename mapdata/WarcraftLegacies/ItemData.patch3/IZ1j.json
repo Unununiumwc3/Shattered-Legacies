@@ -11,6 +11,11 @@
       "Value": "Titan-Bored Blunderbuss (Titan)"
     },
     {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
       "Id": "igol",
       "Value": 0
     },

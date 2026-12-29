@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs;
@@ -31,6 +32,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static List<WorkshopEntry> _entries = new();
     private static trigger _buyTrig;
     private static AiRepeat _tickTask;
+    private static int _area52Window = -1;
+    private static int _area52StockItem;
+    private static string[] _area52Pool = { "evtl", "dust", "prvt", "spsh", "pomn", "clsd", "amrc" };
 
     internal static void Setup()
     {
@@ -58,6 +62,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       CommandButtons.OnClick(AdventurerConfig.DigButtonId, 0, c => Clicked(c.Building, c.Index));
       CommandButtons.OnClick(AdventurerConfig.OddJobButtonId, 1, c => Clicked(c.Building, c.Index));
+      CommandButtons.OnClick(AdventurerConfig.WorkshopForgeButtonId, 2, c => Clicked(c.Building, c.Index));
       CommandButtons.OnSelected(c => Selected(c.Building));
       Smith.Setup();
 
@@ -123,17 +128,47 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
     }
 
+    private static bool HasSmith(string name)
+    {
+      // User Decision #5: 8 Smiths (Ironforge + the 7 Field/Relic master towns)
+      return name == "Ironforge" || name == "Dalaran" || name == "Thunder Bluff" || name == "Gadgetzan"
+             || name == "Aerie Peak" || name == "Silvermoon" || name == "Thorium Point" || name == "Boralus";
+    }
+
+    private static void StockTownGoods(unit shop, string name)
+    {
+      // Section 8/9: phea, pman, bspd are in base stock everywhere; add town-specific goods
+      if (name == "Dalaran") AddItemToStock(shop, FourCC("rwiz"), 1, 1);
+      else if (name == "Thunder Bluff") { AddItemToStock(shop, FourCC("ciri"), 1, 1); AddItemToStock(shop, FourCC("prvt"), 1, 1); }
+      else if (name == "Gadgetzan") { AddItemToStock(shop, FourCC("brac"), 1, 1); AddItemToStock(shop, FourCC("clsd"), 1, 1); }
+      else if (name == "Silvermoon") AddItemToStock(shop, FourCC("rde3"), 1, 1);
+      else if (name == "Thorium Point") AddItemToStock(shop, FourCC("I01P"), 1, 1);
+      else if (name == "Booty Bay") { AddItemToStock(shop, FourCC("evtl"), 1, 1); AddItemToStock(shop, FourCC("dust"), 1, 1); }
+      else if (name == "Theramore") { AddItemToStock(shop, FourCC("spsh"), 1, 1); AddItemToStock(shop, FourCC("pomn"), 1, 1); }
+      else if (name == "Everlook") AddItemToStock(shop, FourCC("amrc"), 1, 1);
+      else if (name == "Boralus") AddItemToStock(shop, FourCC("rat6"), 1, 1);
+    }
+
     private static void Add(string name, float x, float y, int cpId, string lineKey)
     {
       var u = CreateUnit(AdventurerState.Owner, AdventurerConfig.WorkshopUnitId, x, y, 270f);
       BlzSetUnitName(u, "League Workshop (" + name + ")");
       SetUnitInvulnerable(u, true);
-      var sx = x;
-      var sy = y - 200f;
-      AdventurerUtil.FindWalkable(ref sx, ref sy);
-      var smith = CreateUnit(AdventurerState.Owner, AdventurerConfig.SmithUnitId, sx, sy, 270f);
-      BlzSetUnitName(smith, "League Smith (" + name + ")");
-      SetUnitInvulnerable(smith, true);
+      StockTownGoods(u, name);
+      var hasWorkshopForge = name == "Everlook" || name == "Howling Fjord";
+      CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, hasWorkshopForge);
+
+      unit smith = null;
+      if (HasSmith(name))
+      {
+        var sx = x;
+        var sy = y - 200f;
+        AdventurerUtil.FindWalkable(ref sx, ref sy);
+        smith = CreateUnit(AdventurerState.Owner, AdventurerConfig.SmithUnitId, sx, sy, 270f);
+        BlzSetUnitName(smith, "League Smith (" + name + ")");
+        SetUnitInvulnerable(smith, true);
+      }
+
       _entries.Add(new WorkshopEntry
       {
         Name = name,
@@ -144,6 +179,45 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         Unit = u,
         Smith = smith
       });
+    }
+
+    internal static int SmithCount()
+    {
+      var n = 0;
+      for (var i = 0; i < _entries.Count; i++)
+      {
+        if (_entries[i].Smith != null) n++;
+      }
+
+      return n;
+    }
+
+    // Section 9: 3 nearest open workshops for Brann to pick while reviving
+    internal static List<WorkshopEntry> NearestOpenList(float hx, float hy, int max)
+    {
+      var list = new List<WorkshopEntry>();
+      for (var i = 0; i < _entries.Count; i++)
+      {
+        if (!_entries[i].Closed) list.Add(_entries[i]);
+      }
+
+      list.Sort((a, b) =>
+      {
+        var da = AdventurerUtil.DistSq(hx, hy, a.X, a.Y);
+        var db = AdventurerUtil.DistSq(hx, hy, b.X, b.Y);
+        return da < db ? -1 : (da > db ? 1 : 0);
+      });
+      while (list.Count > max) list.RemoveAt(list.Count - 1);
+      return list;
+    }
+
+    internal static void SelectReviveHearth(WorkshopEntry e)
+    {
+      if (e == null || e.Closed) return;
+      AdventurerState.LastWorkshopName = e.Name;
+      AdventurerState.LastWorkshopX = e.X;
+      AdventurerState.LastWorkshopY = e.Y;
+      Tell.NoteBrann("Revive destination set to " + e.Name + ".");
     }
 
     // the workshop whose smith this is; "" = no smith or closed
@@ -183,6 +257,33 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
     }
 
+    internal static bool NearestOpen(float hx, float hy, out float x, out float y)
+    {
+      x = AdventurerConfig.IronforgeX;
+      y = AdventurerConfig.IronforgeY;
+      var bestDist = 1e14f;
+      var found = false;
+      for (var i = 0; i < _entries.Count; i++)
+      {
+        var e = _entries[i];
+        if (e.Closed)
+        {
+          continue;
+        }
+
+        var d = AdventurerUtil.DistSq(hx, hy, e.X, e.Y);
+        if (d < bestDist)
+        {
+          bestDist = d;
+          x = e.X;
+          y = e.Y;
+          found = true;
+        }
+      }
+
+      return found;
+    }
+
     internal static void ClearAll()
     {
       _tickTask?.Stop();
@@ -215,6 +316,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       var heroAlive = AdventurerUtil.IsAlive(hero) && !IsUnitHidden(hero);
       var hx = heroAlive ? GetUnitX(hero) : 0f;
       var hy = heroAlive ? GetUnitY(hero) : 0f;
+
+      // Area 52 rotates 1 random trinket source item every 10 turns
+      var win = GameTimeManager.Turn / 10;
+      if (win != _area52Window)
+      {
+        _area52Window = win;
+        for (var i = 0; i < _entries.Count; i++)
+        {
+          if (_entries[i].Name == "Area 52" && _entries[i].Unit != null)
+          {
+            if (_area52StockItem != 0) RemoveItemFromStock(_entries[i].Unit, _area52StockItem);
+            _area52StockItem = FourCC(_area52Pool[GetRandomInt(0, _area52Pool.Length - 1)]);
+            AddItemToStock(_entries[i].Unit, _area52StockItem, 1, 1);
+            break;
+          }
+        }
+      }
 
       for (var i = 0; i < _entries.Count; i++)
       {
@@ -330,7 +448,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static void Selected(unit u)
     {
-      if (Find(u) == null)
+      var e = Find(u);
+      if (e == null)
       {
         return;
       }
@@ -340,6 +459,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           : "The League sends you to a dig site: relics, experience and Favor. Survey [D] leads you to the spot.", "");
       CommandButtons.Text(AdventurerConfig.OddJobButtonId, 11, OddJobs.HasActive ? "Your Odd Job" : "Take an Odd Job",
         OddJobs.HasActive ? OddJobs.Describe() : "Quiet work: find boundary stones with Survey [D]. 1 Favor, 15 gold, no fights.", "");
+
+      var specLabel = Smith.SpecialtyLabelForWorkshop(e.Name, out var specTip, out _);
+      CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, specLabel != "");
+      if (specLabel != "")
+      {
+        CommandButtons.Text(AdventurerConfig.WorkshopForgeButtonId, 9, specLabel, specTip, "");
+      }
     }
 
     private static void Clicked(unit u, int index)
@@ -362,11 +488,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       else if (!AdventurerUtil.HeroWithin(e.X, e.Y, 450f))
       {
         AdventurerUtil.PingForBrann(e.X, e.Y);
-        Tell.NoteBrann("Brann has to stand beside the workshop.");
+        AdventurerUtil.FloatError(AdventurerState.Hero, "Stand beside the workshop");
       }
       else if (index == 0)
       {
         Dig.StartNextDig();
+      }
+      else if (index == 2)
+      {
+        Smith.ForgeWorkshopSpecialty(AdventurerState.Hero, e.Name);
       }
       else
       {

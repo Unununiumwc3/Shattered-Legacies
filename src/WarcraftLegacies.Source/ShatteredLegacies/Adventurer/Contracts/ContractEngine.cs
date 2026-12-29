@@ -13,6 +13,7 @@ using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Events;
+using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
@@ -172,15 +173,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     // Client posts a contract -> fee enters Escrow immediately.
     internal static ContractInstance Post(player client, string code, string sweetener, bool forceTest)
     {
+      return Post(client, code, sweetener, forceTest, out _, false);
+    }
+
+    internal static ContractInstance Post(player client, string code, string sweetener, bool forceTest,
+      out string reason, bool leaguePaid = false)
+    {
+      reason = "";
       ContractCatalogue.EnsureLoaded();
       if (client == null || !AdventurerState.Active || !AdventurerState.IsHuman)
       {
+        reason = "Brann is not active in this game.";
         return null;
       }
 
       var def = ContractCatalogue.Get(code);
       if (def == null)
       {
+        reason = "Unknown contract.";
         return null;
       }
 
@@ -188,8 +198,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       var turn = GameTimeManager.Turn;
       if (!forceTest)
       {
-        if (!Diplomacy.MayHire(client) || HasOpenPosting(pid) || Locks.IsClientOnCooldown(pid, turn))
+        if (!Diplomacy.MayHire(client))
         {
+          reason = "The Explorers' League cannot work for your faction.";
+          return null;
+        }
+
+        if (HasOpenPosting(pid))
+        {
+          reason = "You already have an open contract waiting for Brann.";
+          return null;
+        }
+
+        if (Locks.IsClientOnCooldown(pid, turn))
+        {
+          reason = "Cooldown active until turn " + I2S(Locks.ClientUntilTurn[pid]) + ".";
           return null;
         }
 
@@ -200,17 +223,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       var baseFee = ContractSize.Fee(def.Size);
-      var clientFee = AidLedger.AdjustedFee(client, baseFee, out var blocksLarge);
-      if (!forceTest && blocksLarge && def.Size == ContractSize.Large)
+      var blocksLarge = false;
+      var clientFee = 0;
+      if (!leaguePaid)
       {
+        clientFee = AidLedger.AdjustedFee(client, baseFee, out blocksLarge);
+      }
+
+      if (!leaguePaid && !forceTest && blocksLarge && def.Size == ContractSize.Large)
+      {
+        reason = "Aid Ledger blocks Large contracts right now (too much recent League help).";
         return null;
       }
 
       var gold = GetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD);
-      if (gold < clientFee)
+      if (!leaguePaid && gold < clientFee)
       {
         if (!forceTest)
         {
+          reason = "Needs " + I2S(clientFee) + " gold, you have " + I2S(gold) + ".";
           return null;
         }
 
@@ -236,6 +267,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
         if (region <= 0 || aggSlot < 0)
         {
+          reason = "No distressed region available for this contract.";
           return null;
         }
       }
@@ -252,13 +284,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         BaseFee = baseFee,
         ClientPaid = clientFee,
         PostedTurn = turn,
-        Forced = forceTest
+        Forced = forceTest,
+        LeaguePaid = leaguePaid
       };
 
       // 0.89.1: first the places, then the money -- a contract that has no place now costs nothing
       if (!Prepare(inst, client))
       {
-        Tell.Note(client, "\"" + def.Title + "\" is not possible right now.");
+        reason = "\"" + def.Title + "\" is not possible right now.";
+        Tell.Note(client, reason);
         return null;
       }
 
@@ -271,8 +305,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       var id = NextContractNumber++;
       inst.Id = id;
-      SetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD, gold - clientFee);
-      Escrow.Deposit(id, pid, clientFee, baseFee);
+      // Section 5: 30% chance for a twist (Rush, Elite, or Night work between 18:00 and 06:00)
+      if (!forceTest && !leaguePaid && GetRandomInt(1, 10) <= 3)
+      {
+        var tod = GetFloatGameState(GAME_STATE_TIME_OF_DAY);
+        var isNight = tod >= 18f || tod < 6f;
+        var roll = GetRandomInt(1, isNight ? 3 : 2);
+        inst.Twist = roll;
+        if (roll == ContractInstance.TwistRush)
+        {
+          inst.BaseFee = (baseFee * 3) / 2;
+        }
+      }
+
+      if (clientFee > 0)
+      {
+        SetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD, gold - clientFee);
+      }
+
+      Escrow.Deposit(id, pid, clientFee, inst.BaseFee);
       Posted.Add(inst);
 
       if (!_firstStoryAnnounced)
@@ -294,6 +345,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       ContractBoard.Refresh();
+      Cue.Play(Cue.OfferNew, AdventurerState.Owner);
+      MapIcons.Refresh();
       Tell.Note(client, "Posted contract No. " + I2S(id) + ": " + def.Title + " (" + I2S(clientFee) + "g held in escrow).");
       return inst;
     }
@@ -331,8 +384,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       inst.Status = ContractStatus.Active;
       inst.AcceptedTurn = turn;
       inst.AcceptedClock = AdventurerState.Clock;
-      inst.DeadlineTurn = turn + ContractSize.Turns(inst.Def.Size);
+      inst.LongMode = Features.BrannLongContracts;
+      var dur = ContractSize.Turns(inst.Def.Size);
+      if (inst.Twist == ContractInstance.TwistRush)
+      {
+        dur = dur / 2;
+        if (dur < 2) dur = 2;
+      }
+
+      inst.DeadlineTurn = turn + dur;
       Active.Add(inst);
+      Cue.Play(Cue.ContractAccept, AdventurerState.Owner);
+      Cue.Play(Cue.ContractAccept, Player(inst.ClientSlot));
+      MapIcons.Refresh();
 
       // Regional aggressor becomes hostile to Brann
       if (isReg && inst.AggressorSlot >= 0 && inst.AggressorSlot < 24)
@@ -342,21 +406,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         Diplomacy.Refresh();
       }
 
-      // Spawn contract witness N11 (spawns/timers only start after Brann reaches the witness!)
-      var captured = inst;
+      // Section 5: witness stands 250 beside the work and speaks once within 600 -- NO meeting required!
+      var wx = inst.TargetX + 250f;
+      var wy = inst.TargetY;
+      AdventurerUtil.FindWalkable(ref wx, ref wy);
       inst.Witness = NpcManager.Spawn(
         "wit_" + I2S(inst.Id),
         "Witness: " + inst.Def.Title,
         AdventurerConfig.WitnessUnitId,
-        inst.TargetX,
-        inst.TargetY,
+        wx,
+        wy,
         inst.Def.WitnessLine,
-        true,
-        () => OnWitnessReached(captured),
-        () => OnWitnessReached(captured));
+        false,
+        null,
+        null);
       if (inst.Witness != null)
       {
         inst.Witness.Hint = inst.Def.Summary;
+        AdventurerUtil.ApplyRegionalSkin(inst.Witness.Unit, wx, wy);
       }
 
       // Create light-blue F9 quest for Brann (P13)
@@ -365,16 +432,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       {
         var q = new ContractQuest(
           inst.Id,
-          inst.Def.Title,
-          inst.Def.Summary + (inst.Site != "" ? " Place: " + inst.Site + "." : "") + " Speak with the witness to begin.",
+          inst.Def.Title + inst.TwistSuffix(),
+          inst.Def.Summary + (inst.Site != "" ? " Place: " + inst.Site + "." : ""),
           I2S(inst.BaseFee) + " gold, " + I2S(ContractSize.Favor(inst.Def.Size)) + " Favor, " + I2S(ContractSize.Xp(inst.Def.Size)) + " XP.",
-          "Meet the witness at the contract site",
+          inst.Def.Summary,
           inst.TargetX,
           inst.TargetY,
           true);
         inst.BrannQuest = q;
         brannFac.AddQuest(q);
       }
+
+      // Start immediately on accept (Correction B: enemies, wagons, waves & hold timers gate on arrival)
+      StartContractWork(inst);
 
       // EV-4 lends classic Cloak of Shadows immediately if Brann lacks one
       if (inst.Def.Code == "EV-4" && AdventurerUtil.IsAlive(AdventurerState.Hero))
@@ -408,9 +478,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     }
 
     internal static bool AbandonIsFree(ContractInstance c) =>
-      !c.WitnessReached && AdventurerState.Clock - c.AcceptedClock <= FreeAbandonSec;
+      !c.Arrived && AdventurerState.Clock - c.AcceptedClock <= FreeAbandonSec;
 
-    // where he has to go now: the witness, the nearest open place of the work, a living target, else the contract's place
+    // A12 / D8: where he has to go now -- asks the system that owns the work, never leaks hidden TH-4 boxes
     internal static void Where(ContractInstance c, out float x, out float y)
     {
       x = c.TargetX;
@@ -420,9 +490,130 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return;
       }
 
-      var hero = AdventurerState.Hero;
+      var code = c.Def.Code;
+      var hero = AdventurerUtil.ActiveUnit();
       var hx = AdventurerUtil.IsAlive(hero) ? GetUnitX(hero) : x;
       var hy = AdventurerUtil.IsAlive(hero) ? GetUnitY(hero) : y;
+
+      // D8: TH-4 pings the threatened seat (never hidden strongboxes); after 2 boxes, nearest workshop
+      if (code == "TH-4")
+      {
+        if (c.Marks != null && c.Marks.DoneCount >= 2)
+        {
+          if (Workshops.NearestOpen(hx, hy, out var wx, out var wy))
+          {
+            x = wx;
+            y = wy;
+          }
+
+          return;
+        }
+
+        var seat = AiApi.SafeCp(c.TargetCpTypeId);
+        if (seat?.Unit != null)
+        {
+          x = GetUnitX(seat.Unit);
+          y = GetUnitY(seat.Unit);
+        }
+
+        return;
+      }
+
+      // A12: boss & insurgency contracts point to live boss / vault / Omen marks
+      if (code == "DW-4")
+      {
+        var b1 = BossFrame.FindByCode("B1");
+        if (b1 != null && AdventurerUtil.IsAlive(b1.Unit))
+        {
+          x = GetUnitX(b1.Unit);
+          y = GetUnitY(b1.Unit);
+          return;
+        }
+
+        if (JournalStop2.WhereStaffOrVault(hx, hy, out var sx, out var sy))
+        {
+          x = sx;
+          y = sy;
+          return;
+        }
+      }
+
+      if (code == "DW-5")
+      {
+        var b3 = BossFrame.FindByCode("B3");
+        if (b3 != null && AdventurerUtil.IsAlive(b3.Unit))
+        {
+          x = GetUnitX(b3.Unit);
+          y = GetUnitY(b3.Unit);
+          return;
+        }
+      }
+
+      if (code == "DW-7")
+      {
+        x = JournalStop2.AlteracPerchX;
+        y = JournalStop2.AlteracPerchY;
+        return;
+      }
+
+      if (c.Def.Kind == ContractKind.Insurgency)
+      {
+        if (InsurgencyDirector.WhereWork(code, hx, hy, out var ix, out var iy))
+        {
+          x = ix;
+          y = iy;
+          return;
+        }
+      }
+
+      if (code == "TH-1" && c.Marks != null && c.Marks.DoneCount >= 2)
+      {
+        var cp = AiApi.SafeCp(c.TargetCpTypeId);
+        if (cp?.Unit != null)
+        {
+          x = GetUnitX(cp.Unit);
+          y = GetUnitY(cp.Unit);
+          return;
+        }
+      }
+
+      if (code == "TH-2")
+      {
+        var bestW = 1e14f;
+        var foundW = false;
+        for (var i = 0; i < c.Targets.Count; i++)
+        {
+          var t = c.Targets[i];
+          if (AdventurerUtil.IsAlive(t))
+          {
+            var d = AdventurerUtil.DistSq(hx, hy, GetUnitX(t), GetUnitY(t));
+            if (d < bestW)
+            {
+              bestW = d;
+              x = GetUnitX(t);
+              y = GetUnitY(t);
+              foundW = true;
+            }
+          }
+        }
+
+        if (!foundW && (c.RoadAx != 0f || c.RoadAy != 0f))
+        {
+          x = c.RoadAx;
+          y = c.RoadAy;
+        }
+
+        return;
+      }
+
+      if (code == "EV-4")
+      {
+        // Tax convoy road between Stormwind and Dalaran
+        x = 9500f;
+        y = -5000f;
+        return;
+      }
+
       var best = 1e14f;
       if (c.Marks != null)
       {
@@ -457,12 +648,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       if (c.DigStarted && Dig.HasActive)
       {
-        x = Dig.SearchX;
-        y = Dig.SearchY;
+        x = Dig.SiteRevealed ? Dig.AnchorX : Dig.SearchX;
+        y = Dig.SiteRevealed ? Dig.AnchorY : Dig.SearchY;
       }
     }
 
     internal static void Complete(ContractInstance c) => EndContract(c, ContractStatus.Complete);
+
+    internal static void Fail(ContractInstance c, string reason)
+    {
+      if (reason != "" && AdventurerState.Owner != null)
+      {
+        Tell.NoteBrann(reason);
+      }
+
+      EndContract(c, ContractStatus.Failed);
+    }
+
+    internal static void VoidWithRefund(ContractInstance c, string reason)
+    {
+      if (reason != "" && AdventurerState.Owner != null)
+      {
+        Tell.NoteBrann(reason);
+      }
+
+      EndContract(c, ContractStatus.Void);
+    }
 
     internal static void EndContract(ContractInstance c, int newStatus)
     {
@@ -498,13 +709,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         Favor.Add(ContractSize.Favor(c.Def.Size), "Contract " + c.Def.Code);
+        if (c.Twist == ContractInstance.TwistElite)
+        {
+          Relics.Award(GetRandomInt(0, Anchors.ThemeCount - 1));
+        }
         if (AdventurerUtil.IsAlive(AdventurerState.Hero))
         {
           AddHeroXP(AdventurerState.Hero, ContractSize.Xp(c.Def.Size), true);
         }
 
-        Loyalty.RecordContractComplete(c.ClientSlot, c.Def.Size, c.Def.Kind == ContractKind.Dwarven);
-        TombAndSide.LastCompletedClientSlot = c.ClientSlot;
+        Loyalty.RecordContractComplete(c.ClientSlot, c.Def.Size);
         var clientFacName = client.GetPlayerData().Faction?.Name ?? ("P" + I2S(c.ClientSlot + 1));
         OldGodsWhisper.OnContractCompleted(clientFacName);
         Locks.LockClient(c.ClientSlot, turn);
@@ -527,6 +741,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
         Tell.PlayKey(client, c.Def.DoneLine);
         Tell.NoteBrann("\"" + c.Def.Title + "\" is done (+" + I2S(pay) + " gold, +" + I2S(ContractSize.Favor(c.Def.Size)) + " Favor).");
+        Cue.Play(Cue.ContractDone, AdventurerState.Owner);
+        Cue.Play(Cue.ContractDone, client);
         c.BrannQuest?.Finish(true);
       }
       else if (newStatus == ContractStatus.Failed)
@@ -543,8 +759,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           AddHeroXP(AdventurerState.Hero, ContractSize.Xp(c.Def.Size) / 4, true);
         }
 
-        Tell.PlayKey(client, "c.fail");
+        Tell.PlayKey(client, "contract.fail");
         Tell.NoteBrann("\"" + c.Def.Title + "\" has failed.");
+        Cue.Play(Cue.ContractFail, AdventurerState.Owner);
+        Cue.Play(Cue.ContractFail, client);
         c.BrannQuest?.Finish(false);
       }
       else if (newStatus == ContractStatus.Abandoned)
@@ -565,6 +783,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
         Tell.Note(client, "Brann abandoned contract No. " + I2S(c.Id) + ". Full fee (" + I2S(refund) + "g) refunded.");
         Tell.NoteBrann("You gave up \"" + c.Def.Title + "\"" + (free ? "." : " (-2 Favor)."));
+        Cue.Play(Cue.ContractFail, client);
         c.BrannQuest?.Finish(false);
       }
       else // Void or Expired
@@ -575,6 +794,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         var refund = Escrow.SettleFullRefund(c.Id);
+        if (refund > 0)
+        {
+          Cue.Play(Cue.ContractFail, client);
+        }
+
         if (refund > 0)
         {
           SetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(client, PLAYER_STATE_RESOURCE_GOLD) + refund);
@@ -664,7 +888,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       return AdventurerUtil.FindWalkable(ref c.TargetX, ref c.TargetY);
     }
 
-    private static void OnWitnessReached(ContractInstance c)
+    private static void StartContractWork(ContractInstance c)
     {
       if (c.Status != ContractStatus.Active || c.WitnessReached)
       {
@@ -683,18 +907,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
       else if (code == "DW-4")
       {
-        JournalStop2.StartStaffHunt();
-        c.Step("Find both halves of the staff (Badlands and Loch Modan), open Uldaman's vault and beat Ironaya");
+        JournalStop2.StartStaffHunt(c.LongMode);
+        c.Step(c.LongMode
+          ? "Find both halves of the staff, open Uldaman's vault and beat Ironaya"
+          : "Touch Uldaman's vault door (17400, -9216) and beat Ironaya");
       }
       else if (code == "DW-5")
       {
-        BossesStop2.WakeThermaplugg();
-        c.Step("Beat Mekgineer Thermaplugg outside Gnomeregan");
+        // Section 5: Thermaplugg wakes when Brann comes within 900
+        c.Step("Approach Gnomeregan (within 900) and beat Mekgineer Thermaplugg");
+      }
+      else if (code == "DW-7")
+      {
+        // A1: single owner in JournalStop2 ("Wings of Alterac")
+        if (AdventurerState.GryphonUnlocked)
+        {
+          EndContract(c, ContractStatus.Void);
+          return;
+        }
+
+        JournalStop2.EnsureAlteracGryphonStarted();
+        c.Step("Hold the Wildhammer aviary perch in Alterac Mountains (15 s vs 3 harpies)");
       }
       else if (c.Def.Kind == ContractKind.Insurgency)
       {
-        c.Step(code == "IN-3" ? "Find the hermit's three ingredients before he does"
-          : code == "IN-7" ? "Shut the three valves of Gnomeregan" : "Break the three idols that call the tide");
+        c.Step(code == "IN-3" ? "Touch 3 ingredients (or beat Stitches)"
+          : code == "IN-7" ? "Shoot 3 valves with [Q] (or beat Thermaplugg)" : "Shoot 3 idols with [Q] (or beat Sivara)");
         TickInsurgency(c);
       }
       else
@@ -728,11 +966,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
       }
 
-      // Expire unaccepted postings after 5 turns
+      // Expire unaccepted postings after 5 turns (also withdraw DW-7 if Gryphon already unlocked)
       for (var i = Posted.Count - 1; i >= 0; i--)
       {
         var p = Posted[i];
-        if (!Diplomacy.MayHire(Player(p.ClientSlot)))
+        if (!Diplomacy.MayHire(Player(p.ClientSlot)) || (p.Def.Code == "DW-7" && AdventurerState.GryphonUnlocked))
         {
           EndContract(p, ContractStatus.Void);
         }
@@ -760,8 +998,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
         if (c.Def.Kind == ContractKind.Regional && !c.Forced && Distress.IsStabilised(c.ClientSlot))
         {
+          // B7: client recovered on its own -> full pay only if Brann started work, else full refund
+          var startedWork = c.WitnessReached && (c.HasMadeProgress || c.WagonsKilled > 0 || c.Seconds > 0f
+                                                 || (c.Marks != null && c.Marks.DoneCount > 0));
           Tell.NoteBrann(AdventurerUtil.FactionName(c.ClientSlot) + " has recovered.");
-          EndContract(c, ContractStatus.Complete);
+          EndContract(c, startedWork ? ContractStatus.Complete : ContractStatus.Void);
           continue;
         }
 
@@ -771,8 +1012,51 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           continue;
         }
 
+        if (!c.TurnLeftWarned && !c.GoalReached && c.DeadlineTurn - turn == 1)
+        {
+          c.TurnLeftWarned = true;
+          Cue.Play(Cue.TurnLeft, AdventurerState.Owner);
+        }
+
         if (c.WitnessReached)
         {
+          // Section 5: witness speaks once when Brann comes within 600
+          if (!c.WitnessSpoke && c.Witness != null && AdventurerUtil.HeroWithin(c.Witness.X, c.Witness.Y, 600f))
+          {
+            c.WitnessSpoke = true;
+            if (!string.IsNullOrEmpty(c.Def.WitnessLine))
+            {
+              Tell.PlayKey(AdventurerState.Owner, c.Def.WitnessLine);
+            }
+          }
+
+          // TwistNight: wake sleeping guards once Brann comes within 400
+          if (c.Twist == ContractInstance.TwistNight && c.Spawns.Count > 0)
+          {
+            var hero = AdventurerUtil.ActiveUnit();
+            if (AdventurerUtil.IsAlive(hero))
+            {
+              var hx = GetUnitX(hero);
+              var hy = GetUnitY(hero);
+              for (var s = 0; s < c.Spawns.Count; s++)
+              {
+                var u = c.Spawns[s];
+                if (AdventurerUtil.IsAlive(u) && AdventurerUtil.DistSq(hx, hy, GetUnitX(u), GetUnitY(u)) <= 400f * 400f)
+                {
+                  UnitWakeUp(u);
+                }
+              }
+            }
+          }
+
+          // DW-5: Thermaplugg wakes when Brann comes within 900
+          if (c.Def.Code == "DW-5" && !c.Arrived && AdventurerUtil.HeroWithin(c.Def.AnchorX, c.Def.AnchorY, 900f))
+          {
+            c.Arrived = true;
+            BossesStop2.WakeThermaplugg();
+            c.Step("Beat Mekgineer Thermaplugg outside Gnomeregan");
+          }
+
           TickActive(c);
         }
       }
@@ -857,16 +1141,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         c.Witness = null;
       }
 
-      for (var i = 0; i < c.Spawns.Count; i++)
-      {
-        var u = c.Spawns[i];
-        if (u != null && GetUnitTypeId(u) != 0)
-        {
-          RemoveUnit(u);
-        }
-      }
-
-      c.Spawns.Clear();
+      // D11: living guards/raiders flee for 5 s and fade; dead stay as corpses
+      AdventurerUtil.SendAway(c.Spawns);
       for (var i = 0; i < c.Targets.Count; i++)
       {
         var t = c.Targets[i];
@@ -879,6 +1155,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       c.Targets.Clear();
       c.TargetUntil.Clear();
       c.Marks?.Remove();
+      c.Marks = null;
       if (c.Def.Code == "TH-3")
       {
         ContractEffects.ShieldOwner = null;

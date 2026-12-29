@@ -29,6 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     private static List<Button> _buttons = new();
     private static List<Action> _clicks = new();
     private static player _buttonsFor; // the only player who sees the buttons
+    private static bool _singleWideButton;
     private static bool[] _closed = new bool[24];
     private static TrackerLines _shown; // the local player's lines
     private static float _right0;
@@ -138,6 +139,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       }
     }
 
+    internal static void SetSingleWideButton(bool singleWide)
+    {
+      _singleWideButton = singleWide;
+      Refresh();
+    }
+
     private static void OnToggle(player p)
     {
       var pid = GetPlayerId(p);
@@ -212,10 +219,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       }
 
       var withButtons = _buttons.Count > 0 && GetLocalPlayer() == _buttonsFor;
+      var fullW = Width - 2f * Pad;
       for (var i = 0; i < _buttons.Count; i++)
       {
-        _buttons[i].Visible = withButtons;
-        _buttons[i].Text = _buttonTexts[i];
+        var show = withButtons && (!_singleWideButton || i == 0);
+        _buttons[i].Visible = show;
+        if (show)
+        {
+          _buttons[i].Width = _singleWideButton ? fullW : fullW / 2f;
+          _buttons[i].Text = _buttonTexts[i];
+        }
       }
 
       _box.Height = Pad - y + (withButtons ? 0.024f : 0f);
