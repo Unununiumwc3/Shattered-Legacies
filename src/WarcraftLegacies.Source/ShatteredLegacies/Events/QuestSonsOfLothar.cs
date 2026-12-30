@@ -22,6 +22,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         {
           if (FactionManager.TryGetFactionByName("Lordaeron", out var lordaeron))
           {
+            // 0.89.5: lock Turalyon to 0/0 until Sons of Lothar completes so the Altar hides him and never cancels/spams clicks
+            lordaeron.SetObjectLimit(Objects0840.Turalyon, 0);
             lordaeron.AddQuest(new QuestSonsOfLothar());
           }
         });
@@ -51,7 +53,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         return;
       }
 
-      completingFaction.ModObjectLimit(Objects0840.Turalyon, 1);
+      completingFaction.SetObjectLimit(Objects0840.Turalyon, 1);
       var cp = AiApi.SafeCp(UNIT_N00S_HELLFIRE_PENINSULA);
       var x = cp != null && cp.Unit != null ? GetUnitX(cp.Unit) : -600f;
       var y = cp != null && cp.Unit != null ? GetUnitY(cp.Unit) - 220f : -27000f;

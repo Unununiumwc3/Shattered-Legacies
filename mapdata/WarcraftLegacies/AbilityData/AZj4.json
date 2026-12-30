@@ -92,7 +92,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150."
+      "Value": "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150."
     }
   ]
 }

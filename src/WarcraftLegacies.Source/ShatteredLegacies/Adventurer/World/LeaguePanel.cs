@@ -33,6 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static bool _cmdRegistered;
     private static trigger _escTrig;
     private static AiRepeat _task;
+    private static int _nextCtx = 200; // 0.89.5: unique createContext IDs so LeaguePanel never collides with TrackerPanel
 
     // Frames (all created identically on every client)
     private static Frame _root;
@@ -154,8 +155,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       Built = true;
       var ui = originframetype.GameUI.GetOriginFrame(0);
-      _root = new Frame("BoxedText", ui, 10) { Width = PanelWidth, Height = PanelHeight, Visible = false };
+      _root = new Frame("BoxedText", ui, 10, _nextCtx++) { Width = PanelWidth, Height = PanelHeight, Visible = false };
       _root.SetAbsPoint(framepointtype.TopLeft, LeftX, TopY);
+      _root.ReapplySize();
 
       _header = MakeText(_root, 0.008f, -0.006f, 0.195f, 0.015f);
       _talentTabBtn = MakeBtn(_root, 0.205f, -0.005f, 0.072f, 0.016f, "Talents", p => OnClick(p, ToggleTalentsTab));
@@ -286,7 +288,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static TextFrame MakeText(Frame parent, float x, float y, float w, float h)
     {
-      var t = new TextFrame("TrackerLeft", parent, 0) { Width = w, Height = h, Text = "", Visible = true };
+      var t = new TextFrame("TrackerLeft", parent, 0, _nextCtx++) { Width = w, Height = h, Text = "", Visible = true };
       t.SetPoint(framepointtype.TopLeft, parent, framepointtype.TopLeft, x, y);
       t.IgnoreMouse();
       return t;
@@ -294,7 +296,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static Button MakeBtn(Frame parent, float x, float y, float w, float h, string text, OnClickAction onClick)
     {
-      var b = new Button("ScriptDialogButton", parent, 0) { Width = w, Height = h, Text = text, Visible = true, OnClick = onClick };
+      var b = new Button("ScriptDialogButton", parent, 0, _nextCtx++) { Width = w, Height = h, Text = text, Visible = true, OnClick = onClick };
       b.SetPoint(framepointtype.TopLeft, parent, framepointtype.TopLeft, x, y);
       return b;
     }
@@ -521,6 +523,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
             _choiceBtn[k].Width = 0.072f;
             _choiceBtn[k].ClearAllPoints();
             _choiceBtn[k].SetPoint(framepointtype.TopLeft, _root, framepointtype.TopLeft, 0.155f + k * 0.077f, -0.272f);
+            _choiceBtn[k].ReapplySize();
             var n = _revivePicks[k].Name;
             if (n.Length > 10) n = n.Substring(0, 10);
             _choiceBtn[k].Text = _revivePicks[k].Name == AdventurerState.LastWorkshopName ? "|cff80ff80" + n + "|r" : n;
@@ -572,21 +575,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private sealed class PanelSwitchCommand : Command
     {
       public override string CommandText => "panel";
-      public override ExpectedParameterCount ExpectedParameterCount => new(0);
+      public override ExpectedParameterCount ExpectedParameterCount => new(0, 1);
       public override CommandType Type => CommandType.Normal;
-      public override string Description => "Switches Brann between the Explorers' League panel and the old Contract Board / Office buildings.";
+      public override string Description => "Opens or closes the Explorers' League panel ('-panel buildings' switches to legacy buildings).";
 
       public override string Execute(player commandUser, params string[] parameters)
       {
         if (!AdventurerState.Active || commandUser != AdventurerState.Owner)
         {
-          return "Only Brann's player can switch the Explorers' League panel.";
+          return "Only Brann's player can open the Explorers' League panel.";
         }
 
-        LeaguePanel.SwitchMode();
-        return UseNewPanel
-          ? "Switched to the Explorers' League panel (click the button in the tracker)."
-          : "Switched to the old Contract Board & League Office buildings.";
+        if (parameters.Length > 0)
+        {
+          var arg = parameters[0].Trim().ToLower();
+          if (arg == "buildings" || arg == "legacy" || arg == "switch")
+          {
+            LeaguePanel.SwitchMode();
+            return LeaguePanel.UseNewPanel
+              ? "Switched to the Explorers' League panel (type -panel or click the tracker button to open)."
+              : "Switched to the legacy Contract Board & League Office buildings.";
+          }
+        }
+
+        if (!LeaguePanel.UseNewPanel)
+        {
+          LeaguePanel.UseNewPanel = true;
+          BrannTracker.SyncButtons();
+        }
+
+        LeaguePanel.SetOpen(!LeaguePanel.IsOpen);
+        return LeaguePanel.IsOpen
+          ? "Explorers' League panel opened (type -panel or press Esc to close)."
+          : "Explorers' League panel closed.";
       }
     }
   }

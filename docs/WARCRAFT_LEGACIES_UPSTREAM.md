@@ -119,6 +119,7 @@ because they travel with the bot's pull request.
 | `Objectives/UnitBased/ObjectiveHostilesInAreaAreDead.cs` | only living creeps count (a WL bug: corpses could never die again) -- could go upstream | 0.53 |
 | `Objectives/ControlPointBased/ObjectiveControlPoint.cs` | only living creeps count when a mid-game faction adds a CP quest (corpses of already-dead creeps could never die again) | 0.89 |
 | `Objectives/QuestBased/ObjectiveQuestComplete.cs` | immediately complete or fail on `OnAdd` if the target quest is already `Complete` or `Failed` | 0.89 |
+| `MacroTools/UserInterface/Frames/Frame.cs`, `TextFrame.cs`, `Button.cs` | optional `createContext` parameter on constructors + `ReapplySize()` helper (`[SL]`, fixes WC3 `UseActiveContext` frame collisions and `BlzFrameClearAllPoints` size reset on `TrackerPanel` / `LeaguePanel`) | 0.89.4 |
 | `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | registers the fork's factions' object limits (`ShatteredLegacies/FactionObjectLimits/`) | 0.54, 0.58 (Kezan Enterprise) |
 | `MacroTools/UserInterface/FactionMultiboard.cs` | `ExtraLines` / `RefreshExtraLines`: extra lines under the teams (the fork's end goals, `Rules/ScoreboardLines`) | 0.59 |
 | `MacroTools/UserInterface/FactionMultiboard.cs` | a fourth column, the food cap (`FoodCap` hook, `RefreshFactionRows`; set by `Rules/FoodCap`) | 0.80.5 |

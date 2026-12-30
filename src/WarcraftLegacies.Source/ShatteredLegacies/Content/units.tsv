@@ -631,7 +631,7 @@ hZa4	main	used	unit	Captain Marwyn	(Arthas Summon)	hcth	human	war3mapImported\Lo
 hZb0	main	used	building	Coral Forge	(Nzoth)	hlum	naga	war3mapImported\OceanReef1_2.mdl	main	ReplaceableTextures\CommandButtons\BTNOceanReef.blp	-	nZbe	-	-	R04R,R09X,RZb6,Rhar,Rhme	-	Arlm	-
 hZb1	main	used	unit	Naga Sea Witch	(Nzoth Elite)	hcth	naga	units\naga\HeroNagaSeawitch\HeroNagaSeawitch.mdl	stock	ReplaceableTextures\CommandButtons\BTNNagaSeaWitch.blp	-	nZb0,nZb1,nZb2,nZb3	-	-	-	-	A00I,A08P,A0FZ,ACcw,AZbd,Aien	nZb2
 hZb2	main	used	unit	Immortal Guardian	(Nzoth)	hcth	naga	war3mapImported\NyalothaNaga.mdl	main	ReplaceableTextures\CommandButtons\BTNFacelessMadness.blp	-	nZb9	-	-	-	-	A0YE,ACce,ACrk,ANbh,AZbe,AZbf,Aiun	RZb2
-hZd0	main	used	unit	High Exarch Turalyon	(Lordaeron Demi-Hero)	hkni	human	units\human\HeroPaladinBoss\HeroPaladinBoss	stock	ReplaceableTextures\CommandButtons\BTNHeroPaladin.blp	-	halt	-	-	-	-	ACav,ACbh,ACds,ACrk,AInv	-
+hZd0	main	used	unit	High Exarch Turalyon	(Lordaeron Demi-Hero)	hkni	human	war3mapImported\LegendaryPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroPaladin.blp	-	halt	-	-	-	-	ACrk,AInv,AZh1,AZh2,AZh3,AZh4	-
 hZf0	main	used	building	Dark Mansion	(Forsaken)	htow	undead	war3mapImported\TownHallForsakenV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNForsakenTownHall.blp	-	uZf1	nZf1,uZf1	-	-	-	AZf2	-
 hZf1	main	used	building	Grim Estate	(Forsaken)	hkee	undead	war3mapImported\TownHallForsakenV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNForsakenKeep.blp	-	-	uZf1	-	-	-	A0GA,AZf2	-
 hZf2	main	used	building	Haunted Castle	(Forsaken)	hcas	undead	war3mapImported\TownHallForsakenV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNForsakenCastle.blp	-	-	nZf1,uZf1	-	-	-	AZf2	uZf0
@@ -2324,7 +2324,7 @@ H08Q	24p	changed	hero	High Priestess	(Twilight hammer)	Hjai	orc	war3mapImported\
 H08U	24p	24p only	hero	Empress of Nazjatar	(Nzoth)	Hvsh	naga	HeroNagaEnchantress.mdl	main	ReplaceableTextures\CommandButtons\BTNNagaSummoner.blp	-	n0C0	-	-	-	-	A0PD,A0V8,A0ZN,AEsf,AInv,Aamk	R08V
 H098	24p	changed	hero	Sunfury Mastermind	(High Elves)	Huth	human	war3mapImported\BloodElfSwordsmanV2.mdl	main	ReplaceableTextures\CommandButtons\BTNBloodElf4.blp	-	h01H	-	-	-	-	A04J,A083,A085,A0G5,A0GK,AInv,Aamk	R073
 H09S	24p	changed	hero	Hammer of the Light	(Draenei)	Huth	nightelf	war3mapImported\Vindicator Maraad.mdl	main	ReplaceableTextures\CommandButtons\BTNGlazeroth.blp	-	o058	-	-	-	-	A07X,ACds,AEim,AHad,AHtb,AInv,Aamk	R082
-H09Z	24p	24p only	hero	Supreme Commander	(Argent)	Huth	human	war3mapImported\LegendaryPaladin.mdl	24p	ReplaceableTextures\CommandButtons\BTNTirionPaladin.blp	-	h080	-	-	-	-	A01R,A06M,A0QI,AHad,AInv,Aamk	R087
+H09Z	24p	24p only	hero	Supreme Commander	(Argent)	Huth	human	war3mapImported\LegendaryPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNTirionPaladin.blp	-	h080	-	-	-	-	A01R,A06M,A0QI,AHad,AInv,Aamk	R087
 H0A2	24p	different	hero	Monastery Commander	(Scarlet)	Hpb1	human	war3mapImported\RenaultMograine.mdl	main	ReplaceableTextures\CommandButtons\BTNPaladinRenault.blp	-	h080	-	-	-	-	A078,A085,A0DV,ACds,AHhb,AInv,Aamk	-
 H0A5	24p	24p only	hero	Sea Witch	(Nzoth)	Hvsh	naga	war3mapImported\Medusa.mdl	main	ReplaceableTextures\CommandButtons\BTNNagaSeaWitch.blp	-	n0C0	-	-	-	-	A0DN,A0X3,A0X6,A11B,AInv,Aamk	-
 H0AK	24p	24p only	hero	The Naaru	(Draenei)	Hvsh	nightelf	war3mapImported\Naaru.mdl	main	ReplaceableTextures\CommandButtons\BTNMagicalCrystal.blp	-	o058	-	-	-	-	A033,A06U,A0ZG,A0ZH,AInv,Aamk	R08L

@@ -61,7 +61,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Unlosable Explorers' League surveying tripod (no charges). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150. Works while mounted."
+      "Value": "Unlosable Explorers' League surveying tripod (no charges). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150. Works while mounted."
     }
   ]
 }

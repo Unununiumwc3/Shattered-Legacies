@@ -23,44 +23,38 @@
       "Value": "(Brann)"
     },
     {
-      "Id": "Tal1",
+      "Id": "aabi",
       "Level": 1,
-      "Pointer": 1,
       "Type": 3,
       "Value": "AZ80,AZ81,AZ82"
     },
     {
-      "Id": "Tal1",
+      "Id": "aabi",
       "Level": 2,
-      "Pointer": 1,
       "Type": 3,
       "Value": "AZ83,AZ84,AZ85"
     },
     {
-      "Id": "Tal1",
+      "Id": "aabi",
       "Level": 3,
-      "Pointer": 1,
       "Type": 3,
       "Value": "AZ86,AZ87,AZ88"
     },
     {
-      "Id": "Tal1",
+      "Id": "aabi",
       "Level": 4,
-      "Pointer": 1,
       "Type": 3,
       "Value": "AZ89,AZ8a,AZ8b"
     },
     {
-      "Id": "Tal1",
+      "Id": "aabi",
       "Level": 5,
-      "Pointer": 1,
       "Type": 3,
       "Value": "AZ8c,AZ8d,AZ8e"
     },
     {
-      "Id": "Tal1",
+      "Id": "aabi",
       "Level": 6,
-      "Pointer": 1,
       "Type": 3,
       "Value": "AZ8f,AZ8g,AZ8h"
     }

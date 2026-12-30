@@ -177,7 +177,7 @@ def write_abilities():
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "farsight", TEXT, 1, 6),
         field("acdn", 3.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Surveyor's Kit", TEXT, 1),
-        field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150.", TEXT, 1),
+        field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150.", TEXT, 1),
     ])
 
     # AZjm: Explorer's Field Flask item ability (aite=1, instant ANcl on IZjg, 200 HP + 60 Mana over 10 s, breaks on hit)
@@ -870,14 +870,14 @@ def write_units():
     write_obj("UnitData", "hZj9", "hgry", [
         field("unam", "Brann Bronzebeard", TEXT), field("unsf", "(Gryphon)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
-        field("uhpm", 450), field("udef", 2), field("umvs", 440),
+        field("uhpm", 650), field("udef", 5), field("umvs", 440),
         field("umvt", "fly", TEXT), field("umvh", 160.0, UNREAL), field("umvf", 160.0, UNREAL),
         field("utar", "air", TEXT), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uaen", 1), field("ua1t", "normal", TEXT),
-        field("ua1b", 12), field("ua1d", 1), field("ua1s", 4),
-        field("ua1c", 2.0, UNREAL), field("ua1r", 450), field("uacq", 500.0, UNREAL),
-        field("ua1g", "ground,air,structure,debris", TEXT),
+        field("uaen", 1), field("ua1t", "hero", TEXT),
+        field("ua1b", 42), field("ua1d", 2), field("ua1s", 8),
+        field("ua1c", 1.55, UNREAL), field("ua1r", 550), field("uacq", 650.0, UNREAL),
+        field("ua1g", "air", TEXT),
         field("ua1w", "missile", TEXT),
         field("ua1m", "Abilities\\Weapons\\GryphonRiderMissile\\GryphonRiderMissile.mdl", TEXT),
         field("uma1", 900.0, UNREAL), field("udp1", 0.3, UNREAL), field("ubs1", 0.5, UNREAL),
@@ -887,7 +887,7 @@ def write_units():
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp", TEXT),
         field("usnd", "GryphonRider", TEXT),
         field("usca", 1.05, REAL), field("ussc", 1.2, REAL),
-        field("utub", "Brann Bronzebeard riding a Wildhammer gryphon. Flies over units and trees (still bound by map flight barriers) with a light hammer throw. Use Land [F] on walkable ground to dismount.", TEXT),
+        field("utub", "Brann Bronzebeard riding a Wildhammer gryphon. Flies over units and trees (still bound by map flight barriers) with a strong stormhammer throw that scales with Brann's level. Can only attack flying enemies (cannot attack ground units). Use Land [F] on walkable ground to dismount.", TEXT),
     ])
 
     write_obj("UnitData", "HZj3", "Hvwd", [
@@ -1070,7 +1070,7 @@ def write_items():
         field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
         field("utip", "Surveyor's Kit", TEXT),
-        field("utub", "Unlosable Explorers' League surveying tripod (no charges). Far (>1400), Warmer (600-1400), Hot (<600), or digs when within 150. Works while mounted.", TEXT),
+        field("utub", "Unlosable Explorers' League surveying tripod (no charges). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150. Works while mounted.", TEXT),
     ])
 
     # IZjg: Explorer's Field Flask (unlosable starter item in slot 3; 3 sips, refills at any League Workshop)
@@ -1200,7 +1200,8 @@ def write_patch3_talents():
     write_stock_override("AbilityData.patch3", "ATua", [
         field("aher", 0), field("alev", 6),
         field("anam", "Explorers' League Talents", TEXT), field("ansf", "(Brann)", TEXT),
-        *per_level("Tal1", rows_str, TEXT, 1),
+        # Official Patch 3.0.1 ATal Talent Tier Abilities field is 'aabi' (Pointer=0, Level=1..6, Type=3 string).
+        *per_level("aabi", rows_str, TEXT),
     ])
     for stale in (MAP / "ItemData.patch3" / "IZ1z.json", p3_abil / "AZ8t.json"):
         if stale.exists():

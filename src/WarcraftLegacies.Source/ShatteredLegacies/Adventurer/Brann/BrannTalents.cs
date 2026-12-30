@@ -360,6 +360,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       BrannTalentDefs.EnsureIds();
+      if (hero != null && GetUnitTypeId(hero) != 0 && HeroBag.IsPatch3)
+      {
+        HeroBag.ResetTalents(hero);
+      }
+
       for (var r = 0; r < BrannTalentDefs.Rows; r++)
       {
         if (Chosen[r] >= 0 && hero != null && GetUnitTypeId(hero) != 0 && HeroBag.IsPatch3)

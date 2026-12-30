@@ -26,11 +26,11 @@
     },
     {
       "Id": "uhpm",
-      "Value": 450
+      "Value": 650
     },
     {
       "Id": "udef",
-      "Value": 2
+      "Value": 5
     },
     {
       "Id": "umvs",
@@ -76,38 +76,38 @@
     {
       "Id": "ua1t",
       "Type": 3,
-      "Value": "normal"
+      "Value": "hero"
     },
     {
       "Id": "ua1b",
-      "Value": 12
+      "Value": 42
     },
     {
       "Id": "ua1d",
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "ua1s",
-      "Value": 4
+      "Value": 8
     },
     {
       "Id": "ua1c",
       "Type": 2,
-      "Value": 2.0
+      "Value": 1.55
     },
     {
       "Id": "ua1r",
-      "Value": 450
+      "Value": 550
     },
     {
       "Id": "uacq",
       "Type": 2,
-      "Value": 500.0
+      "Value": 650.0
     },
     {
       "Id": "ua1g",
       "Type": 3,
-      "Value": "ground,air,structure,debris"
+      "Value": "air"
     },
     {
       "Id": "ua1w",
@@ -172,7 +172,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Brann Bronzebeard riding a Wildhammer gryphon. Flies over units and trees (still bound by map flight barriers) with a light hammer throw. Use Land [F] on walkable ground to dismount."
+      "Value": "Brann Bronzebeard riding a Wildhammer gryphon. Flies over units and trees (still bound by map flight barriers) with a strong stormhammer throw that scales with Brann's level. Can only attack flying enemies (cannot attack ground units). Use Land [F] on walkable ground to dismount."
     }
   ]
 }

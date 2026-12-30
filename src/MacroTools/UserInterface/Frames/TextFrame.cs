@@ -8,7 +8,7 @@ public sealed class TextFrame : Frame
     set => Handle.Text = value;
   }
 
-  public TextFrame(string name, Frame parent, int priority) : base(name, parent, priority)
+  public TextFrame(string name, Frame parent, int priority, int createContext = 0) : base(name, parent, priority, createContext) // [SL] 0.89.5
   {
   }
 

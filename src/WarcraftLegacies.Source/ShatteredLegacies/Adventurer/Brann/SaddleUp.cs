@@ -296,6 +296,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         SetUnitVertexColor(g, 135, 165, 185, 255);
       }
 
+      // 0.89.5: scale Gryphon Brann's air-only anti-flyer combat stats gently with Brann's hero level
+      var lvl = GetHeroLevel(hero);
+      if (lvl > 1)
+      {
+        var extra = lvl - 1;
+        BlzSetUnitBaseDamage(g, 42 + extra * 3, 0);
+        var maxHp = 650 + extra * 25;
+        BlzSetUnitMaxHP(g, maxHp);
+        SetUnitState(g, UNIT_STATE_LIFE, maxHp);
+      }
+
       AdventurerState.Mounted = true;
       AdventurerState.GryphonUnit = g;
       AdventurerUtil.Hide(hero);

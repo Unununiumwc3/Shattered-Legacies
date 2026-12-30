@@ -1029,9 +1029,9 @@ ABSS	main	used	Shadow Strike	(Void Toxin Real)	AEsh	-	-	nightelf	ReplaceableText
 ACac	main	used	Command Aura	(Grey - Darkspear Warlord)	ACac	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNGnollCommandAura.blp	n00R,nano,nfpu,nftk,ngnv,nkol,+2
 ACad	main	used	Animate Dead	(Creep - Drak'Thul)	ACad	-	-	creeps	ReplaceableTextures\CommandButtons\BTNAnimateDead.blp	n03Y,nfod,nrvd
 ACat	main	used	Trueshot Aura	(Voone, Wanderer)	ACat	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNTrueShot.blp	n07G,nitw
-ACav	main	used	Devotion Aura	(Stormwind - Capitals)	ACav	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNDevotion.blp	h00N,h00O,h00X,h02V,h03X,h03Y,+11
+ACav	main	used	Devotion Aura	(Stormwind - Capitals)	ACav	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNDevotion.blp	h00N,h00O,h00X,h02V,h03X,h03Y,+10
 ACbf	main	used	Breath of Frost	(crystal lord	ACbf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBreathOfFrost.blp	nZs3,nbdo
-ACbh	main	used	Bash	(Grey - Stonemaul Soldier ) (Fel Reaver)	ACbh	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNBash.blp	e003,hZd0,n07A,n07Z,n099,nZk0,+12
+ACbh	main	used	Bash	(Grey - Stonemaul Soldier ) (Fel Reaver)	ACbh	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNBash.blp	e003,n07A,n07Z,n099,nZk0,nZq2,+11
 ACbl	main	used	Bloodlust	(Neutral Hostile 1)	ACbl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBloodLustOn.blp	nZt0,ncks,nslv,nsrn
 ACbn	main	used	Banish	(Neutral Hostile) (Medivh)	ACbn	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBanish.blp	HZq3,Haah
 ACca	main	used	Carrion Swarm	(Dreadlord, Queen Nezar'Azret)	ACca	-	-	undead	ReplaceableTextures\CommandButtons\BTNCarrionSwarm.blp	n074,nZc6,nZs4,nhhr,u007
@@ -1048,7 +1048,7 @@ ACd2	main	used	Abolish Magic	(Grey - Draz'zilb)	ACd2	-	-	creeps	ReplaceableTextu
 ACdc	main	used	Death Coil	(Creep - Drak'Thul. Red - Death Knight)	ACdc	-	-	undead	ReplaceableTextures\CommandButtons\BTNDeathCoil.blp	h00H,n03Y,nZs4,nrvd
 ACde	main	used	Devour Magic	(ravager	ACde	-	-	creeps	ReplaceableTextures\CommandButtons\BTNDevourMagic.blp	npfm,nstl,nvde
 ACdm	main	used	Abolish Magic	(Legion)	ACdm	-	-	creeps	ReplaceableTextures\CommandButtons\BTNDryadDispelMagicOn.blp	nZae,ncks,nfps,nfsp,nkog,nmsn,+1
-ACds	main	used	Divine Shield	(All Paladin Heroes)	ACds	-	-	human	ReplaceableTextures\CommandButtons\BTNDivineIntervention.blp	H017,H02E,H08G,H09S,H0A2,Harf,+4
+ACds	main	used	Divine Shield	(All Paladin Heroes)	ACds	-	-	human	ReplaceableTextures\CommandButtons\BTNDivineIntervention.blp	H017,H02E,H08G,H09S,H0A2,Harf,+3
 ACdv	main	used	Devour	(Dragon Turtle)	ACdv	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRedDragonDevour.blp	nZbj,nahy,nhyc,nstw,ntrd
 ACen	main	used	Ensnare	(Sent, crusade)	ACen	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	h09P,hZrf,nZub,nZuc,nftt,nitt,+5
 ACev	main	used	Evasion	(15%)(Light Blue - Shadowleaf Sentinel. Creep - Hexx)	ACev	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNEvasion.blp	n06E,n072,nZj0,nZp4,nbda,nbdo,+8
@@ -1471,6 +1471,10 @@ AZg4	main	used	Flash of Light	(Dark Green Lighthouse)	AHta	-	-	human	Replaceable
 AZg5	main	used	Cleaving Attack	(25%) (Shredders)	ACce	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNCleavingAttack.blp	nZk1
 AZg6	main	used	Gunner Pilot	(Goblin tank)	Assp	-	-	creeps	-	hZk4
 AZh0	main	used	Volcanic Stun	(Un'Goro Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
+AZh1	main	used	Radiant Rebuke	(Turalyon)	ANsi	-	-	human	ReplaceableTextures\CommandButtons\BTNSpell_Holy_SealOfWrath.blp	hZd0
+AZh2	main	used	Blinding Flash	(Turalyon)	ANdh	-	-	human	ReplaceableTextures\CommandButtons\BTNSpell_Holy_FlashHeal.blp	hZd0
+AZh3	main	used	Lothar's Resolve	(Turalyon)	AOae	-	-	human	ReplaceableTextures\CommandButtons\BTNSpell_Holy_AuraOfLight.blp	hZd0
+AZh4	main	used	Lightforged Blade	(Turalyon)	ANca	-	-	human	ReplaceableTextures\CommandButtons\BTNPaladinSword.blp	hZd0
 AZi0	main	used	Forge Golem	-	AHwe	yes	-	human	ReplaceableTextures\CommandButtons\BTNArmorGolem.blp	HZi0
 AZj0	main	used	Concussive Blunderbuss	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNDwarvenLongRifle.blp	HZj0,HZj1,HZj3
 AZj1	main	used	Expedition Beacon	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNFlare.blp	HZj0,HZj1,HZj3

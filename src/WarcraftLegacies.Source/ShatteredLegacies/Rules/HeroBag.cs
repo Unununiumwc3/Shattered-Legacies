@@ -34,6 +34,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     /// @CSharpLua.Template = "BlzGetItemEquipmentType({0})"
     private static extern int BlzGetItemEquipmentType(item whichItem);
 
+    /// @CSharpLua.Template = "if BlzResetUnitTalents then BlzResetUnitTalents({0}) end"
+    private static extern void BlzResetUnitTalents(unit whichUnit);
+
     private static void EnsureIds()
     {
       if (_invId != 0)
@@ -170,6 +173,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       }
 
       return UnitAddItem(hero, tome);
+    }
+
+    // Resets the hero's native Patch 3.0 talent tree and refunds spent talent points (common.j 3.0.1).
+    internal static void ResetTalents(unit hero)
+    {
+      if (hero == null || GetUnitTypeId(hero) == 0 || !IsPatch3)
+      {
+        return;
+      }
+
+      BlzResetUnitTalents(hero);
     }
 
     // Returns the item equipped in equipment slot (0..8) in the 3.0 map, or null otherwise.

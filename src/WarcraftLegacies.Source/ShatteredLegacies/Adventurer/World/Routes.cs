@@ -30,12 +30,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       internal bool OnlyWhileSpanSealed;
       internal bool GryphonOrLedge;
       internal string LineKey;
-      internal string Vehicle = Zeppelin;
+      internal string Vehicle = Gryphon;
       internal float[] Way = new float[0]; // x, y, x, y ... between A and B
     }
 
     internal const string Ship = "units\\creeps\\HumanTransportShip\\HumanTransportShip.mdl";
-    internal const string Gryphon = "units\\human\\GryphonRider\\GryphonRider.mdl";
+    internal const string Gryphon = "war3mapImported\\BrannGryphon.mdl";
     internal const string Zeppelin = "units\\creeps\\GoblinZeppelin\\GoblinZeppelin.mdl";
     internal const string Portal = "Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl";
     private const float WaterLevel = 38f; // height of the sea (Environment.json, WaterHeight 1)

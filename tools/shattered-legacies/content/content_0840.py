@@ -165,19 +165,67 @@ def main():
     ])
 
     # ------------------------------------------------------------------ N26: Sons of Lothar (Turalyon demi-hero)
+    # 0.89.5: 4 distinct Army of the Light abilities that no other Lordaeron unit or hero has (AZh1..AZh4):
+    # Radiant Rebuke (AoE Silence), Blinding Flash (AoE Miss+Slow), Lothar's Resolve (AS/MS Aura), Lightforged Blade (Cleave).
+    write("ability", "AZh1", "ANsi", [
+        n("aher", 0), n("alev", 1),
+        s("anam", "Radiant Rebuke"), s("ansf", "(Turalyon)"),
+        s("aart", BTN + "BTNSpell_Holy_SealOfWrath.blp"),
+        n("abpx", 0), n("abpy", 2), s("ahky", "Q"), s("arac", "human"),
+        {"Level": 1, "Pointer": 1, "Id": "Nsi1", "Value": 0},
+        r("aare", 350.0, 1), r("aran", 700.0, 1), r("acdn", 18.0, 1), n("amcs", 75, 1),
+        r("adur", 5.0, 1), r("ahdu", 3.0, 1),
+        s("atp1", "Radiant Rebuke [|cffffcc00Q|r]", 1),
+        s("aub1", "Calls down a searing decree of the Light, silencing enemy casters and heroes in a 350 area for 5 seconds (3 seconds on heroes).", 1),
+    ])
+    write("ability", "AZh2", "ANdh", [
+        n("aher", 0), n("alev", 1),
+        s("anam", "Blinding Flash"), s("ansf", "(Turalyon)"),
+        s("aart", BTN + "BTNSpell_Holy_FlashHeal.blp"),
+        n("abpx", 1), n("abpy", 2), s("ahky", "W"), s("arac", "human"),
+        {"Level": 1, "Pointer": 2, "Id": "Nsi2", "Type": 2, "Value": 0.35},
+        {"Level": 1, "Pointer": 3, "Id": "Nsi3", "Type": 2, "Value": 0.25},
+        r("aare", 275.0, 1), r("aran", 650.0, 1), r("acdn", 16.0, 1), n("amcs", 65, 1),
+        r("adur", 6.0, 1), r("ahdu", 3.5, 1),
+        s("atp1", "Blinding Flash [|cffffcc00W|r]", 1),
+        s("aub1", "Dazzles enemies in a 275 area with radiant light, causing 35% attack miss chance and 25% movement slow for 6 seconds (3.5 seconds on heroes).", 1),
+    ])
+    write("ability", "AZh3", "AOae", [
+        n("aher", 0), n("alev", 1),
+        s("anam", "Lothar's Resolve"), s("ansf", "(Turalyon)"),
+        s("aart", BTN + "BTNSpell_Holy_AuraOfLight.blp"),
+        n("abpx", 2), n("abpy", 2), s("arac", "human"),
+        {"Level": 1, "Pointer": 1, "Id": "Oae1", "Type": 2, "Value": 0.10},
+        {"Level": 1, "Pointer": 2, "Id": "Oae2", "Type": 2, "Value": 0.15},
+        r("aare", 900.0, 1),
+        s("atar", "air,ground,friend,self,organic", 1),
+        s("atp1", "Lothar's Resolve", 1),
+        s("aub1", "Inspires nearby allied units within 900 range, increasing their attack speed by 15% and movement speed by 10%.", 1),
+    ])
+    write("ability", "AZh4", "ANca", [
+        n("aher", 0), n("alev", 1),
+        s("anam", "Lightforged Blade"), s("ansf", "(Turalyon)"),
+        s("aart", BTN + "BTNPaladinSword.blp"),
+        n("abpx", 3), n("abpy", 2), s("arac", "human"),
+        {"Level": 1, "Pointer": 1, "Id": "nca1", "Type": 2, "Value": 0.35},
+        r("aare", 220.0, 1),
+        s("atp1", "Lightforged Blade", 1),
+        s("aub1", "Turalyon's Light-forged greatsword cleaves through nearby foes, dealing 35% splash damage in a 220 area.", 1),
+    ])
+
     write("unit", "hZd0", "hkni", [
         s("unam", "High Exarch Turalyon"), s("upro", "Turalyon"), s("unsf", "(Lordaeron Demi-Hero)"),
-        s("umdl", "units\\human\\HeroPaladinBoss\\HeroPaladinBoss"),
+        s("umdl", "war3mapImported\\LegendaryPaladin.mdl"),
         s("uico", BTN + "BTNHeroPaladin.blp"),
-        real("usca", 1.15), n("uclr", 255), n("uclg", 235), n("uclb", 150),
+        real("usca", 1.15), n("uclr", 255), n("uclg", 240), n("uclb", 190),
         n("uhpm", 2400), n("umpm", 500), n("umpi", 500), r("umpr", 2.0),
         n("ua1b", 58), n("ua1d", 2), n("ua1s", 10), r("ua1c", 1.4),
         n("udef", 7), s("udty", "hero"), n("umvs", 290), n("ulev", 10),
         n("ufoo", 0), n("ugol", 100), n("ulum", 0), n("ubld", 60),
-        s("uabi", "AInv,ACrk,ACav,ACds,ACbh"), s("ureq", ""),
+        s("uabi", "AInv,ACrk,AZh1,AZh2,AZh3,AZh4"), s("ureq", ""), s("upgr", "Rhme,Rhar"),
         n("ubpx", 0), n("ubpy", 1), s("uhot", "T"),
-        s("utip", "Summon High Exarch Turalyon"),
-        s("utub", "Supreme Commander of the Sons of Lothar, returned from Hellfire Peninsula. A powerful Light-forged demi-hero with Devotion Aura, Divine Shield, Bash, and Resistant Skin.|n|n|cffffcc00Attacks land units.|r"),
+        s("utip", "Revive High Exarch Turalyon"),
+        s("utub", "Supreme Commander of the Sons of Lothar, returned from Hellfire Peninsula. Light-forged demi-hero with Radiant Rebuke (AoE Silence), Blinding Flash (AoE Miss & Slow), Lothar's Resolve (Attack/Move Speed Aura), Lightforged Blade (Cleave), and Resistant Skin.|n|n|cffffcc00Attacks land units.|r"),
     ])
     append_csv_field("halt", "utra", "hZd0", default_val="Hlgr,H01J,Huth,Hart")
 

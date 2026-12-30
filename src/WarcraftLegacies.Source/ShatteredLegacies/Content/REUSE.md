@@ -11,8 +11,8 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
 | units | 2237 | 27 | 491 | 1047 | 391 | 67 | 276 |
-| abilities | 1984 | 99 | 709 | 504 | 244 | 256 | 255 |
-| upgrades | 647 | 0 | 147 | 133 | 72 | 38 | 8 |
+| abilities | 1988 | 99 | 709 | 504 | 244 | 256 | 255 |
+| upgrades | 647 | 0 | 147 | 133 | 72 | 37 | 9 |
 | items | 141 | 14 | 80 | 29 | 3 | 19 | 208 |
 
 ## Unused in the main map
@@ -214,7 +214,7 @@ Status `24p only` = the id is free in the main map; `different` = the id is take
 | `H0A2` | Monastery Commander (Scarlet) | hero | main | h080 |  | different |
 | `Ewar` | Princess of Gilneas (gilneas) | hero | main | h02X |  | 24p only |
 | `H08G` | Scarlet Crusader Lord (Scarlet) | hero | main | h080 |  | different |
-| `H09Z` | Supreme Commander (Argent) | hero | 24p | h080 |  | 24p only |
+| `H09Z` | Supreme Commander (Argent) | hero | main | h080 |  | 24p only |
 | `H04K` | The Dragonheart (Dalaran Vassal) | hero | main |  |  | 24p only |
 | `O038` | Worgen Blood Shaman (worgen Hero) | hero | 24p |  |  | 24p only |
 | `h076` | Alliance Shipyard (dalaran) | building | main | h022,h09C | h060,hbot,hbsh,hdes | different |

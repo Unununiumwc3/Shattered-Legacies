@@ -23,7 +23,7 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\human\\HeroPaladinBoss\\HeroPaladinBoss"
+      "Value": "war3mapImported\\LegendaryPaladin.mdl"
     },
     {
       "Id": "uico",
@@ -41,11 +41,11 @@
     },
     {
       "Id": "uclg",
-      "Value": 235
+      "Value": 240
     },
     {
       "Id": "uclb",
-      "Value": 150
+      "Value": 190
     },
     {
       "Id": "uhpm",
@@ -117,12 +117,17 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AInv,ACrk,ACav,ACds,ACbh"
+      "Value": "AInv,ACrk,AZh1,AZh2,AZh3,AZh4"
     },
     {
       "Id": "ureq",
       "Type": 3,
       "Value": ""
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar"
     },
     {
       "Id": "ubpx",
@@ -140,12 +145,12 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon High Exarch Turalyon"
+      "Value": "Revive High Exarch Turalyon"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Supreme Commander of the Sons of Lothar, returned from Hellfire Peninsula. A powerful Light-forged demi-hero with Devotion Aura, Divine Shield, Bash, and Resistant Skin.|n|n|cffffcc00Attacks land units.|r"
+      "Value": "Supreme Commander of the Sons of Lothar, returned from Hellfire Peninsula. Light-forged demi-hero with Radiant Rebuke (AoE Silence), Blinding Flash (AoE Miss & Slow), Lothar's Resolve (Attack/Move Speed Aura), Lightforged Blade (Cleave), and Resistant Skin.|n|n|cffffcc00Attacks land units.|r"
     }
   ]
 }

@@ -901,6 +901,7 @@ function BlzUnitUnequipItemFromSlot(u, slot)
   if it then UnitAddItem(u, it) end
   return it
 end
+function BlzResetUnitTalents(u) end
 
 -- Groups
 function CreateGroup() return { list = {} } end

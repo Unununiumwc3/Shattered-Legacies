@@ -90,14 +90,23 @@ public class Frame
     Handle.ClearPoints();
   }
 
-  public Frame(string name, framehandle parent, int priority)
+  /// <summary>[SL] 0.89.5: BlzFrameClearAllPoints resets size to (0,0) in WC3 Reforged; re-apply cached size.</summary>
+  public void ReapplySize()
   {
-    Handle = framehandle.Create(name, parent, priority, 0);
+    if (_width > 0f || _height > 0f)
+    {
+      Handle.SetSize(_width, _height);
+    }
   }
 
-  public Frame(string name, Frame parent, int priority)
+  public Frame(string name, framehandle parent, int priority, int createContext = 0) // [SL] 0.89.5: unique createContext
   {
-    Handle = framehandle.Create(name, parent.Handle, priority, 0);
+    Handle = framehandle.Create(name, parent, priority, createContext);
+  }
+
+  public Frame(string name, Frame parent, int priority, int createContext = 0) // [SL] 0.89.5: unique createContext
+  {
+    Handle = framehandle.Create(name, parent.Handle, priority, createContext);
   }
 
   /// <summary>

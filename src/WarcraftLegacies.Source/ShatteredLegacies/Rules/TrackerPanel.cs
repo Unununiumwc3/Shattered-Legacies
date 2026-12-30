@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MacroTools.GameTime;
 using MacroTools.UserInterface.Frames;
 using WarcraftLegacies.Source.Ai;
 
@@ -13,7 +14,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
   {
     private const int MaxRows = 14;
     private const float Width = 0.205f;
-    private const float Top = 0.5336f;           // = the scoreboard's upper edge
+    private const float Top = 0.488f;            // 0.89.5: cleanly below the TimerDialog band (never overlaps Game starts in / Turn / Truce)
     private const float TitleHeight = 0.0170f;
     private const float RowHeight = 0.0142f;
     private const float Pad = 0.008f;
@@ -72,12 +73,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       }
 
       var gameUi = originframetype.GameUI.GetOriginFrame(0);
-      _title = new Frame("BoxedText", gameUi, 0) { Width = Width - TitleHeight - 0.002f, Height = TitleHeight, Visible = false };
-      _titleText = new TextFrame("TrackerTitle", _title, 0) { Text = "" };
+      // 0.89.5: unique createContext IDs (100+) so BoxedText (UseActiveContext) & text rows never collide with each other or LeaguePanel.
+      _title = new Frame("BoxedText", gameUi, 0, 100) { Width = Width - TitleHeight - 0.002f, Height = TitleHeight, Visible = false };
+      _titleText = new TextFrame("TrackerTitle", _title, 0, 101) { Text = "" };
       _titleText.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopLeft, 0f, 0f);
       _titleText.SetPoint(framepointtype.BottomRight, _title, framepointtype.BottomRight, 0f, 0f);
       _titleText.IgnoreMouse();
-      _toggle = new Button("ScriptDialogButton", gameUi, 0)
+      _toggle = new Button("ScriptDialogButton", gameUi, 0, 102)
       {
         Width = TitleHeight + 0.004f,
         Height = TitleHeight,
@@ -87,12 +89,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       };
       _toggle.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopRight, -0.001f, 0f);
 
-      _box = new Frame("BoxedText", gameUi, 1) { Width = Width, Height = 0.05f, Visible = false };
+      _box = new Frame("BoxedText", gameUi, 1, 103) { Width = Width, Height = 0.05f, Visible = false };
       _box.SetPoint(framepointtype.TopLeft, _title, framepointtype.BottomLeft, 0f, -0.0015f);
       for (var i = 0; i < MaxRows; i++)
       {
-        _left.Add(new TextFrame("TrackerLeft", _box, 0) { Text = "", Visible = false });
-        _right.Add(new TextFrame("TrackerRight", _box, 0) { Text = "", Visible = false });
+        _left.Add(new TextFrame("TrackerLeft", _box, 0, 110 + i) { Text = "", Visible = false });
+        _right.Add(new TextFrame("TrackerRight", _box, 0, 130 + i) { Text = "", Visible = false });
         _left[i].IgnoreMouse();
         _right[i].IgnoreMouse();
       }
@@ -107,7 +109,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
 
     private static void BuildButton(int i)
     {
-      var b = new Button("ScriptDialogButton", _box, 2)
+      var b = new Button("ScriptDialogButton", _box, 2, 150 + i)
       {
         Width = (Width - 2f * Pad) / 2f,
         Height = 0.021f,
@@ -189,7 +191,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
 
     private static void Draw(int pid)
     {
-      var any = _shown != null && _shown.Left.Count > 0;
+      // 0.89.5: stay hidden during the 60s pre-game countdown ("Game starts in:") so we never overlap pre-game UI.
+      var any = GameTimeManager.Turn >= 1 && _shown != null && _shown.Left.Count > 0;
       _title.Visible = any;
       _toggle.Visible = any;
       _box.Visible = any && !_closed[pid];
@@ -256,6 +259,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
         _right0 = right;
         _title.ClearAllPoints();
         _title.SetAbsPoint(framepointtype.TopLeft, right - Width, Top);
+        _title.ReapplySize(); // 0.89.5: ClearAllPoints wipes size to (0,0) in WC3 Reforged
+        _titleText.ClearAllPoints();
+        _titleText.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopLeft, 0f, 0f);
+        _titleText.SetPoint(framepointtype.BottomRight, _title, framepointtype.BottomRight, 0f, 0f);
+        _toggle.ClearAllPoints();
+        _toggle.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopRight, -0.001f, 0f);
+        _toggle.ReapplySize();
+        _box.ClearAllPoints();
+        _box.SetPoint(framepointtype.TopLeft, _title, framepointtype.BottomLeft, 0f, -0.0015f);
+        _box.ReapplySize();
       }
     }
   }

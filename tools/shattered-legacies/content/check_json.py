@@ -124,6 +124,20 @@ for f in all_files:
     folder = os.path.basename(os.path.dirname(f))
     is_p3 = folder.endswith(".patch3")
     kind = folder[:-7] if is_p3 else folder
+    mods_all = json.load(open(f, encoding="utf-8-sig")).get("Modifications", [])
+    if kind == "AbilityData":
+        for m in mods_all:
+            if m["Id"] == "Tal1":
+                bad += 1
+                print(f"{os.path.relpath(f, ROOT)}: invalid field 'Tal1' (Patch 3.0 Talent Tier Abilities field is 'aabi' with Pointer=0)")
+    # Reject malformed '<digits' in fork tooltips (?Z??), which WC3 truncates as an unclosed <obj,field> tag
+    stem = os.path.basename(f)[:-5]
+    if len(stem) == 4 and stem[1] == "Z":
+        for m in mods_all:
+            if m["Id"] in ("utub", "utip", "aub1", "atp1") and isinstance(m.get("Value"), str):
+                if re.search(r"<\d", m["Value"]):
+                    bad += 1
+                    print(f"{os.path.relpath(f, ROOT)}: {m['Id']} contains '<digit' which WC3 truncates as a tooltip tag")
     fields = {"UnitData": ("uabi", "uhab"), "ItemData": ("iabi",)}.get(kind)
     if not fields or not stock:
         continue

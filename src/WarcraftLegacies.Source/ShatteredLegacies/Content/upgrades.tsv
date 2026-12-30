@@ -1022,7 +1022,7 @@ Rhlh	stock	used	Improved Lumber Harvesting	-	Rhlh	human	ReplaceableTextures\Comm
 Rhpm	stock	used	Backpack	(Human)	Rhpm	human	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	-
 Rhra	stock	used	Black Gunpowder	-	Rhra	human	ReplaceableTextures\CommandButtons\BTNHumanMissileUpOne.blp	-
 Rhrt	stock	used	Barrage	-	Rhrt	human	ReplaceableTextures\CommandButtons\BTNScatterRockets.blp	-
-Rhsb	stock	used	Sundering Blades	-	Rhsb	human	ReplaceableTextures\CommandButtons\BTNSunderingBlades.blp	-
+Rhsb	stock	unused	Sundering Blades	-	Rhsb	human	ReplaceableTextures\CommandButtons\BTNSunderingBlades.blp	-
 Rnam	stock	used	Coral Scales	-	Rnam	naga	ReplaceableTextures\CommandButtons\BTNNagaArmorUp1.blp	-
 Rnat	stock	used	Coral Blades	-	Rnat	naga	ReplaceableTextures\CommandButtons\BTNNagaWeaponUp1.blp	-
 Rnen	stock	used	Ensnare	-	Rnen	naga	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	-

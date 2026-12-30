@@ -11,12 +11,12 @@ public sealed class Button : Frame
 {
   private TriggerWrapper? _onClickTrigger;
 
-  public Button(string name, framehandle parent, int priority) : base(name, parent,
-     priority)
+  public Button(string name, framehandle parent, int priority, int createContext = 0) : base(name, parent,
+     priority, createContext) // [SL] 0.89.5
   {
   }
 
-  public Button(string name, Frame parent, int priority) : base(name, parent, priority)
+  public Button(string name, Frame parent, int priority, int createContext = 0) : base(name, parent, priority, createContext) // [SL] 0.89.5
   {
   }
 

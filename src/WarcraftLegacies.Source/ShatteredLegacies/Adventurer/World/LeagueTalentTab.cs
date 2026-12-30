@@ -19,7 +19,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       for (var r = 0; r < BrannTalentDefs.Rows; r++)
       {
         var y = -0.028f - r * 0.039f;
-        var lbl = new TextFrame("TrackerLeft", root, 0) { Width = 0.374f, Height = 0.013f, Text = "", Visible = false };
+        var lbl = new TextFrame("TrackerLeft", root, 0, 300 + r) { Width = 0.374f, Height = 0.013f, Text = "", Visible = false };
         lbl.SetPoint(framepointtype.TopLeft, root, framepointtype.TopLeft, 0.008f, y);
         lbl.IgnoreMouse();
         _rowLbl[r] = lbl;
@@ -29,7 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           var idx = r * BrannTalentDefs.Cols + c;
           var row = r;
           var col = c;
-          var b = new Button("ScriptDialogButton", root, 0)
+          var b = new Button("ScriptDialogButton", root, 0, 310 + idx)
           {
             Width = 0.122f,
             Height = 0.022f,
@@ -42,7 +42,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         }
       }
 
-      _info = new TextFrame("TrackerLeft", root, 0) { Width = 0.374f, Height = 0.048f, Text = "", Visible = false };
+      _info = new TextFrame("TrackerLeft", root, 0, 350) { Width = 0.374f, Height = 0.048f, Text = "", Visible = false };
       _info.SetPoint(framepointtype.TopLeft, root, framepointtype.TopLeft, 0.008f, -0.266f);
       _info.IgnoreMouse();
     }
