@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+4% Critical Chance. Keeps Rhythmic Volley (same target stacks +8% AS & +10% Boss / +4% creep / +2% player dmg, max 5). Calling your Bear also hatches a Devilsaur [Damage] with Savage Rend (+15% PvE / +8% PvP vulnerability) and Primal Bite on Bear Stomp."
+      "Value": "|cffffcc00+4% Critical Chance.|r|nConsecutive hits stack +8% AS & +10% Boss (+4% creep / +2% player) dmg (max 5).|nCalling your Bear also hatches a Devilsaur [Damage] with Savage Rend and Primal Bite."
     }
   ]
 }

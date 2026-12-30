@@ -34,7 +34,7 @@
     },
     {
       "Id": "abpx",
-      "Value": 2
+      "Value": 1
     },
     {
       "Id": "abpy",
@@ -105,7 +105,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Gear [D]: Heals Brann and his companions by 25% max life."
+      "Value": "Active [D]: Heals Brann and his companions by 25% max life."
     }
   ]
 }

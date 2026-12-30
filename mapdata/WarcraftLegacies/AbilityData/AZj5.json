@@ -21,16 +21,16 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann)"
+      "Value": "(Satchel A)"
     },
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNOrcRam.blp"
     },
     {
       "Id": "abpx",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "abpy",
@@ -39,7 +39,7 @@
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "F"
+      "Value": "A"
     },
     {
       "Id": "Ncl1",
@@ -95,7 +95,7 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Saddle Up [|cffffcc00F|r]"
+      "Value": "Saddle Up: Ram [|cffffcc00A|r]"
     },
     {
       "Id": "aub1",

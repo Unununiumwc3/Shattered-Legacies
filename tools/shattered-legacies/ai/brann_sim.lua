@@ -1060,6 +1060,10 @@ function AddLightningEx(code, checkVis, x1, y1, z1, x2, y2, z2)
   SIM.lightnings[l.id] = l
   return l
 end
+function AddLightning(code, checkVis, x1, y1, x2, y2)
+  return AddLightningEx(code, checkVis, x1, y1, 0, x2, y2, 0)
+end
+function MoveLightning(l, checkVis, x1, y1, x2, y2) end
 function MoveLightningEx(l, checkVis, x1, y1, z1, x2, y2, z2) end
 function SetLightningColor(l, r, g, b, a) end
 function DestroyLightning(l) if l then SIM.lightnings[l.id] = nil end end
@@ -2354,27 +2358,51 @@ SIM.suites["kit_equip"] = function()
   SIM.assert(hero.hiddenAbils[R] == false and hero.hiddenAbils[RSlam] == true, "Correction A: R restored after Slam used")
   RemoveUnit(w); ADV.AdventurerState.WatcherUnit = nil
 
-  -- 2) Command-bar E/D active abilities (replaces IZ7* bag proxies) + unlosable starter kit!
+  -- 2) Command-bar D active ability (unified for all 3.0 trinkets & active gear) + unlosable Field Flask!
   ADV.Equipment.Loadout.LastCombatClock = -99
   local keyId = FourCC("IZ1p")
   local okEq, rsn = ADV.Equipment.Loadout.TryEquip(hero, keyId)
   SIM.assert(okEq, "Equipped Titan Key IZ1p: " .. tostring(rsn))
-  SIM.assert(ADV.Equipment.Gadgets.CurrentEAbilityId() == FourCC("AZ74"), "Titan Key bound to E (AZ74)")
+  SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ74"), "Titan Key bound to D (AZ74)")
   local flailId = FourCC("IZ1u")
   local okFlail, rsnF = ADV.Equipment.Loadout.TryEquip(hero, flailId)
   SIM.assert(okFlail, "Equipped Flail of the Deep IZ1u: " .. tostring(rsnF))
-  SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ78"), "Flail of the Deep bound to D (AZ78)")
-  -- Snapshot on death + revive preserves E/D and essential items without doubling
+  SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ78"), "Flail of the Deep holds D (AZ78) as most recent active")
+  -- Snapshot on death + revive preserves D and essential items without doubling
   ADV.Equipment.Loadout.SnapshotItemsOnDeath(hero)
   SIM.assert(ADV.Equipment.Loadout.SavedClassicItemIds:getCount() == 0, "Essential items excluded from SnapshotItemsOnDeath")
   ADV.Equipment.Loadout.VerifyItemsAfterRevive(hero)
-  SIM.assert(ADV.Equipment.Gadgets.CurrentEAbilityId() == FourCC("AZ74"), "E ability persists after revive")
   SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ78"), "D ability persists after revive")
 
   -- Titan Key cast with no boss nearby refunds cooldown!
   ADV.Equipment.Gadgets.OnCommandBarCast(hero, FourCC("AZ74"))
   SIM.assert(BlzGetUnitAbilityCooldownRemaining(hero, FourCC("AZ74")) == 0, "Titan Key without boss refunds cooldown")
-  ADV.Equipment.Loadout.UnequipSlot(hero, 7) -- clear Flail of the Deep
+  ADV.Equipment.Loadout.UnequipSlot(hero, 7) -- clear Flail of the Deep -> Titan Key returns to D
+  SIM.assert(ADV.Equipment.Gadgets.CurrentDAbilityId() == FourCC("AZ74"), "Titan Key returns to D after unequipping Flail")
+
+  -- 2a) Steel Trap [E], Gyrocopter Air Strike [R], & Boss B4 Immol'thar Pylon puzzle
+  ADV.Brann.BrannAirStrike.ResetForTest()
+  ADV.Brann.BrannAirStrike.CastSteelTrap(hero, hero.x + 120, hero.y)
+  ADV.Brann.BrannAirStrike.CastSteelTrap(hero, hero.x + 220, hero.y)
+  ADV.Brann.BrannAirStrike.CastSteelTrap(hero, hero.x + 320, hero.y)
+  SIM.assert(ADV.Brann.BrannAirStrike.Traps:getCount() == 2, "Steel Trap enforces base cap of 2 active traps")
+  ADV.Brann.BrannAirStrike.CastAirStrike(hero, hero.x + 200, hero.y)
+  SIM.step(9.0)
+  ADV.Brann.BrannAirStrike.ResetForTest()
+
+  ADV.Bosses.BossImmolthar.ResetForTest()
+  local b4 = ADV.Bosses.BossImmolthar.Wake(1)
+  SIM.assert(b4 ~= nil and b4.Alive and ADV.Bosses.BossImmolthar.LivingPylonCount() == 4, "Immol'thar spawns with 4 Arcane Pylons")
+  SIM.assert(BlzIsUnitInvulnerable(b4.Unit) == true, "Immol'thar is invulnerable while Arcane Pylons stand")
+  for pi = 0, 3 do
+    KillUnit(ADV.Bosses.BossImmolthar.Pylons:get(pi))
+  end
+  ADV.Bosses.BossImmolthar.TickImmolthar(b4)
+  SIM.assert(ADV.Bosses.BossImmolthar.LivingPylonCount() == 0 and BlzIsUnitInvulnerable(b4.Unit) == false,
+    "Destroying all 4 Pylons breaks Immol'thar invulnerability")
+  SIM.assert(b4.WeakPointOpen == true, "Breaking all 4 Pylons opens Immol'thar's Weak Point")
+  ADV.Bosses.BossFrame.Dismiss("B4")
+  ADV.Bosses.BossImmolthar.ResetForTest()
 
   -- 2b) Brann Talent Tree: Relic Savant auto-ranks, Lv 3/6/9/12/15/18 + boss early point, 3-tier scaling, reset
   ADV.Brann.BrannTalents.ResetForTest()
@@ -2422,7 +2450,7 @@ SIM.suites["kit_equip"] = function()
 
   ADV.Equipment.EquipCatalog.EnsureLoaded()
   local allEq = ADV.Equipment.EquipCatalog.All
-  SIM.assert(allEq:getCount() == 34, "EquipCatalog has all 34 pieces (33 + starter trinket), got " .. allEq:getCount())
+  SIM.assert(allEq:getCount() == 33, "EquipCatalog has all 33 pieces, got " .. allEq:getCount())
   for i = 0, allEq:getCount() - 1 do
     local def = allEq:get(i)
     ADV.Equipment.Loadout.LastCombatClock = -99

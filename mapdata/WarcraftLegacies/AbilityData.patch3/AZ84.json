@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Weak Point Savant"
+      "Value": "Blinding Flash"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpy.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlash.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Weak Point Savant"
+      "Value": "Blinding Flash"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+3% Spell Amp. Weak Points last +3 s (7 s), Brann's burst rises to 8% max HP, and allies deal +50%. Q also marks targets Exposed for 4 s (+15% damage vs creeps, +8% vs players)."
+      "Value": "|cffffcc00+3% Spell Amp.|r|nWeak Points last +3 s (8% Brann burst, +50% allies).|nBlunderbuss [Q] and Flash Powder [W] mark foes Exposed (+15% PvE / +8% PvP dmg taken for 4 s)."
     }
   ]
 }

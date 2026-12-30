@@ -57,9 +57,9 @@ HZg2	main	used	hero	Lich King Garithos	(Scarlet)	Hlgr	human	units\undead\EvilArt
 HZg3	main	used	hero	Imperial Cavalry Captain	-	Hpal	human	units\human\TheCaptain\TheCaptain.mdl	stock	ReplaceableTextures\CommandButtons\BTNTheCaptain.blp	-	-	-	-	-	-	AHad,AHhb,AHre,AInv,AOae,Aamk	-
 HZi0	main	used	hero	Golem Lord of Shadowforge	(Dark Iron)	Hmbr	human	war3mapImported\Unit_DarkIronCaster.mdl	main	ReplaceableTextures\CommandButtons\BTNDarkIronCaster.blp	-	hZi4	-	-	-	-	AInv,AZi0,MD07,TP46,TP51	-
 HZi1	main	used	hero	Chief Architect of Shadowforge	(Dark Iron)	Hmbr	human	war3mapImported\KingBloodstoneRagnar.mdl	main	ReplaceableTextures\CommandButtons\BTNKingRagnar.blp	-	hZi4	-	-	-	-	A08Q,AInv,ANdh,Aamk,VP29,VP30	-
-HZj0	main	used	hero	High Explorer	(Explorers' League)	Hvwd	human	war3mapImported\BrahnBronzebeard.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroBrahnBronzebeard.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj3,AZj5,AZjk,AZjl,Aamk	-
-HZj1	main	used	hero	High Explorer	(Mounted Skin)	Hvwd	human	war3mapImported\BrannRam.mdl	main	ReplaceableTextures\CommandButtons\BTNBrannRam.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj3,AZj5,AZjk,AZjl,Aamk	-
-HZj3	main	used	hero	Risen Explorer	(Undead Skin)	Hvwd	undead	war3mapImported\BrahnBronzebeard.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroBrahnBronzebeard.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj3,AZj5,AZjk,AZjl,Aamk	-
+HZj0	main	used	hero	High Explorer	(Explorers' League)	Hvwd	human	war3mapImported\BrahnBronzebeard.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroBrahnBronzebeard.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj3,AZjt,AZsb,Aamk	-
+HZj1	main	used	hero	High Explorer	(Mounted Skin)	Hvwd	human	war3mapImported\BrannRam.mdl	main	ReplaceableTextures\CommandButtons\BTNBrannRam.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj3,AZjt,AZsb,Aamk	-
+HZj3	main	used	hero	Risen Explorer	(Undead Skin)	Hvwd	undead	war3mapImported\BrahnBronzebeard.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroBrahnBronzebeard.blp	-	-	-	-	-	-	AInv,AZj0,AZj1,AZj3,AZjt,AZsb,Aamk	-
 HZj4	main	used	hero	High Explorer	(Legion Impostor)	Hvwd	demon	war3mapImported\BrahnBronzebeard.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroBrahnBronzebeard.blp	-	-	-	-	-	-	-	-
 HZn0	main	used	hero	Lord of the Satyrs	(unused)	Huth	undead	war3mapImported\SatyrHeadhunter.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroXaviusSatyr.blp	-	oZs0	-	-	-	-	AUcs,AUin,AZa1,AZa2,AZn5,AZn6,Aamk	-
 HZp6	main	used	hero	Patron of the Brotherhood	(Defias)	Hamg	human	units\creeps\HumanMage\HumanMage	stock	ReplaceableTextures\CommandButtons\BTNBanditMage.blp	-	-	-	-	-	-	AHad,AInv,ANch,ANsi,AOhx,AZt1,Aamk	-
@@ -663,7 +663,7 @@ hZix	main	used	building	Statue of Thaurissan	(Shadowforge)	hwtw	human	war3mapImp
 hZiy	main	used	building	Throne of Thaurissan	(Dark Iron)	hcas	human	Doodads\Barrens\Props\HellscreamThrone\HellscreamThrone.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	hZig,hZil	-	-	-	A0CY,A0K5	-
 hZj5	main	used	unit	V0-L7R-0N (empty)	(Titan)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	AZe2,Achd,Adro,Aloa	hcas
 hZj6	main	used	unit	Wreck of V0-L7R-0N	(Titan Wreck)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	Avul	hcas
-hZj7	main	used	unit	Expedition Beacon	(Brann)	oeye	human	units\orc\WatcherWard\WatcherWard.mdl	stock	ReplaceableTextures\CommandButtons\BTNFlare.blp	-	-	-	-	-	-	AZj7,Adt1,Aeth	-
+hZj7	main	used	unit	Expedition Beacon	(Brann)	oeye	human	war3mapImported\PostLanternNOGLOW.mdl	main	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	-	-	-	-	-	-	AZj7,Adt1,Aeth	-
 hZj9	main	used	unit	Brann Bronzebeard	(Gryphon)	hgry	human	war3mapImported\BrannGryphon.mdl	main	ReplaceableTextures\CommandButtons\BTNBrannGryphon.blp	-	-	-	-	-	-	AZjj	hcas
 hZja	main	used	unit	Bronzebeard's Brown Bear	(Brann Tank)	ngz1	human	units\creeps\GrizzlyBear\GrizzlyBear	stock	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	-	-	-	-	-	-	AZj6,AZjn,AZjq,AZjr,AZjs	-
 hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	AZ5t,AZ5u,AZ5v,Aall,Apit,Asid,Avul	-
@@ -672,6 +672,9 @@ hZjh	main	used	unit	Survey Marker	(Brann)	oeye	human	Objects\InventoryItems\Trea
 hZjm	main	used	unit	Clockwork Guardian	(Brann Utility)	ngst	human	war3mapImported\Unit_DwarfGolem.mdl	main	ReplaceableTextures\CommandButtons\BTNShredderStomp.blp	-	-	-	-	-	-	AZj6,Adt1	-
 hZjn	main	used	unit	Devilsaur	(Brann Epic Egg)	ngst	human	war3mapImported\DireHornGreen.mdl	main	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	AZj6	-
 hZjo	main	used	unit	Glibb	(Brann Support)	nsqt	human	units\creeps\Sasquatch\Sasquatch	stock	ReplaceableTextures\CommandButtons\BTNSasquatch.blp	-	-	-	-	-	-	AZj6	-
+hZjp	main	used	unit	Ironforge Gyrocopter	(Air Strike)	hgyr	human	units\human\Gyrocopter\Gyrocopter	stock	ReplaceableTextures\CommandButtons\BTNFlyingMachine.blp	-	-	-	-	-	-	Aloc,Avul	-
+hZjq	main	used	unit	Steel Trap	(Brann E)	oeye	human	war3mapImported\Crystal Beartrap SD.mdl	main	ReplaceableTextures\CommandButtons\BTNTrap_of_Ice.blp	-	-	-	-	-	-	Aloc,Avul	-
+hZjr	main	used	unit	Arcane Pylon	(Immol'thar)	oeye	creeps	war3mapImported\NerubianZiggurat.mdl	main	ReplaceableTextures\CommandButtons\BTNPowerGenerator.blp	-	-	-	-	-	-	-	-
 hZjt	main	used	unit	Test Titan Chassis	(bt1)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSeigeEngine.blp	-	-	-	-	-	-	AZe2	hcas
 hZjw	main	used	unit	Ward Stone	(TH-3)	oeye	human	units\orc\StasisTotem\StasisTotem.mdl	stock	ReplaceableTextures\CommandButtons\BTNStasisTrap.blp	-	-	-	-	-	-	-	-
 hZk0	main	used	building	Intercontinental Artillery	(goblin)	hwtw	human	war3mapImported\GoblinTinkerTurret_Artillery.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfTurret.blp	-	oZke	-	-	-	-	A0RH	RZk6
@@ -1251,17 +1254,18 @@ nZj9	main	used	unit	Harpy Spiritweaver	(Broodmother)	nhrw	creeps	units\creeps\Ha
 nZjc	main	used	unit	Harpy Egg	(Broodmother)	nchg	orc	Doodads\Dungeon\Terrain\EggSack\EggSack1.mdl	stock	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	-	-
 nZjk	main	used	unit	Sleeping Guardian	(Dig Site)	ngst	creeps	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	-	-
 nZjm	main	used	unit	Ruins Stalker	(Dig Site)	nban	creeps	units\creeps\Bandit\Bandit	stock	ReplaceableTextures\CommandButtons\BTNBandit.blp	-	-	-	-	-	-	-	-
-nZjn	main	used	unit	Ironaya	(Boss B1)	ngst	creeps	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	-	-
-nZjo	main	used	unit	Stitches	(Boss B2)	uabo	undead	units\undead\Abomination\Abomination	stock	ReplaceableTextures\CommandButtons\BTNAbomination.blp	-	-	-	-	-	-	-	unp2
-nZjp	main	used	unit	Mekgineer Thermaplugg	(Boss B3)	ngir	creeps	units\creeps\IronGolem\IronGolem	stock	ReplaceableTextures\CommandButtons\BTNJunkGolem.blp	-	-	-	-	-	-	-	-
+nZjn	main	used	unit	Ironaya	(Boss B1)	ngst	creeps	Infernal FerSZ.mdl	main	ReplaceableTextures\CommandButtons\BTN_CR_SEGGOLEM.blp	-	-	-	-	-	-	-	-
+nZjo	main	used	unit	Stitches	(Boss B2)	uabo	undead	war3mapImported\StygianHulkV2.mdl	main	ReplaceableTextures\CommandButtons\BTNAbomination.blp	-	-	-	-	-	-	-	unp2
+nZjp	main	used	unit	Mekgineer Thermaplugg	(Boss B3)	ngir	creeps	war3mapImported\Unit_DarkIronGolem.mdl	main	ReplaceableTextures\CommandButtons\BTNMechanism.blp	-	-	-	-	-	-	-	-
 nZjq	main	used	unit	Insurgent Raider	(Insurgency)	nban	creeps	units\creeps\Bandit\Bandit	stock	ReplaceableTextures\CommandButtons\BTNBandit.blp	-	-	-	-	-	-	-	-
 nZjr	main	used	unit	Walking Bomb	(Thermaplugg)	ncgb	creeps	Units\Creeps\HeroTinkerRobot\HeroTinkerRobot	stock	ReplaceableTextures\CommandButtons\BTNClockWerkGoblin.blp	-	-	-	-	-	-	-	-
 nZjs	main	used	unit	Supply Wagon	(TH-2)	hmtt	creeps	units\critters\PackHorse\PackHorse.mdl	stock	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-	-	-	-	-	-	hcas
 nZju	main	used	unit	Unseen Stalker	(bt3)	nban	creeps	units\creeps\Bandit\Bandit	stock	ReplaceableTextures\CommandButtons\BTNBandit.blp	-	-	-	-	-	-	Agho,Apiv	-
 nZjv	main	used	unit	Regional Militia	(League)	hfoo	human	units\human\Militia\Militia.mdl	stock	ReplaceableTextures\CommandButtons\BTNMilitia.blp	-	-	-	-	-	-	-	-
-nZjw	main	used	unit	Commander Sivara	(Boss B11a)	nnsw	naga	units\naga\NagaSiren\NagaSiren.mdl	stock	ReplaceableTextures\CommandButtons\BTNSeaWitch.blp	-	-	-	-	-	-	-	-
-nZjx	main	used	unit	Blackwater Behemoth	(Boss B11b)	nsel	naga	units\creeps\SeaElemental\SeaElemental.mdl	stock	ReplaceableTextures\CommandButtons\BTNSeaElemental.blp	-	-	-	-	-	-	-	-
-nZjy	main	used	unit	Sjonnir the Ironshaper	(Boss B12)	ngst	creeps	units\human\HeroMountainKing\HeroMountainKing.mdl	stock	ReplaceableTextures\CommandButtons\BTNHeroMountainKing.blp	-	-	-	-	-	-	-	-
+nZjw	main	used	unit	Commander Sivara	(Boss B11a)	nnsw	naga	units\naga\HeroNagaSeaWitch\HeroNagaSeaWitch.mdl	stock	ReplaceableTextures\CommandButtons\BTNSeaWitch.blp	-	-	-	-	-	-	-	-
+nZjx	main	used	unit	Blackwater Behemoth	(Boss B11b)	nsel	naga	war3mapImported\SkyHydra.mdl	main	ReplaceableTextures\CommandButtons\BTNTriclyde.blp	-	-	-	-	-	-	-	-
+nZjy	main	used	unit	Sjonnir the Ironshaper	(Boss B12)	ngst	creeps	Thane_BoneHorn.mdl	main	ReplaceableTextures\CommandButtons\BTNHodir.blp	-	-	-	-	-	-	-	-
+nZjz	main	used	unit	Immol'thar	(Boss B4)	npfl	demon	war3mapImported\Doomlord.mdl	main	ReplaceableTextures\CommandButtons\BTNDoomlord.blp	-	-	-	-	-	-	-	-
 nZk0	main	used	unit	Ogre Mercenary	(goblin)	nogo	orc	units\creeps\Ogre\Ogre.mdl	stock	ReplaceableTextures\CommandButtons\BTNOgre.blp	-	oZk4	-	-	-	-	ACbh,Aion	-
 nZk1	main	used	unit	Shredder	(goblin)	ngir	orc	units\creeps\IronGolem\IronGolem	stock	ReplaceableTextures\CommandButtons\BTNJunkGolem.blp	-	oZk7	-	-	-	-	A0OA,A0YG,A0YK,AZg5,AZk3,AZkz	-
 nZk2	main	used	unit	Oil Rig	(Warsong)	nzep	orc	war3mapImported\DUMMY.mdl	missing	ReplaceableTextures\CommandButtons\BTNOilStation.blp	-	hZk1	-	-	-	-	Aloc,Avul	-
@@ -2553,7 +2557,7 @@ h01H	24p	changed	building	Altar of Prowess	(Quel'thalas)	halt	human	war3mapImpor
 h01I	24p	changed	unit	Arcanist	(Dalaran)	hsor	human	war3mapImported\HeroArcanist.mdl	main	ReplaceableTextures\CommandButtons\BTNSorceress.blp	-	h036	-	-	-	-	A0D1,A0D2,A0VE,Aihn	-
 h01K	24p	different	unit	Scorpid Overlord	(C'thun Overlord)	hcth	naga	Units\Creeps\Archnathidpurple\Archnathidpurple.mdl	stock	ReplaceableTextures\CommandButtons\BTNArachnathidpurple.blp	-	u01H	-	-	-	-	A070,ACac,Aiun	u022
 h01L	24p	changed	unit	Thane	(Ironforge-Elite)	hfoo	human	war3mapImported\DwarvenPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarven_Hero_Paladin.blp	-	h001,h013,h01O,h01U,h05H,h06K,h06M,h06N,+3	-	-	-	-	A02O,A064,A06I,A0HI,A0KQ,ACrk,Aihn	R04R
-h01M	24p	24p only	unit	Baelgun Flamebeard	(Khaz Modan-Demi)	hkni	human	Thane_BoneHorn.mdl	24p	ReplaceableTextures\CommandButtons\BTNFlamebeard.blp	-	h07B	-	-	-	-	A02O,A05Y,A05Z,ACsk,AInv	-
+h01M	24p	24p only	unit	Baelgun Flamebeard	(Khaz Modan-Demi)	hkni	human	Thane_BoneHorn.mdl	main	ReplaceableTextures\CommandButtons\BTNFlamebeard.blp	-	h07B	-	-	-	-	A02O,A05Y,A05Z,ACsk,AInv	-
 h01N	24p	different	unit	Faceless Corrupter	(C'thun Faceless Corruptor)	hcth	naga	Units\Creeps\FacelessOne\FacelessOne.mdl	stock	ReplaceableTextures\CommandButtons\BTNFacelessOne.blp	-	u01H	-	-	-	-	A0YC,A0YD,Aiun	u022
 h01O	24p	changed	building	Shadowforge City	(Ironforge)	hcas	human	war3mapImported\DwarvenFortressV2.mdl	main	ReplaceableTextures\CommandButtons\BTNCastle.blp	-	-	h019,h01L,h0A8,hpea	-	-	-	A0CY,A0K5,Argl	halt
 h01P	24p	changed	unit	Steam Tank	(Ironforge)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSeigeEngineWithMissles.blp	-	harm	-	-	-	-	A0E1,A0F5,A0RI,Aroc,S01F,S01G,S01H	R04R
@@ -3066,7 +3070,7 @@ n04N	24p	different	building	Infernal Machine Factory	(Legion)	ndmg	undead	war3ma
 n04O	24p	different	unit	Greater Doom Guard	(Legion)	nbal	undead	war3mapImported\Unit_GreaterDoomguard.mdl	24p	ReplaceableTextures\CommandButtons\BTNGreaterDoomguard.blp	-	ndmg	-	-	-	-	A079,A0AW,A0B2,A0B3,A0EQ,ACrk,Aiun	R04B
 n04P	24p	changed	unit	Eredar Summoner	(Legion)	nhym	undead	units\demon\EredarWarlockPurple\EredarWarlockPurple.mdl	stock	ReplaceableTextures\CommandButtons\BTNEredarWarlockPurple.blp	-	u006	-	-	-	-	A0AO,A0AS,A0AT,Aiun	-
 n04Q	24p	changed	building	Nether Pit	(Legion)	ndmg	undead	war3mapImported\SacrificialPitDemonV1.01.mdl	24p	ReplaceableTextures\CommandButtons\BTNDemonSacrificialPit.blp	-	u00D	n04H,ninc,o060	-	R03Z	-	-	-
-n04R	24p	different	unit	Immol'thar	-	npfl	creeps	war3mapImported\Doomlord.mdl	24p	ReplaceableTextures\CommandButtons\BTNDoomlord.blp	-	-	-	-	-	-	A0LS,A0LU	-
+n04R	24p	different	unit	Immol'thar	-	npfl	creeps	war3mapImported\Doomlord.mdl	main	ReplaceableTextures\CommandButtons\BTNDoomlord.blp	-	-	-	-	-	-	A0LS,A0LU	-
 n04S	24p	different	building	Azjol-Nerub	-	nwgt	other	Doodads\Barrens\Rocks\Crator\Crator0.mdl	stock	ReplaceableTextures\CommandButtons\BTNWaygate.blp	-	-	-	-	-	-	A03K,Avul,Awrp	-
 n04T	24p	different	building	Steamwork Spire	(Illidari)	nntt	naga	war3mapImported\BlackTempleIllidari4TierV1.01.mdl	24p	ReplaceableTextures\CommandButtons\BTNIllidariBlackTemple2.blp	-	-	h0AC,nmpe,nnrg	-	-	-	Abds,Argl	-
 n04U	24p	changed	unit	Nether Dragon	(Legion)	nndr	undead	units\creeps\NetherDragon\NetherDragon	stock	ReplaceableTextures\CommandButtons\BTNNetherDragon.blp	-	ndmg	-	-	-	-	A07C	R04B
@@ -3146,7 +3150,7 @@ n06X	24p	different	building	Gnomeregan (20gold/min)	-	ncop	other	buildings\other
 n06Y	24p	changed	building	Healing Spire	(Quel'Thalas)	negt	undead	war3mapImported\BlueDragonNexus.mdl	main	ReplaceableTextures\CommandButtons\BTNHealingSpire.blp	-	-	nbee	-	-	-	A05N,A05O,A05P	R04R
 n06Z	24p	different	unit	Gunship	(Gilneas)	nzep	human	Skyfire Gunship.mdl	main	ReplaceableTextures\CommandButtons\BTNSkyfireGunship.blp	-	h03E	-	-	-	-	A0IX,A0IY,A0IZ,A0VV	R02R
 n070	24p	changed	unit	Nether Drake	(Fel Horde)	nbdk	undead	units\creeps\NetherDragon\NetherDragon.mdl	stock	ReplaceableTextures\CommandButtons\BTNNetherDragon.blp	-	o02X	-	-	-	-	A07C,A0P7	-
-n071	24p	changed	building	Pillar of C'thun	(C'thun Pillars)	nnfm	undead	war3mapImported\NerubianZiggurat.mdl	24p	ReplaceableTextures\CommandButtons\BTNZigguratUpgrade.blp	-	u019	-	-	-	-	A0RU,A0YA	-
+n071	24p	changed	building	Pillar of C'thun	(C'thun Pillars)	nnfm	undead	war3mapImported\NerubianZiggurat.mdl	main	ReplaceableTextures\CommandButtons\BTNZigguratUpgrade.blp	-	u019	-	-	-	-	A0RU,A0YA	-
 n072	24p	changed	unit	Vile Priestess Hexx	-	nfsh	creeps	units\creeps\ForestTrollShadowPriest\ForestTrollShadowPriest	stock	ReplaceableTextures\CommandButtons\BTNForestTrollShadowPriest.blp	-	-	-	-	-	-	ACev,AChx	-
 n073	24p	different	unit	CthunTentacle	-	nfgt	naga	war3mapImported\CthunTentacle.mdl	main	ReplaceableTextures\CommandButtons\BTNTentacle.blp	-	u019	-	-	-	-	-	-
 n074	24p	changed	unit	Queen Nezar'Azret	-	nnwq	creeps	units\creeps\NerubianQueen\NerubianQueen	stock	ReplaceableTextures\CommandButtons\BTNNerubianQueen.blp	-	-	-	-	-	-	A08R,ACca,ACua,Aspa,Assp	-
@@ -4143,7 +4147,7 @@ u022	24p	changed	building	Nexus	(C'thun building)	unp2	undead	war3mapImported\Ne
 u024	24p	changed	unit	Undead Vrykul	(vrykul)	uske	undead	war3mapImported\UndeadVrykul.mdl	main	ReplaceableTextures\CommandButtons\BTNSkeletonBrute.blp	-	-	-	-	-	-	A0PI	-
 u025	24p	24p only	unit	Elementalist	(nexus)	uabo	undead	war3mapImported\AzureDragonElementarist.mdl	24p	ReplaceableTextures\CommandButtons\BTN_AzureDragonElementalist.blp	-	h09B	-	-	-	-	A0C3,ACbz,ACfa,Aiun	-
 u028	24p	different	unit	Fuel Transport Vehicle	(Goblin)	uobs	orc	war3mapImported\Explode-O-Truck.mdl	main	ReplaceableTextures\CommandButtons\BTNSeigeEngine.blp	-	h04Z	-	-	-	-	A0HG,A0MN,A0NY,A0OJ	o04R
-u029	24p	changed	unit	Stygian Hulk	(yogg)	uabo	naga	war3mapImported\StygianHulkV2.mdl	24p	ReplaceableTextures\CommandButtons\BTNBlindBeast.blp	-	n0AW	-	-	-	-	A064,Aiun	n0AS
+u029	24p	changed	unit	Stygian Hulk	(yogg)	uabo	naga	war3mapImported\StygianHulkV2.mdl	main	ReplaceableTextures\CommandButtons\BTNBlindBeast.blp	-	n0AW	-	-	-	-	A064,Aiun	n0AS
 u02E	24p	24p only	unit	Herald of Ny'alotha	(Black Emprie)	uabo	undead	war3mapImported\FacelessNightmareWeaver.mdl	24p	ReplaceableTextures\CommandButtons\BTNBOSSGeneralVezax.blp	-	n0B6	-	-	-	-	A06Z,A08P,A0KJ,ACm2,Avul	n0AS
 u02F	24p	different	unit	Forgotten one	(yogg)	uobs	naga	Units\Creeps\ForgottenOne\ForgottenOne.mdl	stock	ReplaceableTextures\CommandButtons\BTNForgottenOne.blp	-	n0B3	-	-	-	-	A0SO,A0SP	R07R
 u02G	24p	24p only	unit	Elite Abominations	(Scourge, Forsaken, Cult)	uabo	undead	war3mapImported\Butcher.mdl	main	ReplaceableTextures\CommandButtons\BTNAbomination.blp	-	u01W	-	-	-	-	A0X4,ACrk,Aap1,Aiun	-

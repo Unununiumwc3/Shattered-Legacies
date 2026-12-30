@@ -66,29 +66,34 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\human\\HeroMountainKing\\HeroMountainKing.mdl"
+      "Value": "Thane_BoneHorn.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHodir.blp"
     },
     {
       "Id": "uclr",
-      "Value": 110
+      "Value": 155
     },
     {
       "Id": "uclg",
-      "Value": 110
+      "Value": 170
     },
     {
       "Id": "uclb",
-      "Value": 130
+      "Value": 195
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.7
+      "Value": 2.25
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.4
     }
   ]
 }

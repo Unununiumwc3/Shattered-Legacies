@@ -57,22 +57,22 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\orc\\WatcherWard\\WatcherWard.mdl"
+      "Value": "war3mapImported\\PostLanternNOGLOW.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp"
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.1
+      "Value": 1.35
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Shining League Beacon granting True Sight, Light of the League, and out-of-combat healing. Use Recall Brann to return here."
+      "Value": "Shining dwarven League Beacon granting True Sight, Light of the League, and out-of-combat healing. Use Recall Brann to return here."
     }
   ]
 }

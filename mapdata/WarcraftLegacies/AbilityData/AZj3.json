@@ -24,7 +24,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Call Bronzebeard's Bear"
+      "Value": "Gyrocopter Air Strike"
     },
     {
       "Id": "ansf",
@@ -34,12 +34,12 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBombardment.blp"
     },
     {
       "Id": "arar",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBombardment.blp"
     },
     {
       "Id": "abpx",
@@ -70,12 +70,12 @@
     {
       "Id": "aret",
       "Type": 3,
-      "Value": "Learn Call Bronzebeard's Bear - [|cffffcc00Level %d|r]"
+      "Value": "Learn Gyrocopter Air Strike - [|cffffcc00Level %d|r]"
     },
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Calls Bronzebeard's Brown Bear for 40 seconds to tank, block boss beams, and cast Bear Stomp once (breaks a Break Bar pip or stuns creeps). Grows stronger and larger with each level. Deals 50% damage to player units and none to structures.|n|n|cffffcc00Level 1|r - 1200 HP, 30 dmg, 5 armor, Bear Taunt & Stout Brew self-heal (150 s CD).|n|cffffcc00Level 2|r - 2000 HP, 45 dmg, 7 armor, larger size & Thick Dwarven Hide damage reduction (135 s CD).|n|cffffcc00Level 3|r - 2800 HP, 60 dmg, 9 armor, giant size & Earthshaker Slam AoE stun (120 s CD)."
+      "Value": "Signals a squadron of 5 Ironforge Gyrocopters in parallel lines after a 5 s warning (dodgeable). Carpets the 420-radius zone with mortar shells for 3 s (50% dmg vs players, 0 vs structures, breaks Boss Shield pips).|n|cffffcc00Level 1|r - 600 total carpet bomb dmg (150 s CD).|n|cffffcc00Level 2|r - 900 dmg + Centerpiece Stun Bomb (+180 dmg, 2.5 s / 1.5 s hero stun, +1 shield pip, 135 s CD).|n|cffffcc00Level 3|r - 1200 dmg + Stun Bomb (+260 dmg) + 8 s burning Napalm (60/s creeps, 30/s players AND allies, 120 s CD)."
     },
     {
       "Id": "Ncl1",
@@ -120,19 +120,19 @@
       "Id": "Ncl3",
       "Level": 1,
       "Pointer": 3,
-      "Value": 1
+      "Value": 3
     },
     {
       "Id": "Ncl3",
       "Level": 2,
       "Pointer": 3,
-      "Value": 1
+      "Value": 3
     },
     {
       "Id": "Ncl3",
       "Level": 3,
       "Pointer": 3,
-      "Value": 1
+      "Value": 3
     },
     {
       "Id": "Ncl4",
@@ -178,39 +178,57 @@
       "Level": 1,
       "Pointer": 6,
       "Type": 3,
-      "Value": "summongrizzly"
+      "Value": "clusterrockets"
     },
     {
       "Id": "Ncl6",
       "Level": 2,
       "Pointer": 6,
       "Type": 3,
-      "Value": "summongrizzly"
+      "Value": "clusterrockets"
     },
     {
       "Id": "Ncl6",
       "Level": 3,
       "Pointer": 6,
       "Type": 3,
-      "Value": "summongrizzly"
+      "Value": "clusterrockets"
+    },
+    {
+      "Id": "aare",
+      "Level": 1,
+      "Type": 2,
+      "Value": 420.0
+    },
+    {
+      "Id": "aare",
+      "Level": 2,
+      "Type": 2,
+      "Value": 420.0
+    },
+    {
+      "Id": "aare",
+      "Level": 3,
+      "Type": 2,
+      "Value": 420.0
     },
     {
       "Id": "aran",
       "Level": 1,
       "Type": 2,
-      "Value": 500.0
+      "Value": 900.0
     },
     {
       "Id": "aran",
       "Level": 2,
       "Type": 2,
-      "Value": 500.0
+      "Value": 900.0
     },
     {
       "Id": "aran",
       "Level": 3,
       "Type": 2,
-      "Value": 500.0
+      "Value": 900.0
     },
     {
       "Id": "acdn",
@@ -233,53 +251,53 @@
     {
       "Id": "amcs",
       "Level": 1,
-      "Value": 100
-    },
-    {
-      "Id": "amcs",
-      "Level": 2,
       "Value": 125
     },
     {
       "Id": "amcs",
-      "Level": 3,
+      "Level": 2,
       "Value": 150
     },
     {
+      "Id": "amcs",
+      "Level": 3,
+      "Value": 175
+    },
+    {
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Call Bronzebeard's Bear - [|cffffcc00Level 1|r]"
+      "Value": "Gyrocopter Air Strike - [|cffffcc00Level 1|r]"
     },
     {
       "Id": "atp1",
       "Level": 2,
       "Type": 3,
-      "Value": "Call Bronzebeard's Bear - [|cffffcc00Level 2|r]"
+      "Value": "Gyrocopter Air Strike - [|cffffcc00Level 2|r]"
     },
     {
       "Id": "atp1",
       "Level": 3,
       "Type": 3,
-      "Value": "Call Bronzebeard's Bear - [|cffffcc00Level 3|r]"
+      "Value": "Gyrocopter Air Strike - [|cffffcc00Level 3|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Calls Bronzebeard's Brown Bear (1200 HP, 30 dmg, 5 armor) for 40 s. Blocks boss beams, has Taunt and Stout Brew self-heal, and can Bear Stomp once."
+      "Value": "5 s warning, then 5 Gyrocopters carpet-bomb 420 AoE for 3 s (600 total dmg vs creeps/bosses, 50% vs players)."
     },
     {
       "Id": "aub1",
       "Level": 2,
       "Type": 3,
-      "Value": "Calls Bronzebeard's Brown Bear (2000 HP, 45 dmg, 7 armor) for 40 s. Blocks boss beams, has Taunt, Stout Brew and Thick Dwarven Hide, and can Bear Stomp once."
+      "Value": "5 s warning, then 5 Gyrocopters carpet-bomb (900 dmg) and drop a Centerpiece Stun Bomb (+180 dmg, 2.5 s / 1.5 s hero stun)."
     },
     {
       "Id": "aub1",
       "Level": 3,
       "Type": 3,
-      "Value": "Calls Bronzebeard's Brown Bear (2800 HP, 60 dmg, 9 armor) for 40 s. Blocks boss beams, has Taunt, Stout Brew, Thick Hide and Earthshaker Slam, and can Bear Stomp once."
+      "Value": "5 s warning, then carpet-bomb (1200 dmg), Stun Bomb (+260 dmg), and 8 s burning Napalm (burns enemies AND allies)."
     }
   ]
 }

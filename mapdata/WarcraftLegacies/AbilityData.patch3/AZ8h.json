@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+6% Ability Speed, +10% Resolve. Beacon Recall [W] brings up to 5 nearby allied units (within 400) with Brann, cuts channel to 2.5 s, and grants +20% speed for 2 s on arrival."
+      "Value": "|cffffcc00+6% Ability Speed, +10% Resolve.|r|nBeacon Recall brings up to 5 nearby allied units (within 400) with Brann.|nCuts channel to 2.5 s and grants +20% move speed for 2 s on arrival."
     }
   ]
 }

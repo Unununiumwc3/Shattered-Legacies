@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+4% Evasion, +3% Attack Speed. 18% dodge vs physical attacks; dodging makes your next Q within 5 s cost 0 mana, deal +40% PvE (+15% player) damage, and stun creeps +0.6 s (heroes +0.15 s)."
+      "Value": "|cffffcc00+4% Evasion, +3% Attack Speed.|r|n18% dodge vs physical attacks.|nDodging makes your next Q within 5 s cost 0 mana, deal +40% PvE (+15% PvP) dmg, and stun longer."
     }
   ]
 }

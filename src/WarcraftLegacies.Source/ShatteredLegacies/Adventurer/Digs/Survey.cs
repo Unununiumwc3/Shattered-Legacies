@@ -145,9 +145,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       var shownDeg = exactDeg + (err > 0f ? GetRandomReal(-err, err) : 0f);
       var rad = shownDeg * 0.01745329f;
 
-      // Section 6: line of 4 lights in the indicated direction for 6 s (local to Brann)
+      // Section 6: line of 4 golden compass lights in the indicated direction for 6 s (local to Brann, no Flare beams)
       var path = GetLocalPlayer() == AdventurerState.Owner
-        ? "Abilities\\Spells\\Human\\Flare\\FlareTarget.mdl"
+        ? "Abilities\\Spells\\Items\\AIma\\AImaTarget.mdl"
         : "";
       for (var k = 1; k <= 4; k++)
       {
@@ -177,6 +177,61 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         Cue.Play(Cue.SurveyFar, AdventurerState.Owner);
         AdventurerUtil.FloatText(hx, hy, "Far", 255, 70, 70);
       }
+    }
+
+    internal static void TryDigHere(unit hero)
+    {
+      if (hero == null || hero != AdventurerState.Hero || _digging)
+      {
+        return;
+      }
+
+      var hx = GetUnitX(hero);
+      var hy = GetUnitY(hero);
+      var hasTarget = false;
+      var tx = 0f;
+      var ty = 0f;
+      var isOddJob = false;
+
+      var hasDig = Dig.HasActive && !Dig.SiteRevealed;
+      var hasOdd = OddJobs.HasActive;
+      if (hasDig && hasOdd)
+      {
+        if (AdventurerUtil.DistSq(hx, hy, OddJobs.TargetX, OddJobs.TargetY)
+            < AdventurerUtil.DistSq(hx, hy, Dig.AnchorX, Dig.AnchorY))
+        {
+          hasTarget = true; tx = OddJobs.TargetX; ty = OddJobs.TargetY; isOddJob = true;
+        }
+        else
+        {
+          hasTarget = true; tx = Dig.AnchorX; ty = Dig.AnchorY;
+        }
+      }
+      else if (hasDig)
+      {
+        hasTarget = true; tx = Dig.AnchorX; ty = Dig.AnchorY;
+      }
+      else if (hasOdd)
+      {
+        hasTarget = true; tx = OddJobs.TargetX; ty = OddJobs.TargetY; isOddJob = true;
+      }
+
+      if (!hasTarget)
+      {
+        Cue.Play(Cue.Error, AdventurerState.Owner);
+        AdventurerUtil.FloatText(hx, hy, Dig.HasActive && Dig.SiteRevealed ? "Site already uncovered" : "No dig active", 255, 180, 80);
+        return;
+      }
+
+      var dist = SquareRoot(AdventurerUtil.DistSq(hx, hy, tx, ty));
+      if (dist <= 150f)
+      {
+        StartDigChannel(hero, tx, ty, isOddJob);
+        return;
+      }
+
+      Cue.Play(Cue.Error, AdventurerState.Owner);
+      AdventurerUtil.FloatText(hx, hy, "Too far (" + I2S(R2I(dist)) + " away — use Survey)", 255, 200, 80);
     }
 
     private static void StartDigChannel(unit hero, float tx, float ty, bool isOddJob)

@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+7% Spell Resistance. Within 650 of a living companion, 35% of damage to Brann redirects to it. When a companion expires or falls, a pulse heals Brann and nearby allies for 20% max HP."
+      "Value": "|cffffcc00+7% Spell Resistance.|r|nWithin 650 of a living companion, 35% of damage to Brann redirects to it.|nWhen a companion falls or expires, allies within 550 heal for 20% max HP."
     }
   ]
 }

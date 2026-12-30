@@ -11,7 +11,7 @@
     },
     {
       "Id": "aite",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "alev",
@@ -25,12 +25,25 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Surveyor's Kit)"
+      "Value": "(Satchel E)"
     },
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpy.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
     },
     {
       "Id": "Ncl1",
@@ -86,13 +99,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Surveyor's Kit"
+      "Value": "Survey [|cffffcc00E|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150."
+      "Value": "Sends golden compass lights toward the active dig site or boundary stone (works while mounted). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150."
     }
   ]
 }

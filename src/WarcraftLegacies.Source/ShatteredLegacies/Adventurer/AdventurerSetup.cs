@@ -60,6 +60,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Liberation.Setup(); // also for the support hero of a bot: he frees control points, he never owns one
       Favor.Setup();
       BossFrame.Setup();
+      BossImmolthar.Setup();
       Loadout.Setup();
       Gadgets.Setup();
       AiApi.Every("brann track", 2f, TrackDistance);
@@ -102,9 +103,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
           }
 
           _beaconHintShown = true;
-          if (GetUnitAbilityLevel(AdventurerState.Hero, AdventurerConfig.BeaconAbilId) == 0)
+          if (GetUnitAbilityLevel(AdventurerState.Hero, AdventurerConfig.FlashPowderAbilId) == 0)
           {
-            Tell.Hint("Learn Expedition Beacon [W]: it heals, and it lights digs.");
+            Tell.Hint("Learn Flash Powder [W] or Steel Trap [E]. Open Explorer's Satchel [T] for your Bear, Beacon, Survey and Mount.");
           }
         }));
       }

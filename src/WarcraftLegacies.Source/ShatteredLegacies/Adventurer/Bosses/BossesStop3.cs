@@ -24,10 +24,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       _sivaraNextTideAt = 25f;
       _sivaraExploding = false;
 
-      // Persistent midline lights showing the N-S split at x = -4556
+      // Persistent midline frost markers showing the N-S split at x = -4556
       for (var k = -4; k <= 4; k++)
       {
-        enc.TempFx.Add(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareTarget.mdl",
+        enc.TempFx.Add(AddSpecialEffect("Abilities\\Spells\\Undead\\FrostNova\\FrostNovaTarget.mdl",
           SivaraSplitX, SivaraCenterY + k * 100f));
       }
     }
@@ -305,7 +305,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
             _poolY[i] = GetUnitY(f);
             _poolUntil[i] = enc.Clock + 20f;
             if (_poolFx[i] != null) DestroyEffect(_poolFx[i]);
-            _poolFx[i] = AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", _poolX[i], _poolY[i]);
+            _poolFx[i] = AddSpecialEffect("Abilities\\Spells\\Human\\Brilliance\\Brilliance.mdl", _poolX[i], _poolY[i]);
           }
 
           _fish[i] = null;
@@ -541,7 +541,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         }
         else
         {
-          AdventurerUtil.FloatText(GetUnitX(target), GetUnitY(target), "[O.]", 80, 200, 255, 1.5f);
+          AdventurerUtil.FloatText(GetUnitX(target), GetUnitY(target), "Forge 1/2 - Hit with Q!", 90, 220, 255, 1.5f);
         }
 
         return true;

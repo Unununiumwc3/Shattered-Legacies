@@ -34,7 +34,7 @@
     },
     {
       "Id": "abpx",
-      "Value": 2
+      "Value": 1
     },
     {
       "Id": "abpy",
@@ -105,7 +105,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Gear [D]: Dashes 350 forward along Brann's facing."
+      "Value": "Active [D]: Dashes 350 forward along Brann's facing."
     }
   ]
 }

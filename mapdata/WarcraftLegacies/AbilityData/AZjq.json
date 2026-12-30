@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Stout Brew"
+      "Value": "Wild Regeneration"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNStrongDrink.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp"
     },
     {
       "Id": "abpx",
@@ -95,13 +95,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Stout Brew [|cffffcc00E|r]"
+      "Value": "Wild Regeneration [|cffffcc00E|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Drinks from Brann's dwarven keg, restoring 20% of Bronzebeard's Bear's maximum life over 6 seconds."
+      "Value": "Draws on primal ursine vigor, regenerating 20% of Bronzebeard's Bear's maximum life over 6 seconds."
     }
   ]
 }

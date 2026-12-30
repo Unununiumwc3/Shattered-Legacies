@@ -1,0 +1,98 @@
+{
+  "OldId": "Aspb",
+  "NewId": "AZsb",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "aite",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Explorer's Satchel"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann T)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTN_cr_BagLEFT.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "T"
+    },
+    {
+      "Id": "spb1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 3,
+      "Value": "AZjw,AZjl,AZjx,AZjk,AZj4,AZjy,AZj5,AZjz"
+    },
+    {
+      "Id": "spb2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 0
+    },
+    {
+      "Id": "spb3",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 8
+    },
+    {
+      "Id": "spb4",
+      "Level": 1,
+      "Pointer": 4,
+      "Value": 8
+    },
+    {
+      "Id": "spb5",
+      "Level": 1,
+      "Pointer": 5,
+      "Type": 3,
+      "Value": "submerge"
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Explorer's Satchel [|cffffcc00T|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Opens Brann's field kit: Call Bronzebeard's Bear [Q], Expedition Beacon [W], Survey [E], Dig Here [R], Saddle Up [A], and Switch Mount [S]."
+    }
+  ]
+}

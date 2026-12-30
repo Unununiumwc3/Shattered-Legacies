@@ -58,12 +58,12 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\creeps\\GolemStatue\\GolemStatue"
+      "Value": "Infernal FerSZ.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTN_CR_SEGGOLEM.blp"
     },
     {
       "Id": "uclr",
@@ -71,16 +71,21 @@
     },
     {
       "Id": "uclg",
-      "Value": 220
+      "Value": 225
     },
     {
       "Id": "uclb",
-      "Value": 120
+      "Value": 140
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.6
+      "Value": 2.15
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.2
     },
     {
       "Id": "utub",

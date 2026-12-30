@@ -127,6 +127,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       return unitTypeId == AdventurerConfig.BossIronayaId
              || unitTypeId == AdventurerConfig.BossStitchesId
              || unitTypeId == AdventurerConfig.BossThermapluggId
+             || unitTypeId == AdventurerConfig.BossImmoltharId
              || unitTypeId == AdventurerConfig.BossSivaraId
              || unitTypeId == AdventurerConfig.BossBehemothId
              || unitTypeId == AdventurerConfig.BossSjonnirId;

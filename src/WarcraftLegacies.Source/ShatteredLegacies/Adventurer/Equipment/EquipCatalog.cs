@@ -97,9 +97,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       Add("IZ1v", "Battering Boots", SlotBoots, TierRelic, true, "", "", "Aerie Peak", 40f, 0, 0, 0, 0, 0, 0f, 25f, 0f, "[Beam]");
       Add("IZ1w", "Lantern of the Deep", SlotOffhand, TierRelic, true, "", "", "Boralus", 45f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Dark]");
       Add("IZ1x", "Purging Torch", SlotPrimary, TierRelic, true, "", "", "Thorium Point", 35f, 0, 10, 0, 0, 0, 0f, 0f, 0f, "[Poison]");
-
-      // Starter trinket (equipped on E at start; replaced cleanly by any forged trinket)
-      Add("IZ1y", "Weathered Flash Powder", SlotTrinket, TierField, true, "", "", "", 60f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Starter]");
     }
 
     private static void Add(string idStr, string name, int slot, int tier, bool hasActive, string classicSrc,

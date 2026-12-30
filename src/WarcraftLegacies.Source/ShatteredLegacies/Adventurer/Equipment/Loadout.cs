@@ -60,11 +60,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     {
       AdventurerConfig.EnsureIds();
       return itemId != 0 && (HeroBag.IsBackpackId(itemId)
-                             || itemId == AdventurerConfig.SurveyKitItemId
                              || itemId == AdventurerConfig.FieldFlaskItemId);
     }
 
-    // Grants Brann's 3 unlosable starter items (Backpack, Surveyor's Kit, Field Flask) + starter trinket on E.
+    // Grants Brann's unlosable starter items (3.0 Backpack + Field Flask). Survey/Dig/Mount live in Explorer's Satchel [T].
     internal static void GrantStarterKit(unit hero)
     {
       if (hero == null || GetUnitTypeId(hero) == 0)
@@ -74,14 +73,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       AdventurerConfig.EnsureIds();
       EnsureEssentialItemsFor(hero);
-
-      if (HeroBag.IsPatch3 && !_starterTrinketGranted && EquippedItemIds[EquipCatalog.SlotTrinket] == 0)
-      {
-        _starterTrinketGranted = true;
-        EquippedItemIds[EquipCatalog.SlotTrinket] = AdventurerConfig.StarterTrinketItemId;
-        GiveAndWear(hero, AdventurerConfig.StarterTrinketItemId);
-        Gadgets.SyncCommandBar(hero);
-      }
+      _starterTrinketGranted = true;
     }
 
     internal static void EnsureEssentialItems()
@@ -107,7 +99,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         HeroBag.Give(hero);
       }
 
-      EnsureSingleItem(hero, AdventurerConfig.SurveyKitItemId, 0);
       EnsureSingleItem(hero, AdventurerConfig.FieldFlaskItemId, Brann.BrannTalents.FieldFlaskMaxSips());
     }
 
@@ -405,13 +396,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       Gadgets.NoteGearEquipped(itemId);
       if (hero != null && HeroBag.IsPatch3)
       {
-        // Permanently retire starter trinket IZ1y when replaced by any forged trinket
-        if (prevInSlot == AdventurerConfig.StarterTrinketItemId && prevInSlot != itemId)
-        {
-          BagItemIds.Remove(prevInSlot);
-          RemoveItemIfHeld(hero, prevInSlot);
-        }
-
         GiveAndWear(hero, itemId);
         Gadgets.SyncCommandBar(hero);
       }

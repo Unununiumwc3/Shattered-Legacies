@@ -1,5 +1,5 @@
 {
-  "OldId": "ANcl",
+  "OldId": "ANsi",
   "NewId": "AZj1",
   "Unk": [
     0
@@ -22,9 +22,14 @@
       "Value": 2
     },
     {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
       "Id": "anam",
       "Type": 3,
-      "Value": "Expedition Beacon"
+      "Value": "Flash Powder"
     },
     {
       "Id": "ansf",
@@ -34,12 +39,17 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlash.blp"
     },
     {
       "Id": "arar",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlash.blp"
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": "war3mapImported\\WhiteChakraExplosion.mdl"
     },
     {
       "Id": "abpx",
@@ -70,255 +80,195 @@
     {
       "Id": "aret",
       "Type": 3,
-      "Value": "Learn Expedition Beacon - [|cffffcc00Level %d|r]"
+      "Value": "Learn Flash Powder - [|cffffcc00Level %d|r]"
     },
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Plants a shining League Beacon with True Sight that reveals hidden runes and Unseen foes, and heals Brann and up to 8 allied units out of combat. Brann can recall to his Beacon from within 3000 range.|n|n|cffffcc00Level 1|r - 500 radius, 60 s, 1.0% HP/s.|n|cffffcc00Level 2|r - 550 radius, 75 s, 1.5% HP/s.|n|cffffcc00Level 3|r - 600 radius, 90 s, 2.0% HP/s.|n|cffffcc00Level 4|r - 650 radius, 105 s, 2.5% HP/s."
+      "Value": "Hurls an alchemical flashbomb that blinds enemies in the target area, stopping them from attacking. Bosses take a 3 s -25% damage flash debuff.|n|cffffcc00Level 1|r - 200 AoE, 2.5 s (1.5 s heroes), 16 s CD.|n|cffffcc00Level 2|r - 240 AoE, 3.25 s (2.0 s heroes), 15 s CD.|n|cffffcc00Level 3|r - 280 AoE, 4.0 s (2.5 s heroes), 14 s CD.|n|cffffcc00Level 4|r - 320 AoE, 4.75 s (3.0 s heroes), 13 s CD."
     },
     {
-      "Id": "Ncl1",
+      "Id": "Nsi1",
       "Level": 1,
       "Pointer": 1,
-      "Type": 2,
-      "Value": 0.0
+      "Value": 3
     },
     {
-      "Id": "Ncl1",
+      "Id": "Nsi1",
       "Level": 2,
       "Pointer": 1,
-      "Type": 2,
-      "Value": 0.0
+      "Value": 3
     },
     {
-      "Id": "Ncl1",
+      "Id": "Nsi1",
       "Level": 3,
       "Pointer": 1,
-      "Type": 2,
-      "Value": 0.0
+      "Value": 3
     },
     {
-      "Id": "Ncl1",
+      "Id": "Nsi1",
       "Level": 4,
       "Pointer": 1,
-      "Type": 2,
-      "Value": 0.0
+      "Value": 3
     },
     {
-      "Id": "Ncl2",
+      "Id": "abuf",
       "Level": 1,
-      "Pointer": 2,
-      "Value": 2
-    },
-    {
-      "Id": "Ncl2",
-      "Level": 2,
-      "Pointer": 2,
-      "Value": 2
-    },
-    {
-      "Id": "Ncl2",
-      "Level": 3,
-      "Pointer": 2,
-      "Value": 2
-    },
-    {
-      "Id": "Ncl2",
-      "Level": 4,
-      "Pointer": 2,
-      "Value": 2
-    },
-    {
-      "Id": "Ncl3",
-      "Level": 1,
-      "Pointer": 3,
-      "Value": 1
-    },
-    {
-      "Id": "Ncl3",
-      "Level": 2,
-      "Pointer": 3,
-      "Value": 1
-    },
-    {
-      "Id": "Ncl3",
-      "Level": 3,
-      "Pointer": 3,
-      "Value": 1
-    },
-    {
-      "Id": "Ncl3",
-      "Level": 4,
-      "Pointer": 3,
-      "Value": 1
-    },
-    {
-      "Id": "Ncl4",
-      "Level": 1,
-      "Pointer": 4,
-      "Type": 2,
-      "Value": 0.0
-    },
-    {
-      "Id": "Ncl4",
-      "Level": 2,
-      "Pointer": 4,
-      "Type": 2,
-      "Value": 0.0
-    },
-    {
-      "Id": "Ncl4",
-      "Level": 3,
-      "Pointer": 4,
-      "Type": 2,
-      "Value": 0.0
-    },
-    {
-      "Id": "Ncl4",
-      "Level": 4,
-      "Pointer": 4,
-      "Type": 2,
-      "Value": 0.0
-    },
-    {
-      "Id": "Ncl5",
-      "Level": 1,
-      "Pointer": 5,
-      "Value": 0
-    },
-    {
-      "Id": "Ncl5",
-      "Level": 2,
-      "Pointer": 5,
-      "Value": 0
-    },
-    {
-      "Id": "Ncl5",
-      "Level": 3,
-      "Pointer": 5,
-      "Value": 0
-    },
-    {
-      "Id": "Ncl5",
-      "Level": 4,
-      "Pointer": 5,
-      "Value": 0
-    },
-    {
-      "Id": "Ncl6",
-      "Level": 1,
-      "Pointer": 6,
       "Type": 3,
-      "Value": "ward"
+      "Value": "B00S"
     },
     {
-      "Id": "Ncl6",
+      "Id": "abuf",
       "Level": 2,
-      "Pointer": 6,
       "Type": 3,
-      "Value": "ward"
+      "Value": "B00S"
     },
     {
-      "Id": "Ncl6",
+      "Id": "abuf",
       "Level": 3,
-      "Pointer": 6,
       "Type": 3,
-      "Value": "ward"
+      "Value": "B00S"
     },
     {
-      "Id": "Ncl6",
+      "Id": "abuf",
       "Level": 4,
-      "Pointer": 6,
       "Type": 3,
-      "Value": "ward"
-    },
-    {
-      "Id": "aran",
-      "Level": 1,
-      "Type": 2,
-      "Value": 400.0
-    },
-    {
-      "Id": "aran",
-      "Level": 2,
-      "Type": 2,
-      "Value": 400.0
-    },
-    {
-      "Id": "aran",
-      "Level": 3,
-      "Type": 2,
-      "Value": 400.0
-    },
-    {
-      "Id": "aran",
-      "Level": 4,
-      "Type": 2,
-      "Value": 400.0
+      "Value": "B00S"
     },
     {
       "Id": "aare",
       "Level": 1,
       "Type": 2,
-      "Value": 500.0
+      "Value": 200.0
     },
     {
       "Id": "aare",
       "Level": 2,
       "Type": 2,
-      "Value": 550.0
+      "Value": 240.0
     },
     {
       "Id": "aare",
+      "Level": 3,
+      "Type": 2,
+      "Value": 280.0
+    },
+    {
+      "Id": "aare",
+      "Level": 4,
+      "Type": 2,
+      "Value": 320.0
+    },
+    {
+      "Id": "adur",
+      "Level": 1,
+      "Type": 2,
+      "Value": 2.5
+    },
+    {
+      "Id": "adur",
+      "Level": 2,
+      "Type": 2,
+      "Value": 3.25
+    },
+    {
+      "Id": "adur",
+      "Level": 3,
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Id": "adur",
+      "Level": 4,
+      "Type": 2,
+      "Value": 4.75
+    },
+    {
+      "Id": "ahdu",
+      "Level": 1,
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "ahdu",
+      "Level": 2,
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Id": "ahdu",
+      "Level": 3,
+      "Type": 2,
+      "Value": 2.5
+    },
+    {
+      "Id": "ahdu",
+      "Level": 4,
+      "Type": 2,
+      "Value": 3.0
+    },
+    {
+      "Id": "aran",
+      "Level": 1,
+      "Type": 2,
+      "Value": 600.0
+    },
+    {
+      "Id": "aran",
+      "Level": 2,
+      "Type": 2,
+      "Value": 600.0
+    },
+    {
+      "Id": "aran",
       "Level": 3,
       "Type": 2,
       "Value": 600.0
     },
     {
-      "Id": "aare",
+      "Id": "aran",
       "Level": 4,
       "Type": 2,
-      "Value": 650.0
+      "Value": 600.0
     },
     {
       "Id": "acdn",
       "Level": 1,
       "Type": 2,
-      "Value": 60.0
+      "Value": 16.0
     },
     {
       "Id": "acdn",
       "Level": 2,
       "Type": 2,
-      "Value": 60.0
+      "Value": 15.0
     },
     {
       "Id": "acdn",
       "Level": 3,
       "Type": 2,
-      "Value": 60.0
+      "Value": 14.0
     },
     {
       "Id": "acdn",
       "Level": 4,
       "Type": 2,
-      "Value": 60.0
+      "Value": 13.0
     },
     {
       "Id": "amcs",
       "Level": 1,
-      "Value": 75
+      "Value": 60
     },
     {
       "Id": "amcs",
       "Level": 2,
-      "Value": 75
+      "Value": 65
     },
     {
       "Id": "amcs",
       "Level": 3,
-      "Value": 75
+      "Value": 70
     },
     {
       "Id": "amcs",
@@ -329,49 +279,49 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Expedition Beacon - [|cffffcc00Level 1|r]"
+      "Value": "Flash Powder - [|cffffcc00Level 1|r]"
     },
     {
       "Id": "atp1",
       "Level": 2,
       "Type": 3,
-      "Value": "Expedition Beacon - [|cffffcc00Level 2|r]"
+      "Value": "Flash Powder - [|cffffcc00Level 2|r]"
     },
     {
       "Id": "atp1",
       "Level": 3,
       "Type": 3,
-      "Value": "Expedition Beacon - [|cffffcc00Level 3|r]"
+      "Value": "Flash Powder - [|cffffcc00Level 3|r]"
     },
     {
       "Id": "atp1",
       "Level": 4,
       "Type": 3,
-      "Value": "Expedition Beacon - [|cffffcc00Level 4|r]"
+      "Value": "Flash Powder - [|cffffcc00Level 4|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Places a Beacon (500 radius, 60 s) granting True Sight, Light of the League, and 1.0% HP/s out-of-combat healing to Brann and up to 8 client units."
+      "Value": "Blinds enemies in 200 AoE, stopping them from attacking for 2.5 s (1.5 s heroes). Bosses deal 25% less damage for 3 s."
     },
     {
       "Id": "aub1",
       "Level": 2,
       "Type": 3,
-      "Value": "Places a Beacon (550 radius, 75 s) granting True Sight, Light of the League, and 1.5% HP/s out-of-combat healing to Brann and up to 8 client units."
+      "Value": "Blinds enemies in 240 AoE, stopping them from attacking for 3.25 s (2.0 s heroes). Bosses deal 25% less damage for 3 s."
     },
     {
       "Id": "aub1",
       "Level": 3,
       "Type": 3,
-      "Value": "Places a Beacon (600 radius, 90 s) granting True Sight, Light of the League, and 2.0% HP/s out-of-combat healing to Brann and up to 8 client units."
+      "Value": "Blinds enemies in 280 AoE, stopping them from attacking for 4.0 s (2.5 s heroes). Bosses deal 25% less damage for 3 s."
     },
     {
       "Id": "aub1",
       "Level": 4,
       "Type": 3,
-      "Value": "Places a Beacon (650 radius, 105 s) granting True Sight, Light of the League, and 2.5% HP/s out-of-combat healing to Brann and up to 8 client units."
+      "Value": "Blinds enemies in 320 AoE, stopping them from attacking for 4.75 s (3.0 s heroes). Bosses deal 25% less damage for 3 s."
     }
   ]
 }

@@ -1,0 +1,74 @@
+{
+  "OldId": "oeye",
+  "NewId": "hZjq",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Steel Trap"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Brann E)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 200
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "ucol",
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "usid",
+      "Value": 200
+    },
+    {
+      "Id": "usin",
+      "Value": 200
+    },
+    {
+      "Id": "utar",
+      "Type": 3,
+      "Value": "ground"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul,Aloc"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\Crystal Beartrap SD.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.85
+    }
+  ]
+}

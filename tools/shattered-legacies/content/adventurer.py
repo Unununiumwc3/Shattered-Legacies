@@ -76,12 +76,12 @@ def write_abilities():
     write_obj("AbilityData", "AZj0", "ANcl", [
         field("aher", 1), field("alev", 4), field("arlv", 1), field("alsk", 2),
         field("anam", "Concussive Blunderbuss", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp", TEXT),
-        field("arar", "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNExplosiveShot.blp", TEXT),
+        field("arar", "ReplaceableTextures\\CommandButtons\\BTNExplosiveShot.blp", TEXT),
         field("abpx", 0), field("abpy", 2), field("arpx", 0), field("arpy", 0),
         field("ahky", "Q", TEXT), field("arhk", "Q", TEXT),
         field("aret", "Learn Concussive Blunderbuss - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Fires a heavy concussive blast at a target, dealing Hero damage and briefly stunning it (0.4 s units, 0.25 s heroes). Interrupts channels and breaks 1 Break Bar pip or strikes a boss Weak Point.|n|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown.", TEXT),
+        field("arut", "Fires a heavy explosive blunderbuss blast at a target, dealing Hero damage and briefly stunning it (0.4 s units, 0.25 s heroes). Interrupts channels, shatters 1 Boss Shield pip, and triggers boss Weak Points.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown.", TEXT),
         *per_level("Ncl1", [0.0] * 4, UNREAL, 1),
         *per_level("Ncl2", [1] * 4, INT, 2),       # unit target
         *per_level("Ncl3", [1] * 4, INT, 3),       # visible
@@ -95,35 +95,61 @@ def write_abilities():
         *per_level("amcs", [25, 30, 35, 40], INT),
         *per_level("atp1", [f"Concussive Blunderbuss - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
         *per_level("aub1", [
-            f"Fires a concussive shot dealing {d} Hero damage and stunning for 0.4 s (0.25 s on heroes). Removes 1 Break Bar pip on bosses."
+            f"Fires an explosive shot dealing {d} Hero damage and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
             for d in (100, 160, 220, 280)
         ], TEXT),
     ])
 
-    # AZj1: W -- Expedition Beacon (hero ANcl, 4 levels, point target)
-    write_obj("AbilityData", "AZj1", "ANcl", [
+    # AZj1: W -- Flash Powder (hero ANsi AoE Disarm, 4 levels, same native disarm base as A06U Mind Confusion)
+    write_obj("AbilityData", "AZj1", "ANsi", [
         field("aher", 1), field("alev", 4), field("arlv", 1), field("alsk", 2),
-        field("anam", "Expedition Beacon", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNFlare.blp", TEXT),
-        field("arar", "ReplaceableTextures\\CommandButtons\\BTNFlare.blp", TEXT),
+        field("arac", "human", TEXT),
+        field("anam", "Flash Powder", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNFlash.blp", TEXT),
+        field("arar", "ReplaceableTextures\\CommandButtons\\BTNFlash.blp", TEXT),
+        field("aeat", "war3mapImported\\WhiteChakraExplosion.mdl", TEXT),
         field("abpx", 1), field("abpy", 2), field("arpx", 1), field("arpy", 0),
         field("ahky", "W", TEXT), field("arhk", "W", TEXT),
-        field("aret", "Learn Expedition Beacon - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Plants a shining League Beacon with True Sight that reveals hidden runes and Unseen foes, and heals Brann and up to 8 allied units out of combat. Brann can recall to his Beacon from within 3000 range.|n|n|cffffcc00Level 1|r - 500 radius, 60 s, 1.0% HP/s.|n|cffffcc00Level 2|r - 550 radius, 75 s, 1.5% HP/s.|n|cffffcc00Level 3|r - 600 radius, 90 s, 2.0% HP/s.|n|cffffcc00Level 4|r - 650 radius, 105 s, 2.5% HP/s.", TEXT),
+        field("aret", "Learn Flash Powder - [|cffffcc00Level %d|r]", TEXT),
+        field("arut", "Hurls an alchemical flashbomb that blinds enemies in the target area, stopping them from attacking. Bosses take a 3 s -25% damage flash debuff.|n|cffffcc00Level 1|r - 200 AoE, 2.5 s (1.5 s heroes), 16 s CD.|n|cffffcc00Level 2|r - 240 AoE, 3.25 s (2.0 s heroes), 15 s CD.|n|cffffcc00Level 3|r - 280 AoE, 4.0 s (2.5 s heroes), 14 s CD.|n|cffffcc00Level 4|r - 320 AoE, 4.75 s (3.0 s heroes), 13 s CD.", TEXT),
+        *per_level("Nsi1", [3, 3, 3, 3], INT, 1),  # 1=Melee + 2=Ranged -> disables attacks
+        *per_level("abuf", ["B00S"] * 4, TEXT),
+        *per_level("aare", [200.0, 240.0, 280.0, 320.0], UNREAL),
+        *per_level("adur", [2.5, 3.25, 4.0, 4.75], UNREAL),
+        *per_level("ahdu", [1.5, 2.0, 2.5, 3.0], UNREAL),
+        *per_level("aran", [600.0] * 4, UNREAL),
+        *per_level("acdn", [16.0, 15.0, 14.0, 13.0], UNREAL),
+        *per_level("amcs", [60, 65, 70, 75], INT),
+        *per_level("atp1", [f"Flash Powder - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
+        *per_level("aub1", [
+            f"Blinds enemies in {r} AoE, stopping them from attacking for {d} s ({hd} s heroes). Bosses deal 25% less damage for 3 s."
+            for r, d, hd in ((200, "2.5", "1.5"), (240, "3.25", "2.0"), (280, "4.0", "2.5"), (320, "4.75", "3.0"))
+        ], TEXT),
+    ])
+
+    # AZjt: E -- Steel Trap (hero ANcl, 4 levels, point target -> places Crystal Beartrap that snaps + bleeds 6 s)
+    write_obj("AbilityData", "AZjt", "ANcl", [
+        field("aher", 1), field("alev", 4), field("arlv", 1), field("alsk", 2),
+        field("anam", "Steel Trap", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp", TEXT),
+        field("arar", "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp", TEXT),
+        field("abpx", 2), field("abpy", 2), field("arpx", 2), field("arpy", 0),
+        field("ahky", "E", TEXT), field("arhk", "E", TEXT),
+        field("aret", "Learn Steel Trap - [|cffffcc00Level %d|r]", TEXT),
+        field("arut", "Tosses a mechanical bear trap that arms after 0.75 s (lasts 45 s, max 2 active, 3 with Serrated Traps). Snaps shut on approaching enemies for burst Hero damage, a 6 s Bleed DoT (50% vs players), and a 30% slow.|n|cffffcc00Level 1|r - 60 burst + 20/s bleed (180 total).|n|cffffcc00Level 2|r - 100 burst + 35/s bleed (310 total).|n|cffffcc00Level 3|r - 140 burst + 50/s bleed (440 total).|n|cffffcc00Level 4|r - 180 burst + 65/s bleed (570 total).", TEXT),
         *per_level("Ncl1", [0.0] * 4, UNREAL, 1),
         *per_level("Ncl2", [2] * 4, INT, 2),       # point target
         *per_level("Ncl3", [1] * 4, INT, 3),
         *per_level("Ncl4", [0.0] * 4, UNREAL, 4),
         *per_level("Ncl5", [0] * 4, INT, 5),
-        *per_level("Ncl6", ["ward"] * 4, TEXT, 6),
-        *per_level("aran", [400.0] * 4, UNREAL),
-        *per_level("aare", [500.0, 550.0, 600.0, 650.0], UNREAL),
-        *per_level("acdn", [60.0] * 4, UNREAL),
-        *per_level("amcs", [75] * 4, INT),
-        *per_level("atp1", [f"Expedition Beacon - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
+        *per_level("Ncl6", ["web"] * 4, TEXT, 6),
+        *per_level("aran", [550.0] * 4, UNREAL),
+        *per_level("acdn", [14.0, 13.0, 12.0, 11.0], UNREAL),
+        *per_level("amcs", [55, 60, 65, 70], INT),
+        *per_level("atp1", [f"Steel Trap - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
         *per_level("aub1", [
-            f"Places a Beacon ({r} radius, {t} s) granting True Sight, Light of the League, and {h}% HP/s out-of-combat healing to Brann and up to 8 client units."
-            for r, t, h in ((500, 60, "1.0"), (550, 75, "1.5"), (600, 90, "2.0"), (650, 105, "2.5"))
+            f"Places a mechanical trap that snaps for {b} Hero damage, bleeds {dot}/s for 6 s, and slows by 30% for 3 s (max 2 traps)."
+            for b, dot in ((60, 20), (100, 35), (140, 50), (180, 65))
         ], TEXT),
     ])
 
@@ -141,47 +167,133 @@ def write_abilities():
         ], TEXT),
     ])
 
-    # AZj3: R -- Call Bronzebeard's Bear (hero ANcl, 3 levels at 6 / 12 / 18)
+    # AZj3: R -- Gyrocopter Air Strike (hero ANcl, 3 levels at 6 / 12 / 18)
     write_obj("AbilityData", "AZj3", "ANcl", [
         field("aher", 1), field("alev", 3), field("arlv", 6), field("alsk", 6),
-        field("anam", "Call Bronzebeard's Bear", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
-        field("arar", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
+        field("anam", "Gyrocopter Air Strike", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBombardment.blp", TEXT),
+        field("arar", "ReplaceableTextures\\CommandButtons\\BTNBombardment.blp", TEXT),
         field("abpx", 3), field("abpy", 2), field("arpx", 3), field("arpy", 0),
         field("ahky", "R", TEXT), field("arhk", "R", TEXT),
-        field("aret", "Learn Call Bronzebeard's Bear - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Calls Bronzebeard's Brown Bear for 40 seconds to tank, block boss beams, and cast Bear Stomp once (breaks a Break Bar pip or stuns creeps). Grows stronger and larger with each level. Deals 50% damage to player units and none to structures.|n|n|cffffcc00Level 1|r - 1200 HP, 30 dmg, 5 armor, Bear Taunt & Stout Brew self-heal (150 s CD).|n|cffffcc00Level 2|r - 2000 HP, 45 dmg, 7 armor, larger size & Thick Dwarven Hide damage reduction (135 s CD).|n|cffffcc00Level 3|r - 2800 HP, 60 dmg, 9 armor, giant size & Earthshaker Slam AoE stun (120 s CD).", TEXT),
+        field("aret", "Learn Gyrocopter Air Strike - [|cffffcc00Level %d|r]", TEXT),
+        field("arut", "Signals a squadron of 5 Ironforge Gyrocopters in parallel lines after a 5 s warning (dodgeable). Carpets the 420-radius zone with mortar shells for 3 s (50% dmg vs players, 0 vs structures, breaks Boss Shield pips).|n|cffffcc00Level 1|r - 600 total carpet bomb dmg (150 s CD).|n|cffffcc00Level 2|r - 900 dmg + Centerpiece Stun Bomb (+180 dmg, 2.5 s / 1.5 s hero stun, +1 shield pip, 135 s CD).|n|cffffcc00Level 3|r - 1200 dmg + Stun Bomb (+260 dmg) + 8 s burning Napalm (60/s creeps, 30/s players AND allies, 120 s CD).", TEXT),
         *per_level("Ncl1", [0.0] * 3, UNREAL, 1),
         *per_level("Ncl2", [2] * 3, INT, 2),       # point target
-        *per_level("Ncl3", [1] * 3, INT, 3),
+        *per_level("Ncl3", [3] * 3, INT, 3),       # visible + targeting circle
         *per_level("Ncl4", [0.0] * 3, UNREAL, 4),
         *per_level("Ncl5", [0] * 3, INT, 5),
-        *per_level("Ncl6", ["summongrizzly"] * 3, TEXT, 6),
-        *per_level("aran", [500.0] * 3, UNREAL),
+        *per_level("Ncl6", ["clusterrockets"] * 3, TEXT, 6),
+        *per_level("aare", [420.0] * 3, UNREAL),
+        *per_level("aran", [900.0] * 3, UNREAL),
         *per_level("acdn", [150.0, 135.0, 120.0], UNREAL),
-        *per_level("amcs", [100, 125, 150], INT),
-        *per_level("atp1", [f"Call Bronzebeard's Bear - [|cffffcc00Level {i}|r]" for i in range(1, 4)], TEXT),
+        *per_level("amcs", [125, 150, 175], INT),
+        *per_level("atp1", [f"Gyrocopter Air Strike - [|cffffcc00Level {i}|r]" for i in range(1, 4)], TEXT),
         *per_level("aub1", [
-            f"Calls Bronzebeard's Brown Bear ({hp} HP, {dmg} dmg, {arm} armor) for 40 s. Blocks boss beams, has {extra}, and can Bear Stomp once."
-            for hp, dmg, arm, extra in (
-                (1200, 30, 5, "Taunt and Stout Brew self-heal"),
-                (2000, 45, 7, "Taunt, Stout Brew and Thick Dwarven Hide"),
-                (2800, 60, 9, "Taunt, Stout Brew, Thick Hide and Earthshaker Slam"),
-            )
+            "5 s warning, then 5 Gyrocopters carpet-bomb 420 AoE for 3 s (600 total dmg vs creeps/bosses, 50% vs players).",
+            "5 s warning, then 5 Gyrocopters carpet-bomb (900 dmg) and drop a Centerpiece Stun Bomb (+180 dmg, 2.5 s / 1.5 s hero stun).",
+            "5 s warning, then carpet-bomb (1200 dmg), Stun Bomb (+260 dmg), and 8 s burning Napalm (burns enemies AND allies).",
         ], TEXT),
     ])
 
-    # AZj4: Surveyor's Kit item ability (aite=1, instant ANcl on IZj9; frees D for active gear)
-    write_obj("AbilityData", "AZj4", "ANcl", [
-        field("aher", 0), field("aite", 1), field("alev", 1),
-        field("anam", "Survey", TEXT), field("ansf", "(Surveyor's Kit)", TEXT),
+    # AZju: Air Strike Stun Dummy (ACtb: 2.5 s creep / 1.5 s hero stun, 0 dmg, 99999 range)
+    write_obj("AbilityData", "AZju", "ACtb", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Air Strike Stun", TEXT), field("ansf", "(Brann Dummy)", TEXT),
+        field("Ctb1", 0.0, UNREAL, 1, 1),
+        field("adur", 2.5, UNREAL, 1),
+        field("ahdu", 1.5, UNREAL, 1),
+        field("aran", 99999.0, UNREAL, 1),
+        field("acdn", 0.0, UNREAL, 1),
+        field("amcs", 0, INT, 1),
+        field("atar", "ground,air,enemy,neutral,organic,mechanical", TEXT, 1),
+    ])
+
+    # AZsb: T -- Explorer's Satchel (Aspb Spellbook holding all utility & companion abilities)
+    write_obj("AbilityData", "AZsb", "Aspb", [
+        field("aher", 0), field("aite", 0), field("alev", 1),
+        field("arac", "human", TEXT),
+        field("anam", "Explorer's Satchel", TEXT), field("ansf", "(Brann T)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTN_cr_BagLEFT.blp", TEXT),
+        field("abpx", 2), field("abpy", 1), field("ahky", "T", TEXT),
+        field("spb1", "AZjw,AZjl,AZjx,AZjk,AZj4,AZjy,AZj5,AZjz", TEXT, 1, 1),
+        field("spb2", 0, INT, 1, 2),
+        field("spb3", 8, INT, 1, 3),
+        field("spb4", 8, INT, 1, 4),
+        field("spb5", "submerge", TEXT, 1, 5),
+        field("atp1", "Explorer's Satchel [|cffffcc00T|r]", TEXT, 1),
+        field("aub1", "Opens Brann's field kit: Call Bronzebeard's Bear [Q], Expedition Beacon [W], Survey [E], Dig Here [R], Saddle Up [A], and Switch Mount [S].", TEXT, 1),
+    ])
+
+    # AZjw: Satchel Q -- Call Bronzebeard's Bear (innate Lv 1+, auto-scales at Lv 1 / 6 / 12 / 18)
+    write_obj("AbilityData", "AZjw", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Call Bronzebeard's Bear", TEXT), field("ansf", "(Satchel Q)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 2, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "summongrizzly", TEXT, 1, 6),
+        field("aran", 500.0, UNREAL, 1),
+        field("acdn", 90.0, UNREAL, 1), field("amcs", 75, INT, 1),
+        field("atp1", "Call Bronzebeard's Bear [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Calls Bronzebeard's Brown Bear for 40 s (auto-scales HP, damage, armor and size at Hero Lv 1 / 6 / 12 / 18). Tanks, blocks boss beams, casts Bear Stomp, and unlocks Thick Dwarven Hide (Lv 6) and Earthshaker Slam (Lv 12).", TEXT, 1),
+    ])
+
+    # AZjx: Satchel W -- Expedition Beacon (innate Lv 1+, auto-scales at Hero Lv 1 / 5 / 10 / 15)
+    write_obj("AbilityData", "AZjx", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Expedition Beacon", TEXT), field("ansf", "(Satchel W)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
+        field("abpx", 1), field("abpy", 2), field("ahky", "W", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 2, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "sentryward", TEXT, 1, 6),
+        field("aran", 600.0, UNREAL, 1),
+        field("acdn", 45.0, UNREAL, 1), field("amcs", 50, INT, 1),
+        field("atp1", "Expedition Beacon [|cffffcc00W|r]", TEXT, 1),
+        field("aub1", "Plants a shining dwarven lantern Beacon (scales at Hero Lv 1 / 5 / 10 / 15: 500-650 radius, 60-105 s, 1.0-2.5%/s out-of-combat healing, True Sight, and Recall).", TEXT, 1),
+    ])
+
+    # AZj4: Satchel E -- Survey (unit ANcl, instant compass trail without Flare beams)
+    write_obj("AbilityData", "AZj4", "ANcl", [
+        field("aher", 0), field("aite", 0), field("alev", 1),
+        field("anam", "Survey", TEXT), field("ansf", "(Satchel E)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", TEXT),
+        field("abpx", 2), field("abpy", 2), field("ahky", "E", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "farsight", TEXT, 1, 6),
         field("acdn", 3.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Surveyor's Kit", TEXT, 1),
-        field("aub1", "Plants a surveyor's tripod pointing toward the active dig site or boundary stone (works while mounted). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150.", TEXT, 1),
+        field("atp1", "Survey [|cffffcc00E|r]", TEXT, 1),
+        field("aub1", "Sends golden compass lights toward the active dig site or boundary stone (works while mounted). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150.", TEXT, 1),
+    ])
+
+    # AZjy: Satchel R -- Dig Here (dedicated dig button)
+    write_obj("AbilityData", "AZjy", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Dig Here", TEXT), field("ansf", "(Satchel R)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGoblinMiner.blp", TEXT),
+        field("abpx", 3), field("abpy", 2), field("ahky", "R", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "harvest", TEXT, 1, 6),
+        field("acdn", 1.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Dig Here [|cffffcc00R|r]", TEXT, 1),
+        field("aub1", "Excavates the ground at Brann's feet when within 150 of an active dig site or boundary stone (reports remaining distance if farther).", TEXT, 1),
+    ])
+
+    # AZjz: Satchel S -- Switch Mount (Ram <-> Gryphon)
+    write_obj("AbilityData", "AZjz", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Switch Mount", TEXT), field("ansf", "(Satchel S)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonRider.blp", TEXT),
+        field("abpx", 1), field("abpy", 1), field("ahky", "S", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "defend", TEXT, 1, 6),
+        field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Switch Mount [|cffffcc00S|r]", TEXT, 1),
+        field("aub1", "Toggles Saddle Up between your Ironforge Ram and Wildhammer Gryphon (once unlocked via Wings of Alterac).", TEXT, 1),
     ])
 
     # AZjm: Explorer's Field Flask item ability (aite=1, instant ANcl on IZjg, 200 HP + 60 Mana over 10 s, breaks on hit)
@@ -210,18 +322,18 @@ def write_abilities():
         field("aub1", "Roars to force nearby enemies within 500 to attack Bronzebeard's Bear.", TEXT, 1),
     ])
 
-    # AZjq: Stout Brew (Bear Lv 1 dwarven self-heal, instant ANcl -> scripted 20% max HP heal over 6 s)
+    # AZjq: Wild Regeneration (Bear Lv 1 self-heal, instant ANcl -> scripted 20% max HP heal over 6 s)
     write_obj("AbilityData", "AZjq", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Stout Brew", TEXT), field("ansf", "(Bronzebeard's Bear)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNStrongDrink.blp", TEXT),
+        field("anam", "Wild Regeneration", TEXT), field("ansf", "(Bronzebeard's Bear)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp", TEXT),
         field("abpx", 2), field("abpy", 2), field("ahky", "E", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "barkskin", TEXT, 1, 6),
         field("acdn", 18.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Stout Brew [|cffffcc00E|r]", TEXT, 1),
-        field("aub1", "Drinks from Brann's dwarven keg, restoring 20% of Bronzebeard's Bear's maximum life over 6 seconds.", TEXT, 1),
+        field("atp1", "Wild Regeneration [|cffffcc00E|r]", TEXT, 1),
+        field("aub1", "Draws on primal ursine vigor, regenerating 20% of Bronzebeard's Bear's maximum life over 6 seconds.", TEXT, 1),
     ])
 
     # AZjr: Thick Dwarven Hide (Bear Lv 2 passive Assk Hardened Skin: -18 flat attack damage, min 4)
@@ -284,31 +396,31 @@ def write_abilities():
         field("aub1", "Allies in the Beacon's light attack 15% faster and deal bonus damage to Bosses (+25%), creeps (+10%) and enemies (+6%).", TEXT, 1),
     ])
 
-    # AZj5: F -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount).
+    # AZj5: Satchel A -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount).
     write_obj("AbilityData", "AZj5", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Saddle Up", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp", TEXT),
-        field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
+        field("anam", "Saddle Up", TEXT), field("ansf", "(Satchel A)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNOrcRam.blp", TEXT),
+        field("abpx", 0), field("abpy", 1), field("ahky", "A", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "berserk", TEXT, 1, 6),
         field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Saddle Up [|cffffcc00F|r]", TEXT, 1),
+        field("atp1", "Saddle Up: Ram [|cffffcc00A|r]", TEXT, 1),
         field("aub1", "After a 3-second mount channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas.", TEXT, 1),
     ])
 
-    # AZjj: F -- Land (on Brann's Gryphon hZj9, unit ANcl, 1 level, instant)
+    # AZjj: Q -- Land (on Brann's Gryphon hZj9, unit ANcl, 1 level, instant)
     write_obj("AbilityData", "AZjj", "ANcl", [
         field("aher", 0), field("alev", 1),
         field("anam", "Land", TEXT), field("ansf", "(Brann Gryphon)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp", TEXT),
-        field("abpx", 1), field("abpy", 1), field("ahky", "F", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonUp.BLP", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "unimmolation", TEXT, 1, 6),
         field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Land [|cffffcc00F|r]", TEXT, 1),
+        field("atp1", "Land [|cffffcc00Q|r]", TEXT, 1),
         field("aub1", "Lands Brann Bronzebeard on clear walkable ground (8 s cooldown before mounting again).", TEXT, 1),
     ])
 
@@ -340,18 +452,18 @@ def write_abilities():
         field("aub1", "Channels 4 s to teleport Brann back to his active Expedition Beacon (up to 3000 range). Any damage cancels it.", TEXT, 1),
     ])
 
-    # AZjl: Brann-side Bear Stomp [R] (hidden when companion absent/used; shown in slot (3,2) while alive & Stomp unused)
+    # AZjl: Satchel Q -- Bear Stomp (hidden when companion absent/used; shown in Satchel slot (0,2) while alive & Stomp unused)
     write_obj("AbilityData", "AZjl", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Bear Stomp", TEXT), field("ansf", "(Brann R)", TEXT),
+        field("anam", "Bear Stomp", TEXT), field("ansf", "(Satchel Q)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp", TEXT),
-        field("abpx", 3), field("abpy", 2), field("ahky", "R", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "roar", TEXT, 1, 6),
         field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Bear Stomp [|cffffcc00R|r]", TEXT, 1),
-        field("aub1", "Commands Bronzebeard's Bear to stomp, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect.", TEXT, 1),
+        field("atp1", "Bear Stomp [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Commands Bronzebeard's Bear to stomp, shattering 1 Boss Shield pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect.", TEXT, 1),
     ])
 
     # AZj7: Beacon Recall (on Expedition Beacon hZj7, unit ANcl, 1 level, instant)
@@ -600,8 +712,8 @@ def write_units():
         field("ucs2", "MetalHeavySlice", TEXT),
         field("umvs", 255), field("uwal", 255.0, REAL), field("urun", 255.0, REAL), field("ucol", 16.0, UNREAL),
         field("usid", 1200), field("usin", 900),
-        field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT),
-        field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZsb", TEXT),
+        field("uhab", "AZj0,AZj1,AZjt,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
@@ -610,20 +722,61 @@ def write_units():
         field("utip", "Brann Bronzebeard", TEXT),
         field("uawt", "Revive Brann Bronzebeard", TEXT),
         field("utpr", "Revive Brann Bronzebeard", TEXT),
-        field("utub", "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures and walls. Can learn Concussive Blunderbuss, Expedition Beacon and Awaken Titan Watcher. Relic Savant grows automatically at levels 3, 7, 11 and 15.", TEXT),
+        field("utub", "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures. Can learn Concussive Blunderbuss, Flash Powder, Steel Trap and Gyrocopter Air Strike, and carries Explorer's Satchel [T].", TEXT),
     ])
 
-    # hZj7: Expedition Beacon (ward, 300 HP, True Sight, Recall)
+    # hZj7: Expedition Beacon (glowing dwarven lantern, 300 HP, True Sight, Recall)
     write_obj("UnitData", "hZj7", "oeye", [
         field("unam", "Expedition Beacon", TEXT), field("unsf", "(Brann)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 300), field("udef", 2), field("uaen", 0),
         field("usid", 500), field("usin", 500), field("ucol", 0.0, UNREAL),
         field("uabi", "Adt1,Aeth,AZj7", TEXT),
-        field("umdl", "units\\orc\\WatcherWard\\WatcherWard.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNFlare.blp", TEXT),
-        field("usca", 1.1, REAL),
-        field("utub", "Shining League Beacon granting True Sight, Light of the League, and out-of-combat healing. Use Recall Brann to return here.", TEXT),
+        field("umdl", "war3mapImported\\PostLanternNOGLOW.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
+        field("usca", 1.35, REAL),
+        field("utub", "Shining dwarven League Beacon granting True Sight, Light of the League, and out-of-combat healing. Use Recall Brann to return here.", TEXT),
+    ])
+
+    # hZjp: Air Strike Gyrocopter (flying invulnerable Locust plane for R Gyrocopter Air Strike)
+    write_obj("UnitData", "hZjp", "hgyr", [
+        field("unam", "Ironforge Gyrocopter", TEXT), field("unsf", "(Air Strike)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 500), field("uaen", 0), field("umvs", 480),
+        field("umvt", "fly", TEXT), field("umvh", 260.0, UNREAL), field("umvf", 260.0, UNREAL),
+        field("ucol", 0.0, UNREAL), field("usid", 400), field("usin", 400),
+        field("uabi", "Avul,Aloc", TEXT),
+        field("umdl", "units\\human\\Gyrocopter\\Gyrocopter", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNFlyingMachine.blp", TEXT),
+        field("usca", 1.05, REAL),
+    ])
+
+    # hZjq: Steel Trap (E mechanical bear trap prop)
+    write_obj("UnitData", "hZjq", "oeye", [
+        field("unam", "Steel Trap", TEXT), field("unsf", "(Brann E)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 200), field("uaen", 0), field("ucol", 0.0, UNREAL),
+        field("usid", 200), field("usin", 200),
+        field("utar", "ground", TEXT),
+        field("uabi", "Avul,Aloc", TEXT),
+        field("umdl", "war3mapImported\\Crystal Beartrap SD.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp", TEXT),
+        field("usca", 0.85, REAL),
+    ])
+
+    # hZjr: Arcane Pylon (B4 Immol'thar prison pillar: 900 HP, Normal armor, tethered to Immol'thar)
+    write_obj("UnitData", "hZjr", "oeye", [
+        field("unam", "Arcane Pylon", TEXT), field("unsf", "(Immol'thar)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 900), field("udef", 2), field("udty", "normal", TEXT),
+        field("uaen", 0), field("ucol", 32.0, UNREAL),
+        field("usid", 400), field("usin", 400),
+        field("utar", "ground", TEXT),
+        field("uabi", "", TEXT),
+        field("umdl", "war3mapImported\\NerubianZiggurat.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNPowerGenerator.blp", TEXT),
+        field("usca", 0.85, REAL),
+        field("utub", "Channels arcane power to shield Immol'thar. Destroy all 4 Arcane Pylons to make Immol'thar vulnerable!", TEXT),
     ])
 
     # hZja: Titan Watcher (Brann's own unit type per B 9.2)
@@ -638,7 +791,7 @@ def write_units():
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
         field("usnd", "GrizzlyBear", TEXT),
         field("usca", 1.0, REAL),
-        field("utub", "The Bronzebeard family grizzly bear. Tanks, blocks boss beams, and unlocks Taunt, Stout Brew, Thick Dwarven Hide (Lv 2) and Earthshaker Slam (Lv 3).", TEXT),
+        field("utub", "The Bronzebeard family grizzly bear. Tanks, blocks boss beams, and unlocks Bear Taunt, Wild Regeneration, Thick Dwarven Hide (Lv 6) and Earthshaker Slam (Lv 12).", TEXT),
     ])
 
     # hZjm: Clockwork Guardian (Row 4 Col 3 Utility/Control specialist alongside the Bear)
@@ -781,41 +934,58 @@ def write_units():
         field("utub", "Test Unseen attacker for -testkit bt3 (Ghost + Permanent Invisibility).", TEXT),
     ])
 
-    # ---- Stop 2 Bosses (Divine = Boss armor, 0 armor points, Tier I = 20000 HP, 90 dmg) ----
-    # nZjn: B1 Ironaya (Uldaman, GolemStatue scale 1.8)
+    # ---- Stop 2 Bosses (Divine = Boss armor, 0 armor points; towering unique 24p models) ----
+    # nZjn: B1 Ironaya (Uldaman, 24p Infernal FerSZ Storm/Rock Golem scale 2.15)
     write_obj("UnitData", "nZjn", "ngst", [
         field("unam", "Ironaya", TEXT), field("unsf", "(Boss B1)", TEXT),
         field("urac", "creeps", TEXT), field("ufoo", 0),
         field("udty", "divine", TEXT), field("udef", 0),
         field("uhpm", 20000), field("ua1b", 90), field("ua1c", 1.8, UNREAL),
         field("umvs", 230), field("uabi", "", TEXT),
-        field("umdl", "units\\creeps\\GolemStatue\\GolemStatue", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
-        field("uclr", 255), field("uclg", 220), field("uclb", 120),
-        field("usca", 1.6, REAL),
+        field("umdl", "Infernal FerSZ.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTN_CR_SEGGOLEM.blp", TEXT),
+        field("uclr", 255), field("uclg", 225), field("uclb", 140),
+        field("usca", 2.15, REAL), field("ussc", 3.2, REAL),
         field("utub", "Titan guardian of the Uldaman map chamber. Boss armor (takes half damage from armies, full from heroes).", TEXT),
     ])
 
-    # nZjo: B2 Stitches (Duskwood IN-3, Abomination scale 1.6, speed 60)
+    # nZjo: B2 Stitches (Duskwood IN-3, 24p StygianHulkV2 scale 2.15)
     write_obj("UnitData", "nZjo", "uabo", [
         field("unam", "Stitches", TEXT), field("unsf", "(Boss B2)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
         field("udty", "divine", TEXT), field("udef", 0),
         field("uhpm", 20000), field("ua1b", 90), field("ua1c", 1.9, UNREAL),
         field("umvs", 150), field("uabi", "", TEXT),
-        field("usca", 1.6, REAL),
+        field("umdl", "war3mapImported\\StygianHulkV2.mdl", TEXT),
+        field("usca", 2.15, REAL), field("ussc", 3.2, REAL),
         field("utub", "The hermit's terrifying abomination marching on Darkshire. Boss armor.", TEXT),
     ])
 
-    # nZjp: B3 Mekgineer Thermaplugg (Gnomeregan IN-7 / DW-5, Tinker Robot / Gyrocopter scale 1.5)
+    # nZjp: B3 Mekgineer Thermaplugg (Gnomeregan IN-7 / DW-5, gilded Unit_DarkIronGolem scale 2.20)
     write_obj("UnitData", "nZjp", "ngir", [
         field("unam", "Mekgineer Thermaplugg", TEXT), field("unsf", "(Boss B3)", TEXT),
         field("urac", "creeps", TEXT), field("ufoo", 0),
         field("udty", "divine", TEXT), field("udef", 0),
         field("uhpm", 20000), field("ua1b", 90), field("ua1c", 1.8, UNREAL),
         field("umvs", 240), field("uabi", "", TEXT),
-        field("usca", 1.5, REAL),
+        field("umdl", "war3mapImported\\Unit_DarkIronGolem.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNMechanism.blp", TEXT),
+        field("uclr", 255), field("uclg", 210), field("uclb", 120),
+        field("usca", 2.20, REAL), field("ussc", 3.2, REAL),
         field("utub", "Usurper of Gnomeregan commanding six bomb chutes. Boss armor.", TEXT),
+    ])
+
+    # nZjz: B4 Immol'thar (Dire Maul, 24p Doomlord.mdx scale 2.35; invulnerable while any Arcane Pylon stands)
+    write_obj("UnitData", "nZjz", "npfl", [
+        field("unam", "Immol'thar", TEXT), field("unsf", "(Boss B4)", TEXT),
+        field("urac", "demon", TEXT), field("ufoo", 0),
+        field("udty", "divine", TEXT), field("udef", 0),
+        field("uhpm", 32000), field("ua1b", 130), field("ua1c", 1.9, UNREAL),
+        field("umvs", 250), field("uabi", "", TEXT),
+        field("umdl", "war3mapImported\\Doomlord.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNDoomlord.blp", TEXT),
+        field("usca", 2.35, REAL), field("ussc", 3.6, REAL),
+        field("utub", "Ancient void-hound imprisoned in Dire Maul behind four Arcane Pylons. Indestructible while any Pylon stands. Boss armor.", TEXT),
     ])
 
     # nZjq: Insurgent Raider (B 6.1 median: 1000 HP, 20 dps)
@@ -971,7 +1141,7 @@ def write_units():
         field("upru", 1), field("unsf", "(Mounted Skin)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 400),
-        field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZsb", TEXT), field("uhab", "AZj0,AZj1,AZjt,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrannRam.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp", TEXT),
@@ -1007,7 +1177,7 @@ def write_units():
         field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
         field("uhpm", 275), field("umvs", 255), field("uwal", 255.0, REAL), field("urun", 255.0, REAL),
-        field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
+        field("uabi", "AInv,AZsb", TEXT), field("uhab", "AZj0,AZj1,AZjt,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
@@ -1076,9 +1246,10 @@ def write_units():
         field("ua1b", 180), field("ua1c", 1.8, UNREAL), field("umvs", 260),
         field("usid", 1200), field("usin", 900),
         field("uabi", "", TEXT),
-        field("umdl", "units\\naga\\NagaSiren\\NagaSiren.mdl", TEXT),
+        field("umdl", "units\\naga\\HeroNagaSeaWitch\\HeroNagaSeaWitch.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNSeaWitch.blp", TEXT),
-        field("usca", 1.55, REAL),
+        field("uclr", 180), field("uclg", 210), field("uclb", 255),
+        field("usca", 2.10, REAL), field("ussc", 3.2, REAL),
     ])
 
     write_obj("UnitData", "nZjx", "nsel", [
@@ -1088,9 +1259,9 @@ def write_units():
         field("ua1b", 240), field("ua1c", 2.0, UNREAL), field("umvs", 220),
         field("usid", 1200), field("usin", 900),
         field("uabi", "", TEXT),
-        field("umdl", "units\\creeps\\SeaElemental\\SeaElemental.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSeaElemental.blp", TEXT),
-        field("usca", 1.9, REAL),
+        field("umdl", "war3mapImported\\SkyHydra.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNTriclyde.blp", TEXT),
+        field("usca", 2.35, REAL), field("ussc", 3.6, REAL),
     ])
 
     write_obj("UnitData", "nZjy", "ngst", [
@@ -1100,10 +1271,10 @@ def write_units():
         field("ua1b", 240), field("ua1c", 1.8, UNREAL), field("umvs", 250),
         field("usid", 1200), field("usin", 900),
         field("uabi", "", TEXT),
-        field("umdl", "units\\human\\HeroMountainKing\\HeroMountainKing.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp", TEXT),
-        field("uclr", 110), field("uclg", 110), field("uclb", 130),
-        field("usca", 1.7, REAL),
+        field("umdl", "Thane_BoneHorn.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHodir.blp", TEXT),
+        field("uclr", 155), field("uclg", 170), field("uclb", 195),
+        field("usca", 2.25, REAL), field("ussc", 3.4, REAL),
     ])
 
 
@@ -1160,6 +1331,7 @@ def write_items():
         ("IZjd", "Pocket Reactor", "Boss core dropped by Mekgineer Thermaplugg. Used at the Ironforge great forge to craft a Titan item."),
         ("IZje", "Tidestone of Golganneth", "Key item dropped by Commander Sivara. Unlocks the diving bell into dormant Nazjatar for Brann alone."),
         ("IZjf", "Abyssal Pearl", "Boss core dropped by the Blackwater Behemoth. Strongest core for the Ironforge great forge."),
+        ("IZjh", "Eye of Immol'thar", "Arcane demon core dropped by Immol'thar in Dire Maul. Used at the Ironforge great forge to craft any Titan item."),
     ]
     for code, name, tip in cores:
         write_obj("ItemData", code, "ches", [
@@ -1172,18 +1344,10 @@ def write_items():
             field("utub", tip, TEXT),
         ])
 
-
-    # IZj9: Surveyor's Kit (unlosable starter item in slot 2; replaces D Survey button, no charges)
-    write_obj("ItemData", "IZj9", "sreg", [
-        field("unam", "Surveyor's Kit", TEXT),
-        field("iabi", "AZj4", TEXT),
-        field("icid", "AIfs", TEXT),
-        field("igol", 0), field("ilum", 0),
-        field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
-        field("iico", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
-        field("utip", "Surveyor's Kit", TEXT),
-        field("utub", "Unlosable Explorers' League surveying tripod (no charges). Far (over 1400), Warmer (600-1400), Hot (under 600), or digs within 150. Works while mounted.", TEXT),
-    ])
+    # Retire old IZj9 (Surveyor's Kit now lives in T Explorer's Satchel)
+    old_kit = MAP / "ItemData" / "IZj9.json"
+    if old_kit.exists():
+        old_kit.unlink()
 
     # IZjg: Explorer's Field Flask (unlosable starter item in slot 3; 3 sips, refills at any League Workshop)
     write_obj("ItemData", "IZjg", "sreg", [
@@ -1197,26 +1361,28 @@ def write_items():
         field("utub", "Unlosable dwarven canteen (3 sips, or 5 with League Quartermaster). Restores 200 life and 60 mana over 10 s. Taking damage interrupts the sip. Refills at any League Workshop.", TEXT),
     ])
 
-    # Retire old IZ70..IZ7b bag proxy items (replaced by direct E/D command-bar abilities AZ70..AZ7c)
+    # Retire old IZ70..IZ7b bag proxy items and AZ7c starter Flash Powder (Flash Powder is now W Hero Skill)
     for old_proxy in (MAP / "ItemData").glob("IZ7*.json"):
         old_proxy.unlink()
+    old_az7c = MAP / "AbilityData" / "AZ7c.json"
+    if old_az7c.exists():
+        old_az7c.unlink()
 
-    # AZ70..AZ7c: command-bar unit abilities (aite=0, aher=0) dynamically added/removed on E (trinkets) and D (gear)
+    # AZ70..AZ7b: command-bar unit abilities (aite=0, aher=0) unified on D (1,1) for equipped 3.0 active gear & trinkets
     # (suffix, slot_key, x, y, name, cd, icon, order, tip)
     actives = [
-        ("0", "D", 2, 1, "Claw of Ironaya", 60.0, "BTNClawsOfAttack", "banish", "Gear [D]: Removes 1 Break Bar pip from a nearby boss (once per boss)."),
-        ("1", "E", 2, 2, "Flash Powder", 60.0, "BTNFlare", "cripple", "Trinket [E]: Enemies within 250 cannot attack for 1.25 s."),
-        ("2", "E", 2, 2, "Gnomish Net", 45.0, "BTNEnsnare", "ensnare", "Trinket [E]: Roots nearest non-hero enemy within 600 for 2.5 s."),
-        ("3", "E", 2, 2, "Stoneform Charm", 60.0, "BTNStoneForm", "howlofterror", "Trinket [E]: Takes 50% less damage for 3.5 s, cannot attack."),
-        ("4", "E", 2, 2, "Titan Key", 45.0, "BTNChestOfGold", "innerfire", "Trinket [E]: Removes 1 Break Bar pip from a boss within 700 (no cooldown if none nearby)."),
-        ("5", "E", 2, 2, "Signal Flare", 60.0, "BTNSpy", "faeriefire", "Trinket [E]: Reveals 1100 radius with True Sight for 12 s."),
-        ("6", "E", 2, 2, "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Trinket [E]: Hides up to 6 friendly non-combat units within 400 for 45 s."),
-        ("7", "E", 2, 2, "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Trinket [E]: Next Survey reveals the exact dig spot."),
-        ("8", "D", 2, 1, "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Gear [D]: Deals 180 damage to creeps within 250."),
-        ("9", "D", 2, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "shockwave", "Gear [D]: Dashes 350 forward along Brann's facing."),
-        ("a", "D", 2, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Gear [D]: Heals Brann and his companions by 25% max life."),
-        ("b", "D", 2, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Gear [D]: Removes harmful effects from Brann and his companions."),
-        ("c", "E", 2, 2, "Weathered Flash Powder", 60.0, "BTNFlare", "curse", "Starter Trinket [E]: Enemies within 250 cannot attack for 0.9 s. Replaced by any forged trinket."),
+        ("0", "D", 1, 1, "Claw of Ironaya", 60.0, "BTNClawsOfAttack", "banish", "Active [D]: Shatters 1 Boss Shield pip from a nearby boss (once per boss)."),
+        ("1", "D", 1, 1, "Flash Powder", 60.0, "BTNSparkFlare", "cripple", "Active [D]: Enemies within 250 cannot attack for 1.25 s."),
+        ("2", "D", 1, 1, "Gnomish Net", 45.0, "BTNEnsnare", "ensnare", "Active [D]: Roots nearest non-hero enemy within 600 for 2.5 s."),
+        ("3", "D", 1, 1, "Stoneform Charm", 60.0, "BTNStoneForm", "howlofterror", "Active [D]: Takes 50% less damage for 3.5 s, cannot attack."),
+        ("4", "D", 1, 1, "Titan Key", 45.0, "BTNChestOfGold", "innerfire", "Active [D]: Shatters 1 Boss Shield pip from a boss within 700 (refunds cooldown if none nearby)."),
+        ("5", "D", 1, 1, "Signal Flare", 60.0, "BTNSpy", "faeriefire", "Active [D]: Reveals 1100 radius with True Sight for 12 s."),
+        ("6", "D", 1, 1, "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Active [D]: Hides up to 6 friendly non-combat units within 400 for 45 s."),
+        ("7", "D", 1, 1, "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Active [D]: Next Survey reveals the exact dig spot."),
+        ("8", "D", 1, 1, "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Active [D]: Deals 180 damage to creeps within 250."),
+        ("9", "D", 1, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "shockwave", "Active [D]: Dashes 350 forward along Brann's facing."),
+        ("a", "D", 1, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Active [D]: Heals Brann and his companions by 25% max life."),
+        ("b", "D", 1, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Active [D]: Removes harmful effects from Brann and his companions."),
     ]
     for suf, key, bx, by, name, cd, icon, order, tip in actives:
         aid = f"AZ7{suf}"
@@ -1246,47 +1412,47 @@ def write_patch3_talents():
     # across both Patch 3.0 native talent window and League Panel Talents tab, plus modest native 3.0 secondary stats.
     talents = [
         # Row 1 (Lv 3): Opening Moves
-        ("AZ80", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp", "Rain of Lead",
-         "+3% Ability Speed. Attacks reduce Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players). Q deals +300 bonus Hero damage vs Bosses/Break Bars/Weak Points (+100 vs creeps, +40 vs players)."),
+        ("AZ80", "AEev", "ReplaceableTextures\\CommandButtons\\BTNExplosiveShot.blp", "Rain of Lead",
+         "|cffffcc00+3% Ability Speed.|r|nAttacks cut Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players).|nQ deals +300 Hero dmg vs Bosses (+100 creeps, +40 players)."),
         ("AZ81", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHumanArmorUpThree.blp", "Dwarven Grit",
-         "+6 Armor, +6% Resolve, +3% Spell Resistance. Reduces damage from boss telegraphs, beams and traps by 25%, creep attacks by 10%, and player attacks by 5%."),
+         "|cffffcc00+6 Armor, +6% Resolve, +3% Spell Resistance.|r|nReduces boss telegraph/beam/trap dmg by 25%, creep attacks by 10%, and player attacks by 5%."),
         ("AZ82", "AEev", "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp", "Bronzebeard's Bond",
-         "+4% Spell Resistance. Bronzebeard's Bear lasts 70 s (up from 40 s), moves 15% faster, auto-Provokes creeps/bosses every 8 s, and Bear Stomp slows hit foes by 30% for 4 s."),
+         "|cffffcc00+4% Spell Resistance.|r|nBronzebeard's Bear lasts 70 s (up from 40 s) and moves 15% faster.|nAuto-Provokes nearby foes every 8 s and Bear Stomp slows by 30% for 4 s."),
         # Row 2 (Lv 6): Boss-Hunter's Craft
-        ("AZ83", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCriticalStrike.blp", "Crack the Shell",
-         "+5% Critical Damage. +40% damage vs Boss armor (+15% vs creeps, +8% vs players). Every 4th shot shatters for 3% max HP vs Bosses (max 900), +90 vs creeps, or +45 vs players."),
-        ("AZ84", "AEev", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", "Weak Point Savant",
-         "+3% Spell Amp. Weak Points last +3 s (7 s), Brann's burst rises to 8% max HP, and allies deal +50%. Q also marks targets Exposed for 4 s (+15% damage vs creeps, +8% vs players)."),
+        ("AZ83", "AEev", "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp", "Serrated Traps",
+         "|cffffcc00+5% Critical Damage.|r|n+40% Boss / +15% creep / +8% player dmg; 4th shot shatters (3% Boss HP max 900, +90/+45).|nSteel Trap [E] allows 3 active traps and bleeds +35% harder."),
+        ("AZ84", "AEev", "ReplaceableTextures\\CommandButtons\\BTNFlash.blp", "Blinding Flash",
+         "|cffffcc00+3% Spell Amp.|r|nWeak Points last +3 s (8% Brann burst, +50% allies).|nBlunderbuss [Q] and Flash Powder [W] mark foes Exposed (+15% PvE / +8% PvP dmg taken for 4 s)."),
         ("AZ85", "AEev", "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp", "Runed Hide",
-         "+5% Spell Resistance. Bronzebeard's Bear gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."),
+         "|cffffcc00+5% Spell Resistance.|r|nBronzebeard's Bear gains +45% HP and takes 40% less boss beam/AoE dmg.|nReflects 35% melee damage to bosses/creeps (15% to players)."),
         # Row 3 (Lv 9): Expedition Mastery
-        ("AZ86", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", "Master Archaeologist",
-         "+4% Mana Efficiency. Surveyor's Kit cooldown halved (1.5 s, or 1.0 s with Goggles), passive glitter from 550 (+300 Kaldorei), 30% chance of a second relic per dig, and +50% dig XP."),
+        ("AZ86", "AEev", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", "Master Archaeologist",
+         "|cffffcc00+4% Mana Efficiency.|r|nSurvey cooldown halved (1.5 s, or 1.0 s with Goggles) and passive glitter from 550 (+300 Kaldorei).|n30% chance of a second relic per dig and +50% dig XP."),
         ("AZ87", "AEev", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", "League Quartermaster",
-         "+4% Ability Speed. Contracts award +1 bonus Favor, travel routes are 40% faster, and Field Flask holds 5 stronger sips (250 HP / 75 Mana) and refills beside your Beacon."),
-        ("AZ88", "AEev", "ReplaceableTextures\\CommandButtons\\BTNBootsOfSpeed.blp", "Trailblazer",
-         "+8% Resolve, +30 base move speed, Saddle Up channel -1 s (min 1 s), mount cooldown halved (4 s), and hits under 40 damage do not dismount Brann."),
+         "|cffffcc00+4% Ability Speed.|r|nContracts award +1 bonus Favor and travel routes are 40% faster.|nField Flask holds 5 stronger sips (250 HP / 75 Mana) and refills beside your Beacon."),
+        ("AZ88", "AEev", "ReplaceableTextures\\CommandButtons\\BTNOrcRam.blp", "Trailblazer",
+         "|cffffcc00+8% Resolve, +30 Move Speed.|r|nSaddle Up channel -1 s (min 1 s) and mount cooldown halved (4 s).|nHits under 40 damage do not dismount Brann."),
         # Row 4 (Lv 12): Companion Specialists (Mutually Exclusive — fight alongside Bronzebeard's Bear!)
         ("AZ89", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHatchingEgg.blp", "Brann's Epic Egg",
-         "+4% Critical Chance. Keeps Rhythmic Volley (same target stacks +8% AS & +10% Boss / +4% creep / +2% player dmg, max 5). Calling your Bear also hatches a Devilsaur [Damage] with Savage Rend (+15% PvE / +8% PvP vulnerability) and Primal Bite on Bear Stomp."),
+         "|cffffcc00+4% Critical Chance.|r|nConsecutive hits stack +8% AS & +10% Boss (+4% creep / +2% player) dmg (max 5).|nCalling your Bear also hatches a Devilsaur [Damage] with Savage Rend and Primal Bite."),
         ("AZ8a", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHealCannon.blp", "Glibb, Loyal Ape",
-         "+3% Spell Vamp, +3% Lifesteal. Keeps Explorer's Resilience (Second Wind below 40% HP + lifesteal). Calling your Bear also summons Glibb [Heal/Support], a ranged ape who heals allies 4% max HP every 3 s, cleanses every 9 s, and cheers for a 10% burst heal on Bear Stomp."),
+         "|cffffcc00+3% Spell Vamp, +3% Lifesteal.|r|nSecond Wind below 40% HP (28% heal + cleanse, 65 s ICD) + PvE/PvP lifesteal.|nCalling your Bear also summons Glibb [Heal/Support] (4% AoE heal/3 s, cleanse, Wild Cheer)."),
         ("AZ8b", "AEev", "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp", "Clockwork Guardian",
-         "+5% Ability Speed, +6% Mana Efficiency. Calling your Bear also summons a Clockwork Guardian [Utility] with True Sight, a second boss-beam blocker, Static Field 30% slow pulses every 6 s, and EMP Shock on Bear Stomp."),
+         "|cffffcc00+5% Ability Speed, +6% Mana Efficiency.|r|nCalling your Bear also summons a Clockwork Guardian [Utility] with True Sight and a 2nd beam blocker.|nPulses 30% Static Field slow every 6 s and triggers EMP Shock on Bear Stomp."),
         # Row 5 (Lv 15): Veteran's Edge
         ("AZ8c", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMarksmanship.blp", "Marksmanship",
-         "+6% Critical Chance, +4% Spell Crit. 20% chance on attacks to fire a Vital Shot dealing 2.75x damage vs Bosses, 2.0x vs creeps, and 1.35x vs player units and heroes."),
+         "|cffffcc00+6% Critical Chance, +4% Spell Crit.|r|n20% chance on attacks to fire a Vital Shot dealing 2.75x vs Bosses, 2.0x vs creeps, and 1.35x vs player units."),
         ("AZ8d", "AEev", "ReplaceableTextures\\CommandButtons\\BTNEvasion.blp", "Heightened Reflexes",
-         "+4% Evasion, +3% Attack Speed. 18% dodge vs physical attacks; dodging makes your next Q within 5 s cost 0 mana, deal +40% PvE (+15% player) damage, and stun creeps +0.6 s (heroes +0.15 s)."),
+         "|cffffcc00+4% Evasion, +3% Attack Speed.|r|n18% dodge vs physical attacks.|nDodging makes your next Q within 5 s cost 0 mana, deal +40% PvE (+15% PvP) dmg, and stun longer."),
         ("AZ8e", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDefend.blp", "Loyal Protector",
-         "+7% Spell Resistance. Within 650 of a living companion, 35% of damage to Brann redirects to it. When a companion expires or falls, a pulse heals Brann and nearby allies for 20% max HP."),
+         "|cffffcc00+7% Spell Resistance.|r|nWithin 650 of a living companion, 35% of damage to Brann redirects to it.|nWhen a companion falls or expires, allies within 550 heal for 20% max HP."),
         # Row 6 (Lv 18): Heart of the Alliance
         ("AZ8f", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp", "Field Hospital",
-         "+5% Spell Amp, +4% Spell Vamp. Expedition Beacon heals up to 16 allies at +60% rate, and continues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."),
-        ("AZ8g", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCommand.blp", "Explorer's Banner",
-         "+6% Attack Speed, +4% Spell Amp. Allies in Beacon light gain +15% attack speed and deal +25% damage vs Boss armor (+10% vs creeps, +6% vs players)."),
+         "|cffffcc00+5% Spell Amp, +4% Spell Vamp.|r|nExpedition Beacon heals up to 16 allies at +60% rate.|nContinues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."),
+        ("AZ8g", "AEev", "ReplaceableTextures\\CommandButtons\\BTNBombardment.blp", "Sky-Captain's Salvo",
+         "|cffffcc00+6% Attack Speed, +4% Spell Amp.|r|nAllies in Beacon light gain +15% AS and +25% Boss / +10% creep / +6% player dmg.|nGyrocopter Air Strike [R] delay drops from 5 s to 3.5 s with +25% carpet bomb damage."),
         ("AZ8h", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMassTeleport.blp", "Leave No Dwarf Behind",
-         "+6% Ability Speed, +10% Resolve. Beacon Recall [W] brings up to 5 nearby allied units (within 400) with Brann, cuts channel to 2.5 s, and grants +20% speed for 2 s on arrival."),
+         "|cffffcc00+6% Ability Speed, +10% Resolve.|r|nBeacon Recall brings up to 5 nearby allied units (within 400) with Brann.|nCuts channel to 2.5 s and grants +20% move speed for 2 s on arrival."),
     ]
     for code, base, icon, name, tip in talents:
         write_obj("AbilityData.patch3", code, base, [
@@ -1371,8 +1537,6 @@ def write_patch3_items():
         ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D]): +5% Resolve. Dashes 350 forward in a line (40 s cd).", "AIR5"),
         ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D]): +2% Spell Vamp. Healing pulse + 250 personal light.", "ASVw"),
         ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D]): +3% Spell Resistance. Removes harmful effects from Brann and companions.", "ASRw"),
-        # Starter trinket (equipped on E at game start, replaced by any forged trinket)
-        ("IZ1y", "eigc", "Weathered Flash Powder", "Starter Trinket (Active [E]): Enemies within 250 cannot attack for 0.9 s (60 s cd).", ""),
     ]
     for code, base, name, tip, iabi in equip_items:
         write_obj("ItemData.patch3", code, base, [

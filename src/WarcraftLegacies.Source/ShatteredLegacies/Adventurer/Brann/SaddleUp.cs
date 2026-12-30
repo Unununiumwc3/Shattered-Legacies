@@ -165,13 +165,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AdventurerConfig.EnsureIds();
       var gryph = AdventurerState.GryphonUnlocked && AdventurerState.UseGryphonMount;
       BlzSetAbilityIcon(AdventurerConfig.SaddleUpId, gryph
-        ? "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp"
-        : "ReplaceableTextures\\CommandButtons\\BTNBrannRam.blp");
+        ? "ReplaceableTextures\\CommandButtons\\BTNGryphonUp.BLP"
+        : "ReplaceableTextures\\CommandButtons\\BTNOrcRam.blp");
       BlzSetAbilityTooltip(AdventurerConfig.SaddleUpId,
-        gryph ? "Saddle Up: Gryphon [|cffffcc00F|r]" : "Saddle Up: Ram [|cffffcc00F|r]", 0);
+        gryph ? "Saddle Up: Gryphon [|cffffcc00A|r]" : "Saddle Up: Ram [|cffffcc00A|r]", 0);
       var cdText = I2S(R2I(BrannTalents.MountCooldownSec()));
       BlzSetAbilityExtendedTooltip(AdventurerConfig.SaddleUpId, gryph
-        ? "After a channel, Brann takes flight on his Wildhammer gryphon at 440 speed (" + cdText + " s cooldown after landing). Switch mount in the Explorers' League panel."
+        ? "After a channel, Brann takes flight on his Wildhammer gryphon at 440 speed (" + cdText + " s cooldown after landing). Use Switch Mount [S] inside Explorer's Satchel to swap."
         : "After a channel, Brann rides his Ironforge ram at 400 speed until he attacks, casts or takes damage (" + cdText + " s cooldown after dismounting, 1 s if interrupted).",
         0);
     }

@@ -1,0 +1,353 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZjt",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 4
+    },
+    {
+      "Id": "arlv",
+      "Value": 1
+    },
+    {
+      "Id": "alsk",
+      "Value": 2
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Steel Trap"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp"
+    },
+    {
+      "Id": "arar",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 2
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "arpx",
+      "Value": 2
+    },
+    {
+      "Id": "arpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "arhk",
+      "Type": 3,
+      "Value": "E"
+    },
+    {
+      "Id": "aret",
+      "Type": 3,
+      "Value": "Learn Steel Trap - [|cffffcc00Level %d|r]"
+    },
+    {
+      "Id": "arut",
+      "Type": 3,
+      "Value": "Tosses a mechanical bear trap that arms after 0.75 s (lasts 45 s, max 2 active, 3 with Serrated Traps). Snaps shut on approaching enemies for burst Hero damage, a 6 s Bleed DoT (50% vs players), and a 30% slow.|n|cffffcc00Level 1|r - 60 burst + 20/s bleed (180 total).|n|cffffcc00Level 2|r - 100 burst + 35/s bleed (310 total).|n|cffffcc00Level 3|r - 140 burst + 50/s bleed (440 total).|n|cffffcc00Level 4|r - 180 burst + 65/s bleed (570 total)."
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 2,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 3,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 4,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 2,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 3,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 4,
+      "Pointer": 2,
+      "Value": 2
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 2,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 3,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 4,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 1,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 2,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 3,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 4,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 1,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 2,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 3,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 4,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 1,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "web"
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 2,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "web"
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 3,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "web"
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 4,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "web"
+    },
+    {
+      "Id": "aran",
+      "Level": 1,
+      "Type": 2,
+      "Value": 550.0
+    },
+    {
+      "Id": "aran",
+      "Level": 2,
+      "Type": 2,
+      "Value": 550.0
+    },
+    {
+      "Id": "aran",
+      "Level": 3,
+      "Type": 2,
+      "Value": 550.0
+    },
+    {
+      "Id": "aran",
+      "Level": 4,
+      "Type": 2,
+      "Value": 550.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 14.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 2,
+      "Type": 2,
+      "Value": 13.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 3,
+      "Type": 2,
+      "Value": 12.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 4,
+      "Type": 2,
+      "Value": 11.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 55
+    },
+    {
+      "Id": "amcs",
+      "Level": 2,
+      "Value": 60
+    },
+    {
+      "Id": "amcs",
+      "Level": 3,
+      "Value": 65
+    },
+    {
+      "Id": "amcs",
+      "Level": 4,
+      "Value": 70
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Steel Trap - [|cffffcc00Level 1|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 2,
+      "Type": 3,
+      "Value": "Steel Trap - [|cffffcc00Level 2|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 3,
+      "Type": 3,
+      "Value": "Steel Trap - [|cffffcc00Level 3|r]"
+    },
+    {
+      "Id": "atp1",
+      "Level": 4,
+      "Type": 3,
+      "Value": "Steel Trap - [|cffffcc00Level 4|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Places a mechanical trap that snaps for 60 Hero damage, bleeds 20/s for 6 s, and slows by 30% for 3 s (max 2 traps)."
+    },
+    {
+      "Id": "aub1",
+      "Level": 2,
+      "Type": 3,
+      "Value": "Places a mechanical trap that snaps for 100 Hero damage, bleeds 35/s for 6 s, and slows by 30% for 3 s (max 2 traps)."
+    },
+    {
+      "Id": "aub1",
+      "Level": 3,
+      "Type": 3,
+      "Value": "Places a mechanical trap that snaps for 140 Hero damage, bleeds 50/s for 6 s, and slows by 30% for 3 s (max 2 traps)."
+    },
+    {
+      "Id": "aub1",
+      "Level": 4,
+      "Type": 3,
+      "Value": "Places a mechanical trap that snaps for 180 Hero damage, bleeds 65/s for 6 s, and slows by 30% for 3 s (max 2 traps)."
+    }
+  ]
+}

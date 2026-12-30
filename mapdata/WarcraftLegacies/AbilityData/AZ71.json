@@ -25,25 +25,25 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann E)"
+      "Value": "(Brann D)"
     },
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSparkFlare.blp"
     },
     {
       "Id": "abpx",
-      "Value": 2
+      "Value": 1
     },
     {
       "Id": "abpy",
-      "Value": 2
+      "Value": 1
     },
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "E"
+      "Value": "D"
     },
     {
       "Id": "Ncl1",
@@ -99,13 +99,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Flash Powder [|cffffcc00E|r]"
+      "Value": "Flash Powder [|cffffcc00D|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Trinket [E]: Enemies within 250 cannot attack for 1.25 s."
+      "Value": "Active [D]: Enemies within 250 cannot attack for 1.25 s."
     }
   ]
 }

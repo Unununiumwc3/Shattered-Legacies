@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Crack the Shell"
+      "Value": "Serrated Traps"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNCriticalStrike.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTrap_of_Ice.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Crack the Shell"
+      "Value": "Serrated Traps"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+5% Critical Damage. +40% damage vs Boss armor (+15% vs creeps, +8% vs players). Every 4th shot shatters for 3% max HP vs Bosses (max 900), +90 vs creeps, or +45 vs players."
+      "Value": "|cffffcc00+5% Critical Damage.|r|n+40% Boss / +15% creep / +8% player dmg; 4th shot shatters (3% Boss HP max 900, +90/+45).|nSteel Trap [E] allows 3 active traps and bleeds +35% harder."
     }
   ]
 }

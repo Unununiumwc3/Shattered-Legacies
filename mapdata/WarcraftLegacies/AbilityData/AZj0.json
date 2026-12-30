@@ -34,12 +34,12 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNExplosiveShot.blp"
     },
     {
       "Id": "arar",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNExplosiveShot.blp"
     },
     {
       "Id": "abpx",
@@ -75,7 +75,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Fires a heavy concussive blast at a target, dealing Hero damage and briefly stunning it (0.4 s units, 0.25 s heroes). Interrupts channels and breaks 1 Break Bar pip or strikes a boss Weak Point.|n|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown."
+      "Value": "Fires a heavy explosive blunderbuss blast at a target, dealing Hero damage and briefly stunning it (0.4 s units, 0.25 s heroes). Interrupts channels, shatters 1 Boss Shield pip, and triggers boss Weak Points.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown."
     },
     {
       "Id": "Ncl1",
@@ -377,25 +377,25 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Fires a concussive shot dealing 100 Hero damage and stunning for 0.4 s (0.25 s on heroes). Removes 1 Break Bar pip on bosses."
+      "Value": "Fires an explosive shot dealing 100 Hero damage and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
     },
     {
       "Id": "aub1",
       "Level": 2,
       "Type": 3,
-      "Value": "Fires a concussive shot dealing 160 Hero damage and stunning for 0.4 s (0.25 s on heroes). Removes 1 Break Bar pip on bosses."
+      "Value": "Fires an explosive shot dealing 160 Hero damage and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
     },
     {
       "Id": "aub1",
       "Level": 3,
       "Type": 3,
-      "Value": "Fires a concussive shot dealing 220 Hero damage and stunning for 0.4 s (0.25 s on heroes). Removes 1 Break Bar pip on bosses."
+      "Value": "Fires an explosive shot dealing 220 Hero damage and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
     },
     {
       "Id": "aub1",
       "Level": 4,
       "Type": 3,
-      "Value": "Fires a concussive shot dealing 280 Hero damage and stunning for 0.4 s (0.25 s on heroes). Removes 1 Break Bar pip on bosses."
+      "Value": "Fires an explosive shot dealing 280 Hero damage and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
     }
   ]
 }

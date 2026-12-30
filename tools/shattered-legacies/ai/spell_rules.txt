@@ -114,12 +114,17 @@ AZam   skip     -      -    -       -      Digestive Acid (Iso'rath, 0.87.0 N8):
 AZap   instant  enemy  2    450     -      Bone Spike (Lord Marrowgar, 0.88.3): 360-degree Impale ring + stun
 AZaq   instant  enemy  2    325     -      Cold Flame (Lord Marrowgar, 0.88.3): self-heal + AoE blue flamestrike
 AZj0   skip     -      -    -       -      Concussive Blunderbuss (Brann, 0.89.0): cast by Adventurer/Slot/SupportHero.cs
-AZj1   skip     -      -    -       -      Expedition Beacon (Brann, 0.89.0): placed by Adventurer/Slot/SupportHero.cs
-AZj3   skip     -      -    -       -      Awaken Titan Watcher (Brann, 0.89.0): summoned by Adventurer/Slot/SupportHero.cs
-AZj4   skip     -      -    -       -      Survey (Brann, 0.89.0): human-only dig survey tripod
-AZj5   skip     -      -    -       -      Saddle Up (Brann, 0.89.0): human-only mount channel
+AZj1   skip     -      -    -       -      Flash Powder (Brann W, 0.89.4): AoE disarm cast by Adventurer/Slot/SupportHero.cs
+AZjt   skip     -      -    -       -      Steel Trap (Brann E, 0.89.4): bear trap cast by Adventurer/Slot/SupportHero.cs
+AZj3   skip     -      -    -       -      Gyrocopter Air Strike (Brann R, 0.89.4): cast by Adventurer/Slot/SupportHero.cs
+AZjw   skip     -      -    -       -      Call Bronzebeard's Bear (Brann Satchel Q, 0.89.4): cast by SupportHero.cs
+AZjx   skip     -      -    -       -      Expedition Beacon (Brann Satchel W, 0.89.4): placed by SupportHero.cs
+AZj4   skip     -      -    -       -      Survey (Brann Satchel E, 0.89.0): human-only dig survey
+AZjy   skip     -      -    -       -      Dig Here (Brann Satchel R, 0.89.4): human-only dig button
+AZj5   skip     -      -    -       -      Saddle Up (Brann Satchel A, 0.89.0): human-only mount channel
+AZjz   skip     -      -    -       -      Switch Mount (Brann Satchel S, 0.89.4): human-only mount toggle
 AZj6   instant  enemy  2    320     -      Bear Stomp (Brann Bear, 0.89.4): AoE creep stun / Break Bar pip
-AZjq   skip     -      -    -       -      Stout Brew (Brann Bear, 0.89.4): auto-cast by BrannTalentHooks below 55% HP
+AZjq   skip     -      -    -       -      Wild Regeneration (Brann Bear, 0.89.4): auto-cast by BrannTalentHooks below 55% HP
 AZj7   skip     -      -    -       -      Recall Brann (Expedition Beacon, 0.89.0): human-only recall channel
 AZja   skip     -      -    -       -      Commission Explorers' League (Hourglass, 0.89.0): human contract dialog
 AZjc   skip     -      -    -       -      Cloak of Shadows (Brann gadget, 0.89.0): human convoy stealth item
@@ -127,8 +132,8 @@ AZ5t   skip     -      -    -       -      Dig (League Workshop, 0.89.2): human 
 AZ5u   skip     -      -    -       -      Odd Job (League Workshop, 0.89.2): human button
 AZ5v   skip     -      -    -       -      Forge Specialty (League Workshop, 0.89.2): human button
 AZ68   skip     -      -    -       -      Talk (Explorers' League NPCs, 0.89.2): human button
-AZjk   skip     -      -    -       -      Recall to Beacon (Brann, 0.89.3): human-only beacon recall
-AZjl   skip     -      -    -       -      Titan Slam (Brann, 0.89.3): triggers Watcher slam via hero command bar
+AZjk   skip     -      -    -       -      Recall to Beacon (Brann Satchel W, 0.89.3): human-only beacon recall
+AZjl   skip     -      -    -       -      Bear Stomp (Brann Satchel Q, 0.89.4): triggers Bear stomp via satchel slot
 AZje   skip     -      -    -       -      Rocket Strike (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjf   skip     -      -    -       -      Laser Barrage (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjg   skip     -      -    -       -      Proximity Mines (V0-L7R-0N, 0.89.0): human-piloted titan

@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+5% Spell Amp, +4% Spell Vamp. Expedition Beacon heals up to 16 allies at +60% rate, and continues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."
+      "Value": "|cffffcc00+5% Spell Amp, +4% Spell Vamp.|r|nExpedition Beacon heals up to 16 allies at +60% rate.|nContinues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."
     }
   ]
 }

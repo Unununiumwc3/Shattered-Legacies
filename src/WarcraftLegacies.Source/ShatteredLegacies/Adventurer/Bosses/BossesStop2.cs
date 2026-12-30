@@ -357,7 +357,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         if (heroAlive && AdventurerUtil.DistSq(hx, hy, cx, cy) <= 140f * 140f)
         {
           CloseChute(i);
-          DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", cx, cy));
+          DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl", cx, cy));
           if (enc.Clock - _b3LastCloseAt <= 5f)
           {
             _b3RecentCloses++;

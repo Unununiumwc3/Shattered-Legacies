@@ -73,7 +73,6 @@ IZj5	main	used	Highborne Relic	ches	Campaign	ReplaceableTextures\CommandButtons\
 IZj6	main	used	Tol'vir Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
 IZj7	main	used	Lost Kingdoms Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
 IZj8	main	used	Titan Relic	ches	Campaign	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-	-
-IZj9	main	used	Surveyor's Kit	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	AZj4	-
 IZja	main	used	Cloak of Shadows	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	AZjc	-
 IZjb	main	used	Lens of the Makers	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjc	main	used	Stitched Heart	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
@@ -81,6 +80,7 @@ IZjd	main	used	Pocket Reactor	ches	Campaign	ReplaceableTextures\CommandButtons\B
 IZje	main	used	Tidestone of Golganneth	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjf	main	used	Abyssal Pearl	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjg	main	used	Field Flask	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	AZjm	-
+IZjh	main	used	Eye of Immol'thar	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZk0	main	used	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	AZkh	oZkb,oZo0
 IZk1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZki	oZkb,oZo0
 IZm0	main	used	Summon Cultist	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNEbonBladePeasant.blp	AZm9	uZm0

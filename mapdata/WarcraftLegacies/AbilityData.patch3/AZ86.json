@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpy.blp"
     },
     {
       "Id": "abpx",
@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+4% Mana Efficiency. Surveyor's Kit cooldown halved (1.5 s, or 1.0 s with Goggles), passive glitter from 550 (+300 Kaldorei), 30% chance of a second relic per dig, and +50% dig XP."
+      "Value": "|cffffcc00+4% Mana Efficiency.|r|nSurvey cooldown halved (1.5 s, or 1.0 s with Goggles) and passive glitter from 550 (+300 Kaldorei).|n30% chance of a second relic per dig and +50% dig XP."
     }
   ]
 }

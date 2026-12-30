@@ -1,6 +1,6 @@
 {
   "OldId": "ANcl",
-  "NewId": "AZ7c",
+  "NewId": "AZjw",
   "Unk": [
     0
   ],
@@ -10,31 +10,27 @@
       "Value": 0
     },
     {
-      "Id": "aite",
-      "Value": 0
-    },
-    {
       "Id": "alev",
       "Value": 1
     },
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Weathered Flash Powder"
+      "Value": "Call Bronzebeard's Bear"
     },
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann E)"
+      "Value": "(Satchel Q)"
     },
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp"
     },
     {
       "Id": "abpx",
-      "Value": 2
+      "Value": 0
     },
     {
       "Id": "abpy",
@@ -43,7 +39,7 @@
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "E"
+      "Value": "Q"
     },
     {
       "Id": "Ncl1",
@@ -56,7 +52,7 @@
       "Id": "Ncl2",
       "Level": 1,
       "Pointer": 2,
-      "Value": 0
+      "Value": 2
     },
     {
       "Id": "Ncl3",
@@ -82,30 +78,36 @@
       "Level": 1,
       "Pointer": 6,
       "Type": 3,
-      "Value": "curse"
+      "Value": "summongrizzly"
+    },
+    {
+      "Id": "aran",
+      "Level": 1,
+      "Type": 2,
+      "Value": 500.0
     },
     {
       "Id": "acdn",
       "Level": 1,
       "Type": 2,
-      "Value": 60.0
+      "Value": 90.0
     },
     {
       "Id": "amcs",
       "Level": 1,
-      "Value": 0
+      "Value": 75
     },
     {
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Weathered Flash Powder [|cffffcc00E|r]"
+      "Value": "Call Bronzebeard's Bear [|cffffcc00Q|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Starter Trinket [E]: Enemies within 250 cannot attack for 0.9 s. Replaced by any forged trinket."
+      "Value": "Calls Bronzebeard's Brown Bear for 40 s (auto-scales HP, damage, armor and size at Hero Lv 1 / 6 / 12 / 18). Tanks, blocks boss beams, casts Bear Stomp, and unlocks Thick Dwarven Hide (Lv 6) and Earthshaker Slam (Lv 12)."
     }
   ]
 }

@@ -26,8 +26,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     private static bool _volleyVsPlayer;
     private static float _volleyExpiresAt;
 
-    // Weak Point Savant: Q marks targets Exposed for 4 s
+    // Weak Point Savant: Q & W mark targets Exposed for 4 s
     private static Dictionary<unit, float> _exposedUntil = new();
+
+    // Flash Powder [W]: Bosses hit deal 25% less damage for 3 s
+    private static Dictionary<unit, float> _bossFlashedUntil = new();
 
     // Explorer's Resilience: Second Wind HoT & ICD
     private static float _secondWindReadyAt = -99f;
@@ -80,6 +83,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _volleyVsPlayer = false;
       _volleyExpiresAt = 0f;
       _exposedUntil.Clear();
+      _bossFlashedUntil.Clear();
       _secondWindReadyAt = -99f;
       _secondWindEndsAt = 0f;
       _empoweredQUntil = 0f;
@@ -115,6 +119,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         _exposedUntil[target] = AdventurerState.Clock + 4.0f;
       }
+    }
+
+    internal static void MarkBossFlashed(unit boss)
+    {
+      if (boss != null)
+      {
+        _bossFlashedUntil[boss] = AdventurerState.Clock + 3.0f;
+      }
+    }
+
+    internal static float BossFlashedFactor(unit src)
+    {
+      if (src == null || _bossFlashedUntil.Count == 0)
+      {
+        return 1.0f;
+      }
+
+      if (_bossFlashedUntil.TryGetValue(src, out var until) && AdventurerState.Clock < until)
+      {
+        return 0.75f;
+      }
+
+      return 1.0f;
     }
 
     internal static bool HasAnyExposed() => _exposedUntil.Count > 0;
@@ -612,7 +639,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
       }
 
-      // Cleanup expired Exposed entries
+      // Cleanup expired Exposed & Boss Flash entries
       if (_exposedUntil.Count > 0)
       {
         var keys = new List<unit>(_exposedUntil.Keys);
@@ -621,6 +648,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           if (!AdventurerUtil.IsAlive(keys[i]) || now >= _exposedUntil[keys[i]])
           {
             _exposedUntil.Remove(keys[i]);
+          }
+        }
+      }
+
+      if (_bossFlashedUntil.Count > 0)
+      {
+        var fkeys = new List<unit>(_bossFlashedUntil.Keys);
+        for (var i = 0; i < fkeys.Count; i++)
+        {
+          if (!AdventurerUtil.IsAlive(fkeys[i]) || now >= _bossFlashedUntil[fkeys[i]])
+          {
+            _bossFlashedUntil.Remove(fkeys[i]);
           }
         }
       }

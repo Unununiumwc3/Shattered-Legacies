@@ -21,7 +21,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann R)"
+      "Value": "(Satchel Q)"
     },
     {
       "Id": "aart",
@@ -30,7 +30,7 @@
     },
     {
       "Id": "abpx",
-      "Value": 3
+      "Value": 0
     },
     {
       "Id": "abpy",
@@ -39,7 +39,7 @@
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "R"
+      "Value": "Q"
     },
     {
       "Id": "Ncl1",
@@ -95,13 +95,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Bear Stomp [|cffffcc00R|r]"
+      "Value": "Bear Stomp [|cffffcc00Q|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Commands Bronzebeard's Bear to stomp, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect."
+      "Value": "Commands Bronzebeard's Bear to stomp, shattering 1 Boss Shield pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect."
     }
   ]
 }

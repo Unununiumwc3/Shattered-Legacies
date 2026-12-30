@@ -66,17 +66,22 @@
     {
       "Id": "umdl",
       "Type": 3,
-      "Value": "units\\creeps\\SeaElemental\\SeaElemental.mdl"
+      "Value": "war3mapImported\\SkyHydra.mdl"
     },
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNSeaElemental.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTriclyde.blp"
     },
     {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.9
+      "Value": 2.35
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.6
     }
   ]
 }

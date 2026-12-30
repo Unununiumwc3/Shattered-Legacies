@@ -10,8 +10,8 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2240 | 27 | 491 | 1047 | 391 | 67 | 276 |
-| abilities | 1992 | 99 | 709 | 504 | 244 | 256 | 255 |
+| units | 2244 | 27 | 491 | 1047 | 391 | 67 | 276 |
+| abilities | 1998 | 99 | 709 | 504 | 244 | 256 | 255 |
 | upgrades | 647 | 0 | 147 | 133 | 72 | 37 | 9 |
 | items | 141 | 14 | 80 | 29 | 3 | 19 | 208 |
 
@@ -136,7 +136,7 @@ Status `24p only` = the id is free in the main map; `different` = the id is take
 | `ngrw` | Green Dragon Whelp | unit | stock |  |  | 24p only |
 | `ngdk` | Green Drake | unit | stock |  |  | 24p only |
 | `nmit` | Icetusk Mammoth | unit | stock |  |  | 24p only |
-| `n04R` | Immol'thar | unit | 24p |  |  | different |
+| `n04R` | Immol'thar | unit | main |  |  | different |
 | `ninm` | Infernal Machine | unit | stock |  |  | 24p only |
 | `nsw1` | Lesser Spirit Beast (Level 1) | unit | stock |  |  | 24p only |
 | `nmgw` | Magnataur Warrior | unit | stock |  |  | 24p only |
@@ -287,7 +287,7 @@ Status `24p only` = the id is free in the main map; `different` = the id is take
 | `hbot` | Alliance Transport Ship (Alliance) | unit | stock | h03H,h06D,h076,h077,h07D,h07W,hshy |  | different |
 | `h0A6` | Anvilrage Guardsman (Ironforge) | unit | main | h07C |  | 24p only |
 | `h08J` | Arbalest (scarlet) | unit | 24p | h081 |  | 24p only |
-| `h01M` | Baelgun Flamebeard (Khaz Modan-Demi) | unit | 24p | h07B |  | 24p only |
+| `h01M` | Baelgun Flamebeard (Khaz Modan-Demi) | unit | main | h07B |  | 24p only |
 | `hbsh` | Battleship (Alliance) | unit | stock | h03H,h06D,h076,h077,h07D,hshy |  | 24p only |
 | `h0A7` | Bear Rider (Ironforge) | unit | main | h07C |  | 24p only |
 | `n09S` | Blood Elven Ranger (Quel'Thalas) | unit | 24p | h033,h03S,h03T,n05X |  | different |

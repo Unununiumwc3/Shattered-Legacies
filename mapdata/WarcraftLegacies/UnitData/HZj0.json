@@ -229,12 +229,12 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AInv,AZj5,AZjk,AZjl"
+      "Value": "AInv,AZsb"
     },
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AZj0,AZj1,AZj3,Aamk"
+      "Value": "AZj0,AZj1,AZjt,AZj3,Aamk"
     },
     {
       "Id": "umdl",
@@ -284,7 +284,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures and walls. Can learn Concussive Blunderbuss, Expedition Beacon and Awaken Titan Watcher. Relic Savant grows automatically at levels 3, 7, 11 and 15."
+      "Value": "Intelligence explorer and mercenary of the Explorers' League. Fires his Blunderbuss (Hero) at foes and swings his Dwarven Axe (Siege) against structures. Can learn Concussive Blunderbuss, Flash Powder, Steel Trap and Gyrocopter Air Strike, and carries Explorer's Satchel [T]."
     }
   ]
 }

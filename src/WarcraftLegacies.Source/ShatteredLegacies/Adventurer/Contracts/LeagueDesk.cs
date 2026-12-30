@@ -117,13 +117,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     internal static bool NeedsBeaconUnlearned(ContractDef def)
     {
-      if (def == null || (def.Code != "OP-6" && def.Code != "TH-4"))
-      {
-        return false;
-      }
-
-      var hero = AdventurerState.Hero;
-      return hero != null && GetUnitAbilityLevel(hero, AdventurerConfig.BeaconAbilId) <= 0;
+      // 0.89.5: Expedition Beacon is innate inside Explorer's Satchel [T] from Level 1
+      return false;
     }
 
     // <= 5 words for the panel offer row

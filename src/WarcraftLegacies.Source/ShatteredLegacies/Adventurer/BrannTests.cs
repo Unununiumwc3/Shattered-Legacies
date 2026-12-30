@@ -409,7 +409,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Say(p, "|cffffcc00-testkit kit30 ready:|r Lv16, Savant=" + I2S(AdventurerState.RelicSavantRank)
              + ", TalentPts=" + I2S(Brann.BrannTalents.UnspentPoints())
              + ", 3.0=" + (HeroBag.IsPatch3 ? "1" : "0")
-             + ". Check: (1) Backpack & Talents tab, (2) E=Titan Key & D=Flail, (3) Surveyor's Kit & Field Flask, (4) -testkit mount / -testkit gryphon.");
+             + ". Check: (1) Backpack & Talents tab, (2) Q/W/E/R + D active gear + Explorer's Satchel [T], (3) Field Flask, (4) -testkit mount / -testkit gryphon.");
     }
 
     private static void TestGryphon(player p, float x, float y)
@@ -608,7 +608,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       var h = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
       SetHeroLevel(h, 10, false);
       SelectHeroSkill(h, AdventurerConfig.BlunderbussId);
-      SelectHeroSkill(h, AdventurerConfig.BeaconAbilId);
+      SelectHeroSkill(h, AdventurerConfig.FlashPowderAbilId);
       var beforeLvl = GetHeroLevel(h);
       var beforeQ = GetUnitAbilityLevel(h, AdventurerConfig.BlunderbussId);
       UnitStripHeroLevel(h, 1);
@@ -656,16 +656,35 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       if (id == "b1" || id == "ironaya") enc = BossesStop2.WakeIronaya(tier);
       else if (id == "b2" || id == "stitches") enc = BossesStop2.WakeStitches(0, tier);
       else if (id == "b3" || id == "thermaplugg") enc = BossesStop2.WakeThermaplugg(tier);
-      else if (id == "b11" || id == "sivara") enc = BossesStop2.WakeSivara();
+      else if (id == "b4" || id == "immolthar") enc = BossImmolthar.Wake(sp > 0 ? tier : 1);
+      else if (id == "b11" || id == "b11a" || id == "sivara") enc = BossesStop2.WakeSivara();
+      else if (id == "b11b" || id == "behemoth")
+      {
+        var tickB = Features.BrannNewBosses ? (System.Action<BossEncounter>)BossesStop3.TickBehemoth : null;
+        enc = BossFrame.Spawn("B11b", "Blackwater Behemoth", AdventurerConfig.BossBehemothId, 3, false, false,
+          Dungeons.BrannDungeons.BehemothX, Dungeons.BrannDungeons.BehemothY, 800f, AdventurerConfig.CoreBehemothId,
+          "b11b.wake", "b11b.bar", "b11b.die", tickB, _ => BossesStop3.CleanupBehemoth());
+        if (Features.BrannNewBosses && enc != null) BossesStop3.InitBehemoth(enc);
+      }
+      else if (id == "b12" || id == "sjonnir")
+      {
+        var tickS = Features.BrannNewBosses ? (System.Action<BossEncounter>)BossesStop3.TickSjonnir : null;
+        enc = BossFrame.Spawn("B12", "Sjonnir the Ironshaper", AdventurerConfig.BossSjonnirId, 3, false, false,
+          TombAndSide.TombX, TombAndSide.TombY, 380f, 0, "b12.wake", "b12.bar", "b12.die", tickS,
+          _ => BossesStop3.CleanupSjonnir());
+        if (Features.BrannNewBosses && enc != null) BossesStop3.InitSjonnir(enc);
+      }
 
       if (enc != null && GetLocalPlayer() == p)
       {
         PanCameraToTimed(enc.HomeX, enc.HomeY, 0.2f);
+        PingMinimap(enc.HomeX, enc.HomeY, 6f);
       }
 
       Say(p, enc != null
-        ? "|cffffcc00-testkit boss:|r spawned " + enc.Name + " (Tier " + I2S(tier + 1) + ")."
-        : "|cffff6600-testkit boss:|r use b1, b2, b3 [tier 1..4] or b11.");
+        ? "|cffffcc00-testkit boss:|r spawned " + enc.Name + " (Tier " + I2S(enc.Tier + 1)
+          + ") at (" + I2S(R2I(enc.HomeX)) + ", " + I2S(R2I(enc.HomeY)) + ")."
+        : "|cffff6600-testkit boss:|r use b1/ironaya, b2/stitches, b3/thermaplugg, b4/immolthar, b11/sivara, b11b/behemoth, or b12/sjonnir [tier 1..4].");
     }
 
     // T9: Impostor on P15 (index 14), passive to good players
@@ -770,13 +789,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       }
 
       var bIdx = cIdx - totalContracts;
-      if (bIdx < 4)
+      if (bIdx < 5)
       {
         BossEncounter enc = null;
         if (bIdx == 0) enc = BossesStop2.WakeIronaya(0);
         else if (bIdx == 1) enc = BossesStop2.WakeStitches(0, 0);
         else if (bIdx == 2) enc = BossesStop2.WakeThermaplugg(0);
-        else if (bIdx == 3) enc = BossesStop2.WakeSivara();
+        else if (bIdx == 3) enc = BossImmolthar.Wake(1);
+        else if (bIdx == 4) enc = BossesStop2.WakeSivara();
         if (enc != null)
         {
           _brannAllPass++;

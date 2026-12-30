@@ -50,11 +50,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static float[] RelicReduceTaken = { 0.03f, 0.05f, 0.08f, 0.10f };
     internal const int MaxCollectionBonusPct = 8;
 
-    internal static int[] WatcherHp = { 1200, 2000, 2800 };
-    internal static int[] WatcherDamage = { 30, 45, 60 };
+    internal static int[] WatcherHp = { 700, 1200, 2000, 2800 };
+    internal static int[] WatcherDamage = { 20, 30, 45, 60 };
     internal const float WatcherDuration = 40f;
-    internal static float[] BearScale = { 1.0f, 1.22f, 1.45f };
-    internal static float[] BearArmor = { 5f, 7f, 9f };
+    internal static float[] BearScale = { 0.88f, 1.0f, 1.22f, 1.45f };
+    internal static float[] BearArmor = { 4f, 5f, 7f, 9f };
 
     internal const float SaddleChannelSec = 3f;
     internal const float SaddleSpeed = 400f;
@@ -105,13 +105,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int BossSivaraId;
     internal static int BossBehemothId;
     internal static int BossSjonnirId;
+    internal static int BossImmoltharId;
+    internal static int GyrocopterUnitId;
+    internal static int SteelTrapUnitId;
+    internal static int ArcanePylonUnitId;
 
     internal static int BlunderbussId;
+    internal static int FlashPowderAbilId;
+    internal static int SteelTrapAbilId;
+    internal static int AirStrikeAbilId;
+    internal static int AirStrikeStunId;
+    internal static int SatchelAbilId;
     internal static int BeaconAbilId;
     internal static int RelicSavantId;
     internal static int WatcherAbilId;
     internal static int SurveyAbilId;
+    internal static int DigHereAbilId;
     internal static int SaddleUpId;
+    internal static int SwitchMountAbilId;
     internal static int WatcherSlamId;
     internal static int BeaconRecallId;
     internal static int BrannRecallAbilId;
@@ -163,6 +174,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int CoreThermapluggId;
     internal static int TidestoneItemId;
     internal static int CoreBehemothId;
+    internal static int CoreImmoltharId;
     internal static int[] CoreIds; // 0.89.1: every item that counts as a boss core
     internal static int[] RelicItemIds;
 
@@ -215,13 +227,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       BossSivaraId = FourCC("nZjw");
       BossBehemothId = FourCC("nZjx");
       BossSjonnirId = FourCC("nZjy");
+      BossImmoltharId = FourCC("nZjz");
+      GyrocopterUnitId = FourCC("hZjp");
+      SteelTrapUnitId = FourCC("hZjq");
+      ArcanePylonUnitId = FourCC("hZjr");
 
       BlunderbussId = FourCC("AZj0");
-      BeaconAbilId = FourCC("AZj1");
+      FlashPowderAbilId = FourCC("AZj1");
+      SteelTrapAbilId = FourCC("AZjt");
+      AirStrikeAbilId = FourCC("AZj3");
+      AirStrikeStunId = FourCC("AZju");
+      SatchelAbilId = FourCC("AZsb");
+      BeaconAbilId = FourCC("AZjx");
       RelicSavantId = FourCC("AZj2");
-      WatcherAbilId = FourCC("AZj3");
+      WatcherAbilId = FourCC("AZjw");
       SurveyAbilId = FourCC("AZj4");
+      DigHereAbilId = FourCC("AZjy");
       SaddleUpId = FourCC("AZj5");
+      SwitchMountAbilId = FourCC("AZjz");
       WatcherSlamId = FourCC("AZj6");
       BeaconRecallId = FourCC("AZj7");
       BrannRecallAbilId = FourCC("AZjk");
@@ -272,7 +295,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       CoreThermapluggId = FourCC("IZjd");
       TidestoneItemId = FourCC("IZje");
       CoreBehemothId = FourCC("IZjf");
-      CoreIds = new[] { CoreIronayaId, CoreStitchesId, CoreThermapluggId, CoreBehemothId };
+      CoreImmoltharId = FourCC("IZjh");
+      CoreIds = new[] { CoreIronayaId, CoreStitchesId, CoreThermapluggId, CoreBehemothId, CoreImmoltharId };
       RelicItemIds = new[]
       {
         FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),

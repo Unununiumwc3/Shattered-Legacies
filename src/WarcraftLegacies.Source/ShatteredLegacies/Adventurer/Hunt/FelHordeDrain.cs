@@ -43,16 +43,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       DrainsDone++;
       // T7: remember skill levels before stripping 1 level (Relic Savant is automatic, not a learned button)
       var qLvl = GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId);
-      var wLvl = GetUnitAbilityLevel(hero, AdventurerConfig.BeaconAbilId);
-      var rLvl = GetUnitAbilityLevel(hero, AdventurerConfig.WatcherAbilId);
+      var wLvl = GetUnitAbilityLevel(hero, AdventurerConfig.FlashPowderAbilId);
+      var eLvl = GetUnitAbilityLevel(hero, AdventurerConfig.SteelTrapAbilId);
+      var rLvl = GetUnitAbilityLevel(hero, AdventurerConfig.AirStrikeAbilId);
 
       UnitStripHeroLevel(hero, 1);
 
       // One level costs one skill point. The engine may take more skills than that: whatever points are free now go back into
       // the skills he had, the ultimate last.
       Relearn(hero, AdventurerConfig.BlunderbussId, qLvl);
-      Relearn(hero, AdventurerConfig.BeaconAbilId, wLvl);
-      Relearn(hero, AdventurerConfig.WatcherAbilId, rLvl);
+      Relearn(hero, AdventurerConfig.FlashPowderAbilId, wLvl);
+      Relearn(hero, AdventurerConfig.SteelTrapAbilId, eLvl);
+      Relearn(hero, AdventurerConfig.AirStrikeAbilId, rLvl);
 
       var heroes = new List<unit>();
       var g = CreateGroup();

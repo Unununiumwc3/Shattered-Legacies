@@ -249,7 +249,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var isPlayer = srcOwner >= 0 && srcOwner < 24;
         var lvl = AdventurerState.RelicSavantRank;
         var mult = ComputeBrannIncoming(isPlayer, lvl, AdventurerState.CollectionsCompleted);
-        var finalDmg = dmg * mult;
+        var finalDmg = dmg * mult * BrannTalentHooks.BossFlashedFactor(src);
         if (Gadgets.StoneformActive)
         {
           finalDmg *= 0.5f;

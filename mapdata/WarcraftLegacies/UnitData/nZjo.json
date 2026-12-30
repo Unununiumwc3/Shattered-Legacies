@@ -56,9 +56,19 @@
       "Value": ""
     },
     {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\StygianHulkV2.mdl"
+    },
+    {
       "Id": "usca",
       "Type": 1,
-      "Value": 1.6
+      "Value": 2.15
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 3.2
     },
     {
       "Id": "utub",

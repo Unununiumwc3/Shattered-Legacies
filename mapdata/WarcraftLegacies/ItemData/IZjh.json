@@ -1,6 +1,6 @@
 {
-  "OldId": "eigc",
-  "NewId": "IZ1y",
+  "OldId": "ches",
+  "NewId": "IZjh",
   "Unk": [
     0
   ],
@@ -8,7 +8,7 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Weathered Flash Powder"
+      "Value": "Eye of Immol'thar"
     },
     {
       "Id": "iabi",
@@ -40,14 +40,19 @@
       "Value": 0
     },
     {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGem.blp"
+    },
+    {
       "Id": "utip",
       "Type": 3,
-      "Value": "Weathered Flash Powder"
+      "Value": "Eye of Immol'thar"
     },
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Starter Trinket (Active [E]): Enemies within 250 cannot attack for 0.9 s (60 s cd)."
+      "Value": "Arcane demon core dropped by Immol'thar in Dire Maul. Used at the Ironforge great forge to craft any Titan item."
     }
   ]
 }

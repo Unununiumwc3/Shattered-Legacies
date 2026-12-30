@@ -51,11 +51,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     internal static string[] Names =
     {
       "Rain of Lead", "Dwarven Grit", "Bronzebeard's Bond",
-      "Crack the Shell", "Weak Point Savant", "Runed Hide",
+      "Serrated Traps", "Blinding Flash", "Runed Hide",
       "Master Archaeologist", "League Quartermaster", "Trailblazer",
       "Brann's Epic Egg", "Glibb, Loyal Ape", "Clockwork Guardian",
       "Marksmanship", "Heightened Reflexes", "Loyal Protector",
-      "Field Hospital", "Explorer's Banner", "Leave No Dwarf Behind",
+      "Field Hospital", "Sky-Captain's Salvo", "Leave No Dwarf Behind",
     };
 
     internal static string[] ShortTips =
@@ -63,8 +63,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       "+3% Abil Spd. Attacks cut Q CD (-0.75s/-0.5s). Q +300 Boss / +100 creep / +40 player dmg.",
       "+6 Armor, +6% Resolve, +3% Spell Res. -25% boss beam/trap, -10% creep, -5% player dmg.",
       "+4% Spell Res. Bear lasts 70 s, +15% MS, Provokes every 8 s, Bear Stomp slows 30%.",
-      "+5% Crit Dmg. +40% Boss / +15% creep / +8% player dmg. 4th hit shatters (3% Boss HP max 900).",
-      "+3% Spell Amp. Weak Point +3 s (8% burst, +50% allies). Q marks Exposed (+15% PvE / +8% PvP).",
+      "+5% Crit Dmg. Max 3 Steel Traps (+35% dmg/bleed). +40% Boss / +15% creep dmg, 4th hit shatters.",
+      "+3% Spell Amp. Weak Point +3 s (8% burst, +50% allies). Q & W Flash Powder mark Exposed.",
       "+5% Spell Res. Bear +45% HP, -40% boss AoE/beam dmg, reflects 35% PvE / 15% player melee.",
       "+4% Mana Eff. Survey CD halved, glitter at 550, 30% chance of 2nd relic, +50% dig XP.",
       "+4% Abil Spd. +1 contract Favor, 40% faster travel, Field Flask 5 sips & Beacon refill.",
@@ -76,7 +76,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       "+4% Evasion, +3% Atk Spd. 18% dodge makes next Q free, +40% PvE / +15% player dmg & stun.",
       "+7% Spell Res. Within 650 of companion: redirects 35% dmg. Companion fall heals allies 20% HP.",
       "+5% Spell Amp, +4% Spell Vamp. Beacon heals 16 allies +60% rate, even in combat.",
-      "+6% Atk Spd, +4% Spell Amp. Allies in Beacon light gain +15% AS & +25% Boss / +10% creep dmg.",
+      "+6% Atk Spd, +4% Spell Amp. Air Strike 3.5 s delay & +25% bomb dmg, Beacon Banner buffs allies.",
       "+6% Abil Spd, +10% Resolve. Recall brings 5 allies, 2.5 s channel, +20% speed on arrival.",
     };
 

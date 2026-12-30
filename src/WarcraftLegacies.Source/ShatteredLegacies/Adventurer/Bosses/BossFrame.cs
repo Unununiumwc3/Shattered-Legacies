@@ -55,6 +55,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal float LastNonBrannStunAt = -99f;
     internal float LastBrannPipAt = -99f;
     internal Action<float> BarOnFinish; // passes fraction remaining (0..1)
+    internal effect ShieldFx;
+
+    // Per-boss telegraph visual theme
+    internal string MarkerFx;
+    internal string CenterWarnFx;
+    internal string ImpactFx;
 
     // Weak Point state
     internal bool WeakPointOpen;
@@ -253,6 +259,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         OnDefeated = onDefeated
       };
 
+      AssignFxTheme(enc);
       Active.Add(enc);
       NotifyArena(enc, wakeLine, true);
       PingNearbyGood(x, y, name + " has awakened!");
@@ -442,6 +449,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       {
         enc.BarOpen = false;
         enc.InPhaseGate = false;
+        DestroyShieldFx(enc);
         SetUnitInvulnerable(enc.Unit, false);
         StopBeam(enc);
         if (fromBrann)
@@ -455,13 +463,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           NotifyArena(enc, enc.BreakLine, false);
         }
 
+        var bx = GetUnitX(enc.Unit);
+        var by = GetUnitY(enc.Unit);
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\DispelMagic\\DispelMagicTarget.mdl", bx, by));
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl", bx, by));
+        AdventurerUtil.FloatText(bx, by, "SHIELD BROKEN! STUNNED!", 255, 220, 80, 2.0f);
+
         OpenWeakPoint(enc);
         if (Features.BrannNewBosses)
         {
           StunBoss(enc, BossConfig.BarStunDurationSec);
         }
 
-        Cue.PlayNear(Cue.BarBreak, GetUnitX(enc.Unit), GetUnitY(enc.Unit));
+        Cue.PlayNear(Cue.BarBreak, bx, by);
         var cb = enc.BarOnFinish;
         enc.BarOnFinish = null;
         cb?.Invoke(0f);
@@ -471,7 +485,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var hitStep = enc.BarMaxPips - enc.BarPipsLeft;
         Cue.PlayNear(Cue.BarHit, GetUnitX(enc.Unit), GetUnitY(enc.Unit), 1500f, hitStep);
         FloatBarPips(enc);
-        NoteFight(enc, enc.Name + " Break Bar: " + I2S(enc.BarPipsLeft) + " left.");
+        NoteFight(enc, enc.Name + " Shield: " + I2S(enc.BarPipsLeft) + "/" + I2S(enc.BarMaxPips) + " left (hit with Q!).");
       }
 
       return true;
@@ -505,6 +519,61 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
     }
 
+    private static void AssignFxTheme(BossEncounter enc)
+    {
+      if (enc.Code == "B1")
+      {
+        enc.MarkerFx = "Abilities\\Weapons\\AncestralGuardianMissile\\AncestralGuardianMissile.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Human\\MagicSentry\\MagicSentryCaster.mdl";
+        enc.ImpactFx = "Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl";
+      }
+      else if (enc.Code == "B2")
+      {
+        enc.MarkerFx = "Abilities\\Spells\\Undead\\PlagueCloud\\PlagueCloudTarget.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Undead\\PlagueCloud\\PlagueCloudTarget.mdl";
+        enc.ImpactFx = "Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilSpecialArt.mdl";
+      }
+      else if (enc.Code == "B3")
+      {
+        enc.MarkerFx = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl";
+        enc.ImpactFx = "Objects\\Spawnmodels\\Other\\NeutralBuildingExplosion\\NeutralBuildingExplosion.mdl";
+      }
+      else if (enc.Code == "B4")
+      {
+        enc.MarkerFx = "Abilities\\Spells\\Undead\\DarkRitual\\DarkRitualTarget.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Demon\\RainOfFire\\RainOfFireTarget.mdl";
+        enc.ImpactFx = "Abilities\\Spells\\Undead\\DeathAndDecay\\DeathAndDecayTarget.mdl";
+      }
+      else if (enc.Code == "B11a")
+      {
+        enc.MarkerFx = "Abilities\\Spells\\Undead\\FrostNova\\FrostNovaTarget.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Undead\\FreezingBreath\\FreezingBreathTargetArt.mdl";
+        enc.ImpactFx = "Abilities\\Spells\\Other\\CrushingWave\\CrushingWaveDamage.mdl";
+      }
+      else if (enc.Code == "B11b")
+      {
+        enc.MarkerFx = "Abilities\\Spells\\Human\\Brilliance\\Brilliance.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Other\\CrushingWave\\CrushingWaveDamage.mdl";
+        enc.ImpactFx = "Abilities\\Spells\\Other\\CrushingWave\\CrushingWaveDamage.mdl";
+      }
+      else
+      {
+        enc.MarkerFx = "Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl";
+        enc.CenterWarnFx = "Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl";
+        enc.ImpactFx = "Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl";
+      }
+    }
+
+    private static void DestroyShieldFx(BossEncounter enc)
+    {
+      if (enc != null && enc.ShieldFx != null)
+      {
+        DestroyEffect(enc.ShieldFx);
+        enc.ShieldFx = null;
+      }
+    }
+
     private static void FloatBarPips(BossEncounter enc)
     {
       if (enc == null || !enc.BarOpen || !AdventurerUtil.IsAlive(enc.Unit))
@@ -512,13 +581,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         return;
       }
 
-      var s = "";
-      for (var i = 0; i < enc.BarMaxPips; i++)
-      {
-        s += i < enc.BarPipsLeft ? "|cff50c8ffO|r" : "|cff444444.|r";
-      }
-
-      AdventurerUtil.FloatText(GetUnitX(enc.Unit), GetUnitY(enc.Unit), "[" + s + "]", 80, 200, 255, 1.1f);
+      var label = "SHIELD " + I2S(enc.BarPipsLeft) + "/" + I2S(enc.BarMaxPips) + " - Hit with Q!";
+      AdventurerUtil.FloatText(GetUnitX(enc.Unit), GetUnitY(enc.Unit), label, 90, 220, 255, 1.3f);
     }
 
     internal static void StartBreakBar(BossEncounter enc, int pips, float durationSec, bool phaseGate, Action<float> onFinish)
@@ -542,6 +606,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       // E8: never make the boss invulnerable while the bar is open (Q cannot target invulnerable units);
       // DamageRules applies 90% damage reduction to all hits while IsBarOpen(dst) is true.
 
+      DestroyShieldFx(enc);
+      enc.ShieldFx = AddSpecialEffectTarget("Abilities\\Spells\\Human\\ManaShield\\ManaShieldCaster.mdl", enc.Unit, "origin");
+
       // Section 7: when a Break Bar opens, Q is ready at once
       if (Features.BrannNewBosses && AdventurerUtil.IsAlive(AdventurerState.Hero))
       {
@@ -550,7 +617,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
       FloatBarPips(enc);
       Cue.PlayNear(Cue.BarOpen, GetUnitX(enc.Unit), GetUnitY(enc.Unit));
-      NoteFight(enc, enc.Name + " casts! Interrupt with Blunderbuss [Q], " + I2S(enc.BarMaxPips) + (enc.BarMaxPips == 1 ? " hit." : " hits."));
+      NoteFight(enc, enc.Name + " raised a Shield (" + I2S(enc.BarMaxPips) + " hits)! Interrupt with Blunderbuss [Q].");
     }
 
     // 0.89.2: only while Brann is at the fight -- Ironforge fought Ironaya and he read it on the other side of the world
@@ -578,10 +645,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         DestroyEffect(enc.WeakPointFx);
       }
 
-      enc.WeakPointFx = AddSpecialEffectTarget("Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl", enc.Unit, "overhead");
+      enc.WeakPointFx = AddSpecialEffectTarget("Abilities\\Spells\\Human\\InnerFire\\InnerFireTarget.mdl", enc.Unit, "overhead");
+      AdventurerUtil.FloatText(GetUnitX(enc.Unit), GetUnitY(enc.Unit), "WEAK POINT! Hit with Q!", 255, 210, 60, 2.0f);
     }
 
-    // D6: true-shape red-orange warning (12 lights at exact circle radius, >= 1.2 s)
+    // D6: true-shape boss-themed warning (12 lights at exact circle radius, >= 1.2 s)
     internal static void TelegraphCircle(BossEncounter enc, float x, float y, float radius, float delay, float heroFlatDmg, Action<int> onResult = null)
     {
       if (enc == null || !enc.Alive || enc.ActiveTelegraphs >= BossConfig.MaxTelegraphsPerArena)
@@ -593,14 +661,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       enc.ActiveTelegraphs++;
       Cue.PlayNear(Cue.BossWarn, x, y);
       var ring = new List<effect>();
-      ring.Add(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl", x, y));
+      var centerFx = string.IsNullOrEmpty(enc.CenterWarnFx) ? "Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl" : enc.CenterWarnFx;
+      var markerFx = string.IsNullOrEmpty(enc.MarkerFx) ? "Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl" : enc.MarkerFx;
+      var impactFx = string.IsNullOrEmpty(enc.ImpactFx) ? "Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl" : enc.ImpactFx;
+      ring.Add(AddSpecialEffect(centerFx, x, y));
       if (Features.BrannNewBosses)
       {
         for (var k = 0; k < 12; k++)
         {
           var a = k * 0.5235988f;
-          ring.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
-            x + radius * Cos(a), y + radius * Sin(a)));
+          ring.Add(AddSpecialEffect(markerFx, x + radius * Cos(a), y + radius * Sin(a)));
         }
       }
 
@@ -617,13 +687,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           return;
         }
 
-        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl", x, y));
+        DestroyEffect(AddSpecialEffect(impactFx, x, y));
         var hits = DealTelegraphDamage(enc, x, y, radius, heroFlatDmg);
         onResult?.Invoke(hits);
       });
     }
 
-    // D6: true-shape red-orange warning (7 lights along cone arc edge + side rays, >= 1.2 s)
+    // D6: true-shape boss-themed warning (7 lights along cone arc edge + side rays, >= 1.2 s)
     internal static void TelegraphCone(BossEncounter enc, float dirRad, float range, float halfAngleRad, float delay,
       float heroFlatDmg, Action<int> onResult)
     {
@@ -637,19 +707,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var bx = GetUnitX(enc.Unit);
       var by = GetUnitY(enc.Unit);
       Cue.PlayNear(Cue.BossWarn, bx, by);
+      var markerFx = string.IsNullOrEmpty(enc.MarkerFx) ? "Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl" : enc.MarkerFx;
+      var impactFx = string.IsNullOrEmpty(enc.ImpactFx) ? "Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl" : enc.ImpactFx;
       var fxs = new List<effect>();
       if (Features.BrannNewBosses)
       {
         for (var k = 0; k < 7; k++)
         {
           var a = dirRad - halfAngleRad + (2f * halfAngleRad * k) / 6f;
-          fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
-            bx + Cos(a) * range, by + Sin(a) * range));
+          fxs.Add(AddSpecialEffect(markerFx, bx + Cos(a) * range, by + Sin(a) * range));
         }
 
-        fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+        fxs.Add(AddSpecialEffect(markerFx,
           bx + Cos(dirRad - halfAngleRad) * (range * 0.5f), by + Sin(dirRad - halfAngleRad) * (range * 0.5f)));
-        fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
+        fxs.Add(AddSpecialEffect(markerFx,
           bx + Cos(dirRad + halfAngleRad) * (range * 0.5f), by + Sin(dirRad + halfAngleRad) * (range * 0.5f)));
       }
       else
@@ -671,6 +742,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           return;
         }
 
+        DestroyEffect(AddSpecialEffect(impactFx, bx + Cos(dirRad) * (range * 0.55f), by + Sin(dirRad) * (range * 0.55f)));
         var hits = 0;
         var g = CreateGroup();
         GroupEnumUnitsInRange(g, bx, by, range, null);
@@ -697,7 +769,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       });
     }
 
-    // D6: true-shape red-orange line warning (used by Stitches Hook 900 & Thermaplugg Wrench)
+    // D6: true-shape boss-themed line warning (used by Stitches Hook 900 & Thermaplugg Wrench)
     internal static void TelegraphLine(BossEncounter enc, float dirRad, float length, float halfWidth, float delay,
       float heroFlatDmg, Action<int> onResult)
     {
@@ -713,12 +785,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var dx = Cos(dirRad);
       var dy = Sin(dirRad);
       Cue.PlayNear(Cue.BossWarn, bx, by);
+      var markerFx = string.IsNullOrEmpty(enc.MarkerFx) ? "Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl" : enc.MarkerFx;
+      var impactFx = string.IsNullOrEmpty(enc.ImpactFx) ? "Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl" : enc.ImpactFx;
       var fxs = new List<effect>();
       for (var k = 1; k <= 6; k++)
       {
         var dist = length * k / 6f;
-        fxs.Add(AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl",
-          bx + dx * dist, by + dy * dist));
+        fxs.Add(AddSpecialEffect(markerFx, bx + dx * dist, by + dy * dist));
       }
 
       AdventurerUtil.After(d, "brann boss line", () =>
@@ -734,6 +807,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           return;
         }
 
+        DestroyEffect(AddSpecialEffect(impactFx, bx + dx * (length * 0.5f), by + dy * (length * 0.5f)));
         var hits = 0;
         var g = CreateGroup();
         GroupEnumUnitsInRange(g, bx, by, length, null);
@@ -787,7 +861,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       enc.BeamEndsAt = enc.Clock + BossConfig.BeamWindupSec + BossConfig.BeamDurationSec;
       enc.BeamLastHit.Clear();
 
-      var windFx = AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareTarget.mdl",
+      var beamFxPath = string.IsNullOrEmpty(enc.MarkerFx) ? "Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl" : enc.MarkerFx;
+      var windFx = AddSpecialEffect(beamFxPath,
         bx + Cos(enc.BeamAngle) * 260f, by + Sin(enc.BeamAngle) * 260f);
 
       AdventurerUtil.After(BossConfig.BeamWindupSec, "brann beam start", () =>
@@ -802,7 +877,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         enc.BeamSeq = beamSeq;
         for (var k = 0; k < 4; k++)
         {
-          enc.BeamFx[k] = AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl", bx, by);
+          enc.BeamFx[k] = AddSpecialEffect(beamFxPath, bx, by);
         }
 
         // Period 0.10 s (< 0.25 s scheduler quantum): uses its own WC3 timer (AGENTS rule 6), always stopped on end.
@@ -947,6 +1022,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           dmg *= Brann.BrannTalents.WatcherBossAoeFactor();
         }
 
+        dmg *= Brann.BrannTalentHooks.BossFlashedFactor(enc.Unit);
+
         ApplyingTelegraphDamage = true;
       try
       {
@@ -1038,6 +1115,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         {
           enc.BarOpen = false;
           enc.InPhaseGate = false;
+          DestroyShieldFx(enc);
           SetUnitInvulnerable(enc.Unit, false);
           StopBeam(enc);
           var frac = enc.BarMaxPips > 0 ? enc.BarPipsLeft / (float)enc.BarMaxPips : 1f;
@@ -1224,7 +1302,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
 
       StopBeam(enc);
+      DestroyShieldFx(enc);
       if (enc.Code == "B3") BossesStop2.ClearChuteFx();
+      else if (enc.Code == "B4") BossImmolthar.Cleanup();
       else if (enc.Code == "B11a") BossesStop3.CleanupSivara();
       else if (enc.Code == "B11b") BossesStop3.CleanupBehemoth();
       else if (enc.Code == "B12") BossesStop3.CleanupSjonnir();
@@ -1297,6 +1377,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       {
         dmg *= Brann.BrannTalents.WatcherBossAoeFactor();
       }
+
+      dmg *= Brann.BrannTalentHooks.BossFlashedFactor(enc.Unit);
 
       ApplyingTelegraphDamage = true;
       try

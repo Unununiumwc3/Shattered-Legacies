@@ -20,8 +20,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 ALLOWED_DIVINE = {
     # 7 existing boss-like heroes
     "U00R", "U01Z", "UZa7", "UZa9", "U004", "Uwar", "N023",
-    # Brann bosses (Stop 2: B1-B3; Stop 3: B11a/b, B12 & V0-L7R-0N)
-    "nZjn", "nZjo", "nZjp", "nZjw", "nZjx", "nZjy", "hZj5",
+    # Brann bosses (Stop 2: B1-B4; Stop 3: B11a/b, B12 & V0-L7R-0N)
+    "nZjn", "nZjo", "nZjp", "nZjz", "nZjw", "nZjx", "nZjy", "hZj5",
 }
 
 

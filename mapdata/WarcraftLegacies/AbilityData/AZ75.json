@@ -25,7 +25,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann E)"
+      "Value": "(Brann D)"
     },
     {
       "Id": "aart",
@@ -34,16 +34,16 @@
     },
     {
       "Id": "abpx",
-      "Value": 2
+      "Value": 1
     },
     {
       "Id": "abpy",
-      "Value": 2
+      "Value": 1
     },
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "E"
+      "Value": "D"
     },
     {
       "Id": "Ncl1",
@@ -99,13 +99,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Signal Flare [|cffffcc00E|r]"
+      "Value": "Signal Flare [|cffffcc00D|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Trinket [E]: Reveals 1100 radius with True Sight for 12 s."
+      "Value": "Active [D]: Reveals 1100 radius with True Sight for 12 s."
     }
   ]
 }

@@ -1288,18 +1288,17 @@ AZ67	main	unused	Smith 8	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\Comm
 AZ68	main	used	Talk	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNScroll.blp	eZj1,eZj2,eZj3,eZj4,eZj5,eZj7
 AZ69	main	used	Board or leave V0-L7R-0N	(Brann button)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNLoad.blp	-
 AZ70	main	unused	Claw of Ironaya	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNClawsOfAttack.blp	-
-AZ71	main	unused	Flash Powder	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFlare.blp	-
-AZ72	main	unused	Gnomish Net	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	-
-AZ73	main	unused	Stoneform Charm	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	-
-AZ74	main	unused	Titan Key	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-
-AZ75	main	unused	Signal Flare	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
-AZ76	main	unused	Cloak of Shadows	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	-
-AZ77	main	unused	Lucky Compass	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	-
+AZ71	main	unused	Flash Powder	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSparkFlare.blp	-
+AZ72	main	unused	Gnomish Net	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	-
+AZ73	main	unused	Stoneform Charm	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	-
+AZ74	main	unused	Titan Key	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNChestOfGold.blp	-
+AZ75	main	unused	Signal Flare	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
+AZ76	main	unused	Cloak of Shadows	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCloakOfFlames.blp	-
+AZ77	main	unused	Lucky Compass	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	-
 AZ78	main	unused	Flail of the Deep	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThunderClap.blp	-
 AZ79	main	unused	Battering Boots	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	-
 AZ7a	main	unused	Lantern of the Deep	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	-
 AZ7b	main	unused	Purging Torch	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNDispelMagic.blp	-
-AZ7c	main	used	Weathered Flash Powder	(Brann E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFlare.blp	-
 AZa0	main	used	Corrupted Lightning	(Hakkar)	ANfl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	UZa5
 AZa1	main	used	Corrupting Presence	(Xavius)	ACim	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	HZn0
 AZa2	main	used	Corrupt Teldrassil	(Xavius)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStarfall.blp	HZn0
@@ -1476,12 +1475,12 @@ AZh2	main	used	Blinding Flash	(Turalyon)	ANdh	-	-	human	ReplaceableTextures\Comm
 AZh3	main	used	Lothar's Resolve	(Turalyon)	AOae	-	-	human	ReplaceableTextures\CommandButtons\BTNSpell_Holy_AuraOfLight.blp	hZd0
 AZh4	main	used	Lightforged Blade	(Turalyon)	ANca	-	-	human	ReplaceableTextures\CommandButtons\BTNPaladinSword.blp	hZd0
 AZi0	main	used	Forge Golem	-	AHwe	yes	-	human	ReplaceableTextures\CommandButtons\BTNArmorGolem.blp	HZi0
-AZj0	main	used	Concussive Blunderbuss	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNDwarvenLongRifle.blp	HZj0,HZj1,HZj3
-AZj1	main	used	Expedition Beacon	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNFlare.blp	HZj0,HZj1,HZj3
+AZj0	main	used	Concussive Blunderbuss	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNExplosiveShot.blp	HZj0,HZj1,HZj3
+AZj1	main	used	Flash Powder	(Brann)	ANsi	yes	-	human	ReplaceableTextures\CommandButtons\BTNFlash.blp	HZj0,HZj1,HZj3
 AZj2	main	used	Relic Savant	(Brann Innate)	AEev	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNElunesBlessing.blp	-
-AZj3	main	used	Call Bronzebeard's Bear	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	HZj0,HZj1,HZj3
-AZj4	main	used	Survey	(Surveyor's Kit)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	IZj9
-AZj5	main	used	Saddle Up	(Brann)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBrannRam.blp	HZj0,HZj1,HZj3
+AZj3	main	used	Gyrocopter Air Strike	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNBombardment.blp	HZj0,HZj1,HZj3
+AZj4	main	used	Survey	(Satchel E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
+AZj5	main	used	Saddle Up	(Satchel A)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNOrcRam.blp	-
 AZj6	main	used	Bear Stomp	(Brann Companion)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja,hZjm,hZjn,hZjo
 AZj7	main	used	Recall Brann	(Expedition Beacon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	hZj7
 AZj8	main	used	Concussive Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
@@ -1494,16 +1493,22 @@ AZjf	main	used	Laser Barrage	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\Com
 AZjg	main	used	Proximity Mines	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGoblinLandMine.blp	-
 AZjh	main	used	Orbital Drop	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNInfernalFlameCannon.blp	-
 AZji	main	used	Rumours of the Dwarf	(Hourglass Hunter)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
-AZjj	main	used	Land	(Brann Gryphon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBrannGryphon.blp	hZj9
-AZjk	main	used	Recall to Beacon	(Brann W)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	HZj0,HZj1,HZj3
-AZjl	main	used	Bear Stomp	(Brann R)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	HZj0,HZj1,HZj3
+AZjj	main	used	Land	(Brann Gryphon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonUp.BLP	hZj9
+AZjk	main	used	Recall to Beacon	(Brann W)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	-
+AZjl	main	used	Bear Stomp	(Satchel Q)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	-
 AZjm	main	used	Field Flask	(Brann Flask)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	IZjg
 AZjn	main	used	Bear Taunt	(Bronzebeard's Bear)	ANta	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTaunt.blp	hZja
 AZjo	main	used	Explorer's Banner	(Brann Talent)	AOae	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNCommand.blp	-
 AZjp	main	used	Companion Slow	(Brann Dummy)	Aslo	-	-	human	ReplaceableTextures\CommandButtons\BTNSlowOn.blp	-
-AZjq	main	used	Stout Brew	(Bronzebeard's Bear)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStrongDrink.blp	hZja
+AZjq	main	used	Wild Regeneration	(Bronzebeard's Bear)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRegenerate.blp	hZja
 AZjr	main	used	Thick Dwarven Hide	(Bronzebeard's Bear Lv 2)	Assk	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNHardenedSkin.blp	hZja
 AZjs	main	used	Earthshaker Slam	(Bronzebeard's Bear Lv 3)	Awrs	-	-	human	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja
+AZjt	main	used	Steel Trap	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNTrap_of_Ice.blp	HZj0,HZj1,HZj3
+AZju	main	used	Air Strike Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
+AZjw	main	used	Call Bronzebeard's Bear	(Satchel Q)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	-
+AZjx	main	used	Expedition Beacon	(Satchel W)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	-
+AZjy	main	used	Dig Here	(Satchel R)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGoblinMiner.blp	-
+AZjz	main	used	Switch Mount	(Satchel S)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
 AZk0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZk1,oZk2
 AZk1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZk8
 AZk2	main	used	Fuel Refill	(goblin Fuel Tank)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNGoblinFuelSpill.blp	hZk1,uZk0
@@ -1609,6 +1614,7 @@ AZs7	main	used	Blessing of the Loa	(Atal'Dazar)	ACua	-	-	creeps	ReplaceableTextu
 AZs8	main	used	Kaja'mite Rush	(Kaja'mite Works)	SCae	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEngineeringUpgrade.blp	oZs2
 AZs9	main	used	Ursoc's Den (Armor)	(Furbolg)	AId1	-	yes	other	-	-
 AZsa	main	used	Ursoc's Den (Frost Hardened)	(Furbolg)	ACrk	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNThickFur.blp	-
+AZsb	main	used	Explorer's Satchel	(Brann T)	Aspb	-	-	human	ReplaceableTextures\CommandButtons\BTN_cr_BagLEFT.blp	HZj0,HZj1,HZj3
 AZt0	main	used	Purify	-	Afae	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNSpell_Holy_Renew.blp	HZy4,HZya
 AZt1	main	used	Plunder	(Defias)	ACev	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPillage.blp	EZn0,HZp6,OZp5,nZp0,nZp1,nZp2,+4
 AZt2	main	used	Throw Net	(Shattered Legacies 0.81.4)	ACen	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEnsnare.blp	nZp4
@@ -3958,7 +3964,7 @@ Ahrl	stock	used	Harvest	(Ghouls Lumber)	Ahrl	-	-	undead	ReplaceableTextures\Comm
 Aimp	stock	used	Vorpal Blades	-	Aimp	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNVorpalBlades.blp	ebal
 Aivs	stock	used	Invisibility	-	Aivs	-	-	human	ReplaceableTextures\CommandButtons\BTNInvisibility.blp	-
 Alam	stock	used	Sacrifice	(Acolyte)	Alam	-	-	undead	ReplaceableTextures\CommandButtons\BTNSacrifice.blp	-
-Aloc	stock	used	Locust	-	Aloc	-	-	undead	-	el06,h02W,h06H,n03J,n03R,n067,+22
+Aloc	stock	used	Locust	-	Aloc	-	-	undead	-	el06,h02W,h06H,hZjp,hZjq,n03J,+24
 Amb2	stock	unused	Replenish Mana	-	Amb2	-	-	undead	ReplaceableTextures\CommandButtons\BTNReplenishManaOn.blp	-
 Ambb	stock	used	Mana Burn	(Neutral Hostile 3)	Ambb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNManaBurn.blp	-
 Ambd	stock	used	Mana Burn	(Neutral Hostile 1)	Ambd	-	-	creeps	ReplaceableTextures\CommandButtons\BTNManaBurn.blp	-
@@ -4036,7 +4042,7 @@ Augh	stock	used	Shade	(Icon)	Augh	-	-	undead	ReplaceableTextures\PassiveButtons\
 Ausm	stock	used	Skeletal Mastery	(Icon)	Ausm	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNSkeletonMage.blp	-
 Auuf	stock	used	Incite Unholy Frenzy	-	Auuf	-	-	undead	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 Avng	stock	used	Spirit of Vengeance	-	Avng	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAvengingWatcherOn.blp	-
-Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,eZj4,eZj5,+103
+Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,eZj4,eZj5,+105
 Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	-
 Awh2	stock	unused	Gather	(Wisp Gold and Lumber - Ancient Spirits)	Awh2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZy3

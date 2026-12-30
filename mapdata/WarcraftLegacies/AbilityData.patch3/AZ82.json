@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+4% Spell Resistance. Bronzebeard's Bear lasts 70 s (up from 40 s), moves 15% faster, auto-Provokes creeps/bosses every 8 s, and Bear Stomp slows hit foes by 30% for 4 s."
+      "Value": "|cffffcc00+4% Spell Resistance.|r|nBronzebeard's Bear lasts 70 s (up from 40 s) and moves 15% faster.|nAuto-Provokes nearby foes every 8 s and Bear Stomp slows by 30% for 4 s."
     }
   ]
 }

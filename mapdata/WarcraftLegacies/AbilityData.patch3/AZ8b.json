@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+5% Ability Speed, +6% Mana Efficiency. Calling your Bear also summons a Clockwork Guardian [Utility] with True Sight, a second boss-beam blocker, Static Field 30% slow pulses every 6 s, and EMP Shock on Bear Stomp."
+      "Value": "|cffffcc00+5% Ability Speed, +6% Mana Efficiency.|r|nCalling your Bear also summons a Clockwork Guardian [Utility] with True Sight and a 2nd beam blocker.|nPulses 30% Static Field slow every 6 s and triggers EMP Shock on Bear Stomp."
     }
   ]
 }

@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+6 Armor, +6% Resolve, +3% Spell Resistance. Reduces damage from boss telegraphs, beams and traps by 25%, creep attacks by 10%, and player attacks by 5%."
+      "Value": "|cffffcc00+6 Armor, +6% Resolve, +3% Spell Resistance.|r|nReduces boss telegraph/beam/trap dmg by 25%, creep attacks by 10%, and player attacks by 5%."
     }
   ]
 }

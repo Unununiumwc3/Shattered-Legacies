@@ -37,9 +37,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       _barAbilByEquip = new Dictionary<string, int>();
       _equipByBarAbil = new Dictionary<int, string>();
-      _trinketEquips = new HashSet<string> { "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1y" };
-      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x", "IZ1y" };
-      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c" };
+      _trinketEquips = new HashSet<string> { "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s" };
+      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x" };
+      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b" };
       for (var i = 0; i < eqs.Length; i++)
       {
         var aid = FourCC("AZ7" + suf[i]);
@@ -72,7 +72,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     internal static void NoteGearEquipped(int itemId)
     {
       var def = EquipCatalog.Get(itemId);
-      if (def != null && def.HasActive && def.Slot != EquipCatalog.SlotTrinket)
+      if (def != null && def.HasActive)
       {
         LastEquippedGearId = itemId;
       }
@@ -81,8 +81,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     internal static int CurrentEAbilityId() => _shownEAbil;
     internal static int CurrentDAbilityId() => _shownDAbil;
 
-    // 0.89.2: Direct E (trinket) and D (active gear) command-bar buttons on Brann (replaces IZ7* bag proxies).
-    // If two active gear pieces are worn, the one equipped last holds D.
+    // 0.89.5: All active 3.0 gear & trinkets share the single D (1, 1) command-bar slot (E is now Steel Trap).
+    // If two active items are worn, the most recently equipped item holds D (both remain usable from League Office too).
     internal static void SyncCommandBar(unit hero)
     {
       if (!AdventurerUtil.IsAlive(hero) || !HeroBag.IsPatch3)
@@ -92,9 +92,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       EnsureBarMaps();
       EquipCatalog.EnsureLoaded();
-      var wantE = 0;
       var wantD = 0;
-      var firstGear = 0;
+      var firstActive = 0;
 
       for (var i = 0; i < Loadout.EquippedItemIds.Length; i++)
       {
@@ -110,35 +109,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           continue;
         }
 
-        if (_trinketEquips.Contains(d.IdStr))
-        {
-          wantE = aid;
-        }
-        else
-        {
-          if (firstGear == 0) firstGear = aid;
-          if (id == LastEquippedGearId) wantD = aid;
-        }
+        if (firstActive == 0) firstActive = aid;
+        if (id == LastEquippedGearId) wantD = aid;
       }
 
       if (wantD == 0)
       {
-        wantD = firstGear;
+        wantD = firstActive;
       }
 
-      // Remove any AZ7* ability not wanted on E or D
       foreach (var kv in _equipByBarAbil)
       {
         var aid = kv.Key;
-        if (aid != wantE && aid != wantD && GetUnitAbilityLevel(hero, aid) > 0)
+        if (aid != wantD && GetUnitAbilityLevel(hero, aid) > 0)
         {
           UnitRemoveAbility(hero, aid);
         }
-      }
-
-      if (wantE != 0 && GetUnitAbilityLevel(hero, wantE) <= 0)
-      {
-        UnitAddAbility(hero, wantE);
       }
 
       if (wantD != 0 && GetUnitAbilityLevel(hero, wantD) <= 0)
@@ -146,7 +132,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         UnitAddAbility(hero, wantD);
       }
 
-      _shownEAbil = wantE;
+      _shownEAbil = 0;
       _shownDAbil = wantD;
     }
 
@@ -430,11 +416,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         HealWatcherPct(AdventurerState.WatcherUnit, 0.25f);
         HealWatcherPct(AdventurerState.WatcherUnit2, 0.25f);
       }
-      else if (def.IdStr == "IZ1m" || def.IdStr == "IZ1y")
+      else if (def.IdStr == "IZ1m")
       {
-        // Flash Powder (1.25 s) / starter Weathered Flash Powder (0.9 s): enemies within 250 cannot attack
-        Dazzle(Near(hx, hy, 250f), def.IdStr == "IZ1y" ? 0.90f : 1.25f);
-        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", hx, hy));
+        // Flash Powder trinket (1.25 s): enemies within 250 cannot attack
+        Dazzle(Near(hx, hy, 250f), 1.25f);
+        DestroyEffect(AddSpecialEffect("war3mapImported\\WhiteChakraExplosion.mdx", hx, hy));
       }
       else if (def.IdStr == "IZ1n")
       {

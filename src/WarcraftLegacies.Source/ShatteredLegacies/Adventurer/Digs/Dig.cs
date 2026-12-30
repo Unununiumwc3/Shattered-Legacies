@@ -136,7 +136,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
 
       var hasBeacon = AdventurerState.Hero != null
-                      && GetUnitAbilityLevel(AdventurerState.Hero, AdventurerConfig.BeaconAbilId) > 0;
+                      && (GetUnitAbilityLevel(AdventurerState.Hero, AdventurerConfig.BeaconAbilId) > 0
+                          || GetUnitAbilityLevel(AdventurerState.Hero, AdventurerConfig.SatchelAbilId) > 0);
       var t = (roll < 0 ? -roll : roll) % SiteTypeCount;
       for (var tries = 0; tries < SiteTypeCount; tries++)
       {

@@ -61,6 +61,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       TombAndSide.Stop();
       TitanVoltron.Stop();
       BossFrame.StopAll();
+      BossImmolthar.Stop();
+      Brann.BrannAirStrike.Stop();
       Loadout.Stop();
       Gadgets.Stop();
       var wasDead = AdventurerState.Reviving;
@@ -294,17 +296,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
       DestroyGroup(g);
 
-      var castWatcher = enemies >= 10 && GetUnitAbilityLevel(hero, AdventurerConfig.WatcherAbilId) > 0
-                        && !AdventurerUtil.IsAlive(AdventurerState.WatcherUnit)
-                        && IssuePointOrder(hero, "summongrizzly", hx + 120f, hy);
-      if (!castWatcher && priorityTarget != null && GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId) > 0)
+      var castStrike = enemies >= 8 && priorityTarget != null
+                       && GetUnitAbilityLevel(hero, AdventurerConfig.AirStrikeAbilId) > 0
+                       && IssuePointOrder(hero, "clusterrockets", GetUnitX(priorityTarget), GetUnitY(priorityTarget));
+      var castBear = !castStrike && enemies >= 6 && !AdventurerUtil.IsAlive(AdventurerState.WatcherUnit)
+                     && IssuePointOrder(hero, "summongrizzly", hx + 120f, hy);
+      var castFlash = !castStrike && !castBear && enemies >= 3 && priorityTarget != null
+                      && GetUnitAbilityLevel(hero, AdventurerConfig.FlashPowderAbilId) > 0
+                      && IssuePointOrder(hero, "silence", GetUnitX(priorityTarget), GetUnitY(priorityTarget));
+      var castTrap = !castStrike && !castBear && !castFlash && priorityTarget != null
+                     && GetUnitAbilityLevel(hero, AdventurerConfig.SteelTrapAbilId) > 0
+                     && IssuePointOrder(hero, "web", GetUnitX(priorityTarget), GetUnitY(priorityTarget));
+      if (!castStrike && !castBear && !castFlash && !castTrap && priorityTarget != null
+          && GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId) > 0)
       {
         IssueTargetOrder(hero, "thunderbolt", priorityTarget);
       }
-      else if (enemies == 0 && GetUnitAbilityLevel(hero, AdventurerConfig.BeaconAbilId) > 0
-               && !AdventurerUtil.IsAlive(AdventurerState.BeaconUnit))
+      else if (enemies == 0 && !AdventurerUtil.IsAlive(AdventurerState.BeaconUnit))
       {
-        IssuePointOrder(hero, "ward", hx, hy);
+        IssuePointOrder(hero, "sentryward", hx, hy);
       }
     }
   }

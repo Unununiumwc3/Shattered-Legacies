@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+3% Spell Vamp, +3% Lifesteal. Keeps Explorer's Resilience (Second Wind below 40% HP + lifesteal). Calling your Bear also summons Glibb [Heal/Support], a ranged ape who heals allies 4% max HP every 3 s, cleanses every 9 s, and cheers for a 10% burst heal on Bear Stomp."
+      "Value": "|cffffcc00+3% Spell Vamp, +3% Lifesteal.|r|nSecond Wind below 40% HP (28% heal + cleanse, 65 s ICD) + PvE/PvP lifesteal.|nCalling your Bear also summons Glibb [Heal/Support] (4% AoE heal/3 s, cleanse, Wild Cheer)."
     }
   ]
 }

@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Explorer's Banner"
+      "Value": "Sky-Captain's Salvo"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNCommand.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBombardment.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Explorer's Banner"
+      "Value": "Sky-Captain's Salvo"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+6% Attack Speed, +4% Spell Amp. Allies in Beacon light gain +15% attack speed and deal +25% damage vs Boss armor (+10% vs creeps, +6% vs players)."
+      "Value": "|cffffcc00+6% Attack Speed, +4% Spell Amp.|r|nAllies in Beacon light gain +15% AS and +25% Boss / +10% creep / +6% player dmg.|nGyrocopter Air Strike [R] delay drops from 5 s to 3.5 s with +25% carpet bomb damage."
     }
   ]
 }

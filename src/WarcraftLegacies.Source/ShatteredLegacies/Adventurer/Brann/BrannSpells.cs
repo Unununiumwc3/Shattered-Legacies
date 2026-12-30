@@ -21,6 +21,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     private static bool _slamShown;
     private static bool _swapInit;
     private static float _beaconHealAccum;
+    private static effect _beaconGlowFx;
+    private static float[] FlashPowderRadius = { 200f, 240f, 280f, 320f };
 
     internal static void Setup()
     {
@@ -39,6 +41,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       TriggerAddAction(_watcherDeathTrig, () => AiApi.Safe("brann watcher death", OnUnitDied));
 
       InitSwapButtons();
+      BrannAirStrike.Setup();
       AiApi.Every("brann beacon", 0.5f, TickAll);
     }
 
@@ -186,7 +189,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       if (caster == AdventurerState.Hero && abil != AdventurerConfig.SaddleUpId
-          && abil != AdventurerConfig.SurveyAbilId && abil != AdventurerConfig.FieldFlaskAbilId)
+          && abil != AdventurerConfig.SurveyAbilId && abil != AdventurerConfig.DigHereAbilId
+          && abil != AdventurerConfig.SwitchMountAbilId && abil != AdventurerConfig.FieldFlaskAbilId)
       {
         SaddleUp.Dismount();
       }
@@ -194,6 +198,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (abil == AdventurerConfig.BlunderbussId)
       {
         OnBlunderbuss(caster, GetSpellTargetUnit());
+      }
+      else if (abil == AdventurerConfig.FlashPowderAbilId)
+      {
+        OnFlashPowder(caster, GetSpellTargetX(), GetSpellTargetY());
+      }
+      else if (abil == AdventurerConfig.SteelTrapAbilId)
+      {
+        BrannAirStrike.CastSteelTrap(caster, GetSpellTargetX(), GetSpellTargetY());
+      }
+      else if (abil == AdventurerConfig.AirStrikeAbilId)
+      {
+        BrannAirStrike.CastAirStrike(caster, GetSpellTargetX(), GetSpellTargetY());
       }
       else if (abil == AdventurerConfig.BeaconAbilId)
       {
@@ -227,6 +243,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       else if (abil == AdventurerConfig.SurveyAbilId)
       {
         Survey.Cast(caster);
+      }
+      else if (abil == AdventurerConfig.DigHereAbilId)
+      {
+        Survey.TryDigHere(caster);
+      }
+      else if (abil == AdventurerConfig.SwitchMountAbilId)
+      {
+        if (AdventurerState.GryphonUnlocked)
+        {
+          Contracts.LeagueDesk.ToggleMount();
+        }
+        else if (AdventurerState.IsHuman)
+        {
+          AdventurerUtil.FloatText(GetUnitX(caster), GetUnitY(caster), "Gryphon unlocks via Wings of Alterac", 255, 210, 90, 2.0f);
+        }
       }
       else if (abil == AdventurerConfig.FieldFlaskAbilId)
       {
@@ -292,6 +323,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       UnitDamageTarget(caster, target, dmg, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+      DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\SteamTank\\SteamTankImpact.mdl", GetUnitX(caster), GetUnitY(caster)));
+      DestroyEffect(AddSpecialEffect("war3mapImported\\Firebrand Shot Orange.mdx", GetUnitX(target), GetUnitY(target)));
+      DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Other\\NeutralBuildingExplosion\\NeutralBuildingExplosion.mdl", GetUnitX(target), GetUnitY(target)));
       DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Rifle\\RifleImpact.mdl", GetUnitX(target), GetUnitY(target)));
       BrannTalentHooks.MarkExposed(target);
 
@@ -352,17 +386,66 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
     }
 
-    private static void OnPlaceBeacon(unit caster, float x, float y)
+    private static void OnFlashPowder(unit caster, float tx, float ty)
     {
-      var lvl = GetUnitAbilityLevel(caster, AdventurerConfig.BeaconAbilId);
-      if (lvl < 1)
+      var lvl = GetUnitAbilityLevel(caster, AdventurerConfig.FlashPowderAbilId);
+      if (lvl < 1) lvl = 1;
+      if (lvl > FlashPowderRadius.Length) lvl = FlashPowderRadius.Length;
+      var rad = FlashPowderRadius[lvl - 1];
+      DestroyEffect(AddSpecialEffect("war3mapImported\\WhiteChakraExplosion.mdx", tx, ty));
+
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, tx, ty, rad, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
       {
-        lvl = 1;
+        GroupRemoveUnit(g, u);
+        if (!AdventurerUtil.IsAlive(u) || IsUnitHidden(u) || !IsUnitEnemy(u, AdventurerState.Owner)
+            || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          continue;
+        }
+
+        BrannTalentHooks.MarkExposed(u);
+        if (BrannTalents.IsBossArmored(u))
+        {
+          BrannTalentHooks.MarkBossFlashed(u);
+          if (AdventurerState.IsHuman)
+          {
+            AdventurerUtil.FloatText(GetUnitX(u), GetUnitY(u), "Flashed (-25% dmg)!", 255, 240, 140, 1.8f);
+          }
+        }
       }
 
-      if (lvl > AdventurerConfig.BeaconDuration.Length)
+      DestroyGroup(g);
+    }
+
+    private static int BeaconTierForHero(unit caster)
+    {
+      var hLvl = caster != null && IsUnitType(caster, UNIT_TYPE_HERO) ? GetHeroLevel(caster) : 1;
+      if (hLvl >= 15) return 4;
+      if (hLvl >= 10) return 3;
+      if (hLvl >= 5) return 2;
+      return 1;
+    }
+
+    private static int BearTierForHero(unit caster)
+    {
+      var hLvl = caster != null && IsUnitType(caster, UNIT_TYPE_HERO) ? GetHeroLevel(caster) : 1;
+      if (hLvl >= 18) return 4;
+      if (hLvl >= 12) return 3;
+      if (hLvl >= 6) return 2;
+      return 1;
+    }
+
+    private static void OnPlaceBeacon(unit caster, float x, float y)
+    {
+      var lvl = BeaconTierForHero(caster);
+
+      if (_beaconGlowFx != null)
       {
-        lvl = AdventurerConfig.BeaconDuration.Length;
+        DestroyEffect(_beaconGlowFx);
+        _beaconGlowFx = null;
       }
 
       if (AdventurerUtil.IsAlive(AdventurerState.BeaconUnit))
@@ -386,7 +469,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AdventurerState.BeaconUnit = b;
       AdventurerState.BeaconLevel = lvl;
       AdventurerState.BeaconExpiresAt = AdventurerState.Clock + dur;
-      DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", x, y));
+      _beaconGlowFx = AddSpecialEffectTarget("Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl", b, "origin");
+      DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl", x, y));
     }
 
     private static void OnBeaconRecall(unit beacon)
@@ -486,16 +570,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
     private static void OnAwakenWatcher(unit caster, float x, float y)
     {
-      var lvl = GetUnitAbilityLevel(caster, AdventurerConfig.WatcherAbilId);
-      if (lvl < 1)
-      {
-        lvl = 1;
-      }
-
-      if (lvl > AdventurerConfig.WatcherHp.Length)
-      {
-        lvl = AdventurerConfig.WatcherHp.Length;
-      }
+      var lvl = BearTierForHero(caster);
 
       if (AdventurerUtil.IsAlive(AdventurerState.WatcherUnit))
       {
@@ -550,7 +625,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         SetUnitMoveSpeed(w, GetUnitDefaultMoveSpeed(w) * 1.15f);
       }
 
-      // Bear unlocks Thick Dwarven Hide at R Lv 2 and Earthshaker Slam at R Lv 3
+      // Bear unlocks Thick Dwarven Hide at Hero Lv 6 (tier 2) and Earthshaker Slam at Hero Lv 12 (tier 3)
       BlzUnitDisableAbility(w, AdventurerConfig.BearHideAbilId, lvl < 2, lvl < 2);
       BlzUnitDisableAbility(w, AdventurerConfig.BearQuakeAbilId, lvl < 3, lvl < 3);
       UnitApplyTimedLife(w, AdventurerConfig.TimedLifeBuffId, dur);
@@ -674,6 +749,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var b = AdventurerState.BeaconUnit;
       if (!AdventurerUtil.IsAlive(b) || AdventurerState.BeaconLevel <= 0)
       {
+        if (_beaconGlowFx != null)
+        {
+          DestroyEffect(_beaconGlowFx);
+          _beaconGlowFx = null;
+        }
+
         if (b != null)
         {
           AdventurerState.BeaconUnit = null;

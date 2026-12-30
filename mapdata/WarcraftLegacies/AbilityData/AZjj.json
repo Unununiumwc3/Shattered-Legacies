@@ -26,20 +26,20 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNBrannGryphon.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGryphonUp.BLP"
     },
     {
       "Id": "abpx",
-      "Value": 1
+      "Value": 0
     },
     {
       "Id": "abpy",
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "F"
+      "Value": "Q"
     },
     {
       "Id": "Ncl1",
@@ -95,7 +95,7 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Land [|cffffcc00F|r]"
+      "Value": "Land [|cffffcc00Q|r]"
     },
     {
       "Id": "aub1",
