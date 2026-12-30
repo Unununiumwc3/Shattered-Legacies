@@ -155,10 +155,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var dmg = GetUnitState(u, UNIT_STATE_MAX_LIFE) * 0.25f;
         if (u == AdventurerState.Hero)
         {
-          dmg *= Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor();
+          dmg *= Relics.TrapAndBossFactor() * Equipment.EquipEffects.BossDamageFactor()
+                 * Brann.BrannTalents.BossTelegraphTakenFactor();
         }
 
-        UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+        BossFrame.ApplyingTelegraphDamage = true;
+        try
+        {
+          UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+        }
+        finally
+        {
+          BossFrame.ApplyingTelegraphDamage = false;
+        }
       }
 
       DestroyGroup(g);
@@ -224,10 +233,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       var a = idx * 1.570796f;
       var fx = enc.HomeX + 340f * Cos(a);
       var fy = enc.HomeY + 340f * Sin(a);
-      var f = AdventurerUtil.SpawnRoamer(AdventurerConfig.WitnessUnitId, fx, fy, 270f);
+      var f = AdventurerUtil.SpawnRoamer(FourCC("nmrl"), fx, fy, 270f);
       BlzSetUnitName(f, "Bioluminescent Fish");
       BlzSetUnitMaxHP(f, 180);
       SetUnitState(f, UNIT_STATE_LIFE, 180);
+      SetUnitScale(f, 0.55f, 0.55f, 0.55f);
       SetUnitVertexColor(f, 120, 255, 255, 255);
       while (_fish.Count <= idx)
       {
@@ -326,8 +336,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         var hy = GetUnitY(hero);
         if (AdventurerUtil.DistSq(hx, hy, enc.HomeX, enc.HomeY) <= 1000f * 1000f && !IsInBehemothLight(enc, hx, hy))
         {
-          var dmg = GetUnitState(hero, UNIT_STATE_MAX_LIFE) * 0.03f * Relics.TrapAndBossFactor();
-          UnitDamageTarget(enc.Unit, hero, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+          var dmg = GetUnitState(hero, UNIT_STATE_MAX_LIFE) * 0.03f * Relics.TrapAndBossFactor()
+                    * Brann.BrannTalents.BossTelegraphTakenFactor();
+          BossFrame.ApplyingTelegraphDamage = true;
+          try
+          {
+            UnitDamageTarget(enc.Unit, hero, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+          }
+          finally
+          {
+            BossFrame.ApplyingTelegraphDamage = false;
+          }
         }
       }
 

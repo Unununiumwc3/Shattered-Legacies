@@ -374,7 +374,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       if (findNearestWalkable || !AdventurerUtil.IsClearWalkable(lx, ly))
       {
-        AdventurerUtil.FindWalkable(ref lx, ref ly);
+        if (!AdventurerUtil.FindWalkable(ref lx, ref ly))
+        {
+          lx = AdventurerState.LastWorkshopX;
+          ly = AdventurerState.LastWorkshopY;
+          var place = AdventurerState.LastWorkshopName;
+          World.Workshops.FindHearth(ref lx, ref ly, ref place);
+          if (AdventurerState.IsHuman)
+          {
+            Tell.NoteBrann("No land below — returned safely to " + place + ".");
+          }
+        }
       }
 
       PlayPuff(lx, ly, true);

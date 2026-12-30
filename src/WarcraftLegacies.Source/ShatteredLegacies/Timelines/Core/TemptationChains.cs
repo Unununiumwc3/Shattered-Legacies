@@ -81,12 +81,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       AiApi.LogPin("D20 Trolls accepted -> Old Gods, Vol'jin exiled, Hakkar quest added (P" + I2S(GetPlayerId(p)) + ")");
     }
 
-    private static void OnTrollAlignmentChanged(int seq, player p, bool evil)
+    private static void OnTrollAlignmentChanged(Conquest.AlignmentEvent ev)
     {
-      if (evil)
+      if (ev.Evil)
       {
         return;
       }
+
+      var p = ev.Vassal;
 
       // Good conqueror purges Hakkar permanently and brings Vol'jin back from exile!
       var fac = p.GetPlayerData().Faction;
@@ -208,12 +210,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       AiApi.LogPin("D21 Forsaken accepted -> Legion, Sylvanas phase " + I2S(phase) + " exiled (P" + I2S(GetPlayerId(p)) + ")");
     }
 
-    private static void OnForsakenAlignmentChanged(int seq, player p, bool evil)
+    private static void OnForsakenAlignmentChanged(Conquest.AlignmentEvent ev)
     {
-      if (evil)
+      if (ev.Evil)
       {
         return;
       }
+
+      var p = ev.Vassal;
 
       var fac = p.GetPlayerData().Faction;
       fac?.SetObjectLimit(SlObjects.UNIT_UZA8_VARIMATHRAS_FORSAKEN, 0);

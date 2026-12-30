@@ -15,7 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
   {
     private const int Gold = 1500;
     private readonly ObjectiveCounter _pillaged;
-    private System.Action<int, int> _onPlunder;
+    private System.Action<DefiasPlunder.PlunderEvent> _onPlunder;
 
     internal QuestStonemasonsDue() : base("The Stonemasons' Due",
       "The House of Nobles never paid the stonemasons who rebuilt Stormwind. Edwin VanCleef has not forgotten -- "
@@ -24,7 +24,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     {
       _pillaged = new ObjectiveCounter("Gold plundered", Gold);
       AddObjective(_pillaged);
-      _onPlunder = (playerId, gold) =>
+      _onPlunder = ev =>
       {
         if (Progress == QuestProgress.Complete || Progress == QuestProgress.Failed)
         {
@@ -32,9 +32,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
           return;
         }
 
-        if (Player(playerId).GetPlayerData().Faction?.Name == DefiasFaction.FactionName)
+        if (Player(ev.PlayerId).GetPlayerData().Faction?.Name == DefiasFaction.FactionName)
         {
-          _pillaged.Add(gold);
+          _pillaged.Add(ev.Gold);
         }
       };
       DefiasPlunder.Plundered += _onPlunder;

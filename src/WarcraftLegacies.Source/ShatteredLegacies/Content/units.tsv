@@ -666,7 +666,7 @@ hZj6	main	used	unit	Wreck of V0-L7R-0N	(Titan Wreck)	hmtt	human	units\human\WarW
 hZj7	main	used	unit	Expedition Beacon	(Brann)	oeye	human	units\orc\WatcherWard\WatcherWard.mdl	stock	ReplaceableTextures\CommandButtons\BTNFlare.blp	-	-	-	-	-	-	AZj7,Adt1,Aeth	-
 hZj9	main	used	unit	Brann Bronzebeard	(Gryphon)	hgry	human	war3mapImported\BrannGryphon.mdl	main	ReplaceableTextures\CommandButtons\BTNBrannGryphon.blp	-	-	-	-	-	-	AZjj	hcas
 hZja	main	used	unit	Titan Watcher	(Brann)	ngst	human	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	AZj6	-
-hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	AZ5t,AZ5u,AZ5v,Aall,Apit,Avul	-
+hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	AZ5t,AZ5u,AZ5v,Aall,Apit,Asid,Avul	-
 hZjg	main	used	building	Travel Master	(Brann)	nmrk	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
 hZjh	main	used	unit	Survey Marker	(Brann)	oeye	human	Objects\InventoryItems\TreasureChest\treasurechest.mdl	stock	ReplaceableTextures\CommandButtons\BTNSpy.blp	-	-	-	-	-	-	Aeth,Avul	-
 hZjt	main	used	unit	Test Titan Chassis	(bt1)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSeigeEngine.blp	-	-	-	-	-	-	AZe2	hcas
@@ -1180,7 +1180,7 @@ nZaa	main	used	unit	Ogre Lord (Airborne)	(Northern Highlands)	nogl	creeps	units\
 nZab	main	used	unit	Ogre Warrior (Airborne)	(Northern Highlands)	nogr	creeps	units\creeps\Ogre\Ogre	stock	ReplaceableTextures\CommandButtons\BTNOgre.blp	-	-	-	-	-	-	-	-
 nZac	main	used	unit	Ogre Magi (Airborne)	(Northern Highlands)	nomg	creeps	units\creeps\OgreMagi\OgreMagi	stock	ReplaceableTextures\CommandButtons\BTNOgreMagi.blp	-	-	-	-	-	-	ACbb	-
 nZad	main	used	unit	Nerubian Vizier	(Azjol-Nerub)	nnwr	creeps	units\creeps\NerubianQueen\NerubianQueen.mdl	stock	ReplaceableTextures\CommandButtons\BTNNerubian Elder.blp	-	nZx0	-	-	-	-	AZao,Acrs,Arai	-
-nZae	main	used	unit	Nerubian Seer	(Azjol-Nerub)	nnwl	creeps	units\creeps\NerubianSpiderLord\NerubianSpiderLord.mdl	stock	ReplaceableTextures\CommandButtons\BTNnerubianSpiderLord.blp	-	nZx0	-	-	-	-	ACdm,ACwb,Arai	-
+nZae	main	used	unit	Nerubian Seer	(Azjol-Nerub)	nnwl	creeps	units\creeps\NerubianSpiderLord\NerubianSpiderLord.mdl	stock	ReplaceableTextures\CommandButtons\BTNnerubianSpiderLord.blp	-	nZx0	-	-	-	-	ACdm,AZce,Arai	-
 nZaf	main	used	unit	Nerubian Warrior	(Azjol-Nerub)	nnwa	creeps	units\creeps\Nerubian\Nerubian.mdl	stock	ReplaceableTextures\CommandButtons\BTNNerubian.blp	-	nZx0	-	-	-	-	Abur,Assp	-
 nZb0	main	used	building	Temple of Azshara	(Nzoth)	nntt	naga	buildings\naga\TempleofTides\TempleofTides	stock	ReplaceableTextures\CommandButtons\BTNTempleOfTides.blp	-	-	hZb1,nZbe	-	-	-	AZb0,Abds	-
 nZb1	main	used	building	Pillar of Waves	(Nzoth)	nntt	naga	war3mapImported\TempleofTides4TierV3_00.mdl	main	ReplaceableTextures\CommandButtons\BTNTemple of Tides (Tier 2).blp	-	nZbe	hZb1,nZbe	-	-	-	Abds,Argl	-

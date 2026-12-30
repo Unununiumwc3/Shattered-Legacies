@@ -155,12 +155,21 @@ def main():
     write("ability", ab_sbv, "AEfk", [
         n("aher", 0), n("alev", 1), s("arac", "creeps"),
         s("anam", "Shadow Bolt Volley"), s("ansf", "(Nerubian Vizier)"),
-        s("aart", BTN + "BTNSpell_Shadow_GatherShadows.blp"), n("abpx", 0), n("abpy", 2), s("ahky", "Q"),
+        s("aart", BTN + "BTNSpell_Shadow_GatherShadows.blp"), n("abpx", 1), n("abpy", 2), s("ahky", "W"),
         s("amat", "Abilities\\Weapons\\BansheeMissile\\BansheeMissile.mdl"),
         r("acdn", 12.0, 1), n("amcs", 75, 1), r("aare", 600.0, 1),
         r("Efk1", 110.0, 1, 1), r("Efk2", 660.0, 1, 2), n("Efk3", 6, 1, 3),
-        s("atp1", "Shadow Bolt Volley [|cffffcc00Q|r]", 1),
+        s("atp1", "Shadow Bolt Volley [|cffffcc00W|r]", 1),
         s("aub1", "Hurls a volley of shadow bolts at up to 6 nearby enemies, dealing 110 magic damage to each target.", 1),
+    ])
+
+    ab_seer_web = I("NerubianSeerWeb", "A", "ability")
+    write("ability", ab_seer_web, "ACwb", [
+        n("aher", 0), n("alev", 1), s("arac", "creeps"),
+        s("anam", "Web"), s("ansf", "(Nerubian Seer)"),
+        n("abpx", 1), n("abpy", 2), s("ahky", "W"), s("auhk", "W"),
+        r("acdn", 60.0, 1), r("adur", 5.0, 1), r("ahdu", 1.0, 1),
+        s("atp1", "Web [|cffffcc00W|r]", 1),
     ])
 
     u_crypt_lord = I("CryptLord", "u", "unit")
@@ -214,7 +223,7 @@ def main():
         s("ua1t", "pierce"), s("udty", "medium"), n("udef", 2), n("umvs", 270),
         r("ucol", 12.0), n("ubpx", 2), n("ubpy", 2), s("uhot", "E"),
         s("urac", "creeps"), s("uhrt", "always"),
-        s("uabi", "ACdm,ACwb,Arai"),
+        s("uabi", f"ACdm,{ab_seer_web},Arai"),
         s("upgr", "Rhme,Rhar,R001,R00Q"), s("ureq", ""),
         s("utip", "Train Nerubian Seer [|cffffcc00E|r]"),
         s("utub", "Nerubian diviner and spellbreaker. Casts Abolish Magic, Web and Raise Dead. Attacks land and air units."),

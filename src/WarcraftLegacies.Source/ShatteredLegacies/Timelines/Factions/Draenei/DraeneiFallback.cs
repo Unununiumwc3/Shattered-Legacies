@@ -116,10 +116,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Draenei
       // 0.87.0 / 0.88.0: a vassal of the bridge -- the conqueror's team (never old team), then whoever takes the Exodar's CP
       Conquest.Register(p, UNIT_N0BL_EXODAR_REGALIS, team != null ? master : null, false, ConquestText);
       RosterSwap.RegisterHeroSwap(p, AllLegends.Draenei.Adal, UNIT_H09M_THE_NAARU_DRAENEI, Objects084.DarkenedNaaru);
-      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
+      Conquest.OnAlignmentChanged(p, ev =>
       {
-        RosterSwap.ApplyAlignment(vassal, evil);
-        RosterSwap.Announce(evil
+        RosterSwap.ApplyAlignment(ev.Vassal, ev.Evil);
+        RosterSwap.Announce(ev.Evil
           ? "|cffaa66ffThe naaru's light gutters and turns to void.|r"
           : "|cffffcc00The void recedes.|r The naaru shines again.");
       });

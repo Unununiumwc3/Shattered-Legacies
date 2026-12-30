@@ -806,6 +806,7 @@ function UnitDamageTarget(src, dst, dmg, atk, ranged, atkType, dmgType, weapType
   end
   return true
 end
+function SetItemTypeSlots(u, n) if u then u.itemSlots = n end end
 function AddItemToStock(u, id, cur, max) if u then u.stock = u.stock or {}; u.stock[id] = cur end end
 function RemoveItemFromStock(u, id) if u and u.stock then u.stock[id] = nil end end
 function UnitShareVision(u, p, b) end

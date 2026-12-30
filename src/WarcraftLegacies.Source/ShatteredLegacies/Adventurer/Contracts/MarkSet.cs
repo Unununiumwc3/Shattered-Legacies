@@ -303,8 +303,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       Hide(i);
       if (i < ShootTargets.Count && ShootTargets[i] != null && GetUnitTypeId(ShootTargets[i]) != 0)
       {
-        RemoveUnit(ShootTargets[i]);
+        var deadTarget = ShootTargets[i];
         ShootTargets[i] = null;
+        AdventurerUtil.Defer("brann markset rm", () =>
+        {
+          if (deadTarget != null && GetUnitTypeId(deadTarget) != 0) RemoveUnit(deadTarget);
+        });
       }
 
       DestroyEffect(AddSpecialEffect(Lit, X[i], Y[i]));

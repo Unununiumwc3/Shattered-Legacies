@@ -147,12 +147,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       if (wantHp != _appliedHp)
       {
         var dHp = wantHp - _appliedHp;
-        var nextMax = BlzGetUnitMaxHP(hero) + dHp;
+        var oldMax = BlzGetUnitMaxHP(hero);
+        var pct = oldMax > 0 ? GetUnitState(hero, UNIT_STATE_LIFE) / oldMax : 1f;
+        var nextMax = oldMax + dHp;
         if (nextMax < 1) nextMax = 1;
         BlzSetUnitMaxHP(hero, nextMax);
         if (AdventurerUtil.IsAlive(hero))
         {
-          var nextCur = GetUnitState(hero, UNIT_STATE_LIFE) + (dHp > 0 ? dHp : 0);
+          var nextCur = nextMax * pct;
           if (nextCur > nextMax) nextCur = nextMax;
           if (nextCur < 1f) nextCur = 1f;
           SetUnitState(hero, UNIT_STATE_LIFE, nextCur);

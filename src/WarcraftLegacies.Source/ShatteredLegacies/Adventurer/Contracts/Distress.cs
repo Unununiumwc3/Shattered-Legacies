@@ -100,7 +100,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     internal static Team LeadingTeam()
     {
-      var counts = new Dictionary<Team, int>();
+      var teams = new List<Team>();
+      var counts = new List<int>();
       var all = ControlPointManager.Instance.GetAllControlPoints();
       for (var i = 0; i < all.Count; i++)
       {
@@ -117,20 +118,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         }
 
         var team = cp.Owner.GetPlayerData().Team;
-        if (team != null)
+        if (team == null)
         {
-          counts[team] = (counts.TryGetValue(team, out var c) ? c : 0) + 1;
+          continue;
+        }
+
+        var idx = teams.IndexOf(team);
+        if (idx < 0)
+        {
+          teams.Add(team);
+          counts.Add(1);
+        }
+        else
+        {
+          counts[idx]++;
         }
       }
 
       Team best = null;
       var bestCount = -1;
-      foreach (var kv in counts)
+      for (var i = 0; i < teams.Count; i++)
       {
-        if (kv.Value > bestCount)
+        var c = counts[i];
+        if (c > bestCount || (c == bestCount && best != null && string.CompareOrdinal(teams[i].Name, best.Name) < 0))
         {
-          bestCount = kv.Value;
-          best = kv.Key;
+          bestCount = c;
+          best = teams[i];
         }
       }
 
@@ -142,8 +155,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     {
       lostCpTypeId = 0;
       var cutoff = GameTimeManager.Turn - AggressorWindow;
-      var counts = new Dictionary<int, int>();
-      var lastCp = new Dictionary<int, int>();
+      var counts = new int[24];
+      var lastCp = new int[24];
 
       for (var i = 0; i < RecentLosses.Count; i++)
       {
@@ -169,24 +182,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           continue;
         }
 
-        counts[l.AggressorSlot] = (counts.TryGetValue(l.AggressorSlot, out var c) ? c : 0) + 1;
+        counts[l.AggressorSlot]++;
         lastCp[l.AggressorSlot] = l.CpTypeId;
       }
 
       var bestAgg = -1;
       var bestCnt = 0;
-      foreach (var kv in counts)
+      for (var slot = 0; slot < 24; slot++)
       {
-        if (kv.Value > bestCnt)
+        if (counts[slot] > bestCnt)
         {
-          bestCnt = kv.Value;
-          bestAgg = kv.Key;
+          bestCnt = counts[slot];
+          bestAgg = slot;
         }
       }
 
-      if (bestAgg >= 0 && lastCp.TryGetValue(bestAgg, out var cpId))
+      if (bestAgg >= 0)
       {
-        lostCpTypeId = cpId;
+        lostCpTypeId = lastCp[bestAgg];
       }
 
       return bestAgg;
@@ -333,8 +346,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
     private static void RecomputeAll(int turn)
     {
-      var teamCps = new Dictionary<Team, int>();
-      var teamMembers = new Dictionary<Team, int>();
+      var teams = new List<Team>();
+      var teamCps = new List<int>();
+      var teamMembers = new List<int>();
 
       for (var i = 0; i < 24; i++)
       {
@@ -348,22 +362,32 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         var t = pd.Team;
         if (t != null)
         {
-          teamCps[t] = (teamCps.TryGetValue(t, out var c) ? c : 0) + pd.ControlPoints.Count;
-          teamMembers[t] = (teamMembers.TryGetValue(t, out var m) ? m : 0) + 1;
+          var idx = teams.IndexOf(t);
+          if (idx < 0)
+          {
+            teams.Add(t);
+            teamCps.Add(pd.ControlPoints.Count);
+            teamMembers.Add(1);
+          }
+          else
+          {
+            teamCps[idx] += pd.ControlPoints.Count;
+            teamMembers[idx]++;
+          }
         }
       }
 
       var avgPerMember = 0f;
-      if (teamCps.Count > 0)
+      if (teams.Count > 0)
       {
         var sum = 0f;
-        foreach (var kv in teamCps)
+        for (var i = 0; i < teams.Count; i++)
         {
-          var m = teamMembers[kv.Key];
-          sum += m > 0 ? kv.Value / (float)m : 0f;
+          var m = teamMembers[i];
+          sum += m > 0 ? teamCps[i] / (float)m : 0f;
         }
 
-        avgPerMember = sum / teamCps.Count;
+        avgPerMember = sum / teams.Count;
       }
 
       for (var i = 0; i < 24; i++)
@@ -407,9 +431,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
         var t = pd.Team;
         var myTeamRate = 0f;
-        if (t != null && teamCps.TryGetValue(t, out var tc) && teamMembers.TryGetValue(t, out var tm) && tm > 0)
+        var tIdx = t != null ? teams.IndexOf(t) : -1;
+        if (tIdx >= 0 && teamMembers[tIdx] > 0)
         {
-          myTeamRate = tc / (float)tm;
+          myTeamRate = teamCps[tIdx] / (float)teamMembers[tIdx];
         }
 
         var s = ComputePure(now, max10, seatLost, myTeamRate, avgPerMember);

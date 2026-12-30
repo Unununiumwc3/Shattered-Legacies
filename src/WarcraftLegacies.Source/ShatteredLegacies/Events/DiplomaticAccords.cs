@@ -355,6 +355,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       KaldoreiTeam = new Team("Kaldorei Accord");
       FactionManager.Register(KaldoreiTeam);
 
+      var brannFollows = Adventurer.AdventurerState.Active && Adventurer.AdventurerState.SwornTeam != null
+                         && (Adventurer.AdventurerState.SwornTeam == TeamSetup.SouthAlliance
+                             || Adventurer.AdventurerState.SwornTeam == TeamSetup.NightElves);
+
       for (var i = 0; i < south.Count; i++)
       {
         south[i].GetPlayerData().SetTeam(KaldoreiTeam);
@@ -365,6 +369,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       {
         ne[i].GetPlayerData().SetTeam(KaldoreiTeam);
         SplitFaction.UnallyOutsideTeam(ne[i]);
+      }
+
+      if (brannFollows && Adventurer.AdventurerState.Owner != null)
+      {
+        Adventurer.AdventurerState.Owner.GetPlayerData().SetTeam(KaldoreiTeam);
+        Adventurer.AdventurerState.SwornTeam = KaldoreiTeam;
+        Adventurer.AdventurerState.SwornTeamName = KaldoreiTeam.Name;
+        SplitFaction.UnallyOutsideTeam(Adventurer.AdventurerState.Owner);
+        Adventurer.Slot.Diplomacy.Refresh();
       }
 
       for (var i = 0; i < 24; i++)
@@ -384,9 +397,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
       HordeTeam = new Team("The Horde");
       FactionManager.Register(HordeTeam);
 
+      var brannOldTeam = Adventurer.AdventurerState.Active ? Adventurer.AdventurerState.SwornTeam : null;
+      var brannFollows = false;
       for (var i = 0; i < voters.Count; i++)
       {
+        if (brannOldTeam != null && voters[i].GetPlayerData().Team == brannOldTeam)
+        {
+          brannFollows = true;
+        }
+
         JoinHordeTeam(voters[i]);
+      }
+
+      if (brannFollows && Adventurer.AdventurerState.Owner != null)
+      {
+        Adventurer.AdventurerState.Owner.GetPlayerData().SetTeam(HordeTeam);
+        Adventurer.AdventurerState.SwornTeam = HordeTeam;
+        Adventurer.AdventurerState.SwornTeamName = HordeTeam.Name;
+        SplitFaction.UnallyOutsideTeam(Adventurer.AdventurerState.Owner);
+        Adventurer.Slot.Diplomacy.Refresh();
       }
 
       RosterSwap.Announce(

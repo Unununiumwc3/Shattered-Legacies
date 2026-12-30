@@ -49,7 +49,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         d.Unit = CreateUnit(AdventurerState.Owner, AdventurerConfig.DockMasterUnitId, x, y, 270f);
         BlzSetUnitName(d.Unit, "Travel Master (" + d.Name + ")");
         SetUnitInvulnerable(d.Unit, true);
-        AdventurerUtil.ApplyRegionalSkin(d.Unit, x, y);
         for (var k = 0; k < d.Route.Count && k < AdventurerConfig.TravelButtonIds.Length; k++)
         {
           CommandButtons.Show(d.Unit, AdventurerConfig.TravelButtonIds[k], true);
@@ -160,17 +159,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         return;
       }
 
-      if (!AdventurerUtil.HeroWithin(d.X, d.Y, Reach))
+      var ux = GetUnitX(d.Unit);
+      var uy = GetUnitY(d.Unit);
+      if (!AdventurerUtil.HeroWithin(ux, uy, Reach))
       {
-        AdventurerUtil.PingForBrann(d.X, d.Y);
-        AdventurerUtil.FloatError(AdventurerState.Hero, "Stand beside the travel master");
+        AdventurerUtil.PingForBrann(ux, uy);
+        Tell.NoteBrann("Brann has to stand beside the Travel Master (" + d.Name + ").");
+        AdventurerUtil.FloatError(d.Unit, "Stand beside the travel master");
         return;
       }
 
       var no = WhyNot(d, k);
       if (no != "")
       {
-        AdventurerUtil.FloatError(AdventurerState.Hero, no);
+        Tell.NoteBrann(no);
+        AdventurerUtil.FloatError(d.Unit, no);
         return;
       }
 

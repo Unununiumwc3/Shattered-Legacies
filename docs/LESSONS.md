@@ -12,10 +12,12 @@ Engine and map data
 1. A freeze under Proton is usually WC3's main thread dead of a native stack overflow: do not close the game, run
    `freeze_stackdump.py` first ("Engine freezes").
 2. Ability data: every field on every level; hero skills on hero-ability bases; `check_json.py` after every change
-   (it runs `check_ability_levels.py`). A periodic spell never has a 0-s interval.
+   (it runs `check_ability_levels.py`). A periodic spell never has a 0-s interval. Instant (`Ncl2=0`) Channel buttons
+   need pure no-target `Ncl6` orders (never `"acidbomb"`/`"ambush"`). Items sharing `OldId: "sreg"` must set distinct
+   `icdg` cooldown groups, and non-perishable (`iper=0`) items require explicit script charge consumption (0.89.4).
 3. A new hero: learn every skill to its second level by hand (`-testkit`, `-autopilot off`) before long games.
 4. Never remove units, destroy triggers or timers, swap skins or switch pathing inside a synchronous engine event --
-   defer it; pause a timer before `DestroyTimer`.
+   defer it; pause a timer before `DestroyTimer`. Never call `BlzSetUnitSkin` on `nmrk`/structure buildings (0.89.4).
 5. Waygate exits stand outside the other gate's teleport zone; switch a waygate off before removing it.
 6. Check coordinates offline before using them (`map_query.py`); doodads block pathing but are not in the pathing data.
 

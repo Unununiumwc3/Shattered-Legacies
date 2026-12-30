@@ -1088,7 +1088,7 @@ ACua	main	used	Unholy Aura	(Creep - Queen Nezar'Azret)	ACua	-	-	undead	Replaceab
 ACuf	main	used	Unholy Frenzy	(DUMMY)	ACuf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 ACvp	main	used	Vampiric Aura	(Neutral Hostile. Teal?)	ACvp	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNVampiricAura.blp	nfov,nrvi
 ACvs	main	used	Envenomed Weapons	(Neutral Hostile)	ACvs	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNEnvenomedSpear.blp	n067,n08J,nZp3,nZuc,nZue,nass,+7
-ACwb	main	used	Web	(Neutral Hostile)	ACwb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWebOn.blp	n074,n08J,nZae,nnwl
+ACwb	main	used	Web	(Neutral Hostile)	ACwb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWebOn.blp	n074,n08J,nnwl
 ACwe	main	used	Summon Scorpions	(Conjurer)	ACwe	-	-	human	ReplaceableTextures\CommandButtons\BTNArachnathidGreen.blp	n05L
 ADCS	main	used	Crystal Discharge	(Crystal Spire)	AHtb	-	-	human	ReplaceableTextures\CommandButtons\BTNDraenei Crystals.blp	o055
 ADD1	main	used	Defender Shield Visual	(Draenei attachement)	Arbr	-	-	other	-	o05B
@@ -1386,6 +1386,7 @@ AZca	main	used	Shared Suffering	(Risen Marwyn)	ACtb	-	-	undead	ReplaceableTextur
 AZcb	main	used	Summon Lords of Reflection	(Shattered Legacies)	ANcl	-	-	other	ReplaceableTextures\CommandButtons\BTNDarionDeathKnight.blp	-
 AZcc	main	used	Emergency Recall	(Shattered Legacies)	ANcl	-	-	other	ReplaceableTextures\CommandButtons\BTNPortalBlue.blp	Uwar
 AZcd	main	used	Recall Legion	(Shattered Legacies)	ANcl	-	-	other	ReplaceableTextures\CommandButtons\BTNPortalBlue.blp	u00G
+AZce	main	used	Web	(Nerubian Seer)	ACwb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNWebOn.blp	nZae
 AZd0	main	used	Aura of the Destroyer	(Mannoroth)	ACac	-	-	creeps	ReplaceableTextures\CommandButtons\BTNPitLord.blp	-
 AZd1	main	used	Banner of Alterac	(Blackrock Encampment)	SCae	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTheDoomhammer.blp	o02H
 AZd2	main	used	Frost Nova	(Thassarian)	ACfn	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGlacier.blp	uZo2
@@ -3990,7 +3991,7 @@ Asb2	stock	used	Submerge	(Royal Guard)	Asb2	-	-	creeps	ReplaceableTextures\Comma
 Asb3	stock	used	Submerge	(Snap Dragon)	Asb3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 Asds	stock	used	Kaboom!	(Goblin Sapper)	Asds	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	-
 Ashs	stock	used	Wand of Shadowsight	-	Ashs	-	yes	other	ReplaceableTextures\CommandButtons\BTNWandOfShadowSight.blp	-
-Asid	stock	used	Sell Items	-	Asid	-	-	other	ReplaceableTextures\CommandButtons\BTNSell.blp	-
+Asid	stock	used	Sell Items	-	Asid	-	-	other	ReplaceableTextures\CommandButtons\BTNSell.blp	hZjb
 Asla	stock	unused	Sleep Always	-	Asla	-	-	creeps	-	-
 Aslp	stock	used	Summon Prawns	-	Aslp	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNLobstrokkRed.blp	nlds
 Asod	stock	unused	Spawn Skeleton	(Probably Black Arrow)	Asod	-	-	creeps	-	-

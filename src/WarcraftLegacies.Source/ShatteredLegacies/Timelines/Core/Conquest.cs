@@ -32,9 +32,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal static Dictionary<player, string> ConquestTexts = new();
     // 0.84.0 (N66): track alignment per vassal so roster swaps fire ONLY when good <-> evil flips.
     internal static List<bool> LastEvil = new();
-    // 0.85.0: (int seq, player vassal, bool evil) -- the int comes FIRST: the 0.84.0 (player, bool, int) form had
-    // Func<player, bool> (ObjectiveHqLost, TurningPointDef) as a prefix (LESSONS.md rule 9, delegate_source_check.py).
-    internal static Dictionary<player, System.Action<int, player, bool>> AlignmentHandlers = new();
+    internal sealed class AlignmentEvent
+    {
+      internal int Seq;
+      internal player Vassal;
+      internal bool Evil;
+    }
+
+    // 0.89.4: single payload class so CSharp.lua never collides with WCSharp's Func<int> delegate prefix.
+    internal static Dictionary<player, System.Action<AlignmentEvent>> AlignmentHandlers = new();
     internal static int AlignmentSeq;
     internal static bool Running;
 
@@ -53,7 +59,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       return i >= 0 ? Seats[i] : 0;
     }
 
-    internal static void OnAlignmentChanged(player vassal, System.Action<int, player, bool> handler, bool fireIfEvilNow = true)
+    internal static void OnAlignmentChanged(player vassal, System.Action<AlignmentEvent> handler, bool fireIfEvilNow = true)
     {
       AlignmentHandlers[vassal] = handler;
       var i = Vassals.IndexOf(vassal);
@@ -66,7 +72,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       if (fireIfEvilNow && evil)
       {
         AlignmentSeq++;
-        handler(AlignmentSeq, vassal, true);
+        handler(new AlignmentEvent { Seq = AlignmentSeq, Vassal = vassal, Evil = true });
       }
     }
 
@@ -233,7 +239,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       if (AlignmentHandlers.TryGetValue(vassal, out var handler))
       {
         AlignmentSeq++;
-        handler(AlignmentSeq, vassal, nowEvil);
+        handler(new AlignmentEvent { Seq = AlignmentSeq, Vassal = vassal, Evil = nowEvil });
       }
       else if (Alignment.IsOldGods(vassal))
       {

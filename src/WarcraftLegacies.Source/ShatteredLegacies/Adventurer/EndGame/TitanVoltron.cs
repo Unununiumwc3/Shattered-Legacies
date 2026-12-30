@@ -186,6 +186,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
 
     private static void PollCargo()
     {
+      TickMines();
       if (Titan == null || !AdventurerUtil.IsAlive(Titan))
       {
         if (Wreck != null && RebuildReadyTurn > 0 && GameTimeManager.Turn >= RebuildReadyTurn)
@@ -228,7 +229,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
         }
       }
 
-      TickMines();
       TickOrbitalDrop();
     }
 
@@ -601,7 +601,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
             if (p.GetPlayerData().Team != AdventurerState.SwornTeam) continue;
             var seat = FactionSurvival.SeatCpOf(p);
             var cp = seat != 0 ? AiApi.SafeCp(seat) : null;
-            if (cp?.Unit != null)
+            if (cp?.Unit != null && cp.Owner != null && cp.Owner.GetPlayerData().Team == AdventurerState.SwornTeam)
             {
               tx = GetUnitX(cp.Unit);
               ty = GetUnitY(cp.Unit);
@@ -613,7 +613,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
 
         if (!foundSeat && !IsFriendlyCpPoint(tx, ty))
         {
-          BlzEndUnitAbilityCooldown(Titan, AdventurerConfig.TitanOrbitalDropId);
+          AdventurerUtil.Defer("brann titan drop cd", () =>
+          {
+            if (AdventurerUtil.IsAlive(Titan)) BlzEndUnitAbilityCooldown(Titan, AdventurerConfig.TitanOrbitalDropId);
+          });
           AdventurerUtil.FloatError(Titan, "Target a friendly control point");
           return false;
         }
@@ -622,14 +625,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       {
         if (!IsFriendlyCpPoint(tx, ty))
         {
-          BlzEndUnitAbilityCooldown(Titan, AdventurerConfig.TitanOrbitalDropId);
+          AdventurerUtil.Defer("brann titan drop cd", () =>
+          {
+            if (AdventurerUtil.IsAlive(Titan)) BlzEndUnitAbilityCooldown(Titan, AdventurerConfig.TitanOrbitalDropId);
+          });
           AdventurerUtil.FloatError(Titan, "Target a friendly control point");
           return false;
         }
 
         if (!Favor.Pay(3, "Orbital Drop"))
         {
-          BlzEndUnitAbilityCooldown(Titan, AdventurerConfig.TitanOrbitalDropId);
+          AdventurerUtil.Defer("brann titan drop cd", () =>
+          {
+            if (AdventurerUtil.IsAlive(Titan)) BlzEndUnitAbilityCooldown(Titan, AdventurerConfig.TitanOrbitalDropId);
+          });
           AdventurerUtil.FloatError(Titan, "Needs 3 Favor");
           return false;
         }

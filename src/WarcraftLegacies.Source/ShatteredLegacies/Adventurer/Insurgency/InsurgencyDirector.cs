@@ -345,7 +345,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
       else if (ins.Stage == StageSiege)
       {
         // (a boss that was beaten ends it at once in NoteBossDefeated; here he left or fell apart by himself)
-        if (BossFrame.FindByCode(BossOf(ins.Code)) == null || elapsed >= 8)
+        // Stitches (B2) can collapse in Goldshire and rise again after 2 turns, so only end IN-3 on timeout (elapsed >= 8).
+        if ((ins.Code != "IN-3" && BossFrame.FindByCode(BossOf(ins.Code)) == null) || elapsed >= 8)
         {
           EndInsurgency(ins, false);
         }

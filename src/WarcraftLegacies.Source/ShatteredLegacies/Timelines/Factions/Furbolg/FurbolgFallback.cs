@@ -95,10 +95,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       FurbolgClaw.Start(p, overlord);
       // 0.84.0 (N66): Timbermaw (good) <-> Deadwood (evil: Chieftain Bloodmaw + fel-darkened tint)
       RosterSwap.RegisterNameSwap(p, FurbolgObjects.Nafien, "Nafien", "Chieftain Bloodmaw");
-      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
+      Conquest.OnAlignmentChanged(p, ev =>
       {
-        RosterSwap.ApplyAlignment(vassal, evil);
-        RosterSwap.Announce(evil
+        RosterSwap.ApplyAlignment(ev.Vassal, ev.Evil);
+        RosterSwap.Announce(ev.Evil
           ? "|cffff5555A dark rot spreads through the tribe.|r The Deadwood rise, and the Timbermaw flee into the hills."
           : "|cffffcc00The rot fades.|r The Timbermaw elders return to the fires.");
       });

@@ -64,6 +64,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
     // Rotating Beam (0.1 s own WC3 timer, always paused + destroyed on StopBeam / Cleanup)
     internal timer BeamTimer;
+    internal int BeamSeq;
     internal float BeamAngle;
     internal float BeamEndsAt;
     internal float BeamLength;
@@ -90,6 +91,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal static List<BossEncounter> Active = new();
     internal static HashSet<string> DefeatedCodes = new();
     internal static int BossesDefeatedCount;
+    internal static bool ApplyingTelegraphDamage;
     internal static int ActiveBeamTimers;
 
     private static AiRepeat _tickTask;
@@ -405,14 +407,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         return false;
       }
 
-      // If Weak Point is open and this is Brann's shot, trigger 4% max HP burst (A14: excluded from Relic Savant)
-      if (fromBrann && enc.WeakPointOpen && !enc.WeakPointShotUsed && AdventurerUtil.IsAlive(AdventurerState.Hero))
+      // If Weak Point is open (and Break Bar is NOT currently blocking damage), trigger Weak Point burst (A14)
+      if (fromBrann && !enc.BarOpen && enc.WeakPointOpen && !enc.WeakPointShotUsed && AdventurerUtil.IsAlive(AdventurerState.Hero))
       {
         enc.WeakPointShotUsed = true;
         var burst = ComputeWeakPointDamage(GetUnitState(enc.Unit, UNIT_STATE_MAX_LIFE), true, 0f);
         ApplyingWeakPointBurst = true;
-        UnitDamageTarget(AdventurerState.Hero, enc.Unit, burst, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
-        ApplyingWeakPointBurst = false;
+        try
+        {
+          UnitDamageTarget(AdventurerState.Hero, enc.Unit, burst, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+        }
+        finally
+        {
+          ApplyingWeakPointBurst = false;
+        }
+
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl", GetUnitX(enc.Unit), GetUnitY(enc.Unit)));
         Tell.Now("Weak Point hit! (" + I2S(R2I(burst)) + " damage)");
         return true;
@@ -768,6 +777,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
 
       StopBeam(enc);
+      enc.BeamSeq++;
+      var beamSeq = enc.BeamSeq;
       var bx = GetUnitX(enc.Unit);
       var by = GetUnitY(enc.Unit);
       var hero = AdventurerState.Hero;
@@ -782,11 +793,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       AdventurerUtil.After(BossConfig.BeamWindupSec, "brann beam start", () =>
       {
         DestroyEffect(windFx);
-        if (!enc.Alive || !AdventurerUtil.IsAlive(enc.Unit) || !enc.BarOpen)
+        if (!enc.Alive || !AdventurerUtil.IsAlive(enc.Unit) || !enc.BarOpen || enc.BeamSeq != beamSeq)
         {
           return;
         }
 
+        StopBeam(enc);
+        enc.BeamSeq = beamSeq;
         for (var k = 0; k < 4; k++)
         {
           enc.BeamFx[k] = AddSpecialEffect("Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl", bx, by);
@@ -806,6 +819,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       {
         return;
       }
+
+      enc.BeamSeq++;
 
       if (enc.BeamTimer != null)
       {
@@ -866,14 +881,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
       }
 
+      var zLoc = Location(bx, by);
       for (var k = 0; k < 4; k++)
       {
         if (enc.BeamFx[k] != null)
         {
           var dist = effLen * (k + 1) * 0.25f;
-          BlzSetSpecialEffectPosition(enc.BeamFx[k], bx + dx * dist, by + dy * dist, 60f);
+          var fxX = bx + dx * dist;
+          var fxY = by + dy * dist;
+          MoveLocation(zLoc, fxX, fxY);
+          BlzSetSpecialEffectPosition(enc.BeamFx[k], fxX, fxY, GetLocationZ(zLoc) + 60f);
         }
       }
+
+      RemoveLocation(zLoc);
 
       var g = CreateGroup();
       GroupEnumUnitsInRange(g, bx, by, effLen, null);
@@ -926,7 +947,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           dmg *= Brann.BrannTalents.WatcherBossAoeFactor();
         }
 
+        ApplyingTelegraphDamage = true;
+      try
+      {
         UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+      }
+      finally
+      {
+        ApplyingTelegraphDamage = false;
+      }
       }
 
       DestroyGroup(g);
@@ -1051,7 +1080,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           TelegraphCircle(enc, cx, cy, BossConfig.StandardCircleRadius, BossConfig.StandardCircleDelay, 0f);
         }
 
-        enc.CustomTick?.Invoke(enc);
+        if (enemies > 0 || enc.Marches)
+        {
+          enc.CustomTick?.Invoke(enc);
+        }
       }
     }
 
@@ -1088,12 +1120,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
           if (enc.WeakPointOpen)
           {
-            // Allies deal +25% bonus while Weak Point is open
+            // Allies deal +25% bonus (+50% with Weak Point Savant) while Weak Point is open
             // (guarded: this damage is an event of its own -- without the flag it called itself until the game stopped)
+            var wpBonus = Brann.BrannTalents.WeakPointAllyBonus() - 1f;
             _bonusHit = true;
-            UnitDamageTarget(src, enc.Unit, dmg * (BossConfig.WeakPointAllyBonus - 1f), false, false, ATTACK_TYPE_HERO,
-              DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
-            _bonusHit = false;
+            try
+            {
+              UnitDamageTarget(src, enc.Unit, dmg * wpBonus, false, false, ATTACK_TYPE_HERO,
+                DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+            }
+            finally
+            {
+              _bonusHit = false;
+            }
           }
         }
       }
@@ -1257,7 +1296,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         dmg *= Brann.BrannTalents.WatcherBossAoeFactor();
       }
 
-      UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+      ApplyingTelegraphDamage = true;
+      try
+      {
+        UnitDamageTarget(enc.Unit, u, dmg, false, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+      }
+      finally
+      {
+        ApplyingTelegraphDamage = false;
+      }
     }
 
     internal static int CountPlayersNear(float x, float y, float range)

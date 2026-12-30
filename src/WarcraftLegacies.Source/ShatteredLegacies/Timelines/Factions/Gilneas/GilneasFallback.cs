@@ -89,10 +89,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Gilneas
         Conquest.Register(p, UNIT_N046_GILNEAS_CITY, null, true, MercyText);
       }
       RosterSwap.RegisterNameSwap(p, UNIT_HHKL_KING_OF_GILNEAS_GILNEAS, "Genn Greymane", "Lord Godfrey");
-      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
+      Conquest.OnAlignmentChanged(p, ev =>
       {
-        RosterSwap.ApplyAlignment(vassal, evil);
-        RosterSwap.Announce(evil ? GodfreyText : GennReturnText);
+        RosterSwap.ApplyAlignment(ev.Vassal, ev.Evil);
+        RosterSwap.Announce(ev.Evil ? GodfreyText : GennReturnText);
       });
       p.RepositionCamera(at);
       AiApi.LogPin(def.Faction + " fallback -> Gilneas: " + I2S(taken) + " units, " + I2S(cps) + " more CPs, team "

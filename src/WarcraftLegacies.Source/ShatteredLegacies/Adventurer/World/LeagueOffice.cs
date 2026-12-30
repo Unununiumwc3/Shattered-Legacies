@@ -17,12 +17,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
   {
     private const float OfficeX = 21600f;
     private const float OfficeY = 23808f;
-    private const float ConfirmSeconds = 6f;
 
     internal static unit Building;
     private static AiRepeat _task;
-    private static int _confirmId;
-    private static float _confirmUntil;
 
     // the ability ids in AdventurerConfig.OfficeButtonIds
     private const int Job = 0;      // 0-1

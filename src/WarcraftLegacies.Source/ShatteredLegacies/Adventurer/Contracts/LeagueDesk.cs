@@ -175,12 +175,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (code == "OP-5") return "6 Knowledge + capital vision";
       if (code == "OP-6") return "4 Knowledge + 80g to ally";
       if (code == "OP-7") return "10 Knowledge + enemy reveal";
-      if (code == "DW-1") return "10 Knowledge + 100g";
-      if (code == "DW-2") return "12 Knowledge";
-      if (code == "DW-3") return "15 Knowledge";
+      if (code == "DW-1") return "5 Knowledge + 5g/turn";
+      if (code == "DW-2") return "30 Knowledge + 250g";
+      if (code == "DW-3") return "5 Knowledge + artifact";
       if (code == "DW-4") return "Ironaya defeated + constructs";
       if (code == "DW-5") return "Gnomeregan freed";
-      if (code == "DW-6") return "80g + 6 Knowledge";
+      if (code == "DW-6") return "+0.5 CP level/turn (5 turns)";
       if (code == "DW-7") return "Wildhammer gryphon aid";
       if (code == "TH-1") return "tower silent 90 s, -5 lvl, 8 militia";
       if (code == "TH-2") return "enemy army slowed 3 min";
@@ -219,23 +219,26 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       return false;
     }
 
-    // Section 2: [Show] pings AND moves camera there for 2 s, then back
+    // Section 2: [Show] pings AND moves camera there for 2 s, then back (timer synced across all clients!)
     internal static void ShowPlace(float x, float y)
     {
       AdventurerUtil.PingForBrann(x, y);
+      var prevX = 0f;
+      var prevY = 0f;
       if (GetLocalPlayer() == AdventurerState.Owner)
       {
-        var prevX = GetCameraTargetPositionX();
-        var prevY = GetCameraTargetPositionY();
+        prevX = GetCameraTargetPositionX();
+        prevY = GetCameraTargetPositionY();
         PanCameraToTimed(x, y, 0.25f);
-        AdventurerUtil.After(2.0f, "brann show cam back", () =>
-        {
-          if (GetLocalPlayer() == AdventurerState.Owner && !Routes.Busy)
-          {
-            PanCameraToTimed(prevX, prevY, 0.3f);
-          }
-        });
       }
+
+      AdventurerUtil.After(2.0f, "brann show cam back", () =>
+      {
+        if (GetLocalPlayer() == AdventurerState.Owner && !Routes.Busy)
+        {
+          PanCameraToTimed(prevX, prevY, 0.3f);
+        }
+      });
     }
 
     internal static void ShowJob(int slot)

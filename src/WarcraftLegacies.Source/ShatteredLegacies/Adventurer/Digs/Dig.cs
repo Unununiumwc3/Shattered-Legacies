@@ -881,6 +881,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       LeaguePanel.Refresh();
     }
 
+    internal static void CancelContractDig()
+    {
+      if (HasActive && IsContractDig)
+      {
+        CancelActive();
+      }
+
+      if (_hasSavedPersonal && !HasActive)
+      {
+        _hasSavedPersonal = false;
+        RestoreSavedPersonalDig();
+      }
+    }
+
     private static void RestoreSavedPersonalDig()
     {
       SiteIndex = _savedSiteIndex;

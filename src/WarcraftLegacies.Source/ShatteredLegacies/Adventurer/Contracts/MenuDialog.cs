@@ -92,7 +92,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       if (_triggers.TryGetValue(pid, out var t) && t != null)
       {
-        DestroyTrigger(t);
+        DisableTrigger(t);
+        AdventurerUtil.Defer("brann menu trig rm", () => DestroyTrigger(t));
       }
 
       _triggers.Remove(pid);

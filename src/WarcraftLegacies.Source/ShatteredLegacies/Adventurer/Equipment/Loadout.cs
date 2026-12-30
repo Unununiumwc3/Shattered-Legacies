@@ -104,7 +104,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       AdventurerConfig.EnsureIds();
       if (HeroBag.IsPatch3)
       {
-        HeroBag.Give(hero, AdventurerConfig.BrannBackpackItemId);
+        HeroBag.Give(hero);
       }
 
       EnsureSingleItem(hero, AdventurerConfig.SurveyKitItemId, 0);
@@ -186,10 +186,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         var it = UnitItemInSlot(hero, i);
         if (it != null && GetItemTypeId(it) == AdventurerConfig.FieldFlaskItemId)
         {
-          if (GetItemCharges(it) < maxSips)
+          var cur = GetItemCharges(it);
+          if (cur > maxSips)
           {
             SetItemCharges(it, maxSips);
-            if (announce && AdventurerState.IsHuman)
+          }
+          else if (announce && cur < maxSips)
+          {
+            SetItemCharges(it, maxSips);
+            if (AdventurerState.IsHuman)
             {
               AdventurerUtil.FloatText(GetUnitX(hero), GetUnitY(hero),
                 "Field Flask refilled (" + I2S(maxSips) + ")", 120, 230, 255, 1.8f);
@@ -323,8 +328,69 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       return true;
     }
 
+    private static int FindEngineSlotByItemId(unit hero, int itemId)
+    {
+      if (hero == null || itemId == 0 || !HeroBag.IsPatch3)
+      {
+        return -1;
+      }
+
+      for (var s = 0; s < HeroBag.EquipmentSlots; s++)
+      {
+        var eq = HeroBag.Equipped(hero, s);
+        if (eq != null && GetItemTypeId(eq) == itemId)
+        {
+          return s;
+        }
+      }
+
+      return -1;
+    }
+
+    private static void RemoveItemIfHeld(unit hero, int itemId)
+    {
+      if (hero == null || itemId == 0)
+      {
+        return;
+      }
+
+      var engSlot = FindEngineSlotByItemId(hero, itemId);
+      if (engSlot >= 0)
+      {
+        var worn = HeroBag.Unequip(hero, engSlot);
+        if (worn != null)
+        {
+          RemoveItem(worn);
+        }
+      }
+
+      for (var i = 0; i < 6; i++)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it != null && GetItemTypeId(it) == itemId)
+        {
+          RemoveItem(it);
+        }
+      }
+    }
+
     internal static bool TryEquip(unit hero, int itemId, out string reason)
     {
+      EquipCatalog.EnsureLoaded();
+      var def = EquipCatalog.Get(itemId);
+      var prevInSlot = 0;
+      if (def != null)
+      {
+        var slot = def.Slot;
+        if (slot == EquipCatalog.SlotRing1 && EquippedItemIds[EquipCatalog.SlotRing1] != 0
+            && EquippedItemIds[EquipCatalog.SlotRing2] == 0)
+        {
+          slot = EquipCatalog.SlotRing2;
+        }
+
+        prevInSlot = EquippedItemIds[slot];
+      }
+
       var ok = TryEquipPure(itemId, BossFrame.IsHeroInAnyBossArena(), AdventurerState.Clock, out reason);
       if (!ok)
       {
@@ -339,6 +405,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       Gadgets.NoteGearEquipped(itemId);
       if (hero != null && HeroBag.IsPatch3)
       {
+        // Permanently retire starter trinket IZ1y when replaced by any forged trinket
+        if (prevInSlot == AdventurerConfig.StarterTrinketItemId && prevInSlot != itemId)
+        {
+          BagItemIds.Remove(prevInSlot);
+          RemoveItemIfHeld(hero, prevInSlot);
+        }
+
         GiveAndWear(hero, itemId);
         Gadgets.SyncCommandBar(hero);
       }
@@ -359,10 +432,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       BagItemIds.Add(oldId);
       if (hero != null && HeroBag.IsPatch3)
       {
-        var worn = HeroBag.Unequip(hero, slot);
-        if (worn != null)
+        var engSlot = FindEngineSlotByItemId(hero, oldId);
+        if (engSlot >= 0)
         {
-          RemoveItem(worn);
+          var worn = HeroBag.Unequip(hero, engSlot);
+          if (worn != null)
+          {
+            RemoveItem(worn);
+          }
         }
 
         Gadgets.SyncCommandBar(hero);
@@ -403,12 +480,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       Gadgets.NoteGearEquipped(itemId);
       if (hero != null && HeroBag.IsPatch3)
       {
-        var worn = HeroBag.Unequip(hero, slot);
-        if (worn != null)
-        {
-          RemoveItem(worn);
-        }
-
+        RemoveItemIfHeld(hero, old.ItemId);
         GiveAndWear(hero, itemId);
         Gadgets.SyncCommandBar(hero);
       }
@@ -465,10 +537,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       for (var i = 0; i < 6; i++)
       {
         var it = UnitItemInSlot(hero, i);
-        if (it != null && GetItemTypeId(it) != 0 && !IsEssentialItem(GetItemTypeId(it)))
+        if (it == null) continue;
+        var id = GetItemTypeId(it);
+        if (id != 0 && !IsEssentialItem(id))
         {
-          SetItemDroppable(it, false);
-          SavedClassicItemIds.Add(GetItemTypeId(it));
+          if (EquipCatalog.Get(id) != null || EquipCatalog.IsBrannCore(id))
+          {
+            SetItemDroppable(it, false);
+          }
+
+          SavedClassicItemIds.Add(id);
         }
       }
     }
@@ -488,7 +566,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         if (!HeroHasClassicItem(hero, id))
         {
           var it = UnitAddItemById(hero, id);
-          if (it != null)
+          if (it != null && (EquipCatalog.Get(id) != null || EquipCatalog.IsBrannCore(id)))
           {
             SetItemDroppable(it, false);
           }
@@ -497,7 +575,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       if (HeroBag.IsPatch3)
       {
-        for (var s = 0; s < HeroBag.EquipmentSlots; s++)
+        for (var s = 0; s < EquippedItemIds.Length; s++)
         {
           var expected = EquippedItemIds[s];
           if (expected == 0)
@@ -505,8 +583,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
             continue;
           }
 
-          var cur = HeroBag.Equipped(hero, s);
-          if (cur == null || GetItemTypeId(cur) != expected)
+          if (FindEngineSlotByItemId(hero, expected) < 0)
           {
             var it = UnitAddItemById(hero, expected);
             if (it != null)
@@ -534,13 +611,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       var hero = AdventurerState.Hero;
       var titans = 0;
       var actives = 0;
+      var nextEquipped = new int[HeroBag.EquipmentSlots];
 
       for (var s = 0; s < HeroBag.EquipmentSlots; s++)
       {
         var eq = HeroBag.Equipped(hero, s);
         if (eq == null || GetItemTypeId(eq) == 0)
         {
-          EquippedItemIds[s] = 0;
           continue;
         }
 
@@ -554,7 +631,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
             if (titans > MaxTitanEquipped)
             {
               HeroBag.Unequip(hero, s);
-              EquippedItemIds[s] = 0;
               Tell.NoteBrann("Limit reached: at most 3 Titan items may be equipped.");
               continue;
             }
@@ -566,19 +642,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
             if (actives > MaxActiveEquipped)
             {
               HeroBag.Unequip(hero, s);
-              EquippedItemIds[s] = 0;
               Tell.NoteBrann("Limit reached: at most 2 items with an active ability may be equipped.");
               continue;
             }
           }
-        }
 
-        if (EquippedItemIds[s] != id)
+          var cSlot = def.Slot;
+          if (cSlot == EquipCatalog.SlotRing1 && nextEquipped[EquipCatalog.SlotRing1] != 0
+              && nextEquipped[EquipCatalog.SlotRing2] == 0)
+          {
+            cSlot = EquipCatalog.SlotRing2;
+          }
+
+          if (cSlot >= 0 && cSlot < nextEquipped.Length)
+          {
+            nextEquipped[cSlot] = id;
+          }
+        }
+        else if (nextEquipped[s] == 0)
         {
-          Gadgets.NoteGearEquipped(id);
+          nextEquipped[s] = id;
+        }
+      }
+
+      for (var s = 0; s < EquippedItemIds.Length; s++)
+      {
+        if (nextEquipped[s] != 0 && EquippedItemIds[s] != nextEquipped[s])
+        {
+          Gadgets.NoteGearEquipped(nextEquipped[s]);
         }
 
-        EquippedItemIds[s] = id;
+        EquippedItemIds[s] = nextEquipped[s];
       }
 
       Gadgets.SyncCommandBar(hero);

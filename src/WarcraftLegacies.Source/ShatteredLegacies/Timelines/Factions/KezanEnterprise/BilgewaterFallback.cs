@@ -84,10 +84,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.KezanEnte
       Conquest.Register(p, UNIT_N04Z_KEZAN, conqueror);
       RosterSwap.RegisterNameSwap(p, KezanEnterpriseObjects.Gazlowe, "Gazlowe", "Trade Prince Gallywix");
       RosterSwap.RegisterSkinSwap(p, KezanEnterpriseObjects.Gazlowe, KezanEnterpriseObjects.Gazlowe, KezanEnterpriseObjects.Gallywix);
-      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
+      Conquest.OnAlignmentChanged(p, ev =>
       {
-        RosterSwap.ApplyAlignment(vassal, evil);
-        RosterSwap.Announce(evil ? GallywixText : GazloweText);
+        RosterSwap.ApplyAlignment(ev.Vassal, ev.Evil);
+        RosterSwap.Announce(ev.Evil ? GallywixText : GazloweText);
       }, fireIfEvilNow: false);
 
       KezanEnterpriseOil.Start(p);

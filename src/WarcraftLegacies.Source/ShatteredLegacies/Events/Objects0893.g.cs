@@ -6,6 +6,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
     internal const int CryptLordImpale = 1096442210; // AZab (ability)
     internal const int CryptLordCarapace = 1096442217; // AZai (ability)
     internal const int ShadowBoltVolley = 1096442223; // AZao (ability)
+    internal const int NerubianSeerWeb = 1096442725; // AZce (ability)
     internal const int CryptLord = 1968857442; // uZab (unit)
     internal const int NerubianVizier = 1851416932; // nZad (unit)
     internal const int NerubianSeer = 1851416933; // nZae (unit)

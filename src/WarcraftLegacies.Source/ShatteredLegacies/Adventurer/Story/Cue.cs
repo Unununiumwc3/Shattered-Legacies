@@ -97,7 +97,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
     internal static int PriorityOf(string key)
     {
       if (key == Error || key == SurveyFar || key == SurveyWarm || key == SurveyHot || key == SurveyHere) return 99;
-      if (key == BossWarn || key == BarOpen || key == BarHit || key == BarBreak) return 5;
+      if (key == BarBreak) return 6;
+      if (key == BossWarn || key == BarOpen || key == BarHit) return 5;
       if (key == ContractFail || key == TurnLeft || key == ContractDone || key == Oath) return 4;
       if (key == Rescue || key == ContractAccept || key == Relic) return 3;
       if (key == StepDone) return 2;
@@ -362,7 +363,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
 
       public override string Execute(player commandUser, params string[] parameters)
       {
-        var muted = ToggleMute(commandUser);
+        var muted = Cue.ToggleMute(commandUser);
         return muted ? "Brann sounds turned OFF." : "Brann sounds turned ON.";
       }
     }

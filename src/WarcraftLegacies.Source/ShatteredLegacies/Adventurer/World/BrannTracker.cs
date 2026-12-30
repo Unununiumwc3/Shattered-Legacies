@@ -53,7 +53,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       TrackerPanel.SetButtonText(0, LeaguePanel.UseNewPanel
         ? "Explorers' League (" + I2S(n) + ")"
         : "Contracts (" + I2S(n) + ")");
-      TrackerPanel.SetSingleWideButton(LeaguePanel.UseNewPanel);
+      TrackerPanel.SetSingleWideButton(LeaguePanel.UseNewPanel && !Features.BrannEndGame);
     }
 
     private static void Lines(player reader, TrackerLines lines)

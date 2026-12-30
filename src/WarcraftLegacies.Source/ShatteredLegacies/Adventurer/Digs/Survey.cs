@@ -104,11 +104,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
-      // Section 8: Relic/Titan Goggles reduce Survey cooldown by 1 s (3 s -> 2 s)
+      // Section 8: Relic/Titan Goggles & Master Archaeologist reduce Survey cooldown (defer past SPELL_EFFECT!)
       var cd = EquipEffects.SurveyCooldownSec();
       if (cd < 3.0f)
       {
-        BlzStartUnitAbilityCooldown(hero, AdventurerConfig.SurveyAbilId, cd);
+        AdventurerUtil.Defer("brann survey cd", () =>
+        {
+          if (AdventurerUtil.IsAlive(hero))
+          {
+            BlzStartUnitAbilityCooldown(hero, AdventurerConfig.SurveyAbilId, cd);
+          }
+        });
       }
 
       var dx = tx - hx;

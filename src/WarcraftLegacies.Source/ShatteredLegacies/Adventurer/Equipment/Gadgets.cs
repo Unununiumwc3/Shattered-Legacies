@@ -334,7 +334,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           EnsureBarMaps();
           if (_barAbilByEquip.TryGetValue(def.IdStr, out var paid))
           {
-            BlzEndUnitAbilityCooldown(hero, paid);
+            AdventurerUtil.Defer("brann gadget cd refund", () =>
+            {
+              if (AdventurerUtil.IsAlive(hero)) BlzEndUnitAbilityCooldown(hero, paid);
+            });
           }
 
           AdventurerUtil.FloatError(hero, targetBoss == null ? "No boss nearby" : "Already used on this boss");
@@ -353,11 +356,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         // Signal Flare: reveals 1100 with true sight for 12 s
         var fm = CreateFogModifierRadius(AdventurerState.Owner, FOG_OF_WAR_VISIBLE, hx, hy, 1100f, true, false);
         FogModifierStart(fm);
+        var det = CreateUnit(AdventurerState.Owner, AdventurerConfig.MarkerUnitId, hx, hy, 270f);
+        if (det != null)
+        {
+          UnitAddAbility(det, FourCC("Aloc"));
+          UnitAddAbility(det, FourCC("Adt1"));
+          SetUnitScale(det, 0.01f, 0.01f, 0.01f);
+          SetUnitVertexColor(det, 255, 255, 255, 0);
+        }
+
         DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl", hx, hy));
         AdventurerUtil.After(12f, "brann flare end", () =>
         {
           FogModifierStop(fm);
           DestroyFogModifier(fm);
+          if (det != null && GetUnitTypeId(det) != 0)
+          {
+            RemoveUnit(det);
+          }
         });
       }
       else if (def.IdStr == "IZ1o")
@@ -427,6 +443,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         if (prey == null)
         {
           _cooldownUntil[def.IdStr] = 0f;
+          EnsureBarMaps();
+          if (_barAbilByEquip.TryGetValue(def.IdStr, out var netAid))
+          {
+            AdventurerUtil.Defer("brann net cd refund", () =>
+            {
+              if (AdventurerUtil.IsAlive(hero)) BlzEndUnitAbilityCooldown(hero, netAid);
+            });
+          }
+
           Tell.NoteBrann("No prey for the net within 600 (heroes tear it).");
           return;
         }
@@ -496,37 +521,50 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
     private static int _frostId;
     private static HashSet<unit> _slowed = new();
+    private static HashSet<unit> _rooted = new();
 
     private static void SlowDown(unit u, float factor, float seconds)
     {
-      if (!_slowed.Add(u))
+      if (u == AdventurerState.Hero && EquipEffects.SlowImmune())
       {
-        return; // one at a time: the end gives back the normal speed
+        return;
       }
 
       var root = factor <= 0f;
       if (root)
       {
+        if (!_rooted.Add(u))
+        {
+          return;
+        }
+
         SetUnitPropWindow(u, 0f); // cannot turn or walk, can still fight
+        AdventurerUtil.After(seconds, "brann root", () =>
+        {
+          _rooted.Remove(u);
+          if (AdventurerUtil.IsAlive(u))
+          {
+            SetUnitPropWindow(u, GetUnitDefaultPropWindow(u));
+          }
+        });
+        return;
       }
-      else
+
+      if (!_slowed.Add(u))
       {
-        SetUnitMoveSpeed(u, GetUnitMoveSpeed(u) * factor);
+        return;
       }
+
+      var cur = GetUnitMoveSpeed(u);
+      var delta = cur * (1f - factor);
+      SetUnitMoveSpeed(u, cur - delta);
 
       AdventurerUtil.After(seconds, "brann slow", () =>
       {
         _slowed.Remove(u);
         if (AdventurerUtil.IsAlive(u))
         {
-          if (root)
-          {
-            SetUnitPropWindow(u, GetUnitDefaultPropWindow(u));
-          }
-          else
-          {
-            SetUnitMoveSpeed(u, GetUnitDefaultMoveSpeed(u));
-          }
+          SetUnitMoveSpeed(u, GetUnitMoveSpeed(u) + delta);
         }
       });
     }

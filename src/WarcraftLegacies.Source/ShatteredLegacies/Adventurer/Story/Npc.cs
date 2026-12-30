@@ -56,6 +56,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       var u = CreateUnit(AdventurerState.Owner, unitTypeId, x, y, 270f);
       BlzSetUnitName(u, name);
       SetUnitInvulnerable(u, true);
+      CommandButtons.Show(u, AdventurerConfig.TalkButtonId, true);
 
       var npc = new Npc
       {
@@ -224,14 +225,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       {
         AdventurerUtil.PingForBrann(npc.X, npc.Y);
         Tell.NoteBrann("Brann has to stand beside " + npc.Name + ".");
+        return;
       }
-      else if (npc.OnSelect != null)
-      {
-        npc.OnSelect();
-      }
-      else if (!string.IsNullOrEmpty(npc.LineKey))
+
+      npc.OnSelect?.Invoke();
+      if (!string.IsNullOrEmpty(npc.LineKey))
       {
         Tell.PlayKey(AdventurerState.Owner, npc.LineKey);
+      }
+      else if (npc.OnSelect == null && !string.IsNullOrEmpty(npc.Hint))
+      {
+        Tell.NoteBrann(npc.Name + ": " + npc.Hint);
       }
     }
   }

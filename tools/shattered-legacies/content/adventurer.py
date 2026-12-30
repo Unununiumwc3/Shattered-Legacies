@@ -397,7 +397,7 @@ def write_abilities():
         field("abpx", 2), field("abpy", 2), field("ahky", "E", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
-        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "stasis", TEXT, 1, 6),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "stasistrap", TEXT, 1, 6),
         field("acdn", 30.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Proximity Mines [|cffffcc00E|r]", TEXT, 1),
         field("aub1", "Deploys 5 visible proximity mines around V0-L7R-0N for 60 seconds (150 damage each on detonation).", TEXT, 1),
@@ -436,9 +436,10 @@ def write_abilities():
 # order on one unit: a click casts the wrong one). Names, texts and pictures are set by the code (Brann/CommandButtons.cs).
 GRID_KEYS = ["QWER", "ASDF", "ZXCV"]
 BUTTON_ORDERS = [
-    "acidbomb", "ambush", "animatedead", "antimagicshell", "avatar", "battleroar", "blackarrow", "blizzard", "bloodlust",
-    "breathoffire", "chainlightning", "chemicalrage", "controlmagic", "cyclone", "darkconversion",
-    "darkritual", "deathcoil", "devour", "divineshield", "drain",
+    "avatar", "battleroar", "berserk", "divineshield", "fanofknives",
+    "frenzy", "howlofterror", "immolation", "manashieldon", "metamorphosis",
+    "mirrorimage", "replenish", "resurrection", "roar", "spiritwolf",
+    "starfall", "stomp", "taunt", "thunderclap", "tranquility",
 ]
 
 
@@ -576,7 +577,7 @@ def write_units():
         field("usid", 400), field("usin", 400), field("ucol", 16.0, UNREAL),
         field("upat", "", TEXT), field("uubs", "", TEXT), field("umvs", 0),
         field("unbm", 0), field("uhom", 1),
-        field("uabi", "Aall,Apit,Avul,AZ5t,AZ5u,AZ5v", TEXT),
+        field("uabi", "Aall,Apit,Asid,Avul,AZ5t,AZ5u,AZ5v", TEXT),
         field("umki", "phea,pman,bspd", TEXT),
         field("umdl", "buildings\\human\\ArcaneVault\\ArcaneVault.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarvenTreasury.blp", TEXT),
@@ -603,6 +604,7 @@ def write_units():
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 200), field("uaen", 0), field("ucol", 0.0, UNREAL),
         field("usid", 200), field("usin", 200),
+        field("utar", "ground", TEXT),
         field("uabi", "Avul,Aeth", TEXT),
         field("umdl", "Objects\\InventoryItems\\TreasureChest\\treasurechest.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", TEXT),
@@ -884,11 +886,12 @@ def write_units():
         field("unam", "Risen Explorer", TEXT), field("upro", "Brann Bronzebeard, Risen", TEXT),
         field("upru", 1), field("unsf", "(Undead Skin)", TEXT),
         field("urac", "undead", TEXT), field("ufoo", 0),
-        field("uhpm", 275), field("umvs", 255),
+        field("uhpm", 275), field("umvs", 255), field("uwal", 255.0, REAL), field("urun", 255.0, REAL),
         field("uabi", "AInv,AZj5,AZjk,AZjl", TEXT), field("uhab", "AZj0,AZj1,AZj3,Aamk", TEXT),
         field("umdl", "war3mapImported\\BrahnBronzebeard.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
         field("ussi", "ReplaceableTextures\\CommandButtons\\BTNHeroBrahnBronzebeard.blp", TEXT),
+        field("usnd", "Rifleman", TEXT),
         field("uclr", 135), field("uclg", 165), field("uclb", 185),
         field("usca", 0.9, REAL),
     ])
@@ -1022,6 +1025,7 @@ def write_items():
     write_obj("ItemData", "IZja", "sreg", [
         field("unam", "Cloak of Shadows", TEXT),
         field("iabi", "AZjc", TEXT),
+        field("icdg", "AZjc", TEXT),
         field("igol", 120), field("ilum", 0),
         field("iuse", 5), field("iusa", 1), field("iper", 1), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp", TEXT),
@@ -1053,6 +1057,7 @@ def write_items():
     write_obj("ItemData", "IZj9", "sreg", [
         field("unam", "Surveyor's Kit", TEXT),
         field("iabi", "AZj4", TEXT),
+        field("icdg", "AZj4", TEXT),
         field("igol", 0), field("ilum", 0),
         field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
@@ -1064,6 +1069,7 @@ def write_items():
     write_obj("ItemData", "IZjg", "sreg", [
         field("unam", "Field Flask", TEXT),
         field("iabi", "AZjm", TEXT),
+        field("icdg", "AZjm", TEXT),
         field("igol", 0), field("ilum", 0),
         field("iuse", 3), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", TEXT),
@@ -1087,7 +1093,7 @@ def write_items():
         ("6", "E", 2, 2, "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Trinket [E]: Hides up to 6 friendly non-combat units within 400 for 45 s."),
         ("7", "E", 2, 2, "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Trinket [E]: Next Survey reveals the exact dig spot."),
         ("8", "D", 2, 1, "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Gear [D]: Deals 180 damage to creeps within 250."),
-        ("9", "D", 2, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "charge", "Gear [D]: Dashes 350 forward along Brann's facing."),
+        ("9", "D", 2, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "shockwave", "Gear [D]: Dashes 350 forward along Brann's facing."),
         ("a", "D", 2, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Gear [D]: Heals Brann and his Titan Watcher(s) by 25% max life."),
         ("b", "D", 2, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Gear [D]: Removes harmful effects from Brann and his Titan Watcher(s)."),
         ("c", "E", 2, 2, "Weathered Flash Powder", 60.0, "BTNFlare", "curse", "Starter Trinket [E]: Enemies within 250 cannot attack for 0.9 s. Replaced by any forged trinket."),
@@ -1125,7 +1131,7 @@ def write_patch3_talents():
         ("AZ81", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHumanArmorUpThree.blp", "Dwarven Grit",
          "+6 Armor. Reduces damage from boss telegraphs, beams and traps by 25%, creep attacks by 10%, and player attacks by 5%."),
         ("AZ82", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", "Ancient Vigil",
-         "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing creeps within 500 to attack it (and slowing nearby player enemies' attack speed by 15% for 2 s)."),
+         "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing neutral creeps and bosses within 500 to attack it."),
         # Row 2 (Lv 8): Boss-Hunter's Craft
         ("AZ83", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCriticalStrike.blp", "Crack the Shell",
          "+40% damage vs Boss armor (+15% vs creeps, +8% vs players). Every 4th shot shatters for 3% max HP vs Bosses (max 900), +90 vs creeps, or +45 vs players."),
@@ -1173,31 +1179,10 @@ def write_patch3_talents():
             field("aub1", tip, TEXT, 1),
         ])
 
-    # AZ8t: Explorers' League Talent Tree (copied from ATua, 6 rows x 3 choices)
-    rows_str = [
-        "AZ80,AZ81,AZ82",
-        "AZ83,AZ84,AZ85",
-        "AZ86,AZ87,AZ88",
-        "AZ89,AZ8a,AZ8b",
-        "AZ8c,AZ8d,AZ8e",
-        "AZ8f,AZ8g,AZ8h",
-    ]
-    write_obj("AbilityData.patch3", "AZ8t", "ATua", [
-        field("aher", 0), field("alev", 6),
-        field("anam", "Explorers' League Talents", TEXT), field("ansf", "(Brann)", TEXT),
-        *per_level("Tal1", rows_str, TEXT, 1),
-    ])
-
-    # IZ1z: Brann's Backpack (copied from ebua; swaps Anya's ATua for Brann's AZ8t, iusa=0)
-    write_obj("ItemData.patch3", "IZ1z", "ebua", [
-        field("unam", "Brann's Expedition Pack", TEXT),
-        field("iabi", "AIni,AEqu,ASde,AZ8t", TEXT),
-        field("igol", 0), field("ilum", 0),
-        field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
-        field("iico", "ReplaceableTextures\\CommandButtons\\BTNPackBeast.blp", TEXT),
-        field("utip", "Brann's Expedition Pack", TEXT),
-        field("utub", "Unlosable Explorers' League pack holding Brann's expanded inventory, equipment slots, and talent tree.", TEXT),
-    ])
+    # 0.89.4: Stock ebua backpack is used for 3.0 inventory (no custom IZ1z or AZ8t tree; LeaguePanel -> Talents is canonical).
+    for stale in (MAP / "ItemData.patch3" / "IZ1z.json", p3_abil / "AZ8t.json"):
+        if stale.exists():
+            stale.unlink()
     return len(talents)
 
 
@@ -1247,7 +1232,7 @@ def write_patch3_items():
         ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active): Next Survey reveals the exact spot (180-120 s cd)."),
         # 5 Forsaken Kingdom specialty items (Relic tier, active/passive, iusa=0; no random stun like erfl)
         ("IZ1t", "eicc", "Frostbite Rounds", "Ring (Relic): Shots slow enemies by 30% for 3 s."),
-        ("IZ1u", "ephf", "Flail of the Deep", "Offhand (Relic, Active [D]): Hits creeps within 250 (no Break Bar pip)."),
+        ("IZ1u", "epfc", "Flail of the Deep", "Offhand (Relic, Active [D]): Hits creeps within 250 (no Break Bar pip)."),
         ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D]): Dashes 350 forward in a line (40 s cd)."),
         ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D]): Healing pulse + 250 personal light."),
         ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D]): Removes harmful effects from Brann and Watcher."),
@@ -1348,7 +1333,7 @@ def main():
     p3_count = write_patch3_items()
     t_count = write_patch3_talents()
     generate_lines()
-    print(f"adventurer.py: wrote {p3_count} patch3 equipment items and {t_count} patch3 talents (+ AZ8t, IZ1z).")
+    print(f"adventurer.py: wrote {p3_count} patch3 equipment items and {t_count} patch3 talents (stock ebua backpack).")
 
 
 if __name__ == "__main__":

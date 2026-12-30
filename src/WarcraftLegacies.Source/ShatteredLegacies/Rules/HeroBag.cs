@@ -15,8 +15,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     private static int _equipAbilId;
     private static int _statsAbilId;
     private static int _backpackItemId;
-    private static int _brannBackpackItemId;
-    private static int _talentTomeItemId;
     private static int _probeUnitId;
 
     private static bool _checked;
@@ -47,8 +45,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       _equipAbilId = FourCC("AEqu");
       _statsAbilId = FourCC("ASde");
       _backpackItemId = FourCC("ebua");
-      _brannBackpackItemId = FourCC("IZ1z");
-      _talentTomeItemId = FourCC("ttal");
       _probeUnitId = FourCC("Ugrk");
     }
 
@@ -121,12 +117,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     internal static bool IsBackpackId(int itemId)
     {
       EnsureIds();
-      return itemId != 0 && (itemId == _backpackItemId || itemId == _brannBackpackItemId);
+      return itemId != 0 && itemId == _backpackItemId;
     }
 
-    // Gives an undroppable backpack item (default ebua; pass IZ1z for Brann's own pack + talent tree) in the 3.0 map.
+    // Gives the stock undroppable ebua backpack item in the 3.0 map.
     // In the normal map, does nothing and returns false. Never attaches AIni/AEqu/ASde directly to the hero unit.
-    internal static bool Give(unit hero, int backpackId = 0)
+    internal static bool Give(unit hero)
     {
       if (hero == null || GetUnitTypeId(hero) == 0 || !IsPatch3)
       {
@@ -145,43 +141,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
         UnitAddAbility(hero, _invId);
       }
 
-      var targetId = backpackId != 0 ? backpackId : _backpackItemId;
-      var it = UnitAddItemById(hero, targetId);
+      var it = UnitAddItemById(hero, _backpackItemId);
       if (it == null || GetItemTypeId(it) == 0)
       {
-        // Fallback to stock ebua if a custom pack id does not exist in this build
-        if (targetId != _backpackItemId)
-        {
-          it = UnitAddItemById(hero, _backpackItemId);
-        }
-
-        if (it == null || GetItemTypeId(it) == 0)
-        {
-          return false;
-        }
+        return false;
       }
 
       SetItemDroppable(it, false);
       SetItemPawnable(it, false);
       return true;
-    }
-
-    // Grants 1 native Patch 3.0 talent point via Tome of Talent (ttal powerup -> ATap).
-    internal static bool GrantTalentPoint(unit hero)
-    {
-      if (hero == null || GetUnitTypeId(hero) == 0 || !IsPatch3)
-      {
-        return false;
-      }
-
-      EnsureIds();
-      var tome = CreateItem(_talentTomeItemId, GetUnitX(hero), GetUnitY(hero));
-      if (tome == null || GetItemTypeId(tome) == 0)
-      {
-        return false;
-      }
-
-      return UnitAddItem(hero, tome);
     }
 
     // Returns the item equipped in equipment slot (0..8) in the 3.0 map, or null otherwise.
@@ -239,18 +207,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       EnsureIds();
       if (IsPatch3)
       {
-        var packId = 0;
-        for (var i = 0; i < ClassicSlots; i++)
-        {
-          var it = UnitItemInSlot(from, i);
-          if (it != null && IsBackpackId(GetItemTypeId(it)))
-          {
-            packId = GetItemTypeId(it);
-            break;
-          }
-        }
-
-        Give(to, packId);
+        Give(to);
         for (var s = 0; s < EquipmentSlots; s++)
         {
           var eq = BlzUnitItemInEquipmentSlot(from, s);

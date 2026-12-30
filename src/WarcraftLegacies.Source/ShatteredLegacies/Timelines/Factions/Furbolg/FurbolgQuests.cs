@@ -1,4 +1,5 @@
 using MacroTools.Factions;
+using MacroTools.Legends;
 using MacroTools.Quests;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Objectives.QuestBased;
@@ -70,9 +71,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
       + "plant a new sapling in Timbermaw Hold.",
       @"ReplaceableTextures\CommandButtons\BTNTreeOfEternity.blp")
     {
-      AddObjective(new ObjectiveSeed("Vordrassil", () => AllLegends.Druids.Vordrassil.Unit));
-      AddObjective(new ObjectiveSeed("Shaladrassil", () => AllLegends.Neutral.Shaladrassil.Unit));
-      AddObjective(new ObjectiveSeed("the Great Tree of Seradane", () => AllLegends.Neutral.Seradane.Unit));
+      AddObjective(new ObjectiveSeed("Vordrassil", AllLegends.Druids.Vordrassil));
+      AddObjective(new ObjectiveSeed("Shaladrassil", AllLegends.Neutral.Shaladrassil));
+      AddObjective(new ObjectiveSeed("the Great Tree of Seradane", AllLegends.Neutral.Seradane));
     }
 
     protected override string RewardDescription =>
@@ -84,14 +85,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
     {
       private const float Reach = 600f;
       private readonly string _name;
-      private readonly System.Func<unit> _tree;
+      private readonly Capital _tree;
 
-      internal ObjectiveSeed(string name, System.Func<unit> tree)
+      internal ObjectiveSeed(string name, Capital tree)
       {
         _name = name;
         _tree = tree;
         SetDescription("A furbolg hero gathers a seed at {tree}", ("{tree}", name));
-        var u = tree();
+        var u = tree?.Unit;
         if (u != null)
         {
           TargetWidget = u;
@@ -112,7 +113,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Furbolg
             return;
           }
 
-          var u = _tree();
+          var u = _tree?.Unit;
           if (u == null || GetUnitTypeId(u) == 0)
           {
             return;

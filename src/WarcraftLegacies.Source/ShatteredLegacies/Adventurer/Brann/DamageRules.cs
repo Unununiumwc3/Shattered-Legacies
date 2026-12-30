@@ -44,8 +44,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
              || BrannTalentHooks.IsWatcher(src) || BrannTalentHooks.IsWatcher(dst)
              || dst == AdventurerState.BeaconUnit || BrannSpells.WatchesHealing
              || BossFrame.IsBarOpen(dst) // E8 / Correction C: 90% DR on open Break Bar applies to allies too
-             || (BrannTalents.Has(BrannTalentDefs.ExplorersBanner) && AdventurerState.BeaconUnit != null)
-             || BrannTalents.Has(BrannTalentDefs.WeakPointSavant)
+             || (BrannTalents.Has(BrannTalentDefs.ExplorersBanner) && AdventurerState.BeaconUnit != null && BrannSpells.IsInBeaconLight(GetUnitX(src), GetUnitY(src)))
+             || BrannTalentHooks.HasAnyExposed()
              || (ContractEffects.ShieldOwner != null && GetOwningPlayer(dst) == ContractEffects.ShieldOwner);
     }
 
@@ -136,19 +136,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
-      // E8 / Correction C: boss with open Break Bar takes 90% less damage from EVERY source (not invulnerable so Q hits)
-      if (BossFrame.IsBarOpen(dst))
+      var srcType = GetUnitTypeId(src);
+      var dstType = GetUnitTypeId(dst);
+      var isAttack = BlzGetEventIsAttack();
+      var barOpen = BossFrame.IsBarOpen(dst);
+
+      // E8 / Correction C: boss with open Break Bar takes 90% less damage from EVERY source (still allow Brann procs/dismount!)
+      if (barOpen)
       {
+        if (src == AdventurerState.Hero)
+        {
+          Loadout.NoteCombat();
+          BrannAnim.NoteOwnAttack();
+          BrannAnim.OnAttackTarget(src, dst);
+          SaddleUp.Dismount();
+          Gadgets.OnBrannHit(dst);
+          BrannTalentHooks.OnBrannOutgoingHit(src, dst, dmg * 0.10f, true, false, false, isAttack, out var shatter);
+          BlzSetEventDamage((dmg + shatter) * 0.10f);
+          return;
+        }
+
         BlzSetEventDamage(dmg * 0.10f);
         return;
       }
 
-      var srcType = GetUnitTypeId(src);
-      var dstType = GetUnitTypeId(dst);
-      var isAttack = BlzGetEventIsAttack();
-
-      // Track combat timestamps for Beacon out-of-combat heal and dismount Saddle Up on damage
-      BrannSpells.NoteUnitDamaged(dst, src);
       if (dst == AdventurerState.Hero)
       {
         if (BrannTalentHooks.TryDodgeIncoming(dst, isAttack))
@@ -157,9 +168,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           return;
         }
 
+        BrannSpells.NoteUnitDamaged(dst, src);
         SaddleUp.OnHeroDamaged(dmg);
-        World.LeaguePanel.OnBrannHit();
         HuntDirector.NoteHeroDamagedBy(src);
+      }
+      else
+      {
+        // Track combat timestamps for Beacon out-of-combat heal
+        BrannSpells.NoteUnitDamaged(dst, src);
       }
 
       if (src == AdventurerState.Hero)
@@ -197,8 +213,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var isBoss = BrannTalents.IsBossArmored(dst);
         var lvl = AdventurerState.RelicSavantRank;
         var baseMult = ComputeBrannOutgoing(isPlayer, isHero, isStruct, false, lvl, AdventurerState.CollectionsCompleted);
-        var talentMult = BrannTalentHooks.OnBrannOutgoingHit(src, dst, dmg * baseMult, isBoss, isPlayer, isStruct, isAttack);
-        BlzSetEventDamage(dmg * baseMult * talentMult);
+        var talentMult = BrannTalentHooks.OnBrannOutgoingHit(src, dst, dmg * baseMult, isBoss, isPlayer, isStruct, isAttack, out var flatBonus);
+        BlzSetEventDamage(dmg * baseMult * talentMult + flatBonus);
         return;
       }
 
@@ -207,7 +223,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var dstOwner = GetPlayerId(GetOwningPlayer(dst));
         var isPlayer = dstOwner >= 0 && dstOwner < 24;
         var isStruct = IsUnitType(dst, UNIT_TYPE_STRUCTURE);
-        BlzSetEventDamage(dmg * ComputeWatcherOutgoing(isPlayer, isStruct));
+        var wMult = ComputeWatcherOutgoing(isPlayer, isStruct);
+        if (!isStruct && wMult > 0f)
+        {
+          wMult *= BrannTalentHooks.AllyBannerOutgoingMult(src, dst)
+                   * BrannTalentHooks.ExposedDamageMult(dst, isPlayer);
+        }
+
+        BlzSetEventDamage(dmg * wMult);
         return;
       }
 

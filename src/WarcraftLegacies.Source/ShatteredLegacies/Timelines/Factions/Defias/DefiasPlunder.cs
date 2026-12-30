@@ -17,8 +17,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
     private static bool _started;
     private static readonly float[] Carry = new float[28];
 
-    /// <summary>Gold plundered (the player's id, whole coins).</summary>
-    internal static event System.Action<int, int> Plundered;
+    internal sealed class PlunderEvent
+    {
+      internal int PlayerId;
+      internal int Gold;
+    }
+
+    /// <summary>Gold plundered (payload class avoids CSharp.lua Func&lt;int&gt; delegate prefix collision).</summary>
+    internal static event System.Action<PlunderEvent> Plundered;
 
     internal static void Setup()
     {
@@ -65,7 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Defias
 
       Carry[id] -= whole;
       SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + whole);
-      Plundered?.Invoke(id, whole);
+      Plundered?.Invoke(new PlunderEvent { PlayerId = id, Gold = whole });
     }
   }
 }

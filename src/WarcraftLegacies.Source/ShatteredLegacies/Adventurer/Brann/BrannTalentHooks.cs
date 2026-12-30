@@ -105,6 +105,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
     }
 
+    internal static bool HasAnyExposed() => _exposedUntil.Count > 0;
+
     internal static float ExposedDamageMult(unit target, bool targetIsPlayer)
     {
       if (target == null || _exposedUntil.Count == 0)
@@ -125,6 +127,33 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (!AdventurerUtil.IsAlive(hero))
       {
         return;
+      }
+
+      item flask = null;
+      for (var i = 0; i < 6; i++)
+      {
+        var it = UnitItemInSlot(hero, i);
+        if (it != null && GetItemTypeId(it) == AdventurerConfig.FieldFlaskItemId)
+        {
+          flask = it;
+          break;
+        }
+      }
+
+      if (flask != null)
+      {
+        var charges = GetItemCharges(flask);
+        if (charges <= 0)
+        {
+          if (AdventurerState.IsHuman)
+          {
+            AdventurerUtil.FloatError(hero, "Field Flask empty (refill at workshop)");
+          }
+
+          return;
+        }
+
+        SetItemCharges(flask, charges - 1);
       }
 
       // 10 s over 20 half-second ticks
@@ -181,10 +210,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       return mult;
     }
 
-    // Called from DamageRules when Brann hits a non-structure target. Returns extra damage multiplier and applies procs.
+    // Called from DamageRules when Brann hits a non-structure target. Returns extra damage multiplier, flat shatter bonus, and applies procs.
     internal static float OnBrannOutgoingHit(unit hero, unit dst, float baseDmg, bool isBoss, bool isPlayer,
-      bool isStructure, bool isAttack)
+      bool isStructure, bool isAttack, out float flatBonus)
     {
+      flatBonus = 0f;
       if (isStructure)
       {
         return 1f;
@@ -236,7 +266,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         BrannTalents.Has(BrannTalentDefs.RhythmicVolley), _volleyStacks,
         BrannTalents.Has(BrannTalentDefs.Marksmanship), crit, exposed);
 
-      // Crack the Shell 4th-attack shatter proc
+      // Crack the Shell 4th-attack shatter proc (folded into flatBonus instead of nested UnitDamageTarget inside DAMAGING)
       if (isAttack && BrannTalents.Has(BrannTalentDefs.CrackTheShell))
       {
         if (dst == _crackTarget)
@@ -255,9 +285,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
           var bonus = tier == TierBoss ? GetUnitState(dst, UNIT_STATE_MAX_LIFE) * 0.03f
             : (tier == TierCreep ? 90f : 45f);
           if (tier == TierBoss && bonus > 900f) bonus = 900f;
-          ApplyingTalentBonusHit = true;
-          UnitDamageTarget(hero, dst, bonus, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
-          ApplyingTalentBonusHit = false;
+          flatBonus = bonus;
           DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Rifle\\RifleImpact.mdl", GetUnitX(dst), GetUnitY(dst)));
           if (AdventurerState.IsHuman)
           {
@@ -270,7 +298,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (BrannTalents.Has(BrannTalentDefs.ExplorersResilience))
       {
         var pct = tier == TierBoss ? 0.12f : (tier == TierCreep ? 0.10f : 0.04f);
-        var heal = baseDmg * mult * pct;
+        var heal = (baseDmg * mult + flatBonus) * pct;
         if (heal > 0.5f && AdventurerUtil.IsAlive(hero))
         {
           var maxHp = GetUnitState(hero, UNIT_STATE_MAX_LIFE);
@@ -332,8 +360,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     {
       var cur = dmg;
 
-      // Dwarven Grit: -10% creep, -5% player (boss telegraphs/beams handled via BossTelegraphTakenFactor)
-      if (BrannTalents.Has(BrannTalentDefs.DwarvenGrit))
+      // Dwarven Grit: -10% creep, -5% player (boss telegraphs/beams already scaled via BossTelegraphTakenFactor)
+      if (BrannTalents.Has(BrannTalentDefs.DwarvenGrit) && !BossFrame.ApplyingTelegraphDamage)
       {
         var isBossSrc = BrannTalents.IsBossArmored(src);
         cur *= isBossSrc ? 0.85f : (attackerIsPlayer ? 0.95f : 0.90f);
@@ -353,11 +381,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
       }
 
-      // Explorer's Resilience: Second Wind trigger below 40% HP
+      // Explorer's Resilience: Second Wind trigger below 40% HP (only if hit is non-lethal)
       if (BrannTalents.Has(BrannTalentDefs.ExplorersResilience) && AdventurerState.Clock >= _secondWindReadyAt)
       {
         var maxHp = GetUnitState(hero, UNIT_STATE_MAX_LIFE);
-        if (maxHp > 0f && (GetUnitState(hero, UNIT_STATE_LIFE) - cur) / maxHp <= 0.40f)
+        var remaining = GetUnitState(hero, UNIT_STATE_LIFE) - cur;
+        if (maxHp > 0f && remaining > 0.405f && remaining / maxHp <= 0.40f)
         {
           _secondWindReadyAt = AdventurerState.Clock + 65.0f;
           _secondWindEndsAt = AdventurerState.Clock + 6.0f;
@@ -396,11 +425,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var attOwner = GetPlayerId(GetOwningPlayer(attacker));
       var isPlayer = attOwner >= 0 && attOwner < 24;
       var refl = dmg * (isPlayer ? 0.15f : 0.35f);
+      if (BossFrame.IsBarOpen(attacker))
+      {
+        refl *= 0.10f;
+      }
+
       if (refl > 1f)
       {
-        ApplyingTalentBonusHit = true;
-        UnitDamageTarget(watcher, attacker, refl, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
-        ApplyingTalentBonusHit = false;
+        AdventurerUtil.Defer("brann carapace reflect", () =>
+        {
+          if (!AdventurerUtil.IsAlive(watcher) || !AdventurerUtil.IsAlive(attacker))
+          {
+            return;
+          }
+
+          ApplyingTalentBonusHit = true;
+          try
+          {
+            UnitDamageTarget(watcher, attacker, refl, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+          }
+          finally
+          {
+            ApplyingTalentBonusHit = false;
+          }
+        });
       }
     }
 
@@ -504,11 +552,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         SetUnitState(hero, UNIT_STATE_MANA, nextMn < maxMn ? nextMn : maxMn);
       }
 
-      // Ancient Vigil: Watcher Provoke pulse every 8 s
+      // Ancient Vigil: Watcher Provoke pulse every 8 s (evaluate BOTH Twin Watchers without short-circuit)
       if (BrannTalents.Has(BrannTalentDefs.AncientVigil) && now >= _nextProvokeAt)
       {
-        var fired = PulseProvoke(AdventurerState.WatcherUnit) || PulseProvoke(AdventurerState.WatcherUnit2);
-        if (fired)
+        var f1 = PulseProvoke(AdventurerState.WatcherUnit);
+        var f2 = PulseProvoke(AdventurerState.WatcherUnit2);
+        if (f1 || f2)
         {
           _nextProvokeAt = now + 8.0f;
         }

@@ -135,6 +135,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
         }
       }
 
+      if (Adventurer.AdventurerState.Active && Adventurer.AdventurerState.SwornTeam != null
+          && (Adventurer.AdventurerState.SwornTeam == TeamSetup.NorthAlliance
+              || Adventurer.AdventurerState.SwornTeam == TeamSetup.SouthAlliance))
+      {
+        Adventurer.AdventurerState.SwornTeam = Team;
+        Adventurer.AdventurerState.SwornTeamName = Team.Name;
+        Adventurer.Slot.Diplomacy.Refresh();
+      }
+
       GreatAlliance.Tell(
         "|cffffcc00The Grand Alliance is forged!|r With two of the human and elven kingdoms fallen, the surviving "
         + "realms of North and South put their bitter grievances aside and stand together once more. The Thandol Span "

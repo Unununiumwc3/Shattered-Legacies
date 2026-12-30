@@ -88,9 +88,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.Reviving = true;
       AdventurerState.Deaths++;
       Brann.BrannAnim.StopAll();
-      Brann.SaddleUp.CancelChannel();
+      Brann.SaddleUp.Stop();
       AdventurerState.Mounted = false;
-      Loadout.SnapshotItemsOnDeath(hero);
       BossFrame.OnBrannDied();
 
       // D14: evil bounty (100 gold, once per 5 turns) for any player hunting Brann
@@ -107,7 +106,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         }
       }
 
-      if (HuntDirector.OnBrannKilled(hero, killer))
+      var capturedByScourge = HuntDirector.OnBrannKilled(hero, killer);
+      // Snapshot AFTER HuntDirector so an item stolen by IllidanThief is not duplicated on revive
+      Loadout.SnapshotItemsOnDeath(hero);
+      if (capturedByScourge)
       {
         // Scourge Butcher holds Brann's body for 90 s rescue window instead of normal revival
         return;
@@ -169,6 +171,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       AdventurerState.InTransit = false;
       AdventurerUtil.Show(hero);
       ReviveHero(hero, rx, ry, true);
+      BlzSetUnitWeaponBooleanField(hero, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, true);
       BlzSetUnitSkin(hero, Brann.SaddleUp.FootSkinId()); // restore foot look (or undead look) if he fell in the saddle
       Brann.BrannAnim.ApplyDefaultStance(hero);
       SetUnitMoveSpeed(hero, Brann.SaddleUp.FootMoveSpeed(hero)); // includes Troll collection speed bonus

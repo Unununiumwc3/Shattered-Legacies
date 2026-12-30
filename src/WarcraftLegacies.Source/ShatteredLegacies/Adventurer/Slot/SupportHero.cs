@@ -76,8 +76,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       Routes.ClearAll();
       Dig.StopTask();
       OddJobs.CancelActive();
+      ContractBoard.Stop();
+      LeagueOffice.Stop();
       LeaguePanel.Stop();
       MapIcons.ClearAll();
+      Brann.BrannTalents.ApplyBotPicks(AdventurerState.Hero);
       Start();
       AiApi.LogPin("brann human left -> switched to support hero");
       return true;
@@ -237,6 +240,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       }
 
       Brann.BrannTalents.SyncForLevel(hero, GetHeroLevel(hero));
+      if (Brann.BrannTalents.UnspentPoints() > 0)
+      {
+        Brann.BrannTalents.ApplyBotPicks(hero);
+      }
 
       // One Field shop item every 8 turns (B 2.7)
       var turn = GameTimeManager.Turn;
@@ -253,7 +260,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       var maxHp = GetUnitState(hero, UNIT_STATE_MAX_LIFE);
       if (maxHp > 0f && GetUnitState(hero, UNIT_STATE_LIFE) / maxHp < 0.35f)
       {
-        IssuePointOrder(hero, "move", AdventurerConfig.IronforgeX, AdventurerConfig.IronforgeY);
+        var rx = AdventurerState.LastWorkshopX;
+        var ry = AdventurerState.LastWorkshopY;
+        var place = AdventurerState.LastWorkshopName;
+        Workshops.FindHearth(ref rx, ref ry, ref place);
+        IssuePointOrder(hero, "move", rx, ry);
         return;
       }
 
@@ -283,11 +294,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
       DestroyGroup(g);
 
-      if (enemies >= 10 && GetUnitAbilityLevel(hero, AdventurerConfig.WatcherAbilId) > 0)
-      {
-        IssuePointOrder(hero, "summongrizzly", hx + 120f, hy);
-      }
-      else if (priorityTarget != null && GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId) > 0)
+      var castWatcher = enemies >= 10 && GetUnitAbilityLevel(hero, AdventurerConfig.WatcherAbilId) > 0
+                        && !AdventurerUtil.IsAlive(AdventurerState.WatcherUnit)
+                        && IssuePointOrder(hero, "summongrizzly", hx + 120f, hy);
+      if (!castWatcher && priorityTarget != null && GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId) > 0)
       {
         IssueTargetOrder(hero, "thunderbolt", priorityTarget);
       }

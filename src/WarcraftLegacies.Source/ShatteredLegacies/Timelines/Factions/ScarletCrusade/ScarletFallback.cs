@@ -139,17 +139,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.ScarletCr
       }
       Conquest.Register(p, seat, null, true, ConquestText);
       RosterSwap.RegisterHeroSwap(p, AllLegends.Scarlet.Saiden, UNIT_H08G_GRAND_CRUSADER_SCARLET, Objects084.Balnazzar);
-      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
+      Conquest.OnAlignmentChanged(p, ev =>
       {
-        var fac = vassal.GetPlayerData().Faction;
+        var fac = ev.Vassal.GetPlayerData().Faction;
         if (fac != null)
         {
-          fac.Name = evil ? "Corrupted Crusade" : "Scarlet Crusade";
-          SwapFaction.NameSlot(vassal, fac);
+          fac.Name = ev.Evil ? "Corrupted Crusade" : "Scarlet Crusade";
+          SwapFaction.NameSlot(ev.Vassal, fac);
         }
 
-        RosterSwap.ApplyAlignment(vassal, evil);
-        RosterSwap.Announce(evil ? BalnazzarText : CastOutText);
+        RosterSwap.ApplyAlignment(ev.Vassal, ev.Evil);
+        RosterSwap.Announce(ev.Evil ? BalnazzarText : CastOutText);
       });
     }
 

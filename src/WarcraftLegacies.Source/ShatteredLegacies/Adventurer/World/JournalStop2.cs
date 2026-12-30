@@ -33,6 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal const float AlteracPerchX = 11264f;
     internal const float AlteracPerchY = 6208f;
     private static bool _oathReminderSent;
+    private static bool _j2LongMode;
 
     private static Npc _springspindle;
     private static AiRepeat _turnTask;
@@ -140,6 +141,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       J2Started = true;
+      _j2LongMode = longMode;
       if (longMode)
       {
         _q2 = new JournalQuest("J2: The Two Halves of the Staff", Tell.GetText("j2.open"), "500 XP and the core of Ironaya.",
@@ -305,7 +307,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       {
         _vault.Remove();
         _vault = null;
-        _q2?.StepDone(1);
+        _q2?.StepDone(_j2LongMode ? 1 : 0);
         BossesStop2.WakeIronaya();
       }
 

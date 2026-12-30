@@ -51,15 +51,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
 
       EquipCatalog.EnsureLoaded();
+      var ironforgeClosed = Workshops.IsWorkshopClosed("Ironforge");
       _offers = HeroBag.IsPatch3 && AdventurerUtil.IsAlive(AdventurerState.Hero)
-        ? BuildOffers(AdventurerState.Hero, place, Workshops.IsWorkshopClosed("Ironforge")) : new List<SmithOffer>();
+        ? BuildOffers(AdventurerState.Hero, place, ironforgeClosed) : new List<SmithOffer>();
       var max = AdventurerConfig.SmithButtonIds.Length;
-      while (_offers.Count > max - 1)
+      var canReset = (place == "Ironforge" || (place == "Thorium Point" && ironforgeClosed))
+                     && BrannTalents.SpentPoints() > 0;
+      var canSell = Relics.TotalStock() > 0;
+      var reserved = (canReset ? 1 : 0) + (canSell ? 1 : 0);
+      while (_offers.Count > max - reserved)
       {
         _offers.RemoveAt(_offers.Count - 1);
       }
 
-      if (place == "Ironforge" && BrannTalents.SpentPoints() > 0 && _offers.Count < max)
+      if (canReset && _offers.Count < max)
       {
         var goldNow = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
         var missReset = goldNow < BrannTalents.ResetGoldCost
@@ -77,7 +82,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         });
       }
 
-      if (Relics.TotalStock() > 0 && _offers.Count < max)
+      if (canSell && _offers.Count < max)
       {
         _offers.Add(new SmithOffer
         {

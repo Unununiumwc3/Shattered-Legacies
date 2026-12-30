@@ -146,7 +146,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int ClawItemId;
     internal static int SurveyKitItemId;
     internal static int FieldFlaskItemId;
-    internal static int BrannBackpackItemId;
     internal static int StarterTrinketItemId;
     internal static int CloakClassicItemId;
     internal static int CoreIronayaId;
@@ -248,7 +247,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       ClawItemId = FourCC("IZj0");
       SurveyKitItemId = FourCC("IZj9");
       FieldFlaskItemId = FourCC("IZjg");
-      BrannBackpackItemId = FourCC("IZ1z");
       StarterTrinketItemId = FourCC("IZ1y");
       CloakClassicItemId = FourCC("IZja");
       CoreIronayaId = FourCC("IZjb");

@@ -154,6 +154,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       var u = CreateUnit(AdventurerState.Owner, AdventurerConfig.WorkshopUnitId, x, y, 270f);
       BlzSetUnitName(u, "League Workshop (" + name + ")");
       SetUnitInvulnerable(u, true);
+      SetItemTypeSlots(u, 11);
       StockTownGoods(u, name);
       var hasWorkshopForge = name == "Everlook" || name == "Howling Fjord";
       CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, hasWorkshopForge);

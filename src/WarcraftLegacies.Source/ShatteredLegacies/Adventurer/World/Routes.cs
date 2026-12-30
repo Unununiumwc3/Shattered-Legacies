@@ -477,7 +477,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       BlzSetUnitWeaponBooleanField(hero, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, false);
       AdventurerUtil.After(3f, "brann route unlock", () =>
       {
-        if (AdventurerUtil.IsAlive(hero))
+        if (hero != null && GetUnitTypeId(hero) != 0)
         {
           BlzSetUnitWeaponBooleanField(hero, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0, true);
         }

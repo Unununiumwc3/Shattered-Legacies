@@ -181,22 +181,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var nextPts = ComputePointsForLevel(newLevel);
       if (nextPts > EarnedPoints)
       {
-        var gained = nextPts - EarnedPoints;
         EarnedPoints = nextPts;
         if (AdventurerState.IsHuman)
         {
-          if (HeroBag.IsPatch3 && hero != null && GetUnitTypeId(hero) != 0)
-          {
-            for (var k = 0; k < gained; k++)
-            {
-              if (HeroBag.GrantTalentPoint(hero))
-              {
-                NativePointsGranted = true;
-              }
-            }
-          }
-
-          Tell.NoteBrann("Talent point unlocked (" + I2S(UnspentPoints()) + " available)! Pick a talent in your Backpack or Explorers' League -> Talents.");
+          Tell.NoteBrann("Talent point unlocked (" + I2S(UnspentPoints()) + " available)! Pick a talent in Explorers' League -> Talents.");
         }
         else
         {
@@ -219,7 +207,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       SyncForLevel(u, GetHeroLevel(u));
     }
 
-    private static void ApplyBotPicks(unit hero)
+    internal static void ApplyBotPicks(unit hero)
     {
       for (var r = 0; r < BrannTalentDefs.Rows; r++)
       {
@@ -260,7 +248,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       return true;
     }
 
-    // Polls native Patch 3.0 talent abilities (AZ80..AZ8h) in case the player picked inside the 3.0 Backpack window.
+    // Keeps level milestones in sync in case XP/level was modified externally.
     private static void TickSync()
     {
       var hero = AdventurerState.Hero;
@@ -273,39 +261,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (curLvl > LastProcessedLevel)
       {
         SyncForLevel(hero, curLvl);
-      }
-
-      if (!HeroBag.IsPatch3)
-      {
-        return;
-      }
-
-      BrannTalentDefs.EnsureIds();
-      var changed = false;
-      for (var r = 0; r < BrannTalentDefs.Rows; r++)
-      {
-        if (Chosen[r] >= 0) continue;
-        for (var c = 0; c < BrannTalentDefs.Cols; c++)
-        {
-          var idx = r * BrannTalentDefs.Cols + c;
-          if (GetUnitAbilityLevel(hero, BrannTalentDefs.AbilIds[idx]) > 0)
-          {
-            Chosen[r] = c;
-            changed = true;
-            if (AdventurerState.IsHuman)
-            {
-              Tell.NoteBrann("Talent active: " + BrannTalentDefs.Names[idx] + ".");
-            }
-
-            break;
-          }
-        }
-      }
-
-      if (changed)
-      {
-        ReapplyStaticStats(hero);
-        LeaguePanel.Refresh();
       }
     }
 
@@ -372,6 +327,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       BrannTalentHooks.ResetRuntimeState();
       ReapplyStaticStats(hero);
+      EquipEffects.Reapply(hero);
+      if (AdventurerState.BeaconUnit != null && GetUnitTypeId(AdventurerState.BeaconUnit) != 0)
+      {
+        UnitRemoveAbility(AdventurerState.BeaconUnit, AdventurerConfig.BannerAuraAbilId);
+      }
 
       if (AdventurerState.IsHuman)
       {

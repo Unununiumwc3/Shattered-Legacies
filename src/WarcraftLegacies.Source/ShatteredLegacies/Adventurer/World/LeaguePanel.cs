@@ -27,7 +27,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     internal static bool UseNewPanel = true;
     internal static bool IsOpen;
     internal static bool ShowTalentsTab;
-    internal static bool CloseInCombat; // Section 2 default: off
     internal static int Page;
     internal static bool Built;
 
@@ -109,14 +108,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       SetOpen(false);
       _task?.Stop();
       _task = null;
-    }
-
-    internal static void OnBrannHit()
-    {
-      if (CloseInCombat && IsOpen)
-      {
-        SetOpen(false);
-      }
     }
 
     internal static void Toggle()
@@ -369,6 +360,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         }
       }
 
+      // Sync revive picks & loyalty standings across ALL clients before local UI rendering (desync prevention!)
+      Loyalty.SyncLastTeamNames();
+      var choosing = EventContracts.OpenChoice();
+      if (AdventurerState.Reviving && choosing == null)
+      {
+        var hx = AdventurerState.HasLastPos ? AdventurerState.LastPosX : AdventurerState.LastWorkshopX;
+        var hy = AdventurerState.HasLastPos ? AdventurerState.LastPosY : AdventurerState.LastWorkshopY;
+        _revivePicks = Workshops.NearestOpenList(hx, hy, 3);
+      }
+      else
+      {
+        _revivePicks.Clear();
+      }
+
       // Local-only frame text & visibility updates for Brann
       if (GetLocalPlayer() != AdventurerState.Owner)
       {
@@ -402,7 +407,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       SetBoardWidgetsVisible(true);
 
       // 2 fixed Job rows
-      var choosing = EventContracts.OpenChoice();
       var choicesShown = false;
       for (var i = 0; i < 2; i++)
       {
@@ -437,6 +441,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
             _choiceBtn[k].Visible = k < cnt;
             if (k < cnt)
             {
+              _choiceBtn[k].Width = 0.120f;
               _choiceBtn[k].ClearAllPoints();
               _choiceBtn[k].SetPoint(framepointtype.TopLeft, _root, framepointtype.TopLeft, 0.010f + k * 0.124f, cy);
               var txt = EventContracts.ChoiceText(c, k);
@@ -505,9 +510,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       // Dig row (or 3 nearest revive-destination buttons while Brann is dead & no Event choice is open)
       if (AdventurerState.Reviving && !choicesShown)
       {
-        var hx = AdventurerState.HasLastPos ? AdventurerState.LastPosX : AdventurerState.LastWorkshopX;
-        var hy = AdventurerState.HasLastPos ? AdventurerState.LastPosY : AdventurerState.LastWorkshopY;
-        _revivePicks = Workshops.NearestOpenList(hx, hy, 3);
         _digText.Text = "|cffffcc00REVIVE (" + I2S(Slot.Revival.SecondsLeft) + "s)|r " + AdventurerState.LastWorkshopName;
         _digShow.Visible = false;
         _digGiveUp.Visible = false;
@@ -516,6 +518,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           _choiceBtn[k].Visible = k < _revivePicks.Count;
           if (k < _revivePicks.Count)
           {
+            _choiceBtn[k].Width = 0.072f;
             _choiceBtn[k].ClearAllPoints();
             _choiceBtn[k].SetPoint(framepointtype.TopLeft, _root, framepointtype.TopLeft, 0.155f + k * 0.077f, -0.272f);
             var n = _revivePicks[k].Name;
@@ -580,7 +583,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           return "Only Brann's player can switch the Explorers' League panel.";
         }
 
-        SwitchMode();
+        LeaguePanel.SwitchMode();
         return UseNewPanel
           ? "Switched to the Explorers' League panel (click the button in the tracker)."
           : "Switched to the old Contract Board & League Office buildings.";

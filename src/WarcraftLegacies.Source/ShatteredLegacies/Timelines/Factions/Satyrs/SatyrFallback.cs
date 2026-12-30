@@ -76,11 +76,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
       Conquest.Register(p, SatyrConfig.SeatCp, overlord);
       RosterSwap.RegisterNameSwap(p, SatyrConfig.XaviusHero, "Xavius (Bound)", "Xavius, Nightmare Lord");
       ApplyVisuals(p, Alignment.IsEvil(p));
-      Conquest.OnAlignmentChanged(p, (_, vassal, evil) =>
+      Conquest.OnAlignmentChanged(p, ev =>
       {
-        RosterSwap.ApplyAlignment(vassal, evil);
-        ApplyVisuals(vassal, evil);
-        RosterSwap.Announce(evil ? UnleashedText : BoundText);
+        RosterSwap.ApplyAlignment(ev.Vassal, ev.Evil);
+        ApplyVisuals(ev.Vassal, ev.Evil);
+        RosterSwap.Announce(ev.Evil ? UnleashedText : BoundText);
       }, fireIfEvilNow: false);
 
       // Keep newly trained satyr units tinted to match bound / unleashed alignment

@@ -124,7 +124,10 @@ AZja   skip     -      -    -       -      Commission Explorers' League (Hourgla
 AZjc   skip     -      -    -       -      Cloak of Shadows (Brann gadget, 0.89.0): human convoy stealth item
 AZ5t   skip     -      -    -       -      Dig (League Workshop, 0.89.2): human button
 AZ5u   skip     -      -    -       -      Odd Job (League Workshop, 0.89.2): human button
+AZ5v   skip     -      -    -       -      Forge Specialty (League Workshop, 0.89.2): human button
 AZ68   skip     -      -    -       -      Talk (Explorers' League NPCs, 0.89.2): human button
+AZjk   skip     -      -    -       -      Recall to Beacon (Brann, 0.89.3): human-only beacon recall
+AZjl   skip     -      -    -       -      Titan Slam (Brann, 0.89.3): triggers Watcher slam via hero command bar
 AZje   skip     -      -    -       -      Rocket Strike (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjf   skip     -      -    -       -      Laser Barrage (V0-L7R-0N, 0.89.0): human-piloted titan
 AZjg   skip     -      -    -       -      Proximity Mines (V0-L7R-0N, 0.89.0): human-piloted titan

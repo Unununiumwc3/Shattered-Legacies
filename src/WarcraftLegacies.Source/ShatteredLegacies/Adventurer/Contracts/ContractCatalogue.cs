@@ -196,6 +196,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return Diplomacy.IsIronforgeAlive(client) && (code == "DW-6" || !ContractEngine.WasCompleted(code))
                && (code != "DW-3" || Terrain.UldumVeil.IsOpen)
                && (code != "DW-4" || !Bosses.BossFrame.DefeatedCodes.Contains("B1"))
+               && (code != "DW-5" || !Bosses.BossFrame.DefeatedCodes.Contains("B3"))
                && (code != "DW-7" || (turn >= 4 && !AdventurerState.GryphonUnlocked));
       }
 

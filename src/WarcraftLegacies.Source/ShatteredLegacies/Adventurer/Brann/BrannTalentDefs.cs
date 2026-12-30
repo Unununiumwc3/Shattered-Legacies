@@ -61,7 +61,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     {
       "Attacks cut Q CD (-0.75s/-0.5s). Q deals +300 Boss / +100 creep / +40 player dmg.",
       "+6 Armor, -25% boss beam/trap dmg, -10% creep dmg, -5% player dmg.",
-      "Watcher lasts 70 s and Provokes creeps every 8 s (slows player enemy AS -15%).",
+      "Watcher lasts 70 s and Provokes nearby creeps and bosses every 8 s.",
       "+40% Boss / +15% creep / +8% player dmg. Every 4th hit shatters (3% Boss HP max 900, +90/+45).",
       "Weak Point +3 s (8% Brann burst, +50% allies). Q marks foes Exposed (+15% creep / +8% player).",
       "Watcher +45% HP, -40% boss AoE/beam dmg, reflects 35% PvE / 15% player melee dmg.",

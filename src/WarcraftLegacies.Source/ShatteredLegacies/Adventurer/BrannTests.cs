@@ -250,6 +250,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         _spawned.Add(CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x + 350f + 70f * (i % 3), y + 70f * (i / 3), 180f));
       }
 
+      if (AdventurerState.Hero == null)
+      {
+        AdventurerState.Owner = p;
+        AdventurerState.Hero = h;
+        AdventurerState.Active = true;
+        AdventurerState.IsHuman = true;
+      }
+
       Say(p, "|cffffcc00-testkit brann:|r level 10 Brann spawned (patch3Bag=" + (HeroBag.IsPatch3 ? "1" : "0")
              + ") + 6 foes. Learn Q, W, E, R to level 2+ by hand.");
     }
@@ -284,7 +292,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         if (!AdventurerUtil.IsAlive(_mountTestHero))
         {
           _mountTestHero = CreateUnit(p, AdventurerConfig.BrannHeroId, x, y, 270f);
-          HeroBag.Give(_mountTestHero, AdventurerConfig.BrannBackpackItemId);
+          HeroBag.Give(_mountTestHero);
           _mountTestOn = false;
           _spawned.Add(_mountTestHero);
         }
@@ -562,7 +570,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         DialogDisplay(p, d, false);
         DialogClear(d);
         DialogDestroy(d);
-        DestroyTrigger(trig);
+        DisableTrigger(trig);
+        AdventurerUtil.Defer("brann bt4 trig rm", () => DestroyTrigger(trig));
       });
       DialogDisplay(p, d, true);
       Say(p, "|cffffcc00bt4 (T4 map window):|r opened Plan B dialog map preview (no custom frames).");

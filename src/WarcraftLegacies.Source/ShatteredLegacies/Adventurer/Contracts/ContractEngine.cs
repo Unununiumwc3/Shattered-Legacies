@@ -423,7 +423,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (inst.Witness != null)
       {
         inst.Witness.Hint = inst.Def.Summary;
-        AdventurerUtil.ApplyRegionalSkin(inst.Witness.Unit, wx, wy);
       }
 
       // Create light-blue F9 quest for Brann (P13)
@@ -1175,6 +1174,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       }
 
       c.FogMods.Clear();
+
+      if (c.Def.Code == "OP-1" || c.Def.Code == "OP-2" || c.Def.Code == "DW-1"
+          || c.Def.Code == "DW-2" || c.Def.Code == "DW-3" || c.Def.Code == "DW-6")
+      {
+        Dig.CancelContractDig();
+      }
 
       if (c.LentCloak && AdventurerState.Hero != null)
       {

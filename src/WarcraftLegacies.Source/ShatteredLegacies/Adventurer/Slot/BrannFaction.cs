@@ -71,8 +71,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
       if (hero != null)
       {
-        HeroBag.Give(hero, AdventurerConfig.BrannBackpackItemId);
-        Equipment.Loadout.GrantStarterKit(hero);
+        HeroBag.Give(hero);
+        if (AdventurerState.IsHuman)
+        {
+          Equipment.Loadout.GrantStarterKit(hero);
+        }
+
         BrannAnim.ApplyDefaultStance(hero);
         AdventurerState.LastPosX = GetUnitX(hero);
         AdventurerState.LastPosY = GetUnitY(hero);

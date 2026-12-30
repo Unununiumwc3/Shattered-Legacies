@@ -152,6 +152,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
         return false;
       }
 
+      Brann.SaddleUp.DismountWithoutCooldown();
       BrannInsideNazjatar = true;
       AdventurerState.InArenaOrDungeon = true;
       _exitStandSec = 0f;

@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing creeps within 500 to attack it (and slowing nearby player enemies' attack speed by 15% for 2 s)."
+      "Value": "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing neutral creeps and bosses within 500 to attack it."
     }
   ]
 }

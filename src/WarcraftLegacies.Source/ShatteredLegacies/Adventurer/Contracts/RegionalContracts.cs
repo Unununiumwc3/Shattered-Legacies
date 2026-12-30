@@ -291,9 +291,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
             "Brann Bronzebeard is sabotaging your positions at " + cp.Name + "!");
           c.Step("Shoot 2 of 3 signal fires round " + cp.Name + " (1 of 2)");
         }
-        else
+        else if (c.Progress == 2)
         {
-          // Apply all 3 known effects once 2 signal fires are shot (tower silent 90 s, -5 CP lvl, 8 militia)
+          // Apply all 3 known effects once when 2 signal fires are shot (tower silent 90 s, -5 CP lvl, 8 militia)
           Sabotage(c, cp, 0);
           Sabotage(c, cp, 1);
           Sabotage(c, cp, 2);

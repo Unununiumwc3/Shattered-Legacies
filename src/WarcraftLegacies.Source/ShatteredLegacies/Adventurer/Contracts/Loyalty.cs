@@ -100,7 +100,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       return r;
     }
 
+    // Synced update for every alive faction's LastTeamName (call outside GetLocalPlayer()).
+    internal static void SyncLastTeamNames()
+    {
+      for (var i = 0; i < Records.Count; i++)
+      {
+        var rec = Records[i];
+        if (rec.Contracts <= 0) continue;
+        if (FactionManager.TryGetFactionByName(rec.FactionName, out var fac)
+            && fac != null && fac.Player != null && fac.ScoreStatus != ScoreStatus.Defeated
+            && Diplomacy.IsGoodSide(fac.Player))
+        {
+          var team = fac.Player.GetPlayerData().Team;
+          if (team != null)
+          {
+            rec.LastTeamName = team.Name;
+          }
+        }
+      }
+    }
+
     // Aggregates all eligible clients by their CURRENT team at the moment of query, sorted descending.
+    // Pure read-only (safe to call inside local UI rendering without mutating shared state).
     internal static List<TeamStanding> Standings()
     {
       var list = new List<TeamStanding>();
@@ -130,7 +151,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
           }
 
           teamName = team.Name;
-          rec.LastTeamName = teamName;
         }
         else
         {
