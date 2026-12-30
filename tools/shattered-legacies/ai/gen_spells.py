@@ -66,21 +66,148 @@ AUTOCAST = {
     "Afae": "faeriefireon", "Afa2": "faeriefireon", "ACff": "faeriefireon",
 }
 
-# 0.83.3: summon spells of army units (not heroes) built on stock summons -- "Summon Minion" of the Eredar Summoner
-# (YBMM, Feral Spirit) was never cast in the 0.83.1 game: the engine's unit AI casts these for bot HEROES (Jaina's
-# Summon Water Elemental 24 casts) but not for ordinary units. Rows are made without a spell_rules.txt entry for
-# every carried ability with one of these bases whose name starts with Summon / Call or names a companion; cast with
-# the stock order once 2+ enemy worth is within SUMMON_RADIUS of the caster. A "skip" row in spell_rules.txt
-# leaves one out.
-SUMMON_BASES = {"AOsf", "ACsf", "Arsg", "AHwe", "ACwe", "ANsg"}
-SUMMON_WORDS = ("summon", "call ")
-SUMMON_RADIUS = 900
-SUMMON_MIN = 2
-
 KINDS = {"unit": 1, "point": 2, "instant": 3}
 WHO = {"enemy": 1, "ally": 2, "self": 3}
 FLAGS = {"mana": 1, "hurt": 2}
 GROUND, ORGANIC = 4, 8  # from the ability's targets allowed (atar, level 1): no "air" -> ground only; "organic"
+
+# 0.89.5: Active combat spells built on stock WC3 bases -> (kind, who, min_worth, radius, flags).
+# Previously gen_spells.py only exported Channel (ANcl) + 6 non-hero summon bases, leaving ~400+ stock-based combat
+# spells uncast on human Autopilot slots (where WC3's native computer AI never runs) and inconsistently cast on bots.
+# Passives (Bash/Demolish/Auras), morphs, teleports, invisibility, and autocast bases (AUTOCAST above) are excluded.
+# `atar` overrides enemy/ally direction when a mapmaker repurposed a heal base for damage (or vice versa), and
+# spell_rules.txt overrides always take precedence.
+STOCK_SPELLS = {
+    # Point-target AoE damage / debuff (Blizzard-style cluster targeting inside cast range)
+    "AHbz": ("point", "enemy", 3, 0, 0),    # Blizzard
+    "ACbz": ("point", "enemy", 3, 0, 0),    # Creep Blizzard
+    "AHfs": ("point", "enemy", 3, 0, 0),    # Flame Strike
+    "ANrf": ("point", "enemy", 3, 0, 0),    # Rain of Fire
+    "ACrf": ("point", "enemy", 3, 0, 0),    # Creep Rain of Fire
+    "AUdd": ("point", "enemy", 3, 0, 0),    # Death and Decay
+    "ANcs": ("point", "enemy", 3, 0, 0),    # Cluster Rockets
+    "ANin": ("point", "enemy", 3, 0, 0),    # Inferno / Meteor
+    "ANsi": ("point", "enemy", 3, 0, 0),    # Silence
+    "ACsi": ("point", "enemy", 3, 0, 0),    # Creep Silence
+    "ANmo": ("point", "enemy", 3, 0, 0),    # Monsoon
+    "ACmo": ("point", "enemy", 3, 0, 0),    # Creep Monsoon
+    "AEeq": ("point", "enemy", 3, 0, 0),    # Earthquake
+    "ANvc": ("point", "enemy", 3, 0, 0),    # Volcano
+    "ANst": ("point", "enemy", 3, 0, 0),    # Stampede
+    "AOsh": ("point", "enemy", 2, 220, 0),  # Shockwave
+    "ACsh": ("point", "enemy", 2, 220, 0),  # Creep Shockwave
+    "AUcs": ("point", "enemy", 2, 250, 0),  # Carrion Swarm
+    "ACcv": ("point", "enemy", 2, 250, 0),  # Creep Carrion Swarm
+    "ANcf": ("point", "enemy", 2, 250, 0),  # Breath of Fire
+    "ACbf": ("point", "enemy", 2, 250, 0),  # Breath of Frost
+    "AUim": ("point", "enemy", 2, 220, 0),  # Impale
+    "ACim": ("point", "enemy", 2, 220, 0),  # Creep Impale
+    "ANdh": ("point", "enemy", 2, 0, 0),    # Drunken Haze
+    "Adis": ("point", "enemy", 3, 0, 0),    # Dispel Magic
+    "Asta": ("point", "enemy", 2, 0, 0),    # Stasis Trap
+    "ANto": ("point", "enemy", 2, 0, 0),    # Tornado
+    "AOsw": ("point", "enemy", 2, 300, 0),  # Serpent Ward / Totem
+    # Point-target AoE heal / support (auto-flips to enemy if atar targets enemies)
+    "ANhs": ("point", "ally", 2, 0, FLAGS["hurt"]),  # Healing Spray
+    "Ahwd": ("point", "ally", 2, 350, FLAGS["hurt"]),  # Healing Ward
+    # Single-target enemy (first valid target already in cast range)
+    "AHtb": ("unit", "enemy", 1, 0, 0),     # Storm Bolt
+    "ACtb": ("unit", "enemy", 1, 0, 0),     # Hurl Boulder
+    "AUfn": ("unit", "enemy", 1, 0, 0),     # Frost Nova
+    "ACfn": ("unit", "enemy", 1, 0, 0),     # Creep Frost Nova
+    "AOcl": ("unit", "enemy", 1, 0, 0),     # Chain Lightning
+    "ACcl": ("unit", "enemy", 1, 0, 0),     # Creep Chain Lightning
+    "ANfl": ("unit", "enemy", 1, 0, 0),     # Forked Lightning
+    "AEer": ("unit", "enemy", 1, 0, 0),     # Entangling Roots
+    "Aens": ("unit", "enemy", 1, 0, 0),     # Ensnare
+    "ACen": ("unit", "enemy", 1, 0, 0),     # Creep Ensnare
+    "ANdo": ("unit", "enemy", 1, 0, 0),     # Doom
+    "AOhx": ("unit", "enemy", 1, 0, 0),     # Hex
+    "AChx": ("unit", "enemy", 1, 0, 0),     # Creep Hex
+    "Aply": ("unit", "enemy", 1, 0, 0),     # Polymorph
+    "ACpy": ("unit", "enemy", 1, 0, 0),     # Creep Polymorph
+    "Acyc": ("unit", "enemy", 1, 0, 0),     # Cyclone
+    "ACcy": ("unit", "enemy", 1, 0, 0),     # Creep Cyclone
+    "AHbn": ("unit", "enemy", 1, 0, 0),     # Banish
+    "Acri": ("unit", "enemy", 1, 0, 0),     # Cripple
+    "ACcr": ("unit", "enemy", 1, 0, 0),     # Creep Cripple
+    "Apg2": ("unit", "enemy", 1, 0, 0),     # Purge
+    "Aprg": ("unit", "enemy", 1, 0, 0),     # Purge (unit)
+    "ACpu": ("unit", "enemy", 1, 0, 0),     # Creep Purge
+    "AEsh": ("unit", "enemy", 1, 0, 0),     # Shadow Strike
+    "ACss": ("unit", "enemy", 1, 0, 0),     # Creep Shadow Strike
+    "Amls": ("unit", "enemy", 1, 0, 0),     # Aerial Shackles
+    "ANab": ("unit", "enemy", 1, 0, 0),     # Acid Bomb
+    "ANso": ("unit", "enemy", 1, 0, 0),     # Soul Burn
+    "AEmb": ("unit", "enemy", 1, 0, FLAGS["mana"]),  # Mana Burn
+    "ACmb": ("unit", "enemy", 1, 0, FLAGS["mana"]),  # Creep Mana Burn
+    "AUsl": ("unit", "enemy", 1, 0, 0),     # Sleep
+    "ACsl": ("unit", "enemy", 1, 0, 0),     # Creep Sleep
+    "AUdc": ("unit", "enemy", 1, 0, 0),     # Death Coil
+    "ACdc": ("unit", "enemy", 1, 0, 0),     # Creep Death Coil
+    "ANfd": ("unit", "enemy", 1, 0, 0),     # Finger of Death
+    "ACfd": ("unit", "enemy", 1, 0, 0),     # Finger of Pain
+    "ANdr": ("unit", "enemy", 1, 0, 0),     # Life Drain
+    "ACdr": ("unit", "enemy", 1, 0, 0),     # Creep Life Drain
+    "ACfb": ("unit", "enemy", 1, 0, 0),     # Firebolt
+    "ANfb": ("unit", "enemy", 1, 0, 0),     # Hero Firebolt
+    # Single-target ally (first valid ally in cast range; hurt flag for heals)
+    "AHhb": ("unit", "ally", 1, 0, FLAGS["hurt"]),  # Holy Bolt
+    "AOhw": ("unit", "ally", 1, 0, FLAGS["hurt"]),  # Healing Wave
+    "ANhw": ("unit", "ally", 1, 0, FLAGS["hurt"]),  # Neutral Healing Wave
+    "AEre": ("unit", "ally", 1, 0, FLAGS["hurt"]),  # Rejuvenation
+    "ACr2": ("unit", "ally", 1, 0, FLAGS["hurt"]),  # Creep Rejuvenation
+    "Aspl": ("unit", "ally", 1, 0, 0),      # Spirit Link
+    "Aams": ("unit", "ally", 1, 0, 0),      # Anti-Magic Shell
+    "Aam2": ("unit", "ally", 1, 0, 0),      # Anti-Magic Shell (matrix)
+    "Alsh": ("unit", "ally", 1, 0, 0),      # Lightning Shield
+    "ACls": ("unit", "ally", 1, 0, 0),      # Creep Lightning Shield
+    "AUhf": ("unit", "ally", 1, 0, 0),      # Unholy Frenzy
+    "ACuf": ("unit", "ally", 1, 0, 0),      # Creep Unholy Frenzy
+    # Instant / no-target combat buffs, PBAoE, and summons
+    "Absk": ("instant", "self", 2, 700, 0),    # Berserk
+    "Afzy": ("instant", "self", 2, 700, 0),    # Frenzy
+    "Aroa": ("instant", "ally", 3, 500, 0),    # Roar
+    "ACro": ("instant", "ally", 3, 500, 0),    # Creep Roar
+    "ANbr": ("instant", "ally", 3, 500, 0),    # Battle Roar
+    "AEfk": ("instant", "enemy", 2, 450, 0),   # Fan of Knives
+    "ACfk": ("instant", "enemy", 2, 450, 0),   # Creep Fan of Knives
+    "AHtc": ("instant", "enemy", 2, 350, 0),   # Thunder Clap
+    "ACtc": ("instant", "enemy", 2, 350, 0),   # Creep Thunder Clap
+    "AOws": ("instant", "enemy", 2, 350, 0),   # War Stomp
+    "ACws": ("instant", "enemy", 2, 350, 0),   # Creep War Stomp
+    "Atau": ("instant", "enemy", 2, 450, 0),   # Taunt
+    "ANta": ("instant", "enemy", 2, 450, 0),   # Neutral Taunt
+    "Acht": ("instant", "enemy", 3, 550, 0),   # Creep Howl of Terror
+    "ANht": ("instant", "enemy", 3, 550, 0),   # Howl of Terror
+    "AOww": ("instant", "enemy", 3, 300, 0),   # Bladestorm / Whirlwind
+    "AOmi": ("instant", "self", 2, 700, 0),    # Mirror Image
+    "ACmi": ("instant", "self", 2, 700, 0),    # Creep Mirror Image
+    "ANav": ("instant", "self", 3, 700, 0),    # Neutral Avatar
+    "AHav": ("instant", "self", 3, 700, 0),    # Avatar
+    "AHds": ("instant", "self", 1, 700, FLAGS["hurt"]),  # Divine Shield
+    "AEsf": ("instant", "enemy", 4, 750, 0),   # Starfall
+    "AEtq": ("instant", "ally", 3, 750, FLAGS["hurt"]),  # Tranquility
+    "AUls": ("instant", "enemy", 3, 700, 0),   # Locust Swarm
+    "AHre": ("instant", "self", 3, 800, 0),    # Resurrection
+    "ACad": ("instant", "self", 3, 800, 0),    # Creep Animate Dead
+    "AUan": ("instant", "self", 3, 800, 0),    # Animate Dead
+    # Summons (heroes AND army units -- covers Water Elemental, Feral Spirit, Bears, Quillbeasts, Hawks, etc.)
+    "AOsf": ("instant", "self", 2, 900, 0),    # Feral Spirit
+    "ACsf": ("instant", "self", 2, 900, 0),    # Creep Feral Spirit
+    "Arsg": ("instant", "self", 2, 900, 0),    # Summon Bear / Misha
+    "AHwe": ("instant", "self", 2, 900, 0),    # Summon Water Elemental
+    "ACwe": ("instant", "self", 2, 900, 0),    # Creep Water Elemental
+    "ANsg": ("instant", "self", 2, 900, 0),    # Summon Bear (Beastmaster)
+    "ANsq": ("instant", "self", 2, 900, 0),    # Summon Quillbeast
+    "ANsw": ("instant", "self", 2, 900, 0),    # Summon Hawk
+}
+
+STOCK_SKIP_WORDS = ("cancel", "portal", "teleport", "blink", "unload", "survey", "talk", "recall", "dismiss", "dismount")
+
+# Legacy alias retained for spell_rules.txt skip validation
+SUMMON_BASES = {"AOsf", "ACsf", "Arsg", "AHwe", "ACwe", "ANsg", "ANsq", "ANsw"}
+
 # Channel defaults (WC3 1.36, War3Api LoadIllidanChannel): target type 0, order "channel", range 500, area 0
 CHANNEL_DEFAULT = {"Ncl2": 0, "Ncl6": "channel", "aran": 500.0, "aare": 0.0}
 # 0.71.0: order strings of stock UNIT-target spells. WC3 checks a script order against the stock spell that owns
@@ -313,10 +440,12 @@ def main():
     # no-target ones only (Storming Brew, Emergency Repairs, ...)
     items = sorted(a for a in rules if a in ab and ab[a].get("OldId", "").startswith("AI") and a in carry)
     for a in sorted(rules):
-        if a in ab and ab[a].get("OldId") in SUMMON_BASES and rules[a]["kind"] == "skip":
-            continue  # 0.83.3: a summon spell left out on purpose
+        if a in ab and ab[a].get("OldId") in STOCK_SPELLS:
+            continue  # 0.89.5: explicit override or skip for a stock-based combat spell
+        if a in STOCK_SPELLS:
+            continue
         if a not in ab or (ab[a].get("OldId") != "ANcl" and not ab[a].get("OldId", "").startswith("AI")):
-            problems.append(f"spell_rules.txt lists {a}, which is not a Channel or item-based ability of the map")
+            problems.append(f"spell_rules.txt lists {a}, which is not a Channel, stock-combat, or item-based ability of the map")
         elif a not in carry:
             notes.append(f"{a}: listed, but no unit carries it")
 
@@ -400,42 +529,88 @@ def main():
                units, req_id, req_lvl)
         (sl if fork_only else wl).append(row)
 
-    # 0.83.3: summon spells of army units (see SUMMON_BASES)
-    summons = 0
-    for a in sorted(ab):
-        d = ab[a]
-        base = d.get("OldId", a)
-        if base not in SUMMON_BASES or a not in carry or rules.get(a, {}).get("kind") == "skip":
+    # 0.89.5: active combat spells built on stock WC3 bases (heroes AND army units; excludes buildings & locust dummies).
+    # Covers both real bots (including spells WC3's native AI skips) and human Autopilot (where WC3 AI never runs).
+    non_combat_units = set()
+    for f in glob.glob(os.path.join(MAPD, "UnitData", "*.json")):
+        ud = load_json(f)
+        uid = os.path.basename(f)[:-5]
+        umods = {m["Id"]: m.get("Value") for m in ud.get("Modifications", [])}
+        if umods.get("ubdg") == 1 or "Aloc" in str(umods.get("uabi", "")):
+            non_combat_units.add(uid)
+
+    # Also include stock units carrying unmodified stock combat spells via per_unit
+    all_carry_units = {}
+    for uid in sorted(per_unit):
+        if uid in non_combat_units:
             continue
-        name = str(field(d, "anam") or "")
+        for a in per_unit[uid]:
+            all_carry_units.setdefault(a, []).append(uid)
+
+    seen_ids = {r[0] for r in wl} | {r[0] for r in sl}
+    stock_added = 0
+    for a in sorted(all_carry_units):
+        if a in seen_ids:
+            continue
+        d = ab.get(a)
+        base = d.get("OldId", a) if d else a
+        if base not in STOCK_SPELLS:
+            continue
+        r_override = rules.get(a)
+        if r_override and r_override["kind"] == "skip":
+            continue
+        name = str(field(d, "anam") or a) if d else a
         low = name.lower()
-        if not (low.startswith(SUMMON_WORDS) or "companion" in low or "minion" in low):
-            continue
-        units = [u for u, _ in carry[a] if not unit_scan.is_hero(u)]
-        if not units:
+        if not r_override and any(w in low for w in STOCK_SKIP_WORDS):
             continue
         order = stock.get(base, "")
         if not order:
-            problems.append(f"{a} {name}: no stock order for its base {base} -- not cast")
             continue
-        clash = [f"{uid}:{other}" for uid in units for other in per_unit.get(uid, []) if other != a and order_of(other) == order]
-        if clash:
-            notes.append(f"{a} {name}: order \"{order}\" also used by {', '.join(clash)} -- not cast")
+        # Only include non-clashing carrier units (skip any unit that has another ability with the same stock order)
+        units = []
+        for uid in all_carry_units[a]:
+            if any(other != a and order_of(other) == order for other in per_unit.get(uid, [])):
+                continue
+            units.append(uid)
+        if not units:
             continue
+        if r_override:
+            kind_s, who_s, mn, rad, flags = (
+                r_override["kind"], r_override["who"], r_override["min"], r_override["radius"], r_override["flags"]
+            )
+        else:
+            kind_s, who_s, mn, rad, flags = STOCK_SPELLS[base]
+            # Auto-adjust ally/enemy when custom ability repurposed a stock base (e.g. ANhs Rocket Bombardment)
+            atar_raw = str(field(d, "atar") or "") if d else ""
+            atar = [x.strip().lower() for x in atar_raw.split(",") if x.strip()]
+            if atar and kind_s in ("unit", "point"):
+                has_enemy = "enemy" in atar or "enemies" in atar
+                has_friend = "friend" in atar or "ally" in atar or "allies" in atar
+                if has_enemy and not has_friend and who_s == "ally":
+                    who_s = "enemy"
+                    flags &= ~FLAGS["hurt"]
+                elif has_friend and not has_enemy and who_s == "enemy":
+                    who_s = "ally"
+            if kind_s == "unit" and atar:
+                if "air" not in atar:
+                    flags |= GROUND
+                if "organic" in atar:
+                    flags |= ORGANIC
         fork_only = all((u in sl_units or (len(u) == 4 and u[1] == "Z" and u[2].islower())) and u not in wl_units for u in units)
-        req_id, req_lvl = tech_req(d)
-        row = (a, KINDS["instant"], WHO["self"], SUMMON_MIN, SUMMON_RADIUS, 0, order,
-               f"{name} -- summon ({base}); on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}",
+        req_id, req_lvl = tech_req(d) if d else (0, 0)
+        row = (a, KINDS[kind_s], WHO[who_s], mn, rad, flags, order,
+               f"{name} -- {kind_s} {who_s} ({base}); on {' '.join(units[:4])}{' ...' if len(units) > 4 else ''}",
                units, req_id, req_lvl)
         (sl if fork_only else wl).append(row)
-        summons += 1
+        stock_added += 1
 
     for n in notes:
         print("note:", n)
     for p in problems:
         print("PROBLEM:", p)
-    print(f"{len(channel)} carried Channel abilities + {len(items)} item-based: {len(wl)} cast by the bot (WL), {len(sl)} (fork), "
-          f"{sum(1 for a in channel if rules.get(a, {}).get('kind') == 'skip')} skipped by rule; {summons} summon spells of units")
+    print(f"{len(channel)} carried Channel abilities + {len(items)} item-based + {stock_added} stock-based: "
+          f"{len(wl)} cast by the bot (WL), {len(sl)} (fork), "
+          f"{sum(1 for a in channel if rules.get(a, {}).get('kind') == 'skip')} skipped by rule")
     if check_only:
         sys.exit(1 if problems else 0)
 

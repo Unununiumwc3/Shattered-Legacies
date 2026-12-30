@@ -10,8 +10,8 @@ Full data and every other object (abilities, upgrades, items, used objects, stoc
 
 | Kind | main used | main unused | 24p only | 24p changed | 24p different | stock used | stock unused |
 |---|---|---|---|---|---|---|---|
-| units | 2236 | 28 | 491 | 1047 | 391 | 67 | 276 |
-| abilities | 1976 | 100 | 709 | 504 | 244 | 256 | 255 |
+| units | 2237 | 27 | 491 | 1047 | 391 | 67 | 276 |
+| abilities | 1984 | 99 | 709 | 504 | 244 | 256 | 255 |
 | upgrades | 647 | 0 | 147 | 133 | 72 | 38 | 8 |
 | items | 141 | 14 | 80 | 29 | 3 | 19 | 208 |
 
@@ -46,7 +46,7 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `sELF` | Magma Cavern Complex (Skywall Specialist) | building | main |  | n0CF,n0CG | unused |
 | `nZe1` | Ethereal Fateweaver (Ethereals) | unit | main |  |  | unused |
 
-### nightelf (7)
+### nightelf (6)
 
 | Id | Name | Kind | Model | Made at | Trains / builds | Status |
 |---|---|---|---|---|---|---|
@@ -56,7 +56,6 @@ Objects of the main map that nothing uses (no faction limit, not preplaced, not 
 | `oZy1` | Luminarch (Draenei) | unit | main |  |  | unused |
 | `hZy0` | Rangari (draenei) | unit | main |  |  | unused |
 | `even` | Spirit of Vengeance | unit | stock |  |  | unused |
-| `hZy2` | Vindicator (draenei) | unit | main |  |  | unused |
 
 ### orc (3)
 

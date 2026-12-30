@@ -20,45 +20,158 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
   //   11 AZs6 Dark Lady's Command -- point enemy; on UZa2 UZa3
   //   12 AZu0 Ancestral Totem -- point ally; on OZu0
   //   13 AZu1 Bear's Charge -- point enemy; on OZu0
-  //   14 AZa6 Summon Zombies -- summon (AOsf); on uZa0
-  //   15 AZc3 Summon Mana Wraith -- summon (ACsf); on nZc3
-  //   16 AZfa Summon Zombie -- summon (AHwe); on hZfa
-  //   17 AZxc Animal Companion -- summon (ACsf); on oZxe
+  //   14 A0B4 Bloodlust Totem -- point enemy (AOsw); on OZmh
+  //   15 ACpy ACpy -- unit enemy (ACpy); on nZt0
+  //   16 ACsh ACsh -- point enemy (ACsh); on nZaa
+  //   17 AZa0 Corrupted Lightning -- unit enemy (ANfl); on UZa5
+  //   18 AZa1 Corrupting Presence -- point enemy (ACim); on HZn0
+  //   19 AZa6 Summon Zombies -- instant self (AOsf); on uZa0
+  //   20 AZab Impale -- point enemy (AUim); on uZab
+  //   21 AZao Shadow Bolt Volley -- instant enemy (AEfk); on nZad
+  //   22 AZat Bone Storm -- instant enemy (AOww); on UZaa
+  //   23 AZb9 AZb9 -- point enemy (Adis); on nZbi
+  //   24 AZbh Healing Spores -- point ally (ANhs); on HZb3
+  //   25 AZbi Water Wave -- unit ally (ANhw); on HZb4
+  //   26 AZbj Water Images -- instant self (AOmi); on HZb4
+  //   27 AZbm Blood Curse -- instant self (Absk); on UZb1
+  //   28 AZbz Defiling Horror -- instant enemy (ACtc); on uZac
+  //   29 AZc3 Summon Mana Wraith -- instant self (ACsf); on nZc3
+  //   30 AZc6 Undying Taunt -- instant enemy (Atau); on uZac
+  //   31 AZc9 Corrupted Roar -- instant ally (ACro); on uZad
+  //   32 AZca Shared Suffering -- unit enemy (ACtb); on uZad
+  //   33 AZd2 Frost Nova -- unit enemy (ACfn); on uZo2
+  //   34 AZd5 Death Coil -- unit enemy (ACdc); on uZo3
+  //   35 AZd8 Taunt -- instant enemy (Atau); on uZo4
+  //   36 AZdg Whirling Axes -- point enemy (ACsh); on oZxu
+  //   37 AZdh Blighted Frost Nova -- unit enemy (ACfn); on oZxv
+  //   38 AZdi Drakkari Death Coil -- unit enemy (ACdc); on oZxv
+  //   39 AZdk Sandstorm Clap -- instant enemy (ACtc); on oZxw
+  //   40 AZdn Hex -- unit enemy (AChx); on oZxx
+  //   41 AZdp Shadow Bolt -- unit enemy (ACcl); on oZxx
+  //   42 AZe0 Ebon Warhorn -- instant ally (ANbr); on UZe3
+  //   43 AZfa Summon Zombie -- instant self (AHwe); on hZfa
+  //   44 AZfb Suppression -- point enemy (ACsi); on hZfa
+  //   45 AZfe AZfe -- point enemy (Adis); on uZf9
+  //   46 AZfj AZfj -- point enemy (ACbz); on nZf3
+  //   47 AZfl Mass Animate Dead -- instant self (ACad); on uZfb
+  //   48 AZfm AZfm -- instant self (AHre); on uZfb
+  //   49 AZfp Acid Rain -- instant ally (AEtq); on UZfd
+  //   50 AZfq Poison Nova -- instant enemy (AEfk); on UZfd
+  //   51 AZfs Viral Plague -- unit enemy (ANdo); on UZfe
+  //   52 AZfv Corpse Explosion -- unit enemy (AUfn); on UZfe
+  //   53 AZi0 Forge Golem -- instant self (AHwe); on HZi0
+  //   54 AZk8 AZk8 -- point enemy (ACrf); on oZkf
+  //   55 AZky AZky -- point enemy (Adis); on oZkg
+  //   56 AZl5 Healing Ward -- point ally (Ahwd); on nZl5
+  //   57 AZl7 Centaur Stampede -- point enemy (ANst); on OZl1
+  //   58 AZl8 Mirror Image -- instant self (AOmi); on OZl4
+  //   59 AZn6 Dark Grip -- unit enemy (Amls); on HZn0
+  //   60 AZq3 Remorseless Winter -- point enemy (AUdd); on uZa0
+  //   61 AZq4 Army of the Dead -- instant self (AUan); on uZa0
+  //   62 AZq9 Arcane Blizzard -- point enemy (AHbz); on EZn1 HZq5 UZn0
+  //   63 AZqA Coldbringer's Curse -- point enemy (ANsi); on UZq1
+  //   64 AZqC Frozen Pestilence -- point enemy (AHbz); on UZq2
+  //   65 AZs2 Anti-magic Shell -- unit ally (Aam2); on UZa1
+  //   66 AZs3 Banshee Wail -- instant enemy (ANht); on UZa1 UZa3
+  //   67 AZs4 Ghostform -- instant self (Absk); on UZa1 UZa3
+  //   68 AZt2 Throw Net -- unit enemy (ACen); on nZp4
+  //   69 AZt5 Poisoned Blade -- unit enemy (ACss); on nZp3
+  //   70 AZt8 Smoke Bomb -- instant enemy (ACtc); on nZt1
+  //   71 AZu2 Avatar of Ursoc -- instant self (ANav); on OZu0
+  //   72 AZw6 Self-Bloodlust -- instant self (Afzy); on oZwf
+  //   73 AZwb Living Tornado -- instant self (ANsg); on UZe5 UZw2
+  //   74 AZwe Breath of Fire -- point enemy (ANcf); on UZwx
+  //   75 AZwj AZwj -- point enemy (ACrf); on nZw1
+  //   76 AZwl AZwl -- unit ally (Alsh); on uZw1
+  //   77 AZwo AZwo -- unit ally (Aams); on nZw3
+  //   78 AZwr Corrupt Blood -- unit enemy (ANdo); on OZwh
+  //   79 AZx7 Plague of Frogs -- point enemy (ANst); on OZxi
+  //   80 AZx8 Dark Grip -- unit enemy (Amls); on OZxj
+  //   81 AZxc Animal Companion -- instant self (ACsf); on oZxe
+  //   82 AZy4 AZy4 -- unit ally (AHhb); on hZy2
+  //   83 AZy5 Light's Edict -- point ally (ANhs); on HZy3
+  //   84 AZyd AZyd -- unit ally (AHhb); on hZy8
+  //   85 AZye Light's Edict -- point ally (ANhs); on HZy9
+  //   86 AZys Entangling Roots -- unit enemy (AEer); on OZu0
+  //   87 AZz4 Perfect Avatar -- instant self (ANav); on hZz2
+  //   88 AZz7 AZz7 -- point enemy (Adis); on hZz4
+  //   89 AZzb Flame Shield -- unit ally (Alsh); on nZz0
+  //   90 AZze Curse of Executus -- instant enemy (ANht); on UZz0
   internal static class SlAiSpells
   {
     // ability id
     internal static int[] Id = new int[]
     {
       1093685579, 1096442167, 1096442168, 1096442211, 1096442212, 1096442216, 1096442218, 1096442224, 1096442225, 1096444470,
-      1096444982, 1096446774, 1096447280, 1096447281, 1096442166, 1096442675, 1096443489, 1096448099,
+      1096444982, 1096446774, 1096447280, 1096447281, 1093681716, 1094938745, 1094939496, 1096442160, 1096442161, 1096442166,
+      1096442210, 1096442223, 1096442228, 1096442425, 1096442472, 1096442473, 1096442474, 1096442477, 1096442490, 1096442675,
+      1096442678, 1096442681, 1096442721, 1096442930, 1096442933, 1096442936, 1096442983, 1096442984, 1096442985, 1096442987,
+      1096442990, 1096442992, 1096443184, 1096443489, 1096443490, 1096443493, 1096443498, 1096443500, 1096443501, 1096443504,
+      1096443505, 1096443507, 1096443510, 1096444208, 1096444728, 1096444793, 1096444981, 1096444983, 1096444984, 1096445494,
+      1096446259, 1096446260, 1096446265, 1096446273, 1096446275, 1096446770, 1096446771, 1096446772, 1096447026, 1096447029,
+      1096447032, 1096447282, 1096447798, 1096447842, 1096447845, 1096447850, 1096447852, 1096447855, 1096447858, 1096448055,
+      1096448056, 1096448099, 1096448308, 1096448309, 1096448356, 1096448357, 1096448371, 1096448564, 1096448567, 1096448610,
+      1096448613,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
     internal static int[] Kind = new int[]
     {
       2, 3, 3, 3, 1, 3, 3, 3, 3, 3,
-      3, 2, 2, 2, 3, 3, 3, 3,
+      3, 2, 2, 2, 2, 1, 2, 1, 2, 3,
+      2, 3, 3, 2, 2, 1, 3, 3, 3, 3,
+      3, 3, 1, 1, 1, 3, 2, 1, 1, 3,
+      1, 1, 3, 3, 2, 2, 2, 3, 3, 3,
+      3, 1, 1, 3, 2, 2, 2, 2, 3, 1,
+      2, 3, 2, 2, 2, 1, 3, 3, 1, 1,
+      3, 3, 3, 3, 2, 2, 1, 1, 1, 2,
+      1, 3, 1, 2, 1, 2, 1, 3, 2, 1,
+      3,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
     internal static int[] Who = new int[]
     {
       2, 1, 1, 1, 1, 3, 1, 1, 1, 1,
-      2, 1, 2, 1, 3, 3, 3, 3,
+      2, 1, 2, 1, 1, 1, 1, 1, 1, 3,
+      1, 1, 1, 1, 2, 2, 3, 3, 1, 3,
+      1, 2, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 2, 3, 1, 1, 1, 3, 3, 2,
+      1, 1, 1, 3, 1, 1, 2, 1, 3, 1,
+      1, 3, 1, 1, 1, 2, 1, 3, 1, 1,
+      1, 3, 3, 3, 1, 1, 2, 2, 1, 1,
+      1, 3, 2, 2, 2, 2, 1, 3, 1, 2,
+      1,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
     internal static int[] Min = new int[]
     {
       3, 3, 4, 2, 0, 0, 3, 2, 2, 2,
-      3, 4, 3, 0, 2, 2, 2, 2,
+      3, 4, 3, 0, 2, 1, 2, 1, 2, 2,
+      2, 2, 3, 3, 2, 1, 2, 2, 2, 2,
+      2, 3, 1, 1, 1, 2, 2, 1, 1, 2,
+      1, 1, 3, 2, 3, 3, 3, 3, 3, 3,
+      2, 1, 1, 2, 3, 3, 2, 3, 2, 1,
+      3, 3, 3, 3, 3, 1, 3, 2, 1, 1,
+      2, 3, 2, 2, 2, 3, 1, 1, 1, 3,
+      1, 2, 1, 2, 1, 2, 1, 3, 3, 1,
+      3,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
     internal static int[] Radius = new int[]
     {
       0, 1000, 900, 500, 0, 400, 500, 450, 325, 320,
-      600, 0, 0, 0, 900, 900, 900, 900,
+      600, 0, 0, 0, 300, 0, 220, 0, 220, 900,
+      220, 450, 300, 0, 0, 0, 700, 700, 350, 900,
+      450, 500, 0, 0, 0, 450, 220, 0, 0, 350,
+      0, 0, 500, 900, 0, 0, 0, 800, 800, 750,
+      450, 0, 0, 900, 0, 0, 350, 0, 700, 0,
+      0, 800, 0, 0, 0, 0, 550, 700, 0, 0,
+      350, 700, 700, 900, 250, 0, 0, 0, 0, 0,
+      0, 900, 0, 0, 0, 0, 0, 700, 0, 0,
+      550,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
@@ -66,7 +179,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
     internal static int[] Flags = new int[]
     {
       0, 0, 0, 0, 8, 2, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 2, 2, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+      0, 8, 0, 0, 0, 0, 2, 0, 0, 8,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      8, 0, 10, 2, 10, 2, 0, 0, 0, 0,
+      0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
@@ -74,33 +195,78 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
     {
       "channel", "starfall", "tranquility", "spiritwolf", "chainlightning", "divineshield",
       "roar", "stomp", "howlofterror", "stomp", "roar", "stampede",
-      "ward", "shockwave", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
+      "ward", "shockwave", "ward", "polymorph", "shockwave", "forkedlightning",
+      "immolation", "spiritwolf", "impale", "fanofknives", "whirlwind", "dispel",
+      "healingspray", "healingwave", "mirrorimage", "berserk", "creepthunderclap", "spiritwolf",
+      "taunt", "roar", "creepthunderbolt", "frostnova", "deathcoil", "taunt",
+      "shockwave", "frostnova", "deathcoil", "creepthunderclap", "hex", "chainlightning",
+      "battleroar", "waterelemental", "silence", "dispel", "blizzard", "animatedead",
+      "resurrection", "tranquility", "fanofknives", "doom", "frostnova", "waterelemental",
+      "rainoffire", "dispel", "healingward", "stampede", "mirrorimage", "magicleash",
+      "deathanddecay", "animatedead", "blizzard", "silence", "blizzard", "antimagicshell",
+      "howlofterror", "berserk", "ensnare", "shadowstrike", "creepthunderclap", "avatar",
+      "frenzy", "summongrizzly", "breathoffire", "rainoffire", "lightningshield", "antimagicshell",
+      "doom", "stampede", "magicleash", "spiritwolf", "holybolt", "healingspray",
+      "holybolt", "healingspray", "entanglingroots", "avatar", "dispel", "lightningshield",
+      "howlofterror",
     };
 
     // who carries what: unit type -> row (one entry per pair)
     internal static int[] CarrierType = new int[]
     {
       1431986485, 1431986487, 1431986487, 1213882674, 1213882674, 1213882674, 1163551025, 1431986529, 1431986529, 1750755937,
-      1851419701, 1431986482, 1431986483, 1331328304, 1331328304, 1968857392, 1851417395, 1750754913, 1868200037,
+      1851419701, 1431986482, 1431986483, 1331328304, 1331328304, 1331326312, 1851421744, 1851416929, 1431986485, 1213886000,
+      1968857392, 1968857442, 1851416932, 1431986529, 1851417193, 1213882931, 1213882932, 1213882932, 1431986737, 1968857443,
+      1851417395, 1968857443, 1968857444, 1968857444, 1968860978, 1968860979, 1968860980, 1868200053, 1868200054, 1868200054,
+      1868200055, 1868200056, 1868200056, 1431987507, 1750754913, 1750754913, 1968858681, 1851418163, 1968858722, 1968858722,
+      1431987812, 1431987812, 1431987813, 1431987813, 1213884720, 1868196710, 1868196711, 1851419701, 1331326001, 1331326004,
+      1213886000, 1968857392, 1968857392, 1163554353, 1213886773, 1431989808, 1431990577, 1431990578, 1431986481, 1431986481,
+      1431986483, 1431986481, 1431986483, 1851420724, 1851420723, 1851421745, 1331328304, 1868199782, 1431987509, 1431992114,
+      1431992184, 1851422513, 1968863025, 1851422515, 1331328872, 1331329129, 1331329130, 1868200037, 1750759730, 1213888819,
+      1750759736, 1213888825, 1331328304, 1750759986, 1750759988, 1851423280, 1431992880,
     };
 
     internal static int[] CarrierRow = new int[]
     {
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
-      10, 11, 11, 12, 13, 14, 15, 16, 17,
+      10, 11, 11, 12, 13, 14, 15, 16, 17, 18,
+      19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
+      39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+      49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
+      59, 60, 61, 62, 62, 62, 63, 64, 65, 66,
+      66, 67, 67, 68, 69, 70, 71, 72, 73, 73,
+      74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+      84, 85, 86, 87, 88, 89, 90,
     };
 
     // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement
     internal static int[] ReqId = new int[]
     {
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 1381656117, 1381660722,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 1381655096, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 1381656117, 1381656117, 1381656116, 0, 0, 0, 0,
+      0, 0, 0, 0, 1381657392, 1381657393, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 1381660465, 1381660466, 0, 0, 0,
+      0, 1381660722, 0, 0, 0, 0, 0, 0, 0, 0,
+      0,
     };
 
     internal static int[] ReqLvl = new int[]
     {
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 2, 1,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 2, 1, 1, 0, 0, 0, 0,
+      0, 0, 0, 0, 2, 1, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 1, 2, 0, 0, 0,
+      0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+      0,
     };
   }
 }

@@ -38,6 +38,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       // disposes every building outside the Black Temple -- the Hourglass too). NeverDelete keeps it from being
       // removed (such code hands it to Neutral Hostile instead) -- the watch below gives it back.
       UnitType.Register(new UnitType(HourglassData.BuildingType) { NeverDelete = true });
+      HourglassAutopilot.Setup();
       var create = CreateTimer();
       TimerStart(create, CreateAt, false, () => AiApi.Safe("hourglass", Create));
     }
@@ -99,6 +100,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       TrollLoaPacts.SyncHourglass(p);
       Board.SyncHourglassFor(p);
       HuntDirector.SyncHunterHourglass(p);
+      HourglassAutopilot.SyncHourglass(p);
     }
 
     // 0.55: a player who gets a faction mid-game (the free slot of a split) gets an Hourglass of his own, showing that
@@ -123,6 +125,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         TrollLoaPacts.SyncHourglass(p);
         Board.SyncHourglassFor(p);
         HuntDirector.SyncHunterHourglass(p);
+        HourglassAutopilot.SyncHourglass(p);
         SetLimits(p, fac == null ? new List<TurningPointDef>() : TimelineCatalog.FindAll(fac.Name));
       }
     }
@@ -184,7 +187,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           any = any || defs[d].HasHourglass;
         }
 
-        if (!any)
+        if (!any && !HourglassAutopilot.IsEligibleHuman(p))
         {
           continue;
         }
@@ -218,6 +221,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           Give(p);
           return;
         }
+      }
+
+      if (HourglassAutopilot.IsEligibleHuman(p))
+      {
+        Give(p);
       }
     }
 

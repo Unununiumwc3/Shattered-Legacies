@@ -62,6 +62,14 @@ namespace WarcraftLegacies.Source.Ai
     private static void Process(player p)
     {
       var pid = GetPlayerId(p);
+      var ctrlUnits = SimpleBot.ControlsUnits(p);
+      var ctrlHeroes = SimpleBot.ControlsHeroes(p);
+      var ctrlSpells = SimpleBot.ControlsSpells(p);
+      if (!ctrlUnits && !ctrlHeroes && !ctrlSpells)
+      {
+        return;
+      }
+
       var hasFaction = p.GetPlayerData().Faction != null;
       float bx = 0f, by = 0f;
       var haveBase = false;
@@ -93,13 +101,18 @@ namespace WarcraftLegacies.Source.Ai
         }
         else if (!IsUnitType(u, UNIT_TYPE_PEON) && !AiFerries.InTransit(u) && !AiFerries.IsBoat(u)) // 0.50: at sea
         {
-          // 0.85.7 (N49): -autopilot -noheroes leaves heroes completely manual
-          if (SimpleBot.SkipHero(p, u))
+          var isHero = IsUnitType(u, UNIT_TYPE_HERO);
+          if (ctrlSpells && SimpleBot.ControlsSpellFor(p, u))
+          {
+            AiSpells.Note(u); // 0.70.0 / 0.89.5: register casters even when Units autopilot is off
+            AiAutocast.Note(u);
+          }
+
+          if (isHero ? !ctrlHeroes : !ctrlUnits)
           {
             continue;
           }
-          AiSpells.Note(u); // 0.70.0: casters of Channel spells (type lookup; checked by the "spells" task)
-          AiAutocast.Note(u); // 0.71.0: autocast abilities (type lookup; switched on by the "autocast" task)
+
           if (AiState.NonArmyTypes.Contains(GetUnitTypeId(u)))
           {
             continue; // 0.83.0 (I6): self-managed flying bases (Acherus) stay out of ground army chains
@@ -125,7 +138,7 @@ namespace WarcraftLegacies.Source.Ai
             AiGuard.Apply(pid, u); // 0.48.4: no walk back to the spot where it was trained
           }
 
-          if (IsUnitType(u, UNIT_TYPE_HERO))
+          if (isHero)
           {
             AiProduction.HeroGrabItems(u); // v24: only heroes, only on this bot's turn -> effectively free
           }
@@ -133,6 +146,10 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       DestroyGroup(g);
+      if (!ctrlUnits && !ctrlHeroes)
+      {
+        return; // pure spell-assist autopilot: caster registration done, no movement orders issued
+      }
       AiTrack.Sample(p, pid, AiArmy.Units); // 0.48.3: turnarounds + unit trail (measurement only), all army units
       // 0.47: theatres -- AiArmy.Units keeps the main theatre's units; the others are serviced in ProcessTheatres
       var theatres = AiTheatres.Split(pid, out var mainX, out var mainY);

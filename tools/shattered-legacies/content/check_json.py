@@ -55,6 +55,7 @@ for low, entries in sorted(by_lower.items()):
         desc = ", ".join(f"{folder}/{oid}" for folder, oid, _ in entries)
         print(f"PATCH3 ID COLLISION: {desc}")
 # 0.89.0: equipment items must never set iusa (actively used), which doubles their bonus in 3.0.
+# Also reject bogus "icdg" (the real WC3 ItemData cooldown group field is "icid").
 iusa_bad = 0
 EQUIP_FIELDS = {"ieqt", "iequ", "ieqs"}
 for f in all_files:
@@ -63,6 +64,9 @@ for f in all_files:
         continue
     mods_list = json.load(open(f, encoding="utf-8-sig")).get("Modifications", [])
     mod_map = {m["Id"]: m.get("Value") for m in mods_list}
+    if "icdg" in mod_map:
+        bad += 1
+        print(f"{os.path.relpath(f, ROOT)}: invalid field 'icdg' (use 'icid' for item cooldown group)")
     is_equip = folder == "ItemData.patch3" or any(k in mod_map for k in EQUIP_FIELDS)
     if is_equip and mod_map.get("iusa", 0) not in (0, False, None):
         iusa_bad += 1

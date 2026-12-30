@@ -694,7 +694,7 @@ hZx0	main	used	unit	Watcher	(troll)	hfoo	orc	war3mapImported\TrollWatcherV2.mdl	
 hZx1	main	used	unit	Raptor Rider	(troll)	hkni	orc	war3mapImported\EliteHeadhunterScoutAWRV2.mdl	main	ReplaceableTextures\CommandButtons\BTNTrollRaptor.blp	-	oZx7	-	-	-	-	A020,A0XK,AZx3,Adtg,Aihn	-
 hZy0	main	unused	unit	Rangari	(draenei)	hrif	nightelf	war3mapImported\Rangari.mdl	main	ReplaceableTextures\CommandButtons\BTNDraeneiHuntress.blp	-	-	-	-	-	-	Aens,Aihn	RZt0
 hZy1	main	unused	unit	Elekk Knight	(draenei)	hkni	nightelf	war3mapImported\ElekkKnight.mdl	main	ReplaceableTextures\CommandButtons\BTNElephant Rider.blp	-	-	-	-	-	-	A020,AZy2,Aihn	RZt1
-hZy2	main	unused	unit	Vindicator	(draenei)	hkni	nightelf	war3mapImported\HeroDraeneiPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNDraeneiMaleShaman.blp	-	-	-	-	-	-	A02Y,A04W,A081,A0SD,ACrk,AZy4,Aihn	RZt2
+hZy2	main	used	unit	Vindicator	(draenei)	hkni	nightelf	war3mapImported\HeroDraeneiPaladin.mdl	main	ReplaceableTextures\CommandButtons\BTNDraeneiMaleShaman.blp	-	-	-	-	-	-	A02Y,A04W,A081,A0SD,ACrk,AZy4,Aihn	RZt2
 hZy5	main	used	building	Telredor	(Draenei)	hkee	nightelf	war3mapImported\TempleOfInsight.mdl	main	ReplaceableTextures\CommandButtons\BTNDraeneiDivineCitadel.blp	-	-	o05A,oZy2	-	-	-	ACav,AZy7	-
 hZy6	main	used	unit	Rangari	(draenei)	hrif	nightelf	war3mapImported\Rangari.mdl	main	ReplaceableTextures\CommandButtons\BTNDraeneiHuntress.blp	-	oZt7	-	-	-	-	Aens,Aihn	-
 hZy7	main	used	unit	Elekk Knight	(draenei)	hkni	nightelf	war3mapImported\ElekkKnight.mdl	main	ReplaceableTextures\CommandButtons\BTNElephant Rider.blp	-	oZt5	-	-	-	-	A020,AZyb,Aihn	-

@@ -81,11 +81,35 @@ DEMON_GATES = [
      "start again. Demons already in the field stay and still count towards each gate's limit. Can be used again after 3 "
      "minutes.",
      "An upgraded hound gate, 3 minutes after the last change", "BTNFelHound"),
-    ("DemonGateVoid", "RZ70", "RZ71", (3, 0), "Attune the Void Gate",
+    ("DemonGateVoid", "RZ70", "RZ71", (1, 0), "Attune the Void Gate",
      "The upgraded void gate summons the next kind of demon from now on: Voidlord, Terrorguard, Nether Drake (once Flight is "
      "researched), and from the start again. Demons already in the field stay and still count towards the gate's limit. Can "
      "be used again after 3 minutes.",
      "The upgraded void gate, 3 minutes after the last change", "BTNVoidWalker"),
+]
+
+# 0.89.5: Human-only Autopilot Controls Spellbook (AZr0 at (3, 0), distinct spb5="unrobogoblin" so it never clashes with
+# Zandalari's Loa Pacts AZpx which uses "spellbook") and 6 instant ANcl toggle buttons (AZr1..AZr6).
+AUTOPILOT_BOOK = "AZr0"
+AUTOPILOT_TOGGLES = [
+    ("AutopilotUnits", "AZr1", (0, 0), "Q", "roar", "BTNFootman",
+     "Autopilot: Units",
+     "Toggle AI control over your regular army units (movement, attacks, defense, ferries, and portals). Uses no bot bonuses."),
+    ("AutopilotSpells", "AZr2", (1, 0), "W", "battleroar", "BTNSpellConcentratedSigils",
+     "Autopilot: Spells & Abilities",
+     "Toggle AI spellcasting and autocast for your units and heroes during sustained fights. Works even when Units autopilot is off."),
+    ("AutopilotHourglass", "AZr3", (2, 0), "E", "taunt", "BTNTimeEclipse3",
+     "Autopilot: Hourglass Abilities",
+     "Toggle AI decisions at the Hourglass of Fate (fallbacks, elite choices, accords, votes, temptations, and Loa pacts). Pays your own gold."),
+    ("AutopilotHeroes", "AZr4", (0, 1), "A", "howlofterror", "BTNHeroPaladin",
+     "Autopilot: Heroes",
+     "Toggle AI control over your heroes (movement, altar training and revives using your own gold, skill learning, retreat, and item pickup)."),
+    ("AutopilotProduction", "AZr5", (1, 1), "S", "fanofknives", "BTNHumanBarracks",
+     "Autopilot: Unit Production",
+     "Toggle AI training of army units and workers plus fair building recovery. Always spends your own gold, lumber, and food -- never free."),
+    ("AutopilotToggleAll", "AZr6", (3, 0), "R", "berserk", "BTNMechanism",
+     "Autopilot: Toggle All",
+     "Quick switch: enables all 5 fair autopilot systems if any are off, or turns everything off to return full manual control."),
 ]
 
 # 0.84.0 (N67/N68/N69): Legion Temptation offers (buttons (0,1), (1,1), (2,1), cost 500g) & target Accept/Refuse pairs
@@ -376,6 +400,49 @@ def condition(t):
             "Modifications": [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", cond, 1, 3)]}
 
 
+def autopilot_book():
+    spb1 = ",".join(t[1] for t in AUTOPILOT_TOGGLES)
+    count = len(AUTOPILOT_TOGGLES)
+    mods = [
+        mod("aher", 0), mod("aite", 0), mod("alev", 1),
+        mod("anam", "Autopilot Controls", typ=3),
+        mod("ansf", "(Hourglass Autopilot)", typ=3),
+        mod("aart", ICONS + "BTNAutoRepairBots.blp", typ=3),
+        mod("abpx", 3), mod("abpy", 0), mod("ahky", "R", typ=3),
+        mod("arac", "human", typ=3),
+        {"Id": "spb1", "Type": 3, "Value": spb1, "Level": 1, "Pointer": 1},
+        {"Id": "spb2", "Value": 0, "Level": 1, "Pointer": 2},
+        {"Id": "spb3", "Value": count, "Level": 1, "Pointer": 3},
+        {"Id": "spb4", "Value": count, "Level": 1, "Pointer": 4},
+        {"Id": "spb5", "Type": 3, "Value": "unrobogoblin", "Level": 1, "Pointer": 5},
+        mod("atp1", "Autopilot Controls [|cffffcc00R|r]", 1, 3),
+        mod("aub1", "Open the fair Autopilot submenu to toggle AI control independently for Units, Spells, Hourglass, "
+                    "Heroes, and Unit Production. Always uses your own gold, lumber, and food (no bot bonuses).", 1, 3),
+    ]
+    return {"OldId": "Aspb", "NewId": AUTOPILOT_BOOK, "Unk": [0], "Modifications": mods}
+
+
+def autopilot_toggle(spec):
+    _, aid, (bx, by), key, order, icon, title, tip = spec
+    mods = [
+        mod("aher", 0), mod("aite", 0), mod("alev", 1),
+        mod("anam", title, typ=3),
+        mod("ansf", "(Hourglass Autopilot)", typ=3),
+        mod("aart", ICONS + icon + ".blp", typ=3),
+        mod("abpx", bx), mod("abpy", by), mod("ahky", key, typ=3),
+        {"Id": "Ncl1", "Level": 1, "Pointer": 1, "Type": 2, "Value": 0.0},
+        {"Id": "Ncl2", "Level": 1, "Pointer": 2, "Value": 0},
+        {"Id": "Ncl3", "Level": 1, "Pointer": 3, "Value": 1},
+        {"Id": "Ncl4", "Level": 1, "Pointer": 4, "Type": 2, "Value": 0.0},
+        {"Id": "Ncl5", "Level": 1, "Pointer": 5, "Value": 0},
+        {"Id": "Ncl6", "Level": 1, "Pointer": 6, "Type": 3, "Value": order},
+        mod("acdn", 0.25, 1, 2), mod("amcs", 0, 1),
+        mod("atp1", f"{title} [|cffffcc00{key}|r]", 1, 3),
+        mod("aub1", tip, 1, 3),
+    ]
+    return {"OldId": "ANcl", "NewId": aid, "Unk": [0], "Modifications": mods}
+
+
 def constants():
     lines = ["// <auto-generated> tools/shattered-legacies/timelines/gen_hourglass.py -- the Hourglass of Fate's object ids",
              "// (map data written by the same script). Do not edit. </auto-generated>",
@@ -426,6 +493,11 @@ def constants():
         lines.append(f"    internal const int Tempt{key}Cond = {be(cid)}; // {cid}")
     all_tempt = [o[1] for o in TEMPT_OFFERS] + [c[1] for c in TEMPT_CHOICES] + [c[2] for c in TEMPT_CHOICES]
     lines.append("    internal static int[] TemptResearches = { " + ", ".join(str(be(x)) for x in all_tempt) + " };")
+    lines.append("")
+    lines.append("    // 0.89.5: Human-only Hourglass Autopilot Spellbook (AZr0) and 6 instant toggle abilities (AZr1..AZr6)")
+    lines.append(f"    internal const int AutopilotBook = {be(AUTOPILOT_BOOK)}; // {AUTOPILOT_BOOK}")
+    for key, aid, *_ in AUTOPILOT_TOGGLES:
+        lines.append(f"    internal const int {key} = {be(aid)}; // {aid}")
     lines += ["  }", "}", ""]
     with open(CS, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
@@ -469,6 +541,9 @@ def main():
     write(os.path.join(MAP, "UpgradeData", ELITE_CONDITION + ".json"),
           {"OldId": "Roch", "NewId": ELITE_CONDITION, "Unk": [0],
            "Modifications": [mod("gnsf", "(Hourglass condition)", 1, 3), mod("gnam", "Turn 10", 1, 3)]})
+    write(os.path.join(MAP, "AbilityData", AUTOPILOT_BOOK + ".json"), autopilot_book())
+    for spec in AUTOPILOT_TOGGLES:
+        write(os.path.join(MAP, "AbilityData", spec[1] + ".json"), autopilot_toggle(spec))
     constants()
     print(f"{2 * len(ELITE)} elite choices; ", end="")
     print(f"wrote {BUILDING}, {len(TURNING_POINTS)} decisions, {len(TURNING_POINTS)} conditions, HourglassData.g.cs")

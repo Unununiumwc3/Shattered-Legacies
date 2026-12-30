@@ -435,25 +435,74 @@ namespace WarcraftLegacies.Source.Ai
       return null;
     }
 
-    // 0.35: the AI controls this slot, AND it gets the bot bonuses (gold subsidy, free techs/upgrades, free hero
-    // revives, starter kit, scripted missions, waves). False for an autopilot player in a FAIR build
-    // (AiDebug.Access == Off): the AI then only plays the faction with its own resources.
+    // 0.35 / 0.89.5: the AI controls this slot AND it gets bot resource bonuses (gold subsidy, free techs/upgrades,
+    // free hero revives, starter kit, scripted missions, waves). ALWAYS false for human autopilot slots so autopilot
+    // never grants free resources, heroes, buildings, or tech (unless dev-only '-autopilot perks' is opted in).
     internal static bool HasPerks(player p)
     {
-      return IsBot(p) && (!AiState.Autopilot.Contains(GetPlayerId(p)) || AiDebug.Access != AiDebug.CommandAccess.Off);
+      if (!IsBot(p))
+      {
+        return false;
+      }
+
+      var pid = GetPlayerId(p);
+      if (!AiState.Autopilot.Contains(pid))
+      {
+        return true;
+      }
+
+      return AiDebug.Access != AiDebug.CommandAccess.Off && AiState.AutopilotPerks.Contains(pid);
+    }
+
+    internal static bool IsRealBot(player p)
+    {
+      return IsBot(p) && !AiState.Autopilot.Contains(GetPlayerId(p));
     }
 
     // 0.85.7 (N49): -autopilot -noheroes keeps hero control completely manual; counter audits 0 orders to manual heroes.
     internal static int ManualHeroOrders;
 
-    internal static bool ControlsHeroes(player p)
+    internal static bool ControlsFlag(player p, int bit)
     {
-      return p == null || !AiState.AutopilotNoHeroes.Contains(GetPlayerId(p));
+      if (p == null)
+      {
+        return true;
+      }
+
+      var pid = GetPlayerId(p);
+      if (pid < 0 || pid >= 24)
+      {
+        return false;
+      }
+
+      if (!AiState.Autopilot.Contains(pid))
+      {
+        return true;
+      }
+
+      return (AiState.AutopilotFlags[pid] & bit) != 0;
     }
 
-    internal static bool ControlsHourglass(player p)
+    internal static bool ControlsUnits(player p) => ControlsFlag(p, AiState.AutoUnits);
+    internal static bool ControlsSpells(player p) => ControlsFlag(p, AiState.AutoSpells);
+    internal static bool ControlsHourglass(player p) => ControlsFlag(p, AiState.AutoHourglass);
+    internal static bool ControlsHeroes(player p) => ControlsFlag(p, AiState.AutoHeroes);
+    internal static bool ControlsProduction(player p) => ControlsFlag(p, AiState.AutoProduction);
+
+    internal static bool ControlsSpellFor(player p, unit u)
     {
-      return p == null || !AiState.AutopilotNoHourglass.Contains(GetPlayerId(p));
+      if (!ControlsSpells(p))
+      {
+        return false;
+      }
+
+      if (u != null && IsUnitType(u, UNIT_TYPE_HERO))
+      {
+        // Cast hero spells when Heroes are controlled, OR in pure spell-assist mode (Units also off).
+        return ControlsHeroes(p) || !ControlsUnits(p);
+      }
+
+      return true;
     }
 
     internal static bool SkipHero(player p, unit u)

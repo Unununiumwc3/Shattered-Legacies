@@ -1,0 +1,98 @@
+{
+  "OldId": "Aspb",
+  "NewId": "AZr0",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "aite",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Autopilot Controls"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Hourglass Autopilot)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNAutoRepairBots.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 0
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "R"
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "spb1",
+      "Type": 3,
+      "Value": "AZr1,AZr2,AZr3,AZr4,AZr5,AZr6",
+      "Level": 1,
+      "Pointer": 1
+    },
+    {
+      "Id": "spb2",
+      "Value": 0,
+      "Level": 1,
+      "Pointer": 2
+    },
+    {
+      "Id": "spb3",
+      "Value": 6,
+      "Level": 1,
+      "Pointer": 3
+    },
+    {
+      "Id": "spb4",
+      "Value": 6,
+      "Level": 1,
+      "Pointer": 4
+    },
+    {
+      "Id": "spb5",
+      "Type": 3,
+      "Value": "unrobogoblin",
+      "Level": 1,
+      "Pointer": 5
+    },
+    {
+      "Level": 1,
+      "Id": "atp1",
+      "Type": 3,
+      "Value": "Autopilot Controls [|cffffcc00R|r]"
+    },
+    {
+      "Level": 1,
+      "Id": "aub1",
+      "Type": 3,
+      "Value": "Open the fair Autopilot submenu to toggle AI control independently for Units, Spells, Hourglass, Heroes, and Unit Production. Always uses your own gold, lumber, and food (no bot bonuses)."
+    }
+  ]
+}

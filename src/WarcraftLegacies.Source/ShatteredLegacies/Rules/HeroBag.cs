@@ -15,6 +15,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     private static int _equipAbilId;
     private static int _statsAbilId;
     private static int _backpackItemId;
+    private static int _talentTomeItemId;
     private static int _probeUnitId;
 
     private static bool _checked;
@@ -45,6 +46,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       _equipAbilId = FourCC("AEqu");
       _statsAbilId = FourCC("ASde");
       _backpackItemId = FourCC("ebua");
+      _talentTomeItemId = FourCC("ttal");
       _probeUnitId = FourCC("Ugrk");
     }
 
@@ -150,6 +152,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       SetItemDroppable(it, false);
       SetItemPawnable(it, false);
       return true;
+    }
+
+    // Grants 1 native Patch 3.0 talent point via Tome of Talent (ttal powerup -> ATap).
+    internal static bool GrantTalentPoint(unit hero)
+    {
+      if (hero == null || GetUnitTypeId(hero) == 0 || !IsPatch3)
+      {
+        return false;
+      }
+
+      EnsureIds();
+      var tome = CreateItem(_talentTomeItemId, GetUnitX(hero), GetUnitY(hero));
+      if (tome == null || GetItemTypeId(tome) == 0)
+      {
+        return false;
+      }
+
+      return UnitAddItem(hero, tome);
     }
 
     // Returns the item equipped in equipment slot (0..8) in the 3.0 map, or null otherwise.

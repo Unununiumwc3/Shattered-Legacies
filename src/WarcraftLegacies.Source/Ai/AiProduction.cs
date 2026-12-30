@@ -291,7 +291,15 @@ namespace WarcraftLegacies.Source.Ai
       {
         var p = SimpleBot.Bots[b];
         var pid0 = GetPlayerId(p);
-        var perks = SimpleBot.HasPerks(p); // 0.35: false for a FAIR autopilot player -- no subsidy, no free techs/upgrades
+        var ctrlProd = SimpleBot.ControlsProduction(p);
+        var ctrlHeroes = SimpleBot.ControlsHeroes(p);
+        var ctrlGlass = SimpleBot.ControlsHourglass(p);
+        if (!ctrlProd && !ctrlHeroes && !ctrlGlass)
+        {
+          continue;
+        }
+
+        var perks = SimpleBot.HasPerks(p); // 0.35 / 0.89.5: false for fair autopilot -- no subsidy, no free techs/upgrades
         if (perks)
         {
           // 0.82.0: CP income share is applied in AiIncome (no flat per-service gold penalty).
@@ -416,12 +424,18 @@ namespace WarcraftLegacies.Source.Ai
             continue;
           }
           var tid = GetUnitTypeId(u);
+          if (perks || ctrlGlass)
+          {
+            AiTech.TryEventResearch(p, u, tid); // v32: event researches first (non-Hourglass gated on perks inside)
+          }
           if (perks)
           {
-            AiTech.TryEventResearch(p, u, tid); // v32: event researches first, while the building's queue is free
             AiTech.TryQuestUpgrade(p, u, tid);  // v34: quest building upgrades (Stormwind's Construction Sites)
           }
-          AiTech.TryGateUpgrade(p, u, tid);
+          if (ctrlProd)
+          {
+            AiTech.TryGateUpgrade(p, u, tid);
+          }
           // 0.38: collect first, train after the loop -- heroes before units (see below)
           // 0.83.0 (I11): independent `if` so altars / Arev buildings that ALSO train non-hero units (Kazzak at o02V,
           // Sapphiron at uaod, Storm-hag at nZj5, Ashtongue temples oZt0/oZt1) run regular production when idle.
@@ -464,6 +478,11 @@ namespace WarcraftLegacies.Source.Ai
         {
           Why[pid0] = "army budget reached";
         }
+        if (!ctrlProd)
+        {
+          continue;
+        }
+
         for (var ti = 0; ti < trainers.Count && !saving && AiAltars.FoodNeeded[pid0] == 0; ti++)
         {
           var tu = trainers[ti];

@@ -3,6 +3,14 @@ using MacroTools.ControlPoints;
 
 namespace WarcraftLegacies.Source.Ai
 {
+  public sealed class AiAutopilotChange
+  {
+    public player Player;
+    public int Flags;
+  }
+
+  public delegate void AiAutopilotChangedHandler(AiAutopilotChange change);
+
   // 0.39.10: the bot's public surface for code OUTSIDE Ai/ (a fork's own content). Rule: other code
   // may use the bot only through this class; the bot never uses code outside Ai/ except WL's own (checked by
   // tools/shattered-legacies/ai/check_refs.py, LAYER). Add a method here instead of reaching into SimpleBot's internals.
@@ -54,6 +62,22 @@ namespace WarcraftLegacies.Source.Ai
 
     public static bool IsBot(player p) => SimpleBot.IsBot(p);
 
+    // 0.89.5: true only for computer bots / taken-over leavers (false for human autopilot slots).
+    public static bool IsRealBot(player p) => SimpleBot.IsRealBot(p);
+
+    // 0.89.5: granular autopilot subsystem flags for the Hourglass Autopilot Spellbook.
+    public const int AutoUnits = AiState.AutoUnits;
+    public const int AutoSpells = AiState.AutoSpells;
+    public const int AutoHourglass = AiState.AutoHourglass;
+    public const int AutoHeroes = AiState.AutoHeroes;
+    public const int AutoProduction = AiState.AutoProduction;
+    public const int AutoAll = AiState.AutoAll;
+
+    public static int GetAutopilotFlags(player p) => AiAutopilot.GetFlags(p);
+    public static int ToggleAutopilotFlag(player p, int bit) => AiAutopilot.ToggleFlag(p, bit);
+    public static int ToggleAllAutopilot(player p) => AiAutopilot.ToggleAll(p);
+    public static void OnAutopilotChanged(AiAutopilotChangedHandler listener) => AiAutopilot.AddListener(listener);
+
     // 0.88.3: the voted bot difficulty (0 = hardest .. 4 = easiest; the default until the vote is over), and a sentence of the
     // map that is added to the text after the vote
     public static int DifficultyLevel => AiDifficulty.Level;
@@ -75,14 +99,21 @@ namespace WarcraftLegacies.Source.Ai
 
     public static void StopBot(player p)
     {
-      AiState.TakenOver.Remove(GetPlayerId(p));
-      AiState.Autopilot.Remove(GetPlayerId(p));
-      AiState.AutopilotNoHeroes.Remove(GetPlayerId(p));
-      AiState.AutopilotNoHourglass.Remove(GetPlayerId(p));
+      var pid = GetPlayerId(p);
+      AiState.TakenOver.Remove(pid);
+      AiState.Autopilot.Remove(pid);
+      if (pid >= 0 && pid < 24)
+      {
+        AiState.AutopilotFlags[pid] = 0;
+      }
+
+      AiState.AutopilotPerks.Remove(pid);
       if (SimpleBot.IsBot(p))
       {
         SimpleBot.RemoveBot(p);
       }
+
+      AiAutopilot.Notify(p, 0);
     }
 
     // 0.88.0: false when a human player enabled -autopilot -nohourglass (skip bot Hourglass/fallback/elite/vote tech).

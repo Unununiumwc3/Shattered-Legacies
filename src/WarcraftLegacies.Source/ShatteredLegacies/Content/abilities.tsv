@@ -1583,6 +1583,13 @@ AZq9	main	used	Arcane Blizzard	(Kalecgos)	AHbz	yes	-	human	ReplaceableTextures\C
 AZqA	main	used	Coldbringer's Curse	(Amnennar)	ANsi	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNSilence.blp	UZq1
 AZqB	main	used	Bone Ward Aura	(Amnennar Lich)	AHad	yes	-	human	ReplaceableTextures\PassiveButtons\PASBTNDevotion.blp	UZq2
 AZqC	main	used	Frozen Pestilence	(Amnennar Lich)	AHbz	yes	-	human	ReplaceableTextures\CommandButtons\BTNBlizzard.blp	UZq2
+AZr0	main	used	Autopilot Controls	(Hourglass Autopilot)	Aspb	-	-	human	ReplaceableTextures\CommandButtons\BTNAutoRepairBots.blp	-
+AZr1	main	used	Autopilot: Units	(Hourglass Autopilot)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFootman.blp	-
+AZr2	main	used	Autopilot: Spells & Abilities	(Hourglass Autopilot)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpellConcentratedSigils.blp	-
+AZr3	main	used	Autopilot: Hourglass Abilities	(Hourglass Autopilot)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTimeEclipse3.blp	-
+AZr4	main	used	Autopilot: Heroes	(Hourglass Autopilot)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHeroPaladin.blp	-
+AZr5	main	used	Autopilot: Unit Production	(Hourglass Autopilot)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHumanBarracks.blp	-
+AZr6	main	used	Autopilot: Toggle All	(Hourglass Autopilot)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMechanism.blp	-
 AZs0	main	used	Restored Sunwell Aura	(Sunwell)	ACba	-	-	creeps	ReplaceableTextures\CommandButtons\PASBTNBrilliance.blp	-
 AZs1	main	used	Domination	(Forsaken - Sylvanas)	ANch	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCharm.blp	UZa1,UZa3
 AZs2	main	used	Anti-magic Shell	(Forsaken - Sylvanas)	Aam2	yes	-	undead	ReplaceableTextures\CommandButtons\BTNAntiMagicShell.blp	UZa1
@@ -1661,7 +1668,7 @@ AZy0	main	unused	Defender Shield	(Attachment)	AId1	-	yes	other	-	oZy0
 AZy1	main	unused	Self-Bloodlust	(Self Cast - Warsong)	Afzy	-	-	orc	ReplaceableTextures\CommandButtons\BTNBloodLustOn.blp	-
 AZy2	main	unused	Thick Skin	(Roanauk)	Ansk	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNHardenedSkin.blp	hZy1
 AZy3	main	unused	Renewal	(draenei)	ACrj	-	-	human	ReplaceableTextures\CommandButtons\BTNSpell_Holy_Renew.blp	oZy1
-AZy4	main	unused	Holy Light	(Paladin)	AHhb	-	-	human	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	hZy2
+AZy4	main	used	Holy Light	(Paladin)	AHhb	-	-	human	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	hZy2
 AZy5	main	used	Light's Edict	(Draenei)	ANhs	yes	-	orc	ReplaceableTextures\CommandButtons\BTNDevineBlessing.blp	HZy3
 AZy6	main	used	Army of Light	(Draenei)	ANrc	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEarth Light Beam.blp	HZy3
 AZy7	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	hZy5

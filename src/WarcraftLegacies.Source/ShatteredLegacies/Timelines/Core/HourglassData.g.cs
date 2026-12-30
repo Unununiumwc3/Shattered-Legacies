@@ -135,5 +135,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     internal const int TemptD22ScarletRefuse = 1381654897; // RZaq
     internal const int TemptD22ScarletCond = 1381654898; // RZar
     internal static int[] TemptResearches = { 1381654839, 1381654841, 1381654882, 1381654884, 1381654887, 1381654890, 1381654893, 1381654896, 1381654885, 1381654888, 1381654891, 1381654894, 1381654897 };
+
+    // 0.89.5: Human-only Hourglass Autopilot Spellbook (AZr0) and 6 instant toggle abilities (AZr1..AZr6)
+    internal const int AutopilotBook = 1096446512; // AZr0
+    internal const int AutopilotUnits = 1096446513; // AZr1
+    internal const int AutopilotSpells = 1096446514; // AZr2
+    internal const int AutopilotHourglass = 1096446515; // AZr3
+    internal const int AutopilotHeroes = 1096446516; // AZr4
+    internal const int AutopilotProduction = 1096446517; // AZr5
+    internal const int AutopilotToggleAll = 1096446518; // AZr6
   }
 }

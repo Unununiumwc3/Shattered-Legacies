@@ -63,6 +63,14 @@ def write_obj(folder, code, base, mods):
     path.write_text(dumps_war3(obj), encoding="utf-8")
 
 
+def write_stock_override(folder, code, mods):
+    """In-place modification of a stock object (NewId omitted -> BaseAbilities/BaseItems in War3Net)."""
+    path = MAP / folder / f"{code}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    obj = {"OldId": code, "Unk": [0], "Modifications": mods}
+    path.write_text(dumps_war3(obj), encoding="utf-8")
+
+
 def write_abilities():
     # AZj0: Q -- Concussive Blunderbuss (hero ANcl, 4 levels, unit target)
     write_obj("AbilityData", "AZj0", "ANcl", [
@@ -1025,7 +1033,7 @@ def write_items():
     write_obj("ItemData", "IZja", "sreg", [
         field("unam", "Cloak of Shadows", TEXT),
         field("iabi", "AZjc", TEXT),
-        field("icdg", "AZjc", TEXT),
+        field("icid", "AIvi", TEXT),
         field("igol", 120), field("ilum", 0),
         field("iuse", 5), field("iusa", 1), field("iper", 1), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp", TEXT),
@@ -1057,7 +1065,7 @@ def write_items():
     write_obj("ItemData", "IZj9", "sreg", [
         field("unam", "Surveyor's Kit", TEXT),
         field("iabi", "AZj4", TEXT),
-        field("icdg", "AZj4", TEXT),
+        field("icid", "AIfs", TEXT),
         field("igol", 0), field("ilum", 0),
         field("iuse", 0), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", TEXT),
@@ -1069,7 +1077,7 @@ def write_items():
     write_obj("ItemData", "IZjg", "sreg", [
         field("unam", "Field Flask", TEXT),
         field("iabi", "AZjm", TEXT),
-        field("icdg", "AZjm", TEXT),
+        field("icid", "AIrl", TEXT),
         field("igol", 0), field("ilum", 0),
         field("iuse", 3), field("iusa", 1), field("iper", 0), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", TEXT),
@@ -1179,7 +1187,21 @@ def write_patch3_talents():
             field("aub1", tip, TEXT, 1),
         ])
 
-    # 0.89.4: Stock ebua backpack is used for 3.0 inventory (no custom IZ1z or AZ8t tree; LeaguePanel -> Talents is canonical).
+    # Keep stock ebua backpack untouched (working 3.0 30-slot inventory + 9 equipment slots),
+    # and override stock ATua (the talent tree inside ebua) in-place with Brann's 6x3 Explorers' League talents.
+    rows_str = [
+        "AZ80,AZ81,AZ82",
+        "AZ83,AZ84,AZ85",
+        "AZ86,AZ87,AZ88",
+        "AZ89,AZ8a,AZ8b",
+        "AZ8c,AZ8d,AZ8e",
+        "AZ8f,AZ8g,AZ8h",
+    ]
+    write_stock_override("AbilityData.patch3", "ATua", [
+        field("aher", 0), field("alev", 6),
+        field("anam", "Explorers' League Talents", TEXT), field("ansf", "(Brann)", TEXT),
+        *per_level("Tal1", rows_str, TEXT, 1),
+    ])
     for stale in (MAP / "ItemData.patch3" / "IZ1z.json", p3_abil / "AZ8t.json"):
         if stale.exists():
             stale.unlink()

@@ -82,7 +82,7 @@ namespace WarcraftLegacies.Source.Ai
         var p = SimpleBot.Bots[_cursor];
         _cursor++;
         var fac = p.GetPlayerData().Faction;
-        if (fac == null || !SimpleBot.IsBot(p))
+        if (fac == null || !SimpleBot.IsBot(p) || (!SimpleBot.ControlsUnits(p) && !SimpleBot.ControlsHeroes(p)))
         {
           continue;
         }

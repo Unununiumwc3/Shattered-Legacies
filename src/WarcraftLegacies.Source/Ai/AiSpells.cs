@@ -99,23 +99,23 @@ namespace WarcraftLegacies.Source.Ai
     internal static int Count => Id.Count;
   }
 
-  // 0.70.0: "BIG FIGHT" gate and the units around a caster. One unit search (radius Reach) per map cell, kept for
-  // Keep seconds and shared by every caster standing in that cell; the gate result is kept per cell and bot.
-  // Enemy = an enemy player's unit or Neutral Hostile (as AiArmy.Need), visible to the bot and not invulnerable;
-  // friendly = own and allied units. Structures do not count; a hero counts 3.
+  // 0.70.0 / 0.89.5: SUSTAINED FIGHT gate and cached units around a caster.
+  // One unit search (radius Reach) per 1000-unit map cell, kept for Keep seconds and shared by every caster in
+  // that cell. Tracks when enemies first appeared in each (cell, pid) so casters wait FightDelaySec seconds of
+  // sustained combat before unleashing spells (zero extra unit scans).
   internal static class AiSpellFight
   {
     internal const float Reach = 2000f;
     internal const float Cell = 1000f;
-    internal const float Keep = 4f;
-    internal const int NeedEnemy = 3;  // 0.71.0: was 5 / 5 -- a hero (worth 3) and its escort is a fight
-    internal const int NeedFriend = 3;
-    internal const int SmallEnemy = 1; // 0.71.0: "skirmish" level for self / ally / no-target spells
+    internal const float Keep = 2f;
+    internal const int SmallEnemy = 1;
+    internal static float FightDelaySec = 3f; // tunable live via '-spells delay <sec>'
     private const float Shift = 40000f; // map coordinates are within +-33000
     private static Dictionary<int, List<unit>> _cell = new();
     private static Dictionary<int, float> _cellAt = new();
-    private static Dictionary<int, int> _gate = new(); // key cell * 24 + pid -> Level
+    private static Dictionary<int, int> _gate = new(); // key cell * 24 + pid -> 0 none, 1 warming, 2 sustained
     private static Dictionary<int, float> _gateAt = new();
+    private static Dictionary<int, float> _fightSince = new(); // key cell * 24 + pid -> clock when combat began
     internal static int Scans;
     internal static int Reused;
     internal static int GateYes;
@@ -142,6 +142,7 @@ namespace WarcraftLegacies.Source.Ai
         _cellAt.Clear();
         _gate.Clear();
         _gateAt.Clear();
+        _fightSince.Clear();
       }
 
       list = new List<unit>();
@@ -195,40 +196,56 @@ namespace WarcraftLegacies.Source.Ai
 
     internal static int Worth(unit t) => IsUnitType(t, UNIT_TYPE_HERO) ? 3 : 1;
 
-    // 0.71.0: 2 = big fight (NeedEnemy + NeedFriend), 1 = skirmish (SmallEnemy+ enemy worth around), 0 = no fight.
-    // One count per (cell, bot) every Keep seconds, whatever the spell.
+    // 0.89.5: 0 = no enemy nearby, 1 = fighting < FightDelaySec s (warming up), 2 = sustained fight (>= FightDelaySec s).
+    // One count per (cell, bot) every Keep seconds, shared by all casters in the cell.
     internal static int Level(unit caster, player p, int pid)
     {
       var x = GetUnitX(caster);
       var y = GetUnitY(caster);
       var gk = CellKey(x, y) * 24 + pid;
-      if (_gate.TryGetValue(gk, out var level) && SimpleBot.Clock - _gateAt[gk] < Keep)
+      if (_gate.TryGetValue(gk, out var cached) && SimpleBot.Clock - _gateAt[gk] < Keep)
       {
-        return level;
+        if (cached == 1 && _fightSince.TryGetValue(gk, out var s0) && SimpleBot.Clock - s0 >= FightDelaySec)
+        {
+          _gate[gk] = 2;
+          return 2;
+        }
+
+        return cached;
       }
 
       var list = Around(x, y);
       var enemy = 0;
-      var friend = 0;
       for (var i = 0; i < list.Count; i++)
       {
         var t = list[i];
-        if (!Usable(t))
-        {
-          continue;
-        }
-
-        if (Foe(t, p))
+        if (Usable(t) && Foe(t, p))
         {
           enemy += Worth(t);
-        }
-        else if (Friend(t, p))
-        {
-          friend += Worth(t);
+          if (enemy >= SmallEnemy)
+          {
+            break; // short-circuit: we only need to know whether enemies are engaged in this cell
+          }
         }
       }
 
-      level = enemy >= NeedEnemy && friend >= NeedFriend ? 2 : (enemy >= SmallEnemy ? 1 : 0);
+      int level;
+      if (enemy >= SmallEnemy)
+      {
+        if (!_fightSince.TryGetValue(gk, out var since))
+        {
+          since = SimpleBot.Clock;
+          _fightSince[gk] = since;
+        }
+
+        level = SimpleBot.Clock - since >= FightDelaySec ? 2 : 1;
+      }
+      else
+      {
+        _fightSince.Remove(gk);
+        level = 0;
+      }
+
       _gate[gk] = level;
       _gateAt[gk] = SimpleBot.Clock;
       if (level == 2)
@@ -271,12 +288,14 @@ namespace WarcraftLegacies.Source.Ai
   internal static class AiSpells
   {
     internal static int Mode = AiAb.OnAll;
-    private const float HeroEvery = 2f;
-    private const float UnitEvery = 5f;
-    private const int LookPerSlot = 24;
-    private const int EvalsPerSlot = 2;
-    private const float MaxRange = 1200f;  // cast range cap (the Old Gods' spells reach the whole map)
-    private const float Margin = 300f;     // units collected around the caster: MaxRange + Margin
+    private const float ChainEvery = 1f;   // 0.89.5: fast re-check after casting so casters chain all ready spells
+    private const float RetryEvery = 2f;   // in sustained fight, waiting for targets to enter range
+    private const float IdleEvery = 3.5f;  // not in sustained fight or no spells ready -> low CPU overhead
+    private const int LookPerSlot = 32;
+    private const int EvalsPerSlot = 4;
+    private const float MaxRange = 1000f;  // strict cast range cap (never scan map-wide)
+    private const float Margin = 250f;     // units collected around the caster: MaxRange + Margin
+    private const float RangePad = 25f;    // stay safely inside cast range so casters never chase forward
     private const int Candidates = 6;      // point spells: centres tried (pre-extracted arrays, 0 natives in CountAt)
     private const float ChannelCap = 20f;  // longest channel protected from army orders
     private const float RechainFor = 60f;  // a cast unit is re-chained when idle within this time
@@ -327,7 +346,7 @@ namespace WarcraftLegacies.Source.Ai
     // army pass (SimpleBot.Process): every living non-worker army unit of the bot
     internal static void Note(unit u)
     {
-      if (Mode == AiAb.Off || _known.Contains(u) || SimpleBot.SkipHero(GetOwningPlayer(u), u))
+      if (Mode == AiAb.Off || _known.Contains(u) || !SimpleBot.ControlsSpellFor(GetOwningPlayer(u), u))
       {
         return;
       }
@@ -383,7 +402,7 @@ namespace WarcraftLegacies.Source.Ai
           continue;
         }
 
-        _due[u] = SimpleBot.Clock + (IsUnitType(u, UNIT_TYPE_HERO) ? HeroEvery : UnitEvery);
+        _due[u] = SimpleBot.Clock + IdleEvery;
         if (Evaluate(u))
         {
           evals++;
@@ -397,7 +416,7 @@ namespace WarcraftLegacies.Source.Ai
       var p = GetOwningPlayer(u);
       var pid = GetPlayerId(p);
       if (pid < 0 || pid >= 24 || !AiAb.For(Mode, pid, AiAb.BitSpells) || !SimpleBot.IsBot(p)
-          || SimpleBot.SkipHero(p, u))
+          || !SimpleBot.ControlsSpellFor(p, u))
       {
         return false;
       }
@@ -412,7 +431,7 @@ namespace WarcraftLegacies.Source.Ai
       var o = GetUnitCurrentOrder(u);
       if (o != 0 && o != OrderAttack && o != OrderSmart && o != OrderStop && o != OrderHold)
       {
-        Busy++; // moving, or casting something else (the engine's own spells too) -- never interrupted
+        Busy++; // moving, or casting/channeling something else -- never interrupted
         return false;
       }
 
@@ -422,17 +441,17 @@ namespace WarcraftLegacies.Source.Ai
         return false;
       }
 
-      // 0.71.1: the lowest fight level any READY row needs (1 skirmish, 2 big fight; 3 = nothing ready)
-      var need = 3;
-      for (var i = 0; i < rows.Count && need > 1; i++)
+      var hasReady = false;
+      for (var i = 0; i < rows.Count; i++)
       {
-        if (Ready(u, rows[i]) && Tier(rows[i]) < need)
+        if (Ready(u, rows[i]))
         {
-          need = Tier(rows[i]);
+          hasReady = true;
+          break;
         }
       }
 
-      if (need > 2)
+      if (!hasReady)
       {
         NotReady++;
         return false;
@@ -440,33 +459,34 @@ namespace WarcraftLegacies.Source.Ai
 
       Evals++;
       var level = AiSpellFight.Level(u, p, pid);
-      if (level < need)
+      if (level < 2)
       {
-        // 0.71.1: no fight, or a skirmish while only big-fight spells are ready -- no unit collection, no target
-        // search (0.71.0 collected for every skirmish: spells task ~3x 0.70.3's load at 10:00)
+        // 0.89.5: wait until sustained combat lasts >= FightDelaySec seconds before scanning targets or casting
+        if (level == 1)
+        {
+          _due[u] = SimpleBot.Clock + RetryEvery;
+        }
+
         return true;
       }
 
       Fights++;
       Collect(u, p);
+      var cast = false;
       for (var i = 0; i < rows.Count; i++)
       {
-        if (level >= Tier(rows[i]) && Ready(u, rows[i]) && TryCast(u, p, pid, rows[i]))
+        if (Ready(u, rows[i]) && TryCast(u, p, pid, rows[i]))
         {
+          cast = true;
           break;
         }
       }
 
+      // 0.89.5: chain into the next ready spell quickly while in sustained combat
+      _due[u] = SimpleBot.Clock + (cast ? ChainEvery : RetryEvery);
       _near.Clear();
       _nearCount = 0;
       return true;
-    }
-
-    // 0.71.0: fight level a row needs -- self buffs, ally spells and no-target spells already in a skirmish (they
-    // check their own targets around the caster), enemy-targeted unit / point spells in a big fight
-    private static int Tier(int r)
-    {
-      return AiSpellBook.Who[r] != 1 || AiSpellBook.Kind[r] == 3 ? 1 : 2;
     }
 
     private static bool Ready(unit u, int r)
@@ -619,9 +639,11 @@ namespace WarcraftLegacies.Source.Ai
         range = MaxRange;
       }
 
-      if (range < 150f)
+      // Small safety margin inside cast range so casters never chase forward to cast
+      range -= RangePad;
+      if (range < 125f)
       {
-        range = 150f;
+        range = 125f;
       }
 
       var area = (float)AiSpellBook.Radius[r];
@@ -658,7 +680,8 @@ namespace WarcraftLegacies.Source.Ai
         var ty = y;
         if (who != 3)
         {
-          var found = PickPoint(u, p, who, range, area, min > 0 ? min : 3, ref tx, ref ty); // own statement (Lua: ref)
+          var hurtOnly = who == 2 && (AiSpellBook.Flags[r] & 2) != 0;
+          var found = PickPoint(u, p, who, range, area, min > 0 ? min : 3, hurtOnly, ref tx, ref ty); // own statement (Lua: ref)
           if (!found)
           {
             return false;
@@ -706,59 +729,58 @@ namespace WarcraftLegacies.Source.Ai
       return Done(u, pid, r, IssueImmediateOrderById(u, order), x, y, lvl, ab);
     }
 
-    // heroes first, then the weakest; inside cast range only (no chasing)
+    // 0.89.5: first valid target ALREADY inside cast range (O(1) short-circuit, zero chasing, minimal natives)
     private static unit PickUnit(unit u, player p, int who, float range, int flags)
     {
-      unit best = null;
-      var bestScore = -1f;
       var x = GetUnitX(u);
       var y = GetUnitY(u);
-      for (var i = 0; i < _near.Count; i++)
+      var rangeSq = range * range;
+      var want = (byte)(who == 2 ? 2 : 1);
+      var needHurt = who == 2 && (flags & 2) != 0;
+      var needMana = (flags & 1) != 0;
+      var groundOnly = (flags & 4) != 0;
+      var organicOnly = (flags & 8) != 0;
+      for (var i = 0; i < _nearCount; i++)
       {
+        if (_nearSide[i] != want)
+        {
+          continue;
+        }
+
+        if (needHurt && !_nearHurt[i])
+        {
+          continue;
+        }
+
+        var dx = _nearX[i] - x;
+        var dy = _nearY[i] - y;
+        if (dx * dx + dy * dy > rangeSq)
+        {
+          continue;
+        }
+
         var t = _near[i];
-        if (!Within(t, x, y, range) || !Side(t, p, who))
-        {
-          continue;
-        }
-
         if ((who != 2 && IsUnitType(t, UNIT_TYPE_MAGIC_IMMUNE))
-            || ((flags & 4) != 0 && IsUnitType(t, UNIT_TYPE_FLYING))
-            || ((flags & 8) != 0 && IsUnitType(t, UNIT_TYPE_MECHANICAL)))
+            || (groundOnly && IsUnitType(t, UNIT_TYPE_FLYING))
+            || ((organicOnly || who == 2) && IsUnitType(t, UNIT_TYPE_MECHANICAL)))
         {
           continue;
         }
 
-        var max = GetUnitState(t, UNIT_STATE_MAX_LIFE);
-        var life = max > 1f ? GetUnitState(t, UNIT_STATE_LIFE) / max : 1f;
-        if (who == 2 && (((flags & 2) != 0 && life >= 0.7f) || IsUnitType(t, UNIT_TYPE_MECHANICAL)))
+        if (needMana && GetUnitState(t, UNIT_STATE_MANA) <= 0f)
         {
           continue;
         }
 
-        var score = (IsUnitType(t, UNIT_TYPE_HERO) ? 2f : 0f) + (1f - life);
-        if ((flags & 1) != 0)
-        {
-          if (GetUnitState(t, UNIT_STATE_MANA) <= 0f)
-          {
-            continue;
-          }
-
-          score += 1f;
-        }
-
-        if (score > bestScore)
-        {
-          best = t;
-          bestScore = score;
-        }
+        return t;
       }
 
-      return best;
+      return null;
     }
 
-    // the side's unit inside cast range whose area holds the most worth (at least need)
-    private static bool PickPoint(unit u, player p, int who, float range, float area, int need, ref float tx,
-      ref float ty)
+    // WC3 vanilla Blizzard-style AoE: densest in-range cluster (at least need worth inside area)
+    private static bool PickPoint(unit u, player p, int who, float range, float area, int need, bool hurtOnly,
+      ref float tx, ref float ty)
     {
       var x = GetUnitX(u);
       var y = GetUnitY(u);
@@ -769,7 +791,7 @@ namespace WarcraftLegacies.Source.Ai
       _pointUnit = null;
       for (var i = 0; i < _nearCount && tried < Candidates; i++)
       {
-        if (_nearSide[i] != want)
+        if (_nearSide[i] != want || (hurtOnly && !_nearHurt[i]))
         {
           continue;
         }
@@ -784,7 +806,7 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         tried++;
-        var w = CountAt(who, cx, cy, area, false);
+        var w = CountAt(who, cx, cy, area, hurtOnly);
         if (w > best)
         {
           best = w;
@@ -837,14 +859,16 @@ namespace WarcraftLegacies.Source.Ai
       }
 
       var follow = BlzGetAbilityRealLevelField(ab, ABILITY_RLF_FOLLOW_THROUGH_TIME, lvl - 1);
+      if (follow <= 0f && AiSpellBook.Kind[r] != 1)
+      {
+        // Stock channeled AoE/instant spells (Blizzard, Starfall, Rain of Fire, Death & Decay, Tranquility)
+        // report FollowThroughTime=0; protect up to 8s while GetUnitCurrentOrder still matches _chanOrder.
+        follow = 6f;
+      }
+
       if (follow > ChannelCap)
       {
         follow = ChannelCap;
-      }
-
-      if (follow < 0f)
-      {
-        follow = 0f;
       }
 
       _chanUntil[u] = SimpleBot.Clock + follow + 2f; // + cast point
@@ -883,30 +907,43 @@ namespace WarcraftLegacies.Source.Ai
       return SimpleBot.Clock < until;
     }
 
-    // "-spells on|off|ab|ab2"
+    // "-spells on|off|ab|ab2" or "-spells delay <seconds>"
     internal static void OnCommand()
     {
-      var m = AiAb.Parse(GetEventPlayerChatString(), "-spells");
+      var raw = GetEventPlayerChatString().Trim();
+      if (raw.StartsWith("-spells delay "))
+      {
+        var sec = S2R(raw.Substring(14).Trim());
+        if (sec >= 0f && sec <= 30f)
+        {
+          AiSpellFight.FightDelaySec = sec;
+          DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8,
+            "bot spells: sustained-fight delay set to " + I2S(R2I(sec)) + " s.");
+          return;
+        }
+      }
+
+      var m = AiAb.Parse(raw, "-spells");
       if (m >= 0)
       {
         Mode = m;
       }
 
       DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 8,
-        "bot spells + autocast (enemy-targeted spells in big fights: " + I2S(AiSpellFight.NeedEnemy) + "+ enemy and "
-        + I2S(AiSpellFight.NeedFriend) + "+ friendly within " + I2S(R2I(AiSpellFight.Reach))
-        + ", heroes count 3; self / ally / no-target spells in any fight): "
-        + AiAb.Name(Mode) + " [slots" + AiAb.Slots(Mode, AiAb.BitSpells) + "]  -- -spells on|off|ab|ab2");
+        "bot spells + autocast (sustained fight >= " + I2S(R2I(AiSpellFight.FightDelaySec))
+        + " s within " + I2S(R2I(AiSpellFight.Reach)) + ", strict in-range casting): "
+        + AiAb.Name(Mode) + " [slots" + AiAb.Slots(Mode, AiAb.BitSpells) + "]  -- -spells on|off|ab|ab2 | delay <sec>");
     }
 
     internal static void Lines(List<string> o)
     {
       AiSpellBook.Ensure();
-      o.Add("## SPELLS (0.70: bots cast Channel spells in fights; 0.71: two fight levels, item spells, autocast) -spells "
+      o.Add("## SPELLS (0.89.5: Channel + stock combat spells after >= "
+            + I2S(R2I(AiSpellFight.FightDelaySec)) + "s fight, first-in-range unit / Blizzard AoE) -spells "
             + AiAb.Name(Mode) + " [slots"
             + AiAb.Slots(Mode, AiAb.BitSpells) + "]");
       o.Add("table " + I2S(AiSpellBook.Count) + " spells; casters known " + I2S(_casters.Count) + "; checks "
-            + I2S(Evals) + " (+ not ready " + I2S(NotReady) + ", busy order " + I2S(Busy) + "); big fight / skirmish / no "
+            + I2S(Evals) + " (+ not ready " + I2S(NotReady) + ", busy order " + I2S(Busy) + "); sustained / warming / no "
             + I2S(AiSpellFight.GateYes) + "/" + I2S(AiSpellFight.GateSmall) + "/" + I2S(AiSpellFight.GateNo) + "; area scans " + I2S(AiSpellFight.Scans)
             + " reused " + I2S(AiSpellFight.Reused));
       o.Add("casts " + I2S(Casts) + " in " + I2S(Fights) + " fight checks; refused " + I2S(Refused) + ", switched off "

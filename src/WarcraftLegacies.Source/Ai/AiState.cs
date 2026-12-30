@@ -64,8 +64,14 @@ namespace WarcraftLegacies.Source.Ai
     internal static readonly List<unit> PairA = new();
     internal static readonly List<unit> PairB = new();
     internal static readonly HashSet<int> Autopilot = new();                 // 0.35: human pids the AI plays
-    internal static readonly HashSet<int> AutopilotNoHeroes = new();         // 0.85.7 (N49): -autopilot -noheroes pids
-    internal static HashSet<int> AutopilotNoHourglass = new();               // 0.88.0: -autopilot -nohourglass pids
+    internal static int[] AutopilotFlags = new int[24];                      // 0.89.5: granular bitmask per pid (1..31)
+    internal static HashSet<int> AutopilotPerks = new();                     // 0.89.5: explicit dev-only -autopilot perks opt-in
+    internal const int AutoUnits = 1;
+    internal const int AutoSpells = 2;
+    internal const int AutoHourglass = 4;
+    internal const int AutoHeroes = 8;
+    internal const int AutoProduction = 16;
+    internal const int AutoAll = 31;
     internal static readonly HashSet<unit> MissionUnits = new();             // 0.35.2: heroes on a hero visit
     internal static readonly Dictionary<int, float> AutopilotToggled = new(); // 0.35: last toggle time per pid
     internal static HashSet<int> NonArmyTypes = new();                        // 0.83.0 (I6): flying Acherus etc., not army-ordered

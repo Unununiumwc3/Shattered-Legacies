@@ -54,32 +54,416 @@ namespace WarcraftLegacies.Source.Ai
   //   45 ZBIM Inspire Madness -- point enemy; on U00R
   //   46 ZBST Spawn Tentacle -- point enemy; on U00R
   //   47 ZBUE Unstable Evolution -- point ally; on U00R
-  //   48 A027 Summon Grunts -- summon (AOsf); on o01B
-  //   49 A02C Summon Fire Elemental -- summon (AHwe); on hsor
-  //   50 A030 Call Treants -- summon (AOsf); on n006
-  //   51 A095 Summon Fel Stalker -- summon (ACsf); on nbal
-  //   52 A0BV Summon Marauder -- summon (AOsf); on o02H
-  //   53 A0G2 Summon Sea Elemental -- summon (AHwe); on h05K
-  //   54 A0GA Summon Garrison -- summon (AOsf); on h000 h01G h030 h06M ...
-  //   55 A0GD Summon Garrison -- summon (AHwe); on h00N h00X h02V h03X ...
-  //   56 A0JV Summon Initiate Mage -- summon (AOsf); on h010 h058 h068
-  //   57 A0RO Summon Queen of Suffering -- summon (AOsf); on n02F n0E3
-  //   58 A0TL Summon Earth Elemental -- summon (AHwe); on o05D oZy2 oZy5
-  //   59 A0TO Summon Garrison -- summon (AOsf); on h046 h06I
-  //   60 A0ZU Summon Mud Golem -- summon (AOsf); on h02D
-  //   61 A0ZW Animal Companion -- summon (ACsf); on h0CF hZr4
-  //   62 A12I Call to Battle -- summon (AOsf); on n03F
-  //   63 A133 Wolf Companion -- summon (AOsf); on o06P
-  //   64 A13O Summon Mystic Defenders  -- summon (AOsf); on h00D
-  //   65 ACsf Animal Companion -- summon (ACsf); on o04D
-  //   66 ACwe Summon Scorpions -- summon (ACwe); on n05L
-  //   67 AEKS Summon Elekks -- summon (AHwe); on h09U
-  //   68 AELE Summon Water Elementals -- summon (AHwe); on o079 oETL
-  //   69 ASWB Summon Swarm Beetle -- summon (ACsf); on n06I
-  //   70 SLS9 Summon Treants -- summon (AOsf); on etoa etoe
-  //   71 YBMM Summon Minion -- summon (AOsf); on n04P
-  //   72 YBRE Summon Reef Elementals -- summon (AOsf); on n05L
-  //   73 YBSB Summon Bear -- summon (AOsf); on edoc
+  //   48 A001 A001 -- unit enemy (AUfn); on ZBFT u000
+  //   49 A003 Discordant Cadenza -- instant self (AHwe); on E021 U026
+  //   50 A007 A007 -- instant enemy (AEsf); on H02E
+  //   51 A008 A008 -- unit enemy (Apg2); on n03K
+  //   52 A00E Elune's Gaze -- instant ally (ACro); on e022
+  //   53 A00T A00T -- instant enemy (AEfk); on h045
+  //   54 A014 Ice Fall -- point enemy (ACbz); on nchp
+  //   55 A019 Begin Anew -- instant self (AHre); on e01W n002 n04F
+  //   56 A01R Shockwave -- point enemy (ACcv); on H00R Ocbh
+  //   57 A01U Earth Bind -- unit enemy (AEer); on nogo
+  //   58 A01V Mass Ensnare -- unit enemy (Aens); on nccd ncco nccr nccu
+  //   59 A020 Charge! -- instant self (Absk); on h00P h018 h01B h029 ...
+  //   60 A022 A022 -- instant enemy (Acht); on ugar
+  //   61 A026 Flurry of Knives -- instant self (Absk); on TGGN
+  //   62 A027 Summon Grunts -- instant self (AOsf); on o01B
+  //   63 A029 A029 -- instant self (AHwe); on nhym
+  //   64 A02A Roar of the Worgen -- instant ally (Aroa); on Hhkl
+  //   65 A02C Summon Fire Elemental -- instant self (AHwe); on hsor
+  //   66 A02E A02E -- point enemy (Adis); on h00J
+  //   67 A030 Call Treants -- instant self (AOsf); on n006
+  //   68 A032 Arcane Bombardment -- point enemy (ANcs); on E00F E01D EZn1 HZq2 ...
+  //   69 A034 Arcane Bombardment -- point enemy (ANcs); on n006
+  //   70 A03C Rally to the Highlord! -- instant ally (Aroa); on H017
+  //   71 A03E A03E -- point enemy (Asta); on ls06 odkt
+  //   72 A040 A040 -- instant enemy (AOww); on o00B
+  //   73 A043 Hallowed Light -- unit ally (AHhb); on h00F h06B
+  //   74 A04A A04A -- unit enemy (ANdo); on U00L
+  //   75 A04J Arcane Burst -- point enemy (AHbz); on H00Q
+  //   76 A04L Storm Cloud -- point enemy (ANto); on nhym
+  //   77 A04N Explosion -- unit enemy (AUfn); on Nmag Nman
+  //   78 A054 Arcane Artillery -- point enemy (ACbz); on u00J
+  //   79 A058 Hypothermic Breath -- point enemy (ACbf); on ubdd ufro
+  //   80 A05C A05C -- point enemy (Adis); on edot
+  //   81 A05G Unholy Booster -- instant self (Absk); on n03L
+  //   82 A05M A05M -- instant self (AHre); on h00F
+  //   83 A05N Healing Blessing -- point ally (ANhs); on n06Y
+  //   84 A05R Healing Shield -- unit ally (Alsh); on n00C
+  //   85 A06E A06E -- instant self (ANav); on E00A
+  //   86 A06G Hail of Arrows -- point enemy (ANcs); on eZrk earc
+  //   87 A06P A06P -- instant enemy (Acht); on n03T n07Z
+  //   88 A06S Holy Nova -- unit enemy (AUfn); on E01I H0A2 Harf Hart
+  //   89 A06U Mind Confusion -- point enemy (ANsi); on HZy3 HZy9 OZxi U02B
+  //   90 A06X Nether Strike -- point enemy (AHfs); on Uwar
+  //   91 A077 A077 -- point enemy (ANin); on ners nina
+  //   92 A07A A07A -- point enemy (Adis); on ndtt nsbm o04O
+  //   93 A07E A07E -- instant ally (ACro); on nwld
+  //   94 A07J A07J -- unit enemy (Aens); on nchr
+  //   95 A07M A07M -- instant enemy (ANht); on Nmag
+  //   96 A07Q A07Q -- unit enemy (Apg2); on nhym
+  //   97 A07R Universal Shackles -- unit enemy (Amls); on N03D U00A
+  //   98 A07Z Resilient Strength -- instant ally (Aroa); on Huth VSWS
+  //   99 A083 A083 -- point enemy (ANsi); on E01I EZn0 H098 Hvsh ...
+  //   100 A089 A089 -- point enemy (ANcf); on n056 n05E n06S n06T ...
+  //   101 A08A A08A -- point enemy (ANin); on n04L
+  //   102 A08M Horn of Stormwind -- instant ally (ANbr); on H017 HZg0
+  //   103 A08O Instant Revitalization -- instant ally (ANbr); on H00Z
+  //   104 A08Q Lightning Streak -- instant enemy (AEfk); on H00S HZi1
+  //   105 A08S A08S -- instant self (AOsf); on h0CN
+  //   106 A096 Summon Water Elemental -- instant self (AOsf); on Hjai
+  //   107 A09M Flame Shield -- unit ally (Alsh); on n048 n09A
+  //   108 A0AC Rapid Fire -- instant self (Afzy); on h01C h0CQ hZrb
+  //   109 A0AI Blackhand's Howl -- instant ally (Aroa); on Nbbc
+  //   110 A0AN Fear the Goddess -- instant enemy (Acht); on e022
+  //   111 A0AQ A0AQ -- point enemy (Adis); on n04K
+  //   112 A0AS Flame Shield -- unit ally (Alsh); on n04P
+  //   113 A0AW War Stomp -- instant self (AHwe); on n04O n05T n0CI n0CJ ...
+  //   114 A0BA A0BA -- unit enemy (AEmb); on h00J
+  //   115 A0BD Moving Earth -- point enemy (AUdd); on E01J
+  //   116 A0BJ A0BJ -- unit enemy (Amls); on h02Q
+  //   117 A0BO Martial Spirit -- instant self (AHwe); on Ogrh
+  //   118 A0BR Surge of Power -- instant self (Absk); on HZq3 Haah
+  //   119 A0BS Murder of Crows -- instant self (AOsf); on HZq3 Haah
+  //   120 A0BV Summon Marauder -- instant self (AOsf); on o02H
+  //   121 A0C6 Emerald Healing -- point ally (ANhs); on nogm
+  //   122 A0CL A0CL -- unit enemy (ACcl); on hgry
+  //   123 A0CO Nature's Fury -- unit enemy (AUfn); on e00N
+  //   124 A0CR Animal Fury -- instant self (Afzy); on e00B edcm nfrb nfrg ...
+  //   125 A0CX Rain of Light -- point ally (AHfs); on e006
+  //   126 A0D0 Ground Shackles -- unit enemy (Amls); on n05V
+  //   127 A0D2 A0D2 -- point enemy (Adis); on h01I
+  //   128 A0DA Summon Mur'gul -- instant self (AOsf); on U00S UZn1
+  //   129 A0DH Web -- unit enemy (ACen); on nsgt nssp ucry
+  //   130 A0DJ A0DJ -- instant enemy (ANta); on h031 h090 h0A1
+  //   131 A0DK Dispel magic -- point enemy (Adis); on H08H
+  //   132 A0DN A0DN -- point enemy (ACcv); on H04U HZb3
+  //   133 A0DP Rain of Arrows -- point enemy (ANcs); on Etyr
+  //   134 A0DT Assassinate -- unit enemy (AHtb); on H05L
+  //   135 A0DV Flame Inferno -- point enemy (AHfs); on O06M
+  //   136 A0E0 Dalaran Shield -- instant ally (Aroa); on n0DS
+  //   137 A0E7 A0E7 -- point enemy (Adis); on nchp
+  //   138 A0EE Mass Bloodlust -- point ally (ANsi); on odkt
+  //   139 A0EH A0EH -- instant self (Afzy); on n00O n058 nZj1 nZr2 ...
+  //   140 A0F3 A0F3 -- unit enemy (Aens); on h01C h0CQ hZrb
+  //   141 A0F5 Overclock -- instant self (Absk); on h01P hZz3 tp01 tp02
+  //   142 A0FC Barbed Net -- unit enemy (AEer); on E025
+  //   143 A0FI Meteor -- point enemy (ANin); on O027
+  //   144 A0FS Arcane Barrage -- point enemy (ACbz); on n077
+  //   145 A0FV Board -- unit enemy (Amls); on odes uZfh
+  //   146 A0FW Healing Shield -- unit ally (Alsh); on h02D
+  //   147 A0FX Nature's Fury -- unit enemy (AUfn); on E00H Ecen
+  //   148 A0FZ A0FZ -- point enemy (ANto); on h0AC hZb1
+  //   149 A0G2 Summon Sea Elemental -- instant self (AHwe); on h05K
+  //   150 A0G3 A0G3 -- point enemy (Adis); on e007
+  //   151 A0G4 Flame Burst -- instant enemy (AEfk); on H02E
+  //   152 A0GA Summon Garrison -- instant self (AOsf); on h000 h01G h030 h06M ...
+  //   153 A0GD Summon Garrison -- instant self (AHwe); on h00N h00X h02V h03X ...
+  //   154 A0GE A0GE -- point enemy (ANcs); on h04O
+  //   155 A0GI Whirlpool -- point ally (Ahwd); on h05K
+  //   156 A0GM For The Horde! -- point ally (ANsi); on o004 o00J o01B o02D ...
+  //   157 A0GN Ancestral Spirits -- instant enemy (AUls); on e00J e00M n06O n06P ...
+  //   158 A0GW Make It Rain -- point enemy (ANrf); on H05L
+  //   159 A0GX A0GX -- instant self (Afzy); on n06L nsgt
+  //   160 A0H0 Healing Surge -- unit ally (AHhb); on ospm ospw
+  //   161 A0H5 Rallying Banner -- point ally (Ahwd); on h05F
+  //   162 A0H7 A0H7 -- point enemy (ANto); on Hvsh
+  //   163 A0HA Rocket Bombardment -- point ally (ANhs); on o04Q oZkh
+  //   164 A0HI A0HI -- instant enemy (Atau); on h01L hZz2
+  //   165 A0HO Auberdine Navy -- instant self (AHwe); on e00J
+  //   166 A0HU Fire Attacks -- point enemy (ANdh); on n05E nZh6
+  //   167 A0HW Flame Shield -- unit ally (ACls); on N00D
+  //   168 A0HY Smoke Bomb -- point enemy (ANdh); on n00A n09B nZf2
+  //   169 A0IS On Guard -- instant ally (Aroa); on h03U
+  //   170 A0IT A0IT -- instant self (AHav); on o04I oZwf
+  //   171 A0IW A0IW -- point enemy (ACmo); on n02F n05L n0E3
+  //   172 A0JA Lightning Barrage -- instant self (Absk); on echm
+  //   173 A0JB Summon Gallywix Personal Transport -- instant self (AHwe); on O04N
+  //   174 A0JF Ritual of Fire -- instant self (AOsf); on H03G HZe0 O04H OZwi ...
+  //   175 A0JK A0JK -- point enemy (ACsi); on n086
+  //   176 A0JQ Rain of Light -- point ally (AHfs); on n03K n093
+  //   177 A0JR Dark Energy -- point ally (AHfs); on n086
+  //   178 A0JV Summon Initiate Mage -- instant self (AOsf); on h010 h058 h068
+  //   179 A0K3 Seismic Slam -- point enemy (AUim); on H01J U00P VSWS
+  //   180 A0KB Crusader's Shout -- instant self (AHwe); on H08G
+  //   181 A0KN Earth's Grace -- point ally (ANhs); on Hpb2 NZk4 Nalc VH01
+  //   182 A0L1 Ice Lance -- unit enemy (AHtb); on H04F UZq1
+  //   183 A0L3 A0L3 -- instant self (AUan); on ZBFT u000
+  //   184 A0L4 A0L4 -- point enemy (Adis); on n068
+  //   185 A0L5 Light's Edict -- point ally (ANhs); on H09M
+  //   186 A0L9 Sentinel Standard -- point enemy (AOsw); on E002
+  //   187 A0LP A0LP -- unit enemy (AUfn); on E021 U026
+  //   188 A0M1 Tidal Serpent -- point enemy (AOsw); on nnsu
+  //   189 A0M2 Promise of Fortune -- instant ally (Aroa); on O04N OZki o06Z
+  //   190 A0MX A0MX -- instant self (AHre); on h04M
+  //   191 A0N6 Goldrinn's Might -- instant self (ANav); on Hhkl
+  //   192 A0NC Word of Fortitude -- instant ally (Aroa); on H0A2
+  //   193 A0NW A0NW -- point enemy (Adis); on n060
+  //   194 A0O3 A0O3 -- point enemy (Adis); on nmsc
+  //   195 A0O5 A0O5 -- unit ally (Alsh); on u01T
+  //   196 A0O9 A0O9 -- point enemy (Adis); on n06K
+  //   197 A0OB Call Trade Prince Guards -- instant self (AOsf); on O04N
+  //   198 A0OL A0OL -- point enemy (ACrf); on n07X nZc6
+  //   199 A0OM A0OM -- instant self (ACad); on h00H n09O nZw3
+  //   200 A0OQ Bone Totem -- point enemy (AOsw); on o04E oZxh
+  //   201 A0OS A0OS -- unit enemy (ACfn); on U02C
+  //   202 A0OZ A0OZ -- point enemy (Adis); on o04G oZxg
+  //   203 A0P1 A0P1 -- unit enemy (AChx); on o04F oZxf
+  //   204 A0P3 A0P3 -- unit enemy (AEmb); on o04G oZxg
+  //   205 A0PA Mass Animate Dead -- instant self (ACad); on U02D
+  //   206 A0PE A0PE -- instant self (AOmi); on o06R
+  //   207 A0PJ Locate Oil -- instant self (Absk); on o06G
+  //   208 A0Q3 Chain Explosion -- unit enemy (AOcl); on O027
+  //   209 A0Q4 Earth Bind -- unit enemy (AEer); on H00Z
+  //   210 A0Q7 A0Q7 -- point enemy (AHfs); on O027
+  //   211 A0QC Thunder Clap -- instant self (AHwe); on o01L
+  //   212 A0QG A0QG -- instant enemy (AOww); on o06R
+  //   213 A0QI Deploy Trebuchet -- point enemy (AOsw); on h09Q
+  //   214 A0R3 A0R3 -- instant self (AHre); on n09N n0BP
+  //   215 A0R4 A0R4 -- instant self (AHre); on h08K
+  //   216 A0RA Overclock -- instant ally (ANbr); on NZa0 NZk3 Ntin
+  //   217 A0RE Solar Flare -- point enemy (ACsi); on h05A
+  //   218 A0RH Intercontinental Bombardment -- point enemy (ANin); on h011 hZk0
+  //   219 A0RJ Exploding Cocktail -- unit enemy (AHtb); on NZk4 Nalc VH01
+  //   220 A0RO Summon Queen of Suffering -- instant self (AOsf); on n02F n0E3
+  //   221 A0S5 Bombing Run -- point enemy (AHbz); on h060 n07G
+  //   222 A0SL Crimson Renewal -- unit ally (AHhb); on h0CG
+  //   223 A0SN A0SN -- unit ally (Aam2); on n09O
+  //   224 A0ST Goldrinn's Howl -- instant ally (Aroa); on E01E
+  //   225 A0SV White Wolf's Fury -- instant self (Absk); on E01E
+  //   226 A0T7 Greater Holy Light -- unit ally (AHhb); on h09R
+  //   227 A0TC Reckless Onslaught -- instant ally (ANbr); on H00Y
+  //   228 A0TF Blood and Thunder -- instant self (Absk); on O06L
+  //   229 A0TH A0TH -- point enemy (Adis); on o05C oZy1 oZy4
+  //   230 A0TL Summon Earth Elemental -- instant self (AHwe); on o05D oZy2 oZy5
+  //   231 A0TO Summon Garrison -- instant self (AOsf); on h046 h06I
+  //   232 A0TQ Piercing Arrow -- point enemy (ACcv); on E002
+  //   233 A0TW Field of Blood -- point ally (AHfs); on N03D O06L Opgh UZb1 ...
+  //   234 A0U6 A0U6 -- point enemy (Asta); on o04F oZxf
+  //   235 A0UK Fel Rift -- point enemy (AUim); on HZq3 Haah
+  //   236 A0UQ Curse of the Worgen -- unit enemy (ANdo); on o06P
+  //   237 A0V0 Snipe -- unit enemy (AHtb); on h0A0
+  //   238 A0V1 Healing Surge -- unit ally (AHhb); on e007
+  //   239 A0V2 Call Admiral Guard -- instant self (AOsf); on Hapm
+  //   240 A0VE Flame Shield -- unit ally (Alsh); on h01I
+  //   241 A0VX Shockwave -- point enemy (ACcv); on O06L
+  //   242 A0VZ Mass Bloodlust -- point ally (ANsi); on o06Q
+  //   243 A0W1 A0W1 -- point enemy (ANcf); on N03D
+  //   244 A0W4 Lo'gosh's Fury -- instant self (Absk); on H00R
+  //   245 A0WE Consecration -- instant self (AHwe); on H00Y Huth
+  //   246 A0WF Herald of Destruction -- instant self (ANav); on U02K
+  //   247 A0WL Universal Shackles -- unit enemy (Amls); on MD25 Othr
+  //   248 A0WM War Stomp -- instant self (AHwe); on H00Z Hhkl Nman OZd0 ...
+  //   249 A0WR Ward of Gale -- point ally (Ahwd); on n08S
+  //   250 A0X6 A0X6 -- unit enemy (ANfl); on E00F E021 HZb3 U026 ...
+  //   251 A0XA Enrage -- instant self (Afzy); on n0CG nZr9
+  //   252 A0XM A0XM -- instant self (Afzy); on o00P o00S o06R o072 ...
+  //   253 A0XO Greater Storm Bolt -- unit enemy (AHtb); on H0A2 Hpb2
+  //   254 A0XT Desert Storm -- point enemy (AHfs); on U00Z
+  //   255 A0XU Universal Shackles -- unit enemy (Amls); on U00Z
+  //   256 A0Y2 A0Y2 -- instant enemy (AUls); on o000
+  //   257 A0Y4 Earth Protection -- instant ally (Aroa); on n08S
+  //   258 A0YK Oil Lubrification -- instant self (Afzy); on n062 nZk1
+  //   259 A0Z4 Breath of Frost -- point enemy (ANcf); on U01S UZe2 UZq1
+  //   260 A0ZA Warsong Battle Standard -- point enemy (AOsw); on VSWS
+  //   261 A0ZU Summon Mud Golem -- instant self (AOsf); on h02D
+  //   262 A0ZW Animal Companion -- instant self (ACsf); on h0CF hZr4
+  //   263 A105 Blinding Starlight -- instant self (AHwe); on H09M
+  //   264 A108 Artillery Bombardment -- point ally (ANhs); on o06K
+  //   265 A10T Reborn through Time -- instant ally (ANbr); on H09N HZq4
+  //   266 A118 Tidal Wave -- point enemy (ACcv); on U00S UELN
+  //   267 A11A Time's Shield -- instant ally (Aroa); on H09N HZq4
+  //   268 A11B Tidal Storm -- point enemy (ANst); on H04U HZb3
+  //   269 A11O Black Hole -- point enemy (ANto); on E01D H05Y
+  //   270 A12E Flame Shield -- unit ally (Alsh); on h0CG
+  //   271 A12F A12F -- point enemy (Adis); on h0CH
+  //   272 A12G Suppression -- point enemy (ACsi); on h0CH
+  //   273 A12I Call to Battle -- instant self (AOsf); on n03F
+  //   274 A12V Blessed Ground -- point ally (AHfs); on h09R
+  //   275 A12X Arcane Ward -- point ally (Ahwd); on n006
+  //   276 A133 Wolf Companion -- instant self (AOsf); on o06P
+  //   277 A136 Corruption -- unit enemy (ANdo); on u007
+  //   278 A13G Seismic Torrent -- point enemy (AUim); on H04U UELN
+  //   279 A13I Overflow -- instant self (Afzy); on h09H
+  //   280 A13O Summon Mystic Defenders  -- instant self (AOsf); on h00D
+  //   281 A13Z Ancestral Endurance -- instant ally (ACro); on o06T
+  //   282 A14W Arcane Cataclysm -- point enemy (ANrf); on HZq2 Hant
+  //   283 A14X Living Wall -- point enemy (ANrf); on e00N
+  //   284 A15B Ancient Taunt -- instant enemy (Atau); on etra
+  //   285 A15C Challenging Taunt -- instant enemy (Atau); on vP52
+  //   286 A15E Howl of Terror -- instant enemy (ANht); on vP52
+  //   287 A15F Ogre Rage -- instant self (ANav); on vP52
+  //   288 A15G Aegis of Protection -- instant ally (Aroa); on vP56
+  //   289 A15I Volcano Ward -- point ally (Ahwd); on vP54
+  //   290 A15Q A15Q -- instant ally (AEtq); on Efur
+  //   291 A15V Universal Shackles -- unit enemy (Amls); on h045
+  //   292 A160 A160 -- unit enemy (Aens); on n049
+  //   293 A162 Flame Shield -- unit ally (Alsh); on n08O
+  //   294 A165 Chain Lightning -- unit enemy (ACcl); on o00A
+  //   295 A166 Elemental Convergence -- point enemy (ANrf); on Othr
+  //   296 A16F Raking Talons -- instant self (Absk); on vP55
+  //   297 A16G Savage Frenzy -- instant self (Absk); on owyv
+  //   298 ABE1 Obelisk of Nyalotha -- point enemy (AOsw); on bHN1
+  //   299 ABED ABED -- point enemy (AUdd); on bHN1
+  //   300 ABNT Void Toxin -- instant self (AHwe); on U02B
+  //   301 ACad ACad -- instant self (ACad); on n03Y nfod nrvd nsrw
+  //   302 ACbf ACbf -- point enemy (ACbf); on nZs3 nbdo
+  //   303 ACbz ACbz -- point enemy (ACbz); on nrvs
+  //   304 ACcl ACcl -- unit enemy (ACcl); on nJTR nZc6 nrvl nsrn ...
+  //   305 ACcv ACcv -- point enemy (ACcv); on nele nlrv nnrg
+  //   306 ACdc ACdc -- unit enemy (ACdc); on h00H n03Y nZs4 nrvd ...
+  //   307 ACen ACen -- unit enemy (ACen); on h09P hZrf nZub nZuc ...
+  //   308 ACfn ACfn -- unit enemy (ACfn); on nZt0 nbds nelb nfpe
+  //   309 AChx AChx -- unit enemy (AChx); on n072 oZxz
+  //   310 ACim ACim -- point enemy (ACim); on ndrd nrvf
+  //   311 ACls ACls -- unit ally (ACls); on ndrs nfre nstw
+  //   312 ACmo ACmo -- point enemy (ACmo); on n03Y nJTR nnsu nsrw
+  //   313 ACpu ACpu -- unit enemy (ACpu); on nZs0 nZt0 nfor ngnw ...
+  //   314 ACrf ACrf -- point enemy (ACrf); on n00R nba2 nbal
+  //   315 ACro ACro -- instant ally (ACro); on n08K ngow ngz4 nsqo ...
+  //   316 ACsf Animal Companion -- instant self (ACsf); on o04D
+  //   317 ACsi ACsi -- point enemy (ACsi); on n03T n09N ndqv nfod
+  //   318 ACsl ACsl -- unit enemy (ACsl); on nZq0 nZq1 ndth nfot ...
+  //   319 ACss ACss -- unit enemy (ACss); on n06C n06E nane nstl
+  //   320 ACtb ACtb -- unit enemy (ACtb); on n096 n0AD n0CI n0CJ ...
+  //   321 ACtc ACtc -- instant enemy (ACtc); on nZu7 nZu9 nZub nggg ...
+  //   322 ACuf ACuf -- unit ally (ACuf); on nubw nw2w
+  //   323 ACwe Summon Scorpions -- instant self (ACwe); on n05L
+  //   324 ADCS Crystal Discharge -- unit enemy (AHtb); on o055
+  //   325 AEFN AEFN -- unit enemy (ACfn); on oETL
+  //   326 AEFS Firestorm -- point enemy (ACrf); on ls06
+  //   327 AEHS AEHS -- point ally (ANhs); on u02P
+  //   328 AEKS Summon Elekks -- instant self (AHwe); on h09U
+  //   329 AELD AELD -- point enemy (Adis); on n08Z
+  //   330 AELE Summon Water Elementals -- instant self (AHwe); on o079 oETL
+  //   331 AELH Superior Whirlpool -- point ally (Ahwd); on oETL
+  //   332 AELL AELL -- unit ally (Alsh); on o05E
+  //   333 AESA Summon Greater Air Elemental -- instant self (AOsf); on E023
+  //   334 AESC Storm Cloud -- point enemy (ANto); on o05E
+  //   335 AEer AEer -- unit enemy (AEer); on E00P Ekee Ekgg Emfr ...
+  //   336 AEfk AEfk -- instant enemy (AEfk); on EZa0 EZn0 Ewar Ewrd ...
+  //   337 AEmb AEmb -- unit enemy (AEmb); on Edem Edmm Eidm Eill ...
+  //   338 AEsf AEsf -- instant enemy (AEsf); on Emoo Etyr HZb4 Hjnd
+  //   339 AEsh AEsh -- unit enemy (AEsh); on Ewar TGGN Udth
+  //   340 AEtq AEtq -- instant ally (AEtq); on E00P Ekee Ekgg Emfr ...
+  //   341 AGOP Aegis of Protection -- instant ally (Aroa); on h09U
+  //   342 AHav AHav -- instant self (AHav); on HZg0 HZg1 Hmkg OZl3 ...
+  //   343 AHbn AHbn -- unit enemy (AHbn); on Hblm
+  //   344 AHbz AHbz -- point enemy (AHbz); on Hamg Hgam Hjai U01S ...
+  //   345 AHds AHds -- instant self (AHds); on HZy4 HZya Hdgo Hmgd ...
+  //   346 AHfs AHfs -- point enemy (AHfs); on H00Y Hblm
+  //   347 AHhb AHhb -- unit ally (AHhb); on H017 H08G HZg3 HZy4 ...
+  //   348 AHre AHre -- instant self (AHre); on E01I H08G HZg3 HZy4 ...
+  //   349 AHtb AHtb -- unit enemy (AHtb); on H09S HZg0 HZg1 HZg2 ...
+  //   350 AHtc AHtc -- instant enemy (AHtc); on Hmkg Npld OZa0 OZl3 ...
+  //   351 AHwe AHwe -- instant self (AHwe); on Hamg Hgam
+  //   352 AL1A AL1A -- unit enemy (AEmb); on o001
+  //   353 ALS9 Ice Trap -- point enemy (Asta); on E005
+  //   354 ANav Battle Trance -- instant self (ANav); on N00D
+  //   355 ANcf ANcf -- point enemy (ANcf); on Nsjs
+  //   356 ANcs ANcs -- point enemy (ANcs); on NZa0 NZk3 Nrob Ntin
+  //   357 ANdh ANdh -- point enemy (ANdh); on H00S HZi1 Npbm
+  //   358 ANdo ANdo -- unit enemy (ANdo); on Nplh Uvar
+  //   359 ANfl ANfl -- unit enemy (ANfl); on H05Y Hvsh Nngs Nswt
+  //   360 ANhs ANhs -- point ally (ANhs); on Nal2 Nal3 Nalm
+  //   361 ANht ANht -- instant enemy (ANht); on Nplh OZa2 OZa3 OZl2 ...
+  //   362 ANhw ANhw -- unit ally (ANhw); on H08H
+  //   363 ANmo Thunderstorm -- point enemy (ANmo); on Hapm Othr
+  //   364 ANrf ANrf -- point enemy (ANrf); on Hssa Nmsr Nplh OZa3 ...
+  //   365 ANsg Tornado -- instant self (ANsg); on Nbst U01S
+  //   366 ANsi ANsi -- point enemy (ANsi); on HZp6 Nbrn UZo6 Usyl
+  //   367 ANsq ANsq -- instant self (ANsq); on Nbst
+  //   368 ANst ANst -- point enemy (ANst); on Nbst
+  //   369 ANsw ANsw -- instant self (ANsw); on Nbst
+  //   370 ANta ANta -- instant enemy (ANta); on npn3
+  //   371 ANto ANto -- point enemy (ANto); on Nngs Nswt
+  //   372 AOcl AOcl -- unit enemy (AOcl); on E023 OZl2 OZxj Odrt ...
+  //   373 AOhw AOhw -- unit ally (AOhw); on OZl4 Oshd
+  //   374 AOhx AOhx -- unit enemy (AOhx); on HZp6 OZl2 Oshd o06X
+  //   375 AOmi AOmi -- instant self (AOmi); on Nbbc OZg1 OZg2 OZg3 ...
+  //   376 AOsf AOsf -- instant self (AOsf); on Odrt Ofar Oths
+  //   377 AOsh AOsh -- point enemy (AOsh); on Npld OZa0 OZa2 OZd0 ...
+  //   378 AOsw AOsw -- point enemy (AOsw); on OZl4 Oshd
+  //   379 AOws AOws -- instant enemy (AOws); on OZl0 OZp7 Otcc Otch
+  //   380 AOww AOww -- instant enemy (AOww); on Nbbc O06M Obla Ogrh ...
+  //   381 APL2 Web -- unit enemy (ACen); on o00L oZra
+  //   382 ASWB Summon Swarm Beetle -- instant self (ACsf); on n06I
+  //   383 AT06 War Stomp -- instant self (AHwe); on vP51
+  //   384 AT07 AT07 -- instant self (AHre); on vP56
+  //   385 AT14 Mass Bloodlust -- point ally (ANsi); on okod
+  //   386 AUan AUan -- instant self (AUan); on HZg2 OZmg U001 U00M ...
+  //   387 AUcs AUcs -- point enemy (AUcs); on HZa0 HZa1 HZn0 HZq1 ...
+  //   388 AUdc AUdc -- unit enemy (AUdc); on U00A UZe1 Udea
+  //   389 AUdd AUdd -- point enemy (AUdd); on HZa0 HZa1 U001 U00M ...
+  //   390 AUfn AUfn -- unit enemy (AUfn); on U001 U00M UZe1 UZq2 ...
+  //   391 AUim AUim -- point enemy (AUim); on U02S UZa5 Uanb Ucrl ...
+  //   392 AUls AUls -- instant enemy (AUls); on OZxj UZe2 Uanb Ucrl
+  //   393 AUsl AUsl -- unit enemy (AUsl); on HZa0 HZa1 UZa4 UZa8 ...
+  //   394 AZ04 AZ04 -- unit enemy (AChx); on o00A
+  //   395 AZo0 AZo0 -- instant self (Afzy); on n03F o00G oZr7 ogru ...
+  //   396 Aam2 Aam2 -- unit ally (Aam2); on uban
+  //   397 Aams Aams -- unit ally (Aams); on nnsw
+  //   398 Absk Absk -- instant self (Absk); on n058 nftb nftk nits ...
+  //   399 Acht Acht -- instant enemy (Acht); on nfov
+  //   400 Adis Adis -- point enemy (Adis); on hmpr
+  //   401 Aens Aens -- unit enemy (Aens); on esen h021 h06J hZih ...
+  //   402 Afzy Afzy -- instant self (Afzy); on e01A espv h0BD nqb2 ...
+  //   403 Ahwd Ahwd -- point ally (Ahwd); on odoc ovlj
+  //   404 Alsh Alsh -- unit ally (Alsh); on oshm
+  //   405 Amls Amls -- unit enemy (Amls); on hdhw
+  //   406 Apg2 Apg2 -- unit enemy (Apg2); on oshm vP54
+  //   407 Aroa Aroa -- instant ally (Aroa); on e00B edcm edoc
+  //   408 Aspl Aspl -- unit ally (Aspl); on obai
+  //   409 Asta Asta -- point enemy (Asta); on odoc ovlj
+  //   410 Atau Atau -- instant enemy (Atau); on emtg
+  //   411 HWP1 Energy Wave -- unit ally (ANhw); on o04P
+  //   412 HWP4 Energy Wave -- unit ally (ANhw); on U02D
+  //   413 Heal Heal -- unit ally (ANhw); on H04F H08Q HZw0 OZmh
+  //   414 MD01 Holy Power -- instant self (Absk); on H01J
+  //   415 MD03 Aegis of Protection -- instant ally (Aroa); on h09Y
+  //   416 MD06 MD06 -- unit ally (AHhb); on H01J
+  //   417 MD07 Avatar of the Mountain -- instant self (AHav); on HZi0 Hmbr
+  //   418 MD08 MD08 -- point enemy (Adis); on unec
+  //   419 MD09 MD09 -- unit enemy (AUfn); on UELN
+  //   420 MD13 Thunder Clap -- instant self (AHwe); on o01V
+  //   421 MD15 MD15 -- unit enemy (Apg2); on nZe1 o04Y
+  //   422 MD19 MD19 -- instant enemy (Acht); on n0AH
+  //   423 MD26 MD26 -- unit ally (ANhw); on MD25
+  //   424 MD27 MD27 -- point enemy (AOsw); on MD25
+  //   425 SKMI SKMI -- instant self (AOmi); on E005
+  //   426 SLS0 Summon Treants -- instant self (AOsf); on Efur
+  //   427 SLS9 Summon Treants -- instant self (AOsf); on etoa etoe
+  //   428 ST9J Vanish -- instant ally (Aroa); on Naka TGGN
+  //   429 TP05 TP05 -- point enemy (ANdh); on n00C
+  //   430 TP07 Crippling Shout -- instant enemy (Acht); on h0CO
+  //   431 TP11 Volatile Flask -- point enemy (ANcs); on tp05
+  //   432 TP32 Firestorm -- point enemy (ACrf); on odkt
+  //   433 TP33 Felfire -- point enemy (ACrf); on Nmag
+  //   434 TP40 TP40 -- point enemy (Asta); on h037 hZil
+  //   435 TP51 Thunder Crack -- instant enemy (AHtc); on HZi0 Hmbr
+  //   436 TP72 TP72 -- instant self (AOmi); on o00G
+  //   437 VP03 Touch of Death -- unit enemy (ANfl); on Utic
+  //   438 VP04 VP04 -- unit enemy (AEsh); on U00L
+  //   439 VP09 VP09 -- point enemy (Adis); on tp05
+  //   440 VP23 Prevailing Wind -- instant self (Absk); on H028
+  //   441 VP24 Hammer Time! -- point enemy (ANcs); on H028
+  //   442 VP28 VP28 -- point enemy (ANcf); on H03G
+  //   443 VP29 Seismic Slam -- point enemy (AUim); on H00S HZi1
+  //   444 YBAV Avatar of Vengeance -- instant self (AOsf); on EZa0 Ewrd
+  //   445 YBEN YBEN -- unit enemy (Aens); on nZr3 nmyr
+  //   446 YBFL YBFL -- instant self (AOsf); on O005
+  //   447 YBFS YBFS -- instant self (AOsf); on E01J Othr
+  //   448 YBMM Summon Minion -- instant self (AOsf); on n04P
+  //   449 YBPW Summon Pet Wolf -- instant self (AOsf); on TGGN
+  //   450 YBRE Summon Reef Elementals -- instant self (AOsf); on n05L
+  //   451 YBSB Summon Bear -- instant self (AOsf); on edoc
+  //   452 YBSR Summon Ramstein -- instant self (AOsf); on U00A
+  //   453 Z9X3 Swift Holy Light -- unit ally (AHhb); on H08H
+  //   454 ZBFN ZBFN -- unit enemy (AUfn); on zbli
+  //   455 ZBsw ZBsw -- point enemy (AOsw); on Orkn
+  //   456 tp77 tp77 -- unit enemy (ANfl); on U004
+  //   457 vSW2 vSW2 -- point enemy (ANrf); on H03G U02K
   internal static class AiSpellData
   {
     // ability id
@@ -89,10 +473,48 @@ namespace WarcraftLegacies.Source.Ai
       1093685060, 1093687640, 1093742644, 1093742668, 1093742669, 1093742670, 1093743442, 1093743685, 1093743686, 1093743687,
       1093743691, 1093743692, 1093743697, 1093743699, 1093743705, 1093743706, 1093743921, 1093743926, 1093743929, 1093743951,
       1093743954, 1093744200, 1093744203, 1093744213, 1098475366, 1296314931, 1296314932, 1296314936, 1296314937, 1414541616,
-      1414542393, 1497514579, 1514287154, 1514287158, 1514292045, 1514293581, 1514296148, 1514296645, 1093677623, 1093677635,
-      1093677872, 1093679413, 1093681750, 1093682994, 1093683009, 1093683012, 1093683798, 1093685839, 1093686348, 1093686351,
-      1093687893, 1093687895, 1093743177, 1093743411, 1093743439, 1094939494, 1094940517, 1095060307, 1095060549, 1095980866,
-      1397510969, 1497517389, 1497518661, 1497518914,
+      1414542393, 1497514579, 1514287154, 1514287158, 1514292045, 1514293581, 1514296148, 1514296645, 1093677105, 1093677107,
+      1093677111, 1093677112, 1093677125, 1093677140, 1093677364, 1093677369, 1093677394, 1093677397, 1093677398, 1093677616,
+      1093677618, 1093677622, 1093677623, 1093677625, 1093677633, 1093677635, 1093677637, 1093677872, 1093677874, 1093677876,
+      1093677891, 1093677893, 1093678128, 1093678131, 1093678145, 1093678154, 1093678156, 1093678158, 1093678388, 1093678392,
+      1093678403, 1093678407, 1093678413, 1093678414, 1093678418, 1093678661, 1093678663, 1093678672, 1093678675, 1093678677,
+      1093678680, 1093678903, 1093678913, 1093678917, 1093678922, 1093678925, 1093678929, 1093678930, 1093678938, 1093679155,
+      1093679161, 1093679169, 1093679181, 1093679183, 1093679185, 1093679187, 1093679414, 1093679437, 1093681475, 1093681481,
+      1093681486, 1093681489, 1093681491, 1093681495, 1093681729, 1093681732, 1093681738, 1093681743, 1093681746, 1093681747,
+      1093681750, 1093681974, 1093681996, 1093681999, 1093682002, 1093682008, 1093682224, 1093682226, 1093682241, 1093682248,
+      1093682250, 1093682251, 1093682254, 1093682256, 1093682260, 1093682262, 1093682480, 1093682487, 1093682501, 1093682504,
+      1093682739, 1093682741, 1093682755, 1093682761, 1093682771, 1093682774, 1093682775, 1093682776, 1093682778, 1093682994,
+      1093682995, 1093682996, 1093683009, 1093683012, 1093683013, 1093683017, 1093683021, 1093683022, 1093683031, 1093683032,
+      1093683248, 1093683253, 1093683255, 1093683265, 1093683273, 1093683279, 1093683285, 1093683287, 1093683289, 1093683539,
+      1093683540, 1093683543, 1093683777, 1093683778, 1093683782, 1093683787, 1093683793, 1093683794, 1093683798, 1093684019,
+      1093684034, 1093684046, 1093684273, 1093684275, 1093684276, 1093684277, 1093684281, 1093684304, 1093684529, 1093684530,
+      1093684568, 1093684790, 1093684803, 1093684823, 1093685043, 1093685045, 1093685049, 1093685058, 1093685068, 1093685069,
+      1093685073, 1093685075, 1093685082, 1093685297, 1093685299, 1093685313, 1093685317, 1093685322, 1093685555, 1093685556,
+      1093685559, 1093685571, 1093685575, 1093685577, 1093685811, 1093685812, 1093685825, 1093685829, 1093685832, 1093685834,
+      1093685839, 1093686069, 1093686092, 1093686094, 1093686100, 1093686102, 1093686327, 1093686339, 1093686342, 1093686344,
+      1093686348, 1093686351, 1093686353, 1093686359, 1093686582, 1093686603, 1093686609, 1093686832, 1093686833, 1093686834,
+      1093686853, 1093686872, 1093686874, 1093687089, 1093687092, 1093687109, 1093687110, 1093687116, 1093687117, 1093687122,
+      1093687350, 1093687361, 1093687373, 1093687375, 1093687380, 1093687381, 1093687602, 1093687604, 1093687627, 1093687860,
+      1093687873, 1093687893, 1093687895, 1093742645, 1093742648, 1093742676, 1093742904, 1093742913, 1093742914, 1093742927,
+      1093743173, 1093743174, 1093743175, 1093743177, 1093743190, 1093743192, 1093743411, 1093743414, 1093743431, 1093743433,
+      1093743439, 1093743450, 1093743703, 1093743704, 1093743938, 1093743939, 1093743941, 1093743942, 1093743943, 1093743945,
+      1093743953, 1093743958, 1093744176, 1093744178, 1093744181, 1093744182, 1093744198, 1093744199, 1094862129, 1094862148,
+      1094864468, 1094934884, 1094935142, 1094935162, 1094935404, 1094935414, 1094935651, 1094935918, 1094936174, 1094936696,
+      1094936941, 1094937715, 1094937967, 1094938741, 1094939238, 1094939247, 1094939494, 1094939497, 1094939500, 1094939507,
+      1094939746, 1094939747, 1094940006, 1094940517, 1094992723, 1095059022, 1095059027, 1095059539, 1095060307, 1095060548,
+      1095060549, 1095060552, 1095060556, 1095062337, 1095062339, 1095066994, 1095067243, 1095069026, 1095070566, 1095070568,
+      1095070833, 1095192400, 1095262582, 1095262830, 1095262842, 1095263347, 1095263859, 1095264354, 1095266917, 1095267426,
+      1095267427, 1095268197, 1095512385, 1095521081, 1095655798, 1095656294, 1095656307, 1095656552, 1095656559, 1095657068,
+      1095657587, 1095657588, 1095657591, 1095658863, 1095660134, 1095660391, 1095660393, 1095660401, 1095660404, 1095660407,
+      1095660641, 1095660655, 1095721836, 1095723127, 1095723128, 1095724393, 1095725926, 1095725928, 1095725943, 1095726963,
+      1095726967, 1095781426, 1095980866, 1096036406, 1096036407, 1096036660, 1096114542, 1096115059, 1096115299, 1096115300,
+      1096115822, 1096116589, 1096117363, 1096119148, 1096429620, 1096445744, 1096903986, 1096904051, 1096971115, 1097033844,
+      1097099635, 1097166451, 1097235065, 1097365348, 1097626472, 1097690227, 1097885490, 1098018657, 1098084460, 1098085473,
+      1098146165, 1213681713, 1213681716, 1214603628, 1296314417, 1296314419, 1296314422, 1296314423, 1296314424, 1296314425,
+      1296314675, 1296314677, 1296314681, 1296314934, 1296314935, 1397443913, 1397510960, 1397510969, 1398028618, 1414541365,
+      1414541367, 1414541617, 1414542130, 1414542131, 1414542384, 1414542641, 1414543154, 1448095795, 1448095796, 1448095801,
+      1448096307, 1448096308, 1448096312, 1448096313, 1497514326, 1497515342, 1497515596, 1497515603, 1497517389, 1497518167,
+      1497518661, 1497518914, 1497518930, 1513707571, 1514292814, 1514304375, 1953511223, 1985173298,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
@@ -102,10 +524,48 @@ namespace WarcraftLegacies.Source.Ai
       2, 2, 2, 2, 2, 2, 2, 1, 2, 3,
       2, 3, 2, 2, 1, 2, 3, 2, 2, 1,
       2, 1, 3, 1, 1, 1, 2, 2, 2, 3,
-      2, 1, 3, 2, 1, 2, 2, 2, 3, 3,
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3, 3,
+      2, 1, 3, 2, 1, 2, 2, 2, 1, 3,
+      3, 1, 3, 3, 2, 3, 2, 1, 1, 3,
+      3, 3, 3, 3, 3, 3, 2, 3, 2, 2,
+      3, 2, 3, 1, 1, 2, 2, 1, 2, 2,
+      2, 3, 3, 2, 1, 3, 2, 3, 1, 2,
+      2, 2, 2, 3, 1, 3, 1, 1, 3, 2,
+      2, 2, 3, 3, 3, 3, 3, 1, 3, 3,
+      3, 2, 1, 3, 1, 2, 1, 3, 3, 3,
+      3, 2, 1, 1, 3, 2, 1, 2, 3, 1,
+      3, 2, 2, 2, 1, 2, 3, 2, 2, 3,
+      1, 3, 1, 2, 2, 1, 1, 1, 2, 3,
+      2, 3, 3, 3, 2, 2, 2, 3, 2, 3,
+      1, 2, 2, 2, 3, 3, 2, 1, 2, 3,
+      3, 2, 3, 3, 3, 2, 2, 2, 3, 2,
+      3, 2, 1, 3, 2, 2, 2, 1, 2, 3,
+      3, 3, 3, 2, 2, 1, 2, 3, 2, 3,
+      2, 1, 2, 1, 1, 3, 3, 3, 1, 1,
+      2, 3, 3, 2, 3, 3, 3, 2, 2, 1,
+      3, 2, 1, 1, 3, 3, 1, 3, 3, 2,
+      3, 3, 2, 2, 2, 2, 1, 1, 1, 3,
+      1, 2, 2, 2, 3, 3, 3, 1, 3, 2,
+      1, 3, 3, 1, 2, 1, 3, 3, 3, 2,
+      2, 3, 3, 3, 2, 3, 2, 3, 2, 2,
+      1, 2, 2, 3, 2, 2, 3, 1, 2, 3,
+      3, 3, 2, 2, 3, 3, 3, 3, 3, 2,
+      3, 1, 1, 1, 1, 2, 3, 3, 2, 2,
+      3, 3, 2, 2, 1, 2, 1, 1, 1, 1,
+      2, 1, 2, 1, 2, 3, 3, 2, 1, 1,
+      1, 3, 1, 3, 1, 1, 2, 2, 3, 2,
+      3, 2, 1, 3, 2, 1, 3, 1, 3, 1,
+      3, 3, 3, 1, 2, 3, 2, 1, 3, 1,
+      3, 3, 1, 2, 3, 2, 2, 2, 1, 1,
+      2, 3, 1, 2, 2, 3, 2, 3, 2, 3,
+      3, 2, 1, 1, 1, 3, 3, 2, 2, 3,
+      3, 1, 3, 3, 3, 2, 3, 2, 1, 2,
+      1, 2, 3, 1, 1, 3, 1, 1, 3, 3,
+      2, 1, 3, 2, 1, 1, 1, 3, 1, 2,
+      3, 1, 1, 1, 3, 3, 1, 3, 2, 1,
+      3, 1, 3, 1, 2, 3, 3, 3, 3, 2,
+      3, 2, 2, 2, 2, 3, 3, 1, 1, 2,
+      3, 2, 2, 2, 3, 1, 3, 3, 3, 3,
+      3, 3, 3, 1, 1, 2, 1, 2,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
@@ -115,10 +575,48 @@ namespace WarcraftLegacies.Source.Ai
       1, 3, 1, 1, 1, 1, 2, 2, 1, 2,
       1, 3, 1, 1, 2, 2, 1, 2, 1, 1,
       2, 2, 2, 1, 1, 1, 1, 1, 1, 1,
-      1, 1, 1, 1, 1, 1, 1, 2, 3, 3,
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-      3, 3, 3, 3,
+      1, 1, 1, 1, 1, 1, 1, 2, 1, 3,
+      1, 1, 2, 1, 1, 3, 1, 1, 1, 3,
+      1, 3, 3, 3, 2, 3, 1, 3, 1, 1,
+      2, 1, 1, 2, 1, 1, 1, 1, 1, 1,
+      1, 3, 3, 2, 2, 3, 1, 1, 1, 1,
+      1, 1, 1, 2, 1, 1, 1, 1, 2, 1,
+      1, 1, 2, 2, 1, 3, 3, 2, 3, 2,
+      1, 1, 2, 3, 1, 1, 1, 3, 3, 3,
+      3, 2, 1, 1, 3, 2, 1, 1, 3, 1,
+      1, 1, 1, 1, 1, 1, 2, 1, 2, 3,
+      1, 3, 1, 1, 1, 1, 2, 1, 1, 3,
+      1, 1, 3, 3, 1, 2, 2, 1, 1, 3,
+      2, 2, 1, 2, 1, 3, 1, 2, 1, 2,
+      3, 1, 3, 3, 3, 1, 2, 2, 3, 1,
+      3, 2, 1, 3, 1, 2, 1, 1, 1, 2,
+      3, 3, 2, 1, 1, 2, 1, 3, 1, 3,
+      1, 1, 1, 1, 1, 3, 3, 3, 1, 1,
+      1, 3, 1, 1, 3, 3, 2, 1, 1, 1,
+      3, 1, 2, 2, 2, 3, 2, 2, 3, 1,
+      3, 3, 1, 2, 1, 1, 1, 1, 2, 3,
+      2, 1, 2, 1, 3, 3, 3, 1, 3, 2,
+      1, 3, 3, 1, 1, 1, 1, 2, 3, 1,
+      1, 3, 3, 3, 2, 2, 1, 2, 1, 1,
+      2, 1, 1, 3, 2, 2, 3, 1, 1, 3,
+      3, 2, 1, 1, 1, 1, 1, 3, 2, 2,
+      2, 1, 1, 2, 1, 1, 3, 3, 1, 1,
+      3, 3, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 2, 1, 1, 1, 2, 3, 1, 1, 1,
+      1, 1, 2, 3, 1, 1, 1, 2, 3, 1,
+      3, 2, 2, 3, 1, 1, 1, 1, 1, 1,
+      2, 2, 3, 1, 1, 3, 1, 2, 3, 1,
+      1, 3, 1, 1, 3, 1, 1, 1, 1, 1,
+      2, 1, 2, 1, 1, 3, 1, 3, 1, 3,
+      1, 1, 1, 2, 1, 3, 3, 1, 1, 1,
+      1, 1, 3, 3, 3, 2, 3, 1, 1, 1,
+      1, 1, 1, 1, 1, 3, 2, 2, 3, 1,
+      1, 1, 3, 2, 2, 1, 1, 2, 2, 1,
+      1, 2, 2, 2, 3, 2, 2, 3, 1, 1,
+      3, 1, 1, 2, 1, 3, 3, 3, 2, 1,
+      1, 1, 1, 1, 1, 1, 3, 1, 1, 1,
+      3, 1, 1, 1, 3, 1, 3, 3, 3, 3,
+      3, 3, 3, 2, 1, 1, 1, 1,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
@@ -128,10 +626,48 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
       0, 0, 1, 0, 0, 0, 0, 3, 5, 0,
       3, 0, 3, 0, 0, 0, 0, 0, 0, 0,
-      1, 0, 0, 0, 0, 0, 1, 0, 2, 2,
-      2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-      2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-      2, 2, 2, 2,
+      1, 0, 0, 0, 0, 0, 1, 0, 1, 2,
+      4, 1, 3, 2, 3, 3, 2, 1, 1, 2,
+      3, 2, 2, 2, 3, 2, 3, 2, 3, 3,
+      3, 2, 3, 1, 1, 3, 2, 1, 3, 2,
+      3, 2, 3, 2, 1, 3, 3, 3, 1, 3,
+      3, 3, 3, 3, 1, 3, 1, 1, 3, 3,
+      2, 3, 3, 3, 2, 2, 2, 1, 2, 3,
+      3, 3, 1, 2, 1, 3, 1, 2, 2, 2,
+      2, 2, 1, 1, 2, 3, 1, 3, 2, 1,
+      2, 3, 2, 3, 1, 3, 3, 3, 3, 2,
+      1, 2, 1, 3, 3, 1, 1, 1, 2, 2,
+      3, 2, 2, 2, 3, 2, 3, 3, 3, 2,
+      1, 2, 2, 2, 2, 2, 2, 1, 2, 3,
+      3, 3, 2, 2, 2, 3, 3, 3, 2, 2,
+      2, 2, 1, 3, 3, 2, 2, 1, 2, 3,
+      3, 3, 3, 3, 3, 1, 3, 2, 3, 3,
+      2, 1, 3, 1, 1, 3, 2, 2, 1, 1,
+      3, 2, 3, 2, 3, 3, 3, 3, 3, 1,
+      2, 3, 1, 1, 3, 2, 1, 3, 2, 3,
+      2, 2, 2, 3, 2, 2, 1, 1, 1, 2,
+      1, 2, 3, 2, 2, 2, 3, 1, 2, 2,
+      1, 2, 2, 1, 3, 1, 3, 3, 2, 2,
+      2, 2, 2, 2, 2, 3, 2, 3, 3, 2,
+      1, 3, 3, 2, 3, 2, 2, 1, 2, 2,
+      2, 3, 3, 3, 2, 2, 3, 3, 3, 2,
+      3, 1, 1, 1, 1, 3, 2, 2, 2, 3,
+      2, 3, 2, 3, 1, 2, 1, 1, 1, 1,
+      2, 1, 3, 1, 3, 3, 2, 3, 1, 1,
+      1, 2, 1, 2, 1, 1, 3, 2, 2, 3,
+      2, 2, 1, 2, 2, 1, 2, 1, 4, 1,
+      3, 3, 3, 1, 3, 1, 3, 1, 3, 1,
+      2, 2, 1, 2, 3, 2, 3, 2, 1, 1,
+      2, 3, 1, 3, 3, 2, 3, 2, 3, 2,
+      2, 2, 1, 1, 1, 2, 2, 2, 2, 2,
+      3, 1, 2, 2, 3, 3, 3, 2, 1, 3,
+      1, 2, 3, 1, 1, 2, 1, 1, 2, 3,
+      3, 1, 2, 2, 1, 1, 1, 3, 1, 2,
+      2, 1, 1, 1, 2, 3, 1, 3, 3, 1,
+      2, 1, 3, 1, 2, 2, 2, 2, 3, 2,
+      3, 3, 3, 3, 2, 2, 2, 1, 1, 3,
+      2, 3, 2, 2, 2, 1, 2, 2, 2, 2,
+      2, 2, 2, 1, 1, 2, 1, 3,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
@@ -141,10 +677,48 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 300, 0, 0, 0, 500,
       0, 600, 150, 0, 0, 0, 450, 0, 0, 0,
       0, 0, 600, 0, 0, 0, 0, 0, 0, 450,
-      150, 0, 400, 0, 0, 0, 300, 0, 900, 900,
-      900, 900, 900, 900, 900, 900, 900, 900, 900, 900,
-      900, 900, 900, 900, 900, 900, 900, 900, 900, 900,
-      900, 900, 900, 900,
+      150, 0, 400, 0, 0, 0, 300, 0, 0, 900,
+      750, 0, 500, 450, 0, 800, 250, 0, 0, 700,
+      550, 700, 900, 900, 500, 900, 0, 900, 0, 0,
+      500, 0, 300, 0, 0, 0, 0, 0, 0, 250,
+      0, 700, 800, 0, 0, 700, 0, 550, 0, 0,
+      0, 0, 0, 500, 0, 550, 0, 0, 500, 0,
+      250, 0, 500, 500, 450, 900, 900, 0, 700, 500,
+      550, 0, 0, 900, 0, 0, 0, 900, 700, 900,
+      900, 0, 0, 0, 700, 0, 0, 0, 900, 0,
+      450, 0, 250, 0, 0, 0, 500, 0, 0, 700,
+      0, 700, 0, 0, 0, 0, 0, 0, 0, 900,
+      0, 450, 900, 900, 0, 350, 0, 700, 0, 700,
+      0, 350, 0, 0, 450, 900, 0, 0, 0, 500,
+      700, 0, 700, 900, 900, 0, 0, 0, 900, 220,
+      900, 0, 0, 800, 0, 0, 300, 0, 300, 500,
+      800, 700, 500, 0, 0, 0, 0, 900, 0, 800,
+      300, 0, 0, 0, 0, 800, 700, 700, 0, 0,
+      0, 900, 300, 300, 800, 800, 500, 0, 0, 0,
+      900, 0, 0, 0, 500, 700, 0, 500, 700, 0,
+      900, 900, 250, 0, 0, 220, 0, 0, 0, 900,
+      0, 250, 0, 250, 700, 900, 700, 0, 900, 350,
+      0, 700, 700, 0, 0, 0, 700, 500, 700, 250,
+      300, 900, 900, 900, 0, 500, 250, 500, 0, 0,
+      0, 0, 0, 900, 0, 350, 900, 0, 220, 700,
+      900, 500, 0, 0, 450, 450, 550, 700, 500, 350,
+      750, 0, 0, 0, 0, 0, 700, 700, 300, 0,
+      900, 800, 250, 0, 0, 250, 0, 0, 0, 0,
+      220, 0, 0, 0, 0, 500, 900, 0, 0, 0,
+      0, 350, 0, 900, 0, 0, 0, 0, 900, 0,
+      900, 350, 0, 900, 0, 0, 450, 0, 750, 0,
+      750, 500, 700, 0, 0, 700, 0, 0, 800, 0,
+      350, 900, 0, 0, 700, 250, 0, 0, 0, 0,
+      0, 550, 0, 0, 0, 900, 0, 900, 0, 900,
+      450, 0, 0, 0, 0, 700, 900, 220, 300, 350,
+      300, 0, 900, 900, 800, 0, 800, 250, 0, 0,
+      0, 220, 700, 0, 0, 700, 0, 0, 700, 550,
+      0, 0, 700, 350, 0, 0, 0, 500, 0, 0,
+      450, 0, 0, 0, 700, 500, 0, 700, 0, 0,
+      900, 0, 550, 0, 300, 700, 900, 900, 500, 0,
+      550, 0, 0, 0, 0, 350, 700, 0, 0, 0,
+      700, 0, 250, 220, 900, 0, 900, 900, 900, 900,
+      900, 900, 900, 0, 0, 300, 0, 0,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
@@ -158,7 +732,45 @@ namespace WarcraftLegacies.Source.Ai
       0, 12, 0, 0, 9, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0,
+      0, 0, 0, 10, 8, 0, 0, 0, 0, 0,
+      0, 0, 0, 2, 4, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 8, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 1, 0, 8, 0, 0, 0,
+      0, 2, 0, 0, 0, 0, 12, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 4, 4, 0, 0, 0,
+      0, 0, 0, 0, 0, 2, 0, 0, 0, 0,
+      10, 2, 0, 2, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 2, 0, 0, 0, 2, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 10, 0, 0, 0, 10, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 8, 0, 10, 0,
+      0, 0, 0, 0, 0, 0, 0, 8, 0, 2,
+      0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+      0, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 2, 0, 12, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+      2, 8, 0, 0, 8, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 8, 0,
+      0, 0, 0, 0, 0, 0, 0, 2, 0, 0,
+      0, 2, 0, 0, 0, 0, 0, 1, 0, 0,
+      2, 0, 0, 0, 0, 2, 0, 10, 0, 0,
+      0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+      2, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 2, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 8, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 2, 0, 8, 0, 0, 0, 0,
+      0, 2, 2, 2, 0, 0, 10, 0, 0, 0,
+      0, 0, 0, 2, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 10, 0, 0, 0, 0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
@@ -172,11 +784,75 @@ namespace WarcraftLegacies.Source.Ai
       "monsoon", "holybolt", "thunderclap", "firebolt", "chainlightning", "chainlightning",
       "forceofnature", "stampede", "deathanddecay", "channel", "shockwave", "chainlightning",
       "howlofterror", "flamestrike", "chainlightning", "stampede", "clusterrockets", "blizzard",
-      "spiritwolf", "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf", "waterelemental",
-      "spiritwolf", "waterelemental", "spiritwolf", "spiritwolf", "waterelemental", "spiritwolf",
-      "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf",
-      "waterelemental", "waterelemental", "waterelemental", "spiritwolf", "spiritwolf", "spiritwolf",
-      "spiritwolf", "spiritwolf",
+      "frostnova", "waterelemental", "starfall", "purge", "roar", "fanofknives",
+      "blizzard", "resurrection", "carrionswarm", "entanglingroots", "ensnare", "berserk",
+      "howlofterror", "berserk", "spiritwolf", "waterelemental", "roar", "waterelemental",
+      "dispel", "spiritwolf", "clusterrockets", "clusterrockets", "roar", "stasistrap",
+      "whirlwind", "holybolt", "doom", "blizzard", "tornado", "frostnova",
+      "blizzard", "breathoffire", "dispel", "berserk", "resurrection", "healingspray",
+      "lightningshield", "avatar", "clusterrockets", "howlofterror", "frostnova", "silence",
+      "flamestrike", "inferno", "dispel", "roar", "ensnare", "howlofterror",
+      "purge", "magicleash", "roar", "silence", "breathoffire", "inferno",
+      "battleroar", "battleroar", "fanofknives", "spiritwolf", "spiritwolf", "lightningshield",
+      "frenzy", "roar", "howlofterror", "dispel", "lightningshield", "waterelemental",
+      "manaburn", "deathanddecay", "magicleash", "waterelemental", "berserk", "spiritwolf",
+      "spiritwolf", "healingspray", "chainlightning", "frostnova", "frenzy", "flamestrike",
+      "magicleash", "dispel", "spiritwolf", "ensnare", "taunt", "dispel",
+      "carrionswarm", "clusterrockets", "thunderbolt", "flamestrike", "roar", "dispel",
+      "silence", "frenzy", "ensnare", "berserk", "entanglingroots", "inferno",
+      "blizzard", "magicleash", "lightningshield", "frostnova", "tornado", "waterelemental",
+      "dispel", "fanofknives", "spiritwolf", "waterelemental", "clusterrockets", "healingward",
+      "silence", "Locustswarm", "rainoffire", "frenzy", "holybolt", "healingward",
+      "tornado", "healingspray", "taunt", "waterelemental", "drunkenhaze", "lightningshield",
+      "drunkenhaze", "roar", "avatar", "monsoon", "berserk", "waterelemental",
+      "spiritwolf", "silence", "flamestrike", "flamestrike", "spiritwolf", "impale",
+      "waterelemental", "healingspray", "thunderbolt", "animatedead", "dispel", "healingspray",
+      "ward", "frostnova", "ward", "roar", "resurrection", "avatar",
+      "roar", "dispel", "dispel", "lightningshield", "dispel", "spiritwolf",
+      "rainoffire", "animatedead", "ward", "frostnova", "dispel", "hex",
+      "manaburn", "animatedead", "mirrorimage", "berserk", "chainlightning", "entanglingroots",
+      "flamestrike", "waterelemental", "whirlwind", "ward", "resurrection", "resurrection",
+      "battleroar", "silence", "inferno", "thunderbolt", "spiritwolf", "blizzard",
+      "holybolt", "antimagicshell", "roar", "berserk", "holybolt", "battleroar",
+      "berserk", "dispel", "waterelemental", "spiritwolf", "carrionswarm", "flamestrike",
+      "stasistrap", "impale", "doom", "thunderbolt", "holybolt", "spiritwolf",
+      "lightningshield", "carrionswarm", "silence", "breathoffire", "berserk", "waterelemental",
+      "avatar", "magicleash", "waterelemental", "healingward", "forkedlightning", "frenzy",
+      "frenzy", "thunderbolt", "flamestrike", "magicleash", "Locustswarm", "roar",
+      "frenzy", "breathoffire", "ward", "spiritwolf", "spiritwolf", "waterelemental",
+      "healingspray", "battleroar", "carrionswarm", "roar", "stampede", "tornado",
+      "lightningshield", "dispel", "silence", "spiritwolf", "flamestrike", "healingward",
+      "spiritwolf", "doom", "impale", "frenzy", "spiritwolf", "roar",
+      "rainoffire", "rainoffire", "taunt", "taunt", "howlofterror", "avatar",
+      "roar", "healingward", "tranquility", "magicleash", "ensnare", "lightningshield",
+      "chainlightning", "rainoffire", "berserk", "berserk", "ward", "deathanddecay",
+      "waterelemental", "animatedead", "breathoffire", "blizzard", "chainlightning", "carrionswarm",
+      "deathcoil", "ensnare", "frostnova", "hex", "immolation", "lightningshield",
+      "monsoon", "purge", "rainoffire", "roar", "spiritwolf", "silence",
+      "sleep", "shadowstrike", "creepthunderbolt", "creepthunderclap", "unholyfrenzy", "waterelemental",
+      "thunderbolt", "frostnova", "rainoffire", "healingspray", "waterelemental", "dispel",
+      "waterelemental", "healingward", "lightningshield", "spiritwolf", "tornado", "entanglingroots",
+      "fanofknives", "manaburn", "starfall", "shadowstrike", "tranquility", "roar",
+      "avatar", "banish", "blizzard", "divineshield", "flamestrike", "holybolt",
+      "resurrection", "thunderbolt", "thunderclap", "waterelemental", "manaburn", "stasistrap",
+      "avatar", "breathoffire", "clusterrockets", "drunkenhaze", "doom", "forkedlightning",
+      "healingspray", "howlofterror", "healingwave", "monsoon", "rainoffire", "summongrizzly",
+      "silence", "summonquillbeast", "stampede", "summonwareagle", "taunt", "tornado",
+      "chainlightning", "healingwave", "hex", "mirrorimage", "spiritwolf", "shockwave",
+      "ward", "stomp", "whirlwind", "ensnare", "spiritwolf", "waterelemental",
+      "resurrection", "silence", "animatedead", "carrionswarm", "deathcoil", "deathanddecay",
+      "frostnova", "impale", "Locustswarm", "sleep", "hex", "frenzy",
+      "antimagicshell", "antimagicshell", "berserk", "howlofterror", "dispel", "ensnare",
+      "frenzy", "healingward", "lightningshield", "magicleash", "purge", "roar",
+      "spiritlink", "stasistrap", "taunt", "healingwave", "healingwave", "healingwave",
+      "berserk", "roar", "holybolt", "avatar", "dispel", "frostnova",
+      "waterelemental", "purge", "howlofterror", "healingwave", "ward", "mirrorimage",
+      "spiritwolf", "spiritwolf", "roar", "drunkenhaze", "howlofterror", "clusterrockets",
+      "rainoffire", "rainoffire", "stasistrap", "thunderclap", "mirrorimage", "forkedlightning",
+      "shadowstrike", "dispel", "berserk", "clusterrockets", "breathoffire", "impale",
+      "spiritwolf", "ensnare", "spiritwolf", "spiritwolf", "spiritwolf", "spiritwolf",
+      "spiritwolf", "spiritwolf", "spiritwolf", "holybolt", "frostnova", "ward",
+      "forkedlightning", "rainoffire",
     };
 
     // who carries what: unit type -> row (one entry per pair)
@@ -188,12 +864,107 @@ namespace WarcraftLegacies.Source.Ai
       1332897144, 1332897144, 1429221441, 1414543411, 1414543411, 1414543411, 1160785992, 1164141934, 1160785992, 1164141934,
       1164342642, 1697657672, 1747989580, 1747989580, 1984967990, 1163551025, 1164277353, 1164277357, 1160786244, 1429221456,
       1296314933, 1160786244, 1211118136, 1215128178, 1852076654, 1311781427, 1432707442, 1311781427, 1429221956, 1432707442,
-      1211118662, 1429221458, 1429221458, 1429221458, 1865429314, 1752395634, 1848651830, 1851941228, 1865429576, 1747989835,
-      1747988528, 1747988807, 1747989296, 1747990093, 1747990343, 1750754865, 1751343475, 1751868773, 1747988558, 1747988568,
-      1747989078, 1747989336, 1747989337, 1747989552, 1747989831, 1747989850, 1747990093, 1747990094, 1747990343, 1747988784,
-      1747989816, 1747990072, 1848652358, 1848657203, 1865430340, 1868200242, 1868200245, 1747989558, 1747990089, 1747989060,
-      1747993414, 1750757940, 1848652614, 1865430608, 1747988548, 1865430084, 1848653132, 1747990869, 1865430841, 1866814540,
-      1848653385, 1702129505, 1702129509, 1848652880, 1848653132, 1701080931,
+      1211118662, 1429221458, 1429221458, 1429221458, 1514292820, 1966092336, 1160786481, 1429221942, 1211118149, 1848652619,
+      1697657394, 1747989557, 1852008560, 1697657175, 1848651826, 1848652870, 1211117650, 1331913320, 1852794735, 1852007268,
+      1852007279, 1852007282, 1852007285, 1747988560, 1747988792, 1747988802, 1747989049, 1747989057, 1747989063, 1747989573,
+      1747989812, 1747989828, 1747989830, 1747989843, 1747990065, 1747990601, 1747990604, 1747990614, 1747990865, 1747990869,
+      1747990873, 1747993413, 1747993422, 1747993424, 1750754872, 1750754873, 1750757987, 1750759473, 1750759729, 1750759735,
+      1750759984, 1750759985, 1751348328, 1751672179, 1751871081, 1848651855, 1848652872, 1848653122, 1848653385, 1848653875,
+      1848654163, 1848656436, 1848656461, 1848656975, 1851420724, 1851421234, 1851421289, 1851422514, 1851942252, 1852007790,
+      1852008551, 1852141158, 1852204898, 1853060217, 1865429072, 1865429080, 1865429319, 1865429320, 1865429578, 1865429581,
+      1865430083, 1865430338, 1865430347, 1865430834, 1865430835, 1868197219, 1868198455, 1868199780, 1868200240, 1868200243,
+      1869050485, 1870094706, 1936470607, 1969711215, 1969709426, 1413957454, 1865429314, 1852340589, 1214802796, 1752395634,
+      1747988554, 1848651830, 1160785990, 1160786244, 1163554353, 1213886770, 1213886773, 1214344820, 1429221974, 1431989808,
+      1848651830, 1211117879, 1819488310, 1868852084, 1865429058, 1747988550, 1747990082, 1429221452, 1211117649, 1852340589,
+      1315791207, 1315791214, 1966092362, 1969382500, 1969648239, 1701080948, 1848652620, 1747988550, 1848653401, 1848651843,
+      1160785985, 1700426347, 1700885091, 1848652628, 1848653658, 1160786249, 1211121970, 1214345830, 1214345844, 1213888819,
+      1213888825, 1331329129, 1429221954, 1433887090, 1852142195, 1852403297, 1852077172, 1853055597, 1865430095, 1853320292,
+      1852008562, 1315791207, 1852340589, 1311781700, 1429221441, 1215657064, 1448302419, 1160786249, 1163554352, 1211119928,
+      1215722344, 1215723364, 1429221456, 1431986482, 1431989809, 1848653110, 1848653125, 1848653395, 1848653396, 1848653397,
+      1848656710, 1851418678, 1851418679, 1852995437, 1985173296, 1848652876, 1211117879, 1213884208, 1211117658, 1211117651,
+      1213884721, 1747993422, 1214931305, 1848652856, 1848654145, 1747988803, 1747993425, 1750757986, 1315070563, 1697657394,
+      1848652875, 1848652880, 1848652879, 1848653140, 1848656713, 1848656714, 1848656715, 1852207713, 1747988554, 1160786250,
+      1747989073, 1332179560, 1213886771, 1214341480, 1213886771, 1214341480, 1865429576, 1852794733, 1751609977, 1697656910,
+      1697656898, 1701077869, 1852207714, 1852207719, 1853320292, 1853320295, 1697656886, 1848653142, 1747988809, 1429221459,
+      1431989809, 1853056884, 1853059952, 1969451641, 1747989297, 1747990832, 1747992881, 1211119688, 1211118677, 1213882931,
+      1165261170, 1211118924, 1328559693, 1848656979, 1852008560, 1868852084, 1848651855, 1848653112, 1851419185, 1851421234,
+      1852008551, 1852008562, 1865429301, 1865429324, 1865430089, 1865430615, 1865430617, 1865430618, 1870094706, 1747988803,
+      1747993425, 1750757986, 1747988816, 1750759987, 1953509425, 1953509426, 1160786485, 1328558647, 1848653623, 1868850547,
+      1968858728, 1747989060, 1160785992, 1164141934, 1747992899, 1750753841, 1747989835, 1697656887, 1211118149, 1747988528,
+      1747988807, 1747989296, 1747990093, 1747990343, 1750754865, 1751343475, 1751868773, 1747988558, 1747988568, 1747989078,
+      1747989336, 1747989337, 1747989552, 1747989831, 1747989850, 1747990093, 1747990094, 1747990343, 1747989583, 1747989835,
+      1865429044, 1865429066, 1865429314, 1865429572, 1865429586, 1865429587, 1865429594, 1865429808, 1865430613, 1868984948,
+      1869837426, 1869899884, 1869903724, 1697656906, 1697656909, 1848653391, 1848653392, 1848653877, 1211118924, 1848653388,
+      1853056884, 1869836397, 1869836407, 1747989830, 1215722344, 1865430097, 1868196712, 1747988812, 1750759986, 1697656906,
+      1848653125, 1851418678, 1311780932, 1848651841, 1848654146, 1851418162, 1747989333, 1865430089, 1868199782, 1848652358,
+      1848653132, 1848657203, 1701013613, 1328559182, 1211118407, 1213883696, 1328559176, 1331328873, 1429221963, 1848653878,
+      1848652619, 1848654131, 1848653878, 1747988784, 1747989816, 1747990072, 1211117898, 1429221456, 1448302419, 1211119687,
+      1215324722, 1314548532, 1315007587, 1447571505, 1211118662, 1431990577, 1514292820, 1966092336, 1848653368, 1211119949,
+      1160785970, 1160786481, 1429221942, 1852732277, 1328559182, 1331325801, 1865430618, 1747989581, 1214802796, 1211121970,
+      1848653360, 1852666723, 1966092628, 1848653387, 1328559182, 1848653656, 1851417398, 1747988552, 1848654159, 1851422515,
+      1865430085, 1868200040, 1429221955, 1865430087, 1868200039, 1865430086, 1868200038, 1865430087, 1868200039, 1429221956,
+      1865430610, 1865430599, 1328558647, 1211117658, 1328558647, 1865429324, 1865430610, 1747990865, 1848654158, 1848656464,
+      1747990603, 1314545968, 1314548531, 1316252014, 1747989825, 1747988785, 1750756144, 1314548532, 1315007587, 1447571505,
+      1848652358, 1848657203, 1747990064, 1848653639, 1747993415, 1848654159, 1160786245, 1160786245, 1747990866, 1211117657,
+      1328559692, 1865430339, 1868200241, 1868200244, 1865430340, 1868200242, 1868200245, 1747989558, 1747990089, 1160785970,
+      1311781700, 1328559692, 1332766568, 1431986737, 1865430615, 1865430086, 1868200038, 1213886771, 1214341480, 1865430608,
+      1747992880, 1697656887, 1214345325, 1747988809, 1328559692, 1865430609, 1311781700, 1211117650, 1211117657, 1215657064,
+      1429221963, 1296314933, 1333028978, 1211117658, 1214802796, 1315791214, 1331323952, 1331913320, 1429221459, 1433692515,
+      1848653907, 1160785990, 1160786481, 1213882931, 1429221942, 1429221974, 1848656711, 1851421241, 1865429072, 1865429075,
+      1865430610, 1865430834, 1865430835, 1211121970, 1215324722, 1429221466, 1429221466, 1865429040, 1848653907, 1848653362,
+      1851419441, 1429221715, 1431987506, 1431990577, 1448302419, 1747989060, 1747993414, 1750757940, 1211119949, 1865430603,
+      1211119950, 1213886772, 1429221459, 1430604878, 1211119950, 1213886772, 1211118677, 1213882931, 1160786244, 1211118937,
+      1747993415, 1747993416, 1747993416, 1848652614, 1747990866, 1848651830, 1865430608, 1966092343, 1211118677, 1430604878,
+      1747990856, 1747988548, 1865430612, 1213886770, 1214344820, 1697656910, 1702130273, 1984967986, 1984967986, 1984967986,
+      1984967990, 1984967988, 1164342642, 1747989557, 1848652857, 1848653903, 1865429057, 1333028978, 1984967989, 1870100854,
+      1648905777, 1648905777, 1429221954, 1848652633, 1852206948, 1852995172, 1853059703, 1851421491, 1851941999, 1852995187,
+      1850365010, 1851417398, 1852995180, 1853059694, 1853060215, 2054383734, 1852140645, 1852600950, 1852732007, 1747988552,
+      1848652633, 1851421492, 1852995172, 1853058915, 1747990864, 1750757990, 1851422050, 1851422051, 1852076656, 1852076660,
+      1852208244, 1852404852, 1852666482, 1853056872, 1853123444, 1853186674, 1853322033, 1865430851, 1868200049, 1851421744,
+      1851942003, 1852140642, 1852207205, 1848653618, 1868200058, 1852076644, 1852995174, 1852076659, 1852207717, 1853060215,
+      1848652633, 1850365010, 1852732277, 1853059703, 1851421488, 1851421744, 1852206962, 1852272247, 1852601452, 1852995180,
+      1853059688, 1848651858, 1851941170, 1851941228, 1848653899, 1852272503, 1852275252, 1853059439, 1853320819, 1853323108,
+      1865430084, 1848652628, 1848654158, 1852076406, 1852206948, 1851420976, 1851420977, 1852077160, 1852206964, 1852338792,
+      1848653379, 1848653381, 1851879013, 1853060204, 1848654134, 1848656196, 1848656713, 1848656714, 1848656715, 1851417906,
+      1852270436, 1852270439, 1852270445, 1852270450, 1852273524, 1852996199, 1853056866, 1851422007, 1851422009, 1851422050,
+      1852270439, 1852270445, 1853059425, 1853186679, 1853305463, 1848653132, 1865430325, 1866814540, 1819488310, 1966092880,
+      1747990869, 1848653914, 1865430841, 1866814540, 1866814540, 1865430341, 1160786483, 1865430341, 1160786000, 1164666213,
+      1164666727, 1164797554, 1164799603, 1331323185, 1331326004, 1163551024, 1163554352, 1165451634, 1165455972, 1331326001,
+      1331327029, 1164207469, 1164209517, 1164534893, 1164536940, 1164536941, 1514289208, 1514550338, 1164799855, 1165261170,
+      1213882932, 1214934628, 1165451634, 1413957454, 1432646760, 1160786000, 1164666213, 1164666727, 1164797554, 1164799603,
+      1747990869, 1213884208, 1213884209, 1215130471, 1331326003, 1431987508, 1214409837, 1214344551, 1214734701, 1214931305,
+      1429221715, 1431987509, 1431992114, 1213888820, 1213888865, 1214539631, 1215129444, 1215324524, 1215324721, 1211117657,
+      1214409837, 1211117879, 1211119687, 1213884211, 1213888820, 1213888865, 1214539631, 1215129444, 1215324524, 1215324721,
+      1160786249, 1211119687, 1213884211, 1213888820, 1213888865, 1214539631, 1215129444, 1215324524, 1215324721, 1211119955,
+      1213884208, 1213884209, 1213884210, 1215063922, 1215130471, 1431987508, 1215130471, 1315990628, 1331323184, 1331326003,
+      1431987508, 1214344551, 1214734701, 1865429041, 1160785973, 1311780932, 1316186739, 1314545968, 1314548531, 1316122466,
+      1316252014, 1211117651, 1213884721, 1315988077, 1315990632, 1433821554, 1211118937, 1215722344, 1315858291, 1316190068,
+      1315007538, 1315007539, 1315007597, 1315990632, 1331323186, 1331323187, 1331326002, 1747993156, 1211119688, 1214345325,
+      1333028978, 1215525729, 1315795826, 1315990632, 1331323187, 1331328872, 1429221428, 1433821554, 1848656945, 1315074932,
+      1429221715, 1213886518, 1315074670, 1431990070, 1433631084, 1315074932, 1315074932, 1315074932, 1852862003, 1315858291,
+      1316190068, 1160786483, 1331326002, 1331329130, 1331982964, 1332109682, 1333028979, 1331326004, 1332963428, 1213886518,
+      1331326002, 1332963428, 1865430616, 1315070563, 1331324721, 1331324722, 1331324723, 1331327029, 1331850337, 1332961645,
+      1331982964, 1332109682, 1333028979, 1315990628, 1331323184, 1331323186, 1331323952, 1331326000, 1333027683, 1333027688,
+      1431987507, 1331326004, 1332963428, 1331326000, 1331327031, 1333027683, 1333027688, 1315070563, 1328559693, 1331850337,
+      1332179560, 1332766568, 1332961645, 1865429068, 1868198497, 1848653385, 1984967985, 1984967990, 1869311844, 1213884210,
+      1331326311, 1429221425, 1429221453, 1431987506, 1432642913, 1433105516, 1865430617, 1213882672, 1213882673, 1213886000,
+      1213886769, 1431986484, 1431986486, 1431986488, 1431990070, 1431990578, 1432646245, 1432646760, 1433231724, 1433824871,
+      1429221441, 1431987505, 1432642913, 1213882672, 1213882673, 1429221425, 1429221453, 1431986486, 1431987505, 1431990070,
+      1432579171, 1432646760, 1433168227, 1429221425, 1429221453, 1431987505, 1431990578, 1432579171, 1433105516, 1433168227,
+      1429221971, 1431986485, 1432448610, 1432580716, 1865430615, 1331329130, 1431987506, 1432448610, 1432580716, 1213882672,
+      1213882673, 1431986484, 1431986488, 1432510828, 1432646245, 1432646760, 1433821554, 1433824871, 1865429057, 1848652614,
+      1865429063, 1868198455, 1869050485, 1869767017, 1969381742, 1852732279, 1848653112, 1852208226, 1852208235, 1852404851,
+      1865430833, 1868200045, 1868200051, 1852206966, 1752002674, 1702061422, 1747989041, 1747990090, 1750755688, 1750757937,
+      1750757991, 1750759472, 1750759728, 1750759734, 1752328550, 1851417190, 1853055348, 1865429075, 1869511271, 1869767017,
+      1870094692, 1697657153, 1702064246, 1747993156, 1852924466, 1852924467, 1852924468, 1966092372, 1868853091, 1870031978,
+      1869834349, 1751410807, 1869834349, 1984967988, 1697656898, 1701077869, 1701080931, 1868718441, 1868853091, 1870031978,
+      1701672039, 1865430096, 1429221956, 1211118662, 1211119697, 1213888304, 1331326312, 1211117898, 1747990873, 1211117898,
+      1213884720, 1215128178, 1970169187, 1430604878, 1865429334, 1851417905, 1865430105, 1848656200, 1296314933, 1296314933,
+      1160785973, 1164342642, 1702129505, 1702129509, 1315007329, 1413957454, 1848651843, 1747993423, 1953509429, 1868852084,
+      1315791207, 1747989303, 1750755692, 1213884720, 1215128178, 1865429063, 1433692515, 1429221452, 1953509429, 1211118136,
+      1211118136, 1211118407, 1211117651, 1213884721, 1163551024, 1165455972, 1851421235, 1852668274, 1328558133, 1160786250,
+      1333028978, 1848652880, 1413957454, 1848653132, 1701080931, 1429221441, 1211119688, 2053270633, 1332898670, 1429221428,
+      1211118407, 1429221963,
     };
 
     internal static int[] CarrierRow = new int[]
@@ -204,12 +975,107 @@ namespace WarcraftLegacies.Source.Ai
       21, 22, 23, 24, 25, 26, 27, 27, 28, 28,
       29, 30, 31, 32, 33, 34, 34, 34, 35, 36,
       37, 38, 39, 40, 41, 42, 42, 43, 43, 43,
-      44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-      54, 54, 54, 54, 54, 54, 54, 54, 55, 55,
-      55, 55, 55, 55, 55, 55, 55, 55, 55, 56,
-      56, 56, 57, 57, 58, 58, 58, 59, 59, 60,
-      61, 61, 62, 63, 64, 65, 66, 67, 68, 68,
-      69, 70, 70, 71, 72, 73,
+      44, 45, 46, 47, 48, 48, 49, 49, 50, 51,
+      52, 53, 54, 55, 55, 55, 56, 56, 57, 58,
+      58, 58, 58, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 59, 59, 59, 59, 59, 59,
+      59, 59, 59, 59, 60, 61, 62, 63, 64, 65,
+      66, 67, 68, 68, 68, 68, 68, 68, 68, 68,
+      69, 70, 71, 71, 72, 73, 73, 74, 75, 76,
+      77, 77, 78, 79, 79, 80, 81, 82, 83, 84,
+      85, 86, 86, 87, 87, 88, 88, 88, 88, 89,
+      89, 89, 89, 90, 91, 91, 92, 92, 92, 93,
+      94, 95, 96, 97, 97, 98, 98, 99, 99, 99,
+      99, 99, 99, 99, 99, 100, 100, 100, 100, 100,
+      100, 100, 100, 100, 100, 101, 102, 102, 103, 104,
+      104, 105, 106, 107, 107, 108, 108, 108, 109, 110,
+      111, 112, 113, 113, 113, 113, 113, 113, 114, 115,
+      116, 117, 118, 118, 119, 119, 120, 121, 122, 123,
+      124, 124, 124, 124, 124, 124, 125, 126, 127, 128,
+      128, 129, 129, 129, 130, 130, 130, 131, 132, 132,
+      133, 134, 135, 136, 137, 138, 139, 139, 139, 139,
+      139, 139, 139, 139, 139, 139, 139, 139, 139, 140,
+      140, 140, 141, 141, 141, 141, 142, 143, 144, 145,
+      145, 146, 147, 147, 148, 148, 149, 150, 151, 152,
+      152, 152, 152, 152, 152, 152, 152, 153, 153, 153,
+      153, 153, 153, 153, 153, 153, 153, 153, 154, 155,
+      156, 156, 156, 156, 156, 156, 156, 156, 156, 156,
+      156, 156, 156, 157, 157, 157, 157, 157, 158, 159,
+      159, 160, 160, 161, 162, 163, 163, 164, 164, 165,
+      166, 166, 167, 168, 168, 168, 169, 170, 170, 171,
+      171, 171, 172, 173, 174, 174, 174, 174, 174, 175,
+      176, 176, 177, 178, 178, 178, 179, 179, 179, 180,
+      181, 181, 181, 181, 182, 182, 183, 183, 184, 185,
+      186, 187, 187, 188, 189, 189, 189, 190, 191, 192,
+      193, 194, 195, 196, 197, 198, 198, 199, 199, 199,
+      200, 200, 201, 202, 202, 203, 203, 204, 204, 205,
+      206, 207, 208, 209, 210, 211, 212, 213, 214, 214,
+      215, 216, 216, 216, 217, 218, 218, 219, 219, 219,
+      220, 220, 221, 221, 222, 223, 224, 225, 226, 227,
+      228, 229, 229, 229, 230, 230, 230, 231, 231, 232,
+      233, 233, 233, 233, 233, 234, 234, 235, 235, 236,
+      237, 238, 239, 240, 241, 242, 243, 244, 245, 245,
+      246, 247, 247, 248, 248, 248, 248, 248, 248, 248,
+      249, 250, 250, 250, 250, 250, 251, 251, 252, 252,
+      252, 252, 252, 253, 253, 254, 255, 256, 257, 258,
+      258, 259, 259, 259, 260, 261, 262, 262, 263, 264,
+      265, 265, 266, 266, 267, 267, 268, 268, 269, 269,
+      270, 271, 272, 273, 274, 275, 276, 277, 278, 278,
+      279, 280, 281, 282, 282, 283, 284, 285, 286, 287,
+      288, 289, 290, 291, 292, 293, 294, 295, 296, 297,
+      298, 299, 300, 301, 301, 301, 301, 302, 302, 303,
+      304, 304, 304, 304, 304, 304, 305, 305, 305, 306,
+      306, 306, 306, 306, 307, 307, 307, 307, 307, 307,
+      307, 307, 307, 307, 307, 307, 307, 307, 307, 308,
+      308, 308, 308, 309, 309, 310, 310, 311, 311, 311,
+      312, 312, 312, 312, 313, 313, 313, 313, 313, 313,
+      313, 314, 314, 314, 315, 315, 315, 315, 315, 315,
+      316, 317, 317, 317, 317, 318, 318, 318, 318, 318,
+      319, 319, 319, 319, 320, 320, 320, 320, 320, 320,
+      320, 320, 320, 320, 320, 320, 320, 321, 321, 321,
+      321, 321, 321, 322, 322, 323, 324, 325, 326, 327,
+      328, 329, 330, 330, 331, 332, 333, 334, 335, 335,
+      335, 335, 335, 335, 335, 336, 336, 336, 336, 336,
+      336, 337, 337, 337, 337, 337, 337, 337, 338, 338,
+      338, 338, 339, 339, 339, 340, 340, 340, 340, 340,
+      341, 342, 342, 342, 342, 342, 343, 344, 344, 344,
+      344, 344, 344, 345, 345, 345, 345, 345, 345, 346,
+      346, 347, 347, 347, 347, 347, 347, 347, 347, 347,
+      348, 348, 348, 348, 348, 348, 348, 348, 348, 349,
+      349, 349, 349, 349, 349, 349, 350, 350, 350, 350,
+      350, 351, 351, 352, 353, 354, 355, 356, 356, 356,
+      356, 357, 357, 357, 358, 358, 359, 359, 359, 359,
+      360, 360, 360, 361, 361, 361, 361, 361, 362, 363,
+      363, 364, 364, 364, 364, 364, 364, 364, 364, 365,
+      365, 366, 366, 366, 366, 367, 368, 369, 370, 371,
+      371, 372, 372, 372, 372, 372, 372, 373, 373, 374,
+      374, 374, 374, 375, 375, 375, 375, 375, 375, 375,
+      376, 376, 376, 377, 377, 377, 377, 377, 377, 377,
+      377, 378, 378, 379, 379, 379, 379, 380, 380, 380,
+      380, 380, 380, 381, 381, 382, 383, 384, 385, 386,
+      386, 386, 386, 386, 386, 386, 386, 387, 387, 387,
+      387, 387, 387, 387, 387, 387, 387, 387, 387, 387,
+      388, 388, 388, 389, 389, 389, 389, 389, 389, 389,
+      389, 389, 389, 390, 390, 390, 390, 390, 390, 390,
+      391, 391, 391, 391, 391, 392, 392, 392, 392, 393,
+      393, 393, 393, 393, 393, 393, 393, 393, 394, 395,
+      395, 395, 395, 395, 396, 397, 398, 398, 398, 398,
+      398, 398, 398, 399, 400, 401, 401, 401, 401, 401,
+      401, 401, 401, 401, 401, 401, 401, 401, 401, 401,
+      401, 402, 402, 402, 402, 402, 402, 402, 403, 403,
+      404, 405, 406, 406, 407, 407, 407, 408, 409, 409,
+      410, 411, 412, 413, 413, 413, 413, 414, 415, 416,
+      417, 417, 418, 419, 420, 421, 421, 422, 423, 424,
+      425, 426, 427, 427, 428, 428, 429, 430, 431, 432,
+      433, 434, 434, 435, 435, 436, 437, 438, 439, 440,
+      441, 442, 443, 443, 444, 444, 445, 445, 446, 447,
+      447, 448, 449, 450, 451, 452, 453, 454, 455, 456,
+      457, 457,
     };
 
     // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement
@@ -219,10 +1085,48 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 1514291543, 0, 0, 0, 1382577012,
-      0, 0, 0, 1378889776, 0, 1378890323, 1747990073, 0, 1378891576, 0,
-      1378890070, 0, 0, 0, 1378890325, 1378889800, 0, 0, 1380273231, 0,
-      0, 1378890295, 0, 1382376547,
+      0, 0, 0, 0, 0, 1514291543, 0, 0, 1378890838, 0,
+      0, 0, 0, 0, 1378889801, 1378890821, 0, 0, 0, 0,
+      1378890052, 0, 0, 1378889797, 0, 1382577012, 1378889781, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 1378889797, 0, 0, 0,
+      1382376564, 0, 0, 0, 1378889814, 0, 0, 0, 0, 0,
+      0, 0, 1378891597, 0, 0, 0, 0, 0, 0, 0,
+      0, 1378890818, 0, 0, 0, 0, 0, 0, 1378890817, 0,
+      0, 1378890296, 1378890295, 0, 1378890582, 0, 1378890053, 0, 0, 0,
+      0, 0, 0, 0, 0, 1378889811, 1381642290, 1378890057, 0, 1383429986,
+      0, 0, 0, 0, 0, 0, 0, 1378889801, 1378890569, 0,
+      1378890064, 1378889812, 0, 0, 1380074829, 0, 1378890070, 0, 0, 1378889776,
+      1378891079, 0, 0, 1378890323, 1378890068, 1378889776, 0, 1697656908, 0, 0,
+      0, 0, 0, 0, 0, 1378890834, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 1378890309, 0, 1747990073, 0,
+      0, 0, 0, 1378890838, 1378890822, 0, 0, 0, 0, 0,
+      1378890831, 0, 0, 1381183537, 1378890326, 0, 1378890832, 0, 0, 0,
+      0, 0, 1378891568, 1378891569, 1378891568, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 1378891076, 0, 1378890581, 0, 0,
+      0, 0, 1378892103, 1380074822, 0, 0, 0, 0, 0, 1378891587,
+      1378891576, 0, 0, 0, 1378891569, 0, 0, 0, 0, 0,
+      1378890057, 0, 1378889796, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 1378890055, 0, 0,
+      0, 1378890070, 0, 0, 1378890553, 0, 0, 0, 0, 0,
+      1378892103, 1378892104, 1378892104, 0, 0, 0, 0, 0, 0, 0,
+      1378890325, 0, 0, 0, 0, 0, 0, 0, 1381249332, 1381249077,
+      0, 0, 0, 1381249079, 1381642292, 0, 0, 0, 0, 1380074824,
+      0, 0, 0, 0, 1381642292, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 1378889800, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 1380273218, 1380273218, 0, 1380273239,
+      1380273231, 1380273231, 1380273228, 0, 1380273228, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 1380725041, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 1380469817, 0, 0, 1381249332, 1381249331, 0, 0, 0, 0,
+      0, 0, 0, 0, 1381642292, 0, 0, 1382970231, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 1378890802, 0, 0, 0, 0, 0, 0, 1383427685, 0,
+      0, 1380074822, 1380074838, 0, 0, 0, 0, 0, 0, 0,
+      0, 1414542386, 1378890569, 0, 0, 0, 0, 0, 0, 1414542386,
+      0, 0, 0, 0, 0, 1381582158, 0, 0, 1378890295, 0,
+      0, 1382376547, 0, 0, 0, 0, 0, 0,
     };
 
     internal static int[] ReqLvl = new int[]
@@ -231,10 +1135,48 @@ namespace WarcraftLegacies.Source.Ai
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 1, 0, 0, 0, 1,
-      0, 0, 0, 1, 0, 1, 1, 0, 1, 0,
-      1, 0, 0, 0, 1, 1, 0, 0, 1, 0,
-      0, 2, 0, 2,
+      0, 0, 0, 0, 0, 1, 0, 0, 1, 0,
+      0, 0, 0, 0, 2, 1, 0, 0, 0, 0,
+      1, 0, 0, 1, 0, 1, 1, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+      1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+      0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+      0, 1, 0, 0, 0, 0, 0, 0, 1, 0,
+      0, 1, 1, 0, 1, 0, 1, 0, 0, 0,
+      0, 0, 0, 0, 0, 2, 2, 1, 0, 1,
+      0, 0, 0, 0, 0, 0, 0, 1, 2, 0,
+      1, 1, 0, 0, 2, 0, 2, 0, 0, 1,
+      1, 0, 0, 1, 1, 1, 0, 1, 0, 0,
+      0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 2, 0, 1, 0,
+      0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
+      2, 0, 0, 1, 1, 0, 1, 0, 0, 0,
+      0, 0, 1, 2, 2, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 2, 0, 1, 0, 0,
+      0, 0, 1, 1, 0, 0, 0, 0, 0, 1,
+      1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+      2, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+      0, 1, 0, 0, 1, 0, 0, 0, 0, 0,
+      2, 1, 2, 0, 0, 0, 0, 0, 0, 0,
+      1, 0, 0, 0, 0, 0, 0, 0, 1, 2,
+      0, 0, 0, 1, 2, 0, 0, 0, 0, 2,
+      0, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 1, 1, 0, 1,
+      1, 1, 1, 0, 2, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 1, 0, 0, 2, 1, 0, 0, 0, 0,
+      0, 0, 0, 0, 1, 0, 0, 1, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 2, 0, 0, 0, 0, 0, 0, 1, 0,
+      0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+      0, 2, 1, 0, 0, 0, 0, 0, 0, 1,
+      0, 0, 0, 0, 0, 1, 0, 0, 2, 0,
+      0, 2, 0, 0, 0, 0, 0, 0,
     };
   }
 }

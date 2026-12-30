@@ -154,9 +154,14 @@ namespace WarcraftLegacies.Source.Ai
       return true;
     }
 
-    // Issue an order that costs resources for free: top up, order, restore. Returns WC3's accept/refuse.
+    // Issue an order that costs resources for free for perked bots; fair autopilot always pays its own resources.
     internal static bool FreeOrder(player p, unit u, int orderId, unit target = null)
     {
+      if (!SimpleBot.HasPerks(p))
+      {
+        return target == null ? IssueImmediateOrderById(u, orderId) : IssueTargetOrderById(u, orderId, target);
+      }
+
       var gold = GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD);
       var wood = GetPlayerState(p, PLAYER_STATE_RESOURCE_LUMBER);
       SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, gold + 10000);
@@ -184,6 +189,11 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         if (ev.IsHourglass && !SimpleBot.ControlsHourglass(p))
+        {
+          continue;
+        }
+
+        if (!ev.IsHourglass && !SimpleBot.HasPerks(p))
         {
           continue;
         }

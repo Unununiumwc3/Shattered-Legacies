@@ -410,7 +410,7 @@ namespace WarcraftLegacies.Source.Ai
     internal static void Request(player p)
     {
       var id = GetPlayerId(p);
-      if (id >= 0 && id < States.Length && States[id] != null && SimpleBot.IsBot(p))
+      if (id >= 0 && id < States.Length && States[id] != null && SimpleBot.IsBot(p) && SimpleBot.ControlsProduction(p))
       {
         // Respect a 6s throttle instead of resetting NextPlan = 0 on every event burst.
         var earliest = SimpleBot.Clock + 6f;
@@ -496,7 +496,7 @@ namespace WarcraftLegacies.Source.Ai
       }
       var id = GetPlayerId(p);
       var fac = p.GetPlayerData().Faction;
-      if (id < 0 || id >= 24 || fac == null)
+      if (id < 0 || id >= 24 || fac == null || !SimpleBot.ControlsProduction(p))
       {
         return;
       }

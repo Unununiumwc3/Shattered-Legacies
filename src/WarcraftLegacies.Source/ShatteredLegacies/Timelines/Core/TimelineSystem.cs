@@ -196,9 +196,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         Hourglass.Refresh(p);
       }
 
-      if (AiApi.IsBot(p) && AiApi.HasPerks(p) && AiApi.ControlsHourglass(p))
+      if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p))
       {
-        q.Decided.Progress = QuestProgress.Complete; // bots decide at once -> the quest completes
+        q.Decided.Progress = QuestProgress.Complete; // bots & Hourglass autopilot decide at once -> the quest completes
         return;
       }
 
@@ -375,7 +375,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           q.Trigger.Progress = QuestProgress.Complete;
         }
       }
-      else if (AiApi.IsBot(p) && AiApi.HasPerks(p) && AiApi.ControlsHourglass(p) && q.Decided.Progress != QuestProgress.Complete)
+      else if (AiApi.IsBot(p) && AiApi.ControlsHourglass(p) && q.Decided.Progress != QuestProgress.Complete)
       {
         q.Decided.Progress = QuestProgress.Complete;
       }

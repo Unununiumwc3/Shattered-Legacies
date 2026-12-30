@@ -181,10 +181,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var nextPts = ComputePointsForLevel(newLevel);
       if (nextPts > EarnedPoints)
       {
+        var gained = nextPts - EarnedPoints;
         EarnedPoints = nextPts;
         if (AdventurerState.IsHuman)
         {
-          Tell.NoteBrann("Talent point unlocked (" + I2S(UnspentPoints()) + " available)! Pick a talent in Explorers' League -> Talents.");
+          if (HeroBag.IsPatch3 && hero != null && GetUnitTypeId(hero) != 0)
+          {
+            for (var k = 0; k < gained; k++)
+            {
+              if (HeroBag.GrantTalentPoint(hero))
+              {
+                NativePointsGranted = true;
+              }
+            }
+          }
+
+          Tell.NoteBrann("Talent point unlocked (" + I2S(UnspentPoints()) + " available)! Pick a talent in your Backpack or Explorers' League -> Talents.");
         }
         else
         {
@@ -248,7 +260,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       return true;
     }
 
-    // Keeps level milestones in sync in case XP/level was modified externally.
+    // Keeps level milestones in sync and polls native Patch 3.0 talent abilities (AZ80..AZ8h)
+    // in case the player picked directly inside the 3.0 Backpack's Talent Tree tab.
     private static void TickSync()
     {
       var hero = AdventurerState.Hero;
@@ -261,6 +274,39 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (curLvl > LastProcessedLevel)
       {
         SyncForLevel(hero, curLvl);
+      }
+
+      if (!HeroBag.IsPatch3)
+      {
+        return;
+      }
+
+      BrannTalentDefs.EnsureIds();
+      var changed = false;
+      for (var r = 0; r < BrannTalentDefs.Rows; r++)
+      {
+        if (Chosen[r] >= 0) continue;
+        for (var c = 0; c < BrannTalentDefs.Cols; c++)
+        {
+          var idx = r * BrannTalentDefs.Cols + c;
+          if (GetUnitAbilityLevel(hero, BrannTalentDefs.AbilIds[idx]) > 0)
+          {
+            Chosen[r] = c;
+            changed = true;
+            if (AdventurerState.IsHuman)
+            {
+              Tell.NoteBrann("Talent learned: " + BrannTalentDefs.Names[idx] + " - " + BrannTalentDefs.ShortTips[idx]);
+            }
+
+            break;
+          }
+        }
+      }
+
+      if (changed)
+      {
+        ReapplyStaticStats(hero);
+        LeaguePanel.Refresh();
       }
     }
 
