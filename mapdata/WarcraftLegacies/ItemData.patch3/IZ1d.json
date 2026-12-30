@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AMEr"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Offhand (Relic): +6 Attack Damage, digging takes 1 s."
+      "Value": "Offhand (Relic): +6 Attack Damage, +4% Mana Efficiency, digging takes 1 s."
     }
   ]
 }

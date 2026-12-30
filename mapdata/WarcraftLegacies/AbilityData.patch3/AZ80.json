@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Attacks reduce Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players). Q deals +300 bonus Hero damage vs Bosses/Break Bars/Weak Points (+100 vs creeps, +40 vs players)."
+      "Value": "+3% Ability Speed. Attacks reduce Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players). Q deals +300 bonus Hero damage vs Bosses/Break Bars/Weak Points (+100 vs creeps, +40 vs players)."
     }
   ]
 }

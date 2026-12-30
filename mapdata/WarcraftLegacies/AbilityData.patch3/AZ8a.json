@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Explorer's Resilience"
+      "Value": "Glibb, Loyal Ape"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHealCannon.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Explorer's Resilience"
+      "Value": "Glibb, Loyal Ape"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Below 40% HP triggers Second Wind (heals 28% max HP over 6 s, cleanses slows, 65 s ICD). Also lifesteals 12% of damage vs Bosses, 10% vs creeps, and 4% vs players."
+      "Value": "+3% Spell Vamp, +3% Lifesteal. Keeps Explorer's Resilience (Second Wind below 40% HP + lifesteal). Calling your Bear also summons Glibb [Heal/Support], a ranged ape who heals allies 4% max HP every 3 s, cleanses every 9 s, and cheers for a 10% burst heal on Bear Stomp."
     }
   ]
 }

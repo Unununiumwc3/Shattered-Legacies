@@ -2376,14 +2376,19 @@ SIM.suites["kit_equip"] = function()
   SIM.assert(BlzGetUnitAbilityCooldownRemaining(hero, FourCC("AZ74")) == 0, "Titan Key without boss refunds cooldown")
   ADV.Equipment.Loadout.UnequipSlot(hero, 7) -- clear Flail of the Deep
 
-  -- 2b) Brann Talent Tree: Relic Savant auto-ranks, 3-tier Boss/Creep/Player scaling, utility & reset
+  -- 2b) Brann Talent Tree: Relic Savant auto-ranks, Lv 3/6/9/12/15/18 + boss early point, 3-tier scaling, reset
   ADV.Brann.BrannTalents.ResetForTest()
   ADV.AdventurerState.RelicSavantRank = 0
   SIM.assert(ADV.Brann.BrannTalents.ComputeSavantRankForLevel(15) == 4, "Relic Savant reaches rank 4 at Lv 15")
-  SIM.assert(ADV.Brann.BrannTalents.ComputePointsForLevel(16) == 6, "6 talent points earned by Lv 16")
-  ADV.Brann.BrannTalents.SyncForLevel(hero, 16)
+  SIM.assert(ADV.Brann.BrannTalents.ComputePointsForLevel(3) == 1, "1st talent point earned at Lv 3")
+  SIM.assert(ADV.Brann.BrannTalents.ComputePointsForLevel(18) == 6, "6 talent points earned by Lv 18")
+  ADV.Brann.BrannTalents.SyncForLevel(hero, 15)
   SIM.assert(ADV.AdventurerState.RelicSavantRank == 4, "SyncForLevel auto-ranked Relic Savant to 4")
-  SIM.assert(ADV.Brann.BrannTalents.UnspentPoints() == 6, "SyncForLevel granted 6 talent points")
+  SIM.assert(ADV.Brann.BrannTalents.UnspentPoints() == 5, "SyncForLevel granted 5 talent points by Lv 15")
+  ADV.Brann.BrannTalents.GrantBossBonusPoint(hero, "Ironaya")
+  SIM.assert(ADV.Brann.BrannTalents.UnspentPoints() == 6, "Boss defeat granted +1 early talent point (6 total)")
+  ADV.Brann.BrannTalents.SyncForLevel(hero, 18)
+  SIM.assert(ADV.Brann.BrannTalents.UnspentPoints() == 6, "Total earned points cap cleanly at 6")
   SIM.assert(ADV.Brann.BrannTalents.Pick(hero, 1, 0, false), "Picked Crack the Shell (Row 2 Col 1)")
   SIM.assert(ADV.Brann.BrannTalents.Pick(hero, 1, 1, false) == false, "Cannot pick second talent in same row")
   local mBoss = ADV.Brann.BrannTalentHooks.ComputeOutgoingTalentMultPure(true, false, false, true, true, 5, true, true, false)

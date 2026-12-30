@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ALs3"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Offhand (Relic, Active [D]): Hits creeps within 250 (no Break Bar pip)."
+      "Value": "Offhand (Relic, Active [D]): +3% Lifesteal. Hits creeps within 250 (no Break Bar pip)."
     }
   ]
 }

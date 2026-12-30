@@ -665,10 +665,13 @@ hZj5	main	used	unit	V0-L7R-0N (empty)	(Titan)	hmtt	human	units\human\WarWagon\Wa
 hZj6	main	used	unit	Wreck of V0-L7R-0N	(Titan Wreck)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSteamTank.blp	-	-	-	-	-	-	Avul	hcas
 hZj7	main	used	unit	Expedition Beacon	(Brann)	oeye	human	units\orc\WatcherWard\WatcherWard.mdl	stock	ReplaceableTextures\CommandButtons\BTNFlare.blp	-	-	-	-	-	-	AZj7,Adt1,Aeth	-
 hZj9	main	used	unit	Brann Bronzebeard	(Gryphon)	hgry	human	war3mapImported\BrannGryphon.mdl	main	ReplaceableTextures\CommandButtons\BTNBrannGryphon.blp	-	-	-	-	-	-	AZjj	hcas
-hZja	main	used	unit	Titan Watcher	(Brann)	ngst	human	units\creeps\GolemStatue\GolemStatue	stock	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	-	-	-	-	-	-	AZj6	-
+hZja	main	used	unit	Bronzebeard's Brown Bear	(Brann Tank)	ngz1	human	units\creeps\GrizzlyBear\GrizzlyBear	stock	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	-	-	-	-	-	-	AZj6,AZjn,AZjq,AZjr,AZjs	-
 hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	AZ5t,AZ5u,AZ5v,Aall,Apit,Asid,Avul	-
 hZjg	main	used	building	Travel Master	(Brann)	nmrk	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
 hZjh	main	used	unit	Survey Marker	(Brann)	oeye	human	Objects\InventoryItems\TreasureChest\treasurechest.mdl	stock	ReplaceableTextures\CommandButtons\BTNSpy.blp	-	-	-	-	-	-	Aeth,Avul	-
+hZjm	main	used	unit	Clockwork Guardian	(Brann Utility)	ngst	human	war3mapImported\Unit_DwarfGolem.mdl	main	ReplaceableTextures\CommandButtons\BTNShredderStomp.blp	-	-	-	-	-	-	AZj6,Adt1	-
+hZjn	main	used	unit	Devilsaur	(Brann Epic Egg)	ngst	human	war3mapImported\DireHornGreen.mdl	main	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	AZj6	-
+hZjo	main	used	unit	Glibb	(Brann Support)	nsqt	human	units\creeps\Sasquatch\Sasquatch	stock	ReplaceableTextures\CommandButtons\BTNSasquatch.blp	-	-	-	-	-	-	AZj6	-
 hZjt	main	used	unit	Test Titan Chassis	(bt1)	hmtt	human	units\human\WarWagon\WarWagon	stock	ReplaceableTextures\CommandButtons\BTNSeigeEngine.blp	-	-	-	-	-	-	AZe2	hcas
 hZjw	main	used	unit	Ward Stone	(TH-3)	oeye	human	units\orc\StasisTotem\StasisTotem.mdl	stock	ReplaceableTextures\CommandButtons\BTNStasisTrap.blp	-	-	-	-	-	-	-	-
 hZk0	main	used	building	Intercontinental Artillery	(goblin)	hwtw	human	war3mapImported\GoblinTinkerTurret_Artillery.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfTurret.blp	-	oZke	-	-	-	-	A0RH	RZk6

@@ -1,0 +1,104 @@
+{
+  "OldId": "Awrs",
+  "NewId": "AZjs",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Earthshaker Slam"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Bronzebeard's Bear Lv 3)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "A"
+    },
+    {
+      "Id": "Wrs1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 125.0
+    },
+    {
+      "Id": "aare",
+      "Level": 1,
+      "Type": 2,
+      "Value": 300.0
+    },
+    {
+      "Id": "adur",
+      "Level": 1,
+      "Type": 2,
+      "Value": 2.5
+    },
+    {
+      "Id": "ahdu",
+      "Level": 1,
+      "Type": 2,
+      "Value": 1.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 16.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "atar",
+      "Level": 1,
+      "Type": 3,
+      "Value": "ground,enemy,neutral,organic,mechanical"
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Earthshaker Slam [|cffffcc00A|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Unlocked at Level 3: slams the earth for 125 damage, stunning nearby creeps for 2.5 s (1.0 s vs heroes)."
+    }
+  ]
+}

@@ -603,7 +603,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         for (var k = 0; k < 4; k++)
         {
           var a = k * 1.570796f;
-          var e = CreateUnit(AdventurerState.Owner, AdventurerConfig.WatcherUnitId,
+          var e = CreateUnit(AdventurerState.Owner, AdventurerConfig.EarthenAllyUnitId,
             enc.HomeX + 260f * Cos(a), enc.HomeY + 260f * Sin(a), 270f);
           BlzSetUnitName(e, "Earthen Ally");
           BlzSetUnitMaxHP(e, 900);

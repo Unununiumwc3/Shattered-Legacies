@@ -1174,6 +1174,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           AddHeroXP(AdventurerState.Hero, xp, true);
         }
 
+        Brann.BrannTalents.GrantBossBonusPoint(AdventurerState.Hero, enc.Name);
+
         if (enc.CoreItemId != 0)
         {
           var core = CreateItem(enc.CoreItemId, bx, by);

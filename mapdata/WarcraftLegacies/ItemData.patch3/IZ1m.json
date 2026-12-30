@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AIEq"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): Enemies within 250 miss for 1.0-1.5 s (60 s cd)."
+      "Value": "Trinket (Active): +2% Evasion. Enemies within 250 miss for 1.0-1.5 s (60 s cd)."
     }
   ]
 }

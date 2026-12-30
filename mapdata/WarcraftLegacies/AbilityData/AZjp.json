@@ -1,0 +1,76 @@
+{
+  "OldId": "Aslo",
+  "NewId": "AZjp",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Companion Slow"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Dummy)"
+    },
+    {
+      "Id": "Slo1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.3
+    },
+    {
+      "Id": "Slo2",
+      "Level": 1,
+      "Pointer": 2,
+      "Type": 2,
+      "Value": 0.3
+    },
+    {
+      "Id": "adur",
+      "Level": 1,
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Id": "ahdu",
+      "Level": 1,
+      "Type": 2,
+      "Value": 2.5
+    },
+    {
+      "Id": "aran",
+      "Level": 1,
+      "Type": 2,
+      "Value": 99999.0
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "atar",
+      "Level": 1,
+      "Type": 3,
+      "Value": "air,ground,enemy,neutral,organic,mechanical"
+    }
+  ]
+}

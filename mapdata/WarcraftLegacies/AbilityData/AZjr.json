@@ -1,0 +1,83 @@
+{
+  "OldId": "Assk",
+  "NewId": "AZjr",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "areq",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Thick Dwarven Hide"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Bronzebeard's Bear Lv 2)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "Ssk1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 100.0
+    },
+    {
+      "Id": "Ssk2",
+      "Level": 1,
+      "Pointer": 2,
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Id": "Ssk3",
+      "Level": 1,
+      "Pointer": 3,
+      "Type": 2,
+      "Value": 18.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Thick Dwarven Hide"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Unlocked at Level 2: reduces all incoming attack damage by 18 (to a minimum of 4)."
+    }
+  ]
+}

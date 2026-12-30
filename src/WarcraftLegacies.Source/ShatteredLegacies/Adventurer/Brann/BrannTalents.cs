@@ -15,12 +15,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
     internal static int[] Chosen = { -1, -1, -1, -1, -1, -1 }; // 0..2 per row, -1 = unpicked
     internal static int EarnedPoints;
+    internal static int BossBonusPoints;
     internal static int LastProcessedLevel = 1;
     internal static bool NativePointsGranted;
 
     private static trigger _levelTrig;
     private static AiRepeat _syncTask;
     private static bool _appliedGritArmor;
+    private static bool[] _appliedStats = new bool[BrannTalentDefs.Count];
+    private static bool _presBear;
+    private static bool _presDevilsaur;
+    private static bool _presGlibb;
+    private static bool _presClockwork;
 
     internal static void Setup()
     {
@@ -76,6 +82,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     internal static bool IsRowUnlocked(int row)
     {
       if (row < 0 || row >= BrannTalentDefs.Rows) return false;
+      if (EarnedPoints > row) return true;
       var hero = AdventurerState.Hero;
       var lvl = hero != null && GetUnitTypeId(hero) != 0 ? GetHeroLevel(hero) : LastProcessedLevel;
       return lvl >= BrannTalentDefs.UnlockLevels[row];
@@ -178,34 +185,58 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
       }
 
-      var nextPts = ComputePointsForLevel(newLevel);
+      var nextPts = ComputePointsForLevel(newLevel) + BossBonusPoints;
+      if (nextPts > BrannTalentDefs.Rows)
+      {
+        nextPts = BrannTalentDefs.Rows;
+      }
+
       if (nextPts > EarnedPoints)
       {
         var gained = nextPts - EarnedPoints;
         EarnedPoints = nextPts;
-        if (AdventurerState.IsHuman)
-        {
-          if (HeroBag.IsPatch3 && hero != null && GetUnitTypeId(hero) != 0)
-          {
-            for (var k = 0; k < gained; k++)
-            {
-              if (HeroBag.GrantTalentPoint(hero))
-              {
-                NativePointsGranted = true;
-              }
-            }
-          }
-
-          Tell.NoteBrann("Talent point unlocked (" + I2S(UnspentPoints()) + " available)! Pick a talent in your Backpack or Explorers' League -> Talents.");
-        }
-        else
-        {
-          ApplyBotPicks(hero);
-        }
+        GrantPointsToHero(hero, gained, "Talent point unlocked (" + I2S(UnspentPoints()) + " available)! Pick a talent in your Backpack or Explorers' League -> Talents.");
       }
 
       LastProcessedLevel = newLevel;
       LeaguePanel.Refresh();
+    }
+
+    // Defeating a boss accelerates Brann's talent progression (+1 early point, capped at 6 total rows).
+    internal static void GrantBossBonusPoint(unit hero, string bossName)
+    {
+      BossBonusPoints++;
+      if (EarnedPoints >= BrannTalentDefs.Rows)
+      {
+        return;
+      }
+
+      EarnedPoints++;
+      GrantPointsToHero(hero, 1, bossName + " defeated: +1 early Talent point (" + I2S(UnspentPoints()) + " available)!");
+      LeaguePanel.Refresh();
+    }
+
+    private static void GrantPointsToHero(unit hero, int gained, string msg)
+    {
+      if (AdventurerState.IsHuman)
+      {
+        if (HeroBag.IsPatch3 && hero != null && GetUnitTypeId(hero) != 0)
+        {
+          for (var k = 0; k < gained; k++)
+          {
+            if (HeroBag.GrantTalentPoint(hero))
+            {
+              NativePointsGranted = true;
+            }
+          }
+        }
+
+        Tell.NoteBrann(msg);
+      }
+      else
+      {
+        ApplyBotPicks(hero);
+      }
     }
 
     private static void OnHeroLevelUp()
@@ -308,6 +339,59 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         ReapplyStaticStats(hero);
         LeaguePanel.Refresh();
       }
+
+      SyncCompanionPresence(hero);
+    }
+
+    internal static void SyncCompanionPresence(unit hero)
+    {
+      if (!HeroBag.IsPatch3 || hero == null || GetUnitTypeId(hero) == 0)
+      {
+        return;
+      }
+
+      BrannTalentDefs.EnsureIds();
+      AdventurerConfig.EnsureIds();
+      var hx = GetUnitX(hero);
+      var hy = GetUnitY(hero);
+      var r2 = 900f * 900f;
+      var w1 = AdventurerState.WatcherUnit;
+      var w2 = AdventurerState.WatcherUnit2;
+
+      var wantBear = AdventurerUtil.IsAlive(w1) && AdventurerUtil.DistSq(hx, hy, GetUnitX(w1), GetUnitY(w1)) <= r2;
+      var w2Near = AdventurerUtil.IsAlive(w2) && AdventurerUtil.DistSq(hx, hy, GetUnitX(w2), GetUnitY(w2)) <= r2;
+      var w2Type = w2Near ? GetUnitTypeId(w2) : 0;
+      var wantDino = w2Type == AdventurerConfig.DevilsaurUnitId;
+      var wantGlibb = w2Type == AdventurerConfig.GlibbUnitId;
+      var wantClock = w2Type == AdventurerConfig.ClockworkUnitId;
+
+      if (wantBear != _presBear)
+      {
+        if (wantBear) UnitAddAbility(hero, BrannTalentDefs.PresenceBearId);
+        else UnitRemoveAbility(hero, BrannTalentDefs.PresenceBearId);
+        _presBear = wantBear;
+      }
+
+      if (wantDino != _presDevilsaur)
+      {
+        if (wantDino) UnitAddAbility(hero, BrannTalentDefs.PresenceDevilsaurId);
+        else UnitRemoveAbility(hero, BrannTalentDefs.PresenceDevilsaurId);
+        _presDevilsaur = wantDino;
+      }
+
+      if (wantGlibb != _presGlibb)
+      {
+        if (wantGlibb) UnitAddAbility(hero, BrannTalentDefs.PresenceGlibbId);
+        else UnitRemoveAbility(hero, BrannTalentDefs.PresenceGlibbId);
+        _presGlibb = wantGlibb;
+      }
+
+      if (wantClock != _presClockwork)
+      {
+        if (wantClock) UnitAddAbility(hero, BrannTalentDefs.PresenceClockworkId);
+        else UnitRemoveAbility(hero, BrannTalentDefs.PresenceClockworkId);
+        _presClockwork = wantClock;
+      }
     }
 
     internal static void ReapplyStaticStats(unit hero)
@@ -324,6 +408,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var cur = BlzGetUnitRealField(hero, UNIT_RF_DEFENSE);
         BlzSetUnitRealField(hero, UNIT_RF_DEFENSE, cur + (wantArmor ? 6f : -6f));
         _appliedGritArmor = wantArmor;
+      }
+
+      // Modest native Patch 3.0 secondary stat passives (100% distinct IDs per talent, reflected in ASde)
+      if (HeroBag.IsPatch3)
+      {
+        BrannTalentDefs.EnsureIds();
+        for (var i = 0; i < BrannTalentDefs.Count; i++)
+        {
+          var want = Has(i);
+          if (want == _appliedStats[i]) continue;
+          var idA = BrannTalentDefs.StatIdsA[i];
+          var idB = BrannTalentDefs.StatIdsB[i];
+          if (want)
+          {
+            if (idA != 0) UnitAddAbility(hero, idA);
+            if (idB != 0) UnitAddAbility(hero, idB);
+          }
+          else
+          {
+            if (idA != 0) UnitRemoveAbility(hero, idA);
+            if (idB != 0) UnitRemoveAbility(hero, idB);
+          }
+
+          _appliedStats[i] = want;
+        }
       }
 
       // Trailblazer move speed flows through SaddleUp.FootMoveSpeed
@@ -423,9 +532,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       EarnedPoints = 0;
+      BossBonusPoints = 0;
       LastProcessedLevel = 1;
       NativePointsGranted = false;
       _appliedGritArmor = false;
+      for (var i = 0; i < _appliedStats.Length; i++)
+      {
+        _appliedStats[i] = false;
+      }
+
+      _presBear = false;
+      _presDevilsaur = false;
+      _presGlibb = false;
+      _presClockwork = false;
       BrannTalentHooks.ResetRuntimeState();
     }
   }

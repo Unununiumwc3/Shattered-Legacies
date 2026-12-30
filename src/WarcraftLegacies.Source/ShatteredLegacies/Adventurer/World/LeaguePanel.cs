@@ -155,7 +155,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       Built = true;
       var ui = originframetype.GameUI.GetOriginFrame(0);
-      _root = new Frame("BoxedText", ui, 10, _nextCtx++) { Width = PanelWidth, Height = PanelHeight, Visible = false };
+      _root = new Frame("ArtifactMenuBackdrop", ui, 10, _nextCtx++) { Width = PanelWidth, Height = PanelHeight, Visible = false };
       _root.SetAbsPoint(framepointtype.TopLeft, LeftX, TopY);
       _root.ReapplySize();
 
@@ -288,7 +288,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static TextFrame MakeText(Frame parent, float x, float y, float w, float h)
     {
-      var t = new TextFrame("TrackerLeft", parent, 0, _nextCtx++) { Width = w, Height = h, Text = "", Visible = true };
+      var t = new TextFrame("ArtifactItemOwnerText", parent, 0, _nextCtx++) { Width = w, Height = h, Text = "", Visible = true };
       t.SetPoint(framepointtype.TopLeft, parent, framepointtype.TopLeft, x, y);
       t.IgnoreMouse();
       return t;

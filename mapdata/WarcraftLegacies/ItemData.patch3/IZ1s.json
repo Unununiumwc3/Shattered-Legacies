@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AImq"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): Next Survey reveals the exact spot (180-120 s cd)."
+      "Value": "Trinket (Active): +2% Mana Efficiency. Next Survey reveals the exact spot (180-120 s cd)."
     }
   ]
 }

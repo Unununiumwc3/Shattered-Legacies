@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Twin Watchers"
+      "Value": "Clockwork Guardian"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Twin Watchers"
+      "Value": "Clockwork Guardian"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Awaken Titan Watcher summons 2 Watchers, each with 70% HP and 70% damage. Both block boss beams, and only the first Slam strips Break Bar pips."
+      "Value": "+5% Ability Speed, +6% Mana Efficiency. Calling your Bear also summons a Clockwork Guardian [Utility] with True Sight, a second boss-beam blocker, Static Field 30% slow pulses every 6 s, and EMP Shock on Bear Stomp."
     }
   ]
 }

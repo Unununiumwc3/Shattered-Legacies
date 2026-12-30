@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACSe"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Gloves (Relic): +12% Attack Speed, runes and marks 1 s faster."
+      "Value": "Gloves (Relic): +12% Attack Speed, +3% Critical Chance, runes and marks 1 s faster."
     }
   ]
 }

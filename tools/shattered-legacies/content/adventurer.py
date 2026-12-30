@@ -141,16 +141,16 @@ def write_abilities():
         ], TEXT),
     ])
 
-    # AZj3: R -- Awaken Titan Watcher (hero ANcl, 3 levels at 6 / 12 / 18)
+    # AZj3: R -- Call Bronzebeard's Bear (hero ANcl, 3 levels at 6 / 12 / 18)
     write_obj("AbilityData", "AZj3", "ANcl", [
         field("aher", 1), field("alev", 3), field("arlv", 6), field("alsk", 6),
-        field("anam", "Awaken Titan Watcher", TEXT), field("ansf", "(Brann)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", TEXT),
-        field("arar", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", TEXT),
+        field("anam", "Call Bronzebeard's Bear", TEXT), field("ansf", "(Brann)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
+        field("arar", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
         field("abpx", 3), field("abpy", 2), field("arpx", 3), field("arpy", 0),
         field("ahky", "R", TEXT), field("arhk", "R", TEXT),
-        field("aret", "Learn Awaken Titan Watcher - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Awakens a Titan Watcher for 40 seconds that blocks boss beams behind it and can cast Slam once to break a Break Bar pip or stun creeps. Deals 50% damage to player units and none to structures.|n|n|cffffcc00Level 1|r - 1200 HP, 30 damage, 150 s cooldown.|n|cffffcc00Level 2|r - 2000 HP, 45 damage, 135 s cooldown.|n|cffffcc00Level 3|r - 2800 HP, 60 damage, 120 s cooldown.", TEXT),
+        field("aret", "Learn Call Bronzebeard's Bear - [|cffffcc00Level %d|r]", TEXT),
+        field("arut", "Calls Bronzebeard's Brown Bear for 40 seconds to tank, block boss beams, and cast Bear Stomp once (breaks a Break Bar pip or stuns creeps). Grows stronger and larger with each level. Deals 50% damage to player units and none to structures.|n|n|cffffcc00Level 1|r - 1200 HP, 30 dmg, 5 armor, Bear Taunt & Stout Brew self-heal (150 s CD).|n|cffffcc00Level 2|r - 2000 HP, 45 dmg, 7 armor, larger size & Thick Dwarven Hide damage reduction (135 s CD).|n|cffffcc00Level 3|r - 2800 HP, 60 dmg, 9 armor, giant size & Earthshaker Slam AoE stun (120 s CD).", TEXT),
         *per_level("Ncl1", [0.0] * 3, UNREAL, 1),
         *per_level("Ncl2", [2] * 3, INT, 2),       # point target
         *per_level("Ncl3", [1] * 3, INT, 3),
@@ -160,10 +160,14 @@ def write_abilities():
         *per_level("aran", [500.0] * 3, UNREAL),
         *per_level("acdn", [150.0, 135.0, 120.0], UNREAL),
         *per_level("amcs", [100, 125, 150], INT),
-        *per_level("atp1", [f"Awaken Titan Watcher - [|cffffcc00Level {i}|r]" for i in range(1, 4)], TEXT),
+        *per_level("atp1", [f"Call Bronzebeard's Bear - [|cffffcc00Level {i}|r]" for i in range(1, 4)], TEXT),
         *per_level("aub1", [
-            f"Summons a Titan Watcher ({hp} HP, {dmg} damage) for 40 seconds. Blocks boss beams behind it and can Slam once."
-            for hp, dmg in ((1200, 30), (2000, 45), (2800, 60))
+            f"Calls Bronzebeard's Brown Bear ({hp} HP, {dmg} dmg, {arm} armor) for 40 s. Blocks boss beams, has {extra}, and can Bear Stomp once."
+            for hp, dmg, arm, extra in (
+                (1200, 30, 5, "Taunt and Stout Brew self-heal"),
+                (2000, 45, 7, "Taunt, Stout Brew and Thick Dwarven Hide"),
+                (2800, 60, 9, "Taunt, Stout Brew, Thick Hide and Earthshaker Slam"),
+            )
         ], TEXT),
     ])
 
@@ -193,17 +197,77 @@ def write_abilities():
         field("aub1", "Restores 200 life and 60 mana over 10 s (250 life / 75 mana with League Quartermaster). Taking damage interrupts the sip. Refills at any League Workshop.", TEXT, 1),
     ])
 
-    # AZjn: Watcher Provoke (ANta Taunt for Ancient Vigil talent; forces creeps within 500 to attack Watcher)
+    # AZjn: Bear Taunt (ANta active on Bronzebeard's Bear from Level 1; forces nearby enemies within 500 to attack the Bear)
     write_obj("AbilityData", "AZjn", "ANta", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Watcher Provoke", TEXT), field("ansf", "(Brann Talent)", TEXT),
+        field("anam", "Bear Taunt", TEXT), field("ansf", "(Bronzebeard's Bear)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNTaunt.blp", TEXT),
-        field("abpx", 0), field("abpy", -11),
-        field("acdn", 8.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("abpx", 1), field("abpy", 2), field("ahky", "W", TEXT),
+        field("acdn", 12.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("aare", 500.0, UNREAL, 1),
         field("atar", "enemies,ground,neutral", TEXT, 1),
-        field("atp1", "Provoke", TEXT, 1),
-        field("aub1", "Forces nearby neutral creeps within 500 to attack the Titan Watcher.", TEXT, 1),
+        field("atp1", "Bear Taunt [|cffffcc00W|r]", TEXT, 1),
+        field("aub1", "Roars to force nearby enemies within 500 to attack Bronzebeard's Bear.", TEXT, 1),
+    ])
+
+    # AZjq: Stout Brew (Bear Lv 1 dwarven self-heal, instant ANcl -> scripted 20% max HP heal over 6 s)
+    write_obj("AbilityData", "AZjq", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Stout Brew", TEXT), field("ansf", "(Bronzebeard's Bear)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNStrongDrink.blp", TEXT),
+        field("abpx", 2), field("abpy", 2), field("ahky", "E", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "barkskin", TEXT, 1, 6),
+        field("acdn", 18.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Stout Brew [|cffffcc00E|r]", TEXT, 1),
+        field("aub1", "Drinks from Brann's dwarven keg, restoring 20% of Bronzebeard's Bear's maximum life over 6 seconds.", TEXT, 1),
+    ])
+
+    # AZjr: Thick Dwarven Hide (Bear Lv 2 passive Assk Hardened Skin: -18 flat attack damage, min 4)
+    write_obj("AbilityData", "AZjr", "Assk", [
+        field("aher", 0), field("alev", 1),
+        field("arac", "human", TEXT), field("areq", "", TEXT),
+        field("anam", "Thick Dwarven Hide", TEXT), field("ansf", "(Bronzebeard's Bear Lv 2)", TEXT),
+        field("aart", "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp", TEXT),
+        field("abpx", 3), field("abpy", 2),
+        field("Ssk1", 100.0, UNREAL, 1, 1),
+        field("Ssk2", 4.0, UNREAL, 1, 2),
+        field("Ssk3", 18.0, UNREAL, 1, 3),
+        field("atp1", "Thick Dwarven Hide", TEXT, 1),
+        field("aub1", "Unlocked at Level 2: reduces all incoming attack damage by 18 (to a minimum of 4).", TEXT, 1),
+    ])
+
+    # AZjs: Earthshaker Slam (Bear Lv 3 active Awrs War Stomp: 125 dmg + 2.5 s creep / 1.0 s hero stun in 300 AoE)
+    write_obj("AbilityData", "AZjs", "Awrs", [
+        field("aher", 0), field("alev", 1),
+        field("arac", "human", TEXT),
+        field("anam", "Earthshaker Slam", TEXT), field("ansf", "(Bronzebeard's Bear Lv 3)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp", TEXT),
+        field("abpx", 0), field("abpy", 1), field("ahky", "A", TEXT),
+        field("Wrs1", 125.0, UNREAL, 1, 1),
+        field("aare", 300.0, UNREAL, 1),
+        field("adur", 2.5, UNREAL, 1),
+        field("ahdu", 1.0, UNREAL, 1),
+        field("acdn", 16.0, UNREAL, 1),
+        field("amcs", 0, INT, 1),
+        field("atar", "ground,enemy,neutral,organic,mechanical", TEXT, 1),
+        field("atp1", "Earthshaker Slam [|cffffcc00A|r]", TEXT, 1),
+        field("aub1", "Unlocked at Level 3: slams the earth for 125 damage, stunning nearby creeps for 2.5 s (1.0 s vs heroes).", TEXT, 1),
+    ])
+
+    # AZjp: Companion Slow Dummy (Aslo: 30% MS/AS slow for 4 s / 2.5 s heroes; Clockwork Static Field & Bond Stomp slow)
+    write_obj("AbilityData", "AZjp", "Aslo", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Companion Slow", TEXT), field("ansf", "(Brann Dummy)", TEXT),
+        field("Slo1", 0.30, UNREAL, 1, 1),
+        field("Slo2", 0.30, UNREAL, 1, 2),
+        field("adur", 4.0, UNREAL, 1),
+        field("ahdu", 2.5, UNREAL, 1),
+        field("aran", 99999.0, UNREAL, 1),
+        field("acdn", 0.0, UNREAL, 1),
+        field("amcs", 0, INT, 1),
+        field("atar", "air,ground,enemy,neutral,organic,mechanical", TEXT, 1),
     ])
 
     # AZjo: Explorer's Banner Aura (AOae Endurance Aura on Beacon: +15% ally attack speed in Beacon light)
@@ -248,18 +312,18 @@ def write_abilities():
         field("aub1", "Lands Brann Bronzebeard on clear walkable ground (8 s cooldown before mounting again).", TEXT, 1),
     ])
 
-    # AZj6: Watcher Slam (unit ANcl, 1 level, instant)
+    # AZj6: Bear Stomp (unit ANcl, 1 level, instant)
     write_obj("AbilityData", "AZj6", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Titan Slam", TEXT), field("ansf", "(Titan Watcher)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp", TEXT),
+        field("anam", "Bear Stomp", TEXT), field("ansf", "(Brann Companion)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp", TEXT),
         field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
-        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "stomp", TEXT, 1, 6),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "thunderclap", TEXT, 1, 6),
         field("acdn", 45.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Titan Slam [|cffffcc00Q|r]", TEXT, 1),
-        field("aub1", "Once per summon, slams the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second.", TEXT, 1),
+        field("atp1", "Bear Stomp [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Once per summon, stomps the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second.", TEXT, 1),
     ])
 
     # AZjk: Brann-side Recall [W] (hidden while AZj1 is off cooldown; shown in slot (1,2) while Beacon burns & AZj1 on CD)
@@ -276,18 +340,18 @@ def write_abilities():
         field("aub1", "Channels 4 s to teleport Brann back to his active Expedition Beacon (up to 3000 range). Any damage cancels it.", TEXT, 1),
     ])
 
-    # AZjl: Brann-side Titan Slam [R] (hidden when Watcher absent/used; shown in slot (3,2) while Watcher lives & Slam unused)
+    # AZjl: Brann-side Bear Stomp [R] (hidden when companion absent/used; shown in slot (3,2) while alive & Stomp unused)
     write_obj("AbilityData", "AZjl", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Titan Slam", TEXT), field("ansf", "(Brann R)", TEXT),
-        field("aart", "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp", TEXT),
+        field("anam", "Bear Stomp", TEXT), field("ansf", "(Brann R)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp", TEXT),
         field("abpx", 3), field("abpy", 2), field("ahky", "R", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "roar", TEXT, 1, 6),
         field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Titan Slam [|cffffcc00R|r]", TEXT, 1),
-        field("aub1", "Commands your Titan Watcher to slam the ground, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps.", TEXT, 1),
+        field("atp1", "Bear Stomp [|cffffcc00R|r]", TEXT, 1),
+        field("aub1", "Commands Bronzebeard's Bear to stomp, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect.", TEXT, 1),
     ])
 
     # AZj7: Beacon Recall (on Expedition Beacon hZj7, unit ANcl, 1 level, instant)
@@ -563,16 +627,64 @@ def write_units():
     ])
 
     # hZja: Titan Watcher (Brann's own unit type per B 9.2)
-    write_obj("UnitData", "hZja", "ngst", [
-        field("unam", "Titan Watcher", TEXT), field("unsf", "(Brann)", TEXT),
+    # hZja: Bronzebeard's Brown Bear (Tank Ultimate; scales HP, dmg, armor, model size and abilities with R level 1/2/3)
+    write_obj("UnitData", "hZja", "ngz1", [
+        field("unam", "Bronzebeard's Brown Bear", TEXT), field("unsf", "(Brann Tank)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 1200), field("ua1b", 30), field("udef", 5),
-        field("usid", 600), field("usin", 600), field("umvs", 270),
+        field("usid", 600), field("usin", 600), field("umvs", 285),
+        field("uabi", "AZj6,AZjn,AZjq,AZjr,AZjs", TEXT),
+        field("umdl", "units\\creeps\\GrizzlyBear\\GrizzlyBear", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp", TEXT),
+        field("usnd", "GrizzlyBear", TEXT),
+        field("usca", 1.0, REAL),
+        field("utub", "The Bronzebeard family grizzly bear. Tanks, blocks boss beams, and unlocks Taunt, Stout Brew, Thick Dwarven Hide (Lv 2) and Earthshaker Slam (Lv 3).", TEXT),
+    ])
+
+    # hZjm: Clockwork Guardian (Row 4 Col 3 Utility/Control specialist alongside the Bear)
+    write_obj("UnitData", "hZjm", "ngst", [
+        field("unam", "Clockwork Guardian", TEXT), field("unsf", "(Brann Utility)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 900), field("ua1b", 22), field("udef", 9),
+        field("usid", 800), field("usin", 800), field("umvs", 275),
+        field("uabi", "Adt1,AZj6", TEXT),
+        field("umdl", "war3mapImported\\Unit_DwarfGolem.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp", TEXT),
+        field("usca", 0.85, REAL),
+        field("utub", "Dwarven utility construct summoned alongside Bronzebeard's Bear. Reveals invisible units (True Sight), blocks boss beams, slows enemies with Static Field, and triggers EMP Shock on Bear Stomp.", TEXT),
+    ])
+
+    # hZjn: Devilsaur (Row 4 Col 1 Damage specialist hatched from Brann's Epic Egg alongside the Bear)
+    write_obj("UnitData", "hZjn", "ngst", [
+        field("unam", "Devilsaur", TEXT), field("unsf", "(Brann Epic Egg)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 660), field("ua1b", 35), field("ua1c", 1.25, UNREAL), field("udef", 3),
+        field("usid", 700), field("usin", 700), field("umvs", 315),
         field("uabi", "AZj6", TEXT),
-        field("umdl", "units\\creeps\\GolemStatue\\GolemStatue", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", TEXT),
-        field("usca", 0.9, REAL),
-        field("utub", "An awakened Titan construct. Blocks boss beams behind it and can cast Titan Slam once per summon.", TEXT),
+        field("umdl", "war3mapImported\\DireHornGreen.mdl", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNHatchingEgg.blp", TEXT),
+        field("usnd", "KotoBeastNoRider", TEXT),
+        field("usca", 0.85, REAL),
+        field("utub", "Hatched from Brann's Epic Egg alongside Bronzebeard's Bear. Fast high-damage bruiser whose bites inflict Savage Rend (+15% PvE / +8% PvP damage taken) and unleashes Primal Bite on Bear Stomp.", TEXT),
+    ])
+
+    # hZjo: Glibb (Row 4 Col 2 Heal/Support specialist ape alongside the Bear)
+    write_obj("UnitData", "hZjo", "nsqt", [
+        field("unam", "Glibb", TEXT), field("unsf", "(Brann Support)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uhpm", 720), field("ua1b", 18), field("ua1c", 1.45, UNREAL), field("udef", 4),
+        field("ua1r", 400), field("uacq", 550.0, UNREAL),
+        field("ua1w", "missile", TEXT),
+        field("ua1m", "Abilities\\Weapons\\RockBoltMissile\\RockBoltMissile.mdl", TEXT),
+        field("uma1", 900.0, UNREAL),
+        field("ua1g", "ground,air,debris", TEXT),
+        field("usid", 800), field("usin", 800), field("umvs", 310),
+        field("uabi", "AZj6", TEXT),
+        field("umdl", "units\\creeps\\Sasquatch\\Sasquatch", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSasquatch.blp", TEXT),
+        field("usnd", "Wendigo", TEXT),
+        field("usca", 0.70, REAL),
+        field("utub", "Brann's loyal pet ape summoned alongside Bronzebeard's Bear. Throws rocks from range, heals Brann and nearby allies with Banana Balm every 3 s (cleansing every 9 s), and triggers Wild Cheer burst healing on Bear Stomp.", TEXT),
     ])
 
     # hZjb: League Workshop (invulnerable, sight 400, collision 16). 0.89.2: Aall + Apit like every shop of this map: with
@@ -1102,8 +1214,8 @@ def write_items():
         ("7", "E", 2, 2, "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Trinket [E]: Next Survey reveals the exact dig spot."),
         ("8", "D", 2, 1, "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Gear [D]: Deals 180 damage to creeps within 250."),
         ("9", "D", 2, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "shockwave", "Gear [D]: Dashes 350 forward along Brann's facing."),
-        ("a", "D", 2, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Gear [D]: Heals Brann and his Titan Watcher(s) by 25% max life."),
-        ("b", "D", 2, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Gear [D]: Removes harmful effects from Brann and his Titan Watcher(s)."),
+        ("a", "D", 2, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Gear [D]: Heals Brann and his companions by 25% max life."),
+        ("b", "D", 2, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Gear [D]: Removes harmful effects from Brann and his companions."),
         ("c", "E", 2, 2, "Weathered Flash Powder", 60.0, "BTNFlare", "curse", "Starter Trinket [E]: Enemies within 250 cannot attack for 0.9 s. Replaced by any forged trinket."),
     ]
     for suf, key, bx, by, name, cd, icon, order, tip in actives:
@@ -1129,52 +1241,52 @@ def write_patch3_talents():
         old.unlink()
 
     # 18 talents in 6 rows x 3 cols: (code, base, icon, name, tip)
-    # Direct classic/stock icons verified in SD mode (no green squares).
+    # Direct classic/stock + existing map/24p icons verified in SD mode (no green squares).
     # Bases: passive dummy (AEev 0%) so BrannTalents/BrannTalentHooks owns exact Boss/Creep/Player scaling symmetrically
-    # across both Patch 3.0 native talent window and League Panel Talents tab.
+    # across both Patch 3.0 native talent window and League Panel Talents tab, plus modest native 3.0 secondary stats.
     talents = [
-        # Row 1 (Lv 6): Opening Moves
+        # Row 1 (Lv 3): Opening Moves
         ("AZ80", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp", "Rain of Lead",
-         "Attacks reduce Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players). Q deals +300 bonus Hero damage vs Bosses/Break Bars/Weak Points (+100 vs creeps, +40 vs players)."),
+         "+3% Ability Speed. Attacks reduce Concussive Blunderbuss [Q] cooldown by 0.75 s (0.5 s vs players). Q deals +300 bonus Hero damage vs Bosses/Break Bars/Weak Points (+100 vs creeps, +40 vs players)."),
         ("AZ81", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHumanArmorUpThree.blp", "Dwarven Grit",
-         "+6 Armor. Reduces damage from boss telegraphs, beams and traps by 25%, creep attacks by 10%, and player attacks by 5%."),
-        ("AZ82", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp", "Ancient Vigil",
-         "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing neutral creeps and bosses within 500 to attack it."),
-        # Row 2 (Lv 8): Boss-Hunter's Craft
+         "+6 Armor, +6% Resolve, +3% Spell Resistance. Reduces damage from boss telegraphs, beams and traps by 25%, creep attacks by 10%, and player attacks by 5%."),
+        ("AZ82", "AEev", "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp", "Bronzebeard's Bond",
+         "+4% Spell Resistance. Bronzebeard's Bear lasts 70 s (up from 40 s), moves 15% faster, auto-Provokes creeps/bosses every 8 s, and Bear Stomp slows hit foes by 30% for 4 s."),
+        # Row 2 (Lv 6): Boss-Hunter's Craft
         ("AZ83", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCriticalStrike.blp", "Crack the Shell",
-         "+40% damage vs Boss armor (+15% vs creeps, +8% vs players). Every 4th shot shatters for 3% max HP vs Bosses (max 900), +90 vs creeps, or +45 vs players."),
+         "+5% Critical Damage. +40% damage vs Boss armor (+15% vs creeps, +8% vs players). Every 4th shot shatters for 3% max HP vs Bosses (max 900), +90 vs creeps, or +45 vs players."),
         ("AZ84", "AEev", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", "Weak Point Savant",
-         "Weak Points last +3 s (7 s), Brann's burst rises to 8% max HP, and allies deal +50%. Q also marks targets Exposed for 4 s (+15% damage vs creeps, +8% vs players)."),
-        ("AZ85", "AEev", "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp", "Runed Carapace",
-         "Titan Watcher gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."),
-        # Row 3 (Lv 10): Expedition Mastery
+         "+3% Spell Amp. Weak Points last +3 s (7 s), Brann's burst rises to 8% max HP, and allies deal +50%. Q also marks targets Exposed for 4 s (+15% damage vs creeps, +8% vs players)."),
+        ("AZ85", "AEev", "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp", "Runed Hide",
+         "+5% Spell Resistance. Bronzebeard's Bear gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."),
+        # Row 3 (Lv 9): Expedition Mastery
         ("AZ86", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRevealingLightnewalt.blp", "Master Archaeologist",
-         "Surveyor's Kit cooldown halved (1.5 s, or 1.0 s with Goggles), passive glitter from 550 (+300 Kaldorei), 30% chance of a second relic per dig, and +50% dig XP."),
+         "+4% Mana Efficiency. Surveyor's Kit cooldown halved (1.5 s, or 1.0 s with Goggles), passive glitter from 550 (+300 Kaldorei), 30% chance of a second relic per dig, and +50% dig XP."),
         ("AZ87", "AEev", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", "League Quartermaster",
-         "Contracts award +1 bonus Favor, travel routes are 40% faster, and Field Flask holds 5 stronger sips (250 HP / 75 Mana) and refills beside your Beacon."),
+         "+4% Ability Speed. Contracts award +1 bonus Favor, travel routes are 40% faster, and Field Flask holds 5 stronger sips (250 HP / 75 Mana) and refills beside your Beacon."),
         ("AZ88", "AEev", "ReplaceableTextures\\CommandButtons\\BTNBootsOfSpeed.blp", "Trailblazer",
-         "+30 base move speed, Saddle Up channel -1 s (min 1 s), mount cooldown halved (4 s), and hits below 40 damage do not dismount Brann."),
-        # Row 4 (Lv 12): Under Fire
-        ("AZ89", "AEev", "ReplaceableTextures\\CommandButtons\\BTNTrueShot.blp", "Rhythmic Volley",
-         "Consecutive attacks on the same target grant +8% attack speed (max +40%, half vs players) and +10% Boss damage (+4% creeps, +2% players) per stack up to 5 stacks."),
-        ("AZ8a", "AEev", "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp", "Explorer's Resilience",
-         "Below 40% HP triggers Second Wind (heals 28% max HP over 6 s, cleanses slows, 65 s ICD). Also lifesteals 12% of damage vs Bosses, 10% vs creeps, and 4% vs players."),
-        ("AZ8b", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", "Twin Watchers",
-         "Awaken Titan Watcher summons 2 Watchers, each with 70% HP and 70% damage. Both block boss beams, and only the first Slam strips Break Bar pips."),
-        # Row 5 (Lv 14): Veteran's Edge
+         "+8% Resolve, +30 base move speed, Saddle Up channel -1 s (min 1 s), mount cooldown halved (4 s), and hits under 40 damage do not dismount Brann."),
+        # Row 4 (Lv 12): Companion Specialists (Mutually Exclusive — fight alongside Bronzebeard's Bear!)
+        ("AZ89", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHatchingEgg.blp", "Brann's Epic Egg",
+         "+4% Critical Chance. Keeps Rhythmic Volley (same target stacks +8% AS & +10% Boss / +4% creep / +2% player dmg, max 5). Calling your Bear also hatches a Devilsaur [Damage] with Savage Rend (+15% PvE / +8% PvP vulnerability) and Primal Bite on Bear Stomp."),
+        ("AZ8a", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHealCannon.blp", "Glibb, Loyal Ape",
+         "+3% Spell Vamp, +3% Lifesteal. Keeps Explorer's Resilience (Second Wind below 40% HP + lifesteal). Calling your Bear also summons Glibb [Heal/Support], a ranged ape who heals allies 4% max HP every 3 s, cleanses every 9 s, and cheers for a 10% burst heal on Bear Stomp."),
+        ("AZ8b", "AEev", "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp", "Clockwork Guardian",
+         "+5% Ability Speed, +6% Mana Efficiency. Calling your Bear also summons a Clockwork Guardian [Utility] with True Sight, a second boss-beam blocker, Static Field 30% slow pulses every 6 s, and EMP Shock on Bear Stomp."),
+        # Row 5 (Lv 15): Veteran's Edge
         ("AZ8c", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMarksmanship.blp", "Marksmanship",
-         "20% chance on attacks to fire a Vital Shot dealing 2.75x damage vs Bosses, 2.0x vs creeps, and 1.35x vs player units and heroes."),
+         "+6% Critical Chance, +4% Spell Crit. 20% chance on attacks to fire a Vital Shot dealing 2.75x damage vs Bosses, 2.0x vs creeps, and 1.35x vs player units and heroes."),
         ("AZ8d", "AEev", "ReplaceableTextures\\CommandButtons\\BTNEvasion.blp", "Heightened Reflexes",
-         "18% Evasion vs physical attacks. Dodging makes your next Q within 5 s cost 0 mana, deal +40% damage vs Bosses/creeps (+15% vs players), and stun creeps +0.6 s (heroes +0.15 s)."),
-        ("AZ8e", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDefend.blp", "Aegis of the Keepers",
-         "Within 650 of a living Watcher, 35% of damage to Brann redirects to the Watcher. When a Watcher expires or falls, a Titan Pulse heals Brann and nearby allies for 20% max HP."),
-        # Row 6 (Lv 16): Heart of the Alliance
+         "+4% Evasion, +3% Attack Speed. 18% dodge vs physical attacks; dodging makes your next Q within 5 s cost 0 mana, deal +40% PvE (+15% player) damage, and stun creeps +0.6 s (heroes +0.15 s)."),
+        ("AZ8e", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDefend.blp", "Loyal Protector",
+         "+7% Spell Resistance. Within 650 of a living companion, 35% of damage to Brann redirects to it. When a companion expires or falls, a pulse heals Brann and nearby allies for 20% max HP."),
+        # Row 6 (Lv 18): Heart of the Alliance
         ("AZ8f", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHolyBolt.blp", "Field Hospital",
-         "Expedition Beacon heals up to 16 allies at +60% rate, and continues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."),
+         "+5% Spell Amp, +4% Spell Vamp. Expedition Beacon heals up to 16 allies at +60% rate, and continues healing during combat (half rate in PvE/boss fights, quarter rate in PvP)."),
         ("AZ8g", "AEev", "ReplaceableTextures\\CommandButtons\\BTNCommand.blp", "Explorer's Banner",
-         "Allies in Beacon light gain +15% attack speed and deal +25% damage vs Boss armor (+10% vs creeps, +6% vs players)."),
+         "+6% Attack Speed, +4% Spell Amp. Allies in Beacon light gain +15% attack speed and deal +25% damage vs Boss armor (+10% vs creeps, +6% vs players)."),
         ("AZ8h", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMassTeleport.blp", "Leave No Dwarf Behind",
-         "Beacon Recall [W] brings up to 5 nearby allied units (within 400) with Brann, cuts channel to 2.5 s, and grants +20% speed for 2 s on arrival."),
+         "+6% Ability Speed, +10% Resolve. Beacon Recall [W] brings up to 5 nearby allied units (within 400) with Brann, cuts channel to 2.5 s, and grants +20% speed for 2 s on arrival."),
     ]
     for code, base, icon, name, tip in talents:
         write_obj("AbilityData.patch3", code, base, [
@@ -1217,55 +1329,55 @@ def write_patch3_items():
     for old in p3_dir.glob("IZ1*.json"):
         old.unlink()
 
-    # (code, 3.0 base item from patch3_objects.tsv, name, tooltip)
+    # (code, 3.0 base item from patch3_objects.tsv, name, tooltip, passive 3.0 stat iabi)
     # Bases chosen per equipment slot from patch3_objects.tsv so WC3 3.0 equips them in the right slot.
     # None of these set iusa (check_json.py enforces iusa==0 on every ItemData.patch3 item).
     equip_items = [
-        # 8 Field items (tier 1)
-        ("IZ10", "eeh1", "Miner's Goggles (Field)", "Head (Field): +3 Intelligence."),
-        ("IZ11", "ebtv", "Expedition Coat (Field)", "Chest (Field): +100 Life."),
-        ("IZ12", "eclg", "Rune-Reader's Gloves (Field)", "Gloves (Field): +8% Attack Speed."),
-        ("IZ13", "ebhb", "Ram-Leather Boots (Field)", "Boots (Field): +15 Move Speed."),
-        ("IZ14", "ecrr", "League Band (Field)", "Ring (Field): +1 All Attributes."),
-        ("IZ15", "ephf", "Scoped Blunderbuss (Field)", "Primary (Field): +5 Attack Damage."),
-        ("IZ16", "efgc", "Excavator's Claw (Field)", "Offhand (Field): +3 Attack Damage."),
-        # 7 Relic items (tier 2)
-        ("IZ17", "eeh2", "Miner's Goggles (Relic)", "Head (Relic): +6 Intelligence, Survey cooldown -1 s."),
-        ("IZ18", "ebtv", "Expedition Coat (Relic)", "Chest (Relic): +200 Life, +1 Armor."),
-        ("IZ19", "efrg", "Rune-Reader's Gloves (Relic)", "Gloves (Relic): +12% Attack Speed, runes and marks 1 s faster."),
-        ("IZ1a", "ebof", "Ram-Leather Boots (Relic)", "Boots (Relic): +25 Move Speed, Saddle Up in 2 s."),
-        ("IZ1b", "eres", "League Band (Relic)", "Ring (Relic): +2 All Attributes."),
-        ("IZ1c", "ephf", "Scoped Blunderbuss (Relic)", "Primary (Relic): +12 Attack Damage, +50 Range."),
-        ("IZ1d", "epfc", "Excavator's Claw (Relic)", "Offhand (Relic): +6 Attack Damage, digging takes 1 s."),
-        # 7 Titan items (tier 3, max 3 equipped)
-        ("IZ1e", "eeh3", "Eye of the Makers (Titan)", "Head (Titan): +10 Intelligence, reveals traps and hidden doors within 600."),
-        ("IZ1f", "ebtv", "Mithril Longcoat (Titan)", "Chest (Titan): +350 Life, +2 Armor, 15% less boss cast damage."),
-        ("IZ1g", "ecmg", "Hands of the Earthen (Titan)", "Gloves (Titan): +18% Attack Speed, all channels 25% faster."),
-        ("IZ1h", "eboi", "Ley-Walker's Boots (Titan)", "Boots (Titan): +35 Move Speed, immune to cold/mud slow."),
-        ("IZ1i", "ersb", "Signet of the Three Brothers (Titan)", "Ring (Titan): +4 All Attributes."),
-        ("IZ1j", "ephf", "Titan-Bored Blunderbuss (Titan)", "Primary (Titan): +22 Attack Damage, +100 Range."),
-        ("IZ1k", "epfc", "Claw of Ironaya (Titan)", "Offhand (Titan): +10 Attack Damage, once per boss removes 1 Break Bar pip."),
+        # 7 Field items (tier 1)
+        ("IZ10", "eeh1", "Miner's Goggles (Field)", "Head (Field): +3 Intelligence.", ""),
+        ("IZ11", "ebtv", "Expedition Coat (Field)", "Chest (Field): +100 Life.", ""),
+        ("IZ12", "eclg", "Rune-Reader's Gloves (Field)", "Gloves (Field): +8% Attack Speed.", ""),
+        ("IZ13", "ebhb", "Ram-Leather Boots (Field)", "Boots (Field): +15 Move Speed.", ""),
+        ("IZ14", "ecrr", "League Band (Field)", "Ring (Field): +1 All Attributes.", ""),
+        ("IZ15", "ephf", "Scoped Blunderbuss (Field)", "Primary (Field): +5 Attack Damage.", ""),
+        ("IZ16", "efgc", "Excavator's Claw (Field)", "Offhand (Field): +3 Attack Damage.", ""),
+        # 7 Relic items (tier 2) -- modest Patch 3.0 secondary stats
+        ("IZ17", "eeh2", "Miner's Goggles (Relic)", "Head (Relic): +6 Intelligence, +3% Ability Speed, Survey cooldown -1 s.", "ACDw"),
+        ("IZ18", "ebtv", "Expedition Coat (Relic)", "Chest (Relic): +200 Life, +1 Armor, +3% Spell Resistance.", "ASRw"),
+        ("IZ19", "efrg", "Rune-Reader's Gloves (Relic)", "Gloves (Relic): +12% Attack Speed, +3% Critical Chance, runes and marks 1 s faster.", "ACSe"),
+        ("IZ1a", "ebof", "Ram-Leather Boots (Relic)", "Boots (Relic): +25 Move Speed, +5% Resolve, Saddle Up in 2 s.", "AIR5"),
+        ("IZ1b", "eres", "League Band (Relic)", "Ring (Relic): +2 All Attributes, +3% Spell Amp.", "AAPe"),
+        ("IZ1c", "ephf", "Scoped Blunderbuss (Relic)", "Primary (Relic): +12 Attack Damage, +50 Range, +5% Critical Damage.", "ACXq"),
+        ("IZ1d", "epfc", "Excavator's Claw (Relic)", "Offhand (Relic): +6 Attack Damage, +4% Mana Efficiency, digging takes 1 s.", "AMEr"),
+        # 7 Titan items (tier 3, max 3 equipped) -- stronger modest Patch 3.0 secondary stats
+        ("IZ1e", "eeh3", "Eye of the Makers (Titan)", "Head (Titan): +10 Intelligence, +6% Ability Speed, +4% Spell Crit, reveals traps and hidden doors within 600.", "ACDu,ASCu"),
+        ("IZ1f", "ebtv", "Mithril Longcoat (Titan)", "Chest (Titan): +350 Life, +2 Armor, +7% Spell Resistance, 15% less boss cast damage.", "ASRq"),
+        ("IZ1g", "ecmg", "Hands of the Earthen (Titan)", "Gloves (Titan): +18% Attack Speed, +6% Critical Chance, all channels 25% faster.", "ACSj"),
+        ("IZ1h", "eboi", "Ley-Walker's Boots (Titan)", "Boots (Titan): +35 Move Speed, +8% Resolve, immune to cold/mud slow.", "AIRw"),
+        ("IZ1i", "ersb", "Signet of the Three Brothers (Titan)", "Ring (Titan): +4 All Attributes, +6% Spell Amp, +3% Spell Vamp.", "AAPo,ASVr"),
+        ("IZ1j", "ephf", "Titan-Bored Blunderbuss (Titan)", "Primary (Titan): +22 Attack Damage, +100 Range, +10% Critical Damage.", "ACXe"),
+        ("IZ1k", "epfc", "Claw of Ironaya (Titan)", "Offhand (Titan): +10 Attack Damage, +7% Mana Efficiency, once per boss removes 1 Break Bar pip.", "AMEq"),
         # 7 Trinkets (active gadgets, max 2 active items equipped -- triggered via Field Journal / Gadget bar, iusa=0)
-        ("IZ1m", "eigc", "Flash Powder", "Trinket (Active): Enemies within 250 miss for 1.0-1.5 s (60 s cd)."),
-        ("IZ1n", "eigc", "Gnomish Net", "Trinket (Active): Roots a non-hero unit for 2-3 s (45 s cd)."),
-        ("IZ1o", "eigc", "Stoneform Charm", "Trinket (Active): Takes 50% less damage for 3-4 s, cannot attack (60 s cd)."),
-        ("IZ1p", "eigc", "Titan Key", "Trinket (Active): Removes 1 Break Bar pip from target boss (45-35 s cd)."),
-        ("IZ1q", "eigc", "Signal Flare", "Trinket (Active): Reveals 900-1300 area with True Sight for 12 s (60 s cd)."),
-        ("IZ1r", "eigc", "Cloak of Shadows (Trinket)", "Trinket (Active): Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd)."),
-        ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active): Next Survey reveals the exact spot (180-120 s cd)."),
+        ("IZ1m", "eigc", "Flash Powder", "Trinket (Active): +2% Evasion. Enemies within 250 miss for 1.0-1.5 s (60 s cd).", "AIEq"),
+        ("IZ1n", "eigc", "Gnomish Net", "Trinket (Active): +2% Ability Speed. Roots a non-hero unit for 2-3 s (45 s cd).", "ACDp"),
+        ("IZ1o", "eigc", "Stoneform Charm", "Trinket (Active): +5% Resolve. Takes 50% less damage for 3-4 s, cannot attack (60 s cd).", "AIR5"),
+        ("IZ1p", "eigc", "Titan Key", "Trinket (Active): +3% Spell Amp. Removes 1 Break Bar pip from target boss (45-35 s cd).", "AAPe"),
+        ("IZ1q", "eigc", "Signal Flare", "Trinket (Active): +2% Critical Chance. Reveals 900-1300 area with True Sight for 12 s (60 s cd).", "ACSr"),
+        ("IZ1r", "eigc", "Cloak of Shadows (Trinket)", "Trinket (Active): +3% Spell Resistance. Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd).", "ASRw"),
+        ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active): +2% Mana Efficiency. Next Survey reveals the exact spot (180-120 s cd).", "AImq"),
         # 5 Forsaken Kingdom specialty items (Relic tier, active/passive, iusa=0; no random stun like erfl)
-        ("IZ1t", "eicc", "Frostbite Rounds", "Ring (Relic): Shots slow enemies by 30% for 3 s."),
-        ("IZ1u", "epfc", "Flail of the Deep", "Offhand (Relic, Active [D]): Hits creeps within 250 (no Break Bar pip)."),
-        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D]): Dashes 350 forward in a line (40 s cd)."),
-        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D]): Healing pulse + 250 personal light."),
-        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D]): Removes harmful effects from Brann and Watcher."),
+        ("IZ1t", "eicc", "Frostbite Rounds", "Ring (Relic): +3% Spell Vamp. Shots slow enemies by 30% for 3 s.", "ASVr"),
+        ("IZ1u", "epfc", "Flail of the Deep", "Offhand (Relic, Active [D]): +3% Lifesteal. Hits creeps within 250 (no Break Bar pip).", "ALs3"),
+        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D]): +5% Resolve. Dashes 350 forward in a line (40 s cd).", "AIR5"),
+        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D]): +2% Spell Vamp. Healing pulse + 250 personal light.", "ASVw"),
+        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D]): +3% Spell Resistance. Removes harmful effects from Brann and companions.", "ASRw"),
         # Starter trinket (equipped on E at game start, replaced by any forged trinket)
-        ("IZ1y", "eigc", "Weathered Flash Powder", "Starter Trinket (Active [E]): Enemies within 250 cannot attack for 0.9 s (60 s cd)."),
+        ("IZ1y", "eigc", "Weathered Flash Powder", "Starter Trinket (Active [E]): Enemies within 250 cannot attack for 0.9 s (60 s cd).", ""),
     ]
-    for code, base, name, tip in equip_items:
+    for code, base, name, tip, iabi in equip_items:
         write_obj("ItemData.patch3", code, base, [
             field("unam", name, TEXT),
-            field("iabi", "", TEXT),
+            field("iabi", iabi, TEXT),
             field("igol", 0), field("ilum", 0),
             field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
             field("utip", name, TEXT),

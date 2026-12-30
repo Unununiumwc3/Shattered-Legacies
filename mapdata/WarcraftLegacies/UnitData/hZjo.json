@@ -1,0 +1,116 @@
+{
+  "OldId": "nsqt",
+  "NewId": "hZjo",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Glibb"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Brann Support)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 720
+    },
+    {
+      "Id": "ua1b",
+      "Value": 18
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.45
+    },
+    {
+      "Id": "udef",
+      "Value": 4
+    },
+    {
+      "Id": "ua1r",
+      "Value": 400
+    },
+    {
+      "Id": "uacq",
+      "Type": 2,
+      "Value": 550.0
+    },
+    {
+      "Id": "ua1w",
+      "Type": 3,
+      "Value": "missile"
+    },
+    {
+      "Id": "ua1m",
+      "Type": 3,
+      "Value": "Abilities\\Weapons\\RockBoltMissile\\RockBoltMissile.mdl"
+    },
+    {
+      "Id": "uma1",
+      "Type": 2,
+      "Value": 900.0
+    },
+    {
+      "Id": "ua1g",
+      "Type": 3,
+      "Value": "ground,air,debris"
+    },
+    {
+      "Id": "usid",
+      "Value": 800
+    },
+    {
+      "Id": "usin",
+      "Value": 800
+    },
+    {
+      "Id": "umvs",
+      "Value": 310
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZj6"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "units\\creeps\\Sasquatch\\Sasquatch"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSasquatch.blp"
+    },
+    {
+      "Id": "usnd",
+      "Type": 3,
+      "Value": "Wendigo"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.7
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Brann's loyal pet ape summoned alongside Bronzebeard's Bear. Throws rocks from range, heals Brann and nearby allies with Banana Balm every 3 s (cleansing every 9 s), and triggers Wild Cheer burst healing on Bear Stomp."
+    }
+  ]
+}

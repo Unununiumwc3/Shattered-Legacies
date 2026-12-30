@@ -102,6 +102,18 @@ Terrain (0.85.1)
 37. **CSharp.lua: never declare an `out var x` behind `||`, `&&` or `? :` when `x` is used after the statement (0.89.2)**:
     `if (a == null || !F(out var x)) { return; } Use(x);` is right in C#; in Lua `x` is local to the branch and nil at `Use`.
     Call F in a statement of its own. `lua_build_check.sh` finds it (`ai/lua_globals.py` also reads a built `war3map.lua`).
+38. **Patch 3.0.1 Talent Tree (`ATal`) abilities read tier lists from field `aabi`, never `"Tal1"` (0.89.4)**:
+    `aabi` (`Type = 3`, `Level = 1..6`, `Pointer = 0`) is Blizzard's real `ATal` Talent Tier Abilities field; `"Tal1"` is
+    silently ignored, leaving the unit on Anya's stock campaign tree. Keep stock `ebua` backpack untouched (do not clone/rename
+    it), and nil-guard `BlzResetUnitTalents` in Lua (`if BlzResetUnitTalents then ... end`) for Patch 3.0.0 safety. Enforced
+    by `check_json.py`.
+39. **Tooltips: never put `<` followed by a digit (e.g. `(<600)`) in WC3 object tooltips (0.89.4)**:
+    WC3 parses `<...` as an unclosed `<obj,field>` dynamic tooltip tag and truncates everything after it. Write `(under 600)`
+    instead; enforced by `check_json.py`.
+40. **Custom UI: reuse `SpecialMenuManager` + `ArtifactMenuBackdrop` / `ArtifactItemBox` under `UpperButtonBar` instead of
+    floating `BoxedText` overlays (0.89.4)**: `BoxedText` (`UseActiveContext`, `ToolTipBorder`, missing
+    `BackdropBackgroundSize`/default size) collapsed into a tiny gold corner square overlapping `"Game starts in:"`. Use the
+    proven `ArtifactBook`/`PowerBook` templates instead.
 
 ## Engine freezes
 

@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACSr"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): Reveals 900-1300 area with True Sight for 12 s (60 s cd)."
+      "Value": "Trinket (Active): +2% Critical Chance. Reveals 900-1300 area with True Sight for 12 s (60 s cd)."
     }
   ]
 }

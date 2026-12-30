@@ -1479,10 +1479,10 @@ AZi0	main	used	Forge Golem	-	AHwe	yes	-	human	ReplaceableTextures\CommandButtons
 AZj0	main	used	Concussive Blunderbuss	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNDwarvenLongRifle.blp	HZj0,HZj1,HZj3
 AZj1	main	used	Expedition Beacon	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNFlare.blp	HZj0,HZj1,HZj3
 AZj2	main	used	Relic Savant	(Brann Innate)	AEev	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNElunesBlessing.blp	-
-AZj3	main	used	Awaken Titan Watcher	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNDwarfGolem.blp	HZj0,HZj1,HZj3
+AZj3	main	used	Call Bronzebeard's Bear	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	HZj0,HZj1,HZj3
 AZj4	main	used	Survey	(Surveyor's Kit)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	IZj9
 AZj5	main	used	Saddle Up	(Brann)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBrannRam.blp	HZj0,HZj1,HZj3
-AZj6	main	used	Titan Slam	(Titan Watcher)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThunderClap.blp	hZja
+AZj6	main	used	Bear Stomp	(Brann Companion)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja,hZjm,hZjn,hZjo
 AZj7	main	used	Recall Brann	(Expedition Beacon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	hZj7
 AZj8	main	used	Concussive Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
 AZj9	main	used	Watcher Slam Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
@@ -1496,10 +1496,14 @@ AZjh	main	used	Orbital Drop	(V0-L7R-0N)	ANcl	-	-	creeps	ReplaceableTextures\Comm
 AZji	main	used	Rumours of the Dwarf	(Hourglass Hunter)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
 AZjj	main	used	Land	(Brann Gryphon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBrannGryphon.blp	hZj9
 AZjk	main	used	Recall to Beacon	(Brann W)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	HZj0,HZj1,HZj3
-AZjl	main	used	Titan Slam	(Brann R)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNThunderClap.blp	HZj0,HZj1,HZj3
+AZjl	main	used	Bear Stomp	(Brann R)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	HZj0,HZj1,HZj3
 AZjm	main	used	Field Flask	(Brann Flask)	ANcl	-	yes	creeps	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	IZjg
-AZjn	main	used	Watcher Provoke	(Brann Talent)	ANta	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTaunt.blp	-
+AZjn	main	used	Bear Taunt	(Bronzebeard's Bear)	ANta	-	-	creeps	ReplaceableTextures\CommandButtons\BTNTaunt.blp	hZja
 AZjo	main	used	Explorer's Banner	(Brann Talent)	AOae	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNCommand.blp	-
+AZjp	main	used	Companion Slow	(Brann Dummy)	Aslo	-	-	human	ReplaceableTextures\CommandButtons\BTNSlowOn.blp	-
+AZjq	main	used	Stout Brew	(Bronzebeard's Bear)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStrongDrink.blp	hZja
+AZjr	main	used	Thick Dwarven Hide	(Bronzebeard's Bear Lv 2)	Assk	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNHardenedSkin.blp	hZja
+AZjs	main	used	Earthshaker Slam	(Bronzebeard's Bear Lv 3)	Awrs	-	-	human	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja
 AZk0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZk1,oZk2
 AZk1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZk8
 AZk2	main	used	Fuel Refill	(goblin Fuel Tank)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNGoblinFuelSpill.blp	hZk1,uZk0
@@ -3920,7 +3924,7 @@ Adch	stock	used	Disenchant	(Old)	Adch	-	-	orc	ReplaceableTextures\CommandButtons
 Adda	stock	used	AOE damage upon death	(Sapper)	Adda	-	-	other	-	n0AI
 Adec	stock	used	Dismount	-	Adec	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNArcher.blp	-
 Adri	stock	used	Unload Instant	(Entangled Mine)	Adri	-	-	other	ReplaceableTextures\CommandButtons\BTNUnLoad.blp	-
-Adt1	stock	used	Detector	(Sentry Ward)	Adt1	-	-	orc	-	hZj7,o00W,oeye,tp67
+Adt1	stock	used	Detector	(Sentry Ward)	Adt1	-	-	orc	-	hZj7,hZjm,o00W,oeye,tp67
 Aeat	stock	used	Eat Tree	-	Aeat	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNEatTree.blp	eZa2,eZa4,eZa5,eZo0,eZo1,ncap,+2
 Aegm	stock	used	Entangled Gold Mine Ability	-	Aegm	-	-	nightelf	-	-
 Aeib	stock	used	Improved Bows	(Icon)	Aeib	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNImprovedBows.blp	-

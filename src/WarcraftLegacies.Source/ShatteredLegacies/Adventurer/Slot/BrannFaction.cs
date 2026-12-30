@@ -43,6 +43,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       SetObjectLimit(AdventurerConfig.BrannHeroId, 1);
       SetObjectLimit(AdventurerConfig.BeaconUnitId, 1);
       SetObjectLimit(AdventurerConfig.WatcherUnitId, 1);
+      SetObjectLimit(AdventurerConfig.ClockworkUnitId, 1);
+      SetObjectLimit(AdventurerConfig.DevilsaurUnitId, 1);
+      SetObjectLimit(AdventurerConfig.GlibbUnitId, 1);
     }
 
     public override void OnRegistered()

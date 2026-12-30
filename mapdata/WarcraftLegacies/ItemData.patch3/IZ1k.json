@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AMEq"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Offhand (Titan): +10 Attack Damage, once per boss removes 1 Break Bar pip."
+      "Value": "Offhand (Titan): +10 Attack Damage, +7% Mana Efficiency, once per boss removes 1 Break Bar pip."
     }
   ]
 }

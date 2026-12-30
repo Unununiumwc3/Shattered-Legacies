@@ -1,141 +1,67 @@
 using System;
 using System.Collections.Generic;
-using MacroTools.GameTime;
+using MacroTools.Extensions;
+using MacroTools.UserInterface.Books.Core;
 using MacroTools.UserInterface.Frames;
 using WarcraftLegacies.Source.Ai;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
 {
-  // 0.89.2 (0.88.1: "Realm Trackers" dropdown, covered by the timer windows and the same for everybody): a box in the
-  // scoreboard's look, directly left of it and below the timer windows. Every player reads his own lines.
-  // Sync: all frames exist on every client and the lines of every human player are computed on every client; only the text,
-  // the size and the visibility of the box are local. WC3 shows one multiboard per player, so this cannot be a second one.
+  // 0.89.4: 3rd upper-bar special menu ("Briefing") anchored under Allies (F11), matching Artifacts (F7) and Powers.
+  // Reuses SpecialMenuManager + ArtifactMenuBackdrop / ArtifactItemBox (zero BoxedText frames, zero HUD overlap).
+  // Sync: one BriefingBook is created identically on every client; providers run for every human player; only
+  // LauncherButton visibility, open state, page index and card texts are local.
   internal static class TrackerPanel
   {
-    private const int MaxRows = 14;
-    private const float Width = 0.205f;
-    private const float Top = 0.488f;            // 0.89.5: cleanly below the TimerDialog band (never overlaps Game starts in / Turn / Truce)
-    private const float TitleHeight = 0.0170f;
-    private const float RowHeight = 0.0142f;
-    private const float Pad = 0.008f;
-    private const float ScoreboardWidth = 0.1840f; // with its distance from the edge of the screen
+    internal const int CardsPerPage = 3;
+    private const int MaxLinesPerCard = 4;
+    internal const float BookWidth = 0.38f;
+    internal const float BookHeight = 0.42f;
+    internal const float CardWidth = 0.345f;
+    internal const float CardHeight = 0.092f;
 
     private static List<Action<player, TrackerLines>> _providers = new();
-    private static Frame _title;
-    private static TextFrame _titleText;
-    private static Button _toggle;
-    private static Frame _box;
-    private static List<TextFrame> _left = new();
-    private static List<TextFrame> _right = new();
-    private static List<Button> _buttons = new();
-    private static List<Action> _clicks = new();
-    private static player _buttonsFor; // the only player who sees the buttons
-    private static bool _singleWideButton;
-    private static bool[] _closed = new bool[24];
-    private static TrackerLines _shown; // the local player's lines
-    private static float _right0;
+    internal static List<Action> _clicks = new();
+    internal static List<string> _buttonTexts = new();
+    internal static player _buttonsFor;
+    internal static bool _singleWideButton;
+
+    private static BriefingBook _book;
+    internal static string _localTitle = "Briefing";
+    internal static List<string> _secTitles = new();
+    internal static List<string> _secBodies = new();
+    internal static int _pageIndex;
 
     internal static void Setup()
     {
-      // after SpecialMenuManager has loaded ArtifactSystem.toc
+      // Register after BookSetup / SpecialMenuManager has loaded ArtifactSystem.toc and framedef.toc
       var t = CreateTimer();
       TimerStart(t, 2.5f, false, () =>
       {
         PauseTimer(t);
         DestroyTimer(t);
-        AiApi.Safe("tracker init", Build);
+        AiApi.Safe("briefing init", Build);
       });
       AiApi.Every("realm tracker", 2f, Refresh);
     }
 
     internal static void Add(Action<player, TrackerLines> provider) => _providers.Add(provider);
 
-    // up to two buttons under the lines, for one player only (Brann: Contract Board, League Office)
+    // Up to two action buttons along the bottom of the Briefing window, visible only for one player (Brann).
     internal static void AddButton(player owner, string text, Action run)
     {
       _buttonsFor = owner;
       _clicks.Add(run);
-      if (_box != null)
-      {
-        BuildButton(_clicks.Count - 1);
-      }
-
       _buttonTexts.Add(text);
-    }
-
-    private static List<string> _buttonTexts = new();
-
-    private static void Build()
-    {
-      if (_box != null)
+      if (_book != null)
       {
-        return;
-      }
-
-      var gameUi = originframetype.GameUI.GetOriginFrame(0);
-      // 0.89.5: unique createContext IDs (100+) so BoxedText (UseActiveContext) & text rows never collide with each other or LeaguePanel.
-      _title = new Frame("BoxedText", gameUi, 0, 100) { Width = Width - TitleHeight - 0.002f, Height = TitleHeight, Visible = false };
-      _titleText = new TextFrame("TrackerTitle", _title, 0, 101) { Text = "" };
-      _titleText.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopLeft, 0f, 0f);
-      _titleText.SetPoint(framepointtype.BottomRight, _title, framepointtype.BottomRight, 0f, 0f);
-      _titleText.IgnoreMouse();
-      _toggle = new Button("ScriptDialogButton", gameUi, 0, 102)
-      {
-        Width = TitleHeight + 0.004f,
-        Height = TitleHeight,
-        Text = "-",
-        Visible = false,
-        OnClick = OnToggle
-      };
-      _toggle.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopRight, -0.001f, 0f);
-
-      _box = new Frame("BoxedText", gameUi, 1, 103) { Width = Width, Height = 0.05f, Visible = false };
-      _box.SetPoint(framepointtype.TopLeft, _title, framepointtype.BottomLeft, 0f, -0.0015f);
-      for (var i = 0; i < MaxRows; i++)
-      {
-        _left.Add(new TextFrame("TrackerLeft", _box, 0, 110 + i) { Text = "", Visible = false });
-        _right.Add(new TextFrame("TrackerRight", _box, 0, 130 + i) { Text = "", Visible = false });
-        _left[i].IgnoreMouse();
-        _right[i].IgnoreMouse();
-      }
-
-      for (var i = 0; i < _clicks.Count; i++)
-      {
-        BuildButton(i);
-      }
-
-      Refresh();
-    }
-
-    private static void BuildButton(int i)
-    {
-      var b = new Button("ScriptDialogButton", _box, 2, 150 + i)
-      {
-        Width = (Width - 2f * Pad) / 2f,
-        Height = 0.021f,
-        Visible = false,
-        OnClick = p => OnButton(p, i)
-      };
-      b.SetPoint(framepointtype.BottomLeft, _box, framepointtype.BottomLeft, Pad + i * (Width - 2f * Pad) / 2f, 0.006f);
-      _buttons.Add(b);
-    }
-
-    private static void OnButton(player p, int i)
-    {
-      if (GetLocalPlayer() == p)
-      {
-        _buttons[i].ReleaseFocus();
-      }
-
-      if (p == _buttonsFor)
-      {
-        AiApi.Safe("tracker button", _clicks[i]);
+        _book.EnsureActionButtons();
       }
     }
 
     internal static void SetButtonText(int i, string text)
     {
-      if (i < _buttonTexts.Count)
+      if (i >= 0 && i < _buttonTexts.Count)
       {
         _buttonTexts[i] = text;
       }
@@ -147,20 +73,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
       Refresh();
     }
 
-    private static void OnToggle(player p)
+    private static void Build()
     {
-      var pid = GetPlayerId(p);
-      _closed[pid] = !_closed[pid];
-      if (GetLocalPlayer() == p)
+      if (_book != null)
       {
-        _toggle.ReleaseFocus();
-        Draw(pid);
+        return;
       }
+
+      _book = new BriefingBook();
+      SpecialMenuManager.Register(_book);
+      if (_book.LauncherButton != null)
+      {
+        _book.LauncherButton.Visible = false;
+      }
+
+      _book.EnsureActionButtons();
+      Refresh();
     }
 
     private static void Refresh()
     {
-      if (_box == null)
+      if (_book == null)
       {
         return;
       }
@@ -181,94 +114,354 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
 
         if (GetLocalPlayer() == p)
         {
-          _shown = lines;
-          Draw(pid);
+          BuildSections(lines);
+          _book.RenderLocal();
         }
       }
     }
 
-    // ---- local from here on: only positions, texts and visibility -----------------------------------------------------------
-
-    private static void Draw(int pid)
+    private static void BuildSections(TrackerLines lines)
     {
-      // 0.89.5: stay hidden during the 60s pre-game countdown ("Game starts in:") so we never overlap pre-game UI.
-      var any = GameTimeManager.Turn >= 1 && _shown != null && _shown.Left.Count > 0;
-      _title.Visible = any;
-      _toggle.Visible = any;
-      _box.Visible = any && !_closed[pid];
-      if (!any)
+      _localTitle = lines.Title != null && lines.Title != "" && lines.Title != "Realm Tracker"
+        ? lines.Title
+        : "Briefing";
+      _secTitles.Clear();
+      _secBodies.Clear();
+
+      if (lines.Left.Count == 0)
       {
         return;
       }
 
-      Place();
-      _titleText.Text = _shown.Title;
-      _toggle.Text = _closed[pid] ? "+" : "-";
-      var y = -Pad;
-      for (var i = 0; i < MaxRows; i++)
+      var curTitle = _localTitle;
+      var curBody = "";
+      var curLines = 0;
+
+      for (var i = 0; i < lines.Left.Count; i++)
       {
-        var used = i < _shown.Left.Count;
-        _left[i].Visible = used;
-        _right[i].Visible = used && _shown.Right[i] != "";
-        if (!used)
+        var left = lines.Left[i];
+        var right = lines.Right[i];
+        var isHead = right == "" && StringLength(left) >= 12
+                     && SubString(left, 0, 10) == "|cffffcc00"
+                     && SubString(left, StringLength(left) - 2, StringLength(left)) == "|r";
+
+        if (isHead)
         {
+          if (curLines > 0)
+          {
+            _secTitles.Add(curTitle);
+            _secBodies.Add(curBody);
+            curBody = "";
+            curLines = 0;
+          }
+
+          curTitle = SubString(left, 10, StringLength(left) - 2);
           continue;
         }
 
-        var h = RowHeight * _shown.Rows[i];
-        Lay(_left[i], y, h, _shown.Left[i]);
-        Lay(_right[i], y, h, _shown.Right[i]);
-        y -= h;
+        var rowText = right != "" ? left + ": |cffffcc00" + right + "|r" : left;
+        var rowWeight = lines.Rows[i] > 0 ? lines.Rows[i] : 1;
+        if (curLines > 0 && curLines + rowWeight > MaxLinesPerCard)
+        {
+          _secTitles.Add(curTitle);
+          _secBodies.Add(curBody);
+          curBody = "";
+          curLines = 0;
+        }
+
+        curBody = curLines == 0 ? rowText : curBody + "|n" + rowText;
+        curLines += rowWeight;
       }
 
-      var withButtons = _buttons.Count > 0 && GetLocalPlayer() == _buttonsFor;
-      var fullW = Width - 2f * Pad;
-      for (var i = 0; i < _buttons.Count; i++)
+      if (curLines > 0)
       {
-        var show = withButtons && (!_singleWideButton || i == 0);
-        _buttons[i].Visible = show;
-        if (show)
+        _secTitles.Add(curTitle);
+        _secBodies.Add(curBody);
+      }
+    }
+
+    private sealed class BriefingBook : Frame, ISpecialMenu
+    {
+      private readonly TextFrame _header;
+      private readonly TextFrame _pageLabel;
+      private readonly Button _exitBtn;
+      private readonly Button _prevBtn;
+      private readonly Button _nextBtn;
+      private readonly Frame[] _cards = new Frame[CardsPerPage];
+      private readonly TextFrame[] _cardTitles = new TextFrame[CardsPerPage];
+      private readonly TextFrame[] _cardBodies = new TextFrame[CardsPerPage];
+      private readonly List<Button> _actionBtns = new();
+      private bool _isOpen;
+
+      public framehandle LauncherParent { get; }
+      public string Title { get; }
+      public Button LauncherButton { get; set; }
+
+      internal BriefingBook() : base("ArtifactMenuBackdrop", originframetype.GameUI.GetOriginFrame(0), 0)
+      {
+        Width = TrackerPanel.BookWidth;
+        Height = TrackerPanel.BookHeight;
+        Visible = false;
+        SetAbsPoint(framepointtype.Center, 0.40f, 0.35f);
+
+        LauncherParent = framehandle.Get("UpperButtonBarAlliesButton", 0);
+        Title = "Briefing";
+
+        _header = new TextFrame("ArtifactMenuTitle", this, 0) { Text = "Briefing" };
+        _header.SetPoint(framepointtype.Center, this, framepointtype.Top, 0f, -0.025f);
+        AddFrame(_header);
+
+        _pageLabel = new TextFrame("ArtifactMenuTitle", this, 0) { Text = "", Visible = false };
+        _pageLabel.SetPoint(framepointtype.Center, this, framepointtype.TopRight, -0.068f, -0.025f);
+        AddFrame(_pageLabel);
+
+        _exitBtn = new Button("ScriptDialogButton", this, 0)
         {
-          _buttons[i].Width = _singleWideButton ? fullW : fullW / 2f;
-          _buttons[i].Text = _buttonTexts[i];
+          Width = 0.03f,
+          Height = 0.03f,
+          Text = "×",
+          OnClick = Exit
+        };
+        _exitBtn.SetPoint(framepointtype.Center, this, framepointtype.TopRight, -0.015f, -0.015f);
+        AddFrame(_exitBtn);
+
+        _prevBtn = new Button("ScriptDialogButton", this, 0)
+        {
+          Width = 0.075f,
+          Height = 0.030f,
+          Text = "Prev",
+          Visible = false,
+          OnClick = OnPrev
+        };
+        _prevBtn.SetPoint(framepointtype.BottomLeft, this, framepointtype.BottomLeft, 0.018f, 0.014f);
+        AddFrame(_prevBtn);
+
+        _nextBtn = new Button("ScriptDialogButton", this, 0)
+        {
+          Width = 0.075f,
+          Height = 0.030f,
+          Text = "Next",
+          Visible = false,
+          OnClick = OnNext
+        };
+        _nextBtn.SetPoint(framepointtype.BottomRight, this, framepointtype.BottomRight, -0.018f, 0.014f);
+        AddFrame(_nextBtn);
+
+        for (var i = 0; i < TrackerPanel.CardsPerPage; i++)
+        {
+          var card = new Frame("ArtifactItemBox", this, 0)
+          {
+            Width = TrackerPanel.CardWidth,
+            Height = TrackerPanel.CardHeight,
+            Visible = false
+          };
+          card.SetPoint(framepointtype.Top, this, framepointtype.Top, 0f, -0.052f - i * 0.098f);
+          AddFrame(card);
+          _cards[i] = card;
+
+          var ct = new TextFrame("ArtifactItemTitle", card, 0)
+          {
+            Width = TrackerPanel.CardWidth - 0.024f,
+            Height = 0.018f,
+            Text = ""
+          };
+          ct.SetPoint(framepointtype.Top, card, framepointtype.Top, 0f, -0.008f);
+          ct.IgnoreMouse();
+          card.AddFrame(ct);
+          _cardTitles[i] = ct;
+
+          var cb = new TextFrame("ArtifactItemOwnerText", card, 0) { Text = "" };
+          cb.SetPoint(framepointtype.TopLeft, card, framepointtype.TopLeft, 0.014f, -0.024f);
+          cb.SetPoint(framepointtype.BottomRight, card, framepointtype.BottomRight, -0.014f, 0.008f);
+          cb.IgnoreMouse();
+          card.AddFrame(cb);
+          _cardBodies[i] = cb;
+        }
+
+        var esc = trigger.Create();
+        esc.RegisterSharedKeyEvent(oskeytype.Escape, @event.PlayerMetaKey, false);
+        esc.AddAction(() =>
+        {
+          if (@event.Player == player.LocalPlayer && _isOpen)
+          {
+            Exit(player.LocalPlayer);
+          }
+        });
+      }
+
+      internal void EnsureActionButtons()
+      {
+        while (_actionBtns.Count < TrackerPanel._clicks.Count)
+        {
+          var idx = _actionBtns.Count;
+          var btn = new Button("ScriptDialogButton", this, 0)
+          {
+            Width = 0.145f,
+            Height = 0.028f,
+            Text = idx < TrackerPanel._buttonTexts.Count ? TrackerPanel._buttonTexts[idx] : "",
+            Visible = false,
+            OnClick = p => OnActionClick(p, idx)
+          };
+          btn.SetPoint(framepointtype.Bottom, this, framepointtype.Bottom, idx == 0 ? -0.075f : 0.075f, 0.014f);
+          AddFrame(btn);
+          _actionBtns.Add(btn);
         }
       }
 
-      _box.Height = Pad - y + (withButtons ? 0.024f : 0f);
-    }
-
-    private static void Lay(TextFrame f, float y, float height, string text)
-    {
-      f.Width = Width - 2f * Pad;
-      f.Height = height;
-      f.SetPoint(framepointtype.TopLeft, _box, framepointtype.TopLeft, Pad, y);
-      f.Text = text;
-    }
-
-    // The scoreboard hangs on the edge of the SCREEN, frames like this one live in the 4:3 middle of it (x 0 to 0.8): where
-    // its left edge is depends on the shape of the window.
-    private static void Place()
-    {
-      var w = BlzGetLocalClientWidth();
-      var h = BlzGetLocalClientHeight();
-      var side = w > 0 && h > 0 ? (0.6f * w / h - 0.8f) / 2f : 0.1333f;
-      var right = 0.8f + (side > 0f ? side : 0f) - ScoreboardWidth - 0.004f;
-      right = right > 0.798f ? 0.798f : right;
-      if (right != _right0)
+      public void Open(player triggerPlayer)
       {
-        _right0 = right;
-        _title.ClearAllPoints();
-        _title.SetAbsPoint(framepointtype.TopLeft, right - Width, Top);
-        _title.ReapplySize(); // 0.89.5: ClearAllPoints wipes size to (0,0) in WC3 Reforged
-        _titleText.ClearAllPoints();
-        _titleText.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopLeft, 0f, 0f);
-        _titleText.SetPoint(framepointtype.BottomRight, _title, framepointtype.BottomRight, 0f, 0f);
-        _toggle.ClearAllPoints();
-        _toggle.SetPoint(framepointtype.TopLeft, _title, framepointtype.TopRight, -0.001f, 0f);
-        _toggle.ReapplySize();
-        _box.ClearAllPoints();
-        _box.SetPoint(framepointtype.TopLeft, _title, framepointtype.BottomLeft, 0f, -0.0015f);
-        _box.ReapplySize();
+        if (triggerPlayer != player.LocalPlayer)
+        {
+          return;
+        }
+
+        _isOpen = true;
+        TrackerPanel._pageIndex = 0;
+        Visible = true;
+        if (LauncherButton != null)
+        {
+          LauncherButton.Visible = false;
+        }
+
+        RenderLocal();
+      }
+
+      private void Exit(player triggerPlayer)
+      {
+        if (triggerPlayer != player.LocalPlayer || !_isOpen)
+        {
+          return;
+        }
+
+        _isOpen = false;
+        Visible = false;
+        _exitBtn.ReleaseFocus();
+        if (LauncherButton != null)
+        {
+          LauncherButton.Visible = TrackerPanel._secTitles.Count > 0;
+        }
+      }
+
+      private void OnPrev(player triggerPlayer)
+      {
+        if (triggerPlayer != player.LocalPlayer)
+        {
+          return;
+        }
+
+        _prevBtn.ReleaseFocus();
+        if (TrackerPanel._pageIndex > 0)
+        {
+          TrackerPanel._pageIndex--;
+          RenderLocal();
+        }
+      }
+
+      private void OnNext(player triggerPlayer)
+      {
+        if (triggerPlayer != player.LocalPlayer)
+        {
+          return;
+        }
+
+        _nextBtn.ReleaseFocus();
+        var pages = TotalPages();
+        if (TrackerPanel._pageIndex + 1 < pages)
+        {
+          TrackerPanel._pageIndex++;
+          RenderLocal();
+        }
+      }
+
+      private void OnActionClick(player triggerPlayer, int idx)
+      {
+        if (triggerPlayer == player.LocalPlayer)
+        {
+          if (idx >= 0 && idx < _actionBtns.Count)
+          {
+            _actionBtns[idx].ReleaseFocus();
+          }
+
+          Exit(triggerPlayer);
+        }
+
+        if (triggerPlayer == TrackerPanel._buttonsFor && idx >= 0 && idx < TrackerPanel._clicks.Count)
+        {
+          AiApi.Safe("briefing button", TrackerPanel._clicks[idx]);
+        }
+      }
+
+      private int TotalPages()
+      {
+        var count = TrackerPanel._secTitles.Count;
+        return count <= 0 ? 1 : (count + TrackerPanel.CardsPerPage - 1) / TrackerPanel.CardsPerPage;
+      }
+
+      internal void RenderLocal()
+      {
+        var hasAny = TrackerPanel._secTitles.Count > 0;
+        if (LauncherButton != null)
+        {
+          LauncherButton.Visible = !_isOpen && hasAny;
+        }
+
+        if (!_isOpen)
+        {
+          return;
+        }
+
+        if (!hasAny)
+        {
+          _isOpen = false;
+          Visible = false;
+          return;
+        }
+
+        var pages = TotalPages();
+        if (TrackerPanel._pageIndex >= pages)
+        {
+          TrackerPanel._pageIndex = pages - 1;
+        }
+
+        _header.Text = TrackerPanel._localTitle;
+        _pageLabel.Visible = pages > 1;
+        if (pages > 1)
+        {
+          _pageLabel.Text = I2S(TrackerPanel._pageIndex + 1) + " / " + I2S(pages);
+        }
+
+        _prevBtn.Visible = TrackerPanel._pageIndex > 0;
+        _nextBtn.Visible = TrackerPanel._pageIndex + 1 < pages;
+
+        var start = TrackerPanel._pageIndex * TrackerPanel.CardsPerPage;
+        for (var i = 0; i < TrackerPanel.CardsPerPage; i++)
+        {
+          var idx = start + i;
+          var used = idx < TrackerPanel._secTitles.Count;
+          _cards[i].Visible = used;
+          if (used)
+          {
+            _cardTitles[i].Text = TrackerPanel._secTitles[idx];
+            _cardBodies[i].Text = TrackerPanel._secBodies[idx];
+          }
+        }
+
+        var showBtns = _actionBtns.Count > 0 && GetLocalPlayer() == TrackerPanel._buttonsFor;
+        for (var i = 0; i < _actionBtns.Count; i++)
+        {
+          var show = showBtns && (!TrackerPanel._singleWideButton || i == 0);
+          _actionBtns[i].Visible = show;
+          if (show)
+          {
+            _actionBtns[i].Width = TrackerPanel._singleWideButton ? 0.18f : 0.105f;
+            _actionBtns[i].SetPoint(framepointtype.Bottom, this, framepointtype.Bottom,
+              TrackerPanel._singleWideButton ? 0f : (i == 0 ? -0.056f : 0.056f), 0.014f);
+            if (i < TrackerPanel._buttonTexts.Count)
+            {
+              _actionBtns[i].Text = TrackerPanel._buttonTexts[i];
+            }
+          }
+        }
       }
     }
   }

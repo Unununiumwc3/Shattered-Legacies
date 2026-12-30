@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AAPe"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): Removes 1 Break Bar pip from target boss (45-35 s cd)."
+      "Value": "Trinket (Active): +3% Spell Amp. Removes 1 Break Bar pip from target boss (45-35 s cd)."
     }
   ]
 }

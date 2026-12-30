@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACDu,ASCu"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Head (Titan): +10 Intelligence, reveals traps and hidden doors within 600."
+      "Value": "Head (Titan): +10 Intelligence, +6% Ability Speed, +4% Spell Crit, reveals traps and hidden doors within 600."
     }
   ]
 }

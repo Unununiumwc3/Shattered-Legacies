@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ASVr"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Ring (Relic): Shots slow enemies by 30% for 3 s."
+      "Value": "Ring (Relic): +3% Spell Vamp. Shots slow enemies by 30% for 3 s."
     }
   ]
 }

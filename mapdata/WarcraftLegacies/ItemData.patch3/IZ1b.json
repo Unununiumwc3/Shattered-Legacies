@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AAPe"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Ring (Relic): +2 All Attributes."
+      "Value": "Ring (Relic): +2 All Attributes, +3% Spell Amp."
     }
   ]
 }

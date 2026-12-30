@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ASRw"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Chest (Relic): +200 Life, +1 Armor."
+      "Value": "Chest (Relic): +200 Life, +1 Armor, +3% Spell Resistance."
     }
   ]
 }

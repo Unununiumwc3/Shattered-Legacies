@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ASRw"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Primary (Relic, Active [D]): Removes harmful effects from Brann and Watcher."
+      "Value": "Primary (Relic, Active [D]): +3% Spell Resistance. Removes harmful effects from Brann and companions."
     }
   ]
 }

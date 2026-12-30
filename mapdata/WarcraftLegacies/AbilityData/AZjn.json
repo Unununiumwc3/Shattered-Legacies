@@ -16,12 +16,12 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Watcher Provoke"
+      "Value": "Bear Taunt"
     },
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Brann Talent)"
+      "Value": "(Bronzebeard's Bear)"
     },
     {
       "Id": "aart",
@@ -30,17 +30,22 @@
     },
     {
       "Id": "abpx",
-      "Value": 0
+      "Value": 1
     },
     {
       "Id": "abpy",
-      "Value": -11
+      "Value": 2
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "W"
     },
     {
       "Id": "acdn",
       "Level": 1,
       "Type": 2,
-      "Value": 8.0
+      "Value": 12.0
     },
     {
       "Id": "amcs",
@@ -63,13 +68,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Provoke"
+      "Value": "Bear Taunt [|cffffcc00W|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Forces nearby neutral creeps within 500 to attack the Titan Watcher."
+      "Value": "Roars to force nearby enemies within 500 to attack Bronzebeard's Bear."
     }
   ]
 }

@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Runed Carapace"
+      "Value": "Runed Hide"
     },
     {
       "Id": "ansf",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Runed Carapace"
+      "Value": "Runed Hide"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Titan Watcher gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."
+      "Value": "+5% Spell Resistance. Bronzebeard's Bear gains +45% HP, takes 40% less damage from boss beams/AoE, and reflects 35% melee damage back to bosses/creeps (15% to players)."
     }
   ]
 }

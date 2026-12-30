@@ -220,6 +220,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         OnWatcherSlam(AdventurerUtil.IsAlive(AdventurerState.WatcherUnit)
           ? AdventurerState.WatcherUnit : AdventurerState.WatcherUnit2);
       }
+      else if (abil == AdventurerConfig.BearHealAbilId)
+      {
+        BrannTalentHooks.StartBearHeal(caster);
+      }
       else if (abil == AdventurerConfig.SurveyAbilId)
       {
         Survey.Cast(caster);
@@ -513,28 +517,86 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         });
       }
 
-      var twins = BrannTalents.Has(BrannTalentDefs.TwinWatchers);
-      var scale = twins ? 0.70f : 1.0f;
-      var hp = R2I(AdventurerConfig.WatcherHp[lvl - 1] * BrannTalents.WatcherHpMult() * scale);
-      var dmg = R2I(AdventurerConfig.WatcherDamage[lvl - 1] * scale);
+      var bearHp = R2I(AdventurerConfig.WatcherHp[lvl - 1] * BrannTalents.WatcherHpMult());
+      var bearDmg = AdventurerConfig.WatcherDamage[lvl - 1];
       var dur = BrannTalents.WatcherDurationBase() + (Relics.IsComplete(3) ? 10f : 0f); // Vrykul collection: +10 s
 
-      var w1 = SpawnOneWatcher(x - (twins ? 60f : 0f), y, hp, dmg, dur);
-      AdventurerState.WatcherUnit = w1;
-      AdventurerState.WatcherUnit2 = twins ? SpawnOneWatcher(x + 60f, y, hp, dmg, dur) : null;
+      var hasSpecialist = BrannTalents.Has(BrannTalentDefs.RhythmicVolley)
+                          || BrannTalents.Has(BrannTalentDefs.ExplorersResilience)
+                          || BrannTalents.Has(BrannTalentDefs.TwinWatchers);
+      var offset = hasSpecialist ? 65f : 0f;
+
+      // Bronzebeard's Brown Bear ALWAYS fills the Tank role and grows stronger + larger with R level (1/2/3).
+      var bear = SpawnBear(x - offset, y, lvl, bearHp, bearDmg, dur);
+      AdventurerState.WatcherUnit = bear;
+      AdventurerState.WatcherUnit2 = hasSpecialist ? SpawnSpecialist(x + offset, y, bearHp, bearDmg, dur) : null;
       AdventurerState.WatcherSlamUsed = false;
       DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl", x, y));
+      BrannTalents.SyncCompanionPresence(caster);
       SyncSwapButtons();
     }
 
-    private static unit SpawnOneWatcher(float x, float y, int hp, int dmg, float dur)
+    private static unit SpawnBear(float x, float y, int lvl, int hp, int dmg, float dur)
     {
       var w = CreateUnit(AdventurerState.Owner, AdventurerConfig.WatcherUnitId, x, y, 270f);
       BlzSetUnitMaxHP(w, hp);
       SetUnitState(w, UNIT_STATE_LIFE, hp);
       BlzSetUnitBaseDamage(w, dmg, 0);
+      BlzSetUnitRealField(w, UNIT_RF_DEFENSE, AdventurerConfig.BearArmor[lvl - 1]);
+      var sc = AdventurerConfig.BearScale[lvl - 1];
+      SetUnitScale(w, sc, sc, sc);
+      if (BrannTalents.Has(BrannTalentDefs.AncientVigil))
+      {
+        SetUnitMoveSpeed(w, GetUnitDefaultMoveSpeed(w) * 1.15f);
+      }
+
+      // Bear unlocks Thick Dwarven Hide at R Lv 2 and Earthshaker Slam at R Lv 3
+      BlzUnitDisableAbility(w, AdventurerConfig.BearHideAbilId, lvl < 2, lvl < 2);
+      BlzUnitDisableAbility(w, AdventurerConfig.BearQuakeAbilId, lvl < 3, lvl < 3);
       UnitApplyTimedLife(w, AdventurerConfig.TimedLifeBuffId, dur);
       return w;
+    }
+
+    private static unit SpawnSpecialist(float x, float y, int bearHp, int bearDmg, float dur)
+    {
+      int unitId;
+      int hp;
+      int dmg;
+      string fx;
+      if (BrannTalents.Has(BrannTalentDefs.RhythmicVolley))
+      {
+        unitId = AdventurerConfig.DevilsaurUnitId;
+        hp = R2I(bearHp * 0.55f);
+        dmg = R2I(bearDmg * 1.15f);
+        fx = "Abilities\\Spells\\Orc\\FeralSpirit\\feralspiritdone.mdl";
+      }
+      else if (BrannTalents.Has(BrannTalentDefs.ExplorersResilience))
+      {
+        unitId = AdventurerConfig.GlibbUnitId;
+        hp = R2I(bearHp * 0.60f);
+        dmg = R2I(bearDmg * 0.55f);
+        fx = "Abilities\\Spells\\NightElf\\Tranquility\\TranquilityTarget.mdl";
+      }
+      else
+      {
+        unitId = AdventurerConfig.ClockworkUnitId;
+        hp = R2I(bearHp * 0.75f);
+        dmg = R2I(bearDmg * 0.65f);
+        fx = "Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl";
+      }
+
+      var s = CreateUnit(AdventurerState.Owner, unitId, x, y, 270f);
+      BlzSetUnitMaxHP(s, hp);
+      SetUnitState(s, UNIT_STATE_LIFE, hp);
+      BlzSetUnitBaseDamage(s, dmg, 0);
+      if (BrannTalents.Has(BrannTalentDefs.AncientVigil))
+      {
+        SetUnitMoveSpeed(s, GetUnitDefaultMoveSpeed(s) * 1.15f);
+      }
+
+      UnitApplyTimedLife(s, AdventurerConfig.TimedLifeBuffId, dur);
+      DestroyEffect(AddSpecialEffect(fx, x, y));
+      return s;
     }
 
     private static void OnWatcherSlam(unit watcher)
@@ -546,12 +608,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       AdventurerState.WatcherSlamUsed = true;
       SyncSwapButtons();
-      ExecuteWatcherSlam(watcher, true);
-      var other = watcher == AdventurerState.WatcherUnit ? AdventurerState.WatcherUnit2 : AdventurerState.WatcherUnit;
-      if (AdventurerUtil.IsAlive(other))
+      var primary = AdventurerUtil.IsAlive(AdventurerState.WatcherUnit) ? AdventurerState.WatcherUnit : watcher;
+      ExecuteWatcherSlam(primary, true);
+      var spec = AdventurerState.WatcherUnit2;
+      if (AdventurerUtil.IsAlive(spec))
       {
-        // Twin Watchers: second Watcher slams visually & stuns creeps, but never double-breaks Break Bar pips
-        ExecuteWatcherSlam(other, false);
+        BlzUnitDisableAbility(spec, AdventurerConfig.WatcherSlamId, true, false);
+        BrannTalentHooks.OnSpecialistStompBonus(spec);
       }
     }
 
@@ -565,6 +628,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       BlzUnitDisableAbility(watcher, AdventurerConfig.WatcherSlamId, true, false);
       var wx = GetUnitX(watcher);
       var wy = GetUnitY(watcher);
+      var bondSlow = BrannTalents.Has(BrannTalentDefs.AncientVigil);
       DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl", wx, wy));
 
       var g = CreateGroup();
@@ -593,6 +657,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         {
           DummyCasterManager.GetGlobalDummyCaster().CastUnit(
             watcher, AdventurerConfig.WatcherStunId, ORDER_CREEP_THUNDERBOLT, 1, u, DummyCastOriginType.Target);
+        }
+
+        if (bondSlow && !IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE) && !BrannTalents.IsBossArmored(u))
+        {
+          DummyCasterManager.GetGlobalDummyCaster().CastUnit(
+            watcher, AdventurerConfig.CompanionSlowId, ORDER_SLOW, 1, u, DummyCastOriginType.Target);
         }
       }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.DummyCasters;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
@@ -36,8 +37,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     // Heightened Reflexes: dodge -> empowered free Q window
     private static float _empoweredQUntil;
 
-    // Ancient Vigil: Watcher Provoke pulse timer
+    // Ancient Vigil (Bronzebeard's Bond): Bear Provoke pulse timer
     private static float _nextProvokeAt;
+
+    // Bear Stout Brew HoT & Row-4 specialist periodic timers
+    private static float _bearHealEndsAt;
+    private static float _bearHealPerTick;
+    private static float _nextGlibbHealAt;
+    private static int _glibbPulseCount;
+    private static float _nextClockSlowAt;
 
     // Field Flask active channel (breaks on taking damage)
     private static float _flaskEndsAt;
@@ -76,6 +84,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _secondWindEndsAt = 0f;
       _empoweredQUntil = 0f;
       _nextProvokeAt = 0f;
+      _bearHealEndsAt = 0f;
+      _nextGlibbHealAt = 0f;
+      _glibbPulseCount = 0;
+      _nextClockSlowAt = 0f;
       _flaskEndsAt = 0f;
     }
 
@@ -552,14 +564,51 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         SetUnitState(hero, UNIT_STATE_MANA, nextMn < maxMn ? nextMn : maxMn);
       }
 
-      // Ancient Vigil: Watcher Provoke pulse every 8 s (evaluate BOTH Twin Watchers without short-circuit)
+      // Ancient Vigil: Bear Provoke pulse every 8 s
       if (BrannTalents.Has(BrannTalentDefs.AncientVigil) && now >= _nextProvokeAt)
       {
         var f1 = PulseProvoke(AdventurerState.WatcherUnit);
-        var f2 = PulseProvoke(AdventurerState.WatcherUnit2);
+        var f2 = AdventurerUtil.IsAlive(AdventurerState.WatcherUnit2)
+                 && GetUnitTypeId(AdventurerState.WatcherUnit2) == AdventurerConfig.ClockworkUnitId
+                 && PulseProvoke(AdventurerState.WatcherUnit2);
         if (f1 || f2)
         {
           _nextProvokeAt = now + 8.0f;
+        }
+      }
+
+      // Bear Stout Brew HoT tick (20% max HP over 6 s = 12 half-second ticks)
+      var bear = AdventurerState.WatcherUnit;
+      if (AdventurerUtil.IsAlive(bear))
+      {
+        if (now < _bearHealEndsAt)
+        {
+          var bMax = GetUnitState(bear, UNIT_STATE_MAX_LIFE);
+          var bNext = GetUnitState(bear, UNIT_STATE_LIFE) + _bearHealPerTick;
+          SetUnitState(bear, UNIT_STATE_LIFE, bNext < bMax ? bNext : bMax);
+        }
+        else if (GetUnitState(bear, UNIT_STATE_LIFE) < GetUnitState(bear, UNIT_STATE_MAX_LIFE) * 0.55f
+                 && BlzGetUnitAbilityCooldownRemaining(bear, AdventurerConfig.BearHealAbilId) <= 0.1f)
+        {
+          IssueImmediateOrder(bear, "barkskin");
+        }
+      }
+
+      // Row-4 Specialist periodic abilities (Glibb Banana Balm every 3 s; Clockwork Static Field every 6 s)
+      var spec = AdventurerState.WatcherUnit2;
+      if (AdventurerUtil.IsAlive(spec))
+      {
+        var sType = GetUnitTypeId(spec);
+        if (sType == AdventurerConfig.GlibbUnitId && now >= _nextGlibbHealAt)
+        {
+          _nextGlibbHealAt = now + 3.0f;
+          _glibbPulseCount++;
+          PulseGlibbHeal(spec, _glibbPulseCount % 3 == 0);
+        }
+        else if (sType == AdventurerConfig.ClockworkUnitId && now >= _nextClockSlowAt)
+        {
+          _nextClockSlowAt = now + 6.0f;
+          PulseClockworkSlow(spec);
         }
       }
 
@@ -614,6 +663,187 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       return hitAny;
+    }
+
+    internal static void StartBearHeal(unit bear)
+    {
+      if (!AdventurerUtil.IsAlive(bear))
+      {
+        return;
+      }
+
+      _bearHealEndsAt = AdventurerState.Clock + 6.0f;
+      _bearHealPerTick = (GetUnitState(bear, UNIT_STATE_MAX_LIFE) * 0.20f) / 12f;
+      DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl", bear, "origin"));
+    }
+
+    // Devilsaur melee attacks inflict Savage Rend (+15% PvE / +8% PvP damage taken for 4 s via _exposedUntil).
+    internal static void OnCompanionHit(unit companion, unit target)
+    {
+      if (companion == null || target == null || GetUnitTypeId(companion) != AdventurerConfig.DevilsaurUnitId)
+      {
+        return;
+      }
+
+      _exposedUntil[target] = AdventurerState.Clock + 4.0f;
+    }
+
+    // Row-4 Specialist bonus effect triggered when Bronzebeard's Bear casts Bear Stomp.
+    internal static void OnSpecialistStompBonus(unit spec)
+    {
+      if (!AdventurerUtil.IsAlive(spec))
+      {
+        return;
+      }
+
+      var sType = GetUnitTypeId(spec);
+      var sx = GetUnitX(spec);
+      var sy = GetUnitY(spec);
+      if (sType == AdventurerConfig.DevilsaurUnitId)
+      {
+        // Primal Bite: bonus physical AoE burst around Devilsaur
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl", sx, sy));
+        var burst = BlzGetUnitBaseDamage(spec, 0) * 2.0f;
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, sx, sy, 280f, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (!AdventurerUtil.IsAlive(u) || !IsUnitEnemy(u, AdventurerState.Owner) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+          {
+            continue;
+          }
+
+          var pid = GetPlayerId(GetOwningPlayer(u));
+          var dmg = pid >= 0 && pid < 24 ? burst * 0.5f : burst;
+          ApplyingTalentBonusHit = true;
+          try
+          {
+            UnitDamageTarget(spec, u, dmg, false, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+          }
+          finally
+          {
+            ApplyingTalentBonusHit = false;
+          }
+        }
+
+        DestroyGroup(g);
+      }
+      else if (sType == AdventurerConfig.GlibbUnitId)
+      {
+        // Wild Cheer: instant 10% max HP burst heal to Brann & allies within 500
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl", sx, sy));
+        HealAlliesAround(sx, sy, 500f, 0.10f, true);
+      }
+      else if (sType == AdventurerConfig.ClockworkUnitId)
+      {
+        // EMP Shock: extra creep stun + drains 75 mana in 350 AoE
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl", sx, sy));
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, sx, sy, 350f, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (!AdventurerUtil.IsAlive(u) || !IsUnitEnemy(u, AdventurerState.Owner) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+          {
+            continue;
+          }
+
+          var mn = GetUnitState(u, UNIT_STATE_MANA);
+          if (mn > 0f)
+          {
+            SetUnitState(u, UNIT_STATE_MANA, mn > 75f ? mn - 75f : 0f);
+          }
+
+          if (GetPlayerId(GetOwningPlayer(u)) >= 24 && !IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE))
+          {
+            DummyCasterManager.GetGlobalDummyCaster().CastUnit(
+              spec, AdventurerConfig.WatcherStunId, ORDER_CREEP_THUNDERBOLT, 1, u, DummyCastOriginType.Target);
+          }
+        }
+
+        DestroyGroup(g);
+      }
+    }
+
+    private static void PulseGlibbHeal(unit glibb, bool cleanse)
+    {
+      var gx = GetUnitX(glibb);
+      var gy = GetUnitY(glibb);
+      if (HealAlliesAround(gx, gy, 500f, 0.04f, cleanse))
+      {
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\NightElf\\Tranquility\\TranquilityTarget.mdl", gx, gy));
+      }
+    }
+
+    private static bool HealAlliesAround(float x, float y, float radius, float pct, bool cleanse)
+    {
+      var any = false;
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, x, y, radius, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (!AdventurerUtil.IsAlive(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          continue;
+        }
+
+        if (u != AdventurerState.Hero && !IsUnitAlly(u, AdventurerState.Owner))
+        {
+          continue;
+        }
+
+        var maxHp = GetUnitState(u, UNIT_STATE_MAX_LIFE);
+        var curHp = GetUnitState(u, UNIT_STATE_LIFE);
+        if (curHp < maxHp - 1f)
+        {
+          var next = curHp + maxHp * pct;
+          SetUnitState(u, UNIT_STATE_LIFE, next < maxHp ? next : maxHp);
+          any = true;
+        }
+
+        if (cleanse && (u == AdventurerState.Hero || IsWatcher(u)))
+        {
+          UnitRemoveBuffs(u, false, true);
+        }
+      }
+
+      DestroyGroup(g);
+      return any;
+    }
+
+    private static void PulseClockworkSlow(unit clockwork)
+    {
+      var cx = GetUnitX(clockwork);
+      var cy = GetUnitY(clockwork);
+      var hit = 0;
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, cx, cy, 400f, null);
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (hit >= 6 || !AdventurerUtil.IsAlive(u) || !IsUnitEnemy(u, AdventurerState.Owner)
+            || IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE)
+            || BrannTalents.IsBossArmored(u))
+        {
+          continue;
+        }
+
+        DummyCasterManager.GetGlobalDummyCaster().CastUnit(
+          clockwork, AdventurerConfig.CompanionSlowId, ORDER_SLOW, 1, u, DummyCastOriginType.Target);
+        hit++;
+      }
+
+      DestroyGroup(g);
+      if (hit > 0)
+      {
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\ManaFlare\\ManaFlareBoltImpact.mdl", cx, cy));
+      }
     }
   }
 }

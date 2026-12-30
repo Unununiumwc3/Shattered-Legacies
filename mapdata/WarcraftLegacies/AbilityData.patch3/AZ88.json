@@ -53,7 +53,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "+30 base move speed, Saddle Up channel -1 s (min 1 s), mount cooldown halved (4 s), and hits below 40 damage do not dismount Brann."
+      "Value": "+8% Resolve, +30 base move speed, Saddle Up channel -1 s (min 1 s), mount cooldown halved (4 s), and hits under 40 damage do not dismount Brann."
     }
   ]
 }

@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACDw"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Head (Relic): +6 Intelligence, Survey cooldown -1 s."
+      "Value": "Head (Relic): +6 Intelligence, +3% Ability Speed, Survey cooldown -1 s."
     }
   ]
 }

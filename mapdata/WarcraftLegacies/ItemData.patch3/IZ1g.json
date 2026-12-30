@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACSj"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Gloves (Titan): +18% Attack Speed, all channels 25% faster."
+      "Value": "Gloves (Titan): +18% Attack Speed, +6% Critical Chance, all channels 25% faster."
     }
   ]
 }

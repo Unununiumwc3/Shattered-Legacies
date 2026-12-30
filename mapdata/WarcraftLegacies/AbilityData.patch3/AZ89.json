@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Rhythmic Volley"
+      "Value": "Brann's Epic Egg"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNTrueShot.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHatchingEgg.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Rhythmic Volley"
+      "Value": "Brann's Epic Egg"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Consecutive attacks on the same target grant +8% attack speed (max +40%, half vs players) and +10% Boss damage (+4% creeps, +2% players) per stack up to 5 stacks."
+      "Value": "+4% Critical Chance. Keeps Rhythmic Volley (same target stacks +8% AS & +10% Boss / +4% creep / +2% player dmg, max 5). Calling your Bear also hatches a Devilsaur [Damage] with Savage Rend (+15% PvE / +8% PvP vulnerability) and Primal Bite on Bear Stomp."
     }
   ]
 }

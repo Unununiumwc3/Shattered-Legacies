@@ -16,17 +16,17 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Titan Slam"
+      "Value": "Bear Stomp"
     },
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Titan Watcher)"
+      "Value": "(Brann Companion)"
     },
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp"
     },
     {
       "Id": "abpx",
@@ -78,7 +78,7 @@
       "Level": 1,
       "Pointer": 6,
       "Type": 3,
-      "Value": "stomp"
+      "Value": "thunderclap"
     },
     {
       "Id": "acdn",
@@ -95,13 +95,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Titan Slam [|cffffcc00Q|r]"
+      "Value": "Bear Stomp [|cffffcc00Q|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Once per summon, slams the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second."
+      "Value": "Once per summon, stomps the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second."
     }
   ]
 }

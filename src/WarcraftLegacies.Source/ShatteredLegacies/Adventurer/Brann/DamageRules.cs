@@ -218,7 +218,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         return;
       }
 
-      if (srcType == AdventurerConfig.WatcherUnitId && GetOwningPlayer(src) == AdventurerState.Owner)
+      if (BrannTalentHooks.IsWatcher(src) && GetOwningPlayer(src) == AdventurerState.Owner)
       {
         var dstOwner = GetPlayerId(GetOwningPlayer(dst));
         var isPlayer = dstOwner >= 0 && dstOwner < 24;
@@ -228,6 +228,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         {
           wMult *= BrannTalentHooks.AllyBannerOutgoingMult(src, dst)
                    * BrannTalentHooks.ExposedDamageMult(dst, isPlayer);
+          if (isAttack)
+          {
+            BrannTalentHooks.OnCompanionHit(src, dst);
+          }
         }
 
         BlzSetEventDamage(dmg * wMult);

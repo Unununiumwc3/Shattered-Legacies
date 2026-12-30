@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ASVw"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Offhand (Relic, Active [D]): Healing pulse + 250 personal light."
+      "Value": "Offhand (Relic, Active [D]): +2% Spell Vamp. Healing pulse + 250 personal light."
     }
   ]
 }

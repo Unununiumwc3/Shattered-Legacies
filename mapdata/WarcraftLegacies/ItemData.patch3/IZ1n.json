@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACDp"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): Roots a non-hero unit for 2-3 s (45 s cd)."
+      "Value": "Trinket (Active): +2% Ability Speed. Roots a non-hero unit for 2-3 s (45 s cd)."
     }
   ]
 }

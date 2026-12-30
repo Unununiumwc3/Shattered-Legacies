@@ -88,6 +88,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Satyrs
         return;
       }
 
+      lines.Head("Satyr Corruption");
       lines.Pair("Corrupted trees", I2S(CorruptedCount));
       lines.Pair("Lumber from them", I2S(_paidHundreds * LumberPerPayout));
     }

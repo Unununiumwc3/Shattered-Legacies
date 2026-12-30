@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ACXe"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Primary (Titan): +22 Attack Damage, +100 Range."
+      "Value": "Primary (Titan): +22 Attack Damage, +100 Range, +10% Critical Damage."
     }
   ]
 }

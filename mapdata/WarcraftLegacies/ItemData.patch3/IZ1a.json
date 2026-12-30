@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AIR5"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Boots (Relic): +25 Move Speed, Saddle Up in 2 s."
+      "Value": "Boots (Relic): +25 Move Speed, +5% Resolve, Saddle Up in 2 s."
     }
   ]
 }

@@ -68,8 +68,8 @@ ShatteredLegacies/
                                 Kil'jaeden's departure through the real Open / Resolve code (debug only, 0.85.0)
     LayoutTest.cs               "-testlayout": opens Un'Goro / fails the Veil of Uldum at once (debug only, 0.85.1)
   Rules/
-    ScoreboardLines.cs          lines beside the scoreboard: Add(provider) -- a provider adds lines for the player who reads
-    TrackerPanel.cs             the box left of the scoreboard that shows them (0.89.2); TrackerLines.cs: one player's lines
+    ScoreboardLines.cs          per-player faction briefing lines: Add(provider) -- a provider adds lines for the player who reads
+    TrackerPanel.cs             3rd upper-bar special menu ("Briefing" under Allies, 0.89.4, matching Artifacts/Powers); TrackerLines.cs: one player's lines
     FoodCap.cs                  0.80.5: the food cap from control points: players 60 + 4 per CP, bots by difficulty (Warlord
                                 60 + 3 ... Recruit 25 + 2), never below 40, at most the faction's food maximum (0.88.3; before:
                                 50 + 5 for everyone); scoreboard food column; map data: content/food_rules.py

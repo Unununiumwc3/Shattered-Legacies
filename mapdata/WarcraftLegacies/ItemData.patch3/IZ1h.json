@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AIRw"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Boots (Titan): +35 Move Speed, immune to cold/mud slow."
+      "Value": "Boots (Titan): +35 Move Speed, +8% Resolve, immune to cold/mud slow."
     }
   ]
 }

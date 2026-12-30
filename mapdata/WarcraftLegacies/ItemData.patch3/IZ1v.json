@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AIR5"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Boots (Relic, Active [D]): Dashes 350 forward in a line (40 s cd)."
+      "Value": "Boots (Relic, Active [D]): +5% Resolve. Dashes 350 forward in a line (40 s cd)."
     }
   ]
 }

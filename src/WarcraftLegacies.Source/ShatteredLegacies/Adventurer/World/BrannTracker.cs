@@ -24,15 +24,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       _ready = true;
-      GameTimeDialog.HiddenForPlayer = AdventurerState.Owner;
       ScoreboardLines.Add(Lines);
       TrackerPanel.AddButton(AdventurerState.Owner, "Explorers' League (0)", OnPrimaryButton);
       TrackerPanel.AddButton(AdventurerState.Owner, "Office", () => CommandButtons.OpenCard(LeagueOffice.Building));
       SyncButtons();
       AdventurerUtil.After(25f, "brann tracker hint", () => Tell.Hint(
         LeaguePanel.UseNewPanel
-          ? "Top right is your tracker: click Explorers' League for contracts, digs and the Oath (-panel switches views)."
-          : "Top right is your tracker: what to do next, and two buttons for your Contract Board and your League Office."));
+          ? "Top left under Allies is your Briefing button: click it for League status, or type -panel to open the desk directly."
+          : "Top left under Allies is your Briefing button: what to do next, and buttons for your Contract Board and League Office."));
     }
 
     private static void OnPrimaryButton()

@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Aegis of the Keepers"
+      "Value": "Loyal Protector"
     },
     {
       "Id": "ansf",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Aegis of the Keepers"
+      "Value": "Loyal Protector"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Within 650 of a living Watcher, 35% of damage to Brann redirects to the Watcher. When a Watcher expires or falls, a Titan Pulse heals Brann and nearby allies for 20% max HP."
+      "Value": "+7% Spell Resistance. Within 650 of a living companion, 35% of damage to Brann redirects to it. When a companion expires or falls, a pulse heals Brann and nearby allies for 20% max HP."
     }
   ]
 }

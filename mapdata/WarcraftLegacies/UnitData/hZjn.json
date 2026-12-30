@@ -1,0 +1,87 @@
+{
+  "OldId": "ngst",
+  "NewId": "hZjn",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Devilsaur"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Brann Epic Egg)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 660
+    },
+    {
+      "Id": "ua1b",
+      "Value": 35
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.25
+    },
+    {
+      "Id": "udef",
+      "Value": 3
+    },
+    {
+      "Id": "usid",
+      "Value": 700
+    },
+    {
+      "Id": "usin",
+      "Value": 700
+    },
+    {
+      "Id": "umvs",
+      "Value": 315
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZj6"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\DireHornGreen.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHatchingEgg.blp"
+    },
+    {
+      "Id": "usnd",
+      "Type": 3,
+      "Value": "KotoBeastNoRider"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.85
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Hatched from Brann's Epic Egg alongside Bronzebeard's Bear. Fast high-damage bruiser whose bites inflict Savage Rend (+15% PvE / +8% PvP damage taken) and unleashes Primal Bite on Bear Stomp."
+    }
+  ]
+}

@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ASRw"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd)."
+      "Value": "Trinket (Active): +3% Spell Resistance. Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd)."
     }
   ]
 }

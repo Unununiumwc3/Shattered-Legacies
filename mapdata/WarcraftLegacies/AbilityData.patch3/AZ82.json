@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Ancient Vigil"
+      "Value": "Bronzebeard's Bond"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp"
     },
     {
       "Id": "abpx",
@@ -47,13 +47,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Ancient Vigil"
+      "Value": "Bronzebeard's Bond"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Titan Watcher lasts 70 s (up from 40 s) and casts Provoke every 8 s, forcing neutral creeps and bosses within 500 to attack it."
+      "Value": "+4% Spell Resistance. Bronzebeard's Bear lasts 70 s (up from 40 s), moves 15% faster, auto-Provokes creeps/bosses every 8 s, and Bear Stomp slows hit foes by 30% for 4 s."
     }
   ]
 }

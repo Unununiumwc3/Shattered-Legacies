@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "AAPo,ASVr"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Ring (Titan): +4 All Attributes."
+      "Value": "Ring (Titan): +4 All Attributes, +6% Spell Amp, +3% Spell Vamp."
     }
   ]
 }

@@ -16,7 +16,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Titan Slam"
+      "Value": "Bear Stomp"
     },
     {
       "Id": "ansf",
@@ -26,7 +26,7 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNNEBearRage.blp"
     },
     {
       "Id": "abpx",
@@ -95,13 +95,13 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Titan Slam [|cffffcc00R|r]"
+      "Value": "Bear Stomp [|cffffcc00R|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Commands your Titan Watcher to slam the ground, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps."
+      "Value": "Commands Bronzebeard's Bear to stomp, removing 1 Break Bar pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect."
     }
   ]
 }

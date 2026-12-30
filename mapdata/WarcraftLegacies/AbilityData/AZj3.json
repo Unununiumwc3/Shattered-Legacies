@@ -24,7 +24,7 @@
     {
       "Id": "anam",
       "Type": 3,
-      "Value": "Awaken Titan Watcher"
+      "Value": "Call Bronzebeard's Bear"
     },
     {
       "Id": "ansf",
@@ -34,12 +34,12 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp"
     },
     {
       "Id": "arar",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGrizzlyBear.blp"
     },
     {
       "Id": "abpx",
@@ -70,12 +70,12 @@
     {
       "Id": "aret",
       "Type": 3,
-      "Value": "Learn Awaken Titan Watcher - [|cffffcc00Level %d|r]"
+      "Value": "Learn Call Bronzebeard's Bear - [|cffffcc00Level %d|r]"
     },
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Awakens a Titan Watcher for 40 seconds that blocks boss beams behind it and can cast Slam once to break a Break Bar pip or stun creeps. Deals 50% damage to player units and none to structures.|n|n|cffffcc00Level 1|r - 1200 HP, 30 damage, 150 s cooldown.|n|cffffcc00Level 2|r - 2000 HP, 45 damage, 135 s cooldown.|n|cffffcc00Level 3|r - 2800 HP, 60 damage, 120 s cooldown."
+      "Value": "Calls Bronzebeard's Brown Bear for 40 seconds to tank, block boss beams, and cast Bear Stomp once (breaks a Break Bar pip or stuns creeps). Grows stronger and larger with each level. Deals 50% damage to player units and none to structures.|n|n|cffffcc00Level 1|r - 1200 HP, 30 dmg, 5 armor, Bear Taunt & Stout Brew self-heal (150 s CD).|n|cffffcc00Level 2|r - 2000 HP, 45 dmg, 7 armor, larger size & Thick Dwarven Hide damage reduction (135 s CD).|n|cffffcc00Level 3|r - 2800 HP, 60 dmg, 9 armor, giant size & Earthshaker Slam AoE stun (120 s CD)."
     },
     {
       "Id": "Ncl1",
@@ -249,37 +249,37 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Awaken Titan Watcher - [|cffffcc00Level 1|r]"
+      "Value": "Call Bronzebeard's Bear - [|cffffcc00Level 1|r]"
     },
     {
       "Id": "atp1",
       "Level": 2,
       "Type": 3,
-      "Value": "Awaken Titan Watcher - [|cffffcc00Level 2|r]"
+      "Value": "Call Bronzebeard's Bear - [|cffffcc00Level 2|r]"
     },
     {
       "Id": "atp1",
       "Level": 3,
       "Type": 3,
-      "Value": "Awaken Titan Watcher - [|cffffcc00Level 3|r]"
+      "Value": "Call Bronzebeard's Bear - [|cffffcc00Level 3|r]"
     },
     {
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Summons a Titan Watcher (1200 HP, 30 damage) for 40 seconds. Blocks boss beams behind it and can Slam once."
+      "Value": "Calls Bronzebeard's Brown Bear (1200 HP, 30 dmg, 5 armor) for 40 s. Blocks boss beams, has Taunt and Stout Brew self-heal, and can Bear Stomp once."
     },
     {
       "Id": "aub1",
       "Level": 2,
       "Type": 3,
-      "Value": "Summons a Titan Watcher (2000 HP, 45 damage) for 40 seconds. Blocks boss beams behind it and can Slam once."
+      "Value": "Calls Bronzebeard's Brown Bear (2000 HP, 45 dmg, 7 armor) for 40 s. Blocks boss beams, has Taunt, Stout Brew and Thick Dwarven Hide, and can Bear Stomp once."
     },
     {
       "Id": "aub1",
       "Level": 3,
       "Type": 3,
-      "Value": "Summons a Titan Watcher (2800 HP, 60 damage) for 40 seconds. Blocks boss beams behind it and can Slam once."
+      "Value": "Calls Bronzebeard's Brown Bear (2800 HP, 60 dmg, 9 armor) for 40 s. Blocks boss beams, has Taunt, Stout Brew, Thick Hide and Earthshaker Slam, and can Bear Stomp once."
     }
   ]
 }

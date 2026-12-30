@@ -118,7 +118,8 @@ AZj1   skip     -      -    -       -      Expedition Beacon (Brann, 0.89.0): pl
 AZj3   skip     -      -    -       -      Awaken Titan Watcher (Brann, 0.89.0): summoned by Adventurer/Slot/SupportHero.cs
 AZj4   skip     -      -    -       -      Survey (Brann, 0.89.0): human-only dig survey tripod
 AZj5   skip     -      -    -       -      Saddle Up (Brann, 0.89.0): human-only mount channel
-AZj6   instant  enemy  2    320     -      Titan Slam (Brann Watcher, 0.89.0): AoE creep stun / Break Bar pip
+AZj6   instant  enemy  2    320     -      Bear Stomp (Brann Bear, 0.89.4): AoE creep stun / Break Bar pip
+AZjq   skip     -      -    -       -      Stout Brew (Brann Bear, 0.89.4): auto-cast by BrannTalentHooks below 55% HP
 AZj7   skip     -      -    -       -      Recall Brann (Expedition Beacon, 0.89.0): human-only recall channel
 AZja   skip     -      -    -       -      Commission Explorers' League (Hourglass, 0.89.0): human contract dialog
 AZjc   skip     -      -    -       -      Cloak of Shadows (Brann gadget, 0.89.0): human convoy stealth item

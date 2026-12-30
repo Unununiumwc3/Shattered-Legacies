@@ -53,6 +53,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int[] WatcherHp = { 1200, 2000, 2800 };
     internal static int[] WatcherDamage = { 30, 45, 60 };
     internal const float WatcherDuration = 40f;
+    internal static float[] BearScale = { 1.0f, 1.22f, 1.45f };
+    internal static float[] BearArmor = { 5f, 7f, 9f };
 
     internal const float SaddleChannelSec = 3f;
     internal const float SaddleSpeed = 400f;
@@ -64,6 +66,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int BrannHeroId;
     internal static int BeaconUnitId;
     internal static int WatcherUnitId;
+    internal static int ClockworkUnitId;
+    internal static int DevilsaurUnitId;
+    internal static int GlibbUnitId;
+    internal static int EarthenAllyUnitId;
     internal static int WorkshopUnitId;
     internal static int DockMasterUnitId;
     internal static int MarkerUnitId;
@@ -126,6 +132,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int LandGryphonId;
     internal static int FieldFlaskAbilId;
     internal static int WatcherProvokeAbilId;
+    internal static int CompanionSlowId;
+    internal static int BearHealAbilId;
+    internal static int BearHideAbilId;
+    internal static int BearQuakeAbilId;
     internal static int BannerAuraAbilId;
     internal static int StarterTrinketAbilId;
 
@@ -166,6 +176,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       BrannHeroId = FourCC("HZj0");
       BeaconUnitId = FourCC("hZj7");
       WatcherUnitId = FourCC("hZja");
+      ClockworkUnitId = FourCC("hZjm");
+      DevilsaurUnitId = FourCC("hZjn");
+      GlibbUnitId = FourCC("hZjo");
+      EarthenAllyUnitId = FourCC("nZa8");
       WorkshopUnitId = FourCC("hZjb");
       DockMasterUnitId = FourCC("hZjg");
       MarkerUnitId = FourCC("hZjh");
@@ -228,6 +242,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       LandGryphonId = FourCC("AZjj");
       FieldFlaskAbilId = FourCC("AZjm");
       WatcherProvokeAbilId = FourCC("AZjn");
+      CompanionSlowId = FourCC("AZjp");
+      BearHealAbilId = FourCC("AZjq");
+      BearHideAbilId = FourCC("AZjr");
+      BearQuakeAbilId = FourCC("AZjs");
       BannerAuraAbilId = FourCC("AZjo");
       StarterTrinketAbilId = FourCC("AZ7c");
 

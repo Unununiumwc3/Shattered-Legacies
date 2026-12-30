@@ -13,7 +13,7 @@
     {
       "Id": "iabi",
       "Type": 3,
-      "Value": ""
+      "Value": "ASRq"
     },
     {
       "Id": "igol",
@@ -47,7 +47,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Chest (Titan): +350 Life, +2 Armor, 15% less boss cast damage."
+      "Value": "Chest (Titan): +350 Life, +2 Armor, +7% Spell Resistance, 15% less boss cast damage."
     }
   ]
 }
