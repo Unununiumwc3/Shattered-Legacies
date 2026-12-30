@@ -214,26 +214,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       return false;
     }
 
-    // Section 2: [Show] pings AND moves camera there for 2 s, then back (timer synced across all clients!)
+    // 0.89.5: [Show] pans & pings the objective without yanking the camera back (F1/Space returns to Brann anytime).
     internal static void ShowPlace(float x, float y)
     {
       AdventurerUtil.PingForBrann(x, y);
-      var prevX = 0f;
-      var prevY = 0f;
       if (GetLocalPlayer() == AdventurerState.Owner)
       {
-        prevX = GetCameraTargetPositionX();
-        prevY = GetCameraTargetPositionY();
         PanCameraToTimed(x, y, 0.25f);
       }
-
-      AdventurerUtil.After(2.0f, "brann show cam back", () =>
-      {
-        if (GetLocalPlayer() == AdventurerState.Owner && !Routes.Busy)
-        {
-          PanCameraToTimed(prevX, prevY, 0.3f);
-        }
-      });
     }
 
     internal static void ShowJob(int slot)

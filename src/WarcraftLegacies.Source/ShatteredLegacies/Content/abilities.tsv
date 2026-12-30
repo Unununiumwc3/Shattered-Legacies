@@ -793,7 +793,7 @@ A0YX	main	used	Ancestral Legion	(Frostwolf - Cairne)	ANcl	yes	-	orc	ReplaceableT
 A0YY	main	used	Rejuvenation	(Nazrethim Infiltrator)	ACrj	-	-	human	ReplaceableTextures\CommandButtons\BTNRejuvenation.blp	n09O,o04P
 A0YZ	main	used	Far Sight	(harvestWitch)	AHta	-	-	human	ReplaceableTextures\CommandButtons\BTNFarSight.blp	h04X
 A0Z1	main	used	Evasion	(Akama)	ACes	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNEvasion.blp	-
-A0Z4	main	used	Breath of Frost	(Al-akir)	ANcf	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNBreathOfFrost.blp	U01S,UZe2,UZq1
+A0Z4	main	used	Breath of Frost	(Al-akir)	ANcf	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNBreathOfFrost.blp	U01S,UZq1
 A0ZA	main	used	Warsong Battle Standard	(Dragonmaw)	AOsw	yes	-	orc	ReplaceableTextures\CommandButtons\BTNOrcCaptureFlag.blp	VSWS
 A0ZB	main	used	Devotion Aura	(Battle Standard)	AHad	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNDevotion.blp	o06H,o06I,o06J
 A0ZC	main	used	Vitality Aura	(Dragonmaw Standard Level 1)	ACua	-	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	o06H
@@ -1210,7 +1210,7 @@ AOre	main	used	Reincarnation	(Saurfang)	AOre	yes	-	orc	ReplaceableTextures\Passi
 AOsh	main	used	Shockwave	-	AOsh	yes	-	orc	ReplaceableTextures\CommandButtons\BTNShockWave.blp	OZa0,OZa2,OZd0,OZl0,Otch,UZe3
 AOvd	main	used	Big Bad Voodoo	(Pink - Vol'Jin)	AOvd	yes	-	orc	ReplaceableTextures\CommandButtons\BTNBigBadVoodooSpell.blp	OZl2,Orkn,UZn1
 AOws	main	used	War Stomp	UNUSED	AOws	yes	-	orc	ReplaceableTextures\CommandButtons\BTNWarStomp.blp	OZl0,OZp7,Otch
-AOww	main	used	Bladestorm	(Teal - Rend. Grey - Grom)	AOww	yes	-	orc	ReplaceableTextures\CommandButtons\BTNWhirlwind.blp	Nbbc,O06M,Ogrh,Opgh
+AOww	main	used	Bladestorm	(Teal - Rend. Grey - Grom)	AOww	yes	-	orc	ReplaceableTextures\CommandButtons\BTNWhirlwind.blp	Nbbc,O06M,Ogrh,Opgh,UZe3
 APL2	main	used	Web	(Reaver)	ACen	-	-	undead	ReplaceableTextures\CommandButtons\BTNWeb.blp	o00L,oZra
 ASWB	main	used	Summon Swarm Beetle	(cthun)	ACsf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSwarmScarab.blp	n06I
 AT01	main	used	War Drums	(Tauren Tribes)	Aakb	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNDrum.blp	okod
@@ -1226,7 +1226,7 @@ AT14	main	used	Mass Bloodlust	(Tauren Tribes)	ANsi	-	-	orc	ReplaceableTextures\C
 AUan	main	used	Animate Dead	(Kel'thuzad)	AUan	yes	-	undead	ReplaceableTextures\CommandButtons\BTNAnimateDead.blp	HZg2,OZmg,U001,U00M,UZe2,Uktl,+1
 AUau	main	used	Invigoration	(Stormwind Cathedral DUMMY)	AUau	-	-	human	ReplaceableTextures\CommandButtons\PASLight.blp	UZo6,h02R
 AUav	main	used	Vampiric Aura	(Blue - Tichondrius)	AUav	yes	-	undead	ReplaceableTextures\PassiveButtons\PASBTNVampiricAura.blp	HZa0,HZa1,UZa4,UZa5,UZa8,UZb1,+2
-AUcb	main	used	Carrion Beetles	(Red - Anub'Arak)	AUcb	yes	-	undead	ReplaceableTextures\CommandButtons\BTNCarrionScarabsOn.blp	E005,Uanb
+AUcb	main	used	Carrion Beetles	(Red - Anub'Arak)	AUcb	yes	-	undead	ReplaceableTextures\CommandButtons\BTNCarrionScarabsOn.blp	E005,UZe2,Uanb
 AUcs	main	used	Carrion Swarm	(Blue - Mal'Ganis/Detheroc)	AUcs	yes	-	undead	ReplaceableTextures\CommandButtons\BTNCarrionSwarm.blp	HZa0,HZa1,HZn0,HZq1,UZa4,UZa6,+4
 AUdc	main	used	Death Coil	(Red - Baron Rivendare)	AUdc	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathCoil.blp	U00A,UZe1
 AUdd	main	used	Death And Decay	(Kel'thuzad)	AUdd	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathAndDecay.blp	HZa0,HZa1,U001,U00M,UZa6,UZe1,+2
@@ -1299,6 +1299,15 @@ AZ78	main	unused	Flail of the Deep	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures
 AZ79	main	unused	Battering Boots	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	-
 AZ7a	main	unused	Lantern of the Deep	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	-
 AZ7b	main	unused	Purging Torch	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNDispelMagic.blp	-
+AZ7d	main	unused	Lich Orb	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFrostBolt.blp	-
+AZ7e	main	unused	Flame of Al'ar	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNFireForTheCannon.blp	-
+AZ7f	main	unused	Bottled Storm	(Brann D)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNChainLightning.blp	-
+AZ7g	main	used	Primal Bite	(Devilsaur)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCannibalize.blp	hZjn
+AZ7h	main	used	Savage Rend	(Devilsaur)	AIsr	-	yes	other	ReplaceableTextures\CommandButtonsDisabled\DISBTNCriticalStrike.blp	hZjn
+AZ7i	main	used	Wild Cheer	(Glibb)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRejuvenation.blp	hZjo
+AZ7j	main	used	Banana Balm	(Glibb)	AIsr	-	yes	other	ReplaceableTextures\CommandButtons\PASBTNRegenerate.blp	hZjo
+AZ7k	main	used	EMP Shock	(Clockwork Guardian)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMonsoon.blp	hZjm
+AZ7l	main	used	Static Field	(Clockwork Guardian)	AIsr	-	yes	other	ReplaceableTextures\CommandButtons\PASBTNStormHammer.blp	hZjm
 AZa0	main	used	Corrupted Lightning	(Hakkar)	ANfl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	UZa5
 AZa1	main	used	Corrupting Presence	(Xavius)	ACim	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	HZn0
 AZa2	main	used	Corrupt Teldrassil	(Xavius)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStarfall.blp	HZn0
@@ -1313,10 +1322,10 @@ AZaa	main	used	Super Rain of Chaos	(Avatar of Sargeras)	ANrc	yes	-	creeps	Replac
 AZab	main	used	Impale	(Crypt Lord Elite)	AUim	-	-	undead	ReplaceableTextures\CommandButtons\BTNImpale.blp	uZab
 AZac	main	used	Awaken the Watchers	(Archaedas)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	HZa2
 AZad	main	used	Bouncing Boulder	(Archaedas)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	HZa2
-AZae	main	used	Granite Skin	(Archaedas)	AUts	yes	-	undead	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	HZa2
-AZaf	main	used	Shatter	(Archaedas)	AEev	yes	-	nightelf	ReplaceableTextures\CommandButtons\BTNEarthquake.blp	HZa2
+AZae	main	used	Granite Skin	(Archaedas)	AUts	yes	-	undead	ReplaceableTextures\CommandButtons\PASBTNHardenedSkin.blp	HZa2
+AZaf	main	used	Shatter	(Archaedas)	AOre	yes	-	orc	ReplaceableTextures\CommandButtons\BTNEarthquake.blp	HZa2
 AZag	main	used	Reform	(Earthen Fragment)	Ahea	-	-	human	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	nZa7
-AZah	main	used	Earthmeld	(Archaedas)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNEarthquake.blp	HZa2
+AZah	main	used	Earthmeld	(Archaedas)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	HZa2
 AZai	main	used	Spiked Carapace	(Crypt Lord Elite)	AUts	-	-	undead	ReplaceableTextures\CommandButtons\BTNThornShield.blp	uZab
 AZaj	main	used	Penance	(Purged Illidan)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	EZa1
 AZak	main	used	Tentacle Slam	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNForgottenOne.blp	UZa9
@@ -1421,8 +1430,8 @@ AZdv	main	used	Pact of the Sandfury	(Loa Pact)	ACav	-	-	creeps	ReplaceableTextur
 AZdw	main	used	Pact of Hakkar	(Loa Pact)	ACvp	-	-	creeps	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
 AZdx	main	used	Pact of the Eagle	(Loa Pact)	Aakb	-	-	orc	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
 AZdz	main	used	Pact of Bwonsamdi	(Loa Pact)	AEar	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-
-AZe0	main	used	Ebon Warhorn	(Nazgrim)	ANbr	yes	-	human	ReplaceableTextures\CommandButtons\BTNLionHorn.blp	UZe3
-AZe1	main	used	Death Pact	(Koltira)	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	UZe2
+AZe0	main	used	Ebon Warhorn	(Nazgrim)	ANbr	yes	-	human	ReplaceableTextures\CommandButtons\BTNLionHorn.blp	-
+AZe1	main	used	Death Pact	(Koltira)	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	-
 AZe2	main	used	Cargo Hold (Acherus)	(Goblin Zeppelin)	Sch3	-	-	other	-	hZj5,hZjt,uZq0
 AZe3	main	used	Land / Take Flight	(Acherus)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRoot.blp	uZq0
 AZe4	main	used	Death Coil Volley	(Acherus)	Aroc	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNScatterRockets.blp	uZa0
@@ -1481,7 +1490,7 @@ AZj2	main	used	Relic Savant	(Brann Innate)	AEev	-	-	nightelf	ReplaceableTextures
 AZj3	main	used	Gyrocopter Air Strike	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNBombardment.blp	HZj0,HZj1,HZj3
 AZj4	main	used	Survey	(Satchel E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
 AZj5	main	used	Saddle Up	(Satchel A)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNOrcRam.blp	-
-AZj6	main	used	Bear Stomp	(Brann Companion)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja,hZjm,hZjn,hZjo
+AZj6	main	used	Bear Stomp	(Brann Companion)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja
 AZj7	main	used	Recall Brann	(Expedition Beacon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	hZj7
 AZj8	main	used	Concussive Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
 AZj9	main	used	Watcher Slam Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
@@ -1819,7 +1828,7 @@ Apak	main	used	Pack Mule	(Pink - Kodo Beast)	Apak	-	-	orc	ReplaceableTextures\Co
 Apg2	main	used	Purge	(Teal - Dark Shaman, Pink - Shaman)	Apg2	-	-	orc	ReplaceableTextures\CommandButtons\BTNPurge.blp	oshm,vP54
 Aphx	main	used	Phoenix Morphing (Egg Related)	(Quel'Thalas)	Aphx	-	-	human	-	h04D,h04Y,hphx,hpxe
 Apig	main	used	Permanent Immolation	(Neutral Hostile 2)	Apig	-	-	other	ReplaceableTextures\PassiveButtons\PASBTNImmolation.blp	N00D,npn4
-Apit	main	used	Shop Purchase Item	-	Apit	-	-	other	-	e019,eden,h04V,h086,h0CC,hZjb,+32
+Apit	main	used	Shop Purchase Item	-	Apit	-	-	other	-	e019,eden,h04V,h086,h0CC,hZ52,+33
 Apiv	main	used	Permanent Invisibility	(Red - Varimathras. Blue - Tichondrius/Dreadlords/Jubei'Thos/Mal'Ganis/Balnazzar/Detheroc/Si:7 Agents)	Apiv	-	-	other	-	n01J,n09M,nZju,nwe3
 Apos	main	used	Possession	(Red - Banshee)	Apos	-	-	undead	ReplaceableTextures\CommandButtons\BTNPossession.blp	uban
 Aprg	main	used	Purge	(Electric Strike)	Aprg	-	-	orc	ReplaceableTextures\CommandButtons\BTNPurge.blp	-
@@ -3888,7 +3897,7 @@ APsa	stock	unused	Rune of Speed	-	APsa	-	yes	other	ReplaceableTextures\CommandBu
 APwt	stock	unused	Rune of the Watcher	-	APwt	-	yes	other	ReplaceableTextures\CommandButtons\BTNSentryWard.blp	-
 ARal	stock	used	Rally	-	ARal	-	-	other	ReplaceableTextures\CommandButtons\BTNRallyPoint.blp,ReplaceableTextures\CommandButtons\BTNOrcRallyPoint.blp,ReplaceableTextures\CommandButtons\BTNRallyPointUndead.blp,ReplaceableTextures\CommandButtons\BTNRallyPointNightElf.blp	h03X,n000,n02C,n039,n04M,n05F,+11
 AUbu	stock	unused	Build (Undead)	-	AUbu	-	-	undead	ReplaceableTextures\CommandButtons\BTNScourgeBuild.blp	-
-AUdp	stock	used	Death Pact	-	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	-
+AUdp	stock	used	Death Pact	-	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	UZe2
 AUdr	stock	used	Dark Ritual	-	AUdr	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDarkRitual.blp	-
 AUds	stock	unused	Dark Summoning	-	AUds	-	yes	other	ReplaceableTextures\CommandButtons\BTNDarkSummoning.blp	-
 AUfa	stock	unused	Frost Armor	-	AUfa	yes	-	undead	ReplaceableTextures\CommandButtons\BTNFrostArmor.blp	-
@@ -3897,7 +3906,7 @@ AUsl	stock	used	Sleep	-	AUsl	yes	-	undead	ReplaceableTextures\CommandButtons\BTN
 Aabr	stock	used	Aura of Blight	-	Aabr	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNRegenerationAura.blp	-
 Aadm	stock	used	Abolish Magic	-	Aadm	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNDryadDispelMagicOn.blp	-
 Aaha	stock	used	Gather	(Acolyte Gold)	Aaha	-	-	undead	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
-Aall	stock	used	Shop Sharing, Allied Bldg.	-	Aall	-	-	other	ReplaceableTextures\CommandButtons\BTNSelectHeroOn.blp	e019,eden,h04V,h086,h0CC,hZjb,+30
+Aall	stock	used	Shop Sharing, Allied Bldg.	-	Aall	-	-	other	ReplaceableTextures\CommandButtons\BTNSelectHeroOn.blp	e019,eden,h04V,h086,h0CC,hZ52,+31
 Aalr	stock	unused	Alarm	-	Aalr	-	-	other	-	-
 Aap4	stock	unused	Disease Cloud	(Neutral Hostile no damage)	Aap4	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	-
 Aap5	stock	used	Disease Cloud	(Animate Dead)	Aap5	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	-
@@ -4012,7 +4021,7 @@ Asb2	stock	used	Submerge	(Royal Guard)	Asb2	-	-	creeps	ReplaceableTextures\Comma
 Asb3	stock	used	Submerge	(Snap Dragon)	Asb3	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNagaBurrow.blp	-
 Asds	stock	used	Kaboom!	(Goblin Sapper)	Asds	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	-
 Ashs	stock	used	Wand of Shadowsight	-	Ashs	-	yes	other	ReplaceableTextures\CommandButtons\BTNWandOfShadowSight.blp	-
-Asid	stock	used	Sell Items	-	Asid	-	-	other	ReplaceableTextures\CommandButtons\BTNSell.blp	hZjb
+Asid	stock	used	Sell Items	-	Asid	-	-	other	ReplaceableTextures\CommandButtons\BTNSell.blp	hZ52,hZjb
 Asla	stock	unused	Sleep Always	-	Asla	-	-	creeps	-	-
 Aslp	stock	used	Summon Prawns	-	Aslp	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNLobstrokkRed.blp	nlds
 Asod	stock	unused	Spawn Skeleton	(Probably Black Arrow)	Asod	-	-	creeps	-	-

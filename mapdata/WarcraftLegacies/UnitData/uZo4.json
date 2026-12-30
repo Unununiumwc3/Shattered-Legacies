@@ -23,7 +23,7 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNArthas.blp"
     },
     {
       "Id": "usca",
@@ -156,12 +156,25 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Train Thoras Trollbane"
+      "Value": "Train Thoras Trollbane [|cffffcc00E|r]"
     },
     {
       "Id": "utub",
       "Type": 3,
       "Value": "Fallen king of Stromgarde clad in runed plate. Wields Taunt, Spiked Carapace, and Devotion Aura. Limit 1."
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "E"
     }
   ]
 }

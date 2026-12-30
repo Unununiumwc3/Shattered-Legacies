@@ -108,6 +108,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Plants a shining dwarven lantern Beacon (scales at Hero Lv 1 / 5 / 10 / 15: 500-650 radius, 60-105 s, 1.0-2.5%/s out-of-combat healing, True Sight, and Recall)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

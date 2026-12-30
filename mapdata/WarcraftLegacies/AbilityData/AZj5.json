@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "After a 3-second mount channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

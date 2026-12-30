@@ -1,0 +1,59 @@
+{
+  "OldId": "AIsr",
+  "NewId": "AZ7l",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Static Field"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Clockwork Guardian)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\PASBTNStormHammer.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "Isr1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Static Field (Passive)"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Every 6 s slows up to 6 nearby enemies within 400 by 30% movement and attack speed."
+    }
+  ]
+}

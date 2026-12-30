@@ -108,6 +108,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Fires a delayed salvo at target area (300 radius, 2.0 s warning, 250 damage)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

@@ -17,7 +17,7 @@
     },
     {
       "Id": "igol",
-      "Value": 0
+      "Value": 100
     },
     {
       "Id": "ilum",
@@ -47,7 +47,19 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): +3% Spell Resistance. Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd)."
+      "Value": "Trinket (Active [D], 2 Favor): +3% Spell Resistance. Turns up to 6 nearby OTHER allied units invisible for 45 s (never Brann, not structures; breaks on attack/cast, 90 s cd)."
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
     }
   ]
 }

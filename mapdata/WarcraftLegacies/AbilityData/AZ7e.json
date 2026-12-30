@@ -1,0 +1,126 @@
+{
+  "OldId": "ANcl",
+  "NewId": "AZ7e",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "aite",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Flame of Al'ar"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann D)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFireForTheCannon.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 1
+    },
+    {
+      "Id": "ahky",
+      "Type": 3,
+      "Value": "D"
+    },
+    {
+      "Id": "Ncl1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl3",
+      "Level": 1,
+      "Pointer": 3,
+      "Value": 1
+    },
+    {
+      "Id": "Ncl4",
+      "Level": 1,
+      "Pointer": 4,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "Ncl5",
+      "Level": 1,
+      "Pointer": 5,
+      "Value": 0
+    },
+    {
+      "Id": "Ncl6",
+      "Level": 1,
+      "Pointer": 6,
+      "Type": 3,
+      "Value": "breathoffire"
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 45.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Flame of Al'ar [|cffffcc00D|r]"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Active [D]: Unleashes a fiery phoenix wave within 380 (200 Hero dmg + 4 s burn)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
+    }
+  ]
+}

@@ -17,7 +17,7 @@
     },
     {
       "Id": "igol",
-      "Value": 0
+      "Value": 80
     },
     {
       "Id": "ilum",
@@ -47,7 +47,19 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): +2% Mana Efficiency. Next Survey reveals the exact spot (180-120 s cd)."
+      "Value": "Trinket (Active [D], 1 Favor): +2% Mana Efficiency. Next Survey reveals the exact spot (150 s cd)."
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
     }
   ]
 }

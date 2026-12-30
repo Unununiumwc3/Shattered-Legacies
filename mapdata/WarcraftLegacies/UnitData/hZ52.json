@@ -46,11 +46,6 @@
       "Value": 16.0
     },
     {
-      "Id": "uabi",
-      "Type": 3,
-      "Value": "Avul"
-    },
-    {
       "Id": "upat",
       "Type": 3,
       "Value": ""
@@ -61,14 +56,21 @@
       "Value": ""
     },
     {
-      "Id": "ushu",
-      "Type": 3,
-      "Value": "Shadow"
+      "Id": "umvs",
+      "Value": 0
     },
     {
-      "Id": "ushb",
+      "Id": "unbm",
+      "Value": 0
+    },
+    {
+      "Id": "uhom",
+      "Value": 1
+    },
+    {
+      "Id": "uabi",
       "Type": 3,
-      "Value": ""
+      "Value": "Aall,Apit,Asid,Avul"
     },
     {
       "Id": "umki",
@@ -79,19 +81,6 @@
       "Id": "usei",
       "Type": 3,
       "Value": ""
-    },
-    {
-      "Id": "useu",
-      "Type": 3,
-      "Value": ""
-    },
-    {
-      "Id": "unbm",
-      "Value": 0
-    },
-    {
-      "Id": "uhom",
-      "Value": 1
     },
     {
       "Id": "umdl",
@@ -116,7 +105,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Forges and upgrades equipment and buys spare relics. A button for everything he can do with what Brann carries."
+      "Value": "Recipe Master Smith. Sells scroll-badged Recipes (Favor + Gold) combining basic gear from multiple Workshops into powerful Patch 3.0 equipment, and resets talents or buys spare relics."
     }
   ]
 }

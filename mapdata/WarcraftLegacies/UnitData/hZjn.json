@@ -56,7 +56,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AZj6"
+      "Value": "AZ7g,AZ7h"
     },
     {
       "Id": "umdl",
@@ -81,7 +81,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Hatched from Brann's Epic Egg alongside Bronzebeard's Bear. Fast high-damage bruiser whose bites inflict Savage Rend (+15% PvE / +8% PvP damage taken) and unleashes Primal Bite on Bear Stomp."
+      "Value": "Hatched from Brann's Epic Egg alongside Bronzebeard's Bear. Fast high-damage bruiser whose bites inflict Savage Rend (+15% PvE / +8% PvP damage taken) and casts Primal Bite [Q]."
     }
   ]
 }

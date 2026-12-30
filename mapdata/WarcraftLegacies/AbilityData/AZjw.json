@@ -108,6 +108,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Calls Bronzebeard's Brown Bear for 40 s (auto-scales HP, damage, armor and size at Hero Lv 1 / 6 / 12 / 18). Tanks, blocks boss beams, casts Bear Stomp, and unlocks Thick Dwarven Hide (Lv 6) and Earthshaker Slam (Lv 12)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

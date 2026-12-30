@@ -42,6 +42,9 @@ public sealed class FactionMultiboard
   /// <summary>[SL] (0.80.5): a player's food cap for the food column (a fork's food rule sets it; null = empty).</summary>
   public static Func<player, int>? FoodCap { get; set; }
 
+  /// <summary>[SL] (0.89.5): factions where CP / Income / Food columns are hidden so the faction name spans WidthTeam.</summary>
+  public static Func<Faction, bool>? HideResourceColumns { get; set; }
+
   /// <summary>[SL] (0.80.5): rewrites every faction row (the food column follows the control points).</summary>
   public static void RefreshFactionRows()
   {
@@ -123,8 +126,9 @@ public sealed class FactionMultiboard
     factionMbi.SetText(faction.ColoredName);
     factionMbi.SetIcon(faction.Icon);
 
+    var hideResources = HideResourceColumns != null && HideResourceColumns(faction); // [SL] (0.89.5)
     var player = faction.Player;
-    if (player != null)
+    if (player != null && !hideResources)
     {
       var playerData = player.GetPlayerData();
 
@@ -146,14 +150,28 @@ public sealed class FactionMultiboard
       foodMbi.SetText(""); // [SL] (0.80.5)
     }
 
-    factionMbi.SetWidth(WidthFaction);
-    cpMbi.SetWidth(WidthCp);
-    incomeMbi.SetWidth(WidthIncome);
-    foodMbi.SetWidth(WidthFood); // [SL] (0.80.5)
-    factionMbi.SetVisibility(true, true);
-    cpMbi.SetVisibility(true, false);
-    incomeMbi.SetVisibility(true, false);
-    foodMbi.SetVisibility(true, false); // [SL] (0.80.5)
+    if (hideResources)
+    {
+      factionMbi.SetWidth(WidthTeam);
+      cpMbi.SetWidth(0f);
+      incomeMbi.SetWidth(0f);
+      foodMbi.SetWidth(0f);
+      factionMbi.SetVisibility(true, true);
+      cpMbi.SetVisibility(false, false);
+      incomeMbi.SetVisibility(false, false);
+      foodMbi.SetVisibility(false, false);
+    }
+    else
+    {
+      factionMbi.SetWidth(WidthFaction);
+      cpMbi.SetWidth(WidthCp);
+      incomeMbi.SetWidth(WidthIncome);
+      foodMbi.SetWidth(WidthFood); // [SL] (0.80.5)
+      factionMbi.SetVisibility(true, true);
+      cpMbi.SetVisibility(true, false);
+      incomeMbi.SetVisibility(true, false);
+      foodMbi.SetVisibility(true, false); // [SL] (0.80.5)
+    }
     // [BOT] Release multiboarditem handles to prevent handle leak.
     factionMbi.Dispose();
     cpMbi.Dispose();

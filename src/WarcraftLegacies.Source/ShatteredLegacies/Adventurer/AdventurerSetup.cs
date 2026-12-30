@@ -1,3 +1,5 @@
+using MacroTools.Cinematics;
+using MacroTools.UserInterface;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann;
@@ -31,6 +33,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       }
 
       AdventurerConfig.EnsureIds();
+      FactionMultiboard.HideResourceColumns = f => f != null && f.Name == BrannFaction.FactionName;
       Cue.Setup();
       // 0.89.1: the clock of this folder. It ran inside Brann's Beacon, so without Brann it stood still: every alarm came
       // once per game and never again.
@@ -86,13 +89,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         Oath.Setup();
         TombAndSide.Setup();
 
-        // Section 8: First ten minutes pacing
-        // 0:03 single intro line
-        AdventurerUtil.After(3f, "brann start intro", () =>
-          Tell.Hint("Brann works alone. Dig, help, and choose a side at the end."));
-        // 0:10 Magellas starts J1 (Loch Modan Broken Statue dig)
-        AdventurerUtil.After(10f, "brann j1 auto start", JournalJ1.EnsureStarted);
-        // First level up -> remind about Expedition Beacon [W] if unlearned
+        // Section 8: First ten minutes pacing -- wait until the 59 s opening stop ends before firing intro hints / J1 dig.
+        if (CinematicMode.State == CinematicState.Active)
+        {
+          CinematicMode.Ended += StartOpeningPacing;
+        }
+        else
+        {
+          StartOpeningPacing();
+        }
+        // First level up -> remind about Flash Powder / Steel Trap & Satchel [T]
         _levelTrig = CreateTrigger();
         TriggerRegisterPlayerUnitEvent(_levelTrig, AdventurerState.Owner, EVENT_PLAYER_HERO_LEVEL, null);
         TriggerAddAction(_levelTrig, () => AiApi.Safe("brann lvl hint", () =>
@@ -116,6 +122,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
 
       AiApi.LogPin("brann setup complete: human=" + (AdventurerState.IsHuman ? "1" : "0")
                    + " patch3Bag=" + (HeroBag.IsPatch3 ? "1" : "0"));
+    }
+
+    private static bool _pacingStarted;
+
+    private static void StartOpeningPacing()
+    {
+      if (_pacingStarted || !AdventurerState.IsHuman)
+      {
+        return;
+      }
+
+      _pacingStarted = true;
+      AdventurerUtil.After(3f, "brann start intro", () =>
+        Tell.Hint("Brann works alone. Open Explorer's Satchel [T] for Bear, Beacon, Survey & Mount. Visit Workshops to buy gear and Smith Recipes."));
+      AdventurerUtil.After(10f, "brann j1 auto start", JournalJ1.EnsureStarted);
     }
 
     private static void TrackDistance()

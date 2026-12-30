@@ -390,8 +390,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       var turn = GameTimeManager.Turn;
       var unspent = Brann.BrannTalents.UnspentPoints();
-      _header.Text = "|cffffcc00Explorers' League|r  F:" + I2S(Favor.Get()) + "/" + I2S(AdventurerConfig.FavorCap)
-                     + "  T" + I2S(turn);
+      var cores = Equipment.Loadout.CoreCount();
+      _header.Text = "|cffffcc00Explorers' League|r F:" + I2S(Favor.Get()) + "/" + I2S(AdventurerConfig.FavorCap)
+                     + (cores > 0 ? " C:" + I2S(cores) : "") + " T" + I2S(turn);
       _talentTabBtn.Text = ShowTalentsTab ? "Board"
         : (unspent > 0 ? "|cff60ff60Tal(" + I2S(unspent) + ")|r" : "Talents");
       _mountBtn.Visible = AdventurerState.GryphonUnlocked;

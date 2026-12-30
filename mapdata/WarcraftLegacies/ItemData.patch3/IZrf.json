@@ -1,0 +1,70 @@
+{
+  "OldId": "rag1",
+  "NewId": "IZrf",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Recipe: Blademaster's Greatsword"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 160
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRecipe_ebr2.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe:|r Blademaster's Greatsword (2 Favor)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe (3-Item)|r -- Costs |cffffd0402 Favor|r + 160 gold.|n|cff80d8ffResult:|r Blademaster's Greatsword (Weapons)|nProc: Brimstone Slash (Abr2/Abz2) + High Damage + Crit + AS|n|n|cffffcc00Requires Components (from 3 Workshops):|r|n  - Blackrock Steel Plate (Thorium Point)|n  - Honed Edge (Howling Fjord)|n  - Iron Grip Gauntlets (Gadgetzan)|n|nAuto-forges immediately when you carry all components (or hold in bag to forge on final pickup)."
+    }
+  ]
+}

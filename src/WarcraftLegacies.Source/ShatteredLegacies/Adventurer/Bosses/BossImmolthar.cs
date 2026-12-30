@@ -193,6 +193,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
         {
           // All 4 Pylons destroyed -> break invulnerability for 25 s and open a 6 s Weak Point!
           _shielded = false;
+          enc.CustomStatusText = null;
           _respawnAt = enc.Clock + VulnerableWindowSec;
           _warnedReform = false;
           if (_invulFx != null)
@@ -211,12 +212,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
           return;
         }
 
-        // Remind players to smash the Pylons
-        if (enc.Clock - _lastHintAt >= 3.5f)
-        {
-          _lastHintAt = enc.Clock;
-          AdventurerUtil.FloatText(bx, by, "IMMUNE - Destroy Pylons (" + I2S(alive) + " left)!", 200, 130, 255, 1.5f);
-        }
+        // Single stationary overhead Pylon status bar (no spamming drifting text!)
+        enc.CustomStatusText = "|cffc882ffIMMUNE - Destroy Arcane Pylons (" + I2S(alive) + "/4 left)!|r";
 
         // Void eruption circle every 9 s while shielded
         if (enc.Clock >= enc.NextAttack1At)

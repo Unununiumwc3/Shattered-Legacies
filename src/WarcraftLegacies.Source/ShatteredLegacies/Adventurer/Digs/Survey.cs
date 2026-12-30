@@ -31,9 +31,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
     internal static int ClassifyDistance(float dist)
     {
-      if (dist <= 150f) return BandDig;
-      if (dist <= 600f) return BandGreen;
-      if (dist <= 1400f) return BandYellow;
+      if (dist <= 220f) return BandDig;
+      if (dist <= 650f) return BandGreen;
+      if (dist <= 1500f) return BandYellow;
       return BandRed;
     }
 
@@ -162,20 +162,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
+      var dirText = CompassName(shownDeg);
+      var approx = I2S(R2I((dist + 25f) / 50f) * 50);
       if (band == BandGreen)
       {
         Cue.Play(Cue.SurveyHot, AdventurerState.Owner);
-        AdventurerUtil.FloatText(hx, hy, "Hot", 80, 240, 80);
+        AdventurerUtil.FloatText(hx, hy, "Hot - " + dirText + " (~" + approx + ")", 80, 240, 80, 2.2f);
       }
       else if (band == BandYellow)
       {
         Cue.Play(Cue.SurveyWarm, AdventurerState.Owner);
-        AdventurerUtil.FloatText(hx, hy, "Warmer", 255, 220, 60);
+        AdventurerUtil.FloatText(hx, hy, "Warmer - " + dirText + " (~" + approx + ")", 255, 220, 60, 2.2f);
       }
       else
       {
         Cue.Play(Cue.SurveyFar, AdventurerState.Owner);
-        AdventurerUtil.FloatText(hx, hy, "Far", 255, 70, 70);
+        AdventurerUtil.FloatText(hx, hy, "Far - " + dirText + " (~" + approx + ")", 255, 110, 80, 2.2f);
       }
     }
 
@@ -224,14 +226,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       }
 
       var dist = SquareRoot(AdventurerUtil.DistSq(hx, hy, tx, ty));
-      if (dist <= 150f)
+      if (dist <= 220f)
       {
         StartDigChannel(hero, tx, ty, isOddJob);
         return;
       }
 
+      var dirHint = CompassName(Atan2(ty - hy, tx - hx) * 57.29578f);
       Cue.Play(Cue.Error, AdventurerState.Owner);
-      AdventurerUtil.FloatText(hx, hy, "Too far (" + I2S(R2I(dist)) + " away — use Survey)", 255, 200, 80);
+      AdventurerUtil.FloatText(hx, hy, "Move " + dirHint + " (~" + I2S(R2I(dist)) + " away) -- use Satchel [T] -> Survey [E]", 255, 200, 80, 2.2f);
     }
 
     private static void StartDigChannel(unit hero, float tx, float ty, bool isOddJob)

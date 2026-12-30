@@ -17,7 +17,7 @@
     },
     {
       "Id": "igol",
-      "Value": 0
+      "Value": 80
     },
     {
       "Id": "ilum",
@@ -47,7 +47,19 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Trinket (Active): +2% Critical Chance. Reveals 900-1300 area with True Sight for 12 s (60 s cd)."
+      "Value": "Trinket (Active [D], 1 Favor): +2% Critical Chance. Reveals 1100 area with True Sight for 12 s (60 s cd)."
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
     }
   ]
 }

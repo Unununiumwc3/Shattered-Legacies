@@ -50,7 +50,7 @@
       "Level": 1,
       "Id": "acdn",
       "Type": 2,
-      "Value": 5
+      "Value": 12
     },
     {
       "Level": 1,
@@ -75,7 +75,7 @@
       "Level": 1,
       "Id": "aub1",
       "Type": 3,
-      "Value": "Reassembles surviving Earthen Fragments back into Archaedas once they have stabilized for 5 seconds (automatic after 15 seconds)."
+      "Value": "Reassembles surviving Earthen Fragments back into Archaedas once they have stabilized for 10 seconds."
     }
   ]
 }

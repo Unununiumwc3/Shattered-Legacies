@@ -106,6 +106,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Active [D]: Deals 180 damage to creeps within 250."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

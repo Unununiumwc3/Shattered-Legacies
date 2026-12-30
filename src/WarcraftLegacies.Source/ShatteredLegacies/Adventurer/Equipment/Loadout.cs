@@ -22,7 +22,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
     internal static List<int> BagItemIds = new();
     internal static List<int> SavedClassicItemIds = new();
     internal static float LastCombatClock = -99f;
-    internal static Dictionary<int, int> Cores = new(); // 0.89.1: boss cores he carries, counted -- they fill no slot
+    internal static Dictionary<int, int> Cores = new(); // fallback counter for headless tests / non-item grants
+    internal static List<item> CarriedCoreItems = new(); // 0.89.5: visible Boss Core items kept in classic or 3.0 bag!
 
     private static trigger _pickupTrig;
     private static AiRepeat _syncTask;
@@ -483,9 +484,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
     }
 
+    private static void PruneCoreItems()
+    {
+      for (var i = CarriedCoreItems.Count - 1; i >= 0; i--)
+      {
+        var it = CarriedCoreItems[i];
+        if (it == null || GetItemTypeId(it) == 0)
+        {
+          CarriedCoreItems.RemoveAt(i);
+        }
+      }
+    }
+
     internal static int CoreCount()
     {
-      var n = 0;
+      PruneCoreItems();
+      var n = CarriedCoreItems.Count;
       for (var i = 0; i < AdventurerConfig.CoreIds.Length; i++)
       {
         n += Cores.TryGetValue(AdventurerConfig.CoreIds[i], out var c) ? c : 0;
@@ -496,6 +510,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
     internal static bool TakeCore()
     {
+      PruneCoreItems();
+      if (CarriedCoreItems.Count > 0)
+      {
+        var it = CarriedCoreItems[CarriedCoreItems.Count - 1];
+        CarriedCoreItems.RemoveAt(CarriedCoreItems.Count - 1);
+        RemoveItem(it);
+        return true;
+      }
+
       for (var i = 0; i < AdventurerConfig.CoreIds.Length; i++)
       {
         var id = AdventurerConfig.CoreIds[i];
@@ -692,9 +715,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       if (EquipCatalog.IsBrannCore(id))
       {
-        Cores[id] = (Cores.TryGetValue(id, out var c) ? c : 0) + 1;
-        Tell.NoteBrann(GetItemName(it) + " is in your pack (the smith's list shows it). Cores: " + I2S(CoreCount()) + ".");
-        AdventurerUtil.Defer("brann core", () => RemoveItem(it)); // not inside its own pickup event
+        SetItemDroppable(it, false);
+        SetItemPawnable(it, false);
+        if (!CarriedCoreItems.Contains(it))
+        {
+          CarriedCoreItems.Add(it);
+        }
+
+        Tell.NoteBrann("Picked up " + GetItemName(it) + " (kept in your inventory / 3.0 backpack). Cores: " + I2S(CoreCount()) + ".");
         return;
       }
 
@@ -739,6 +767,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       BagItemIds.Clear();
       Cores.Clear();
+      CarriedCoreItems.Clear();
       SavedClassicItemIds.Clear();
       LastCombatClock = -99f;
       _starterTrinketGranted = false;

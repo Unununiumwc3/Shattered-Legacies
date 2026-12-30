@@ -49,19 +49,32 @@
       "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp"
     },
     {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
+    },
+    {
       "Id": "uawt",
       "Type": 3,
-      "Value": "Revive Thassarian"
+      "Value": "Revive Thassarian [|cffffcc00Q|r]"
     },
     {
       "Id": "utpr",
       "Type": 3,
-      "Value": "Revive Thassarian"
+      "Value": "Revive Thassarian [|cffffcc00Q|r]"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon Thassarian"
+      "Value": "Summon Thassarian [|cffffcc00Q|r]"
     },
     {
       "Id": "utub",

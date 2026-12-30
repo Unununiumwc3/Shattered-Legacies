@@ -298,6 +298,21 @@
       "Level": 3,
       "Type": 3,
       "Value": "5 s warning, then carpet-bomb (1200 dmg), Stun Bomb (+260 dmg), and 8 s burning Napalm (burns enemies AND allies)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

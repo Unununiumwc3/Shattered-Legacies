@@ -156,12 +156,25 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Train Thassarian"
+      "Value": "Train Thassarian [|cffffcc00Q|r]"
     },
     {
       "Id": "utub",
       "Type": 3,
       "Value": "Frost Death Knight champion of Acherus. Wields Frost Nova, Frost Armor, and Chilling Presence. Limit 1."
+    },
+    {
+      "Id": "ubpx",
+      "Value": 0
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "Q"
     }
   ]
 }

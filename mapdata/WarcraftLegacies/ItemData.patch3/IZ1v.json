@@ -17,7 +17,7 @@
     },
     {
       "Id": "igol",
-      "Value": 0
+      "Value": 120
     },
     {
       "Id": "ilum",
@@ -47,7 +47,19 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Boots (Relic, Active [D]): +5% Resolve. Dashes 350 forward in a line (40 s cd)."
+      "Value": "Boots (Relic, Active [D], 2 Favor): +25 MS, +5% Resolve. Dashes 350 forward along facing (40 s cd)."
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
     }
   ]
 }

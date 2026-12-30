@@ -37,9 +37,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       _barAbilByEquip = new Dictionary<string, int>();
       _equipByBarAbil = new Dictionary<int, string>();
-      _trinketEquips = new HashSet<string> { "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s" };
-      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x" };
-      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b" };
+      _trinketEquips = new HashSet<string> { "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "eslo", "efoa", "etbs" };
+      var eqs = new[] { "IZ1k", "IZ1m", "IZ1n", "IZ1o", "IZ1p", "IZ1q", "IZ1r", "IZ1s", "IZ1u", "IZ1v", "IZ1w", "IZ1x", "eslo", "efoa", "etbs" };
+      var suf = new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "d", "e", "f" };
       for (var i = 0; i < eqs.Length; i++)
       {
         var aid = FourCC("AZ7" + suf[i]);
@@ -195,10 +195,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
 
       DestroyGroup(g);
-      Tell.NoteBrann("Cloak of Shadows hid " + I2S(hidden) + " non-combat unit(s) for 45 s.");
+      Tell.NoteBrann("Cloak of Shadows turned " + I2S(hidden) + " allied unit(s) invisible for 45 s.");
       return hidden;
     }
 
+    // 0.89.5: Cloak of Shadows turns ALL other nearby allied units invisible (including heroes & soldiers), NEVER Brann, NEVER structures.
     internal static bool IsCloakEligible(unit u)
     {
       if (u == null || !AdventurerUtil.IsAlive(u) || u == AdventurerState.Hero)
@@ -206,7 +207,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return false;
       }
 
-      if (IsUnitType(u, UNIT_TYPE_HERO) || IsUnitType(u, UNIT_TYPE_STRUCTURE))
+      if (IsUnitType(u, UNIT_TYPE_STRUCTURE))
       {
         return false;
       }
@@ -217,8 +218,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return false;
       }
 
-      // Non-combat units: mules, workers, companions (no weapon attack or Peon-type)
-      return IsUnitType(u, UNIT_TYPE_PEON) || !BlzGetUnitWeaponBooleanField(u, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0);
+      return true;
     }
 
     // 0.89.2: the two buttons of the League Office (at most two items with an active ability can be worn)
@@ -460,6 +460,66 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         CleanseWatcher(AdventurerState.WatcherUnit2);
 
         DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\InnerFire\\InnerFireTarget.mdl", hero, "origin"));
+      }
+      else if (def.IdStr == "eslo")
+      {
+        // Lich Orb (Dalaran Direct Active): 320 AoE Frost Nova burst + 3 s chill
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\FrostNova\\FrostNovaTarget.mdl", hx, hy));
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, hx, hy, 320f, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (AdventurerUtil.IsAlive(u) && IsUnitEnemy(u, AdventurerState.Owner) && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !BlzIsUnitInvulnerable(u))
+          {
+            UnitDamageTarget(hero, u, 160f, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_MAGIC, WEAPON_TYPE_WHOKNOWS);
+            SlowDown(u, 0.7f, 3.0f);
+          }
+        }
+
+        DestroyGroup(g);
+      }
+      else if (def.IdStr == "efoa")
+      {
+        // Flame of Al'ar (Silvermoon Direct Active): 380 AoE phoenix fire wave burst
+        DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl", hx, hy));
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, hx, hy, 380f, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null)
+        {
+          GroupRemoveUnit(g, u);
+          if (AdventurerUtil.IsAlive(u) && IsUnitEnemy(u, AdventurerState.Owner) && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !BlzIsUnitInvulnerable(u))
+          {
+            UnitDamageTarget(hero, u, 200f, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_FIRE, WEAPON_TYPE_WHOKNOWS);
+            DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Other\\BreathOfFire\\BreathOfFireDamage.mdl", u, "chest"));
+          }
+        }
+
+        DestroyGroup(g);
+      }
+      else if (def.IdStr == "etbs")
+      {
+        // Bottled Storm (Area 52 Direct Active): Chain Lightning across up to 5 enemies within 500
+        var hit = 0;
+        var g = CreateGroup();
+        GroupEnumUnitsInRange(g, hx, hy, 500f, null);
+        unit u;
+        while ((u = FirstOfGroup(g)) != null && hit < 5)
+        {
+          GroupRemoveUnit(g, u);
+          if (AdventurerUtil.IsAlive(u) && IsUnitEnemy(u, AdventurerState.Owner) && !IsUnitType(u, UNIT_TYPE_STRUCTURE) && !BlzIsUnitInvulnerable(u))
+          {
+            hit++;
+            UnitDamageTarget(hero, u, 175f, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_LIGHTNING, WEAPON_TYPE_WHOKNOWS);
+            var bolt = AddLightning("CLPB", true, hx, hy, GetUnitX(u), GetUnitY(u));
+            DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\Bolt\\BoltImpact.mdl", u, "chest"));
+            AdventurerUtil.After(0.45f, "brann storm bolt", () => DestroyLightning(bolt));
+          }
+        }
+
+        DestroyGroup(g);
       }
     }
 

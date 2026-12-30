@@ -147,6 +147,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int BearHealAbilId;
     internal static int BearHideAbilId;
     internal static int BearQuakeAbilId;
+    internal static int DevilsaurBiteAbilId;
+    internal static int GlibbCheerAbilId;
+    internal static int ClockworkEmpAbilId;
     internal static int BannerAuraAbilId;
     internal static int StarterTrinketAbilId;
 
@@ -269,6 +272,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       BearHealAbilId = FourCC("AZjq");
       BearHideAbilId = FourCC("AZjr");
       BearQuakeAbilId = FourCC("AZjs");
+      DevilsaurBiteAbilId = FourCC("AZ7g");
+      GlibbCheerAbilId = FourCC("AZ7i");
+      ClockworkEmpAbilId = FourCC("AZ7k");
       BannerAuraAbilId = FourCC("AZjo");
       StarterTrinketAbilId = FourCC("AZ7c");
 

@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Commands Bronzebeard's Bear to stomp, shattering 1 Boss Shield pip (2 with Titan collection) or stunning nearby creeps. Also triggers your Row-4 specialist's bonus effect."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

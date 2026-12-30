@@ -671,6 +671,8 @@ namespace WarcraftLegacies.Source.Ai
           return false;
         }
 
+        AiDiag.FreezeCheckpoint("op=bot-cast-unit abil=" + AiDebug.RawCode(id) + " lvl=" + I2S(lvl)
+                                + " caster=" + AiDebug.RawCode(GetUnitTypeId(u)) + " pid=P" + I2S(pid));
         return Done(u, pid, r, IssueTargetOrderById(u, order, t), GetUnitX(t), GetUnitY(t), lvl, ab);
       }
 
@@ -688,6 +690,8 @@ namespace WarcraftLegacies.Source.Ai
           }
         }
 
+        AiDiag.FreezeCheckpoint("op=bot-cast-point abil=" + AiDebug.RawCode(id) + " lvl=" + I2S(lvl)
+                                + " caster=" + AiDebug.RawCode(GetUnitTypeId(u)) + " pid=P" + I2S(pid));
         var ok = IssuePointOrderById(u, order, tx, ty);
         if (!ok)
         {
@@ -726,6 +730,8 @@ namespace WarcraftLegacies.Source.Ai
         }
       }
 
+      AiDiag.FreezeCheckpoint("op=bot-cast-imm abil=" + AiDebug.RawCode(id) + " lvl=" + I2S(lvl)
+                              + " caster=" + AiDebug.RawCode(GetUnitTypeId(u)) + " pid=P" + I2S(pid));
       return Done(u, pid, r, IssueImmediateOrderById(u, order), x, y, lvl, ab);
     }
 

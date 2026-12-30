@@ -52,14 +52,51 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       EquipCatalog.EnsureLoaded();
       var ironforgeClosed = Workshops.IsWorkshopClosed("Ironforge");
-      _offers = HeroBag.IsPatch3 && AdventurerUtil.IsAlive(AdventurerState.Hero)
-        ? BuildOffers(AdventurerState.Hero, place, ironforgeClosed) : new List<SmithOffer>();
-      var max = AdventurerConfig.SmithButtonIds.Length;
+      // 0.89.5: In Patch 3.0 mode, Smiths are real Recipe Shops stocked with 9-10 scroll-badged Recipes (RecipeEngine.StockSmith).
+      // Reserve command-card button slots cleanly for Reset Talents / Sell Spare Relic (+ Ironforge Boss-Core Titan Upgrades when ready),
+      // never cluttering the shop card with 8 generic hammer buttons.
+      var max = HeroBag.IsPatch3 ? 2 : AdventurerConfig.SmithButtonIds.Length;
+      _offers = !HeroBag.IsPatch3 && AdventurerUtil.IsAlive(AdventurerState.Hero)
+        ? BuildOffers(AdventurerState.Hero, place, ironforgeClosed)
+        : new List<SmithOffer>();
+      if (HeroBag.IsPatch3 && AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        var goldNow = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+        // Only show Boss-Core Titan upgrade button on Ironforge Smith when a Relic is worn AND Brann holds a Boss Core
+        if ((place == "Ironforge" || (ironforgeClosed && place == "Thorium Point")) && Loadout.CoreCount() > 0)
+        {
+          for (var i = 0; i < EquipCatalog.All.Count && _offers.Count < 1; i++)
+          {
+            var def = EquipCatalog.All[i];
+            if (def.Tier == EquipCatalog.TierTitan && !string.IsNullOrEmpty(def.UpgradeFromId)
+                && Loadout.IsEquipped(def.UpgradeFromId) && !Loadout.IsEquipped(def.IdStr))
+            {
+              var miss = "";
+              if (ContractEngine.TotalCompleted < TitanContractsReq)
+                miss = "Needs " + I2S(TitanContractsReq) + " contracts";
+              else if (goldNow < TitanGold) miss = "Needs " + I2S(TitanGold) + "g";
+              else if (Favor.Get() < TitanFavor) miss = "Needs " + I2S(TitanFavor) + " Favor";
+              _offers.Add(new SmithOffer
+              {
+                Target = def,
+                GoldCost = TitanGold,
+                FavorCost = TitanFavor,
+                NeedsCore = true,
+                MissingReason = miss,
+                Label = (miss == "" ? "Titan: " : "|cff888888Titan: ") + def.Name + (miss == "" ? "" : "|r"),
+                Text = "Upgrades worn Relic using 1 Boss Core, " + I2S(TitanGold) + "g, " + I2S(TitanFavor) + " Favor."
+                       + (miss == "" ? "" : "|n|cffff6060" + miss + "|r")
+              });
+            }
+          }
+        }
+      }
+
       var canReset = (place == "Ironforge" || (place == "Thorium Point" && ironforgeClosed))
                      && BrannTalents.SpentPoints() > 0;
       var canSell = Relics.TotalStock() > 0;
       var reserved = (canReset ? 1 : 0) + (canSell ? 1 : 0);
-      while (_offers.Count > max - reserved)
+      while (_offers.Count > max - reserved && _offers.Count > 0)
       {
         _offers.RemoveAt(_offers.Count - 1);
       }
@@ -91,44 +128,37 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         });
       }
 
-      if (_offers.Count == 0)
+      // In Patch 3.0 mode, map up to 2 utility buttons onto the last 2 slots (AZ66/AZ67) so Recipe shop items fill slots 0..9 cleanly!
+      for (var i = 0; i < AdventurerConfig.SmithButtonIds.Length; i++)
       {
-        _offers.Add(new SmithOffer
+        var btnIdx = HeroBag.IsPatch3 ? i - (AdventurerConfig.SmithButtonIds.Length - max) : i;
+        var show = btnIdx >= 0 && btnIdx < _offers.Count;
+        if (show)
         {
-          Label = "Nothing to do yet",
-          Text = HeroBag.IsPatch3
-            ? "Bring one of these:|n- an item from the workshop (40 gold)|n- a worn Field item and a relic (120 gold, 2 Favor, after 3 contracts)|n"
-              + "- a worn Relic item and a boss core, in Ironforge (250 gold, 4 Favor, after 8 contracts)"
-            : "Forging needs the 3.0 map. Spare relics can be sold here."
-        });
-      }
-
-      for (var i = 0; i < max; i++)
-      {
-        if (i < _offers.Count)
-        {
-          CommandButtons.Text(AdventurerConfig.SmithButtonIds[i], i, _offers[i].Label, _offers[i].Text, "");
+          CommandButtons.Text(AdventurerConfig.SmithButtonIds[i], i, _offers[btnIdx].Label, _offers[btnIdx].Text, "");
         }
 
-        CommandButtons.Show(stall, AdventurerConfig.SmithButtonIds[i], i < _offers.Count);
+        CommandButtons.Show(stall, AdventurerConfig.SmithButtonIds[i], show);
       }
     }
 
     private static void Clicked(unit stall, int index)
     {
-      if (index < _offers.Count && AdventurerUtil.IsAlive(AdventurerState.Hero))
+      var max = HeroBag.IsPatch3 ? 2 : AdventurerConfig.SmithButtonIds.Length;
+      var offerIdx = HeroBag.IsPatch3 ? index - (AdventurerConfig.SmithButtonIds.Length - max) : index;
+      if (offerIdx >= 0 && offerIdx < _offers.Count && AdventurerUtil.IsAlive(AdventurerState.Hero))
       {
         if (!AdventurerUtil.HeroWithin(GetUnitX(stall), GetUnitY(stall), Reach))
         {
           AdventurerUtil.FloatError(AdventurerState.Hero, "Stand beside the smith");
         }
-        else if (!string.IsNullOrEmpty(_offers[index].MissingReason))
+        else if (!string.IsNullOrEmpty(_offers[offerIdx].MissingReason))
         {
-          AdventurerUtil.FloatError(AdventurerState.Hero, _offers[index].MissingReason);
+          AdventurerUtil.FloatError(AdventurerState.Hero, _offers[offerIdx].MissingReason);
         }
-        else if (_offers[index].IsTalentReset || _offers[index].Target != null || Relics.TotalStock() > 0)
+        else if (_offers[offerIdx].IsTalentReset || _offers[offerIdx].Target != null || Relics.TotalStock() > 0)
         {
-          ExecuteOffer(AdventurerState.Hero, _offers[index]);
+          ExecuteOffer(AdventurerState.Hero, _offers[offerIdx]);
         }
       }
 

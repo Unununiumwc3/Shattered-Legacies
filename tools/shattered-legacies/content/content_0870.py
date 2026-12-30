@@ -58,8 +58,14 @@ def channel_abil(oid, name, suffix, icon, hero, levels, bx, by, rbx, rby, hotkey
     mods += leveled("Ncl1", [ncl1] * levels, typ=2, ptr=1)
     mods += leveled("Ncl2", [ncl2] * levels, ptr=2)
     mods += leveled("Ncl3", [ncl3] * levels, ptr=3)
+    mods += leveled("Ncl4", [0.0] * levels, typ=2, ptr=4)
     mods += leveled("Ncl5", [0] * levels, ptr=5)
     mods += leveled("Ncl6", [ncl6] * levels, typ=3, ptr=6)
+    mods += [
+        {"Id": "acat", "Type": 3, "Value": ""},
+        {"Id": "atat", "Type": 3, "Value": ""},
+        {"Id": "aeat", "Type": 3, "Value": ""},
+    ]
     mods += leveled("acdn", acdn, typ=2)
     mods += leveled("amcs", amcs)
     mods += leveled("aran", aran, typ=2)
@@ -379,8 +385,8 @@ def build_n48_archaedas():
         {"Id": "alev", "Value": 4},
         {"Id": "anam", "Type": 3, "Value": "Granite Skin"},
         {"Id": "ansf", "Type": 3, "Value": "(Archaedas)"},
-        {"Id": "aart", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"},
-        {"Id": "arar", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\BTNRockGolem.blp"},
+        {"Id": "aart", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\PASBTNHardenedSkin.blp"},
+        {"Id": "arar", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\PASBTNHardenedSkin.blp"},
         {"Id": "abpx", "Value": 2},
         {"Id": "abpy", "Value": 2},
         {"Id": "arpx", "Value": 2},
@@ -450,15 +456,15 @@ def build_n48_archaedas():
     ]
     write_new("AbilityData", "AZag", "Ahea", refmods)
 
-    # AZah: Z Earthmeld (small default: short 4s burrow/invuln/heal WITHOUT disabling pathing or crossing void, button (3,1))
+    # AZah: D Earthmeld (8 s invulnerable stone-walk, button (1,1) hotkey D -- never (3,1) which collides with Hero Skills +)
     channel_abil(
         "AZah", "Earthmeld", "(Archaedas)",
-        "ReplaceableTextures\\CommandButtons\\BTNEarthquake.blp",
-        hero=False, levels=1, bx=3, by=1, rbx=3, rby=1, hotkey="Z",
-        ncl1=0, ncl2=0, ncl3=1, ncl6="divineshield",
+        "ReplaceableTextures\\CommandButtons\\BTNStoneForm.blp",
+        hero=False, levels=1, bx=1, by=1, rbx=1, rby=1, hotkey="D",
+        ncl1=0, ncl2=0, ncl3=1, ncl6="barkskin",
         acdn=[35], amcs=[50], aran=[0], aare=[0],
-        tips=["Earthmeld"],
-        ubs=["Archaedas sinks into the stone beneath him for 4 seconds, becoming invulnerable and regenerating 60 hit points per second."],
+        tips=["Earthmeld [|cffffcc00D|r]"],
+        ubs=["Archaedas sinks into living stone for 8 seconds, becoming invulnerable, walking through units at 70% speed, unable to attack or cast, and regenerating 30 hit points per second (240 HP total)."],
     )
 
     # nZa7: Earthen Fragment (no Earthmeld; carries autocast Reform AZag)

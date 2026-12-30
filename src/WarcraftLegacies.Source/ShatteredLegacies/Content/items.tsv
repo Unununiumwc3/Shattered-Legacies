@@ -102,7 +102,7 @@ amrc	main	used	Amulet of Recall	amrc	Miscellaneous	ReplaceableTextures\CommandBu
 arsh	main	used	Shroud of Nozdormu	arsh	Artifact	ReplaceableTextures\CommandButtons\BTNCloak.blp	A07C,AId5,AIdd	-
 asbl	main	unused	Assassin's Blade	asbl	Artifact	ReplaceableTextures\CommandButtons\BTNDaggerOfEscape.blp	AIsz,AItj	-
 brac	main	used	Runed Bracers	brac	Purchasable	ReplaceableTextures\CommandButtons\BTNRunedBracers.blp	AIsr	n07U,nZi0,o03X,oZkb,oZo0
-bspd	main	used	Boots of Speed	bspd	Purchasable	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	AIms	hZjb,nZt3,ngme
+bspd	main	used	Boots of Speed	bspd	Purchasable	ReplaceableTextures\CommandButtons\BTNBootsOfSpeed.blp	AIms	nZt3,ngme
 ciri	main	used	Robe of the Magi +6	ciri	Purchasable	ReplaceableTextures\CommandButtons\BTNRobeOfTheMagi.blp	AIi6	hvlt,o057,otsh,ovln
 cnhn	main	used	Horn of Cenarius	cnhn	Artifact	ReplaceableTextures\CommandButtons\BTNHornOfCenarius.blp	A169,AIl1,Arel	-
 dtsb	main	used	Drek'thar's Spellbook	dtsb	Artifact	ReplaceableTextures\CommandButtons\BTNSorceressMaster.blp	A0AD,AImv	-
@@ -127,8 +127,8 @@ pams	main	used	Anti-magic Potion	pams	Purchasable	ReplaceableTextures\CommandBut
 pdiv	main	used	Brew of Divinity	pdiv	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfDivinity.blp	AIdv	n07U,nZi0,o03X,oZkb,oZo0
 pghe	main	used	Potion of Greater Healing	pghe	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionGreen.blp	AIh2	ngme
 pgma	main	used	Potion of Greater Mana	pgma	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionBlueBig.blp	AIm2	ngme
-phea	main	used	Potion of Healing	phea	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionGreenSmall.blp	AIh1	e019,eden,h04V,h086,h0CC,hZjb,hvlt,n008,+27
-pman	main	used	Potion of Mana	pman	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionBlueSmall.blp	AIm1	e019,eden,h04V,h086,h0CC,hZjb,hvlt,n008,+27
+phea	main	used	Potion of Healing	phea	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionGreenSmall.blp	AIh1	e019,eden,h04V,h086,h0CC,hvlt,n008,n07H,+26
+pman	main	used	Potion of Mana	pman	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionBlueSmall.blp	AIm1	e019,eden,h04V,h086,h0CC,hvlt,n008,n07H,+26
 pnvu	main	unused	Potion of Invulnerability	pnvu	Charged	ReplaceableTextures\CommandButtons\BTNGreaterInvulneralbility.blp	AIvu	-
 pomn	main	used	Potion of Omniscience	pomn	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfOmniscience.blp	AIrv	ngme
 pres	main	unused	Potion of Restoration	pres	Charged	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	AIre	-

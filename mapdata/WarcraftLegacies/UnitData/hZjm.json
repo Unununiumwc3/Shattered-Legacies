@@ -51,7 +51,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "Adt1,AZj6"
+      "Value": "Adt1,AZ7k,AZ7l"
     },
     {
       "Id": "umdl",
@@ -61,7 +61,7 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp"
     },
     {
       "Id": "usca",
@@ -71,7 +71,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Dwarven utility construct summoned alongside Bronzebeard's Bear. Reveals invisible units (True Sight), blocks boss beams, slows enemies with Static Field, and triggers EMP Shock on Bear Stomp."
+      "Value": "Dwarven utility construct summoned alongside Bronzebeard's Bear. Reveals invisible units (True Sight), blocks boss beams, slows enemies with Static Field, and casts EMP Shock [Q]."
     }
   ]
 }

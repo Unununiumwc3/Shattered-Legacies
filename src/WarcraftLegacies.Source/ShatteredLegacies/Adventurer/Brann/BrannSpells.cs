@@ -240,6 +240,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         BrannTalentHooks.StartBearHeal(caster);
       }
+      else if (abil == AdventurerConfig.DevilsaurBiteAbilId
+               || abil == AdventurerConfig.GlibbCheerAbilId
+               || abil == AdventurerConfig.ClockworkEmpAbilId)
+      {
+        BrannTalentHooks.OnSpecialistStompBonus(caster);
+      }
       else if (abil == AdventurerConfig.SurveyAbilId)
       {
         Survey.Cast(caster);
@@ -322,12 +328,98 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         SetUnitState(caster, UNIT_STATE_MANA, curM < maxM ? curM : maxM);
       }
 
+      var cx = GetUnitX(caster);
+      var cy = GetUnitY(caster);
+      var tx = GetUnitX(target);
+      var ty = GetUnitY(target);
+      var ang = Atan2(ty - cy, tx - cx);
+      var mx = cx + 48f * Cos(ang);
+      var my = cy + 48f * Sin(ang);
+
+      // Enlarged muzzle flash burst at Brann's gun barrel
+      var mfx1 = AddSpecialEffect("Abilities\\Weapons\\SteamTank\\SteamTankImpact.mdl", mx, my);
+      BlzSetSpecialEffectScale(mfx1, 1.3f);
+      BlzSetSpecialEffectZ(mfx1, BlzGetLocalSpecialEffectZ(mfx1) + 55f);
+      DestroyEffect(mfx1);
+      var mfx2 = AddSpecialEffect("war3mapImported\\Firebrand Shot Orange.mdx", mx, my);
+      BlzSetSpecialEffectScale(mfx2, 1.2f);
+      BlzSetSpecialEffectYaw(mfx2, ang);
+      DestroyEffect(mfx2);
+
+      // Visible fast buckshot projectile from muzzle to target (~1800 speed, 0.12..0.28 s)
+      var dist = SquareRoot(AdventurerUtil.DistSq(mx, my, tx, ty));
+      var travel = dist / 1800f;
+      if (travel < 0.12f) travel = 0.12f;
+      if (travel > 0.28f) travel = 0.28f;
+      var steps = R2I(travel / 0.04f);
+      if (steps < 3) steps = 3;
+      var proj = AddSpecialEffect("war3mapImported\\TripleBullet.mdx", mx, my);
+      BlzSetSpecialEffectScale(proj, 1.35f);
+      BlzSetSpecialEffectYaw(proj, ang);
+      var step = 0;
+      var pt = CreateTimer();
+      TimerStart(pt, 0.04f, true, () =>
+      {
+        step++;
+        if (step >= steps)
+        {
+          PauseTimer(pt);
+          DestroyTimer(pt);
+          DestroyEffect(proj);
+          AiApi.Safe("brann q impact", () => ApplyBlunderbussImpact(caster, target, lvl, dmg, empowered));
+          return;
+        }
+
+        var frac = (float)step / steps;
+        var ex = AdventurerUtil.IsAlive(target) ? GetUnitX(target) : tx;
+        var ey = AdventurerUtil.IsAlive(target) ? GetUnitY(target) : ty;
+        BlzSetSpecialEffectX(proj, mx + (ex - mx) * frac);
+        BlzSetSpecialEffectY(proj, my + (ey - my) * frac);
+      });
+    }
+
+    private static void ApplyBlunderbussImpact(unit caster, unit target, int lvl, float dmg, bool empowered)
+    {
+      if (!AdventurerUtil.IsAlive(caster) || target == null || !AdventurerUtil.IsAlive(target))
+      {
+        return;
+      }
+
+      var tx = GetUnitX(target);
+      var ty = GetUnitY(target);
+
+      // Primary target: 100% damage + scaled explosion VFX matching the exact 200 AoE splash radius
       UnitDamageTarget(caster, target, dmg, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
-      DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\SteamTank\\SteamTankImpact.mdl", GetUnitX(caster), GetUnitY(caster)));
-      DestroyEffect(AddSpecialEffect("war3mapImported\\Firebrand Shot Orange.mdx", GetUnitX(target), GetUnitY(target)));
-      DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Other\\NeutralBuildingExplosion\\NeutralBuildingExplosion.mdl", GetUnitX(target), GetUnitY(target)));
-      DestroyEffect(AddSpecialEffect("Abilities\\Weapons\\Rifle\\RifleImpact.mdl", GetUnitX(target), GetUnitY(target)));
+      var blast = AddSpecialEffect("Objects\\Spawnmodels\\Other\\NeutralBuildingExplosion\\NeutralBuildingExplosion.mdl", tx, ty);
+      BlzSetSpecialEffectScale(blast, 1.35f);
+      DestroyEffect(blast);
+      var sparks = AddSpecialEffect("war3mapImported\\Firebrand Shot Orange.mdx", tx, ty);
+      BlzSetSpecialEffectScale(sparks, 1.35f);
+      DestroyEffect(sparks);
+      var rifleFx = AddSpecialEffect("Abilities\\Weapons\\Rifle\\RifleImpact.mdl", tx, ty);
+      BlzSetSpecialEffectScale(rifleFx, 1.4f);
+      DestroyEffect(rifleFx);
       BrannTalentHooks.MarkExposed(target);
+
+      // 200-radius Buckshot AoE splash (50% splash damage to nearby non-structure enemies)
+      var splashDmg = dmg * 0.50f;
+      var sg = CreateGroup();
+      GroupEnumUnitsInRange(sg, tx, ty, 200f, null);
+      unit su;
+      while ((su = FirstOfGroup(sg)) != null)
+      {
+        GroupRemoveUnit(sg, su);
+        if (su == target || !AdventurerUtil.IsAlive(su) || IsUnitType(su, UNIT_TYPE_STRUCTURE)
+            || BlzIsUnitInvulnerable(su) || !IsUnitEnemy(su, AdventurerState.Owner))
+        {
+          continue;
+        }
+
+        UnitDamageTarget(caster, su, splashDmg, false, false, ATTACK_TYPE_HERO, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS);
+        BrannTalentHooks.MarkExposed(su);
+      }
+
+      DestroyGroup(sg);
 
       if (AdventurerUtil.IsAlive(target) && !IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) && !BlzIsUnitInvulnerable(target))
       {
@@ -407,6 +499,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         }
 
         BrannTalentHooks.MarkExposed(u);
+        if (BossFrame.IsBarOpen(u))
+        {
+          BossFrame.OnBreakPip(u, true);
+        }
+
         if (BrannTalents.IsBossArmored(u))
         {
           BrannTalentHooks.MarkBossFlashed(u);
@@ -688,7 +785,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var spec = AdventurerState.WatcherUnit2;
       if (AdventurerUtil.IsAlive(spec))
       {
-        BlzUnitDisableAbility(spec, AdventurerConfig.WatcherSlamId, true, false);
         BrannTalentHooks.OnSpecialistStompBonus(spec);
       }
     }

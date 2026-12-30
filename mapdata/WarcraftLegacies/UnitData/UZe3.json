@@ -18,7 +18,7 @@
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AOsh,AOcr,AUav,AZe0,Aamk"
+      "Value": "AOcr,AOsh,AUav,AOww,Aamk"
     },
     {
       "Id": "uabi",
@@ -46,22 +46,35 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNChaosWarlord.blp"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 3
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "R"
     },
     {
       "Id": "uawt",
       "Type": 3,
-      "Value": "Revive Nazgrim"
+      "Value": "Revive Nazgrim [|cffffcc00R|r]"
     },
     {
       "Id": "utpr",
       "Type": 3,
-      "Value": "Revive Nazgrim"
+      "Value": "Revive Nazgrim [|cffffcc00R|r]"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon Nazgrim"
+      "Value": "Summon Nazgrim [|cffffcc00R|r]"
     },
     {
       "Id": "utub",

@@ -266,6 +266,33 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       return true;
     }
 
+    // 0.89.5: Ad-hoc Gryphon Fast Travel between visited open League Workshops (15g paid by caller).
+    internal static bool StartFlight(float sx, float sy, float tx, float ty, string destName)
+    {
+      var dist = SquareRoot(AdventurerUtil.DistSq(sx, sy, tx, ty));
+      var dur = dist / 900f;
+      if (dur < 6f) dur = 6f;
+      if (dur > 24f) dur = 24f;
+      var adhoc = new RouteDef
+      {
+        Id = "FT",
+        NameA = "Workshop",
+        NameB = destName,
+        Ax = sx,
+        Ay = sy,
+        Bx = tx,
+        By = ty,
+        CpA = 0,
+        CpB = 0,
+        FavorCost = 0,
+        DurationSec = dur,
+        GryphonOrLedge = true,
+        LineKey = "dock.r6",
+        Vehicle = Gryphon
+      };
+      return StartTravel(adhoc, true, false);
+    }
+
     internal static bool StartTravel(RouteDef r, bool fromA, bool freeTest)
     {
       var hero = AdventurerState.Hero;

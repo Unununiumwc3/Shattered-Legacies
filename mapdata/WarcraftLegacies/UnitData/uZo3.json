@@ -23,7 +23,7 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDeathPact.blp"
     },
     {
       "Id": "usca",
@@ -156,12 +156,25 @@
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Train Koltira Deathweaver"
+      "Value": "Train Koltira Deathweaver [|cffffcc00W|r]"
     },
     {
       "Id": "utub",
       "Type": 3,
       "Value": "Unholy Death Knight raised at the Scarlet Enclave. Wields Death Coil, Unholy Aura, and Raise Dead. Limit 1."
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "W"
     }
   ]
 }

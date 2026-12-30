@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Draws on primal ursine vigor, regenerating 20% of Bronzebeard's Bear's maximum life over 6 seconds."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

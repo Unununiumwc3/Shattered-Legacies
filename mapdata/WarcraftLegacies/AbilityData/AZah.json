@@ -26,11 +26,11 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNEarthquake.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNStoneForm.blp"
     },
     {
       "Id": "abpx",
-      "Value": 3
+      "Value": 1
     },
     {
       "Id": "abpy",
@@ -39,7 +39,7 @@
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "Z"
+      "Value": "D"
     },
     {
       "Level": 1,
@@ -62,6 +62,13 @@
     },
     {
       "Level": 1,
+      "Id": "Ncl4",
+      "Value": 0.0,
+      "Pointer": 4,
+      "Type": 2
+    },
+    {
+      "Level": 1,
       "Id": "Ncl5",
       "Value": 0,
       "Pointer": 5
@@ -69,9 +76,24 @@
     {
       "Level": 1,
       "Id": "Ncl6",
-      "Value": "divineshield",
+      "Value": "barkskin",
       "Pointer": 6,
       "Type": 3
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     },
     {
       "Level": 1,
@@ -99,13 +121,13 @@
     {
       "Level": 1,
       "Id": "atp1",
-      "Value": "Earthmeld",
+      "Value": "Earthmeld [|cffffcc00D|r]",
       "Type": 3
     },
     {
       "Level": 1,
       "Id": "aub1",
-      "Value": "Archaedas melds with the stone for 8 seconds, becoming invulnerable, regenerating 30 hit points per second, and walking 30% slower through units without attacking or casting.",
+      "Value": "Archaedas sinks into living stone for 8 seconds, becoming invulnerable, walking through units at 70% speed, unable to attack or cast, and regenerating 30 hit points per second (240 HP total).",
       "Type": 3
     }
   ]

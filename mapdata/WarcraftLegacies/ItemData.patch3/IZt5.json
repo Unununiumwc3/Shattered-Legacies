@@ -1,0 +1,70 @@
+{
+  "OldId": "rag1",
+  "NewId": "IZt5",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Recipe: Ravage, Herald of Obliteration"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 260
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRecipe_erho.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe:|r Ravage, Herald of Obliteration (4 Favor)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe (4-Item (Titan))|r -- Costs |cffffd0404 Favor|r + 260 gold.|n|cff80d8ffResult:|r Ravage, Herald of Obliteration (Weapons)|nLegendary Destroyer: +Crit + Lifesteal + Cleave + Attack Damage|n|n|cffffcc00Requires Components (from 3 Workshops):|r|n  - Butcher's Cleaver (Howling Fjord)|n  - Lesser Blade of the Cultist (Area 52)|n  - Sucker Punch Gauntlets (Gadgetzan)|n  - Twilight Opal Orb (Area 52)|n|nAuto-forges immediately when you carry all components (or hold in bag to forge on final pickup)."
+    }
+  ]
+}

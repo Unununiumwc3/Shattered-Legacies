@@ -54,18 +54,18 @@
     },
     {
       "Id": "umdl",
-      "Value": "buildings\\undead\\Necropolis\\Necropolis",
-      "Type": 3
+      "Type": 3,
+      "Value": "buildings\\undead\\Necropolis\\Necropolis"
     },
     {
       "Id": "uani",
-      "Value": "upgrade,second",
-      "Type": 3
+      "Type": 3,
+      "Value": "upgrade,second"
     },
     {
       "Id": "uico",
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNBlackCitadel.blp",
-      "Type": 3
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNBlackCitadel.blp"
     }
   ]
 }

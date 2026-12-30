@@ -123,6 +123,7 @@ because they travel with the bot's pull request.
 | `WarcraftLegacies.Shared/ObjectInfoRepository.cs` | registers the fork's factions' object limits (`ShatteredLegacies/FactionObjectLimits/`) | 0.54, 0.58 (Kezan Enterprise) |
 | `MacroTools/UserInterface/FactionMultiboard.cs` | `ExtraLines` / `RefreshExtraLines`: extra lines under the teams (the fork's end goals, `Rules/ScoreboardLines`) | 0.59 |
 | `MacroTools/UserInterface/FactionMultiboard.cs` | a fourth column, the food cap (`FoodCap` hook, `RefreshFactionRows`; set by `Rules/FoodCap`) | 0.80.5 |
+| `MacroTools/UserInterface/FactionMultiboard.cs` | `HideResourceColumns` hook so non-CP factions (Explorers' League) span `WidthTeam` cleanly | 0.89.5 |
 | `MacroTools/Utils/RefundSystem.cs` | summoned units have no items to drop (a WL bug) -- could go upstream | 0.57 |
 | `MacroTools/GameTime/GameTimeManager.cs` | `TurnTimeRemaining` (read-only, for the bot's quest timing) -- part of the bot's PR | 0.57.2 |
 | `Objectives/TurnBased/ObjectiveExpire.cs` | `ExpirationTurn` (read-only, for the bot) -- part of the bot's PR | 0.57.2 |

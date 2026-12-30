@@ -17,7 +17,7 @@ LUA = """System _G _ENV print pairs ipairs next type tostring tonumber math stri
 pcall xpcall os coroutine rawget rawset assert load utf8 collectgarbage require FourCC InitCSharp""".split()
 ROOTS = "MacroTools WCSharp WarcraftLegacies Regions War3Api War3Net CSharpLua".split()
 NEW = """BlzGetAbilityId BlzGetUnitMovementType BlzGetUnitOrderCount BlzQueuePointOrderById BlzQueueTargetOrderById
-BlzGetItemEquipmentType BlzUnitEquipItem BlzUnitItemInEquipmentSlot BlzUnitUnequipItemFromSlot
+BlzGetItemEquipmentType BlzUnitEquipItem BlzUnitItemInEquipmentSlot BlzUnitUnequipItemFromSlot ConvertLoadoutSlot
 GetPlayerUnitTypeCount GetUnitGoldCost GetUnitWoodCost UnitAlive""".split()  # common.ai and 1.33 / 2.0 / 3.0 natives
 
 

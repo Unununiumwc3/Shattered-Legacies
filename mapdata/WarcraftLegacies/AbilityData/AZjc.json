@@ -93,6 +93,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Shrouds up to 6 nearby non-combat units (mules, workers, companions) within 400 in invisibility for 45 seconds. Never hides Brann or heroes."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

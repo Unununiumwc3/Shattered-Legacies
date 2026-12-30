@@ -6,14 +6,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
   // TurieL's BrahnBronzebeard.mdx carries rifle animations under "alternate" and axe/hands-free animations under default.
   internal static class BrannAnim
   {
-    private const string ChannelOverheadFx = "Abilities\\Spells\\Human\\MagicSentry\\MagicSentryCaster.mdl";
     private const string ChannelDustFx = "Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl";
 
     private static string _channelTag = "";
     private static unit _channelHero;
     private static float _baseFacing;
     private static int _phase;
-    private static effect _channelFx;
     private static AiRepeat _channelTask;
     private static bool _axeStance;
     private static float _lastOwnAttackAt = -99f;
@@ -76,7 +74,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       AddUnitAnimationProperties(hero, "alternate", false);
       SetUnitAnimation(hero, "spell one");
       DestroyEffect(AddSpecialEffect(ChannelDustFx, GetUnitX(hero), GetUnitY(hero)));
-      _channelFx = AddSpecialEffectTarget(ChannelOverheadFx, hero, "overhead");
 
       _channelTask?.Stop();
       _channelTask = AiApi.Every("brann channel anim", 0.5f, TickChannel);
@@ -94,11 +91,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       _channelHero = null;
       _channelTask?.Stop();
       _channelTask = null;
-      if (_channelFx != null)
-      {
-        DestroyEffect(_channelFx);
-        _channelFx = null;
-      }
 
       if (AdventurerUtil.IsAlive(hero) && !AdventurerState.Mounted && !IsUnitHidden(hero))
       {

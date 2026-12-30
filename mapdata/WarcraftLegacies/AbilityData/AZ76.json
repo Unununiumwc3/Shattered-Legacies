@@ -105,7 +105,22 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Active [D]: Hides up to 6 friendly non-combat units within 400 for 45 s."
+      "Value": "Active [D]: Turns up to 6 nearby OTHER allied units invisible for 45 s (never Brann, not structures; breaks on attack or cast)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

@@ -97,6 +97,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       Add("IZ1v", "Battering Boots", SlotBoots, TierRelic, true, "", "", "Aerie Peak", 40f, 0, 0, 0, 0, 0, 0f, 25f, 0f, "[Beam]");
       Add("IZ1w", "Lantern of the Deep", SlotOffhand, TierRelic, true, "", "", "Boralus", 45f, 0, 0, 0, 0, 0, 0f, 0f, 0f, "[Dark]");
       Add("IZ1x", "Purging Torch", SlotPrimary, TierRelic, true, "", "", "Thorium Point", 35f, 0, 10, 0, 0, 0, 0f, 0f, 0f, "[Poison]");
+
+      // 3 Patch 3.0 Direct Workshop Active Trinkets (eslo Dalaran, efoa Silvermoon, etbs Area 52)
+      Add("eslo", "Lich Orb", SlotTrinket, TierRelic, true, "", "", "Dalaran", 30f, 0, 0, 0, 4, 0, 0f, 0f, 0f, "");
+      Add("efoa", "Flame of Al'ar", SlotTrinket, TierRelic, true, "", "", "Silvermoon", 45f, 0, 0, 0, 0, 2, 0f, 0f, 0f, "");
+      Add("etbs", "Bottled Storm", SlotTrinket, TierRelic, true, "", "", "Area 52", 40f, 0, 0, 0, 0, 0, 0.08f, 0f, 0f, "");
     }
 
     private static void Add(string idStr, string name, int slot, int tier, bool hasActive, string classicSrc,

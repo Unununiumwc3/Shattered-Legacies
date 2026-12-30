@@ -44,8 +44,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       AdventurerConfig.EnsureIds();
-      // Original 4 (Stop 1)
+      // Original 4 (Stop 1) + Stormwind (0.89.5: 14th Workshop selling Cloak of Shadows directly for Favor)
       Add("Ironforge", 11232f, -4736f, UNIT_N015_IRONFORGE, "ws.ironforge");
+      Add("Stormwind", 9856f, -10496f, UNIT_N010_STORMWIND_CITY, "ws.ironforge");
       Add("Dalaran", 8960f, 5312f, UNIT_N01B_DALARAN, "ws.dalaran");
       Add("Booty Bay", 10432f, -22272f, UNIT_N00L_BOOTY_BAY, "ws.bootybay");
       Add("Gadgetzan", -8640f, -13376f, UNIT_N05C_GADGETZAN, "ws.gadgetzan");
@@ -137,8 +138,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static void StockTownGoods(unit shop, string name)
     {
-      // Section 8/9: phea, pman, bspd are in base stock everywhere; add town-specific goods
-      if (name == "Dalaran") AddItemToStock(shop, FourCC("rwiz"), 1, 1);
+      // 0.89.5: Patch 3.0 Workshops stock regional Gold-only basic components + 1 Direct Favor Active 3.0 Item (RecipeEngine).
+      // Ironforge also stocks starter consumables (phea, pman, bspd).
+      if (Rules.HeroBag.IsPatch3)
+      {
+        RecipeEngine.StockWorkshop(shop, name);
+        return;
+      }
+
+      if (name == "Ironforge")
+      {
+        AddItemToStock(shop, FourCC("phea"), 1, 1);
+        AddItemToStock(shop, FourCC("pman"), 1, 1);
+        AddItemToStock(shop, FourCC("bspd"), 1, 1);
+      }
+      else if (name == "Dalaran") AddItemToStock(shop, FourCC("rwiz"), 1, 1);
       else if (name == "Thunder Bluff") { AddItemToStock(shop, FourCC("ciri"), 1, 1); AddItemToStock(shop, FourCC("prvt"), 1, 1); }
       else if (name == "Gadgetzan") { AddItemToStock(shop, FourCC("brac"), 1, 1); AddItemToStock(shop, FourCC("clsd"), 1, 1); }
       else if (name == "Silvermoon") AddItemToStock(shop, FourCC("rde3"), 1, 1);
@@ -156,8 +170,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       SetUnitInvulnerable(u, true);
       SetItemTypeSlots(u, 11);
       StockTownGoods(u, name);
-      var hasWorkshopForge = name == "Everlook" || name == "Howling Fjord";
-      CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, hasWorkshopForge);
+      CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, true);
 
       unit smith = null;
       if (HasSmith(name))
@@ -168,6 +181,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         smith = CreateUnit(AdventurerState.Owner, AdventurerConfig.SmithUnitId, sx, sy, 270f);
         BlzSetUnitName(smith, "League Smith (" + name + ")");
         SetUnitInvulnerable(smith, true);
+        RecipeEngine.StockSmith(smith, name);
       }
 
       _entries.Add(new WorkshopEntry
@@ -424,6 +438,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         return;
       }
 
+      RecipeEngine.OnHeroPickup(hero, GetManipulatedItem());
+
       for (var i = 0; i < _entries.Count; i++)
       {
         var e = _entries[i];
@@ -458,16 +474,98 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       CommandButtons.Text(AdventurerConfig.DigButtonId, 10, Dig.HasActive ? "Your dig" : "Start a dig",
         Dig.HasActive ? Dig.Describe() + "|n|nClick to ping the search area."
-          : "The League sends you to a dig site: relics, experience and Favor. Your Surveyor's Kit leads you to the spot.", "");
+          : "The League sends you to a dig site: relics, experience and Favor. Use Explorer's Satchel [T] -> Survey [E] and Dig [R].", "");
       CommandButtons.Text(AdventurerConfig.OddJobButtonId, 11, OddJobs.HasActive ? "Your Odd Job" : "Take an Odd Job",
-        OddJobs.HasActive ? OddJobs.Describe() : "Quiet work: find boundary stones with your Surveyor's Kit. 1 Favor, 15 gold, no fights.", "");
+        OddJobs.HasActive ? OddJobs.Describe() : "Quiet work: find boundary stones with Explorer's Satchel [T] -> Survey [E]. 1 Favor, 15 gold, no fights.", "");
 
       var specLabel = Smith.SpecialtyLabelForWorkshop(e.Name, out var specTip, out _);
-      CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, specLabel != "");
       if (specLabel != "")
       {
+        CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, true);
         CommandButtons.Text(AdventurerConfig.WorkshopForgeButtonId, 9, specLabel, specTip, "");
       }
+      else
+      {
+        var visited = OtherVisitedOpen(e.Name);
+        CommandButtons.Show(u, AdventurerConfig.WorkshopForgeButtonId, visited.Count > 0);
+        if (visited.Count > 0)
+        {
+          CommandButtons.Text(AdventurerConfig.WorkshopForgeButtonId, 9,
+            "Fast Travel (15g)",
+            "Fly by League Gryphon directly to any other visited open Workshop (" + I2S(visited.Count) + " unlocked, 15 gold).", "");
+        }
+      }
+    }
+
+    private static List<WorkshopEntry> OtherVisitedOpen(string excludeName)
+    {
+      var list = new List<WorkshopEntry>();
+      for (var i = 0; i < _entries.Count; i++)
+      {
+        var e = _entries[i];
+        if (!e.Closed && e.Visited && e.Name != excludeName)
+        {
+          list.Add(e);
+        }
+      }
+
+      return list;
+    }
+
+    private static void OpenFastTravelDialog(WorkshopEntry from)
+    {
+      var dests = OtherVisitedOpen(from.Name);
+      if (dests.Count == 0 || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+      {
+        AdventurerUtil.FloatError(AdventurerState.Hero, "Visit another workshop first");
+        return;
+      }
+
+      var gold = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+      if (gold < 15)
+      {
+        AdventurerUtil.FloatError(AdventurerState.Hero, "Needs 15 gold for Fast Travel");
+        return;
+      }
+
+      var d = DialogCreate();
+      DialogSetMessage(d, "League Gryphon Fast Travel (15 gold)");
+      var btns = new List<button>();
+      var max = dests.Count > 10 ? 10 : dests.Count;
+      for (var i = 0; i < max; i++)
+      {
+        btns.Add(DialogAddButton(d, dests[i].Name, 0));
+      }
+
+      DialogAddButton(d, "Cancel", 27);
+      var trig = CreateTrigger();
+      TriggerRegisterDialogEvent(trig, d);
+      TriggerAddAction(trig, () =>
+      {
+        var clicked = GetClickedButton();
+        DialogDisplay(AdventurerState.Owner, d, false);
+        DialogClear(d);
+        DialogDestroy(d);
+        DisableTrigger(trig);
+        AdventurerUtil.Defer("brann ft trig rm", () => DestroyTrigger(trig));
+
+        for (var i = 0; i < btns.Count; i++)
+        {
+          if (clicked == btns[i])
+          {
+            var dst = dests[i];
+            var curG = GetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD);
+            if (!dst.Closed && curG >= 15 && AdventurerUtil.IsAlive(AdventurerState.Hero)
+                && Routes.StartFlight(from.X, from.Y, dst.X, dst.Y, dst.Name))
+            {
+              SetPlayerState(AdventurerState.Owner, PLAYER_STATE_RESOURCE_GOLD, curG - 15);
+            }
+
+            return;
+          }
+        }
+      });
+      DialogDisplay(AdventurerState.Owner, d, true);
     }
 
     private static void Clicked(unit u, int index)
@@ -498,7 +596,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
       else if (index == 2)
       {
-        Smith.ForgeWorkshopSpecialty(AdventurerState.Hero, e.Name);
+        if (e.Name == "Everlook" || e.Name == "Howling Fjord")
+        {
+          Smith.ForgeWorkshopSpecialty(AdventurerState.Hero, e.Name);
+        }
+        else
+        {
+          OpenFastTravelDialog(e);
+        }
       }
       else
       {

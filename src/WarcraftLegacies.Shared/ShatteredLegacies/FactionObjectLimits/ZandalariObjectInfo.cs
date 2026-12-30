@@ -90,12 +90,6 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies.FactionObjectLimits
       yield return new(1381655147, 10); // RZbk Pact of the Sandfury
       yield return new(1381655148, 10); // RZbl Pact of Hakkar
       yield return new(1381655149, 10); // RZbm Pact of Bwonsamdi
-      // 0.88.2: buildable Loa Shrine (oZo2) & four troll tribe quest-completed tech gates (RZbo..RZbr)
-      yield return new(1868197682, 200, Barracks); // oZo2 Loa Shrine
-      yield return new(1381655151, 1); // RZbo Quest Completed: The Amani
-      yield return new(1381655152, 1); // RZbp Quest Completed: The Drakkari
-      yield return new(1381655153, 1); // RZbq Quest Completed: The Sandfury
-      yield return new(1381655154, 1); // RZbr Quest Completed: The Gurubashi
     }
   }
 }

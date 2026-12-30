@@ -46,22 +46,35 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNArthas.blp"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "E"
     },
     {
       "Id": "uawt",
       "Type": 3,
-      "Value": "Revive Thoras Trollbane"
+      "Value": "Revive Thoras Trollbane [|cffffcc00E|r]"
     },
     {
       "Id": "utpr",
       "Type": 3,
-      "Value": "Revive Thoras Trollbane"
+      "Value": "Revive Thoras Trollbane [|cffffcc00E|r]"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon Thoras Trollbane"
+      "Value": "Summon Thoras Trollbane [|cffffcc00E|r]"
     },
     {
       "Id": "utub",

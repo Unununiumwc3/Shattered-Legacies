@@ -39,28 +39,34 @@ def write(kind, oid, data):
         f.write(json.dumps(data, indent=2, ensure_ascii=False))
 
 
-# id, title, proper name, skills, model ("" = the stock death knight), tint (r, g, b), scale, story
+# id, title, proper name, skills, model ("" = the stock death knight), tint (r, g, b), scale, icon, bx, hotkey, story
 HEROES = [
     ("UZe1", "Frost Knight of the Ebon Blade", "Thassarian", "AUfn,AUfu,AUdc,AUdd,Aamk", "", (170, 210, 255), 1.0,
+     "BTNHeroDeathKnight.blp", 0, "Q",
      "The first death knight of Acherus to break the Lich King's hold. Frost: Frost Nova, Frost Armor, Death Coil. "
      "Ultimate: Death and Decay."),
     ("UZe2", "Unholy Knight of the Ebon Blade", "Koltira Deathweaver", "AUcb,AUan,AUdp,AUls,Aamk", "", (140, 255, 140),
-     1.0, "A blood elf ranger raised by the Scourge, now its bane. Unholy: Carrion Beetles, Animate Dead, Death Pact. "
-          "Ultimate: Locust Swarm."),
+     1.0, "BTNDeathPact.blp", 1, "W",
+     "A blood elf ranger raised by the Scourge, now its bane. Unholy: Carrion Beetles, Animate Dead, Death Pact. "
+     "Ultimate: Locust Swarm."),
     ("UZe3", "Blood Knight of the Ebon Blade", "Nazgrim", "AOcr,AOsh,AUav,AOww,Aamk",
-     "war3mapImported\\DeathSeerV1_03.mdl", (255, 255, 255), 1.25,
+     "war3mapImported\\DeathSeerV1_03.mdl", (255, 255, 255), 1.25, "BTNChaosWarlord.blp", 3, "R",
      "A Horde general who fell and rose again. Blood: Critical Strike, Shockwave, Vampiric Aura. Ultimate: Bladestorm."),
     ("UZe4", "Plate Knight of the Ebon Blade", "Thoras Trollbane", "AHtb,AHtc,AOae,AHav,Aamk", "", (200, 200, 200), 1.1,
+     "BTNArthas.blp", 2, "E",
      "The last king of Stromgarde, a horseman of Acherus. Plate: Storm Bolt, Thunder Clap, Endurance Aura. Ultimate: "
      "Avatar."),
 ]
 
 
 def heroes():
-    for oid, title, proper, skills, model, tint, scale, story in HEROES:
+    for oid, title, proper, skills, model, tint, scale, icon, bx, hky, story in HEROES:
         mods = [s("unam", title), s("upro", proper), s("uhab", skills), s("uabi", "AInv"), s("unsf", "(Ebon Blade)"),
-                n("ugol", 100), n("ulum", 0), s("ureq", ""), s("uico", BTN + "BTNHeroDeathKnight.blp"),
-                s("uawt", "Revive " + proper), s("utpr", "Revive " + proper), s("utip", "Summon " + proper),
+                n("ugol", 100), n("ulum", 0), s("ureq", ""), s("uico", BTN + icon),
+                n("ubpx", bx), n("ubpy", 0), s("uhot", hky),
+                s("uawt", f"Revive {proper} [|cffffcc00{hky}|r]"),
+                s("utpr", f"Revive {proper} [|cffffcc00{hky}|r]"),
+                s("utip", f"Summon {proper} [|cffffcc00{hky}|r]"),
                 s("utub", story), n("uclr", tint[0]), n("uclg", tint[1]), n("uclb", tint[2]), r("usca", scale),
                 s("upra", "STR")]
         if model:
@@ -72,8 +78,11 @@ def acherus():
     write("UnitData", "uZe0", {"OldId": "uaod", "NewId": "uZe0", "Unk": [0], "Modifications": [
         s("unam", "Acherus: The Ebon Hold"), s("utra", "UZe1,UZe2,UZe3,UZe4"), s("unsf", "(Ebon Blade)"),
         s("ures", "RZq0"),  # 0.88.0: The Ebon Hold Rises (content_088.py) -- Acherus flies
-        n("ufma", 40), n("ugol", 0), n("ulum", 0), r("usca", 1.2), s("upap", "unwalkable"),
-        s("utub", "The necropolis of the Knights of the Ebon Blade. Revives its death knights. It cannot be destroyed.")]})
+        n("ufma", 40), n("ugol", 0), n("ulum", 0), r("usca", 1.0), s("upap", "unwalkable"),
+        s("utub", "The necropolis of the Knights of the Ebon Blade. Revives its death knights. It cannot be destroyed."),
+        s("umdl", "buildings\\undead\\Necropolis\\Necropolis"),
+        s("uani", "upgrade,second"),
+        s("uico", "ReplaceableTextures\\CommandButtons\\BTNBlackCitadel.blp")]})
 
 
 def object_info():

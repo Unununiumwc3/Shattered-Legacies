@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Lands Brann Bronzebeard on clear walkable ground (8 s cooldown before mounting again)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

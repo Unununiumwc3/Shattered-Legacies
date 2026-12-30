@@ -57,6 +57,14 @@ def dumps_war3(obj):
 
 
 def write_obj(folder, code, base, mods):
+    if folder.startswith("AbilityData") and base == "ANcl":
+        present = {m.get("Id") for m in mods}
+        extra = []
+        for art_id in ("acat", "atat", "aeat"):
+            if art_id not in present:
+                extra.append(field(art_id, "", TEXT))
+        if extra:
+            mods = list(mods) + extra
     path = MAP / folder / f"{code}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     obj = {"OldId": base, "NewId": code, "Unk": [0], "Modifications": mods}
@@ -81,7 +89,7 @@ def write_abilities():
         field("abpx", 0), field("abpy", 2), field("arpx", 0), field("arpy", 0),
         field("ahky", "Q", TEXT), field("arhk", "Q", TEXT),
         field("aret", "Learn Concussive Blunderbuss - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Fires a heavy explosive blunderbuss blast at a target, dealing Hero damage and briefly stunning it (0.4 s units, 0.25 s heroes). Interrupts channels, shatters 1 Boss Shield pip, and triggers boss Weak Points.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown.", TEXT),
+        field("arut", "Fires a heavy explosive blunderbuss blast at a target, dealing Hero damage, 50% buckshot splash in 200 AoE, and briefly stunning the target (0.4 s units, 0.25 s heroes). Interrupts channels, shatters 1 Boss Shield pip, and triggers boss Weak Points.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown.", TEXT),
         *per_level("Ncl1", [0.0] * 4, UNREAL, 1),
         *per_level("Ncl2", [1] * 4, INT, 2),       # unit target
         *per_level("Ncl3", [1] * 4, INT, 3),       # visible
@@ -95,7 +103,7 @@ def write_abilities():
         *per_level("amcs", [25, 30, 35, 40], INT),
         *per_level("atp1", [f"Concussive Blunderbuss - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
         *per_level("aub1", [
-            f"Fires an explosive shot dealing {d} Hero damage and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
+            f"Fires an explosive buckshot blast dealing {d} Hero damage (50% splash in 200 AoE) and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
             for d in (100, 160, 220, 280)
         ], TEXT),
     ])
@@ -664,11 +672,76 @@ def write_buttons():
     button("AZ5t", "Dig", 2, 2, 3, "BTNGatherGold")
     button("AZ5u", "Odd Job", 3, 2, 4, "BTNSpy")
     button("AZ5v", "Forge Specialty", 1, 2, 18, "BTNThoriumMelee")
-    button("AZ68", "Talk", 0, 0, 5, "BTNScroll")
+    button("AZ68", "Talk", 0, 2, 5, "BTNScroll")
     button("AZ69", "Board or leave V0-L7R-0N", 3, 1, 6, "BTNLoad")
     # smith: eight offers (Equipment/Smith.cs)
     for i in range(8):
         button(f"AZ6{i}", f"Smith {i + 1}", i % 4, i // 4, i, "BTNThoriumMelee")
+
+    # 0.89.5: Specialist companion pet abilities (unique Q actives + W passives; Bear Stomp AZj6 is Bear-only!)
+    write_obj("AbilityData", "AZ7g", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Primal Bite", TEXT), field("ansf", "(Devilsaur)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNCannibalize.blp", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "roar", TEXT, 1, 6),
+        field("acdn", 12.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Primal Bite [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Unleashes a savage AoE chomp around the Devilsaur, dealing 2x attack damage to enemies within 280.", TEXT, 1),
+    ])
+    write_obj("AbilityData", "AZ7h", "AIsr", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Savage Rend", TEXT), field("ansf", "(Devilsaur)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtonsDisabled\\DISBTNCriticalStrike.blp", TEXT),
+        field("abpx", 1), field("abpy", 2),
+        field("Isr1", 0.0, UNREAL, 1, 1),
+        field("atp1", "Savage Rend (Passive)", TEXT, 1),
+        field("aub1", "The Devilsaur's bites tear armor, marking targets Exposed (+15% PvE / +8% PvP damage taken for 4 s).", TEXT, 1),
+    ])
+    write_obj("AbilityData", "AZ7i", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Wild Cheer", TEXT), field("ansf", "(Glibb)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNRejuvenation.blp", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "tranquility", TEXT, 1, 6),
+        field("acdn", 15.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Wild Cheer [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Instantly heals Brann and nearby allies within 500 for 10% max HP and cleanses negative buffs.", TEXT, 1),
+    ])
+    write_obj("AbilityData", "AZ7j", "AIsr", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Banana Balm", TEXT), field("ansf", "(Glibb)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\PASBTNRegenerate.blp", TEXT),
+        field("abpx", 1), field("abpy", 2),
+        field("Isr1", 0.0, UNREAL, 1, 1),
+        field("atp1", "Banana Balm (Passive)", TEXT, 1),
+        field("aub1", "Every 3 s heals Brann and nearby allies within 500 for 4% max HP, cleansing negative buffs every 9 s.", TEXT, 1),
+    ])
+    write_obj("AbilityData", "AZ7k", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "EMP Shock", TEXT), field("ansf", "(Clockwork Guardian)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNMonsoon.blp", TEXT),
+        field("abpx", 0), field("abpy", 2), field("ahky", "Q", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "thunderclap", TEXT, 1, 6),
+        field("acdn", 16.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "EMP Shock [|cffffcc00Q|r]", TEXT, 1),
+        field("aub1", "Emits an electromagnetic shockwave within 350, burning 75 mana from enemies and stunning creeps.", TEXT, 1),
+    ])
+    write_obj("AbilityData", "AZ7l", "AIsr", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Static Field", TEXT), field("ansf", "(Clockwork Guardian)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\PASBTNStormHammer.blp", TEXT),
+        field("abpx", 1), field("abpy", 2),
+        field("Isr1", 0.0, UNREAL, 1, 1),
+        field("atp1", "Static Field (Passive)", TEXT, 1),
+        field("aub1", "Every 6 s slows up to 6 nearby enemies within 400 by 30% movement and attack speed.", TEXT, 1),
+    ])
 
 
 # 0.89.2: people that only stand there are buildings with a unit's model: no idle-worker button, no attack, no place on the
@@ -800,11 +873,11 @@ def write_units():
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 900), field("ua1b", 22), field("udef", 9),
         field("usid", 800), field("usin", 800), field("umvs", 275),
-        field("uabi", "Adt1,AZj6", TEXT),
+        field("uabi", "Adt1,AZ7k,AZ7l", TEXT),
         field("umdl", "war3mapImported\\Unit_DwarfGolem.mdl", TEXT),
-        field("uico", "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", TEXT),
         field("usca", 0.85, REAL),
-        field("utub", "Dwarven utility construct summoned alongside Bronzebeard's Bear. Reveals invisible units (True Sight), blocks boss beams, slows enemies with Static Field, and triggers EMP Shock on Bear Stomp.", TEXT),
+        field("utub", "Dwarven utility construct summoned alongside Bronzebeard's Bear. Reveals invisible units (True Sight), blocks boss beams, slows enemies with Static Field, and casts EMP Shock [Q].", TEXT),
     ])
 
     # hZjn: Devilsaur (Row 4 Col 1 Damage specialist hatched from Brann's Epic Egg alongside the Bear)
@@ -813,12 +886,12 @@ def write_units():
         field("urac", "human", TEXT), field("ufoo", 0),
         field("uhpm", 660), field("ua1b", 35), field("ua1c", 1.25, UNREAL), field("udef", 3),
         field("usid", 700), field("usin", 700), field("umvs", 315),
-        field("uabi", "AZj6", TEXT),
+        field("uabi", "AZ7g,AZ7h", TEXT),
         field("umdl", "war3mapImported\\DireHornGreen.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHatchingEgg.blp", TEXT),
         field("usnd", "KotoBeastNoRider", TEXT),
         field("usca", 0.85, REAL),
-        field("utub", "Hatched from Brann's Epic Egg alongside Bronzebeard's Bear. Fast high-damage bruiser whose bites inflict Savage Rend (+15% PvE / +8% PvP damage taken) and unleashes Primal Bite on Bear Stomp.", TEXT),
+        field("utub", "Hatched from Brann's Epic Egg alongside Bronzebeard's Bear. Fast high-damage bruiser whose bites inflict Savage Rend (+15% PvE / +8% PvP damage taken) and casts Primal Bite [Q].", TEXT),
     ])
 
     # hZjo: Glibb (Row 4 Col 2 Heal/Support specialist ape alongside the Bear)
@@ -832,12 +905,12 @@ def write_units():
         field("uma1", 900.0, UNREAL),
         field("ua1g", "ground,air,debris", TEXT),
         field("usid", 800), field("usin", 800), field("umvs", 310),
-        field("uabi", "AZj6", TEXT),
+        field("uabi", "AZ7i,AZ7j", TEXT),
         field("umdl", "units\\creeps\\Sasquatch\\Sasquatch", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNSasquatch.blp", TEXT),
         field("usnd", "Wendigo", TEXT),
         field("usca", 0.70, REAL),
-        field("utub", "Brann's loyal pet ape summoned alongside Bronzebeard's Bear. Throws rocks from range, heals Brann and nearby allies with Banana Balm every 3 s (cleansing every 9 s), and triggers Wild Cheer burst healing on Bear Stomp.", TEXT),
+        field("utub", "Brann's loyal pet ape summoned alongside Bronzebeard's Bear. Throws rocks from range, heals Brann and nearby allies with Banana Balm every 3 s (cleansing every 9 s), and casts Wild Cheer [Q].", TEXT),
     ])
 
     # hZjb: League Workshop (invulnerable, sight 400, collision 16). 0.89.2: Aall + Apit like every shop of this map: with
@@ -851,7 +924,8 @@ def write_units():
         field("upat", "", TEXT), field("uubs", "", TEXT), field("umvs", 0),
         field("unbm", 0), field("uhom", 1),
         field("uabi", "Aall,Apit,Asid,Avul,AZ5t,AZ5u,AZ5v", TEXT),
-        field("umki", "phea,pman,bspd", TEXT),
+        field("umki", "", TEXT),
+        field("usei", "", TEXT),
         field("umdl", "buildings\\human\\ArcaneVault\\ArcaneVault.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNDwarvenTreasury.blp", TEXT),
         field("usca", 0.6, REAL), field("ussc", 1.2, REAL),
@@ -1078,11 +1152,15 @@ def write_units():
     write_obj("UnitData", "hZ52", "nmrk", [
         field("unam", "League Smith", TEXT), field("unsf", "(Brann)", TEXT),
         field("urac", "human", TEXT), field("ufoo", 0), field("uhpm", 500), field("uaen", 0),
-        field("usid", 200), field("usin", 200), field("ucol", 16.0, UNREAL), field("uabi", "Avul", TEXT), *NPC_BUILDING,
+        field("usid", 200), field("usin", 200), field("ucol", 16.0, UNREAL),
+        field("upat", "", TEXT), field("uubs", "", TEXT), field("umvs", 0),
+        field("unbm", 0), field("uhom", 1),
+        field("uabi", "Aall,Apit,Asid,Avul", TEXT),
+        field("umki", "", TEXT), field("usei", "", TEXT),
         field("umdl", "Units\\Creeps\\HeroTinker\\HeroTinker.mdl", TEXT),
         field("uico", "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp", TEXT),
         field("usca", 0.7, REAL), field("ussc", 1.2, REAL),
-        field("utub", "Forges and upgrades equipment and buys spare relics. A button for everything he can do with what Brann carries.", TEXT),
+        field("utub", "Recipe Master Smith. Sells scroll-badged Recipes (Favor + Gold) combining basic gear from multiple Workshops into powerful Patch 3.0 equipment, and resets talents or buys spare relics.", TEXT),
     ])
 
     # eZj2: Springspindle Fizzlegear (N2, Unit_DwarfEngineer.mdl)
@@ -1321,7 +1399,7 @@ def write_items():
         field("iuse", 5), field("iusa", 1), field("iper", 1), field("idro", 0), field("ipaw", 0),
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp", TEXT),
         field("utip", "Cloak of Shadows", TEXT),
-        field("utub", "Hides up to 6 friendly non-combat units (mules, workers, companions) within 400 for 45 seconds. 5 charges.", TEXT),
+        field("utub", "Hides up to 6 nearby allied units (never Brann, not structures) within 400 for 45 seconds. Breaks on attack or cast. 5 charges.", TEXT),
     ])
 
     # IZjb..IZjf: Boss Cores & Tidestone Key (undroppable, iusa=0, only Brann can pick up)
@@ -1377,12 +1455,15 @@ def write_items():
         ("3", "D", 1, 1, "Stoneform Charm", 60.0, "BTNStoneForm", "howlofterror", "Active [D]: Takes 50% less damage for 3.5 s, cannot attack."),
         ("4", "D", 1, 1, "Titan Key", 45.0, "BTNChestOfGold", "innerfire", "Active [D]: Shatters 1 Boss Shield pip from a boss within 700 (refunds cooldown if none nearby)."),
         ("5", "D", 1, 1, "Signal Flare", 60.0, "BTNSpy", "faeriefire", "Active [D]: Reveals 1100 radius with True Sight for 12 s."),
-        ("6", "D", 1, 1, "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Active [D]: Hides up to 6 friendly non-combat units within 400 for 45 s."),
+        ("6", "D", 1, 1, "Cloak of Shadows", 90.0, "BTNCloakOfFlames", "windwalk", "Active [D]: Turns up to 6 nearby OTHER allied units invisible for 45 s (never Brann, not structures; breaks on attack or cast)."),
         ("7", "D", 1, 1, "Lucky Compass", 180.0, "BTNRevealingLightnewalt", "manaflareon", "Active [D]: Next Survey reveals the exact dig spot."),
         ("8", "D", 1, 1, "Flail of the Deep", 30.0, "BTNThunderClap", "fanofknives", "Active [D]: Deals 180 damage to creeps within 250."),
         ("9", "D", 1, 1, "Battering Boots", 40.0, "BTNBootsOfSpeed", "shockwave", "Active [D]: Dashes 350 forward along Brann's facing."),
         ("a", "D", 1, 1, "Lantern of the Deep", 45.0, "BTNHolyBolt", "heal", "Active [D]: Heals Brann and his companions by 25% max life."),
         ("b", "D", 1, 1, "Purging Torch", 35.0, "BTNDispelMagic", "purge", "Active [D]: Removes harmful effects from Brann and his companions."),
+        ("d", "D", 1, 1, "Lich Orb", 30.0, "BTNFrostBolt", "frostnova", "Active [D]: Blasts nearby enemies within 320 with a Frost Nova burst (160 Hero dmg + 3 s chill)."),
+        ("e", "D", 1, 1, "Flame of Al'ar", 45.0, "BTNFireForTheCannon", "breathoffire", "Active [D]: Unleashes a fiery phoenix wave within 380 (200 Hero dmg + 4 s burn)."),
+        ("f", "D", 1, 1, "Bottled Storm", 40.0, "BTNChainLightning", "chainlightning", "Active [D]: Unleashes storm lightning across up to 5 enemies within 500 (175 Hero dmg each)."),
     ]
     for suf, key, bx, by, name, cd, icon, order, tip in actives:
         aid = f"AZ7{suf}"
@@ -1437,8 +1518,8 @@ def write_patch3_talents():
          "|cffffcc00+4% Critical Chance.|r|nConsecutive hits stack +8% AS & +10% Boss (+4% creep / +2% player) dmg (max 5).|nCalling your Bear also hatches a Devilsaur [Damage] with Savage Rend and Primal Bite."),
         ("AZ8a", "AEev", "ReplaceableTextures\\CommandButtons\\BTNHealCannon.blp", "Glibb, Loyal Ape",
          "|cffffcc00+3% Spell Vamp, +3% Lifesteal.|r|nSecond Wind below 40% HP (28% heal + cleanse, 65 s ICD) + PvE/PvP lifesteal.|nCalling your Bear also summons Glibb [Heal/Support] (4% AoE heal/3 s, cleanse, Wild Cheer)."),
-        ("AZ8b", "AEev", "ReplaceableTextures\\CommandButtons\\BTNShredderStomp.blp", "Clockwork Guardian",
-         "|cffffcc00+5% Ability Speed, +6% Mana Efficiency.|r|nCalling your Bear also summons a Clockwork Guardian [Utility] with True Sight and a 2nd beam blocker.|nPulses 30% Static Field slow every 6 s and triggers EMP Shock on Bear Stomp."),
+        ("AZ8b", "AEev", "ReplaceableTextures\\CommandButtons\\BTNDwarfGolem.blp", "Clockwork Guardian",
+         "|cffffcc00+5% Ability Speed, +6% Mana Efficiency.|r|nCalling your Bear also summons a Clockwork Guardian [Utility] with True Sight and a 2nd beam blocker.|nPulses 30% Static Field slow every 6 s and casts EMP Shock [Q]."),
         # Row 5 (Lv 15): Veteran's Edge
         ("AZ8c", "AEev", "ReplaceableTextures\\CommandButtons\\BTNMarksmanship.blp", "Marksmanship",
          "|cffffcc00+6% Critical Chance, +4% Spell Crit.|r|n20% chance on attacks to fire a Vital Shot dealing 2.75x vs Bosses, 2.0x vs creeps, and 1.35x vs player units."),
@@ -1523,30 +1604,39 @@ def write_patch3_items():
         ("IZ1i", "ersb", "Signet of the Three Brothers (Titan)", "Ring (Titan): +4 All Attributes, +6% Spell Amp, +3% Spell Vamp.", "AAPo,ASVr"),
         ("IZ1j", "ephf", "Titan-Bored Blunderbuss (Titan)", "Primary (Titan): +22 Attack Damage, +100 Range, +10% Critical Damage.", "ACXe"),
         ("IZ1k", "epfc", "Claw of Ironaya (Titan)", "Offhand (Titan): +10 Attack Damage, +7% Mana Efficiency, once per boss removes 1 Break Bar pip.", "AMEq"),
-        # 7 Trinkets (active gadgets, max 2 active items equipped -- triggered via Field Journal / Gadget bar, iusa=0)
-        ("IZ1m", "eigc", "Flash Powder", "Trinket (Active): +2% Evasion. Enemies within 250 miss for 1.0-1.5 s (60 s cd).", "AIEq"),
-        ("IZ1n", "eigc", "Gnomish Net", "Trinket (Active): +2% Ability Speed. Roots a non-hero unit for 2-3 s (45 s cd).", "ACDp"),
-        ("IZ1o", "eigc", "Stoneform Charm", "Trinket (Active): +5% Resolve. Takes 50% less damage for 3-4 s, cannot attack (60 s cd).", "AIR5"),
-        ("IZ1p", "eigc", "Titan Key", "Trinket (Active): +3% Spell Amp. Removes 1 Break Bar pip from target boss (45-35 s cd).", "AAPe"),
-        ("IZ1q", "eigc", "Signal Flare", "Trinket (Active): +2% Critical Chance. Reveals 900-1300 area with True Sight for 12 s (60 s cd).", "ACSr"),
-        ("IZ1r", "eigc", "Cloak of Shadows (Trinket)", "Trinket (Active): +3% Spell Resistance. Hides up to 6 non-combat units within 400 for 45 s (90-70 s cd).", "ASRw"),
-        ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active): +2% Mana Efficiency. Next Survey reveals the exact spot (180-120 s cd).", "AImq"),
-        # 5 Forsaken Kingdom specialty items (Relic tier, active/passive, iusa=0; no random stun like erfl)
+        # 7 Trinkets (Direct Workshop Active 3.0 items -- Favor + Gold, NO recipe; iusa=0, triggered via D command-bar!)
+        ("IZ1m", "eigc", "Flash Powder", "Trinket (Active [D], 1 Favor): +2% Evasion. Blinds enemies within 250 for 1.5 s (60 s cd).", "AIEq"),
+        ("IZ1n", "eigc", "Gnomish Net", "Trinket (Active [D], 1 Favor): +2% Ability Speed. Roots a non-hero unit for 2.5 s (45 s cd).", "ACDp"),
+        ("IZ1o", "eigc", "Stoneform Charm", "Trinket (Active [D], 2 Favor): +5% Resolve. Takes 50% less damage for 3.5 s, cannot attack (60 s cd).", "AIR5"),
+        ("IZ1p", "eigc", "Titan Key", "Trinket (Active [D], 2 Favor): +3% Spell Amp. Shatters 1 Boss Shield pip within 700 (45 s cd).", "AAPe"),
+        ("IZ1q", "eigc", "Signal Flare", "Trinket (Active [D], 1 Favor): +2% Critical Chance. Reveals 1100 area with True Sight for 12 s (60 s cd).", "ACSr"),
+        ("IZ1r", "eigc", "Cloak of Shadows (Trinket)", "Trinket (Active [D], 2 Favor): +3% Spell Resistance. Turns up to 6 nearby OTHER allied units invisible for 45 s (never Brann, not structures; breaks on attack/cast, 90 s cd).", "ASRw"),
+        ("IZ1s", "eigc", "Lucky Compass", "Trinket (Active [D], 1 Favor): +2% Mana Efficiency. Next Survey reveals the exact spot (150 s cd).", "AImq"),
+        # 5 Forsaken Kingdom specialty items (Relic tier, active/passive, iusa=0; Direct Workshop buys for Favor + Gold)
         ("IZ1t", "eicc", "Frostbite Rounds", "Ring (Relic): +3% Spell Vamp. Shots slow enemies by 30% for 3 s.", "ASVr"),
-        ("IZ1u", "epfc", "Flail of the Deep", "Offhand (Relic, Active [D]): +3% Lifesteal. Hits creeps within 250 (no Break Bar pip).", "ALs3"),
-        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D]): +5% Resolve. Dashes 350 forward in a line (40 s cd).", "AIR5"),
-        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D]): +2% Spell Vamp. Healing pulse + 250 personal light.", "ASVw"),
-        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D]): +3% Spell Resistance. Removes harmful effects from Brann and companions.", "ASRw"),
+        ("IZ1u", "epfc", "Flail of the Deep", "Offhand (Relic, Active [D], 2 Favor): +8 Damage, +3% Lifesteal. Smashes creeps within 250 (30 s cd).", "ALs3"),
+        ("IZ1v", "eboi", "Battering Boots", "Boots (Relic, Active [D], 2 Favor): +25 MS, +5% Resolve. Dashes 350 forward along facing (40 s cd).", "AIR5"),
+        ("IZ1w", "efgc", "Lantern of the Deep", "Offhand (Relic, Active [D], 2 Favor): +2% Spell Vamp. Heals Brann & companions 25% + 250 personal light (45 s cd).", "ASVw"),
+        ("IZ1x", "ephf", "Purging Torch", "Primary (Relic, Active [D], 2 Favor): +10 Damage, +3% Spell Resistance. Cleanses Brann & companions (35 s cd).", "ASRw"),
     ]
+    direct_gold = {
+        "IZ1m": 80, "IZ1n": 80, "IZ1q": 80, "IZ1s": 80,
+        "IZ1o": 100, "IZ1p": 100, "IZ1r": 100,
+        "IZ1u": 120, "IZ1v": 120, "IZ1w": 120, "IZ1x": 120,
+    }
     for code, base, name, tip, iabi in equip_items:
-        write_obj("ItemData.patch3", code, base, [
+        gold = direct_gold.get(code, 0)
+        mods = [
             field("unam", name, TEXT),
             field("iabi", iabi, TEXT),
-            field("igol", 0), field("ilum", 0),
+            field("igol", gold), field("ilum", 0),
             field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
             field("utip", name, TEXT),
             field("utub", tip, TEXT),
-        ])
+        ]
+        if gold > 0:
+            mods += [field("isst", 1), field("isto", 1), field("istr", 5)]
+        write_obj("ItemData.patch3", code, base, mods)
     return len(equip_items)
 
 

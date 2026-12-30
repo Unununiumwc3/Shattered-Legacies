@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Once per summon, stomps the ground to remove 1 Break Bar pip from a nearby boss or stun nearby creeps for 1 second."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

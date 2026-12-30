@@ -108,6 +108,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Channels 10 s (first drop free to sworn capital, then 3 Favor) to drop V0-L7R-0N onto a friendly CP or capital."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

@@ -1,0 +1,70 @@
+{
+  "OldId": "rag1",
+  "NewId": "IZr9",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Recipe: Crown of the Resolute Monarch"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 260
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRecipe_ecrm.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe:|r Crown of the Resolute Monarch (4 Favor)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe (4-Item (Titan))|r -- Costs |cffffd0404 Favor|r + 260 gold.|n|cff80d8ffResult:|r Crown of the Resolute Monarch (Helmets)|nLegendary Monarch Crown: high All Stats + Armor + Resolve|n|n|cffffcc00Requires Components (from 4 Workshops):|r|n  - Guardsman Helmet (Ironforge)|n  - Captain's Helmet of Bravery (Stormwind)|n  - Ancient Bronze Helmet (Howling Fjord)|n  - Diamond Ring (Silvermoon)|n|nAuto-forges immediately when you carry all components (or hold in bag to forge on final pickup)."
+    }
+  ]
+}

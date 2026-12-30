@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Begins a 4-second channel that recalls Brann to this Beacon from up to 3000 range. Any damage cancels the recall."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

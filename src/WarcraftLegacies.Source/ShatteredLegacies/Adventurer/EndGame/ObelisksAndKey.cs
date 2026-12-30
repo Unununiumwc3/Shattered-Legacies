@@ -19,7 +19,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
   {
     internal const int TotalObelisks = 3;
     internal const int KeyDigCooldownTurns = 3;
-    internal const float KeyHitRadius = 300f;
+    internal const float KeyHitRadius = 350f;
 
     internal sealed class ObeliskSpot
     {
@@ -28,6 +28,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       internal float Y;
       internal bool Read;
       internal Npc Scout;
+      internal effect MarkerFx;
       internal float ChannelSec;
     }
 
@@ -61,6 +62,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       }
 
       DrawObelisksAndKey();
+      KeepersMapUi.Setup();
       _tickTask = AiApi.Every("brann obelisks", 1f, Tick);
     }
 
@@ -68,12 +70,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
     {
       _tickTask?.Stop();
       _tickTask = null;
+      KeepersMapUi.Close();
       for (var i = 0; i < Obelisks.Count; i++)
       {
         if (Obelisks[i].Scout != null)
         {
           NpcManager.Remove(Obelisks[i].Scout);
           Obelisks[i].Scout = null;
+        }
+
+        if (Obelisks[i].MarkerFx != null)
+        {
+          DestroyEffect(Obelisks[i].MarkerFx);
+          Obelisks[i].MarkerFx = null;
         }
       }
     }
@@ -107,8 +116,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
         var spot = new ObeliskSpot { RegionName = _regNames[r], X = ox, Y = oy };
         if (AdventurerState.IsHuman && AdventurerState.Owner != null)
         {
-          spot.Scout = NpcManager.Spawn("ob_" + I2S(r), "League Scout (" + spot.RegionName + ")",
-            AdventurerConfig.ScoutUnitId, ox + 160f, oy, "", true, null, null);
+          var isOwner = GetLocalPlayer() == AdventurerState.Owner;
+          var mfx = AddSpecialEffect(isOwner ? "Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl" : "", ox, oy);
+          BlzSetSpecialEffectScale(mfx, 1.9f);
+          spot.MarkerFx = mfx;
+          var regName = spot.RegionName;
+          spot.Scout = NpcManager.Spawn("ob_" + I2S(r), "League Scout (" + regName + ")",
+            AdventurerConfig.ScoutUnitId, ox + 160f, oy, "", true,
+            null,
+            () =>
+            {
+              Tell.NoteBrann("League Scout (" + regName + "): Stand beside the glowing Obelisk for 8 s to copy its runes!");
+              KeepersMapUi.OpenFor(AdventurerState.Owner);
+            });
+          if (spot.Scout != null)
+          {
+            spot.Scout.Hint = "Stand beside this Obelisk for 8 s to copy its titan runes onto your Keeper's Map.";
+          }
         }
 
         Obelisks.Add(spot);
@@ -250,9 +274,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       {
         var ob = Obelisks[i];
         if (ob.Read) continue;
-        if (AdventurerUtil.DistSq(hx, hy, ob.X, ob.Y) <= 280f * 280f)
+        if (AdventurerUtil.DistSq(hx, hy, ob.X, ob.Y) <= 400f * 400f)
         {
           ob.ChannelSec += 1f;
+          AdventurerUtil.FloatText(ob.X, ob.Y, "Reading Obelisk: " + I2S(R2I(ob.ChannelSec)) + " / 8 s", 120, 230, 255, 1.0f);
           if (ob.ChannelSec >= 8f)
           {
             CompleteObelisk(ob);
@@ -262,6 +287,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
         {
           ob.ChannelSec = 0f;
         }
+      }
+
+      // Golden beacon hint once all 3 Obelisks are read and Brann walks near the Key spot
+      if (!HasKey && ObelisksRead >= TotalObelisks && (KeyX != 0f || KeyY != 0f)
+          && AdventurerUtil.DistSq(hx, hy, KeyX, KeyY) <= 600f * 600f)
+      {
+        var pfx = AddSpecialEffect(GetLocalPlayer() == AdventurerState.Owner
+          ? "Abilities\\Spells\\Human\\Resurrect\\ResurrectTarget.mdl" : "", KeyX, KeyY);
+        AdventurerUtil.After(1.0f, "ob key glint", () => DestroyEffect(pfx));
+        AdventurerUtil.FloatText(KeyX, KeyY, "KEY SPOT! Open Keeper's Map -> Dig for Key!", 255, 220, 80, 1.0f);
       }
     }
 
@@ -273,6 +308,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       {
         NpcManager.Remove(ob.Scout);
         ob.Scout = null;
+      }
+
+      if (ob.MarkerFx != null)
+      {
+        DestroyEffect(ob.MarkerFx);
+        ob.MarkerFx = null;
       }
 
       // 10 s global light beam + alarm to hunters (B 13.2, 17.10)

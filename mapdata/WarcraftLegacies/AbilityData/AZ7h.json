@@ -1,0 +1,59 @@
+{
+  "OldId": "AIsr",
+  "NewId": "AZ7h",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Savage Rend"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Devilsaur)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtonsDisabled\\DISBTNCriticalStrike.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 1
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "Isr1",
+      "Level": 1,
+      "Pointer": 1,
+      "Type": 2,
+      "Value": 0.0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Savage Rend (Passive)"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "The Devilsaur's bites tear armor, marking targets Exposed (+15% PvE / +8% PvP damage taken for 4 s)."
+    }
+  ]
+}

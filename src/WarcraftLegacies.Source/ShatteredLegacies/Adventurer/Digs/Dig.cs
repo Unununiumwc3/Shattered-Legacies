@@ -27,10 +27,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
     internal const int TypeHauntedCamp = 5;
     private const int SiteTypeCount = 6;
 
-    private const string LightFx = "Abilities\\Spells\\Human\\Flare\\FlareTarget.mdl";
+    private const string LightFx = "Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl";
     private const string BrightFx = "Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl";
     private const string GlowFx = "Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl";
     private const string FlameFx = "Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl";
+    private static bool _enteredRingHinted;
 
     internal static bool HasActive;
     internal static bool SiteRevealed;
@@ -322,6 +323,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       _campSeconds = 0f;
       _litCrystal = -1;
       _crystalLitUntil = 0f;
+      _enteredRingHinted = false;
       Serial++;
 
       // C3: walkable search point on the same landmass (up to 12 tries, else anchor itself)
@@ -343,7 +345,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       for (var tries = 0; tries < 12; tries++)
       {
         var angle = GetRandomReal(0f, 6.283f);
-        var off = GetRandomReal(250f, 800f);
+        var off = GetRandomReal(150f, 400f);
         var sx = AnchorX + off * Cos(angle);
         var sy = AnchorY + off * Sin(angle);
         if (!IsTerrainPathable(sx, sy, PATHING_TYPE_WALKABILITY) && AiApi.Landmass(sx, sy) == anchorLand)
@@ -365,7 +367,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       for (var i = 0; i < 12; i++)
       {
         var a = i * 0.5235988f;
-        _ringFx.Add(AddSpecialEffect(path, SearchX + 800f * Cos(a), SearchY + 800f * Sin(a)));
+        var fx = AddSpecialEffect(path, SearchX + 500f * Cos(a), SearchY + 500f * Sin(a));
+        BlzSetSpecialEffectScale(fx, 1.4f);
+        _ringFx.Add(fx);
       }
     }
 
@@ -396,7 +400,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
     internal static string Describe() => Anchors.SiteNames[SiteIndex]
       + (IsOverseas ? " (overseas, 3F)" : "")
-      + ": " + (SiteRevealed ? TypeName(SiteType) : "search with Surveyor's Kit");
+      + ": " + (SiteRevealed ? TypeName(SiteType) : "Satchel [T] -> Survey [E], then Dig [R]");
 
     internal static void ReportStatus()
     {
@@ -406,7 +410,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
-      var stage = SiteRevealed ? "active (" + TypeName(SiteType) + ")" : "search with Surveyor's Kit";
+      var stage = SiteRevealed ? "active (" + TypeName(SiteType) + ")" : "use Explorer's Satchel [T] -> Survey [E], then Dig [R]";
       var ov = IsOverseas ? " [overseas: 3 Favor]" : "";
       Tell.NoteBrann("Dig Site: " + Anchors.SiteNames[SiteIndex] + " [" + Anchors.ThemeNames[ThemeIndex] + "]" + ov + " -- " + stage + ".");
     }
@@ -630,16 +634,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
       var hx = GetUnitX(hero);
       var hy = GetUnitY(hero);
 
-      // C4: passive ground glitter within 300 (600 with Kaldorei collection) even without Survey
+      // 0.89.5: Explicit campaign prompt on entering the golden dig circle + bright "DIG HERE! (T -> R)" pillar within 350 (600 with Kaldorei)
       if (!SiteRevealed)
       {
+        if (!_enteredRingHinted && AdventurerUtil.DistSq(hx, hy, SearchX, SearchY) <= 550f * 550f)
+        {
+          _enteredRingHinted = true;
+          AdventurerUtil.FloatText(hx, hy, "Inside Dig Zone! Press [T] Satchel -> [E] Survey", 255, 220, 80, 2.8f);
+        }
+
         var gr = Relics.GlitterRange();
+        if (gr < 350f) gr = 350f;
         if (AdventurerUtil.DistSq(hx, hy, AnchorX, AnchorY) <= gr * gr && AdventurerState.Clock >= _glitterCooldown)
         {
           _glitterCooldown = AdventurerState.Clock + 2.5f;
           var path = GetLocalPlayer() == AdventurerState.Owner ? BrightFx : "";
           var fx = AddSpecialEffect(path, AnchorX, AnchorY);
+          BlzSetSpecialEffectScale(fx, 1.9f);
           AdventurerUtil.After(2.0f, "dig glitter", () => DestroyEffect(fx));
+          AdventurerUtil.FloatText(AnchorX, AnchorY, "DIG HERE! (Satchel T -> R)", 255, 230, 80, 2.0f);
         }
 
         return;

@@ -18,7 +18,7 @@
     {
       "Id": "uhab",
       "Type": 3,
-      "Value": "AZe1,A0Z4,AUan,AUls,Aamk"
+      "Value": "AUcb,AUan,AUdp,AUls,Aamk"
     },
     {
       "Id": "uabi",
@@ -46,22 +46,35 @@
     {
       "Id": "uico",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDeathPact.blp"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "W"
     },
     {
       "Id": "uawt",
       "Type": 3,
-      "Value": "Revive Koltira Deathweaver"
+      "Value": "Revive Koltira Deathweaver [|cffffcc00W|r]"
     },
     {
       "Id": "utpr",
       "Type": 3,
-      "Value": "Revive Koltira Deathweaver"
+      "Value": "Revive Koltira Deathweaver [|cffffcc00W|r]"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Summon Koltira Deathweaver"
+      "Value": "Summon Koltira Deathweaver [|cffffcc00W|r]"
     },
     {
       "Id": "utub",

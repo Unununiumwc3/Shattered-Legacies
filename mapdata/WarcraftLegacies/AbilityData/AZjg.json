@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Deploys 5 visible proximity mines around V0-L7R-0N for 60 seconds (150 damage each on detonation)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

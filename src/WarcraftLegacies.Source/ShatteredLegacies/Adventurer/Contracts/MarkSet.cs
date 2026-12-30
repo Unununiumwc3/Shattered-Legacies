@@ -20,6 +20,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal const int ModeShoot = 3;
 
     private const string Glow = "Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl";
+    private const string GroundHalo = "Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl";
     private const string Lit = "Abilities\\Spells\\Human\\Flare\\FlareCaster.mdl";
 
     private static int _nextTagId;
@@ -31,6 +32,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal readonly List<unit> ShootTargets = new();
     internal readonly List<int> PipsLeft = new();
     private readonly List<effect> _fx = new();
+    private readonly List<effect> _haloFx = new();
     private readonly List<minimapicon> _icons = new();
     private readonly string _tag;
     internal int Mode;
@@ -86,6 +88,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       Y.Add(y);
       Done.Add(false);
       _fx.Add(null);
+      _haloFx.Add(null);
       _icons.Add(null);
       PipsLeft.Add(Mode == ModeShoot ? ShootMaxPips : 0);
 
@@ -121,7 +124,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       if (_fx[i] == null)
       {
-        _fx[i] = AddSpecialEffect(GetLocalPlayer() == AdventurerState.Owner ? Glow : "", X[i], Y[i]);
+        var isOwner = GetLocalPlayer() == AdventurerState.Owner;
+        var fx = AddSpecialEffect(isOwner ? Glow : "", X[i], Y[i]);
+        BlzSetSpecialEffectScale(fx, 1.9f);
+        _fx[i] = fx;
+        var halo = AddSpecialEffect(isOwner ? GroundHalo : "", X[i], Y[i]);
+        BlzSetSpecialEffectScale(halo, 1.6f);
+        _haloFx[i] = halo;
       }
     }
 
@@ -347,6 +356,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         _fx[i] = null;
       }
 
+      if (i < _haloFx.Count && _haloFx[i] != null)
+      {
+        DestroyEffect(_haloFx[i]);
+        _haloFx[i] = null;
+      }
+
       if (_icons[i] != null)
       {
         DestroyMinimapIcon(_icons[i]);
@@ -373,6 +388,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       ShootTargets.Clear();
       PipsLeft.Clear();
       _fx.Clear();
+      _haloFx.Clear();
       _icons.Clear();
       DoneCount = 0;
       Reset();

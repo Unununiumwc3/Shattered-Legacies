@@ -77,30 +77,31 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       return AdventurerConfig.DmgVsCp;
     }
 
-    // Pure 5-step priority resolver for headless testing (B 2.4)
-    // Order: (1) active contract client if CP in region, (2) last good owner, (3) nearest good CP not on leading team,
-    // (4) Ironforge if alive, (5) Neutral Hostile (-1). Sworn Brann always hands to swornSlot.
+    // Pure priority resolver for headless testing (0.89.5):
+    // Order: (1) active contract client if CP in contract region (ALWAYS wins for CP-conquer contracts!),
+    // (2) Sworn Brann's sworn teammate, (3) nearest friendly ally owning closest CP (same landmass first, never skipping
+    // leading team!), (4) last good owner if still friendly, (5) Ironforge if alive, (6) Neutral Hostile (-1).
     internal static int ResolveOwnerSlotPure(int swornSlot, int activeClientSlot, bool cpInContractRegion,
-      int lastGoodSlot, bool lastGoodAlive, int nearestNonLeadGoodSlot, int ironforgeSlot)
+      int lastGoodSlot, bool lastGoodAlive, int nearestFriendlySlot, int ironforgeSlot)
     {
-      if (swornSlot >= 0)
-      {
-        return swornSlot;
-      }
-
       if (activeClientSlot >= 0 && cpInContractRegion)
       {
         return activeClientSlot;
       }
 
+      if (swornSlot >= 0)
+      {
+        return swornSlot;
+      }
+
+      if (nearestFriendlySlot >= 0)
+      {
+        return nearestFriendlySlot;
+      }
+
       if (lastGoodSlot >= 0 && lastGoodAlive)
       {
         return lastGoodSlot;
-      }
-
-      if (nearestNonLeadGoodSlot >= 0)
-      {
-        return nearestNonLeadGoodSlot;
       }
 
       if (ironforgeSlot >= 0)
@@ -151,8 +152,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       var activeClient = ContractEngine.ActiveClientForRegion(cpRegion);
       var lastGood = LastGoodOwnerByCp.TryGetValue(cpType, out var lg) ? lg : -1;
       var lastGoodOk = lastGood >= 0 && Diplomacy.MayHire(Player(lastGood));
-      var leadTeam = Distress.LeadingTeam();
-      var nearestGood = FindNearestGoodNonLeading(cp, leadTeam);
+      var nearestGood = FindNearestFriendly(cp);
       var ifSlot = FindIronforgeSlot();
 
       // Correction D: after the Oath (SwornTeam), freed CPs go to the last owner if he is in SwornTeam,
@@ -246,13 +246,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       }
     }
 
-    private static int FindNearestGoodNonLeading(ControlPoint target, Team leadingTeam)
+    // 0.89.5: Closest friendly faction owning the nearest CP (same landmass first, never skipping the leading team).
+    private static int FindNearestFriendly(ControlPoint target)
     {
       var tx = GetUnitX(target.Unit);
       var ty = GetUnitY(target.Unit);
+      var targetLm = AiApi.Landmass(tx, ty);
       var all = ControlPointManager.Instance.GetAllControlPoints();
-      var bestSlot = -1;
-      var bestDist = 1e14f;
+      var bestSameSlot = -1;
+      var bestSameDist = 1e14f;
+      var bestAnySlot = -1;
+      var bestAnyDist = 1e14f;
 
       for (var i = 0; i < all.Count; i++)
       {
@@ -264,26 +268,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
 
         var owner = other.Owner;
         var pid = GetPlayerId(owner);
-        if (pid < 0 || pid >= 24 || !Diplomacy.MayHire(owner))
+        if (pid < 0 || pid >= 24 || pid == AdventurerConfig.BrannSlot || !Diplomacy.MayHire(owner))
         {
           continue;
         }
 
-        var team = owner.GetPlayerData().Team;
-        if (leadingTeam != null && team == leadingTeam)
+        var ox = GetUnitX(other.Unit);
+        var oy = GetUnitY(other.Unit);
+        var d = AdventurerUtil.DistSq(tx, ty, ox, oy);
+        if (AiApi.Landmass(ox, oy) == targetLm && d < bestSameDist)
         {
-          continue;
+          bestSameDist = d;
+          bestSameSlot = pid;
         }
 
-        var d = AdventurerUtil.DistSq(tx, ty, GetUnitX(other.Unit), GetUnitY(other.Unit));
-        if (d < bestDist)
+        if (d < bestAnyDist)
         {
-          bestDist = d;
-          bestSlot = pid;
+          bestAnyDist = d;
+          bestAnySlot = pid;
         }
       }
 
-      return bestSlot;
+      return bestSameSlot >= 0 ? bestSameSlot : bestAnySlot;
     }
 
     private static int FindNearestOnTeam(ControlPoint target, Team team)

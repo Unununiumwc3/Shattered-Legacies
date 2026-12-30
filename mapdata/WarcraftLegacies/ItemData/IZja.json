@@ -61,7 +61,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Hides up to 6 friendly non-combat units (mules, workers, companions) within 400 for 45 seconds. 5 charges."
+      "Value": "Hides up to 6 nearby allied units (never Brann, not structures) within 400 for 45 seconds. Breaks on attack or cast. 5 charges."
     }
   ]
 }

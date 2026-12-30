@@ -240,6 +240,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       var src = AdventurerUtil.IsAlive(hero) ? hero : victim;
       DealScriptedDamage(src, victim, burst);
+      BossFrame.OnBreakPip(victim, true);
 
       if (AdventurerUtil.IsAlive(victim) && !IsUnitType(victim, UNIT_TYPE_MAGIC_IMMUNE)
           && !BrannTalents.IsBossArmored(victim) && AdventurerUtil.IsAlive(hero))

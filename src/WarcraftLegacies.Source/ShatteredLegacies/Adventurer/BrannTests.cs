@@ -195,7 +195,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       if (what == "bt1") { RunBt1(p, x, y); return true; }
       if (what == "bt2") { RunBt2(p, x, y); return true; }
       if (what == "bt3") { RunBt3(p, x, y); return true; }
-      if (what == "bt4") { RunBt4(p); return true; }
+      if (what == "bt4" || (what.Length > 4 && what.Substring(0, 4) == "bt4 "))
+      {
+        RunBt4(p, what.Length > 4 ? what.Substring(4) : "");
+        return true;
+      }
       if (what == "bt5") { RunBt5(p, x, y); return true; }
       if (what == "bt6") { RunBt6(p, x, y); return true; }
       if (what == "bt7") { RunBt7(p, x, y); return true; }
@@ -557,24 +561,17 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       Say(p, "|cffffcc00bt3 (T3 Unseen):|r Unseen Stalker (Agho+Apiv) attacking footman. Check if it remains hidden until Beacon True Sight.");
     }
 
-    // T4: Plan B book-text map window preview
-    private static void RunBt4(player p)
+    // T4: Real visual Heroes III-style 4x4 Keeper's Map puzzle window (-testkit bt4 [0..3])
+    private static void RunBt4(player p, string arg)
     {
-      var d = DialogCreate();
-      DialogSetMessage(d, "Keeper's Map (Plan B Text View) -- Pieces: 3 of 6\n\nNorth-west coast visible. Trees and stone road.\nNext dig ready.");
-      DialogAddButton(d, "Close", 27);
-      var trig = CreateTrigger();
-      TriggerRegisterDialogEvent(trig, d);
-      TriggerAddAction(trig, () =>
-      {
-        DialogDisplay(p, d, false);
-        DialogClear(d);
-        DialogDestroy(d);
-        DisableTrigger(trig);
-        AdventurerUtil.Defer("brann bt4 trig rm", () => DestroyTrigger(trig));
-      });
-      DialogDisplay(p, d, true);
-      Say(p, "|cffffcc00bt4 (T4 map window):|r opened Plan B dialog map preview (no custom frames).");
+      var stage = 2;
+      if (arg == "0") stage = 0;
+      else if (arg == "1") stage = 1;
+      else if (arg == "2") stage = 2;
+      else if (arg == "3") stage = 3;
+      KeepersMapUi.OpenFor(p, stage);
+      Say(p, "|cffffcc00bt4 (Keeper's Map visual UI):|r opened 4x4 puzzle preview at " + I2S(stage) + "/3 Obelisks ("
+             + I2S(ObelisksAndKey.OpenTilesCount(stage)) + "/16 tiles uncovered). Use -testkit bt4 0|1|2|3.");
     }
 
     // T5: Divine vs Hero armor test target

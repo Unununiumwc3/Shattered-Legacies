@@ -1,0 +1,70 @@
+{
+  "OldId": "rag1",
+  "NewId": "IZrj",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Recipe: Gravelight, the Echoing Flames"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 260
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRecipe_egef.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe:|r Gravelight, the Echoing Flames (4 Favor)"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cffffcc00Recipe (4-Item (Titan))|r -- Costs |cffffd0404 Favor|r + 260 gold.|n|cff80d8ffResult:|r Gravelight, the Echoing Flames (Weapons)|nOn Attack: Gravelight DoT + Main & Side Flame Swarm (Agr1–Agr5)|n|n|cffffcc00Requires Components (from 4 Workshops):|r|n  - Dark Iron Gauntlets (Thorium Point)|n  - Monastery Mace (Theramore)|n  - Honed Edge (Howling Fjord)|n  - Nevermelting Ice (Everlook)|n|nAuto-forges immediately when you carry all components (or hold in bag to forge on final pickup)."
+    }
+  ]
+}

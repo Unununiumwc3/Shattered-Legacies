@@ -22,13 +22,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Rules
     private static bool _isPatch3;
 
     // Patch 3.0.1+ Blz natives -- only invoked when IsPatch3 is true.
-    /// @CSharpLua.Template = "BlzUnitItemInEquipmentSlot({0}, {1})"
+    /// @CSharpLua.Template = "BlzUnitItemInEquipmentSlot({0}, ConvertLoadoutSlot({1}))"
     private static extern item BlzUnitItemInEquipmentSlot(unit whichUnit, int slot);
 
     /// @CSharpLua.Template = "BlzUnitEquipItem({0}, {1})"
     private static extern bool BlzUnitEquipItem(unit whichUnit, item whichItem);
 
-    /// @CSharpLua.Template = "BlzUnitUnequipItemFromSlot({0}, {1})"
+    /// @CSharpLua.Template = "BlzUnitUnequipItemFromSlot({0}, ConvertLoadoutSlot({1}))"
     private static extern item BlzUnitUnequipItemFromSlot(unit whichUnit, int slot);
 
     /// @CSharpLua.Template = "BlzGetItemEquipmentType({0})"

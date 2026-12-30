@@ -857,6 +857,7 @@ function GetTriggeringTrigger() return SIM.event.trigger end
 function GetSoundDuration(s) return 1000 end
 function GetObjectName(id) return tostring(id or "") end
 function IsItemOwned(it) return it and it.carrier ~= nil or false end
+function BlzGetItemBooleanField(it, f) return it and it.droppable or false end
 function SetItemVisible(it, b) if it then it.visible = not not b end end
 function SetItemPawnable(it, b) if it then it.pawnable = not not b end end
 function SetItemInvulnerable(it, b) if it then it.invulnerable = not not b end end
@@ -893,6 +894,7 @@ function BlzUnitEquipItem(u, it)
   it.carrier = u
   return true
 end
+function ConvertLoadoutSlot(slot) return slot end
 function BlzUnitItemInEquipmentSlot(u, slot) return u and u.equip[slot] or nil end
 function BlzUnitUnequipItemFromSlot(u, slot)
   if not u then return nil end
@@ -2450,7 +2452,7 @@ SIM.suites["kit_equip"] = function()
 
   ADV.Equipment.EquipCatalog.EnsureLoaded()
   local allEq = ADV.Equipment.EquipCatalog.All
-  SIM.assert(allEq:getCount() == 33, "EquipCatalog has all 33 pieces, got " .. allEq:getCount())
+  SIM.assert(allEq:getCount() == 36, "EquipCatalog has all 36 pieces, got " .. allEq:getCount())
   for i = 0, allEq:getCount() - 1 do
     local def = allEq:get(i)
     ADV.Equipment.Loadout.LastCombatClock = -99
@@ -2501,6 +2503,77 @@ SIM.suites["kit_equip"] = function()
   ADV.World.JournalStop2.NoteIronayaDefeated()
   SIM.step(10.5)
   SIM.assert(ADV.World.JournalStop2.J3Started == true, "B6: J3 starts after J2 completed")
+
+  -- 6) 0.89.5: Stormwind Workshop (14th), Cloak of Shadows ally-only invis (no self, no structures),
+  --    multi-workshop RecipeEngine (78 recipes), Liberation priority, visible Boss Cores, Keeper's Map UI
+  SIM.assert(#ADV.Equipment.RecipeData.WorkshopNames == 14, "RecipeData has all 14 Workshops (including Stormwind)")
+  SIM.assert(ADV.Equipment.RecipeData.WorkshopNames:get(1) == "Stormwind" and ADV.Equipment.RecipeData.WorkshopActiveId:get(1) == "IZ1r",
+    "Stormwind Workshop sells Cloak of Shadows (IZ1r) directly for Favor")
+  SIM.assert(#ADV.Equipment.RecipeData.RecipeItemId == 78, "RecipeData has all 78 recipes")
+  -- End-to-end auto-forge test: clear stray test items from slots 3..6, give Brann Favor + components + recipe -> auto-forges!
+  for s = 3, 6 do
+    if hero.items[s] then RemoveItem(hero.items[s]) end
+  end
+  ADV.Equipment.RecipeEngine.ResetForTest()
+  SetPlayerState(owner, PLAYER_STATE_RESOURCE_LUMBER, 5)
+  local recItemId = FourCC(ADV.Equipment.RecipeData.RecipeItemId:get(0))
+  local recTargetId = FourCC(ADV.Equipment.RecipeData.RecipeOutId:get(0))
+  local ingCsv = ADV.Equipment.RecipeData.RecipeInputsCsv:get(0)
+  for code in string.gmatch(ingCsv, "[^,]+") do
+    local ci = CreateItem(FourCC(code), hero.x, hero.y)
+    UnitAddItem(hero, ci)
+    ADV.Equipment.RecipeEngine.OnHeroPickup(hero, ci)
+  end
+  local ri = CreateItem(recItemId, hero.x, hero.y)
+  UnitAddItem(hero, ri)
+  ADV.Equipment.RecipeEngine.OnHeroPickup(hero, ri)
+  local forgedFound = ADV.Equipment.Loadout.IsEquipped(ADV.Equipment.RecipeData.RecipeOutId:get(0))
+  for s = 1, 6 do
+    if hero.items[s] and hero.items[s].typeId == recTargetId then forgedFound = true end
+  end
+  for s = 0, 8 do
+    if hero.equip[s] and hero.equip[s].typeId == recTargetId then forgedFound = true end
+  end
+  SIM.assert(forgedFound, "RecipeEngine auto-forged & equipped target item on recipe pickup with components carried")
+
+  -- Cloak of Shadows target filter: allies (heroes/troops) YES, Brann NO, structures NO, enemies NO
+  local allyFoot = CreateUnit(Player(0), FourCC("hfoo"), hero.x + 100, hero.y, 270)
+  local allyTower = CreateUnit(Player(0), FourCC("htow"), hero.x + 120, hero.y, 270)
+  allyTower.types[UNIT_TYPE_STRUCTURE] = true
+  local enemyFoot = CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), hero.x + 140, hero.y, 270)
+  SetPlayerAlliance(owner, Player(0), ALLIANCE_PASSIVE, true)
+  SetPlayerAlliance(Player(0), owner, ALLIANCE_PASSIVE, true)
+  SIM.assert(ADV.Equipment.Gadgets.IsCloakEligible(allyFoot) == true, "Cloak of Shadows affects allied non-structure units")
+  SIM.assert(ADV.Equipment.Gadgets.IsCloakEligible(hero) == false, "Cloak of Shadows never affects Brann himself")
+  SIM.assert(ADV.Equipment.Gadgets.IsCloakEligible(allyTower) == false, "Cloak of Shadows never affects structures")
+  SIM.assert(ADV.Equipment.Gadgets.IsCloakEligible(enemyFoot) == false, "Cloak of Shadows never affects enemies")
+  SIM.assert(ADV.Equipment.Gadgets.CastCloakOfShadows(hero) == 1, "CastCloakOfShadows cloaks exactly the 1 allied non-structure unit")
+  RemoveUnit(allyFoot); RemoveUnit(allyTower); RemoveUnit(enemyFoot)
+
+  -- Liberation priority: active CP contract client > Sworn > nearest friendly ally > lastGood
+  SIM.assert(ADV.Slot.Liberation.ResolveOwnerSlotPure(2, 4, true, 5, true, 1, 3) == 4, "Liberation gives CP to active contract client first")
+  SIM.assert(ADV.Slot.Liberation.ResolveOwnerSlotPure(2, -1, false, 5, true, 1, 3) == 2, "Liberation falls back to Sworn teammate when no contract client")
+  SIM.assert(ADV.Slot.Liberation.ResolveOwnerSlotPure(-1, -1, false, 5, true, 1, 3) == 1, "Liberation falls back to nearest friendly ally before stale lastGood")
+
+  -- Boss Cores stay visible as real items (not deleted on pickup)
+  ADV.Equipment.Loadout.ResetForTest()
+  local coreItem = CreateItem(ADV.AdventurerConfig.CoreIds:get(0), hero.x, hero.y)
+  UnitAddItem(hero, coreItem)
+  SIM.firePlayerUnitEvent(EVENT_PLAYER_UNIT_PICKUP_ITEM, hero, { item = coreItem })
+  SIM.assert(ADV.Equipment.Loadout.CoreCount() >= 1, "Boss Core counted while carried")
+  SIM.assert(not coreItem.removed, "Boss Core item stays visible in inventory (not deleted)")
+
+  -- Keeper's Map UI opens cleanly across 0..3 obelisk stages and closes cleanly
+  ADV.EndGame.KeepersMapUi.OpenFor(owner, 0)
+  SIM.assert(ADV.EndGame.KeepersMapUi.Built == true and ADV.EndGame.KeepersMapUi.IsOpen == true, "Keeper's Map UI builds & opens at stage 0")
+  ADV.EndGame.KeepersMapUi.OpenFor(owner, 2)
+  ADV.EndGame.KeepersMapUi.OpenFor(owner, 3)
+  ADV.EndGame.KeepersMapUi.Close()
+  SIM.assert(ADV.EndGame.KeepersMapUi.IsOpen == false, "Keeper's Map UI closes cleanly")
+
+  -- HeroBag Patch 3.0 slot polling uses ConvertLoadoutSlot cleanly without Lua runtime error
+  local eq0 = SL.Rules.HeroBag.Equipped(hero, 0)
+  SIM.assert(eq0 == nil or eq0.typeId ~= nil, "HeroBag.Equipped(hero, 0) runs cleanly with ConvertLoadoutSlot")
 end
 
 SIM.suites["titan"] = function()

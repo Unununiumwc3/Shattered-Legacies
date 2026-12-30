@@ -114,6 +114,9 @@ Terrain (0.85.1)
     floating `BoxedText` overlays (0.89.4)**: `BoxedText` (`UseActiveContext`, `ToolTipBorder`, missing
     `BackdropBackgroundSize`/default size) collapsed into a tiny gold corner square overlapping `"Game starts in:"`. Use the
     proven `ArtifactBook`/`PowerBook` templates instead.
+41. **Patch 3.0 `BlzUnitItemInEquipmentSlot` / `BlzUnitUnequipItemFromSlot` require `ConvertLoadoutSlot(int)` (0.89.4)**:
+    Passing a raw integer slot index throws `bad argument #2 ... (loadoutslot expected)` at runtime in Lua (`none-20261230-222551`).
+    Always wrap slot indices with `ConvertLoadoutSlot({1})` in CSharp.lua templates.
 
 ## Engine freezes
 

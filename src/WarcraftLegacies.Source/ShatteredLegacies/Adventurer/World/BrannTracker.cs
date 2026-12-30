@@ -122,6 +122,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       if (Dig.HasActive)
       {
         lines.Pair("Dig", Anchors.SiteNames[Dig.SiteIndex]);
+        lines.Sentence(Dig.SiteRevealed
+          ? "Site active: " + Dig.TypeName(Dig.SiteType)
+          : "Go to orange marker -> Satchel [T] -> Survey [E], then Dig [R].");
       }
 
       if (OddJobs.HasActive)

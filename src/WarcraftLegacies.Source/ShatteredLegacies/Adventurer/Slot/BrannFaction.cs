@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.Cinematics;
 using MacroTools.Factions;
 using MacroTools.Legends;
 using MacroTools.Localization;
@@ -84,6 +85,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
         AdventurerState.LastPosX = GetUnitX(hero);
         AdventurerState.LastPosY = GetUnitY(hero);
         AdventurerState.HasLastPos = true;
+        if (CinematicMode.State == CinematicState.Active)
+        {
+          CinematicMode.AddPausedUnit(hero);
+        }
       }
 
       AdventurerSetup.OnBrannRegistered(this);

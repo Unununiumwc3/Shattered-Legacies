@@ -56,6 +56,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal float LastBrannPipAt = -99f;
     internal Action<float> BarOnFinish; // passes fraction remaining (0..1)
     internal effect ShieldFx;
+    internal texttag StatusTag; // 0.89.5: single stationary overhead bar for Shield / Weak Point / Pylons
+    internal string CustomStatusText;
 
     // Per-boss telegraph visual theme
     internal string MarkerFx;
@@ -574,15 +576,67 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
       }
     }
 
-    private static void FloatBarPips(BossEncounter enc)
+    internal static void DestroyStatusTag(BossEncounter enc)
     {
-      if (enc == null || !enc.BarOpen || !AdventurerUtil.IsAlive(enc.Unit))
+      if (enc != null && enc.StatusTag != null)
       {
+        DestroyTextTag(enc.StatusTag);
+        enc.StatusTag = null;
+      }
+    }
+
+    private static void UpdateStatusTag(BossEncounter enc)
+    {
+      if (enc == null || !enc.Alive || !AdventurerUtil.IsAlive(enc.Unit))
+      {
+        DestroyStatusTag(enc);
         return;
       }
 
-      var label = "SHIELD " + I2S(enc.BarPipsLeft) + "/" + I2S(enc.BarMaxPips) + " - Hit with Q!";
-      AdventurerUtil.FloatText(GetUnitX(enc.Unit), GetUnitY(enc.Unit), label, 90, 220, 255, 1.3f);
+      string text = null;
+      if (!string.IsNullOrEmpty(enc.CustomStatusText))
+      {
+        text = enc.CustomStatusText;
+      }
+      else if (enc.BarOpen)
+      {
+        var rem = R2I(enc.BarEndsAt - enc.Clock + 0.5f);
+        if (rem < 0) rem = 0;
+        var bar = "";
+        for (var k = 0; k < enc.BarMaxPips; k++)
+        {
+          bar += k < enc.BarPipsLeft ? "#" : ".";
+        }
+
+        text = "|cff50e0ff[" + bar + "] SHIELD (" + I2S(enc.BarPipsLeft) + " left, " + I2S(rem) + "s) - Cast Spells / Q to Break!|r";
+      }
+      else if (enc.WeakPointOpen)
+      {
+        var rem = R2I(enc.WeakPointEndsAt - enc.Clock + 0.5f);
+        if (rem < 0) rem = 0;
+        text = "|cffffd040>>> WEAK POINT (" + I2S(rem) + "s) - Hit with Q! <<<|r";
+      }
+
+      if (text == null)
+      {
+        DestroyStatusTag(enc);
+        return;
+      }
+
+      if (enc.StatusTag == null)
+      {
+        enc.StatusTag = CreateTextTag();
+        SetTextTagPermanent(enc.StatusTag, true);
+      }
+
+      SetTextTagText(enc.StatusTag, text, 0.025f);
+      SetTextTagPos(enc.StatusTag, GetUnitX(enc.Unit) - 140f, GetUnitY(enc.Unit), 160f);
+      SetTextTagVisibility(enc.StatusTag, true);
+    }
+
+    private static void FloatBarPips(BossEncounter enc)
+    {
+      UpdateStatusTag(enc);
     }
 
     internal static void StartBreakBar(BossEncounter enc, int pips, float durationSec, bool phaseGate, Action<float> onFinish)
@@ -1085,11 +1139,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
             SetUnitState(enc.Unit, UNIT_STATE_LIFE, nextMax * pct);
           }
 
-          if (enc.BarOpen && enc.Clock - enc.LastBarFloatAt >= 1.0f)
-          {
-            enc.LastBarFloatAt = enc.Clock;
-            FloatBarPips(enc);
-          }
+          UpdateStatusTag(enc);
         }
 
         // a stun of anybody else takes a pip as well (B 7.2 rule 3); Brann's own shots are counted when they hit
@@ -1303,6 +1353,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
 
       StopBeam(enc);
       DestroyShieldFx(enc);
+      DestroyStatusTag(enc);
+      enc.CustomStatusText = null;
       if (enc.Code == "B3") BossesStop2.ClearChuteFx();
       else if (enc.Code == "B4") BossImmolthar.Cleanup();
       else if (enc.Code == "B11a") BossesStop3.CleanupSivara();

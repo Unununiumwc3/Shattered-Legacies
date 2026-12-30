@@ -85,7 +85,7 @@
     {
       "Id": "uabi",
       "Type": 3,
-      "Value": "AZj6"
+      "Value": "AZ7i,AZ7j"
     },
     {
       "Id": "umdl",
@@ -110,7 +110,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Brann's loyal pet ape summoned alongside Bronzebeard's Bear. Throws rocks from range, heals Brann and nearby allies with Banana Balm every 3 s (cleansing every 9 s), and triggers Wild Cheer burst healing on Bear Stomp."
+      "Value": "Brann's loyal pet ape summoned alongside Bronzebeard's Bear. Throws rocks from range, heals Brann and nearby allies with Banana Balm every 3 s (cleansing every 9 s), and casts Wild Cheer [Q]."
     }
   ]
 }

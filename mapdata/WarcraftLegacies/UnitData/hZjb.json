@@ -75,7 +75,12 @@
     {
       "Id": "umki",
       "Type": 3,
-      "Value": "phea,pman,bspd"
+      "Value": ""
+    },
+    {
+      "Id": "usei",
+      "Type": 3,
+      "Value": ""
     },
     {
       "Id": "umdl",

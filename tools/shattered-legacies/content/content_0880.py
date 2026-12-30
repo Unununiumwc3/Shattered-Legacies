@@ -97,7 +97,7 @@ def passive_loa_abil(oid, base, name, icon, ubs, extra):
 
 
 def demi_hero(oid, base, name, suffix, model, icon, tint, scale, hp, armor, dmg, rng, acq,
-              atk_t, missile, spd, abis, gold, tip, ubs, zh):
+              atk_t, missile, spd, abis, gold, tip, ubs, zh, bx=None, by=0, hotkey=None):
     mods = [
         s("unam", name),
         s("unsf", suffix),
@@ -135,6 +135,10 @@ def demi_hero(oid, base, name, suffix, model, icon, tint, scale, hp, armor, dmg,
         s("utip", tip),
         s("utub", ubs),
     ]
+    if bx is not None:
+        mods += [n("ubpx", bx), n("ubpy", by)]
+    if hotkey:
+        mods.append(s("uhot", hotkey))
     if missile:
         mods.append(s("ua1m", missile))
         mods.append(n("ua1z", 1100))
@@ -311,24 +315,24 @@ def build_scourge_dks():
     dk_mdl = "units\\undead\\HeroDeathKnight\\HeroDeathKnight"
     demi_hero("uZo2", "uabo", "Thassarian", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
               (170, 210, 255), 1.05, 1950, 6, 48, 128, 600.0, "normal", "", 305, "AZd2,AZd3,AZd4", 150,
-              "Train Thassarian",
+              "Train Thassarian [|cffffcc00Q|r]",
               "Frost Death Knight champion of Acherus. Wields Frost Nova, Frost Armor, and Chilling Presence. Limit 1.",
-              "萨萨里安")
-    demi_hero("uZo3", "uabo", "Koltira Deathweaver", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
+              "萨萨里安", bx=0, by=0, hotkey="Q")
+    demi_hero("uZo3", "uabo", "Koltira Deathweaver", "(Scourge Death Knight)", dk_mdl, "BTNDeathPact.blp",
               (140, 255, 140), 1.05, 1900, 6, 46, 128, 600.0, "normal", "", 305, "AZd5,AZd6,AZd7", 150,
-              "Train Koltira Deathweaver",
+              "Train Koltira Deathweaver [|cffffcc00W|r]",
               "Unholy Death Knight raised at the Scarlet Enclave. Wields Death Coil, Unholy Aura, and Raise Dead. Limit 1.",
-              "库尔迪拉·织亡者")
-    demi_hero("uZo4", "uabo", "Thoras Trollbane", "(Scourge Death Knight)", dk_mdl, "BTNHeroDeathKnight.blp",
+              "库尔迪拉·织亡者", bx=1, by=0, hotkey="W")
+    demi_hero("uZo4", "uabo", "Thoras Trollbane", "(Scourge Death Knight)", dk_mdl, "BTNArthas.blp",
               (200, 200, 200), 1.12, 2200, 8, 50, 128, 600.0, "normal", "", 300, "AZd8,AZd9,AZda", 150,
-              "Train Thoras Trollbane",
+              "Train Thoras Trollbane [|cffffcc00E|r]",
               "Fallen king of Stromgarde clad in runed plate. Wields Taunt, Spiked Carapace, and Devotion Aura. Limit 1.",
-              "索拉斯·托尔贝恩")
+              "索拉斯·托尔贝恩", bx=2, by=0, hotkey="E")
     demi_hero("uZo5", "uabo", "Nazgrim", "(Scourge Death Knight)", "war3mapImported\\DeathSeerV1_03.mdl",
-              "BTNHeroDeathKnight.blp", (255, 220, 220), 1.22, 2100, 7, 54, 128, 600.0, "normal", "", 305,
-              "AZdb,AZdc,AZdd", 150, "Train Nazgrim",
+              "BTNChaosWarlord.blp", (255, 220, 220), 1.22, 2100, 7, 54, 128, 600.0, "normal", "", 305,
+              "AZdb,AZdc,AZdd", 150, "Train Nazgrim [|cffffcc00R|r]",
               "Fallen Horde general reborn in blood magic. Wields Life Drain, Vampiric Aura, and Blood Fury. Limit 1.",
-              "纳兹戈林")
+              "纳兹戈林", bx=3, by=0, hotkey="R")
 
 
 # ------------------------------------------------------------------ 4. Troll Rework: Barracks, Units, Demi-Heroes, Loa Pacts

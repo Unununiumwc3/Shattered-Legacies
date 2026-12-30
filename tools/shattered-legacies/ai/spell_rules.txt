@@ -124,6 +124,9 @@ AZjy   skip     -      -    -       -      Dig Here (Brann Satchel R, 0.89.4): h
 AZj5   skip     -      -    -       -      Saddle Up (Brann Satchel A, 0.89.0): human-only mount channel
 AZjz   skip     -      -    -       -      Switch Mount (Brann Satchel S, 0.89.4): human-only mount toggle
 AZj6   instant  enemy  2    320     -      Bear Stomp (Brann Bear, 0.89.4): AoE creep stun / Break Bar pip
+AZ7g   instant  enemy  1    260     -      Primal Bite (Brann Devilsaur, 0.89.5): heavy bite + bleed in melee
+AZ7i   instant  ally   1    450     -      Wild Cheer (Brann Glibb, 0.89.5): AoE ally heal + attack/move haste
+AZ7k   instant  enemy  2    350     -      EMP Shock (Brann Clockwork Guardian, 0.89.5): AoE shock + mana drain / Break Bar pip
 AZjq   skip     -      -    -       -      Wild Regeneration (Brann Bear, 0.89.4): auto-cast by BrannTalentHooks below 55% HP
 AZj7   skip     -      -    -       -      Recall Brann (Expedition Beacon, 0.89.0): human-only recall channel
 AZja   skip     -      -    -       -      Commission Explorers' League (Hourglass, 0.89.0): human contract dialog

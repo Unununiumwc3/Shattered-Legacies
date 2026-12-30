@@ -348,6 +348,21 @@
       "Level": 4,
       "Type": 3,
       "Value": "Places a mechanical trap that snaps for 180 Hero damage, bleeds 65/s for 6 s, and slows by 30% for 3 s (max 2 traps)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

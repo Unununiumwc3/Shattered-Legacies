@@ -203,7 +203,7 @@ for f, line, frm, cls, m in refs:
 natives = {"FourCC", "UnitAlive", "GetPlayerUnitTypeCount", "GetUnitGoldCost", "GetUnitWoodCost",
            "BlzGetAbilityId", "BlzGetUnitMovementType", "BlzGetUnitOrderCount",
            "BlzQueuePointOrderById", "BlzQueueTargetOrderById", "BlzGetItemEquipmentType",
-           "BlzUnitEquipItem", "BlzUnitItemInEquipmentSlot", "BlzUnitUnequipItemFromSlot"}
+           "BlzUnitEquipItem", "BlzUnitItemInEquipmentSlot", "BlzUnitUnequipItemFromSlot", "ConvertLoadoutSlot"}
 for jf in ("common.j", "blizzard.j"):
     jp = os.path.join(ROOT, "build", jf)
     if os.path.isfile(jp):

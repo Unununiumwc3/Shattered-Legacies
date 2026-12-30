@@ -102,6 +102,21 @@
       "Level": 1,
       "Type": 3,
       "Value": "Toggles Saddle Up between your Ironforge Ram and Wildhammer Gryphon (once unlocked via Wings of Alterac)."
+    },
+    {
+      "Id": "acat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "aeat",
+      "Type": 3,
+      "Value": ""
     }
   ]
 }

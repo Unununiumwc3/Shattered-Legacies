@@ -170,9 +170,9 @@ UZa9	main	used	hero	Iso'rath	(Twilight's Hammer)	Uwar	creeps	Units\Creeps\Forgot
 UZaa	main	used	hero	Guardian of Icecrown	(Scourge)	Ucrl	undead	war3mapImported\LordMarrowgar.mdl	main	ReplaceableTextures\CommandButtons\BTNLordMarrowgar.blp	-	uaod	-	-	-	-	AInv,AZap,AZaq,AZar,AZas,AZat,Aamk	-
 UZb1	main	used	hero	The Leader of Bloodcursed Naga	(Naga)	Ulic	naga	war3mapImported\Bloodnaga.mdl	main	ReplaceableTextures\CommandButtons\BTNRoyalGuardHeroV2.blp	-	nZb4	-	-	-	-	A07N,A0TW,AInv,AUav,AZbl,AZbm,Aamk	RZb1
 UZe1	main	used	hero	Frost Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZe0	-	-	-	-	AInv,AUdc,AUdd,AUfn,AUfu,Aamk	-
-UZe2	main	used	hero	Unholy Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZe0	-	-	-	-	A0Z4,AInv,AUan,AUls,AZe1,Aamk	-
-UZe3	main	used	hero	Blood Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	war3mapImported\DeathSeerV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZe0	-	-	-	-	AInv,AOcr,AOsh,AUav,AZe0,Aamk	-
-UZe4	main	used	hero	Plate Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZe0	-	-	-	-	AHav,AHtb,AHtc,AInv,AOae,Aamk	-
+UZe2	main	used	hero	Unholy Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	-	uZe0	-	-	-	-	AInv,AUan,AUcb,AUdp,AUls,Aamk	-
+UZe3	main	used	hero	Blood Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	war3mapImported\DeathSeerV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNChaosWarlord.blp	-	uZe0	-	-	-	-	AInv,AOcr,AOsh,AOww,AUav,Aamk	-
+UZe4	main	used	hero	Plate Knight of the Ebon Blade	(Ebon Blade)	Udea	undead	Units\Undead\HeroDeathknight\HeroDeathknight	stock	ReplaceableTextures\CommandButtons\BTNArthas.blp	-	uZe0	-	-	-	-	AHav,AHtb,AHtc,AInv,AOae,Aamk	-
 UZe5	main	used	hero	Protectorate Commander	(Ethereals)	Uktl	orc	Units\Creeps\RevenantOfTheWaves\RevenantOfTheWaves.mdl	stock	ReplaceableTextures\CommandButtons\BTNFrostRevenant2.blp	-	-	-	-	-	-	A00Y,A0GK,A11J,AHbz,AInv,AZwb,AZwc,Aamk	-
 UZfd	main	used	hero	Grand Apothecary	(Forsaken)	Uktl	undead	war3mapImported\GrandApothecary.mdl	main	ReplaceableTextures\CommandButtons\BTNPutress.blp	-	uZf0	-	-	-	-	A0NK,AHab,AInv,AZfp,AZfq,Aamk	RZf1
 UZfe	main	used	hero	Master of the Royal Apothecary Society	(Forsaken)	Uktl	undead	war3mapImported\NecromancerFar.mdl	main	ReplaceableTextures\CommandButtons\BTNKalecgos.blp	-	uZf0	-	-	-	-	AInv,AZfs,AZft,AZfu,AZfv,Aamk	-
@@ -625,7 +625,7 @@ h0CQ	main	used	unit	Royal Arbalest	(Lordaeron)	hrif	human	war3mapImported\arbale
 hEAE	main	used	unit	Greater Air Elemental	(Skywall-ertan)	hwt3	naga	war3mapImported\GreatAirElemental.mdl	main	ReplaceableTextures\CommandButtons\BTNSummonAirElemental.BLP	-	-	-	-	-	-	A0UZ	-
 hZ50	main	used	building	Contract Board	(Brann)	nmrk	human	buildings\other\Marketplace\Marketplace	stock	ReplaceableTextures\CommandButtons\BTNSpellBookBLS.blp	-	-	-	-	-	-	Avul	-
 hZ51	main	used	building	League Office	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNArcaneVault.blp	-	-	-	-	-	-	Avul	-
-hZ52	main	used	building	League Smith	(Brann)	nmrk	human	Units\Creeps\HeroTinker\HeroTinker.mdl	stock	ReplaceableTextures\CommandButtons\BTNHeroTinker.blp	-	-	-	-	-	-	Avul	-
+hZ52	main	used	building	League Smith	(Brann)	nmrk	human	Units\Creeps\HeroTinker\HeroTinker.mdl	stock	ReplaceableTextures\CommandButtons\BTNHeroTinker.blp	-	-	-	-	-	-	Aall,Apit,Asid,Avul	-
 hZa3	main	used	unit	Captain Falric	(Arthas Summon)	hcth	human	Royal Paladin.mdl	main	ReplaceableTextures\CommandButtons\BTNCaptainFalric.blp	-	-	-	-	-	-	Aihn	-
 hZa4	main	used	unit	Captain Marwyn	(Arthas Summon)	hcth	human	war3mapImported\LordaeronMarwyn.mdx	main	ReplaceableTextures\CommandButtons\BTNTheCaptain.blp	-	-	-	-	-	-	Aihn	-
 hZb0	main	used	building	Coral Forge	(Nzoth)	hlum	naga	war3mapImported\OceanReef1_2.mdl	main	ReplaceableTextures\CommandButtons\BTNOceanReef.blp	-	nZbe	-	-	R04R,R09X,RZb6,Rhar,Rhme	-	Arlm	-
@@ -669,9 +669,9 @@ hZja	main	used	unit	Bronzebeard's Brown Bear	(Brann Tank)	ngz1	human	units\creep
 hZjb	main	used	building	League Workshop	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNDwarvenTreasury.blp	-	-	-	-	-	-	AZ5t,AZ5u,AZ5v,Aall,Apit,Asid,Avul	-
 hZjg	main	used	building	Travel Master	(Brann)	nmrk	human	units\critters\VillagerMan\VillagerMan.mdl	stock	ReplaceableTextures\CommandButtons\BTNVillagerMan.blp	-	-	-	-	-	-	Avul	-
 hZjh	main	used	unit	Survey Marker	(Brann)	oeye	human	Objects\InventoryItems\TreasureChest\treasurechest.mdl	stock	ReplaceableTextures\CommandButtons\BTNSpy.blp	-	-	-	-	-	-	Aeth,Avul	-
-hZjm	main	used	unit	Clockwork Guardian	(Brann Utility)	ngst	human	war3mapImported\Unit_DwarfGolem.mdl	main	ReplaceableTextures\CommandButtons\BTNShredderStomp.blp	-	-	-	-	-	-	AZj6,Adt1	-
-hZjn	main	used	unit	Devilsaur	(Brann Epic Egg)	ngst	human	war3mapImported\DireHornGreen.mdl	main	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	AZj6	-
-hZjo	main	used	unit	Glibb	(Brann Support)	nsqt	human	units\creeps\Sasquatch\Sasquatch	stock	ReplaceableTextures\CommandButtons\BTNSasquatch.blp	-	-	-	-	-	-	AZj6	-
+hZjm	main	used	unit	Clockwork Guardian	(Brann Utility)	ngst	human	war3mapImported\Unit_DwarfGolem.mdl	main	ReplaceableTextures\CommandButtons\BTNDwarfGolem.blp	-	-	-	-	-	-	AZ7k,AZ7l,Adt1	-
+hZjn	main	used	unit	Devilsaur	(Brann Epic Egg)	ngst	human	war3mapImported\DireHornGreen.mdl	main	ReplaceableTextures\CommandButtons\BTNHatchingEgg.blp	-	-	-	-	-	-	AZ7g,AZ7h	-
+hZjo	main	used	unit	Glibb	(Brann Support)	nsqt	human	units\creeps\Sasquatch\Sasquatch	stock	ReplaceableTextures\CommandButtons\BTNSasquatch.blp	-	-	-	-	-	-	AZ7i,AZ7j	-
 hZjp	main	used	unit	Ironforge Gyrocopter	(Air Strike)	hgyr	human	units\human\Gyrocopter\Gyrocopter	stock	ReplaceableTextures\CommandButtons\BTNFlyingMachine.blp	-	-	-	-	-	-	Aloc,Avul	-
 hZjq	main	used	unit	Steel Trap	(Brann E)	oeye	human	war3mapImported\Crystal Beartrap SD.mdl	main	ReplaceableTextures\CommandButtons\BTNTrap_of_Ice.blp	-	-	-	-	-	-	Aloc,Avul	-
 hZjr	main	used	unit	Arcane Pylon	(Immol'thar)	oeye	creeps	war3mapImported\NerubianZiggurat.mdl	main	ReplaceableTextures\CommandButtons\BTNPowerGenerator.blp	-	-	-	-	-	-	-	-
@@ -2182,7 +2182,7 @@ uZab	main	used	unit	Crypt Lord	(Azjol-Nerub Elite)	uabo	undead	units\undead\Hero
 uZac	main	used	unit	Risen Lord Falric	(Lich King Summon)	uabo	undead	units\undead\HeroDeathKnight\HeroDeathKnight.mdl	stock	ReplaceableTextures\CommandButtons\BTNDarionDeathKnight.blp	-	-	-	-	-	-	AZbx,AZby,AZbz,AZc6,Aiun	-
 uZad	main	used	unit	Risen Lord Marwyn	(Lich King Summon)	uabo	undead	war3mapImported\EvilMarwyn.mdx	main	ReplaceableTextures\CommandButtons\BTNDeathGuard.blp	-	-	-	-	-	-	AZc7,AZc8,AZc9,AZca,Aiun	-
 uZb0	main	used	unit	Tidal Terror	(Nzoth)	ufro	naga	war3mapImported\WaterDragonOptamized.mdl	main	ReplaceableTextures\CommandButtons\BTNSnapDragon.blp	-	nZb7	-	-	-	-	AZbb,AZbc	nZb3
-uZe0	main	used	building	Acherus: The Ebon Hold	(Ebon Blade)	uaod	undead	buildings\undead\Necropolis\Necropolis	stock	ReplaceableTextures\CommandButtons\BTNBlackCitadel.blp	-	-	UZe1,UZe2,UZe3,UZe4	-	RZq0	-	Abgs	-
+uZe0	main	used	building	Acherus: The Ebon Hold	(Ebon Blade)	uaod	undead	buildings\undead\AltarOfDarkness\AltarOfDarkness	stock	ReplaceableTextures\CommandButtons\BTNAltarOfDarkness.blp	-	-	UZe1,UZe2,UZe3,UZe4	-	RZq0	-	Abgs	-
 uZf0	main	used	building	Altar of the Queen	(Forsaken)	uaod	undead	war3mapImported\AltarOfQueensForsakenV1_08.mdl	main	ReplaceableTextures\CommandButtons\BTNForsakenAltarOfQueens.blp	-	uZf1	UZa8,UZfd,UZfe	-	-	-	-	-
 uZf1	main	used	unit	Acolyte	(Forsaken, Cult, Worker)	uaco	undead	war3mapImported\AcolyteForsakenV1_00.mdl	main	ReplaceableTextures\CommandButtons\BTNAcolyte.blp	-	hZf0,hZf1,hZf2,hZf7,hZu0,uZff	-	hZf0,hZf3,hZf4,uZf0,uZf2,uZf3,uZf4,uZf5,uZf6,uZf7,uZf8	-	-	AZf1,Arst,Auns	-
 uZf2	main	used	building	Plaguetorium	(Forsaken)	usep	undead	war3mapImported\PlagueatoriumForsakenV1_01.mdl	main	ReplaceableTextures\CommandButtons\BTNForsakenPlagueatorium.blp	-	uZf1	hZf8,hZf9,nZf0	-	-	-	-	-
@@ -2204,9 +2204,9 @@ uZk0	main	used	unit	Fuel Transport Vehicle	(Goblin)	uobs	orc	war3mapImported\Exp
 uZm0	main	used	building	Voodoo Lounge	(twilight)	utom	orc	war3mapImported\VoodooLoungeUndeadV1_00.mdl	main	ReplaceableTextures\CommandButtons\BTNFelOrcVoodooLounge.blp	-	oZmb	-	-	-	-	Aall,Apit	-
 uZo1	main	used	building	Acherus: The Ebon Hold	(Scourge)	uaod	undead	buildings\undead\AltarOfDarkness\AltarOfDarkness	stock	ReplaceableTextures\CommandButtons\BTNAltarOfDarkness.blp	-	-	uZo2,uZo3,uZo4,uZo5	-	-	-	-	-
 uZo2	main	used	unit	Thassarian	(Scourge Death Knight)	uabo	undead	units\undead\HeroDeathKnight\HeroDeathKnight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZo1	-	-	-	-	AZd2,AZd3,AZd4	-
-uZo3	main	used	unit	Koltira Deathweaver	(Scourge Death Knight)	uabo	undead	units\undead\HeroDeathKnight\HeroDeathKnight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZo1	-	-	-	-	AZd5,AZd6,AZd7	-
-uZo4	main	used	unit	Thoras Trollbane	(Scourge Death Knight)	uabo	undead	units\undead\HeroDeathKnight\HeroDeathKnight	stock	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZo1	-	-	-	-	AZd8,AZd9,AZda	-
-uZo5	main	used	unit	Nazgrim	(Scourge Death Knight)	uabo	undead	war3mapImported\DeathSeerV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNHeroDeathKnight.blp	-	uZo1	-	-	-	-	AZdb,AZdc,AZdd	-
+uZo3	main	used	unit	Koltira Deathweaver	(Scourge Death Knight)	uabo	undead	units\undead\HeroDeathKnight\HeroDeathKnight	stock	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	-	uZo1	-	-	-	-	AZd5,AZd6,AZd7	-
+uZo4	main	used	unit	Thoras Trollbane	(Scourge Death Knight)	uabo	undead	units\undead\HeroDeathKnight\HeroDeathKnight	stock	ReplaceableTextures\CommandButtons\BTNArthas.blp	-	uZo1	-	-	-	-	AZd8,AZd9,AZda	-
+uZo5	main	used	unit	Nazgrim	(Scourge Death Knight)	uabo	undead	war3mapImported\DeathSeerV1_03.mdl	main	ReplaceableTextures\CommandButtons\BTNChaosWarlord.blp	-	uZo1	-	-	-	-	AZdb,AZdc,AZdd	-
 uZq0	main	used	unit	Acherus: The Ebon Hold	(Ebon Blade, in flight)	nzep	undead	buildings\undead\Necropolis\Necropolis	stock	ReplaceableTextures\CommandButtons\BTNBlackCitadel.blp	-	-	-	-	-	-	AZe2,AZe3,Achd,Adro,Aloa	-
 uZt0	main	used	unit	Forsaken Undertaker	(Forsaken)	nzom	undead	units\creeps\Zombie\Zombie	stock	ReplaceableTextures\CommandButtons\BTNZombie.blp	-	uZf3	-	-	-	-	AZta	-
 uZw0	main	used	building	Voodoo Lounge	(twilight)	utom	orc	war3mapImported\VoodooLoungeUndeadV1_00.mdl	main	ReplaceableTextures\CommandButtons\BTNFelOrcVoodooLounge.blp	-	oZwe	-	-	-	-	Aall,Apit	-
