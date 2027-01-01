@@ -75,8 +75,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         {
           if (FactionManager.TryGetFactionByName(AhnqirajName, out var aq))
           {
-            aq.ModObjectLimit(Objects0830.DigSunderedTunnels, 1);
-            var tunnels = aq.AddQuest(new QuestSunderedTunnels(aq.GetAllQuests().Find(q => q is QuestWarOfTheShiftingSand)));
+            aq.ModObjectLimit(FourCC("RZ72"), 3);
+            var tunnels = aq.AddQuest(new QuestSunderedTunnels());
             aq.AddQuest(new QuestReclaimAzjolNerub(tunnels));
           }
         });
@@ -357,11 +357,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     }
   }
 
-  // 0.83.0 (N38): Ahn'Qiraj digs the Sundered Tunnels via a 90s research (RZo2) at any AQ hall (u020/u021/u022/n05A)
-  // once War of the Shifting Sands completes (unlocks RZo3); a bot AQ issues FreeOrder automatically.
-  internal sealed class QuestSunderedTunnels : QuestData
+  // 0.89.5: Live Ahn'Qiraj <-> Azjol-Nerub tunnel excavation (replaces old 90 s research).
+  // - Opens naturally at 50:00 (3000 s) with debris rocks & visible Qiraji ant diggers (u019) working the wall.
+  // - Ahn'Qiraj can research Deploy Excavation Brood (RZ72, 1000g, up to 3x): each adds +3 visible diggers & shaves -5m (down to 35m).
+  // - Brann's OP-10 sabotage delays the breach by +5m on win (up to +15m total), or shaves -3m on fail.
+  internal static class AqTunnelExcavation
   {
-    private static int[] AqHalls =
+    private const float BaseOpenSeconds = 3000f; // 50:00
+    private const float BroodShaveSeconds = 300f; // -5:00 per 1000g workforce (max 3 -> 35:00)
+    private const float MaxBrannDelaySeconds = 900f;
+    private const float WallX = -25112f;
+    private const float WallY = -25840f;
+
+    internal static bool IsSealed = true;
+    internal static int BroodsDeployed;
+    internal static float TotalBrannDelta;
+
+    private static float _elapsed;
+    private static float _targetSeconds = BaseOpenSeconds;
+    private static List<unit> _diggers = new();
+    private static texttag _label;
+    private static AiRepeat _task;
+    private static QuestSunderedTunnels _quest;
+    private static int[] _aqHalls =
     {
       UNIT_U020_MONUMENT_CTHUN_T1,
       UNIT_U021_RUINED_TEMPLE_CTHUN_T2,
@@ -369,77 +387,137 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       UNIT_N05A_TEMPLE_OF_AHN_QIRAJ_CTHUN_OTHER,
     };
 
-    internal const float DigX = -24576f;
-    internal const float DigY = -17920f;
-
-    private readonly QuestData _shiftingSands;
-
-    internal QuestSunderedTunnels(QuestData shiftingSands) : base("The Sundered Tunnels",
-      "Before the Sundering the aqir's tunnels ran from Ahn'Qiraj all the way to Azjol-Nerub. Once the War of the "
-      + "Shifting Sands is won, research Dig the Sundered Tunnels (90 seconds) at any Ahn'Qiraj temple or monument to "
-      + "break through the sealed west wall.",
-      @"ReplaceableTextures\CommandButtons\BTNNerubianQueen.blp")
+    internal static float RemainingSeconds()
     {
-      _shiftingSands = shiftingSands;
-      if (shiftingSands != null)
-      {
-        var sands = new ObjectiveQuestComplete(shiftingSands);
-        if (shiftingSands.Progress == QuestProgress.Complete)
-        {
-          sands.Progress = QuestProgress.Complete;
-        }
+      if (!IsSealed) return 0f;
+      var rem = _targetSeconds - _elapsed;
+      return rem > 0f ? rem : 0f;
+    }
 
-        AddObjective(sands);
+    internal static string FormatRemaining()
+    {
+      var s = R2I(RemainingSeconds());
+      var m = s / 60;
+      var sec = s % 60;
+      return I2S(m) + ":" + (sec < 10 ? "0" : "") + I2S(sec);
+    }
+
+    internal static void Start(QuestSunderedTunnels quest)
+    {
+      _quest = quest;
+      if (_task != null) return;
+
+      IsSealed = Seals.IsClosed(Seals.NerubianTunnels);
+      _elapsed = 0f;
+      _targetSeconds = BaseOpenSeconds;
+      BroodsDeployed = 0;
+      TotalBrannDelta = 0f;
+
+      if (IsSealed)
+      {
+        SpawnDiggers(4);
+        _label = CreateTextTag();
+        SetTextTagPos(_label, WallX, WallY + 120f, 90f);
+        SetTextTagColor(_label, 255, 200, 90, 255);
+        SetTextTagVisibility(_label, true);
+        UpdateLabel();
       }
 
-      AddObjective(new ObjectiveResearch(Objects0830.DigSunderedTunnels, UNIT_U020_MONUMENT_CTHUN_T1));
-      AddObjective(new ObjectiveSelfExists());
+      _task = AiApi.Every("aq tunnel dig", 3f, Tick);
     }
 
-    protected override string RewardDescription =>
-      "The Nerubian Tunnels open, from the temple's west wall to Azjol-Nerub (for everyone)";
-
-    protected override void OnAdd(Faction whichFaction)
+    internal static void ApplyBrannDelay(float deltaSec, string announcement)
     {
-      base.OnAdd(whichFaction);
-      var unlocked = false;
-      AiRepeat poll = null;
-      poll = AiApi.Every("aq tunnel research", 5f, () =>
+      if (!IsSealed) return;
+      if (deltaSec > 0f)
       {
-        var p = whichFaction.Player;
-        if (Progress == QuestProgress.Complete || p == null)
-        {
-          poll.Stop();
-          return;
-        }
+        var room = MaxBrannDelaySeconds - TotalBrannDelta;
+        if (room <= 0f) deltaSec = 0f;
+        else if (deltaSec > room) deltaSec = room;
+      }
 
-        if (_shiftingSands != null && _shiftingSands.Progress != QuestProgress.Complete)
-        {
-          return;
-        }
+      TotalBrannDelta += deltaSec;
+      _targetSeconds += deltaSec;
+      if (_targetSeconds < _elapsed + 30f) _targetSeconds = _elapsed + 30f;
+      UpdateLabel();
 
-        if (!unlocked)
+      if (!string.IsNullOrEmpty(announcement))
+      {
+        for (var i = 0; i < 24; i++)
         {
-          unlocked = true;
-          SetPlayerTechResearched(p, Objects0830.DigSunderedTunnelsCond, 1);
-          DisplayTimedTextToPlayer(p, 0, 0, 14f,
-            "|cffffcc00Dig the Sundered Tunnels|r is now available at your Ahn'Qiraj monuments and temple (90 seconds).");
+          DisplayTimedTextToPlayer(Player(i), 0, 0, 12f,
+            announcement + " (" + FormatRemaining() + " remaining)");
         }
-
-        if (GetPlayerTechCount(p, Objects0830.DigSunderedTunnels, true) > 0)
-        {
-          poll.Stop();
-          return;
-        }
-
-        if (AiApi.IsBot(p))
-        {
-          TryBotResearch(p);
-        }
-      });
+      }
     }
 
-    private static void TryBotResearch(player p)
+    internal static void ForceOpenNow()
+    {
+      if (!IsSealed) return;
+      _elapsed = _targetSeconds;
+      Breach();
+    }
+
+    private static void Tick()
+    {
+      if (!IsSealed)
+      {
+        _task?.Stop();
+        _task = null;
+        return;
+      }
+
+      _elapsed += 3f;
+
+      // Animate visual ant diggers working the rubble wall
+      for (var i = 0; i < _diggers.Count; i++)
+      {
+        var d = _diggers[i];
+        if (d == null || GetUnitTypeId(d) == 0) continue;
+        SetUnitAnimation(d, "attack");
+        if (i % 2 == 0)
+        {
+          var fx = AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl",
+            GetUnitX(d), GetUnitY(d) - 64f);
+          BlzSetSpecialEffectScale(fx, 0.55f);
+          DestroyEffect(fx);
+        }
+      }
+
+      // Check Ahn'Qiraj RZ72 workforce level (1..3)
+      if (FactionManager.TryGetFactionByName("Ahn'qiraj", out var aq) && aq.Player != null)
+      {
+        var p = aq.Player;
+        var upgId = FourCC("RZ72");
+        var lvl = GetPlayerTechCount(p, upgId, true);
+        while (BroodsDeployed < lvl && BroodsDeployed < 3)
+        {
+          BroodsDeployed++;
+          _targetSeconds -= BroodShaveSeconds;
+          SpawnDiggers(3);
+          for (var i = 0; i < 24; i++)
+          {
+            DisplayTimedTextToPlayer(Player(i), 0, 0, 12f,
+              "|cffff8833Ahn'Qiraj deployed Excavation Brood " + I2S(BroodsDeployed) + "/3!|r The Sundered Tunnels breach 5 minutes sooner (" + FormatRemaining() + " left).");
+          }
+        }
+
+        // Bot AQ invests surplus gold (1000g) into extra digging workforces after minute 15
+        if (AiApi.IsBot(p) && BroodsDeployed < 3 && _elapsed >= 900f
+            && GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) >= 1300)
+        {
+          TryBotWorkforce(p, upgId);
+        }
+      }
+
+      UpdateLabel();
+      if (_elapsed >= _targetSeconds)
+      {
+        Breach();
+      }
+    }
+
+    private static void TryBotWorkforce(player p, int upgId)
     {
       var g = CreateGroup();
       GroupEnumUnitsOfPlayer(g, p, null);
@@ -448,15 +526,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       while ((u = FirstOfGroup(g)) != null)
       {
         GroupRemoveUnit(g, u);
-        if (hall != null || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
-        {
-          continue;
-        }
-
+        if (hall != null || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f) continue;
         var id = GetUnitTypeId(u);
-        for (var i = 0; i < AqHalls.Length; i++)
+        for (var i = 0; i < _aqHalls.Length; i++)
         {
-          if (id == AqHalls[i] && GetUnitCurrentOrder(u) == 0)
+          if (id == _aqHalls[i] && GetUnitCurrentOrder(u) == 0)
           {
             hall = u;
             break;
@@ -467,20 +541,101 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       DestroyGroup(g);
       if (hall != null)
       {
-        AiApi.FreeOrder(p, hall, Objects0830.DigSunderedTunnels);
+        IssueImmediateOrderById(hall, upgId);
       }
     }
 
-    protected override void OnComplete(Faction completingFaction)
+    private static void SpawnDiggers(int count)
     {
+      var owner = Player(PLAYER_NEUTRAL_PASSIVE);
+      if (FactionManager.TryGetFactionByName("Ahn'qiraj", out var aq) && aq.Player != null)
+      {
+        owner = aq.Player;
+      }
+
+      var baseIdx = _diggers.Count;
+      var workerId = FourCC("u019");
+      for (var i = 0; i < count; i++)
+      {
+        var idx = baseIdx + i;
+        var x = WallX - 240f + (idx % 7) * 80f;
+        var y = WallY + (idx / 7) * 75f;
+        var w = CreateUnit(owner, workerId, x, y, 270f);
+        if (w == null) continue;
+        SetUnitInvulnerable(w, true);
+        PauseUnit(w, true);
+        SetUnitAnimation(w, "attack");
+        _diggers.Add(w);
+      }
+    }
+
+    private static void UpdateLabel()
+    {
+      if (_label == null) return;
+      SetTextTagText(_label, "Sundered Tunnels: " + FormatRemaining() + " (Broods " + I2S(BroodsDeployed) + "/3)", 0.023f);
+    }
+
+    private static void Breach()
+    {
+      if (!IsSealed) return;
+      IsSealed = false;
+      _task?.Stop();
+      _task = null;
+      if (_label != null)
+      {
+        DestroyTextTag(_label);
+        _label = null;
+      }
+
+      for (var i = 0; i < _diggers.Count; i++)
+      {
+        var d = _diggers[i];
+        if (d != null && GetUnitTypeId(d) != 0) RemoveUnit(d);
+      }
+
+      _diggers.Clear();
       Seals.Open(Seals.NerubianTunnels);
+      _quest?.NotifyBreached();
       for (var i = 0; i < 24; i++)
       {
         DisplayTimedTextToPlayer(Player(i), 0, 0, 15f,
-          "|cffff6600The Nerubian Tunnels are open!|r From Ahn'Qiraj's west wall the old aqir roads run to Azjol-Nerub.");
+          "|cffff6600The Sundered Tunnels have breached!|r Ahn'Qiraj's diggers broke through to Azjol-Nerub.");
       }
 
-      PingMinimap(DigX, DigY, 5f);
+      PingMinimap(WallX, WallY, 5f);
+    }
+  }
+
+  internal sealed class QuestSunderedTunnels : QuestData
+  {
+    internal const float DigX = -25112f;
+    internal const float DigY = -25840f;
+
+    private readonly Timelines.Core.ObjectiveCounter _breachObj;
+
+    internal QuestSunderedTunnels() : base("The Sundered Tunnels",
+      "Qiraji diggers are carving through the collapsed tunnels linking Ahn'Qiraj to Azjol-Nerub. The tunnel opens "
+      + "naturally at 50:00. Deploy Excavation Broods (1000g each, up to 3x) at any Monument or Temple to add visible "
+      + "diggers and cut 5 minutes each (down to 35:00). Watch out for Brann sabotaging your forward shafts (+5m delay).",
+      @"ReplaceableTextures\CommandButtons\BTNNerubianQueen.blp")
+    {
+      _breachObj = new Timelines.Core.ObjectiveCounter("Sundered Tunnels excavation completes (50:00 base, -5m per Brood)", 1);
+      AddObjective(_breachObj);
+      AddObjective(new ObjectiveSelfExists());
+    }
+
+    protected override string RewardDescription =>
+      "The Nerubian Tunnels open, from Ahn'Qiraj to Azjol-Nerub (for everyone)";
+
+    protected override void OnAdd(Faction whichFaction)
+    {
+      base.OnAdd(whichFaction);
+      AqTunnelExcavation.Start(this);
+    }
+
+    internal void NotifyBreached()
+    {
+      _breachObj.Add(1);
     }
   }
 

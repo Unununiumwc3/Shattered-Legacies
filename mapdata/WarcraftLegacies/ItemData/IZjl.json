@@ -1,0 +1,58 @@
+{
+  "OldId": "ches",
+  "NewId": "IZjl",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Curator's Arcane Core"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 0
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 0
+    },
+    {
+      "Id": "ipaw",
+      "Value": 0
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNGem.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Curator's Arcane Core"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Arcane construct core dropped by The Curator in Brann's Void Vault. Used at the Ironforge great forge to craft any Titan item."
+    }
+  ]
+}

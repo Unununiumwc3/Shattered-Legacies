@@ -38,6 +38,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
 
       EquipCatalog.EnsureLoaded();
+      BirdFleshItem.Setup();
       _pickupTrig = CreateTrigger();
       for (var i = 0; i < 24; i++)
       {
@@ -89,7 +90,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
     internal static void EnsureEssentialItemsFor(unit hero)
     {
-      if (hero == null || GetUnitTypeId(hero) == 0)
+      if (!AdventurerState.IsHuman || hero == null || GetUnitTypeId(hero) == 0)
       {
         return;
       }
@@ -610,7 +611,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
     private static void SyncFromEngineBag()
     {
-      if (!AdventurerState.Active || !HeroBag.IsPatch3 || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+      if (!AdventurerState.Active || !AdventurerState.IsHuman || !HeroBag.IsPatch3 || !AdventurerUtil.IsAlive(AdventurerState.Hero))
       {
         return;
       }
@@ -691,6 +692,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       var u = GetTriggerUnit();
       var it = GetManipulatedItem();
       if (u == null || it == null)
+      {
+        return;
+      }
+
+      if (BirdFleshItem.TryStackOnPickup(u, it))
+      {
+        return;
+      }
+
+      if (!AdventurerState.IsHuman)
       {
         return;
       }

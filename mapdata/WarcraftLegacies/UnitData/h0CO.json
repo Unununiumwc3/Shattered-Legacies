@@ -46,7 +46,7 @@
     {
       "Id": "upgr",
       "Type": 3,
-      "Value": "Rhme,Rhar,Rguv"
+      "Value": "Rhme,Rhar,R00W"
     },
     {
       "Id": "ucs1",
@@ -207,7 +207,7 @@
     {
       "Id": "utub",
       "Type": 3,
-      "Value": "Frostwolf animal tamer."
+      "Value": "Tauren-trained frost mammoth rider tamed by Rexxar in Winterspring. Carries Crippling Shout and War Cadence."
     },
     {
       "Id": "usnd",

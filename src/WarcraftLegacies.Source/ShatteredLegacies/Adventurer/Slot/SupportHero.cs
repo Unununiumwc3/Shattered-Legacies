@@ -56,6 +56,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       JournalStop2.Stop();
       HuntDirector.Stop();
       BrannDungeons.Stop();
+      BrannArena.Stop();
       ObelisksAndKey.Stop();
       Oath.Stop();
       TombAndSide.Stop();
@@ -310,7 +311,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
       if (!castStrike && !castBear && !castFlash && !castTrap && priorityTarget != null
           && GetUnitAbilityLevel(hero, AdventurerConfig.BlunderbussId) > 0)
       {
-        IssueTargetOrder(hero, "thunderbolt", priorityTarget);
+        IssuePointOrder(hero, "carrionswarm", GetUnitX(priorityTarget), GetUnitY(priorityTarget));
       }
       else if (enemies == 0 && !AdventurerUtil.IsAlive(AdventurerState.BeaconUnit))
       {

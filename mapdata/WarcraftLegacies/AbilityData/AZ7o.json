@@ -1,0 +1,65 @@
+{
+  "OldId": "AIh1",
+  "NewId": "AZ7o",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "aite",
+      "Value": 1
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Eat Bird Flesh"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Brann Item)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNMonsterLure.blp"
+    },
+    {
+      "Id": "Ihp2",
+      "Level": 1,
+      "Pointer": 1,
+      "Value": 150
+    },
+    {
+      "Id": "acdn",
+      "Level": 1,
+      "Type": 2,
+      "Value": 4.0
+    },
+    {
+      "Id": "amcs",
+      "Level": 1,
+      "Value": 0
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Eat Bird Flesh"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Restores 150 hit points immediately."
+    }
+  ]
+}

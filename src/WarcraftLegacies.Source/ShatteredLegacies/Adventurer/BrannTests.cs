@@ -129,6 +129,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         return true;
       }
 
+      if (BrannTests0895.TryHandle(p, what, x, y))
+      {
+        return true;
+      }
+
       if (what == "titan")
       {
         TitanVoltron.Spawn(x, y, false);

@@ -1155,7 +1155,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       c.TargetUntil.Clear();
       c.Marks?.Remove();
       c.Marks = null;
-      if (c.Def.Code == "TH-3")
+      if (c.Def.Code == "OP-8a" || c.Def.Code == "OP-8b")
+      {
+        BirdHuntContract.Cleanup(c);
+      }
+      else if (c.Def.Code == "OP-9")
+      {
+        RatInfestationContract.Cleanup(c);
+      }
+      else if (c.Def.Code == "OP-10")
+      {
+        AqTunnelSabotageContract.Cleanup(c);
+      }
+      else if (c.Def.Code == "TH-3")
       {
         ContractEffects.ShieldOwner = null;
       }

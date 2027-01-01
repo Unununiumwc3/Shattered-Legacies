@@ -29,7 +29,7 @@
       "Pointer": 6,
       "Id": "Ncl6",
       "Type": 3,
-      "Value": "cripple"
+      "Value": "battleroar"
     },
     {
       "Id": "arac",
@@ -127,6 +127,12 @@
     },
     {
       "Id": "abpx",
+      "Value": 0
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
       "Value": 0
     }
   ]

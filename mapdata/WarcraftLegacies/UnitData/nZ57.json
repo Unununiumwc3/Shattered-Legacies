@@ -1,0 +1,84 @@
+{
+  "OldId": "nalb",
+  "NewId": "nZ57",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Harbor Albatross"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(EK Flock)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 140
+    },
+    {
+      "Id": "udef",
+      "Value": 0
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "none"
+    },
+    {
+      "Id": "umvt",
+      "Type": 3,
+      "Value": "fly"
+    },
+    {
+      "Id": "umvh",
+      "Type": 2,
+      "Value": 140.0
+    },
+    {
+      "Id": "umvf",
+      "Type": 2,
+      "Value": 140.0
+    },
+    {
+      "Id": "umvs",
+      "Value": 265
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Awan"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSeagull.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.45
+    }
+  ]
+}

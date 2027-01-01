@@ -269,7 +269,20 @@ def rework_tauren_tribes():
         raw = o006_p.read_bytes()
         o006_p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8")
 
-    # Add h0CO Mammoth Wrangler to Wyvern Roost (otbe)
+    # Add h0CO Mammoth Wrangler to Wyvern Roost (otbe) & fix Frostwolf metadata
+    set_mod(UNIT_DIR / "h0CO.json", {
+        "upgr": ("Rhme,Rhar,R00W", TEXT),
+        "utub": ("Tauren-trained frost mammoth rider tamed by Rexxar in Winterspring. Carries Crippling Shout and War Cadence.", TEXT),
+    })
+    r0aa_p = UPG_DIR / "R0AA.json"
+    if r0aa_p.exists():
+        d = json.loads(r0aa_p.read_text(encoding="utf-8-sig"))
+        for m in d.get("Modifications", []):
+            if m.get("Id") == "gnam":
+                m["Value"] = "Quest Completed: Tame the Mammoths"
+        raw = r0aa_p.read_bytes()
+        r0aa_p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8")
+
     otbe_p = UNIT_DIR / "otbe.json"
     if otbe_p.exists():
         d = json.loads(otbe_p.read_text(encoding="utf-8-sig"))
@@ -280,8 +293,61 @@ def rework_tauren_tribes():
         otbe_p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8")
 
 
+def fix_legion_teleporters():
+    """0.89.5: Instant (Ncl2=0) Legion portal Channel buttons need pure no-target Ncl6 orders (LESSONS.md Rule 2)."""
+    for aid, order in (("A0UB", "battleroar"), ("A0UC", "howlofterror")):
+        p = ABIL_DIR / f"{aid}.json"
+        if not p.exists():
+            continue
+        d = json.loads(p.read_text(encoding="utf-8-sig"))
+        mods = d.setdefault("Modifications", [])
+        has_ncl2 = False
+        for m in mods:
+            if m.get("Id") == "Ncl6":
+                m["Value"] = order
+            elif m.get("Id") == "Ncl2":
+                m["Value"] = 0
+                has_ncl2 = True
+        if not has_ncl2:
+            mods.append(field("Ncl2", 0, INT, 1, 2))
+        raw = p.read_bytes()
+        p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8")
+
+
+def add_aq_tunnel_workforce():
+    """0.89.5: 3-level 1000g research RZ72 on Ahn'Qiraj halls: deploys extra digging brood (-5 min each -> 35 min fastest)."""
+    mods = [
+        field("glvl", 3), field("gglb", 1000), field("gglm", 0), field("glmb", 0), field("glmm", 0),
+        field("gtib", 15), field("gtim", 0), field("gbpx", 2), field("gbpy", 2),
+        field("grac", "creeps", TEXT),
+        field("gnsf", "(Ahn'Qiraj)", TEXT),
+    ]
+    for lvl in range(1, 4):
+        mods += [
+            field("gnam", f"Deploy Excavation Brood ({lvl}/3)", TEXT, lvl),
+            field("gtp1", f"Deploy Excavation Brood [|cffffcc00{lvl}/3|r]", TEXT, lvl),
+            field("gub1", "Commits an extra swarm of Qiraji diggers to the Sundered Tunnels debris wall, cutting 5 minutes off the breach timer (50 min base, down to 35 min with all 3 broods).", TEXT, lvl),
+            field("gar1", "ReplaceableTextures\\CommandButtons\\BTNCarrionScarabs.blp", TEXT, lvl),
+            field("ghk1", "D", TEXT, lvl),
+        ]
+    write_new(UPG_DIR, "RZ72", "Roch", mods)
+
+    for hall in ("u020", "u021", "u022", "n05A"):
+        p = UNIT_DIR / f"{hall}.json"
+        if not p.exists():
+            continue
+        d = json.loads(p.read_text(encoding="utf-8-sig"))
+        for m in d.get("Modifications", []):
+            if m.get("Id") == "ures" and "RZ72" not in str(m.get("Value", "")):
+                m["Value"] = str(m["Value"]) + ",RZ72"
+        raw = p.read_bytes()
+        p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8")
+
+
 if __name__ == "__main__":
     fix_majordomo_asset()
     buff_orcish_horde()
     rework_tauren_tribes()
-    print("content_0895: fixed Majordomo/Hakkar model, buffed Orcs, reworked Tauren (Ragetotem Berserker oZtb + Mammoth Wrangler h0CO)")
+    fix_legion_teleporters()
+    add_aq_tunnel_workforce()
+    print("content_0895: fixed Majordomo/Hakkar model, buffed Orcs, reworked Tauren, fixed Legion portals & added AQ RZ72 workforce")

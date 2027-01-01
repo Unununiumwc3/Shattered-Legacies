@@ -44,6 +44,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
              || BrannTalentHooks.IsWatcher(src) || BrannTalentHooks.IsWatcher(dst)
              || dst == AdventurerState.BeaconUnit || BrannSpells.WatchesHealing
              || BossFrame.IsBarOpen(dst) // E8 / Correction C: 90% DR on open Break Bar applies to allies too
+             || GetUnitTypeId(dst) == AdventurerConfig.BossCuratorId
              || (BrannTalents.Has(BrannTalentDefs.ExplorersBanner) && AdventurerState.BeaconUnit != null && BrannSpells.IsInBeaconLight(GetUnitX(src), GetUnitY(src)))
              || BrannTalentHooks.HasAnyExposed()
              || (ContractEffects.ShieldOwner != null && GetOwningPlayer(dst) == ContractEffects.ShieldOwner);
@@ -140,6 +141,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var dstType = GetUnitTypeId(dst);
       var isAttack = BlzGetEventIsAttack();
       var barOpen = BossFrame.IsBarOpen(dst);
+
+      // 0.89.5: The Curator (nZ58) has 90% Physical DR; only magical Blunderbuss [Q] / spells deal full (+40%) damage
+      if (dstType == AdventurerConfig.BossCuratorId && isAttack)
+      {
+        BlzSetEventDamage(dmg * 0.10f);
+        if (src == AdventurerState.Hero && AdventurerState.IsHuman)
+        {
+          AdventurerUtil.FloatText(GetUnitX(dst), GetUnitY(dst), "Physical Resisted! Use [Q]!", 150, 200, 255, 1.2f);
+        }
+
+        return;
+      }
 
       // E8 / Correction C: boss with open Break Bar takes 90% less damage from EVERY source (still allow Brann procs/dismount!)
       if (barOpen)

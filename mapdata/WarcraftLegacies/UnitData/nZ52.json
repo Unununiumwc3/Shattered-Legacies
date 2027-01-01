@@ -1,0 +1,80 @@
+{
+  "OldId": "nhns",
+  "NewId": "nZ52",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Plague Rat Nest"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Undercity Sewer)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "creeps"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "ubdg",
+      "Value": 0
+    },
+    {
+      "Id": "uhpm",
+      "Value": 520
+    },
+    {
+      "Id": "udef",
+      "Value": 1
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "small"
+    },
+    {
+      "Id": "umvs",
+      "Value": 0
+    },
+    {
+      "Id": "uaen",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "uclr",
+      "Value": 105
+    },
+    {
+      "Id": "uclg",
+      "Value": 130
+    },
+    {
+      "Id": "uclb",
+      "Value": 95
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.65
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.6
+    }
+  ]
+}

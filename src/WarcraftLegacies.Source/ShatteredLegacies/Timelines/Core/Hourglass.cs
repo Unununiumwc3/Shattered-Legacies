@@ -86,6 +86,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     // 0.39.7: middle column first, then left, then right (each RowsPerColumn high, going north)
     private static void Place(player p)
     {
+      var pid = GetPlayerId(p);
+      if (_building.ContainsKey(pid))
+      {
+        return;
+      }
+
       var colIndex = _placed / RowsPerColumn; // 0 middle, 1 left, 2 right, 3 far left ...
       var row = _placed % RowsPerColumn;
       _placed++;
@@ -193,7 +199,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         }
 
         SetLimits(p, defs);
-        Place(p);
+        if (_building.ContainsKey(pid))
+        {
+          Refresh(p);
+        }
+        else
+        {
+          Place(p);
+        }
       }
 
       AiApi.Log("timelines: " + I2S(_building.Count) + " Hourglass building(s) created");

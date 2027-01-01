@@ -127,6 +127,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         return true;
       }
 
+      if (code == "OP-8a") return BirdHuntContract.Prepare(c, client, false);
+      if (code == "OP-8b") return BirdHuntContract.Prepare(c, client, true);
+      if (code == "OP-9") return RatInfestationContract.Prepare(c);
+      if (code == "OP-10") return AqTunnelSabotageContract.Prepare(c);
+
       return false;
     }
 
@@ -166,6 +171,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal static void Start(ContractInstance c)
     {
       var code = c.Def.Code;
+      if (code == "OP-8a")
+      {
+        BirdHuntContract.Start(c, false);
+        return;
+      }
+
+      if (code == "OP-8b")
+      {
+        BirdHuntContract.Start(c, true);
+        return;
+      }
+
+      if (code == "OP-9")
+      {
+        RatInfestationContract.Start(c);
+        return;
+      }
+
+      if (code == "OP-10")
+      {
+        AqTunnelSabotageContract.Start(c);
+        return;
+      }
+
       if (c.Site != "" && code != "OP-2" && code != "OP-3")
       {
         TryDig(c);
@@ -226,6 +255,24 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
     internal static void Tick(ContractInstance c, float dt)
     {
       var code = c.Def.Code;
+      if (code == "OP-8a" || code == "OP-8b")
+      {
+        BirdHuntContract.Tick(c);
+        return;
+      }
+
+      if (code == "OP-9")
+      {
+        RatInfestationContract.Tick(c);
+        return;
+      }
+
+      if (code == "OP-10")
+      {
+        AqTunnelSabotageContract.Tick(c);
+        return;
+      }
+
       if (c.Site != "" && code != "OP-2" && code != "OP-3")
       {
         // another dig was still open, or this one was given up: it starts as soon as nothing else is dug
@@ -558,6 +605,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         {
           ContractEffects.RevealHome(client, Player(c.AggressorSlot), 60f);
         }
+      }
+      else if (code == "OP-8a" || code == "OP-8b")
+      {
+        return BirdHuntContract.Reward(c, client);
+      }
+      else if (code == "OP-9")
+      {
+        return RatInfestationContract.Reward(c, client);
+      }
+      else if (code == "OP-10")
+      {
+        return AqTunnelSabotageContract.Reward(c, client);
       }
       else
       {

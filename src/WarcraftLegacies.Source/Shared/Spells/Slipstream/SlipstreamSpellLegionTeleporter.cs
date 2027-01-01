@@ -86,8 +86,7 @@ public sealed class SlipstreamSpellLegionTeleporter : Spell
   /// <inheritdoc/>
   public override void OnStartCast(unit caster, unit target, Point targetPoint)
   {
-    caster.IssueOrder("stop");
-    Refund(caster);
+    // [SL] 0.89.5: WL 4.8.2 unconditionally ordered "stop" + Refund here before OnCast could run, breaking A0UB/A0UC.
   }
 
   private void Refund(unit whichUnit)

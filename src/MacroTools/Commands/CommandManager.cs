@@ -75,15 +75,73 @@ public static class CommandManager
   /// <summary>Creates a dummy quest that players can read to see the available commands.</summary>
   public static void CreateInfoQuest()
   {
+    // [SL] 0.89.5: group Commands and Cheats cleanly into readable paragraphs in F9.
     var commandQuest = quest.Create();
     commandQuest.SetTitle(Loc.Get("Commands"));
     commandQuest.SetIcon(@"ReplaceableTextures\CommandButtons\BTNDizzy.blp");
     commandQuest.IsEnabled = true;
     commandQuest.IsRequired = false;
-    var description = _registeredCommands.Where(x => x.Type == CommandType.Normal).Aggregate("",
-      (current, command) => $"{current} -{command.CommandText}: {Loc.Get(command.Description)}\n");
 
-    commandQuest.SetDescription(description);
+    var normalDesc = "|cffffcc00=== Player Commands ===|r\n";
+    foreach (var command in _registeredCommands)
+    {
+      if (command.Type == CommandType.Normal)
+      {
+        normalDesc += $"-{command.CommandText}: {Loc.Get(command.Description)}\n";
+      }
+    }
+
+    normalDesc += "\n|cffffcc00=== Bot & Match Controls ===|r\n"
+      + "-autopilot on|off|full|noheroes: toggle fair autopilot helpers\n"
+      + "-questtext on|off: toggle story/quest chatter\n"
+      + "-heroes: compact hero roster summary\n"
+      + "-version: show map build version\n";
+    commandQuest.SetDescription(normalDesc);
+
+    var cheatQuest = quest.Create();
+    cheatQuest.SetTitle(Loc.Get("Cheats & Debug"));
+    cheatQuest.SetIcon(@"ReplaceableTextures\CommandButtons\BTNControlMagic.blp");
+    cheatQuest.IsEnabled = true;
+    cheatQuest.IsRequired = false;
+
+    var resCheats = "";
+    var unitCheats = "";
+    var mapCheats = "";
+    foreach (var command in _registeredCommands)
+    {
+      if (command.Type != CommandType.Cheat)
+      {
+        continue;
+      }
+
+      var line = $"-{command.CommandText}: {Loc.Get(command.Description)}\n";
+      var key = command.CommandText.ToLower();
+      if (key == "gold" || key == "food" || key == "god" || key == "nocd" || key == "skipturns" || key == "time" || key == "vision")
+      {
+        resCheats += line;
+      }
+      else if (key == "level" || key == "hp" || key == "mp" || key == "mana" || key == "addspell"
+               || key == "removeallabilities" || key == "getunitabilities" || key == "getunitcurrentorder"
+               || key == "spawn" || key == "destroy" || key == "remove" || key == "permakill" || key == "pause" || key == "tele")
+      {
+        unitCheats += line;
+      }
+      else
+      {
+        mapCheats += line;
+      }
+    }
+
+    var cheatDesc = "|cffffcc00=== Economy, Time & God Mode ===|r\n" + resCheats
+      + "\n|cffffcc00=== Selected Units & Heroes ===|r\n" + unitCheats
+      + "\n|cffffcc00=== Factions, Quests & Map ===|r\n" + mapCheats
+      + "\n|cffffcc00=== Debug Testkit (-testkit <topic>) ===|r\n"
+      + "-testkit help: list all valid subcommands (typos never spawn units)\n"
+      + "-testkit kits | items | foes | flyers | dalaran | council | marrowgar\n"
+      + "-testkit brann | kit30 | qline | birds | rats | mole | aqtunnel | arena curator | flesh\n"
+      + "-testkit boss b1|b2|b3|b4|b11|b12 | dig <site> | mount | gryphon | sounds\n"
+      + "-testkit 30 heroes|units|themes|shop|keep\n";
+    cheatQuest.SetDescription(cheatDesc);
   }
 
   private static bool EnteredCommandEndsWithSpaceOrNothing(Command command, string enteredChatString)

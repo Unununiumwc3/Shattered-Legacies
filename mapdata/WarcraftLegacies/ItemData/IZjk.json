@@ -1,0 +1,58 @@
+{
+  "OldId": "ches",
+  "NewId": "IZjk",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Harbor Master's Seal"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 500
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNRingLionHead.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Harbor Master's Seal"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Swallowed customs seal recovered from a coastal albatross. Deliver to the hiring faction -- or any rival hero can fence it at a shop for 250 gold!"
+    }
+  ]
+}

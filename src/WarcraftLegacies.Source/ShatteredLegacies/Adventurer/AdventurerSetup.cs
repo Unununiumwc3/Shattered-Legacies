@@ -86,6 +86,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         JournalStop2.Setup();
         HuntDirector.Setup();
         BrannDungeons.Setup();
+        BrannArena.Setup();
+        RatInfestationContract.EnsureSewerGates();
         ObelisksAndKey.Setup();
         Oath.Setup();
         TombAndSide.Setup();

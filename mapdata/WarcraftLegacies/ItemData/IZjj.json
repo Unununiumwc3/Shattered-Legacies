@@ -1,0 +1,58 @@
+{
+  "OldId": "ches",
+  "NewId": "IZjj",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Coded Courier Dispatch"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 500
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNScroll.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Coded Courier Dispatch"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Intercepted enemy war cipher recovered from a Kalimdor courier raven. Deliver to the hiring faction -- or any rival hero can fence it at a shop for 250 gold!"
+    }
+  ]
+}

@@ -109,6 +109,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int GyrocopterUnitId;
     internal static int SteelTrapUnitId;
     internal static int ArcanePylonUnitId;
+    // 0.89.5: Minigame & Void Arena units
+    internal static int FlockRavenId;
+    internal static int FlockAlbatrossId;
+    internal static int RatNestId;
+    internal static int PlagueRatId;
+    internal static int DuneBurrowerId;
+    internal static int BossCuratorId;
+    internal static int AstralFlareId;
+    internal static int VaultRuneId;
 
     internal static int BlunderbussId;
     internal static int FlashPowderAbilId;
@@ -154,6 +163,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int FeignDeathAbilId;
     internal static int BannerAuraAbilId;
     internal static int StarterTrinketAbilId;
+    internal static int BirdFleshAbilId;
+    internal static int RatPestilenceAbilId;
+    internal static int AqWorkforceUpgId;
 
     // 0.89.2: buildings with buttons (Brann/CommandButtons.cs)
     internal static int BoardUnitId;
@@ -180,6 +192,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int TidestoneItemId;
     internal static int CoreBehemothId;
     internal static int CoreImmoltharId;
+    internal static int CoreCuratorId;
+    internal static int BirdFleshItemId;
+    internal static int CodedDispatchItemId;
+    internal static int HarborSealItemId;
     internal static int[] CoreIds; // 0.89.1: every item that counts as a boss core
     internal static int[] RelicItemIds;
 
@@ -236,6 +252,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       GyrocopterUnitId = FourCC("hZjp");
       SteelTrapUnitId = FourCC("hZjq");
       ArcanePylonUnitId = FourCC("hZjr");
+      FlockRavenId = FourCC("nZ51");
+      FlockAlbatrossId = FourCC("nZ57");
+      RatNestId = FourCC("nZ52");
+      PlagueRatId = FourCC("nZ53");
+      DuneBurrowerId = FourCC("nZ56");
+      BossCuratorId = FourCC("nZ58");
+      AstralFlareId = FourCC("nZ59");
+      VaultRuneId = FourCC("hZ53");
 
       BlunderbussId = FourCC("AZj0");
       FlashPowderAbilId = FourCC("AZj1");
@@ -281,6 +305,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       FeignDeathAbilId = FourCC("AZ7n");
       BannerAuraAbilId = FourCC("AZjo");
       StarterTrinketAbilId = FourCC("AZ7c");
+      BirdFleshAbilId = FourCC("AZ7o");
+      RatPestilenceAbilId = FourCC("AZ7p");
+      AqWorkforceUpgId = FourCC("RZ72");
 
       BoardUnitId = FourCC("hZ50");
       OfficeUnitId = FourCC("hZ51");
@@ -306,7 +333,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       TidestoneItemId = FourCC("IZje");
       CoreBehemothId = FourCC("IZjf");
       CoreImmoltharId = FourCC("IZjh");
-      CoreIds = new[] { CoreIronayaId, CoreStitchesId, CoreThermapluggId, CoreBehemothId, CoreImmoltharId };
+      CoreCuratorId = FourCC("IZjl");
+      BirdFleshItemId = FourCC("IZji");
+      CodedDispatchItemId = FourCC("IZjj");
+      HarborSealItemId = FourCC("IZjk");
+      CoreIds = new[] { CoreIronayaId, CoreStitchesId, CoreThermapluggId, CoreBehemothId, CoreImmoltharId, CoreCuratorId };
       RelicItemIds = new[]
       {
         FourCC("IZj1"), FourCC("IZj2"), FourCC("IZj3"), FourCC("IZj4"),

@@ -255,18 +255,18 @@ eZo1	main	used	building	Corrupted Tree of Ages	(Satyrs T2)	ncta	nightelf	buildin
 eZrj	main	used	unit	Dryad	(Refugee, Druids)	edry	nightelf	units\nightelf\Dryad\Dryad	stock	ReplaceableTextures\CommandButtons\BTNDryad.blp	-	oZq5	-	-	-	-	A13W,ACrk,Aien,Ault	RZrj
 eZrk	main	used	unit	Archer	(Refugee, Sentinels / The Exodar)	earc	nightelf	units\nightelf\Archer\Archer	stock	ReplaceableTextures\CommandButtons\BTNArcher.blp	-	oZq5	-	-	-	-	A06G,Aegr,Aien,Ault,S003,SACS	RZrk
 eZx0	main	used	unit	Direhorn	(troll)	emtg	orc	war3mapImported\DireHornGreen.mdl	main	ReplaceableTextures\CommandButtons\BTNDirehornIconFirst.blp	-	oZx7	-	-	-	-	AZx5,Aien,Arsk	oZx2
-eaoe	main	used	building	Ancient of Lore	(Druids Magic)	eaoe	nightelf	buildings\nightelf\AncientOfLore\AncientOfLore	stock	ReplaceableTextures\CommandButtons\BTNAncientOfLore.blp	Druids	ewsp	edcm,edoc,emtg	-	Redc,Rers	-	Aro1	etoa,e010
-eaom	main	used	building	Ancient of War	(Druids Barracks)	eaom	nightelf	buildings\nightelf\AncientOfWar\AncientOfWar	stock	ReplaceableTextures\CommandButtons\BTNAncientOfTheEarth.blp	Druids	ewsp	e012,edry,n05H	-	R00A,R046,R047,R048	-	Aro1	-
-eaow	main	used	building	Ancient of Wind	(Druids Specialist)	eaow	nightelf	buildings\nightelf\AncientOfWind\AncientOfWind	stock	ReplaceableTextures\CommandButtons\BTNAncientOfTheMoon.blp	Druids	ewsp	edot,efdr,n065	-	R015,R02G,R09V,Redt	-	Aro1	etoa
+eaoe	main	used	building	Ancient of Lore	(Druids Magic)	eaoe	nightelf	buildings\nightelf\AncientOfLore\AncientOfLore	stock	ReplaceableTextures\CommandButtons\BTNAncientOfLore.blp	Druids	ewsp,nZ59	edcm,edoc,emtg	-	Redc,Rers	-	Aro1	etoa,e010
+eaom	main	used	building	Ancient of War	(Druids Barracks)	eaom	nightelf	buildings\nightelf\AncientOfWar\AncientOfWar	stock	ReplaceableTextures\CommandButtons\BTNAncientOfTheEarth.blp	Druids	ewsp,nZ59	e012,edry,n05H	-	R00A,R046,R047,R048	-	Aro1	-
+eaow	main	used	building	Ancient of Wind	(Druids Specialist)	eaow	nightelf	buildings\nightelf\AncientOfWind\AncientOfWind	stock	ReplaceableTextures\CommandButtons\BTNAncientOfTheMoon.blp	Druids	ewsp,nZ59	edot,efdr,n065	-	R015,R02G,R09V,Redt	-	Aro1	etoa
 earc	main	used	unit	Archer	(Sentinels)	earc	nightelf	units\nightelf\Archer\Archer	stock	ReplaceableTextures\CommandButtons\BTNArcher.blp	Sentinels	e00L	-	-	-	-	A06G,Aegr,Aien,Ault,S003,SACS	-
-eate	main	used	building	Altar of Elders	(Druids Altar)	eate	nightelf	buildings\nightelf\AltarOfElders\AltarOfElders	stock	ReplaceableTextures\CommandButtons\BTNAltarOfElders.blp	Druids	ewsp	E00A,EZa1,Ecen,H04U	-	-	-	-	-
+eate	main	used	building	Altar of Elders	(Druids Altar)	eate	nightelf	buildings\nightelf\AltarOfElders\AltarOfElders	stock	ReplaceableTextures\CommandButtons\BTNAltarOfElders.blp	Druids	ewsp,nZ59	E00A,EZa1,Ecen,H04U	-	-	-	-	-
 ebal	main	used	unit	Glaive Thrower	(Sentinels)	ebal	nightelf	units\nightelf\Ballista\Ballista	stock	ReplaceableTextures\CommandButtons\BTNGlaiveThrower.blp	Sentinels	e00L	-	-	-	-	Aimp,Ault	-
 echm	main	used	unit	Chimaera	(Sentinels)	echm	nightelf	units\nightelf\Chimaera\Chimaera	stock	ReplaceableTextures\CommandButtons\BTNChimaera.blp	Sentinels	edos	-	-	-	-	A0JA,Acor,Alit,Ault	R09X
 edcm	main	used	unit	Bear	(Bear Form)	edcm	nightelf	units\nightelf\DruidoftheClaw\DruidoftheClaw	stock	ReplaceableTextures\CommandButtons\BTNBearForm.blp	Druids	eaoe	-	-	-	-	A0CR,Aien,Aroa,Ault	Redc
-eden	main	used	building	Den of Wonders	(Sentinels Shop)	eden	nightelf	DenOfWonders.mdl	main	ReplaceableTextures\CommandButtons\BTNGoldMine.blp	Sentinels	ewsp	-	-	-	-	Aall,Apit	-
-edob	main	used	building	Hunter's Hall	(Sentinels Research)	edob	nightelf	buildings\nightelf\HuntersHall\HuntersHall	stock	ReplaceableTextures\CommandButtons\BTNHuntersHall.blp	Sentinels	ewsp	-	-	R006,R00C,R04R,R064,R09X,Reuv,Rews,Rhar,Rhme	-	-	-
+eden	main	used	building	Den of Wonders	(Sentinels Shop)	eden	nightelf	DenOfWonders.mdl	main	ReplaceableTextures\CommandButtons\BTNGoldMine.blp	Sentinels	ewsp,nZ59	-	-	-	-	Aall,Apit	-
+edob	main	used	building	Hunter's Hall	(Sentinels Research)	edob	nightelf	buildings\nightelf\HuntersHall\HuntersHall	stock	ReplaceableTextures\CommandButtons\BTNHuntersHall.blp	Sentinels	ewsp,nZ59	-	-	R006,R00C,R04R,R064,R09X,Reuv,Rews,Rhar,Rhme	-	-	-
 edoc	main	used	unit	Druid of the Claw	(Druids)	edoc	nightelf	units\nightelf\DruidoftheClaw\DruidoftheClaw	stock	ReplaceableTextures\CommandButtons\BTNDruidOfTheClaw.blp	Druids	eaoe	-	-	-	-	A0LE,Aien,Aroa,Ault,YBSB	-
-edos	main	used	building	Roost	(Sentinels Specialist)	edos	nightelf	buildings\nightelf\ChimaeraRoost\ChimaeraRoost	stock	ReplaceableTextures\CommandButtons\BTNChimaeraRoost.blp	Sentinels	ewsp	e022,echm,ehpr	-	R018	-	-	n06P
+edos	main	used	building	Roost	(Sentinels Specialist)	edos	nightelf	buildings\nightelf\ChimaeraRoost\ChimaeraRoost	stock	ReplaceableTextures\CommandButtons\BTNChimaeraRoost.blp	Sentinels	ewsp,nZ59	e022,echm,ehpr	-	R018	-	-	n06P
 edot	main	used	unit	Druid of the Talon	(Druids)	edot	nightelf	units\nightelf\DruidoftheTalon\DruidoftheTalon	stock	ReplaceableTextures\CommandButtons\BTNDruidOfTheTalon.blp	Druids	eaow	-	-	-	-	A05C,A0HT,A13E,Aien,Arav,Ault	-
 edry	main	used	unit	Dryad	(Druids)	edry	nightelf	units\nightelf\Dryad\Dryad	stock	ReplaceableTextures\CommandButtons\BTNDryad.blp	Druids	eaom	-	-	-	-	A13W,ACrk,Aien,Ault	e010
 edtm	main	used	unit	Druid of the Talon	(Druids-Storm Crow)	edtm	nightelf	units\nightelf\DruidoftheTalon\DruidoftheTalon	stock	ReplaceableTextures\CommandButtons\BTNRavenForm.blp	-	-	-	-	-	-	A0HT,Aien,Arav,Ault	-
@@ -274,16 +274,16 @@ efdr	main	used	unit	Faerie Dragon	(Druids)	efdr	nightelf	units\nightelf\FaerieDr
 efon	main	used	unit	Treant	(Druids - Summoned)	efon	nightelf	units\nightelf\Ent\Ent	stock	ReplaceableTextures\CommandButtons\BTNEnt.blp	-	-	-	-	-	-	Ault	-
 ehpr	main	used	unit	Hippogryph Rider	(Sentinels)	ehpr	nightelf	units\nightelf\RiddenHippogryph\RiddenHippogryph	stock	ReplaceableTextures\CommandButtons\BTNHippogriffRider.blp	Sentinels	edos	-	-	-	-	A0HZ,Ault	R09X
 el06	main	used	unit	Superior Whirlpool	(tidal Lord)	ohwd	human	Whirlpool.mdl	main	ReplaceableTextures\CommandButtons\BTNWhirlpool.blp	-	-	-	-	-	-	Aloc,Avul,EL0X	-
-emow	main	used	building	Moon Well	(Druids Farm)	emow	nightelf	buildings\nightelf\MoonWell\MoonWell	stock	ReplaceableTextures\CommandButtons\BTNMoonWell.blp	Druids	ewsp	-	-	-	-	Ambt	-
+emow	main	used	building	Moon Well	(Druids Farm)	emow	nightelf	buildings\nightelf\MoonWell\MoonWell	stock	ReplaceableTextures\CommandButtons\BTNMoonWell.blp	Druids	ewsp,nZ59	-	-	-	-	Ambt	-
 emtg	main	used	unit	Mountain Giant	(Druids)	emtg	nightelf	units\nightelf\MountainGiant\MountainGiant	stock	ReplaceableTextures\CommandButtons\BTNMountainGiant.blp	Druids	eaoe	-	-	-	-	Aien,Arsk,Assk,Atau,Ault,SLS8	etoe
 esen	main	used	unit	Huntress	(Sentinels)	esen	nightelf	units\nightelf\Huntress\Huntress	stock	ReplaceableTextures\CommandButtons\BTNHuntress.blp	Sentinels	e00L	-	-	-	-	Aegr,Aens,Aien,Amgl,Ault,S003,TP66	edob
 eshy	main	used	building	Kaldorei Docks	(Druids / Sentinel Shipyard)	eshy	nightelf	buildings\NightElf\NightElfShipyard\NightElfShipyard	stock	ReplaceableTextures\CommandButtons\BTNNightElfShipyard.blp	Druids	ewsp	etrs,h057,h0AU,h0AV,h0B1,h0B4,h0B8,h0BA	-	-	-	-	R04R
 espv	main	used	unit	Avatar of Vengeance	(Sentinels-Maiev)	espv	nightelf	units\nightelf\SpiritOfVengeance\SpiritOfVengeance	stock	ReplaceableTextures\CommandButtons\BTNSpiritOfVengeance.blp	-	-	-	-	-	-	ACrk,Afzy,Asp1	-
 etoa	main	used	building	Tree of Ages	(Druids T2)	etoa	nightelf	buildings\nightelf\TreeofLife\TreeofLife	stock	ReplaceableTextures\CommandButtons\BTNTreeOfAges.blp	Druids	-	e00N,e03H,ewsp	-	RK01,RK02,Renb	-	Aro1,Atol,SLS9	-
 etoe	main	used	building	Tree of Eternity	(Druids T3)	etoe	nightelf	buildings\nightelf\TreeofLife\TreeofLife	stock	ReplaceableTextures\CommandButtons\BTNTreeOfEternity.blp	Druids	-	e00N,e03H,ewsp	-	RK01,RK02,Renb	-	Aro1,Atol,SLS9	eate
-etol	main	used	building	Tree of Life	(Druids T1)	etol	nightelf	buildings\nightelf\TreeofLife\TreeofLife	stock	ReplaceableTextures\CommandButtons\BTNTreeOfLife.blp	Druids	ewsp	e00N,e03H,ewsp	-	RK01,RK02,Renb	-	Aro1,Atol	-
+etol	main	used	building	Tree of Life	(Druids T1)	etol	nightelf	buildings\nightelf\TreeofLife\TreeofLife	stock	ReplaceableTextures\CommandButtons\BTNTreeOfLife.blp	Druids	ewsp,nZ59	e00N,e03H,ewsp	-	RK01,RK02,Renb	-	Aro1,Atol	-
 etra	main	used	unit	Ancient Treant	(Druids)	efon	nightelf	buildings\nightelf\AncientProtector\AncientProtector.mdl	stock	ReplaceableTextures\CommandButtons\BTNTreant.blp	-	-	-	-	-	-	A15B,Amim	-
-etrp	main	used	building	Ancient Protector	(Druids Tower)	etrp	nightelf	buildings\nightelf\AncientProtector\AncientProtector	stock	ReplaceableTextures\CommandButtons\BTNTreant.blp	Druids	ewsp	-	-	-	-	Aro2	e010
+etrp	main	used	building	Ancient Protector	(Druids Tower)	etrp	nightelf	buildings\nightelf\AncientProtector\AncientProtector	stock	ReplaceableTextures\CommandButtons\BTNTreant.blp	Druids	ewsp,nZ59	-	-	-	-	Aro2	e010
 etrs	main	used	unit	Night Elf Transport Ship	(Druids-Sentinels)	etrs	nightelf	war3mapImported\Unit_NightElfTransportShip.mdl	main	ReplaceableTextures\CommandButtons\BTNTransportShip2.blp	Druids,Illidan,Sentinels,Skywall,The Exodar	e011,e020,eshy,h07X,o059	-	-	-	-	Sch5,Sdro,Slo3	R04R
 etrt	main	used	unit	Treant	(Druids)	efon	nightelf	units\nightelf\Ent\Ent	stock	ReplaceableTextures\CommandButtons\BTNEnt.blp	-	-	-	-	-	-	Amim	-
 etrw	main	used	unit	Tree of Renewal	(Druids)	ohwd	orc	war3mapImported\Tree_AshenTree4.mdl	main	ReplaceableTextures\CommandButtons\BTNTreeOfRenewal.blp	-	-	-	-	-	-	A157,A158,Amim	-
@@ -626,6 +626,7 @@ hEAE	main	used	unit	Greater Air Elemental	(Skywall-ertan)	hwt3	naga	war3mapImpor
 hZ50	main	used	building	Contract Board	(Brann)	nmrk	human	buildings\other\Marketplace\Marketplace	stock	ReplaceableTextures\CommandButtons\BTNSpellBookBLS.blp	-	-	-	-	-	-	Avul	-
 hZ51	main	used	building	League Office	(Brann)	nmrk	human	buildings\human\ArcaneVault\ArcaneVault.mdl	stock	ReplaceableTextures\CommandButtons\BTNArcaneVault.blp	-	-	-	-	-	-	Avul	-
 hZ52	main	used	building	League Smith	(Brann)	nmrk	human	Units\Creeps\HeroTinker\HeroTinker.mdl	stock	ReplaceableTextures\CommandButtons\BTNHeroTinker.blp	-	-	-	-	-	-	Aall,Apit,Asid,Avul	-
+hZ53	main	used	building	Vault Exit Rune	(Brann Void Arena)	ncop	human	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	Avul	-
 hZa3	main	used	unit	Captain Falric	(Arthas Summon)	hcth	human	Royal Paladin.mdl	main	ReplaceableTextures\CommandButtons\BTNCaptainFalric.blp	-	-	-	-	-	-	Aihn	-
 hZa4	main	used	unit	Captain Marwyn	(Arthas Summon)	hcth	human	war3mapImported\LordaeronMarwyn.mdx	main	ReplaceableTextures\CommandButtons\BTNTheCaptain.blp	-	-	-	-	-	-	Aihn	-
 hZb0	main	used	building	Coral Forge	(Nzoth)	hlum	naga	war3mapImported\OceanReef1_2.mdl	main	ReplaceableTextures\CommandButtons\BTNOceanReef.blp	-	nZbe	-	-	R04R,R09X,RZb6,Rhar,Rhme	-	Arlm	-
@@ -927,7 +928,7 @@ n056	main	used	unit	Fire Elemental	(Dagran summon level 4)	nlv1	human	Units\Cree
 n057	main	used	unit	White Wolf	(Gilneas - Tess)	nwwd	human	units\creeps\WhiteWolf\WhiteWolf	stock	ReplaceableTextures\CommandButtons\BTNTimberWolf.blp	-	-	-	-	-	-	ACct	-
 n058	main	used	unit	Fel Crossbowman	(Fel)	nftr	orc	war3mapImported\FelOrc_Crossbowman.mdl	main	ReplaceableTextures\CommandButtons\BTNFelOrcCrossbow.blp	Fel Horde	o02W	-	-	-	-	A0EH,A0I8,Absk,Aion	o031
 n059	main	used	unit	Fel Hound	(Fel-Portal)	nfel	orc	units\demon\felhound\felhound	stock	ReplaceableTextures\CommandButtons\BTNFelHound.blp	-	-	-	-	-	-	A06Y,A07C,Afbk,Aion	-
-n05A	main	used	building	Temple of Ahn'Qiraj	(Cthun Other)	nntt	naga	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNBlackCitadel.blp	-	-	o000,u019	-	RZa6,RZo2	-	LEca	-
+n05A	main	used	building	Temple of Ahn'Qiraj	(Cthun Other)	nntt	naga	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNBlackCitadel.blp	-	-	o000,u019	-	RZ72,RZa6,RZo2	-	LEca	-
 n05B	main	used	unit	Felguard	(Fel-Portal)	nfgu	orc	units\demon\Felgaurd\Felgaurd	stock	ReplaceableTextures\CommandButtons\BTNFelGuard.blp	-	-	-	-	-	-	A020,A070,A0CH,Aion	-
 n05C	main	used	building	Gadgetzan	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NR	-
 n05D	main	used	unit	Infernal	(Fel-Portal-Eye of Sargeras)	ninf	orc	units\demon\Infernal\Infernal	stock	ReplaceableTextures\CommandButtons\BTNInfernal.blp	-	-	-	-	-	-	ACmi,ACrk,ANpi	-
@@ -1173,6 +1174,13 @@ nTFW	main	used	building	Throne of the Four Winds	-	ncop	creeps	buildings\other\C
 nTWL	main	used	building	Twilight Landing	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0MW	-
 nVXP	main	used	building	The Vortex Pinnacle	-	ncop	creeps	buildings\other\CircleOfPower\CircleOfPower	stock	ReplaceableTextures\CommandButtons\BTNCOP.blp	-	-	-	-	-	-	A0NS	-
 nZ50	main	used	unit	Regional Militia	(League, bow)	earc	human	units\nightelf\Archer\Archer	stock	ReplaceableTextures\CommandButtons\BTNArcher.blp	-	-	-	-	-	-	-	-
+nZ51	main	used	unit	Wild Raven	(Kalimdor Flock)	nalb	creeps	war3mapImported\Raven.mdx	main	ReplaceableTextures\CommandButtons\BTNRavenForm.blp	-	-	-	-	-	-	Awan	-
+nZ52	main	used	unit	Plague Rat Nest	(Undercity Sewer)	nhns	creeps	buildings\other\HarpyNest\HarpyNest	stock	ReplaceableTextures\CommandButtons\BTNGenericCreepBuilding.blp	-	-	-	-	-	-	-	-
+nZ53	main	used	unit	Plague Rat	(Undercity Sewer)	nrat	creeps	units\critters\Rat\Rat	stock	ReplaceableTextures\CommandButtons\BTNYouDirtyRat!.blp	-	-	-	-	-	-	AZ7p	-
+nZ56	main	used	unit	Aqir Dune Burrower	(Tunnel Scout)	ndwm	creeps	units\critters\DuneWorm\DuneWorm	stock	ReplaceableTextures\CommandButtons\BTNDuneWorm.blp	-	-	-	-	-	-	-	-
+nZ57	main	used	unit	Harbor Albatross	(EK Flock)	nalb	creeps	units\critters\Albatross\Albatross	stock	ReplaceableTextures\CommandButtons\BTNSeagull.blp	-	-	-	-	-	-	Awan	-
+nZ58	main	used	unit	The Curator	(Void Vault Boss)	ngst	creeps	units\creeps\RockGolem\RockGolem	stock	ReplaceableTextures\CommandButtons\BTNStoneGolem.blp	-	-	-	-	-	-	-	-
+nZ59	main	used	unit	Astral Flare	(Curator Shield)	ewsp	creeps	units\nightelf\Wisp\Wisp	stock	ReplaceableTextures\CommandButtons\BTNWisp.blp	-	-	-	eaoe,eaom,eaow,eate,eden,edob,edos,emow,etol,etrp	-	-	-	-
 nZa1	main	used	unit	Corrupted Wisp	(Satyrs Worker)	ewsp	nightelf	units\creeps\CorruptedEnt\CorruptedEnt	stock	ReplaceableTextures\CommandButtons\BTNCorruptedEnt.blp	-	eZa2,eZo0,eZo1,oZs0	-	eZa3,eZa4,eZa5,eZo0	-	-	Aren	-
 nZa2	main	used	unit	Corrupted Ent	(Satyrs)	nenc	creeps	units\creeps\CorruptedEnt\CorruptedEnt	stock	ReplaceableTextures\CommandButtons\BTNCorruptedEnt.blp	-	eZa4	-	-	-	-	-	RZa5
 nZa3	main	used	building	Void Rift	(Dimensius)	nbsm	human	war3mapImported\BlackEmpireSiphoningCrystal.mdl	main	ReplaceableTextures\CommandButtons\BTNEtherealFormOn.blp	-	-	-	-	-	-	AZa3	-
@@ -2166,9 +2174,9 @@ u01N	main	used	building	Altar of Destruction	(Legion Altar)	uaod	undead	war3mapI
 u01Q	main	used	building	Improved Crystal Protector	(Draenei Tower 2)	uzg1	orc	war3mapImported\DraeneiTower.mdl	main	ReplaceableTextures\CommandButtons\BTNDraeneiSpiritTower.blp	The Exodar	-	-	-	-	-	-	o053
 u01T	main	used	unit	Herald	(Creep)	unec	orc	war3mapImported\HeraldOfTwilight.mdl	main	ReplaceableTextures\CommandButtons\BTNOrcWarlock.blp	-	o03E	-	-	-	-	A08F,A0AR,A0O5,Aion	-
 u01U	main	used	building	Control Point Defender	(Legion)	uzg1	undead	war3mapImported\ZigguratDemonV1_05.mdl	main	ReplaceableTextures\CommandButtons\BTNDemonZigguratUpgrade.blp	-	-	-	-	-	-	A0ZO	n040
-u020	main	used	building	Monument	(Cthun T1)	unpl	undead	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNCthunT1.blp	Ahn'qiraj	u019	o000,u019	-	R003,RDBD,RZo2	-	A0RU,A0YA	-
-u021	main	used	building	Ruined Temple	(Cthun T2)	unp1	undead	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNCthunT1.blp	Ahn'qiraj	-	o000,u019	-	R003,RDBD,RZo2	-	A0RU,A0YA	-
-u022	main	used	building	Nexus	(Cthun T3)	unp2	undead	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNCthunT3.blp	Ahn'qiraj	-	o000,u019	-	R003,RDBD,RZo2	-	A0RU,A0YA	u01F
+u020	main	used	building	Monument	(Cthun T1)	unpl	undead	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNCthunT1.blp	Ahn'qiraj	u019	o000,u019	-	R003,RDBD,RZ72,RZo2	-	A0RU,A0YA	-
+u021	main	used	building	Ruined Temple	(Cthun T2)	unp1	undead	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNCthunT1.blp	Ahn'qiraj	-	o000,u019	-	R003,RDBD,RZ72,RZo2	-	A0RU,A0YA	-
+u022	main	used	building	Nexus	(Cthun T3)	unp2	undead	war3mapImported\CthunTownHallAll.mdl	main	ReplaceableTextures\CommandButtons\BTNCthunT3.blp	Ahn'qiraj	-	o000,u019	-	R003,RDBD,RZ72,RZo2	-	A0RU,A0YA	u01F
 u024	main	used	unit	Undead Vrykul	(Scourge)	uske	undead	war3mapImported\UndeadVrykul.mdl	main	ReplaceableTextures\CommandButtons\BTNSkeletonBrute.blp	-	-	-	-	-	-	A0PI	-
 u028	main	used	building	Control Point Defender	(Scourge)	uzg1	undead	buildings\undead\Ziggurat\Ziggurat	stock	ReplaceableTextures\CommandButtons\BTNZigguratUpgrade.blp	-	-	-	-	-	-	A0ZO	ugrv
 u029	main	used	unit	Stygian Hulk	(Nzoth)	uabo	naga	war3mapImported\Blind Beast.mdl	main	ReplaceableTextures\CommandButtons\BTNBlindBeast.blp	Black Empire	n0AX	-	-	-	-	ABES,Aiun	n0AS

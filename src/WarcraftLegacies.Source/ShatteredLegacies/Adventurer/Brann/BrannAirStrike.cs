@@ -37,6 +37,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
     private static float[] GyroLaneOffsets = { -280f, -140f, 0f, 140f, 280f };
 
     internal static List<TrapEntry> Traps = new();
+    internal static float TemperedSpringsUntil;
     private static List<BleedEntry> _bleeds = new();
     private static List<effect> _activeEffects = new();
     private static AiRepeat _tickTask;
@@ -98,6 +99,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       if (lvl > TrapBurst.Length) lvl = TrapBurst.Length;
 
       var maxTraps = BrannTalents.Has(BrannTalentDefs.CrackTheShell) ? 3 : 2;
+      if (Contracts.AqTunnelSabotageContract.HasActiveNear(caster))
+      {
+        maxTraps = 4;
+      }
+
       while (Traps.Count >= maxTraps)
       {
         var old = Traps[0];
@@ -113,15 +119,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       UnitApplyTimedLife(trapUnit, AdventurerConfig.TimedLifeBuffId, 45f);
       DestroyEffect(AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl", tx, ty));
 
+      var armDelay = AdventurerState.Clock < TemperedSpringsUntil ? 0.40f : 0.75f;
       Traps.Add(new TrapEntry
       {
         Unit = trapUnit,
         X = tx,
         Y = ty,
         Level = lvl,
-        ArmedAt = AdventurerState.Clock + 0.75f,
+        ArmedAt = AdventurerState.Clock + armDelay,
         ExpiresAt = AdventurerState.Clock + 45f,
       });
+
+      if (Contracts.AqTunnelSabotageContract.HasActiveNear(caster))
+      {
+        AdventurerUtil.Defer("brann trap mini cd", () =>
+        {
+          if (AdventurerUtil.IsAlive(caster))
+          {
+            BlzStartUnitAbilityCooldown(caster, AdventurerConfig.SteelTrapAbilId, 3.0f);
+          }
+        });
+      }
     }
 
     private static void TickTrapsAndBleeds()
@@ -156,6 +174,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         var victim = FindTrapVictim(t.X, t.Y, 120f);
         if (victim != null)
         {
+          if (Contracts.AqTunnelSabotageContract.IsActiveBurrower(victim))
+          {
+            if (t.Unit != null && GetUnitTypeId(t.Unit) != 0) RemoveUnit(t.Unit);
+            Traps.RemoveAt(i);
+            Contracts.AqTunnelSabotageContract.OnTrapSnap(victim);
+            continue;
+          }
+
           TriggerTrap(t, hero, victim);
           Traps.RemoveAt(i);
         }
@@ -195,7 +221,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       {
         GroupRemoveUnit(g, u);
         if (!AdventurerUtil.IsAlive(u) || IsUnitHidden(u) || BlzIsUnitInvulnerable(u)
-            || !IsUnitEnemy(u, AdventurerState.Owner)
+            || (!IsUnitEnemy(u, AdventurerState.Owner) && !Contracts.AqTunnelSabotageContract.IsActiveBurrower(u))
             || IsUnitType(u, UNIT_TYPE_STRUCTURE) || IsUnitType(u, UNIT_TYPE_FLYING))
         {
           continue;

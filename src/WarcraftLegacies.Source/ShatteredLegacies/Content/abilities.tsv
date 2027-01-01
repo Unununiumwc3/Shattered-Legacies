@@ -1310,6 +1310,8 @@ AZ7k	main	used	EMP Shock	(Clockwork Guardian)	ANcl	-	-	creeps	ReplaceableTexture
 AZ7l	main	used	Static Field	(Clockwork Guardian)	AIsr	-	yes	other	ReplaceableTextures\CommandButtons\PASBTNStormHammer.blp	hZjm
 AZ7m	main	used	Keeper's Map	(Satchel C)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
 AZ7n	main	used	Feign Death	(Satchel V)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNAnimateDead.blp	-
+AZ7o	main	used	Eat Bird Flesh	(Brann Item)	AIh1	-	yes	other	ReplaceableTextures\CommandButtons\BTNMonsterLure.blp	IZji
+AZ7p	main	used	Sewer Pestilence	(Plague Rat)	Aap3	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNPlagueCloud.blp	nZ53
 AZa0	main	used	Corrupted Lightning	(Hakkar)	ANfl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	UZa5
 AZa1	main	used	Corrupting Presence	(Xavius)	ACim	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	HZn0
 AZa2	main	used	Corrupt Teldrassil	(Xavius)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStarfall.blp	HZn0
@@ -4057,8 +4059,8 @@ Augh	stock	used	Shade	(Icon)	Augh	-	-	undead	ReplaceableTextures\PassiveButtons\
 Ausm	stock	used	Skeletal Mastery	(Icon)	Ausm	-	-	undead	ReplaceableTextures\PassiveButtons\PASBTNSkeletonMage.blp	-
 Auuf	stock	used	Incite Unholy Frenzy	-	Auuf	-	-	undead	ReplaceableTextures\CommandButtons\BTNUnholyFrenzy.blp	-
 Avng	stock	used	Spirit of Vengeance	-	Avng	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNAvengingWatcherOn.blp	-
-Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,eZj4,eZj5,+105
-Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	-
+Avul	stock	used	Invulnerable	(Neutral)	Avul	-	-	other	-	Otch,eZj1,eZj2,eZj3,eZj4,eZj5,+106
+Awan	stock	used	Wander	(Neutral)	Awan	-	-	other	-	nZ51,nZ57
 Awh2	stock	unused	Gather	(Wisp Gold and Lumber - Ancient Spirits)	Awh2	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	-
 Awha	stock	used	Gather	(Wisp Gold and Lumber)	Awha	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNGatherGold.blp	nZy3
 Awrg	stock	unused	War Stomp	(Neutral Hostile 3), (Neutral Hostile)	Awrg	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSeaGiantWarStomp.blp	-

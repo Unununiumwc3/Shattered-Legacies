@@ -52,6 +52,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         return;
       }
 
+      // 0.89.5: During Bird Hunt contracts, Survey flashes the target bird briefly if within 1000 range
+      if (Contracts.BirdHuntContract.OnSurveyPulse(hero))
+      {
+        return;
+      }
+
       var hx = GetUnitX(hero);
       var hy = GetUnitY(hero);
       var hasTarget = false;
@@ -191,6 +197,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
     internal static void TryDigHere(unit hero)
     {
       if (hero == null || hero != AdventurerState.Hero || _digging)
+      {
+        return;
+      }
+
+      // 0.89.5: During Bird Hunt contracts, Survey flashes the target bird briefly if within 1000 range
+      if (Contracts.BirdHuntContract.OnSurveyPulse(hero))
       {
         return;
       }

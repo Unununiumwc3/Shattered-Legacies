@@ -237,7 +237,7 @@ R09Y	main	used	Quest Completed: Return to Outland	-	Roch	demon	ReplaceableTextur
 R0A7	main	used	Escape to Theramore	(Dalaran)	Rhde	human	ReplaceableTextures\CommandButtons\BTNOldRock.blp	h002
 R0A8	main	used	Your team controls Jaina Proudmoore	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 R0A9	main	used	Quest Completed: A Feast for Our Kin	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
-R0AA	main	used	Quest Completed: Lone Wanderer	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
+R0AA	main	used	Quest Completed: Tame the Mammoths	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 R0AB	main	used	Quest Completed: Ragetotem Tribe	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 R0XZ	main	used	The Scarlet Crusade	(Lordaeron - Scarlet)	Rhde	human	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	h030,nZh0
 RBAW	main	used	Quest Completed: Ascension	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -323,6 +323,7 @@ RZ04	main	used	Far Seer Adept Training	(Orcish Horde)	Rost	orc	ReplaceableTextur
 RZ05	main	used	Airborne Toxins	(Orcish Horde)	Rolf	orc	ReplaceableTextures\CommandButtons\BTNUnstableConcoction.blp	oZx7
 RZ70	main	used	Attune the Void Gate	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNVoidWalker.blp	nZh0
 RZ71	main	used	The upgraded void gate, 3 minutes after the last change	(Hourglass condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZ72	main	used	Deploy Excavation Brood (1/3)	(Ahn'Qiraj)	Roch	creeps	ReplaceableTextures\CommandButtons\BTNCarrionScarabs.blp	n05A,u020,u021,u022
 RZZL	main	used	Quest Completed: The Emperor's Constructs	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa1	main	used	Leave the Great Alliance	(Hourglass of Fate)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHumanCaptureFlag.blp	nZh0
 RZa2	main	used	Quest Completed: Ratchet Outpost	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
@@ -330,13 +331,13 @@ RZa3	main	used	Quest Completed: The Zandalari Envoy	(Condition)	Roch	demon	Repla
 RZa4	main	used	Quest Completed: Stonemaul Champion	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa5	main	used	Quest Completed: Shaladrassil Corrupted	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa6	main	used	Fireland Invasion	(Ahn'Qiraj)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFireLandStrike.blp	n05A
-RZa7	main	used	Tempt: Whispers to the Horde	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFelOrcGrunt.blp	nZh0
+RZa7	main	used	Tempt: Whispers to the Horde	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNChaosGrunt.blp	nZh0
 RZa8	main	used	Orcish Horde weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa9	main	used	Tempt: Varimathras' Envoy	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	nZh0
 RZaa	main	used	Free Forsaken weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZab	main	used	Tempt: The Grand Crusader's Mask	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	nZh0
 RZac	main	used	Free Scarlet Crusade weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
-RZad	main	used	Accept: Embrace the Burning Blade	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFelOrcGrunt.blp	nZh0
+RZad	main	used	Accept: Embrace the Burning Blade	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNChaosGrunt.blp	nZh0
 RZae	main	used	Refuse: Defy the Legion	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThrall.blp	nZh0
 RZaf	main	used	Legion temptation received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZag	main	used	Accept: Heed Cenarius' Call	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNKeeperOfTheGrove.blp	nZh0

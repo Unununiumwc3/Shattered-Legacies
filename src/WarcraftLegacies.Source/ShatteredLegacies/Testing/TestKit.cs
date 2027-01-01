@@ -67,9 +67,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
     {
       var p = GetTriggerPlayer();
       var msg = GetEventPlayerChatString();
-      var what = msg.Length > 9 ? msg.Substring(9) : "kits";
+      var what = msg.Length > 9 ? msg.Substring(9).Trim() : "help";
       var x = GetCameraTargetPositionX();
       var y = GetCameraTargetPositionY();
+      if (what == "" || what == "help" || what == "?")
+      {
+        PrintHelp(p);
+        return;
+      }
+
       if (what == "30" || (what.Length > 3 && what.Substring(0, 3) == "30 "))
       {
         TestKit30.Run(p, what.Length > 3 ? what.Substring(3) : "", x, y); // patch 3.0
@@ -117,7 +123,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
           CreateUnit(Player(PLAYER_NEUTRAL_AGGRESSIVE), FourCC("hfoo"), x + 600f + 80f * (i % 4), y + 80f * (i / 4), 180f);
         }
       }
-      else
+      else if (what == "kits")
       {
         var heroes = Heroes();
         for (var i = 0; i < heroes.Count; i++)
@@ -143,11 +149,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
           SetUnitState(u, UNIT_STATE_MANA, GetUnitState(u, UNIT_STATE_MAX_MANA));
         }
       }
+      else
+      {
+        DisplayTimedTextToPlayer(p, 0, 0, 10, "|cffff6600Unknown -testkit command '" + what + "'.|r Nothing spawned. Type |cffffcc00-testkit help|r for valid groups.");
+        return;
+      }
 
-      DisplayTimedTextToPlayer(p, 0, 0, 10, "-testkit " + what + ": spawned (kits = WL 5.0.4 hero kits, items = "
-        + "artifacts, foes = 8 hostile footmen, flyers = unflyable-terrain test [hgry + zeppelin + Footman/Rifleman/Ensnare/Web], "
-        + "dalaran = shield, Way Gates, caster teleport, council = Wise Council heroes: learn it to level 2 by hand, "
-        + "marrowgar = level 10 Lord Marrowgar + 8 hostile footmen, 30 = everything of patch 3.0)");
+      DisplayTimedTextToPlayer(p, 0, 0, 8, "|cffffcc00-testkit " + what + ":|r spawned. Type |cffffcc00-testkit help|r for all commands.");
+    }
+
+    private static void PrintHelp(player p)
+    {
+      DisplayTimedTextToPlayer(p, 0, 0, 18,
+        "|cffffcc00=== -testkit Groups (see F9 Cheats & Debug for full list) ===|r\n"
+        + "  Map/WL: kits | items | foes | flyers | dalaran | council | marrowgar\n"
+        + "  Brann:  brann | kit30 | qline | birds | rats | mole | aqtunnel | arena curator | flesh\n"
+        + "  Bosses: boss b1|b2|b3|b4|b11|b12 | dig <site> | mount | gryphon | sounds\n"
+        + "  Patch3: 30 heroes|units|themes|shop|keep");
     }
 
     // 0.88.3: Lord Marrowgar (UZaa) at level 10 with full mana and free skill points (learn every skill to level 2+

@@ -81,6 +81,10 @@ IZje	main	used	Tidestone of Golganneth	ches	Campaign	ReplaceableTextures\Command
 IZjf	main	used	Abyssal Pearl	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZjg	main	used	Field Flask	sreg	Purchasable	ReplaceableTextures\CommandButtons\BTNPotionOfRestoration.blp	AZjm	-
 IZjh	main	used	Eye of Immol'thar	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
+IZji	main	used	Bird Flesh	phea	Purchasable	ReplaceableTextures\CommandButtons\BTNMonsterLure.blp	AZ7o	-
+IZjj	main	used	Coded Courier Dispatch	ches	Campaign	ReplaceableTextures\CommandButtons\BTNScroll.blp	-	-
+IZjk	main	used	Harbor Master's Seal	ches	Campaign	ReplaceableTextures\CommandButtons\BTNRingLionHead.blp	-	-
+IZjl	main	used	Curator's Arcane Core	ches	Campaign	ReplaceableTextures\CommandButtons\BTNGem.blp	-	-
 IZk0	main	used	Summon Engineer	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNGoblinWorker.blp	AZkh	oZkb,oZo0
 IZk1	main	used	Seeds of Regrowth	wild	Purchasable	ReplaceableTextures\CommandButtons\BTNDust.blp	AZki	oZkb,oZo0
 IZm0	main	used	Summon Cultist	ward	Purchasable	ReplaceableTextures\CommandButtons\BTNEbonBladePeasant.blp	AZm9	uZm0

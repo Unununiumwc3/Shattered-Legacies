@@ -29,7 +29,7 @@
       "Pointer": 6,
       "Id": "Ncl6",
       "Type": 3,
-      "Value": "corrosivebreath"
+      "Value": "howlofterror"
     },
     {
       "Id": "arac",
@@ -128,6 +128,12 @@
     {
       "Id": "abpx",
       "Value": 1
+    },
+    {
+      "Id": "Ncl2",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 0
     }
   ]
 }

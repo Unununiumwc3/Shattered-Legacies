@@ -45,6 +45,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
         ContractKind.OpenWork, ContractSize.Small, "", "c.op6.w", "c.op6.ok", 100, "", 11232f, -4736f, 0);
       Add("OP-7", "Behind Enemy Lines", "Read an enemy war table and get away alive (60 s sight of his capital, 10 Knowledge).",
         ContractKind.OpenWork, ContractSize.Medium, "[Unseen]", "c.op7.w", "c.op7.ok", 150, "", 12736f, 10432f, RegionsTable.NorthAlliance);
+      Add("OP-8a", "Intercepted Dispatch", "Find & shoot the Banded Courier Raven among 18 wild ravens in Kalimdor, then return the stolen scroll before rivals fence it (90 s rival hero vision + Spyglass).",
+        ContractKind.OpenWork, ContractSize.Small, "", "c.op8a.w", "c.op8a.ok", 120, "", -11840f, -2176f, RegionsTable.SouthKalimdor);
+      Add("OP-8b", "The Harbor Scavenger", "Find & shoot the Ring-Footed Albatross among 18 coastal birds in Eastern Kingdoms and return the Harbor Seal (free ship + trade income + 2 free Sea Ferry passes).",
+        ContractKind.OpenWork, ContractSize.Small, "", "c.op8b.w", "c.op8b.ok", 120, "", 8384f, -15168f, RegionsTable.SouthAlliance);
+      Add("OP-9", "Undercity Drain Purge", "Enter the Undercity Sewer Grate west of Capital City and destroy 4 Plague Rat Nests + rats (Apothecary Antitoxin & Flask refill).",
+        ContractKind.OpenWork, ContractSize.Medium, "[Poison]", "c.op9.w", "c.op9.ok", 180, "", 6336f, 8544f, RegionsTable.NorthAlliance);
+      Add("OP-10", "Collapse the Shaft", "Pin Aqir Dune Burrowers with Steel Trap [E] and shatter them with Blunderbuss [Q] (+5 min delay to AQ's Northrend tunnel, -3 min AQ bonus if failed!).",
+        ContractKind.OpenWork, ContractSize.Medium, "", "c.op10.w", "c.op10.ok", 180, "", -9920f, -14208f, RegionsTable.SouthKalimdor);
 
       Add("DW-1", "The Foundation Dig", "Dig in Swamp of Sorrows or Zul'Gurub (5 Knowledge, +5g/turn).",
         ContractKind.Dwarven, ContractSize.Small, "", "c.dw1.w", "c.dw1.ok", 75, "Swamp of Sorrows", 16576f, -14720f, RegionsTable.SouthAlliance);
@@ -228,6 +236,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       if (code == "OP-6")
       {
         return FindDistressedAlly(client) >= 0;
+      }
+
+      if (code == "OP-8a")
+      {
+        return Among(name, EvKalimdor);
+      }
+
+      if (code == "OP-8b")
+      {
+        return Among(name, EvNorth) || Among(name, EvSouth) || name == "Gilneas";
+      }
+
+      if (code == "OP-9")
+      {
+        return (Among(name, EvNorth) || Among(name, EvSouth))
+               && (Timelines.Factions.Forsaken.ForsakenUndercity.Square == null || !Timelines.Factions.Forsaken.ForsakenUndercity.Square.IsOpen);
+      }
+
+      if (code == "OP-10")
+      {
+        return turn >= 8 && ShatteredLegacies.Dungeons.AqTunnelExcavation.IsSealed;
       }
 
       return code != "OP-7" || ContractSites.EnemyCpNear(client, false) != null;

@@ -305,6 +305,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       }
 
       var cost = freeTest ? 0 : EffectiveCost(r);
+      if (cost > 0 && r.Vehicle == Ship && Contracts.BirdHuntContract.FreeSeaFerryPasses > 0)
+      {
+        Contracts.BirdHuntContract.FreeSeaFerryPasses--;
+        cost = 0;
+        Tell.NoteBrann("Used a Free Sea Ferry Pass (" + I2S(Contracts.BirdHuntContract.FreeSeaFerryPasses) + " left).");
+      }
+
       if (cost > 0 && !Favor.Pay(cost, r.Id + " travel"))
       {
         return false;

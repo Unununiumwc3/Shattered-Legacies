@@ -118,7 +118,7 @@ TEMPT_OFFERS = [
     ("OfferOrcs", "RZa7", "RZa8", (0, 1), 500, "Tempt: Whispers to the Horde",
      "Spend 500 gold to offer the weakened Orcish Horde demonic power (Burning Blade). Uses the Burning Legion's "
      "temptation slot while pending or accepted. If they refuse, the slot reopens.",
-     "Orcish Horde weakened & Legion temptation slot free", "BTNFelOrcGrunt"),
+     "Orcish Horde weakened & Legion temptation slot free", "BTNChaosGrunt"),
     ("OfferForsaken", "RZa9", "RZaa", (1, 1), 500, "Tempt: Varimathras' Envoy",
      "Spend 500 gold to activate Varimathras' coup inside the weakened free Forsaken. Uses the Burning Legion's "
      "temptation slot while pending or accepted. If they refuse, Varimathras defects to the Legion.",
@@ -135,7 +135,7 @@ TEMPT_CHOICES = [
      "Join the Burning Legion's team and break your old alliances. The Tauren and Trolls will face their own crossroads.",
      "Refuse: Defy the Legion",
      "Reject Kil'jaeden's whispers and remain true to the Horde.",
-     "Legion temptation received (90s)", "BTNFelOrcGrunt", "BTNThrall"),
+     "Legion temptation received (90s)", "BTNChaosGrunt", "BTNThrall"),
     ("D19Tauren", "RZag", "RZah", "RZai",
      "Accept: Heed Cenarius' Call",
      "Join the Night Elves' team to stand against the demonic Horde.",

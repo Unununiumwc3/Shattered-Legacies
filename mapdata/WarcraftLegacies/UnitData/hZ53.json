@@ -1,0 +1,55 @@
+{
+  "OldId": "ncop",
+  "NewId": "hZ53",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Vault Exit Rune"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Brann Void Arena)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "human"
+    },
+    {
+      "Id": "ufoo",
+      "Value": 0
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "Avul"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 0.9
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.8
+    },
+    {
+      "Id": "uclr",
+      "Value": 110
+    },
+    {
+      "Id": "uclg",
+      "Value": 210
+    },
+    {
+      "Id": "uclb",
+      "Value": 255
+    }
+  ]
+}

@@ -78,6 +78,14 @@ c.in3.w	Friendly Hermit	Say	brann	Just a few ingredients. Harmless! Nobody ever 
 c.in3.ok	Explorers' League	Note	client	It has come apart. Duskwood is burying it in several places.
 c.in7.w	Gnome Behind a Door	Say	brann	Do not open the valve! Not that valve! ... That valve!
 c.in7.ok	Explorers' League	Note	client	The gas is gone. So are most of the valves.
+c.op8a.w	Frontier Scout	Say	brann	Twenty ravens circling the mesa, and one of them carries enemy cipher-orders on its leg. Check their bands -- and mind any rival hero sniffing around the drop!
+c.op8a.ok	Explorers' League	Note	client	The cipher scroll is back in friendly hands. Their troop movements are laid bare on your map.
+c.op8b.w	Harbor Master	Say	brann	A greedy albatross swallowed the customs seal and joined a flock of twenty. Click the birds to spot the ring-footed thief -- and keep the seal away from sticky-fingered rivals!
+c.op8b.ok	Explorers' League	Note	client	The Harbor Seal is home safe. Customs are open and a freshly rigged ship joins your fleet.
+c.op9.w	Tirisfal Drain Warden	Say	brann	Plague rats are pouring from the old sewer west of Capital City. Slip through the grate into dormant Undercity and burn out their four nests before the blight spreads.
+c.op9.ok	Explorers' League	Note	client	The sewer nests are ash. Our apothecaries distilled a potent antitoxin for your forces.
+c.op10.w	Seismic Observer	Say	brann	Ahn'Qiraj's tunnel scouts are boring north toward Azjol-Nerub. Pin the burrowers with your Steel Trap and blast them with your Blunderbuss before they map a shortcut!
+c.op10.ok	Explorers' League	Note	client	Six shafts collapsed! Ahn'Qiraj's excavation to Northrend is pushed back by five minutes.
 in3.omen	Duskwood Watch	Alarm	region	Strange lights over Raven Hill. The hermit is buying thread.
 in3.out	Duskwood Watch	Alarm	region	It walks. It is made of neighbours. It is coming to Darkshire.
 in7.omen	Ironforge Scout	Alarm	region	Something ticks in Gnomeregan that should not tick.

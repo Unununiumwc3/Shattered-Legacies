@@ -1,0 +1,67 @@
+{
+  "OldId": "phea",
+  "NewId": "IZji",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Bird Flesh"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": "AZ7o"
+    },
+    {
+      "Id": "icid",
+      "Type": 3,
+      "Value": "AIh1"
+    },
+    {
+      "Id": "igol",
+      "Value": 24
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iuse",
+      "Value": 1
+    },
+    {
+      "Id": "iusa",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 1
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNMonsterLure.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Bird Flesh"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Fresh wild fowl downed by Brann. Stacks up to 10 charges. Eat to restore 150 life, or sell at any shop for 12 gold per piece."
+    }
+  ]
+}

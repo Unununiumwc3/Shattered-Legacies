@@ -80,7 +80,7 @@ def write_stock_override(folder, code, mods):
 
 
 def write_abilities():
-    # AZj0: Q -- Concussive Blunderbuss (hero ANcl, 4 levels, unit target)
+    # AZj0: Q -- Concussive Blunderbuss (hero ANcl, 4 levels, free-aim point target with distance-scaled choke)
     write_obj("AbilityData", "AZj0", "ANcl", [
         field("aher", 1), field("alev", 4), field("arlv", 1), field("alsk", 2),
         field("anam", "Concussive Blunderbuss", TEXT), field("ansf", "(Brann)", TEXT),
@@ -89,23 +89,48 @@ def write_abilities():
         field("abpx", 0), field("abpy", 2), field("arpx", 0), field("arpy", 0),
         field("ahky", "Q", TEXT), field("arhk", "Q", TEXT),
         field("aret", "Learn Concussive Blunderbuss - [|cffffcc00Level %d|r]", TEXT),
-        field("arut", "Fires a heavy explosive blunderbuss blast at a target, dealing Hero damage, 50% buckshot splash in 200 AoE, and briefly stunning the target (0.4 s units, 0.25 s heroes). Interrupts channels, shatters 1 Boss Shield pip, and triggers boss Weak Points.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown.", TEXT),
+        field("arut", "Fires a free-aim magical buckshot blast in the chosen direction. Spread scales with click distance: click close for a wide short-range fan (115% dmg), mid-range for a balanced cone (100% front / 55% behind), or far for a tight long-range slug (900 range). Front targets take full damage and a brief stun while targets behind take reduced piercing damage. Hits ground and air, shatters 1 Boss Shield pip, and can ricochet off Void Vault walls.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown.", TEXT),
         *per_level("Ncl1", [0.0] * 4, UNREAL, 1),
-        *per_level("Ncl2", [1] * 4, INT, 2),       # unit target
+        *per_level("Ncl2", [2] * 4, INT, 2),       # point target (cast anywhere without needing a unit)
         *per_level("Ncl3", [1] * 4, INT, 3),       # visible
         *per_level("Ncl4", [0.0] * 4, UNREAL, 4),
         *per_level("Ncl5", [0] * 4, INT, 5),
-        *per_level("Ncl6", ["thunderbolt"] * 4, TEXT, 6),
+        *per_level("Ncl6", ["carrionswarm"] * 4, TEXT, 6),
         *per_level("atar", ["enemies,ground,air,organic,mechanical,neutral"] * 4, TEXT),
-        *per_level("acas", [0.2] * 4, UNREAL),
-        *per_level("aran", [650.0] * 4, UNREAL),
+        *per_level("acas", [0.18] * 4, UNREAL),
+        *per_level("aran", [900.0] * 4, UNREAL),
         *per_level("acdn", [7.5, 7.0, 6.5, 6.0], UNREAL),
         *per_level("amcs", [25, 30, 35, 40], INT),
         *per_level("atp1", [f"Concussive Blunderbuss - [|cffffcc00Level {i}|r]" for i in range(1, 5)], TEXT),
         *per_level("aub1", [
-            f"Fires an explosive buckshot blast dealing {d} Hero damage (50% splash in 200 AoE) and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
+            f"Fires a free-aim magical buckshot blast dealing {d} base damage to front targets (+stun) and reduced piercing damage behind. Click close = wide short blast, mid = balanced cone, far = thin 900-range slug."
             for d in (100, 160, 220, 280)
         ], TEXT),
+    ])
+
+    # AZ7o: Eat Bird Flesh (item instant small heal, 150 HP, independent cooldown)
+    write_obj("AbilityData", "AZ7o", "AIh1", [
+        field("aher", 0), field("aite", 1), field("alev", 1),
+        field("anam", "Eat Bird Flesh", TEXT), field("ansf", "(Brann Item)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNMonsterLure.blp", TEXT),
+        field("Ihp2", 150, INT, 1, 1),
+        field("acdn", 4.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Eat Bird Flesh", TEXT, 1),
+        field("aub1", "Restores 150 hit points immediately.", TEXT, 1),
+    ])
+
+    # AZ7p: Rat Pestilence (Aap3 creep Disease Cloud, 5 DPS in 150 radius for 2 s)
+    write_obj("AbilityData", "AZ7p", "Aap3", [
+        field("aher", 0), field("alev", 1), field("arac", "creeps", TEXT),
+        field("anam", "Sewer Pestilence", TEXT), field("ansf", "(Plague Rat)", TEXT),
+        field("aart", "ReplaceableTextures\\PassiveButtons\\PASBTNPlagueCloud.blp", TEXT),
+        field("Apl1", 2.0, UNREAL, 1, 1),
+        field("Apl2", 5.0, UNREAL, 1, 2),
+        field("Apl3", 0.0, UNREAL, 1, 3),
+        field("aare", 150.0, UNREAL, 1),
+        field("atar", "ground,enemies,organic", TEXT, 1),
+        field("atp1", "Sewer Pestilence", TEXT, 1),
+        field("aub1", "Carries a foul plague haze dealing 5 damage per second to nearby living enemies.", TEXT, 1),
     ])
 
     # AZj1: W -- Flash Powder (hero ANsi AoE Disarm, 4 levels, same native disarm base as A06U Mind Confusion)
@@ -1383,6 +1408,95 @@ def write_units():
         field("usca", 2.25, REAL), field("ussc", 3.4, REAL),
     ])
 
+    # 0.89.5: Minigame & Void Arena units (nZ51..nZ59, hZ53)
+    write_obj("UnitData", "nZ51", "nalb", [
+        field("unam", "Wild Raven", TEXT), field("unsf", "(Kalimdor Flock)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 140), field("udef", 0), field("udty", "none", TEXT),
+        field("umvt", "fly", TEXT), field("umvh", 140.0, UNREAL), field("umvf", 140.0, UNREAL),
+        field("umvs", 270), field("uaen", 0), field("uabi", "Awan", TEXT),
+        field("umdl", "war3mapImported\\Raven.mdx", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNRavenForm.blp", TEXT),
+        field("usca", 1.15, REAL), field("ussc", 1.45, REAL),
+    ])
+
+    write_obj("UnitData", "nZ57", "nalb", [
+        field("unam", "Harbor Albatross", TEXT), field("unsf", "(EK Flock)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 140), field("udef", 0), field("udty", "none", TEXT),
+        field("umvt", "fly", TEXT), field("umvh", 140.0, UNREAL), field("umvf", 140.0, UNREAL),
+        field("umvs", 265), field("uaen", 0), field("uabi", "Awan", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNSeagull.blp", TEXT),
+        field("usca", 1.15, REAL), field("ussc", 1.45, REAL),
+    ])
+
+    write_obj("UnitData", "nZ52", "nhns", [
+        field("unam", "Plague Rat Nest", TEXT), field("unsf", "(Undercity Sewer)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("ubdg", 0), field("uhpm", 520), field("udef", 1), field("udty", "small", TEXT),
+        field("umvs", 0), field("uaen", 0), field("uabi", "", TEXT),
+        field("uclr", 105), field("uclg", 130), field("uclb", 95),
+        field("usca", 0.65, REAL), field("ussc", 1.6, REAL),
+    ])
+
+    write_obj("UnitData", "nZ53", "nrat", [
+        field("unam", "Plague Rat", TEXT), field("unsf", "(Undercity Sewer)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 85), field("udef", 0), field("udty", "none", TEXT),
+        field("umvs", 305), field("uaen", 1), field("ua1b", 9), field("ua1d", 1), field("ua1s", 4),
+        field("ua1c", 1.2, UNREAL), field("ua1r", 90), field("uacq", 600.0, UNREAL),
+        field("ua1g", "ground", TEXT), field("ua1t", "normal", TEXT),
+        field("uabi", "AZ7p", TEXT),
+        field("uclr", 165), field("uclg", 225), field("uclb", 140),
+        field("usca", 1.45, REAL), field("ussc", 1.05, REAL),
+    ])
+
+    write_obj("UnitData", "nZ56", "ndwm", [
+        field("unam", "Aqir Dune Burrower", TEXT), field("unsf", "(Tunnel Scout)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 240), field("udef", 2), field("udty", "medium", TEXT),
+        field("umvs", 0), field("uaen", 0), field("uabi", "", TEXT),
+        field("usca", 1.35, REAL), field("ussc", 1.5, REAL),
+    ])
+
+    # nZ58: The Curator (Anti-Physical Arcane Construct Boss inside Brann's Void Quest Arena)
+    write_obj("UnitData", "nZ58", "ngst", [
+        field("unam", "The Curator", TEXT), field("unsf", "(Void Vault Boss)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 5200), field("udef", 8), field("udty", "hero", TEXT),
+        field("ua1b", 55), field("ua1d", 2), field("ua1s", 8), field("ua1c", 1.75, UNREAL),
+        field("ua1r", 550), field("ua1t", "magic", TEXT), field("ua1w", "missile", TEXT),
+        field("ua1m", "Abilities\\Weapons\\AncestralGuardianMissile\\AncestralGuardianMissile.mdl", TEXT),
+        field("uma1", 900.0, UNREAL), field("umvs", 220),
+        field("usid", 1400), field("usin", 1200),
+        field("uabi", "", TEXT),
+        field("uico", "ReplaceableTextures\\CommandButtons\\BTNStoneGolem.blp", TEXT),
+        field("uclr", 130), field("uclg", 180), field("uclb", 255),
+        field("usca", 1.85, REAL), field("ussc", 2.8, REAL),
+    ])
+
+    # nZ59: Astral Flare (orbiting Blunderbuss-blocking minion spawned by The Curator)
+    write_obj("UnitData", "nZ59", "ewsp", [
+        field("unam", "Astral Flare", TEXT), field("unsf", "(Curator Shield)", TEXT),
+        field("urac", "creeps", TEXT), field("ufoo", 0),
+        field("uhpm", 170), field("udef", 0), field("udty", "none", TEXT),
+        field("umvs", 290), field("uaen", 1), field("ua1b", 14), field("ua1d", 1), field("ua1s", 4),
+        field("ua1c", 1.5, UNREAL), field("ua1r", 350), field("ua1t", "magic", TEXT),
+        field("ua1w", "missile", TEXT),
+        field("ua1m", "Abilities\\Weapons\\FaerieDragonMissile\\FaerieDragonMissile.mdl", TEXT),
+        field("uma1", 900.0, UNREAL), field("uabi", "", TEXT),
+        field("uclr", 140), field("uclg", 210), field("uclb", 255),
+        field("usca", 1.15, REAL), field("ussc", 1.2, REAL),
+    ])
+
+    # hZ53: Vault Portal / Exit Rune (invulnerable Circle of Power for Brann's Void Arena)
+    write_obj("UnitData", "hZ53", "ncop", [
+        field("unam", "Vault Exit Rune", TEXT), field("unsf", "(Brann Void Arena)", TEXT),
+        field("urac", "human", TEXT), field("ufoo", 0),
+        field("uabi", "Avul", TEXT), field("usca", 0.9, REAL), field("ussc", 1.8, REAL),
+        field("uclr", 110), field("uclg", 210), field("uclb", 255),
+    ])
+
 
 def write_items():
     # IZj0: Excavator's Claw (J1 reward: classic item, +3 damage, iusa=0)
@@ -1438,6 +1552,7 @@ def write_items():
         ("IZje", "Tidestone of Golganneth", "Key item dropped by Commander Sivara. Unlocks the diving bell into dormant Nazjatar for Brann alone."),
         ("IZjf", "Abyssal Pearl", "Boss core dropped by the Blackwater Behemoth. Strongest core for the Ironforge great forge."),
         ("IZjh", "Eye of Immol'thar", "Arcane demon core dropped by Immol'thar in Dire Maul. Used at the Ironforge great forge to craft any Titan item."),
+        ("IZjl", "Curator's Arcane Core", "Arcane construct core dropped by The Curator in Brann's Void Vault. Used at the Ironforge great forge to craft any Titan item."),
     ]
     for code, name, tip in cores:
         write_obj("ItemData", code, "ches", [
@@ -1465,6 +1580,39 @@ def write_items():
         field("iico", "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp", TEXT),
         field("utip", "Field Flask", TEXT),
         field("utub", "Unlosable dwarven canteen (3 sips, or 5 with League Quartermaster). Restores 200 life and 60 mana over 10 s. Taking damage interrupts the sip. Refills at any League Workshop.", TEXT),
+    ])
+
+    # IZji: Bird Flesh (0.89.5: stackable up to 10 charges; usable as small 150 HP potion or sold for 12g per piece)
+    write_obj("ItemData", "IZji", "phea", [
+        field("unam", "Bird Flesh", TEXT),
+        field("iabi", "AZ7o", TEXT),
+        field("icid", "AIh1", TEXT),
+        field("igol", 24), field("ilum", 0),
+        field("iuse", 1), field("iusa", 1), field("iper", 1), field("idro", 1), field("ipaw", 1),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNMonsterLure.blp", TEXT),
+        field("utip", "Bird Flesh", TEXT),
+        field("utub", "Fresh wild fowl downed by Brann. Stacks up to 10 charges. Eat to restore 150 life, or sell at any shop for 12 gold per piece.", TEXT),
+    ])
+
+    # IZjj / IZjk: Physical courier / harbor quest drops (deliver to client, or rival hero steals & sells for 250g!)
+    write_obj("ItemData", "IZjj", "ches", [
+        field("unam", "Coded Courier Dispatch", TEXT),
+        field("iabi", "", TEXT),
+        field("igol", 500), field("ilum", 0),
+        field("iusa", 0), field("idro", 1), field("ipaw", 1), field("iper", 0),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNScroll.blp", TEXT),
+        field("utip", "Coded Courier Dispatch", TEXT),
+        field("utub", "Intercepted enemy war cipher recovered from a Kalimdor courier raven. Deliver to the hiring faction -- or any rival hero can fence it at a shop for 250 gold!", TEXT),
+    ])
+
+    write_obj("ItemData", "IZjk", "ches", [
+        field("unam", "Harbor Master's Seal", TEXT),
+        field("iabi", "", TEXT),
+        field("igol", 500), field("ilum", 0),
+        field("iusa", 0), field("idro", 1), field("ipaw", 1), field("iper", 0),
+        field("iico", "ReplaceableTextures\\CommandButtons\\BTNRingLionHead.blp", TEXT),
+        field("utip", "Harbor Master's Seal", TEXT),
+        field("utub", "Swallowed customs seal recovered from a coastal albatross. Deliver to the hiring faction -- or any rival hero can fence it at a shop for 250 gold!", TEXT),
     ])
 
     # Retire old IZ70..IZ7b bag proxy items and AZ7c starter Flash Powder (Flash Powder is now W Hero Skill)

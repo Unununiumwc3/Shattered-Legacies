@@ -1,6 +1,8 @@
 using MacroTools.Factions;
+using MacroTools.Spells;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.Shared;
+using WarcraftLegacies.Source.Shared.Spells;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Events
 {
@@ -11,6 +13,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Events
   {
     internal static void Setup()
     {
+      // 0.89.5: h0CO Mammoth Wrangler (Tauren Tribes) uses TP07 Crippling Shout (was only registered in unused FrostwolfSpells)
+      if (!SpellRegistry.TryGetSpellByAbilityId(ABILITY_TP07_CRIPPLING_SHOUT_FROSTWOLF, out _))
+      {
+        SpellRegistry.Register(new MassAnySpell(ABILITY_TP07_CRIPPLING_SHOUT_FROSTWOLF)
+        {
+          Radius = 700,
+          DummyAbilityId = ABILITY_TP08_CRIPPLE_DUMMY,
+          DummyAbilityOrderId = ORDER_CRIPPLE,
+          SpecialEffect = @"abilities\spells\nightelf\battleroar\roarcaster.mdx",
+          CastFilter = CastFilters.IsTargetEnemyAndAliveUnits,
+          TargetType = SpellTargetType.None
+        });
+      }
+
       EliteChoices.Setup();
       TheramoreJaina.Setup();
       BossDrops.Setup();

@@ -75,7 +75,7 @@
     {
       "Id": "arut",
       "Type": 3,
-      "Value": "Fires a heavy explosive blunderbuss blast at a target, dealing Hero damage, 50% buckshot splash in 200 AoE, and briefly stunning the target (0.4 s units, 0.25 s heroes). Interrupts channels, shatters 1 Boss Shield pip, and triggers boss Weak Points.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown."
+      "Value": "Fires a free-aim magical buckshot blast in the chosen direction. Spread scales with click distance: click close for a wide short-range fan (115% dmg), mid-range for a balanced cone (100% front / 55% behind), or far for a tight long-range slug (900 range). Front targets take full damage and a brief stun while targets behind take reduced piercing damage. Hits ground and air, shatters 1 Boss Shield pip, and can ricochet off Void Vault walls.|n|cffffcc00Level 1|r - 100 damage, 7.5 s cooldown.|n|cffffcc00Level 2|r - 160 damage, 7 s cooldown.|n|cffffcc00Level 3|r - 220 damage, 6.5 s cooldown.|n|cffffcc00Level 4|r - 280 damage, 6 s cooldown."
     },
     {
       "Id": "Ncl1",
@@ -109,25 +109,25 @@
       "Id": "Ncl2",
       "Level": 1,
       "Pointer": 2,
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "Ncl2",
       "Level": 2,
       "Pointer": 2,
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "Ncl2",
       "Level": 3,
       "Pointer": 2,
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "Ncl2",
       "Level": 4,
       "Pointer": 2,
-      "Value": 1
+      "Value": 2
     },
     {
       "Id": "Ncl3",
@@ -210,28 +210,28 @@
       "Level": 1,
       "Pointer": 6,
       "Type": 3,
-      "Value": "thunderbolt"
+      "Value": "carrionswarm"
     },
     {
       "Id": "Ncl6",
       "Level": 2,
       "Pointer": 6,
       "Type": 3,
-      "Value": "thunderbolt"
+      "Value": "carrionswarm"
     },
     {
       "Id": "Ncl6",
       "Level": 3,
       "Pointer": 6,
       "Type": 3,
-      "Value": "thunderbolt"
+      "Value": "carrionswarm"
     },
     {
       "Id": "Ncl6",
       "Level": 4,
       "Pointer": 6,
       "Type": 3,
-      "Value": "thunderbolt"
+      "Value": "carrionswarm"
     },
     {
       "Id": "atar",
@@ -261,49 +261,49 @@
       "Id": "acas",
       "Level": 1,
       "Type": 2,
-      "Value": 0.2
+      "Value": 0.18
     },
     {
       "Id": "acas",
       "Level": 2,
       "Type": 2,
-      "Value": 0.2
+      "Value": 0.18
     },
     {
       "Id": "acas",
       "Level": 3,
       "Type": 2,
-      "Value": 0.2
+      "Value": 0.18
     },
     {
       "Id": "acas",
       "Level": 4,
       "Type": 2,
-      "Value": 0.2
+      "Value": 0.18
     },
     {
       "Id": "aran",
       "Level": 1,
       "Type": 2,
-      "Value": 650.0
+      "Value": 900.0
     },
     {
       "Id": "aran",
       "Level": 2,
       "Type": 2,
-      "Value": 650.0
+      "Value": 900.0
     },
     {
       "Id": "aran",
       "Level": 3,
       "Type": 2,
-      "Value": 650.0
+      "Value": 900.0
     },
     {
       "Id": "aran",
       "Level": 4,
       "Type": 2,
-      "Value": 650.0
+      "Value": 900.0
     },
     {
       "Id": "acdn",
@@ -377,25 +377,25 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Fires an explosive buckshot blast dealing 100 Hero damage (50% splash in 200 AoE) and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
+      "Value": "Fires a free-aim magical buckshot blast dealing 100 base damage to front targets (+stun) and reduced piercing damage behind. Click close = wide short blast, mid = balanced cone, far = thin 900-range slug."
     },
     {
       "Id": "aub1",
       "Level": 2,
       "Type": 3,
-      "Value": "Fires an explosive buckshot blast dealing 160 Hero damage (50% splash in 200 AoE) and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
+      "Value": "Fires a free-aim magical buckshot blast dealing 160 base damage to front targets (+stun) and reduced piercing damage behind. Click close = wide short blast, mid = balanced cone, far = thin 900-range slug."
     },
     {
       "Id": "aub1",
       "Level": 3,
       "Type": 3,
-      "Value": "Fires an explosive buckshot blast dealing 220 Hero damage (50% splash in 200 AoE) and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
+      "Value": "Fires a free-aim magical buckshot blast dealing 220 base damage to front targets (+stun) and reduced piercing damage behind. Click close = wide short blast, mid = balanced cone, far = thin 900-range slug."
     },
     {
       "Id": "aub1",
       "Level": 4,
       "Type": 3,
-      "Value": "Fires an explosive buckshot blast dealing 280 Hero damage (50% splash in 200 AoE) and stunning for 0.4 s (0.25 s on heroes). Shatters 1 Boss Shield pip."
+      "Value": "Fires a free-aim magical buckshot blast dealing 280 base damage to front targets (+stun) and reduced piercing damage behind. Click close = wide short blast, mid = balanced cone, far = thin 900-range slug."
     },
     {
       "Id": "acat",
