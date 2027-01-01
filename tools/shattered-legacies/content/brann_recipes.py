@@ -664,11 +664,15 @@ def main():
             basic_desc[code] = desc
             basic_slot[code] = slot
 
-    # Verify all 78 recipes & collect source icons
+    # Verify all 78 recipes & collect readable source icons (skip unreadable BLPs so no flat brown fallbacks happen)
     all_src_icons = []
     if SRC_BTN.exists():
         for p in sorted(SRC_BTN.glob("BTN*.blp")):
             if p.stat().st_size > 200 and not p.name.startswith("BTNRecipe_"):
+                try:
+                    read_blp(p)
+                except Exception:
+                    continue
                 all_src_icons.append((p.stem.lower(), p))
 
     IMP_BTN.mkdir(parents=True, exist_ok=True)
@@ -701,10 +705,16 @@ def main():
         else:
             base_im = Image.new("RGB", (64, 64), (80, 60, 40))
         badged = apply_recipe_badge(base_im)
-        write_blp(IMP_BTN / icon_name, np.asarray(badged, dtype=np.uint8))
-        write_blp(IMP_DIS / dis_name, make_disbtn(badged))
+        btn_path = IMP_BTN / icon_name
+        dis_path = IMP_DIS / dis_name
+        write_blp(btn_path, np.asarray(badged, dtype=np.float32) / 255.0)
+        write_blp(dis_path, make_disbtn(badged).astype(np.float32) / 255.0)
+        # Round-trip verify BLP brightness so uint8/float clipping can never whiten icons again!
+        rt = read_blp(btn_path)
+        rt_mean = float(rt[..., :3].mean())
+        assert 0.05 < rt_mean < 0.85, f"BLP {icon_name} brightness out of range: {rt_mean:.3f}"
         if len(preview_tiles) < 24:
-            preview_tiles.append(badged)
+            preview_tiles.append(Image.fromarray(np.clip(rt[..., :3] * 255.0, 0, 255).astype(np.uint8), mode="RGB"))
 
         # Build Recipe item JSON (OldId="rag1", passive inert scroll, iusa=0, no '<digit' tags!)
         comp_lines = "|n".join(f"  - {all_items[ic]} ({basic_to_ws[ic]})" for ic in ins)
@@ -724,7 +734,8 @@ def main():
                 field("unam", f"Recipe: {out_name}", TEXT),
                 field("iabi", "", TEXT),
                 field("igol", gold), field("ilum", 0),
-                field("iusa", 0), field("iper", 0), field("idro", 1), field("ipaw", 1),
+                field("iusa", 0), field("ipow", 0), field("isel", 1),
+                field("iper", 0), field("idro", 1), field("ipaw", 1),
                 field("isst", 1), field("isto", 1), field("istr", 5),
                 field("iico", f"ReplaceableTextures\\CommandButtons\\{icon_name}", TEXT),
                 field("utip", f"|cffffcc00Recipe:|r {out_name} ({fav} Favor)", TEXT),

@@ -190,9 +190,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       if (caster == AdventurerState.Hero && abil != AdventurerConfig.SaddleUpId
           && abil != AdventurerConfig.SurveyAbilId && abil != AdventurerConfig.DigHereAbilId
-          && abil != AdventurerConfig.SwitchMountAbilId && abil != AdventurerConfig.FieldFlaskAbilId)
+          && abil != AdventurerConfig.SwitchMountAbilId && abil != AdventurerConfig.FieldFlaskAbilId
+          && abil != AdventurerConfig.KeepersMapAbilId)
       {
         SaddleUp.Dismount();
+      }
+
+      if (caster == AdventurerState.Hero && FeignDeath.Active && abil != AdventurerConfig.FeignDeathAbilId
+          && abil != AdventurerConfig.KeepersMapAbilId)
+      {
+        FeignDeath.Wake(caster, false);
       }
 
       if (abil == AdventurerConfig.BlunderbussId)
@@ -264,6 +271,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         {
           AdventurerUtil.FloatText(GetUnitX(caster), GetUnitY(caster), "Gryphon unlocks via Wings of Alterac", 255, 210, 90, 2.0f);
         }
+      }
+      else if (abil == AdventurerConfig.KeepersMapAbilId)
+      {
+        EndGame.KeepersMapUi.OpenFor(AdventurerState.Owner);
+      }
+      else if (abil == AdventurerConfig.FeignDeathAbilId)
+      {
+        FeignDeath.Toggle(caster);
       }
       else if (abil == AdventurerConfig.FieldFlaskAbilId)
       {
@@ -667,6 +682,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
     private static void OnAwakenWatcher(unit caster, float x, float y)
     {
+      if (World.Waystations.HasCooldownBonus && caster != null)
+      {
+        var cdHero = caster;
+        AdventurerUtil.Defer("brann bear waystation cd", () =>
+        {
+          if (AdventurerUtil.IsAlive(cdHero))
+          {
+            var rem = BlzGetUnitAbilityCooldownRemaining(cdHero, AdventurerConfig.WatcherAbilId);
+            if (rem > 1f)
+            {
+              BlzStartUnitAbilityCooldown(cdHero, AdventurerConfig.WatcherAbilId, rem * World.Waystations.CooldownFactor());
+            }
+          }
+        });
+      }
+
       var lvl = BearTierForHero(caster);
 
       if (AdventurerUtil.IsAlive(AdventurerState.WatcherUnit))

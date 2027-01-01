@@ -17,6 +17,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       internal float X;
       internal float Y;
       internal unit Unit;
+      internal effect MarkerFx;
+      internal effect HaloFx;
       internal List<int> Route = new();
       internal List<bool> FromA = new();
     }
@@ -42,13 +44,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       for (var i = 0; i < _docks.Count; i++)
       {
         var d = _docks[i];
-        // beside the dock, not in it: workshops and heroes stand on the same spot
-        var x = d.X + 200f;
+        // 0.89.5: Place Travel Masters right at the harbor/dock coordinates (slight +110 offset only for non-harbor docks beside a workshop)
+        var isHarbor = d.Name == "Menethil Harbour" || d.Name == "Stormwind Harbour"
+                       || d.Name == "Theramore" || d.Name == "Boralus";
+        var x = isHarbor ? d.X : d.X + 140f;
         var y = d.Y;
         AdventurerUtil.FindWalkable(ref x, ref y);
         d.Unit = CreateUnit(AdventurerState.Owner, AdventurerConfig.DockMasterUnitId, x, y, 270f);
         BlzSetUnitName(d.Unit, "Travel Master (" + d.Name + ")");
         SetUnitInvulnerable(d.Unit, true);
+        // 0.89.5: Brann-only light-blue overhead marker + subtle cyan ground ring so Travel Masters are easy to spot!
+        var isOwner = GetLocalPlayer() == AdventurerState.Owner;
+        d.MarkerFx = AddSpecialEffectTarget(isOwner ? "Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl" : "", d.Unit, "overhead");
+        BlzSetSpecialEffectScale(d.MarkerFx, 1.8f);
+        BlzSetSpecialEffectColor(d.MarkerFx, 80, 210, 255);
+        d.HaloFx = AddSpecialEffect(isOwner ? "Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl" : "", x, y);
+        BlzSetSpecialEffectScale(d.HaloFx, 1.15f);
+        BlzSetSpecialEffectColor(d.HaloFx, 80, 210, 255);
         for (var k = 0; k < d.Route.Count && k < AdventurerConfig.TravelButtonIds.Length; k++)
         {
           CommandButtons.Show(d.Unit, AdventurerConfig.TravelButtonIds[k], true);
@@ -88,6 +100,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       for (var i = 0; i < _docks.Count; i++)
       {
+        if (_docks[i].MarkerFx != null)
+        {
+          DestroyEffect(_docks[i].MarkerFx);
+          _docks[i].MarkerFx = null;
+        }
+
+        if (_docks[i].HaloFx != null)
+        {
+          DestroyEffect(_docks[i].HaloFx);
+          _docks[i].HaloFx = null;
+        }
+
         if (_docks[i].Unit != null && GetUnitTypeId(_docks[i].Unit) != 0)
         {
           RemoveUnit(_docks[i].Unit);

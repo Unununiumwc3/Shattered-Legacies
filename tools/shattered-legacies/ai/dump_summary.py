@@ -1,4 +1,4 @@
-"""Condenses the bot's -dump / -autodump files of ONE game into a short markdown block for
+r"""Condenses the bot's -dump / -autodump files of ONE game into a short markdown block for
 src/WarcraftLegacies.Source/Ai/MEASUREMENTS.md, so measurements stay in the repo and a new chat can read them.
 
 Usage (from the repo root, on the copied files of CustomMapData\ShatteredLegacies; before 0.91.0 CustomMapData itself):
@@ -79,13 +79,14 @@ def parse(path):
     d["units"] = int(mu.group(1)) if mu else None
     d["orders"] = int(mu.group(2)) if mu else None
     d["mode"] = mu.group(3) if mu else "?"
-    armies, states = [], []
+    armies, states, names = [], [], {}
     for ln in d["sec"].get("BOTS", []):
         mb = re.match(r"P(\d+) (.+?) st=(\S*) .*?army=(\d+).*?food=(\d+)/(\d+)", ln)
         if mb:
             armies.append(int(mb.group(4)))
+            names[int(mb.group(1))] = mb.group(2).strip()
             states.append(f"P{mb.group(1)} {mb.group(2)} {mb.group(3)} a{mb.group(4)} f{mb.group(5)}")
-    d["armies"], d["states"] = armies, states
+    d["armies"], d["states"], d["names"] = armies, states, names
     d["teams"] = [ln for ln in d["sec"].get("TEAMS", [])[1:] if ":" in ln]
     d["load"] = d["sec"].get("LOAD", [])[1:]
     d["ab"] = ab_values(lines)  # 0.46.2
@@ -263,11 +264,35 @@ def summary(dumps, beats, note, real=None):
     if turns:
         out += ["", f"Turnarounds at {last['tag']} (0.48.3; per cause, all bots; P lines: turns / walks):", "```"] + turns + ["```"]
     out += ["", f"Bots at {last['tag']}: " + "; ".join(last["states"])]
+    bal = balance_check(dumps)
+    if bal:
+        out += ["", bal]
     for b in beats:
         notes = [line for line in b[1:] if not line.startswith("task ")]
         recent = [line for line in b[1:] if line.startswith("task ")][-3:]
         out += ["", f"Heartbeat: {b[0]}"] + [f"  {line}" for line in notes + recent]
     return "\n".join(out) + "\n"
+
+
+def balance_check(dumps):
+    """Track earliest starting-faction fallback against the >= 20 min bot-vs-bot benchmark (docs/BALANCE.md)."""
+    if len(dumps) < 2:
+        return ""
+    seen, falls = {}, []
+    for d in dumps:
+        for pid, name in sorted(d.get("names", {}).items()):
+            prev = seen.get(pid)
+            if prev is None:
+                seen[pid] = name
+            elif prev != name:
+                falls.append((d["t"], d["tag"], f"P{pid} {prev}->{name}"))
+                seen[pid] = name
+    if not falls:
+        return f"**Balance Check (`docs/BALANCE.md`)**: 0 faction falls through {dumps[-1]['tag']} (PASS >= 20m)."
+    first_t, first_tag, first_who = falls[0]
+    verdict = "PASS (>= 20m)" if first_t >= 20.0 else f"EARLY FALL (< 20m: {first_tag})"
+    listed = ", ".join(f"{tag} {who}" for _, tag, who in falls[:8])
+    return f"**Balance Check (`docs/BALANCE.md`)**: first fall at {first_tag} ({first_who}) -- {verdict}. Falls: {listed}."
 
 
 def turnaround_lines(d):

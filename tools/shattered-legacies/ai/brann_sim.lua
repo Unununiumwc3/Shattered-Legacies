@@ -355,6 +355,7 @@ end
 
 function SIM.firePlayerUnitEvent(ev, unit, extra)
   local ctx = extra or {}
+  ctx.eventId = ev
   ctx.unit = unit
   if ctx.player == nil then ctx.player = unit and unit.owner or nil end
   local snapshot = {}
@@ -423,6 +424,7 @@ end
 -- Event getters
 function GetTriggerUnit() return SIM.event.unit end
 function GetTriggerPlayer() return SIM.event.player end
+function GetTriggerEventId() return SIM.event.eventId end
 function GetDyingUnit() return SIM.event.unit end
 function GetKillingUnit() return SIM.event.killer end
 function GetAttacker() return SIM.event.attacker end
@@ -682,6 +684,8 @@ function SetUnitAnimation(u, a) if u then u.anim = a end end
 function QueueUnitAnimation(u, a) end
 function ResetUnitAnimation(u) if u then u.anim = "stand" end end
 function AddUnitAnimationProperties(u, tag, on) end
+function GetUnitDefaultPropWindow(u) return u and (u.defaultPropWindow or 60) or 60 end
+function SetUnitPropWindow(u, v) if u then u.propWindow = v end end
 function BlzSetUnitSkin(u, skin) if u then u.skinId = skin end end
 function BlzGetUnitSkin(u) return u and u.skinId or 0 end
 function BlzSetUnitName(u, n) if u then u.name = n end end
@@ -2656,8 +2660,70 @@ SIM.suites["titan"] = function()
   ADV.EndGame.TitanVoltron.ResetForTest()
 end
 
+SIM.suites["patch_0895"] = function()
+  local hero, owner = SIM.bootBrann()
+  SL.Rules.HeroBag.IsPatch3 = true
+
+  -- 1) Workshop SELL_ITEM purchase of Direct Active (Flash Powder IZ1m) + dedup against PICKUP_ITEM
+  ADV.Equipment.RecipeEngine.ResetForTest()
+  ADV.World.Workshops.Setup()
+  SetPlayerState(owner, PLAYER_STATE_RESOURCE_LUMBER, 5)
+  local fp = CreateItem(FourCC("IZ1m"), hero.x, hero.y)
+  SIM.firePlayerUnitEvent(EVENT_PLAYER_UNIT_SELL_ITEM, hero, { buyer = hero, item = fp })
+  SIM.assert(ADV.World.Favor.Get() == 4, "SELL_ITEM charges 1 Favor for Flash Powder (IZ1m)")
+  SIM.assert(not fp.removed, "Flash Powder stays in inventory/equipped (not deleted)")
+  -- Firing PICKUP_ITEM for the exact same item handle must be deduplicated (no double Favor charge!)
+  SIM.firePlayerUnitEvent(EVENT_PLAYER_UNIT_PICKUP_ITEM, hero, { item = fp })
+  SIM.assert(ADV.World.Favor.Get() == 4, "Duplicate PICKUP_ITEM after SELL_ITEM does not double-charge Favor")
+
+  -- 2) Feign Death [V]: activates pose + invulnerability, wakes cleanly
+  ADV.Brann.FeignDeath.StopAll()
+  ADV.Brann.FeignDeath.Toggle(hero)
+  SIM.assert(ADV.Brann.FeignDeath.Active == true, "FeignDeath.Toggle activates Feign Death")
+  SIM.assert(hero.invulnerable == true, "FeignDeath makes Brann invulnerable")
+  ADV.Brann.FeignDeath.Wake(hero, false)
+  SIM.assert(ADV.Brann.FeignDeath.Active == false, "FeignDeath.Wake ends Feign Death")
+  SIM.assert(hero.invulnerable == false, "FeignDeath.Wake restores vulnerability")
+
+  -- 3) One-way allied vision: allies share vision TO Brann when unsworn, NOT Brann -> allies
+  ADV.AdventurerState.SwornTeam = nil
+  ADV.Slot.Diplomacy.Refresh()
+  SIM.assert(GetPlayerAlliance(Player(0), owner, ALLIANCE_SHARED_VISION) == true, "Allies share vision to unsworn Brann")
+  SIM.assert(GetPlayerAlliance(owner, Player(0), ALLIANCE_SHARED_VISION) == false, "Unsworn Brann does not leak vision back to allies")
+
+  -- 4) Dig Here [R] digs Mimiron's Key even with no regular dig site active
+  ADV.EndGame.ObelisksAndKey.ResetForTest()
+  ADV.EndGame.ObelisksAndKey.DrawObelisksAndKey()
+  ADV.EndGame.ObelisksAndKey.ObelisksRead = 3
+  SetUnitPosition(hero, ADV.EndGame.ObelisksAndKey.KeyX, ADV.EndGame.ObelisksAndKey.KeyY)
+  ADV.Digs.Survey.TryDigHere(hero)
+  SIM.step(8.5)
+  SIM.assert(ADV.EndGame.ObelisksAndKey.HasKey == true, "Dig Here [R] finds Mimiron's Key when ObelisksRead == 3")
+
+  -- 5) Waystations + Yak setup and clean teardown (12 guides + Yak = 13 NPC units)
+  ADV.World.Waystations.ClearAll()
+  local function countLiveUnits()
+    local n = 0
+    for _, u in pairs(SIM.units) do if not u.removed then n = n + 1 end end
+    return n
+  end
+  local beforeWs = countLiveUnits()
+  ADV.World.Waystations.Setup()
+  SIM.assert(countLiveUnits() - beforeWs == 13, "12 decorative Waystations + Yak Nomad Guide spawned (13 NPCs)")
+  ADV.World.Waystations.ClearAll()
+  SIM.assert(countLiveUnits() == beforeWs, "Waystations.ClearAll removes all 13 guides cleanly")
+
+  -- 6) Storytelling Insurgencies: zero blind random spawns when Brann is inactive
+  ADV.Insurgency.InsurgencyDirector.Stop()
+  ADV.AdventurerState.Active = false
+  ADV.Insurgency.InsurgencyDirector.Setup()
+  SIM.step(12)
+  SIM.assert(ADV.Insurgency.InsurgencyDirector.Running:getCount() == 0, "No blind random insurgencies when Brann is inactive")
+  ADV.AdventurerState.Active = true
+end
+
 -- Runner
-local order = { "smoke", "repairs", "oath", "sound_map", "panel", "digs", "contracts", "bosses", "kit_equip", "titan" }
+local order = { "smoke", "repairs", "oath", "sound_map", "panel", "digs", "contracts", "bosses", "kit_equip", "titan", "patch_0895" }
 for _, name in ipairs(order) do
   local fn = SIM.suites[name]
   if fn and (requestedSuite == "all" or requestedSuite == name) then

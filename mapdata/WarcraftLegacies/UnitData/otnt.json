@@ -52,7 +52,7 @@
     {
       "Id": "utra",
       "Type": 3,
-      "Value": "vP51,vP52,vP59"
+      "Value": "vP51,oZtb,vP59"
     },
     {
       "Id": "uupt",
@@ -101,12 +101,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Chief\u0027s Lodge"
+      "Value": "Chief's Lodge"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Chief\u0027s Lodge"
+      "Value": "Chief's Lodge"
     },
     {
       "Id": "ussc",

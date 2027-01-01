@@ -74,6 +74,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         Dig.Setup();
         Workshops.Setup();
         TravelMasters.Setup();
+        Waystations.Setup();
         Cast.Setup();
         ContractEngine.Setup();
         Board.Setup();

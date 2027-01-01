@@ -28,6 +28,14 @@
       "Value": 0
     },
     {
+      "Id": "ipow",
+      "Value": 0
+    },
+    {
+      "Id": "isel",
+      "Value": 1
+    },
+    {
       "Id": "idro",
       "Value": 0
     },
@@ -48,6 +56,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Trinket (Active [D], 1 Favor): +2% Evasion. Blinds enemies within 250 for 1.5 s (60 s cd)."
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNFlash.blp"
     },
     {
       "Id": "isst",

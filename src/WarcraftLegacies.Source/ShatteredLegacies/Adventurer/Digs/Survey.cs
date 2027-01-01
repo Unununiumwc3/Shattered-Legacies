@@ -96,6 +96,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
         ty = OddJobs.TargetY;
         isOddJob = true;
       }
+      else if (EndGame.ObelisksAndKey.CanSurveyTarget(hx, hy, out var obX, out var obY, out var isKeyTarget))
+      {
+        hasTarget = true;
+        tx = obX;
+        ty = obY;
+        openSitePointer = !isKeyTarget;
+      }
 
       if (!hasTarget)
       {
@@ -220,13 +227,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Digs
 
       if (!hasTarget)
       {
+        if (EndGame.ObelisksAndKey.CanDigKeyNow())
+        {
+          EndGame.ObelisksAndKey.DigForKeyNow();
+          return;
+        }
+
         Cue.Play(Cue.Error, AdventurerState.Owner);
         AdventurerUtil.FloatText(hx, hy, Dig.HasActive && Dig.SiteRevealed ? "Site already uncovered" : "No dig active", 255, 180, 80);
         return;
       }
 
+      // If Mimiron's Key is ready to dig AND Brann is standing right on the Key spot, prioritize Key dig!
+      if (EndGame.ObelisksAndKey.CanDigKeyNow()
+          && AdventurerUtil.DistSq(hx, hy, EndGame.ObelisksAndKey.KeyX, EndGame.ObelisksAndKey.KeyY) <= 350f * 350f)
+      {
+        EndGame.ObelisksAndKey.DigForKeyNow();
+        return;
+      }
+
       var dist = SquareRoot(AdventurerUtil.DistSq(hx, hy, tx, ty));
-      if (dist <= 220f)
+      if (dist <= 220f * Waystations.DigRadiusFactor())
       {
         StartDigChannel(hero, tx, ty, isOddJob);
         return;

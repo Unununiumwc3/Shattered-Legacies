@@ -1631,3 +1631,233 @@ Heartbeat: WLAI heartbeat build=0.50.1 t=08m29s units-on-map=3253 orders/min=151
   task 8:26 legion events
   task 8:26 legion check
   ...
+
+### v0.89.4 -- 11 dumps, 10:00 .. 60:00 -- MP 1 human Brann + 18 bots Warlord (no-20261231-123910, 62m09s, 0 freezes, manual stop)
+
+**Errors (system / tick / failed / section): 1**
+- ## ERRORS (0.91.0: first TICK ERROR of every task / callback, never pushed out)
+
+A/B per game phase (per bot of each half; on | off). Phases between the dumps listed:
+
+| phase | gather: CP captures per bot | guard: idle-away orders | guard: rest orders | regroup: CP captures per bot | regroup: times entered | spread: sampled per bot | spread: stalled samples per bot |
+|---|---|---|---|---|---|---|---|
+| 0-10:00 | 0 \| 7 | 32 \| 0 | 91 \| 0 | 7 \| 7 | 0 \| 0 | 0 \| 801 | 0 \| 25 |
+| 10:00-15:00 | 0 \| 2 | 52 \| 0 | 81 \| 0 | 3 \| 1 | 0 \| 0 | 0 \| 713 | 0 \| 59 |
+| 15:00-20:00 | 0 \| 2 | 42 \| 0 | 64 \| 0 | 2 \| 2 | 0 \| 0 | 0 \| 379 | 0 \| 53 |
+| 20:00-25:00 | 0 \| 2 | 27 \| 0 | 65 \| 0 | 1 \| 2 | 0 \| 0 | 0 \| 502 | 0 \| 70 |
+| 25:00-30:00 | 0 \| 1 | 25 \| 0 | 91 \| 0 | 2 \| 2 | 0 \| 0 | 0 \| 524 | 0 \| 41 |
+| 30:00-35:00 | 0 \| 2 | 34 \| 0 | 64 \| 0 | 1 \| 1 | 1 \| 0 | 0 \| 453 | 0 \| 26 |
+| 35:00-40:00 | 0 \| 2 | 34 \| 0 | 69 \| 0 | 2 \| 3 | 0 \| 0 | 0 \| 465 | 0 \| 38 |
+| 40:00-45:00 | 0 \| 3 | 39 \| 0 | 69 \| 0 | 3 \| 3 | 0 \| 0 | 0 \| 481 | 0 \| 27 |
+| 45:00-50:00 | 0 \| 2 | 45 \| 0 | 71 \| 0 | 2 \| 1 | 0 \| 0 | 0 \| 437 | 0 \| 23 |
+| 50:00-55:00 | 0 \| 1 | 26 \| 0 | 66 \| 0 | 1 \| 1 | 0 \| 0 | 0 \| 442 | 0 \| 17 |
+| 55:00-60:00 | 0 \| 1 | 54 \| 0 | 57 \| 0 | 2 \| 0 | 1 \| 0 | 0 \| 314 | 0 \| 20 |
+
+Bots: 19, orders mode: ?.
+
+| game min | units on map | orders/min | bot armies (sum / max) | real s per game min | teams (CPs) |
+|---|---|---|---|---|---|
+| 10:00 | - | - | 1501 / 131 | - | North Alliance 22, South Alliance 28, Burning Legion 16, Horde 25, Night Elves 20, Outland 17, Old Gods 21, Explorers' League 0 |
+| 20:00 | - | - | 1183 / 165 | - | North Alliance 11, South Alliance 22, Burning Legion 33, Horde 12, Night Elves 23, Outland 22, Old Gods 42, Explorers' League 0 |
+| 30:00 | - | - | 1521 / 209 | - | South Alliance 5, Burning Legion 47, Horde 4, Night Elves 32, Outland 39, Old Gods 53, Explorers' League 0 |
+| 45:00 | - | - | 1418 / 215 | - | Observers 0, Burning Legion 29, Night Elves 4, Outland 60, Old Gods 79, Scourge Pact 22 |
+| 60:00 | - | - | 963 / 146 | - | Burning Legion 20, Outland 62, Old Gods 87, Scourge Pact 25 |
+
+LOAD at the checkpoints:
+```
+  10:00  combat 204/397 orders=0 | def-scan 0/238 | production peak 512 | wave-tick 2821/6592
+  10:00  uncounted-ops: select-ops=12202 same-access-calls=12126 | arena-push=0 plague=0
+  10:00  army orders: change=8871 idle-away=593 rest=1644 refill=599 advance=0 exit=55 | chains on issued=11631 points=54106 fallback=151 | stalled 3% of 14428 | staging on route 93, kept 88 | defence kept away (other landmass) 0 | defended by the rest (group kept its front) 0
+  10:00  groups (food group/need of army @staging): P0 57/50 of 61 @route node; P1 50/50 of 95 @route node; P2 all 58; P3 50/50 of 134 @route node; P4 69/70 of 87 @route node; P5 50/50 of 95 @route node; P6 78/80 of 109 @route node; P7 39/50 of 39 @route node; P8 50/50 of 67 @-; P9 50/50 of 83 @route node; P11 50/50 of 78 @Winterspring (10 gold/min); P12 50/50 of 73 @route node; P15 81/70 of 94 @route node; P16 50/50 of 68 @route node; P18 50/50 of 96 @route node; P19 53/50 of 53 @route node; P22 42/79 of 63 @route node; P23 28/50 of 28 @route node;
+  10:00  switches per bot (target/state, since start): P0 4/0; P1 10/0; P2 8/1; P3 14/2; P4 13/0; P5 15/4; P6 14/0; P7 11/0; P8 13/0; P9 22/0; P11 14/4; P12 13/0; P15 12/2; P16 10/2; P18 15/2; P19 9/2; P22 7/0; P23 12/2;
+  10:00  wake (0.48.5) on: sleeping creeps woken 68 in 361 checks; per bot: P1 4; P3 15; P4 8; P5 8; P6 2; P7 7; P8 11; P9 3; P11 1; P12 1; P16 4; P22 1; P23 3;
+  10:00  legion ritual (0.51, bot ritual): waiting for the Book; started 0, cancelled 0, Book given at the pedestal (bot, no level 12) 0 -- pedestal @9408,4992
+  10:00  ferries (0.50) on: 12 links; boarded 52, landed 42, voyages 6, now at sea 10 / boarding 0; route checks refused (enemy pier) 0
+  10:00  recall (0.91.0: 48 own + 24 allied max) on: calls 0, units moved 0 (allies' 0), held now 0, put back on the landing level 0; last: none
+  10:00  bot income paid since start (0.44.2, CP income WL pays only to human slots): P0 2205; P1 1548; P2 1929; P3 3688; P4 1851; P5 2540; P6 2581; P7 1548; P8 1295; P9 2769; P11 2226; P12 1859; P15 2466; P16 2389; P18 2358; P19 1623; P22 1200; P23 3876;
+  10:00  order latency (0.46, game time from order to moving, idle units): all <0.5s 43 <1s 62 <2s 32 <5s 33 <10s 26 stuck 9
+  10:00  unit budget 30 + 5/CP (army/budget, capped turns): P0 58/55 c18; P1 91/95 c11; P2 57/55 c14; P3 75/70 c19; P4 82/80 c8; P5 91/90 c14; P6 107/75 c18; P7 34/65 c0; P8 60/70 c5; P9 80/80 c14; P11 75/65 c16; P12 70/75 c17; P15 80/70 c16; P16 62/60 c16; P18 90/90 c14; P19 59/55 c11; P22 56/55 c16; P23 67/70 c14;
+  10:00  guard positions removed: on [slots P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P11 P12 P15 P16 P18 P19 P22 P23], on 1834 units; idle-away orders on 18 bots avg 32 | off 0 bots avg 0; rest orders on 18 bots avg 91 | off 0 bots avg 0
+  10:00  attack groups: units left out (no way to the target) 7; escort orders aimed ahead of a moving escort (0.70.3) 13
+  10:00  caster cap 35%, caster orders skipped per bot: P1 12; P2 14; P7 525; P8 75; P11 12; P15 12; P16 4; P18 16; P19 66; P22 18;
+  10:00  regroup ab [slots P0 P1 P2 P3 P4 P5 P6 P7 P16 P18 P19 P22 P23]: times entered on 13 bots avg 0 | off 5 bots avg 0; CP captures per bot on 13 bots avg 7 | off 5 bots avg 7
+  10:00  activity (0.46, sampled army units): walking 81% fighting 9% idle 6% stalled 2% of 19029
+  10:00  target returns within 5 min (A->B->A) per bot: P0 0; P1 0; P2 0; P3 1; P4 2; P5 1; P6 0; P7 0; P8 0; P9 6; P11 2; P12 0; P15 0; P16 0; P18 1; P19 0; P22 0; P23 1;
+  10:00  targets by owner (since start; N = neutral, own = defending itself): P0: Nx4; P1: Nx10; P2: Nx7; P3: Nx14; P4: Nx13; P5: P21x1 Nx14; P6: Nx14; P7: Nx11; P8: Nx13; P9: Nx22; P11: Nx14; P12: Nx13; P15: Nx11; P16: Nx10; P18: Nx15; P19: Nx8; P22: Nx7; P23: Nx12;
+  10:00  scheduler slot=0.25s cycle=15s budget=1500 enforce=on slots=2400 max-slot=3818 over=553 would-defer=2145 deferred=2107
+  10:00  orders total=12272 near(<2k)=9273 mid(2-8k)=2952 far(>8k)=0 idle-at-target(<300)=251
+  10:00  builder site probes=7693 native build orders=145
+  20:00  combat 156/645 orders=13 | def-scan 8/397 | production peak 640 | wave-tick 8086/8480
+  20:00  uncounted-ops: select-ops=28109 same-access-calls=30265 | arena-push=0 plague=0
+  20:00  army orders: change=20232 idle-away=2398 rest=4484 refill=1725 advance=228 exit=427 | chains on issued=28927 points=147656 fallback=687 | stalled 7% of 35979 | staging on route 168, kept 156 | defence kept away (other landmass) 400 | defended by the rest (group kept its front) 19
+  20:00  groups (food group/need of army @staging): P0 27/50 of 45 @route node; P1 0/50 of 6 @route node; P2 0/50 of 1 @route node; P3 36/50 of 160 @route node; P4 29/50 of 29 @route node; P5 0/53 of 2 @route node; P6 31/50 of 35 @Burning Steppes (20 gold/min); P7 30/93 of 30 @route node; P8 6/60 of 6 @Dustwallow Marsh (10 gold/min); P9 49/50 of 49 @route node; P10 8/68 of 8 @route node; P11 52/50 of 79 @route node; P12 50/50 of 99 @route node; P15 78/75 of 78 @route node; P16 68/68 of 100 @route node; P18 43/50 of 93 @route node; P19 all 91; P22 0/50 of 10 @route node; P23 50/50 of 104 @Strahnbrad (10 gold/min);
+  20:00  switches per bot (target/state, since start): P0 12/2; P1 27/8; P2 16/4; P3 27/8; P4 22/4; P5 38/17; P6 29/4; P7 19/4; P8 22/6; P9 37/8; P10 1/0; P11 27/12; P12 22/0; P15 25/6; P16 28/6; P18 27/11; P19 24/5; P22 17/4; P23 27/6;
+  20:00  wake (0.48.5) on: sleeping creeps woken 82 in 718 checks; per bot: P1 12; P3 15; P4 8; P5 8; P6 2; P7 7; P8 11; P9 9; P11 1; P12 1; P16 4; P22 1; P23 3;
+  20:00  legion ritual (0.51, bot ritual): waiting for the Book; started 0, cancelled 0, Book given at the pedestal (bot, no level 12) 0 -- pedestal @9408,4992
+  20:00  ferries (0.50) on: 12 links; boarded 245, landed 244, voyages 34, now at sea 0 / boarding 1; route checks refused (enemy pier) 0
+  20:00  recall (0.91.0: 48 own + 24 allied max) on: calls 10, units moved 381 (allies' 101), held now 105, put back on the landing level 0; last: Druids -> Brunnen des Blutes, need 23 food, 16 units at 1101 s
+  20:00  bot income paid since start (0.44.2, CP income WL pays only to human slots): P0 3168; P1 3472; P2 3306; P3 7547; P4 3352; P5 3808; P6 4245; P7 2798; P8 2097; P9 3898; P10 7; P11 3680; P12 4067; P15 4127; P16 4471; P18 3912; P19 3107; P22 2316; P23 7147;
+  20:00  order latency (0.46, game time from order to moving, idle units): all <0.5s 117 <1s 123 <2s 51 <5s 59 <10s 39 stuck 81
+  20:00  unit budget 30 + 5/CP (army/budget, capped turns): P0 36/55 c28; P1 4/75 c15; P2 9/55 c21; P3 97/105 c30; P4 21/65 c8; P5 0/35 c20; P6 32/90 c28; P7 30/60 c0; P8 3/60 c8; P9 49/45 c37; P11 63/85 c27; P12 94/105 c29; P15 71/75 c25; P16 93/100 c36; P18 90/90 c18; P19 91/95 c29; P22 7/60 c32; P23 97/105 c17;
+  20:00  guard positions removed: on [slots P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P11 P12 P15 P16 P18 P19 P22 P23 P10], on 6528 units; idle-away orders on 19 bots avg 126 | off 0 bots avg 0; rest orders on 19 bots avg 236 | off 0 bots avg 0
+  20:00  attack groups: units left out (no way to the target) 92; escort orders aimed ahead of a moving escort (0.70.3) 13
+  20:00  caster cap 35%, caster orders skipped per bot: P1 126; P2 170; P4 78; P6 6; P7 1335; P8 252; P9 8; P11 180; P12 44; P15 144; P16 120; P18 176; P19 174; P22 102; P23 120;
+  20:00  regroup ab [slots P0 P1 P2 P3 P4 P5 P6 P7 P16 P18 P19 P22 P23]: times entered on 13 bots avg 0 | off 6 bots avg 0; CP captures per bot on 13 bots avg 12 | off 6 bots avg 10
+  20:00  activity (0.46, sampled army units): walking 69% fighting 16% idle 8% stalled 5% of 48068
+  20:00  target returns within 5 min (A->B->A) per bot: P0 0; P1 4; P2 2; P3 4; P4 4; P5 7; P6 3; P7 1; P8 2; P9 9; P11 5; P12 0; P15 2; P16 1; P18 4; P19 2; P22 5; P23 4; P10 0;
+  20:00  targets by owner (since start; N = neutral, own = defending itself): P0: P18x3 Nx8 ownx1; P1: P6x3 P15x5 Nx14 ownx5; P2: P3x2 P9x1 P10x1 P23x3 Nx7 ownx1; P3: P7x2 P9x6 Nx16 ownx2; P4: P6x2 P15x1 P19x3 Nx13 ownx3; P5: P12x2 P16x10 P21x1 Nx15 ownx9; P6: P1x6 P4x1 P19x1 P22x3 Nx16 ownx2; P7: P3x1 P23x4 Nx12 ownx1; P8: P11x3 P16x1 Nx15 ownx3; P9: P2x2 P3x5 P23x1 Nx25 ownx4; P11: P0x4 P8x2 P16x2 Nx15 ownx4; P12: P0x1 P5x5 P18x3 Nx13; P15: P1x8 P19x2 P22x1 Nx11 ownx2; P16: P0x1 P5x11 P8x3 Nx11 ownx2; P18: P0x1 P5x2 P12x1 P16x2 Nx18 ownx3; P19: P4x5 Nx16 ownx2; P22: P6x6 P15x1 Nx8 ownx2; P23: P7x7 P9x5 Nx13 ownx2; P10: P9x1;
+  20:00  scheduler slot=0.25s cycle=15s budget=1500 enforce=on slots=4800 max-slot=4204 over=1235 would-defer=4757 deferred=4686
+  20:00  orders total=31260 near(<2k)=24012 mid(2-8k)=7008 far(>8k)=0 idle-at-target(<300)=539
+  20:00  builder site probes=9941 native build orders=165
+  30:00  combat 40/645 orders=0 | def-scan 0/397 | production peak 704 | wave-tick 14230/14230
+  30:00  uncounted-ops: select-ops=42545 same-access-calls=45651 | arena-push=0 plague=0
+  30:00  army orders: change=30656 idle-away=3399 rest=7464 refill=2216 advance=396 exit=616 | chains on issued=42901 points=221491 fallback=1718 | stalled 8% of 55473 | staging on route 251, kept 229 | defence kept away (other landmass) 453 | defended by the rest (group kept its front) 32
+  30:00  groups (food group/need of army @staging): P0 15/162 of 17 @route node; P1 62/102 of 62 @route node; P2 0/50 of 1 @route node; P3 50/50 of 205 @route node; P4 22/50 of 22 @route node; P5 0/50 of 10 @-; P6 50/50 of 112 @route node; P8 54/50 of 54 @route node; P9 50/50 of 76 @route node; P10 9/120 of 9 @-; P11 27/50 of 68 @Northern Barrens (10 gold/min); P12 77/77 of 100 @route node; P15 49/50 of 106 @route node; P16 all 118; P18 40/62 of 40 @route node; P19 75/75 of 104 @route node; P22 0/50 of 3 @-; P23 44/50 of 130 @route node;
+  30:00  switches per bot (target/state, since start): P0 21/6; P1 41/16; P2 22/4; P3 40/8; P4 33/14; P5 40/19; P6 49/6; P7 30/18; P8 27/8; P9 60/8; P10 14/10; P11 40/16; P12 32/4; P15 46/8; P16 44/15; P18 36/19; P19 39/9; P22 27/10; P23 42/6;
+  30:00  wake (0.48.5) on: sleeping creeps woken 101 in 1084 checks; per bot: P1 12; P3 15; P4 8; P5 8; P6 2; P7 7; P8 11; P9 9; P11 19; P12 1; P15 1; P16 4; P22 1; P23 3;
+  30:00  legion ritual (0.51, bot ritual): done; started 1, cancelled 0, Book given at the pedestal (bot, no level 12) 0 -- pedestal @9408,4992
+  30:00  ferries (0.50) on: 12 links; boarded 358, landed 352, voyages 63, now at sea 2 / boarding 4; route checks refused (enemy pier) 0
+  30:00  recall (0.91.0: 48 own + 24 allied max) on: calls 23, units moved 515 (allies' 136), held now 135, put back on the landing level 0; last: Ironforge -> The Great Forge, need 94 food, 5 units at 1674 s
+  30:00  bot income paid since start (0.44.2, CP income WL pays only to human slots): P0 3445; P1 4129; P2 3506; P3 12351; P4 4112; P5 3825; P6 6577; P7 3136; P8 2660; P9 5153; P10 566; P11 5625; P12 6755; P15 6405; P16 7364; P18 5124; P19 4991; P22 3216; P23 10999;
+  30:00  order latency (0.46, game time from order to moving, idle units): all <0.5s 170 <1s 163 <2s 70 <5s 92 <10s 52 stuck 166
+  30:00  unit budget 30 + 5/CP (army/budget, capped turns): P0 18/45 c28; P1 60/50 c26; P2 0/35 c21; P3 140/147 c30; P4 3/40 c8; P5 20/30 c32; P6 109/111 c28; P7 0/30 c0; P8 50/50 c16; P9 72/70 c65; P11 105/114 c27; P12 97/108 c29; P15 102/111 c27; P16 110/120 c36; P18 38/85 c30; P19 98/100 c33; P22 3/55 c32; P23 155/75 c22; P10 8/35 c0;
+  30:00  guard positions removed: on [slots P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P11 P12 P15 P16 P18 P19 P22 P23 P10], on 9551 units; idle-away orders on 19 bots avg 178 | off 0 bots avg 0; rest orders on 19 bots avg 392 | off 0 bots avg 0
+  30:00  attack groups: units left out (no way to the target) 536; escort orders aimed ahead of a moving escort (0.70.3) 13
+  30:00  caster cap 35%, caster orders skipped per bot: P0 16; P1 126; P2 170; P4 78; P6 6; P7 1410; P8 252; P9 12; P11 516; P12 224; P15 204; P16 310; P18 308; P19 381; P22 102; P23 120;
+  30:00  regroup ab [slots P0 P1 P2 P3 P4 P5 P6 P7 P16 P18 P19 P22 P23]: times entered on 13 bots avg 0 | off 6 bots avg 0; CP captures per bot on 13 bots avg 15 | off 6 bots avg 14
+  30:00  activity (0.46, sampled army units): walking 68% fighting 15% idle 9% stalled 6% of 74617
+  30:00  target returns within 5 min (A->B->A) per bot: P0 3; P1 6; P2 2; P3 5; P4 9; P5 7; P6 3; P7 6; P8 4; P9 9; P11 8; P12 4; P15 5; P16 5; P18 8; P19 4; P22 10; P23 6; P10 6;
+  30:00  targets by owner (since start; N = neutral, own = defending itself): P0: P8x1 P16x3 P18x4 Nx10 ownx3; P1: P6x6 P15x5 P19x1 P22x2 Nx16 ownx11; P2: P3x2 P7x4 P9x1 P10x1 P23x3 Nx9 ownx1; P3: P7x12 P9x6 P10x1 P19x1 Nx17 ownx2; P4: P6x3 P15x1 P19x7 Nx14 ownx8; P5: P12x2 P16x10 P18x1 P21x1 Nx15 ownx10; P6: P1x20 P4x1 P19x5 P22x4 Nx16 ownx3; P7: P3x1 P16x2 P23x6 Nx12 ownx8; P8: P0x1 P11x3 P16x2 Nx17 ownx4; P9: P2x2 P3x5 P10x22 P19x1 P23x1 Nx25 ownx4; P11: P0x7 P8x2 P16x8 Nx17 ownx6; P12: P0x1 P5x7 P18x8 Nx14 ownx2; P15: P1x19 P19x3 P22x6 Nx14 ownx3; P16: P0x5 P5x11 P7x4 P8x5 Nx12 ownx7; P18: P0x1 P5x2 P12x5 P16x2 Nx18 ownx8; P19: P4x18 Nx16 ownx4; P22: P6x6 P15x8 Nx8 ownx5; P23: P7x18 P9x5 P10x1 P19x1 Nx15 ownx2; P10: P9x6 P22x1 Nx1 ownx6;
+  30:00  scheduler slot=0.25s cycle=15s budget=1500 enforce=on slots=7200 max-slot=6072 over=1941 would-defer=7285 deferred=7184
+  30:00  orders total=46828 near(<2k)=36111 mid(2-8k)=10357 far(>8k)=0 idle-at-target(<300)=860
+  30:00  builder site probes=13738 native build orders=228
+  45:00  combat 34/669 orders=0 | def-scan 0/397 | production peak 778 | wave-tick 1862/14230
+  45:00  uncounted-ops: select-ops=63285 same-access-calls=68941 | arena-push=0 plague=0
+  45:00  army orders: change=44390 idle-away=5421 rest=11286 refill=3645 advance=460 exit=832 | chains on issued=65132 points=352597 fallback=2108 | stalled 7% of 82051 | staging on route 351, kept 327 | defence kept away (other landmass) 843 | defended by the rest (group kept its front) 57
+  45:00  groups (food group/need of army @staging): P0 54/50 of 54 @route node; P1 0/72 of 6 @Western Stranglethorn (15 gold/min); P2 0/50 of 10 @The Nexus (15 gold/min); P3 127/107 of 127 @route node; P4 44/50 of 44 @route node; P5 60/50 of 60 @route node; P6 29/50 of 106 @Alterac Mountains (20 gold/min); P7 31/99 of 31 @-; P8 15/50 of 15 @Spitescale Cove (10 gold/min); P9 all 50; P10 51/50 of 51 @route node; P11 16/89 of 16 @Felwood (10 gold/min); P12 99/99 of 127 @route node; P15 50/50 of 119 @Arathi Highlands (15 gold/min); P16 45/50 of 46 @route node; P18 0/50 of 4 @Silvermyst Island (10 gold/min); P19 10/50 of 10 @-; P22 51/50 of 51 @route node; P23 50/50 of 83 @Shrine to Malorne (10 gold/min);
+  45:00  switches per bot (target/state, since start): P0 42/12; P1 47/16; P2 31/6; P3 60/16; P4 57/18; P5 51/21; P6 68/10; P7 42/18; P8 40/16; P9 71/11; P10 30/10; P11 59/30; P12 51/8; P15 65/12; P16 59/16; P18 53/36; P19 49/14; P22 48/21; P23 59/16;
+  45:00  wake (0.48.5) on: sleeping creeps woken 104 in 1591 checks; per bot: P1 12; P3 15; P4 8; P5 8; P6 2; P7 10; P8 11; P9 9; P11 19; P12 1; P15 1; P16 4; P22 1; P23 3;
+  45:00  legion ritual (0.51, bot ritual): done; started 1, cancelled 0, Book given at the pedestal (bot, no level 12) 0 -- pedestal @9408,4992
+  45:00  ferries (0.50) on: 12 links; boarded 1134, landed 1128, voyages 204, now at sea 1 / boarding 5; route checks refused (enemy pier) 1
+  45:00  recall (0.91.0: 48 own + 24 allied max) on: calls 35, units moved 825 (allies' 182), held now 186, put back on the landing level 0; last: Scourge -> Caer Darrow Keep, need 106 food, 50 units (with allies) at 2619 s
+  45:00  bot income paid since start (0.44.2, CP income WL pays only to human slots): P0 3836; P1 5121; P2 4011; P3 23598; P4 4389; P5 4342; P6 11307; P7 3197; P8 3202; P9 8342; P10 3665; P11 7596; P12 11519; P15 10782; P16 12850; P18 6272; P19 7096; P22 4726; P23 14761;
+  45:00  order latency (0.46, game time from order to moving, idle units): all <0.5s 321 <1s 272 <2s 96 <5s 122 <10s 61 stuck 240
+  45:00  unit budget 30 + 5/CP (army/budget, capped turns): P0 47/45 c35; P1 13/50 c46; P2 10/40 c29; P3 113/120 c37; P4 38/55 c9; P5 55/45 c64; P6 101/132 c28; P7 30/40 c20; P8 13/40 c19; P9 46/100 c83; P11 7/50 c27; P12 123/135 c29; P15 111/123 c27; P16 150/156 c36; P18 1/45 c30; P19 8/50 c34; P22 46/65 c32; P23 82/90 c44; P10 48/65 c8;
+  45:00  guard positions removed: on [slots P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P11 P12 P15 P16 P18 P19 P22 P23 P10], on 15011 units; idle-away orders on 19 bots avg 285 | off 0 bots avg 0; rest orders on 19 bots avg 594 | off 0 bots avg 0
+  45:00  attack groups: units left out (no way to the target) 847; escort orders aimed ahead of a moving escort (0.70.3) 13
+  45:00  caster cap 35%, caster orders skipped per bot: P0 76; P1 126; P2 184; P4 110; P6 6; P7 1590; P8 306; P9 44; P11 576; P12 574; P15 204; P16 700; P18 316; P19 489; P22 126; P23 318; P10 300;
+  45:00  regroup ab [slots P0 P1 P2 P3 P4 P5 P6 P7 P16 P18 P19 P22 P23]: times entered on 13 bots avg 1 | off 6 bots avg 0; CP captures per bot on 13 bots avg 21 | off 6 bots avg 21
+  45:00  activity (0.46, sampled army units): walking 68% fighting 16% idle 9% stalled 5% of 110197
+  45:00  target returns within 5 min (A->B->A) per bot: P0 6; P1 6; P2 2; P3 7; P4 14; P5 9; P6 7; P7 6; P8 8; P9 10; P11 13; P12 4; P15 6; P16 6; P18 13; P19 6; P22 19; P23 11; P10 6;
+  45:00  targets by owner (since start; N = neutral, own = defending itself): P0: P1x1 P2x2 P3x1 P6x4 P8x2 P16x3 P18x4 P22x8 Nx10 ownx7; P1: P0x2 P6x6 P15x5 P19x1 P22x6 Nx16 ownx11; P2: P3x3 P6x1 P7x4 P9x1 P10x1 P22x1 P23x3 Nx14 ownx2; P3: P2x1 P6x1 P7x12 P9x7 P10x1 P19x9 P23x2 Nx19 ownx7; P4: P3x8 P6x5 P15x1 P19x11 P23x6 Nx16 ownx10; P5: P9x1 P11x5 P12x2 P16x10 P18x1 P21x1 P23x1 Nx18 ownx11; P6: P1x20 P3x1 P4x5 P9x2 P19x6 P22x4 P23x9 Nx16 ownx5; P7: P0x2 P3x1 P8x1 P9x1 P16x2 P18x2 P23x6 Nx18 ownx8; P8: P0x5 P11x3 P16x3 P23x1 Nx19 ownx9; P9: P2x2 P3x6 P6x3 P10x22 P19x4 P23x1 Nx27 ownx6; P11: P0x7 P8x2 P12x5 P16x8 P18x2 P23x1 Nx22 ownx11; P12: P0x1 P5x7 P11x1 P18x21 Nx16 ownx5; P15: P1x19 P3x5 P4x3 P9x1 P19x5 P22x6 P23x6 Nx15 ownx4; P16: P0x7 P5x11 P7x5 P8x11 P11x1 P22x1 Nx16 ownx7; P18: P0x1 P5x2 P12x13 P16x2 Nx18 ownx17; P19: P3x3 P4x18 P6x1 P10x2 P23x1 Nx16 ownx7; P22: P0x3 P1x4 P3x2 P6x6 P15x8 P16x1 P23x4 Nx8 ownx10; P23: P3x2 P6x5 P7x18 P9x5 P10x1 P12x4 P19x2 Nx15 ownx7; P10: P3x3 P4x3 P9x6 P19x6 P22x1 P23x4 Nx1 ownx6;
+  45:00  scheduler slot=0.25s cycle=15s budget=1500 enforce=on slots=10800 max-slot=11694 over=2868 would-defer=10962 deferred=10826
+  45:00  orders total=70296 near(<2k)=54458 mid(2-8k)=15707 far(>8k)=0 idle-at-target(<300)=1115
+  45:00  builder site probes=16736 native build orders=316
+  60:00  combat 55/1024 orders=0 | def-scan 0/397 | production peak 778 | wave-tick 250/14230
+  60:00  uncounted-ops: select-ops=78516 same-access-calls=87699 | arena-push=0 plague=0
+  60:00  army orders: change=53508 idle-away=7798 rest=14972 refill=5082 advance=518 exit=989 | chains on issued=83224 points=473144 fallback=2149 | stalled 7% of 104713 | staging on route 423, kept 437 | defence kept away (other landmass) 1263 | defended by the rest (group kept its front) 74
+  60:00  groups (food group/need of army @staging): P0 25/50 of 25 @route node; P1 0/50 of 62 @Western Stranglethorn (15 gold/min); P2 0/50 of 29 @-; P3 all 47; P4 0/50 of 13 @Dun Modr (10 gold/min); P5 0/50 of 68 @route node; P6 62/50 of 62 @route node; P7 0/50 of 7 @-; P8 16/52 of 16 @-; P9 16/50 of 16 @route node; P10 24/116 of 24 @route node; P11 23/50 of 23 @Timbermaw Hold (10 gold/min); P12 50/50 of 79 @route node; P15 50/50 of 108 @route node; P16 50/50 of 61 @route node; P18 46/50 of 53 @route node; P19 0/116 of 23 @Dragonmaw Port (10 gold/min); P22 0/50 of 12 @Blackwald (10 gold/min); P23 32/50 of 75 @Southshore (15 gold/min);
+  60:00  switches per bot (target/state, since start): P0 59/22; P1 51/16; P2 42/6; P3 76/23; P4 70/22; P5 69/21; P6 81/20; P7 59/20; P8 51/18; P9 72/12; P10 42/10; P11 69/32; P12 64/10; P15 70/14; P16 76/18; P18 72/47; P19 64/22; P22 68/33; P23 83/28;
+  60:00  wake (0.48.5) on: sleeping creeps woken 104 in 1987 checks; per bot: P1 12; P3 15; P4 8; P5 8; P6 2; P7 10; P8 11; P9 9; P11 19; P12 1; P15 1; P16 4; P22 1; P23 3;
+  60:00  legion ritual (0.51, bot ritual): done; started 1, cancelled 0, Book given at the pedestal (bot, no level 12) 0 -- pedestal @9408,4992
+  60:00  ferries (0.50) on: 12 links; boarded 1895, landed 1801, voyages 382, now at sea 76 / boarding 18; route checks refused (enemy pier) 1
+  60:00  recall (0.91.0: 48 own + 24 allied max) on: calls 48, units moved 1057 (allies' 210), held now 236, put back on the landing level 0; last: Bilgewater Cartel -> Duskwood Graveyard, need 43 food, 24 units (with allies) at 3597 s
+  60:00  bot income paid since start (0.44.2, CP income WL pays only to human slots): P0 5479; P1 6021; P2 4461; P3 33321; P4 5334; P5 5017; P6 16155; P7 4027; P8 3518; P9 11690; P10 5966; P11 8161; P12 17425; P15 15572; P16 19713; P18 6690; P19 7760; P22 6164; P23 17708;
+  60:00  order latency (0.46, game time from order to moving, idle units): all <0.5s 484 <1s 357 <2s 134 <5s 143 <10s 65 stuck 322
+  60:00    0-5m <0.5s 3 <1s 28 <2s 16 <5s 19 <10s 4 stuck 4
+  60:00    5-10m <0.5s 39 <1s 34 <2s 16 <5s 14 <10s 22 stuck 5
+  60:00    10-15m <0.5s 51 <1s 30 <2s 4 <5s 14 <10s 7 stuck 26
+  60:00    15-20m <0.5s 24 <1s 31 <2s 15 <5s 12 <10s 6 stuck 46
+  60:00    20-25m <0.5s 22 <1s 23 <2s 8 <5s 16 <10s 7 stuck 47
+  60:00    25-30m <0.5s 31 <1s 17 <2s 11 <5s 17 <10s 6 stuck 38
+  60:00    30-35m <0.5s 44 <1s 43 <2s 9 <5s 15 <10s 6 stuck 15
+  60:00    35-40m <0.5s 62 <1s 31 <2s 7 <5s 6 <10s 3 stuck 24
+  60:00    40-45m <0.5s 44 <1s 35 <2s 10 <5s 9 <10s 0 stuck 35
+  60:00    45-50m <0.5s 60 <1s 28 <2s 5 <5s 6 <10s 0 stuck 36
+  60:00    50-55m <0.5s 58 <1s 32 <2s 24 <5s 8 <10s 2 stuck 12
+  60:00    55-60m <0.5s 46 <1s 25 <2s 9 <5s 7 <10s 2 stuck 34
+  60:00  unit budget 30 + 5/CP (army/budget, capped turns): P0 17/55 c38; P1 60/50 c85; P2 27/40 c36; P3 37/132 c37; P4 11/45 c9; P5 59/45 c111; P6 52/132 c28; P7 21/60 c20; P8 13/40 c19; P9 14/70 c83; P11 21/40 c27; P12 133/141 c29; P15 103/114 c27; P16 159/162 c40; P18 54/65 c34; P19 21/40 c45; P22 10/50 c32; P23 64/70 c64; P10 26/80 c8;
+  60:00  guard positions removed: on [slots P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P11 P12 P15 P16 P18 P19 P22 P23 P10], on 20016 units; idle-away orders on 19 bots avg 410 | off 0 bots avg 0; rest orders on 19 bots avg 788 | off 0 bots avg 0
+  60:00  attack groups: units left out (no way to the target) 855; escort orders aimed ahead of a moving escort (0.70.3) 13
+  60:00  caster cap 35%, caster orders skipped per bot: P0 228; P1 126; P2 238; P3 406; P4 110; P6 6; P7 2050; P8 306; P9 88; P11 576; P12 574; P15 276; P16 1090; P18 332; P19 489; P22 130; P23 518; P10 676;
+  60:00  regroup ab [slots P0 P1 P2 P3 P4 P5 P6 P7 P16 P18 P19 P22 P23]: times entered on 13 bots avg 2 | off 6 bots avg 0; CP captures per bot on 13 bots avg 26 | off 6 bots avg 23
+  60:00  activity (0.46, sampled army units): walking 68% fighting 16% idle 10% stalled 5% of 141599
+  60:00  target returns within 5 min (A->B->A) per bot: P0 13; P1 6; P2 3; P3 11; P4 15; P5 12; P6 12; P7 8; P8 10; P9 10; P11 15; P12 7; P15 9; P16 8; P18 17; P19 13; P22 29; P23 17; P10 8;
+  60:00  targets by owner (since start; N = neutral, own = defending itself): P0: P1x1 P2x2 P3x1 P6x10 P8x2 P15x6 P16x3 P18x4 P22x8 Nx10 ownx12; P1: P0x6 P6x6 P15x5 P19x1 P22x6 Nx16 ownx11; P2: P3x3 P6x3 P7x4 P9x6 P10x1 P19x1 P22x2 P23x4 Nx15 ownx2; P3: P2x1 P6x5 P7x12 P9x11 P10x1 P15x1 P19x10 P23x3 Nx19 ownx12; P4: P0x2 P3x9 P6x5 P15x1 P19x12 P22x6 P23x7 Nx16 ownx12; P5: P2x1 P9x9 P11x6 P12x2 P16x10 P18x1 P21x1 P23x7 Nx20 ownx11; P6: P0x6 P1x20 P3x2 P4x5 P9x2 P19x6 P22x4 P23x9 Nx17 ownx10; P7: P0x2 P2x1 P3x1 P8x1 P9x4 P11x1 P16x2 P18x5 P23x12 Nx21 ownx8; P8: P0x5 P2x1 P9x1 P11x5 P16x3 P23x5 Nx21 ownx10; P9: P2x2 P3x7 P6x3 P10x22 P19x4 P23x1 Nx27 ownx6; P11: P0x7 P2x1 P8x2 P12x7 P16x10 P18x3 P23x3 Nx23 ownx12; P12: P0x1 P5x7 P11x4 P18x23 P23x4 Nx19 ownx6; P15: P1x19 P3x8 P4x3 P9x2 P19x5 P22x6 P23x6 Nx15 ownx5; P16: P0x7 P5x11 P7x5 P8x11 P9x5 P11x3 P22x1 P23x7 Nx18 ownx8; P18: P0x1 P5x2 P7x1 P9x9 P11x1 P12x14 P16x2 P23x4 Nx18 ownx20; P19: P3x4 P4x18 P6x1 P10x6 P23x5 Nx18 ownx11; P22: P0x5 P1x4 P3x5 P4x4 P6x8 P15x8 P16x1 P23x7 Nx8 ownx16; P23: P0x2 P3x3 P4x3 P6x6 P7x18 P8x1 P9x5 P10x1 P12x4 P16x4 P19x4 P22x3 Nx15 ownx14; P10: P3x5 P4x3 P9x6 P19x12 P22x1 P23x6 Nx3 ownx6;
+  60:00  scheduler slot=0.25s cycle=15s budget=1500 enforce=on slots=14400 max-slot=11694 over=3640 would-defer=14293 deferred=14131
+  60:00  orders total=89746 near(<2k)=69525 mid(2-8k)=20056 far(>8k)=0 idle-at-target(<300)=1408
+  60:00  builder site probes=21956 native build orders=355
+```
+
+Top tasks by total ops at 60:00 (of 181):
+```
+task combat every=0.500s runs=7200 last=55 max=11694 sum=10723186
+task builder every=0.500s runs=5019 last=366 max=2103 sum=1230167
+task spells every=0.500s runs=4932 last=160 max=1538 sum=895664
+task production every=1.000s runs=3599 last=55 max=778 sum=854025
+task quest runner every=2.000s runs=1799 last=0 max=3078 sum=437367
+task ferries every=0.250s runs=14400 last=0 max=4989 sum=294173
+task hero care every=15.000s runs=239 last=47 max=2990 sum=161305
+task route structures 1 every=15.000s runs=239 last=464 max=1273 sum=159449
+task route structures 3 every=15.000s runs=239 last=796 max=916 sum=155271
+task route structures 2 every=15.000s runs=239 last=455 max=913 sum=147409
+```
+
+Largest single task runs (counted operations, game to date):
+
+| task | peak ops | mean ops/run |
+|---|---:|---:|
+| combat | 11694 | 1489.3 |
+| ferries | 4989 | 20.4 |
+| quest runner | 3078 | 243.1 |
+| hero care | 2990 | 674.9 |
+| hero visits 17 | 2818 | 106.0 |
+
+Turnarounds at 60:00 (0.48.3; per cause, all bots; P lines: turns / walks):
+```
+total: 
+```
+
+Bots at 60:00: P0 Bilgewater Cartel atk a22 f21; P1 Defias atk a33 f60; P2 Forsaken atk a34 f29; P3 Scourge def a81 f35; P4 Dark Iron atk a15 f14; P5 Centaur atk a31 f59; P6 Fel Horde atk a63 f63; P7 Theramore atk a7 f23; P8 Darkspear Tribe atk a5 f14; P9 Scarlet Crusade atk a17 f18; P11 Furbolgs atk a15 f24; P12 Black Empire atk a146 f141; P15 Illidan atk a124 f113; P16 Ahn'qiraj atk a126 f167; P18 Satyrnaar atk a34 f55; P19 Dragonmaw atk a23 f27; P22 Gilneas atk a13 f13; P23 Legion atk a124 f74; P10 Sunfury atk a50 f32
+
+**Balance Check (`docs/BALANCE.md`)**: first fall at 20:00 (P2 Quel'thalas->Forsaken) -- PASS (>= 20m). Falls: 20:00 P2 Quel'thalas->Forsaken, 20:00 P9 Lordaeron->Scarlet Crusade, 25:00 P5 Tauren Tribes->Centaur, 30:00 P0 Orcish Horde->Bilgewater Cartel, 30:00 P1 Stormwind->Defias, 30:00 P4 Ironforge->Dark Iron, 30:00 P7 Dalaran->Theramore, 30:00 P10 Quel'thalas->Sunfury.
+
+Heartbeat: WLAI heartbeat build=0.89.4 t=62m09s units-on-map=2231 units-age=26s turn=62 orders/min=920 max-ops=1024 trace=freeze max-depth=0 trace-errors=0 tick-errors=0 botbreak=0
+  diag recall=48/1080 arena-push=0 plague=0 top-units=P16:Ahn'qiraj(260),P12:Black Empire(245),P15:Illidan(203) tp=P19:Twillight->Dragonmaw gates (0.91.0): 2 known, 0 closed now (0 of bots), open orders 13, closed again 4
+  cast 60:57 P12 U01Z ANMC L1 (19376,-26832)
+  cast 60:57 P16 U00R A0XS L3 (19376,-26832)
+  cast 61:22 P0 NZk3 AZko L1 (9896,-13878)
+  cast 61:22 P6 U02D HWP4 L4 (11187,-14328)
+  cast 61:23 P0 NZk3 AZq7 L1 (9937,-13829)
+  cast 61:23 P0 NZk3 AZks L1 (9977,-13630)
+  cast 61:26 P0 NZk3 AZq7 L1 (10078,-13630)
+  cast 61:26 P0 NZk3 AZq7 L1 (10078,-13630)
+  cast 61:28 P18 HZn0 AZa1 L1 (-14000,6000)
+  cast 61:54 P12 U01Z ANMC L1 (19599,-26793)
+  cast 61:54 P6 U02D HWP4 L4 (10047,-13307)
+  cast 62:00 P7 HZq4 A10T L1 (-8666,16193)
+  unit-cast 61:40 P6 nchr A0EH L2 (10418,-13717)
+  unit-cast 61:42 P6 owar A0EH L2 (10061,-13056)
+  unit-cast 61:43 P23 u007 ACca L3 (11916,3894)
+  unit-cast 61:51 P6 nchr A0EH L2 (9964,-12975)
+  unit-cast 62:01 P6 nchr A0EH L2 (9701,-12412)
+  unit-cast 62:03 P6 owar A0EH L2 (9669,-12335)
+  safe 62:09 begin air transport order
+  safe 62:09 end air transport order
+  safe 62:09 begin sky lanes order
+  safe 62:09 end sky lanes order
+  safe 62:09 begin air transport order
+  safe 62:09 end air transport order
+  safe 62:09 begin void pushout enter
+  safe 62:09 end void pushout enter
+  safe 62:09 begin defias plunder
+  safe 62:09 end defias plunder
+  safe 62:09 begin defias plunder
+  safe 62:09 end defias plunder
+  safe 62:09 begin sky lanes
+  safe 62:09 end sky lanes
+  safe 62:09 begin defias plunder
+  safe 62:09 end defias plunder
+  task 57:31 op=recall-arrive-done pid=P6 moved=5
+  task 60:02 op=recall-arrive pid=P0 units=24 hx=9600 hy=-15744
+  task 60:02 op=recall-arrive-done pid=P0 moved=23

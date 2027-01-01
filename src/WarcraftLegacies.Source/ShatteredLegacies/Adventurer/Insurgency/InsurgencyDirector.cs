@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MacroTools.Extensions;
 using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses;
@@ -36,6 +37,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
 
     internal static List<ActiveInsurgency> Running = new();
     private static int _lastRollTurn = -8;
+    private static bool _firedStoryIn3;
+    private static bool _firedStoryIn7;
+    private static bool _firedStoryIn6;
+    private static int _brannQuietRolls;
     private static AiRepeat _task;
     private static AiRepeat _markTask;
 
@@ -176,13 +181,23 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
     {
       var turn = GameTimeManager.Turn;
 
-      // First roll at turn 6, stop new insurgencies after turn 54 (B 14.2)
-      var cadence = AdventurerState.Active ? 8 : 16;
-      if (turn >= 6 && turn <= 54 && turn - _lastRollTurn >= cadence && Running.Count < 2)
+      // 0.89.5: Storytelling triggers -- real world falls unleash matching insurgencies (works with or without Brann!)
+      if (turn >= 6)
+      {
+        CheckStoryTriggers();
+      }
+
+      // Without Brann: ZERO blind random timer spam -- insurgencies ONLY fire from real storytelling falls!
+      // With Brann: at most 2 quiet-world fallback rolls (Turn 14 & Turn 30) so Brann always has Omen/Boss work.
+      if (AdventurerState.Active && _brannQuietRolls < 2 && Running.Count == 0
+          && ((turn >= 14 && _brannQuietRolls == 0) || (turn >= 30 && _brannQuietRolls == 1))
+          && turn - _lastRollTurn >= 12)
       {
         _lastRollTurn = turn;
-        var roll = GetRandomInt(0, turn >= 24 && !NazjatarFallback.IsPermanentFallbackActive ? 2 : 1);
-        var pick = roll == 0 ? "IN-3" : (roll == 1 ? "IN-7" : "IN-6");
+        _brannQuietRolls++;
+        var pick = !_firedStoryIn3 && !IsActive("IN-3") ? "IN-3"
+          : (!_firedStoryIn7 && !IsActive("IN-7") ? "IN-7"
+          : (!NazjatarFallback.IsPermanentFallbackActive && !IsActive("IN-6") ? "IN-6" : "IN-3"));
         if (!IsActive(pick))
         {
           Start(pick);
@@ -193,6 +208,62 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
       {
         TickOne(Running[i], turn);
       }
+    }
+
+    private static void CheckStoryTriggers()
+    {
+      if (!_firedStoryIn3 && IsCapitalFallen(UNIT_N010_STORMWIND_CITY, "Stormwind"))
+      {
+        _firedStoryIn3 = true;
+        if (!IsActive("IN-3") && Start("IN-3") != null)
+        {
+          Timelines.Core.Announcer.Story(
+            "With Stormwind's garrison broken, the Hermit of Duskwood unleashes Stitches and an undead uprising across the south!",
+            "Duskwood Uprising: Stitches stirs after Stormwind's fall!");
+        }
+      }
+
+      if (!_firedStoryIn7 && IsCapitalFallen(UNIT_N015_IRONFORGE, "Ironforge"))
+      {
+        _firedStoryIn7 = true;
+        if (!IsActive("IN-7") && Start("IN-7") != null)
+        {
+          Timelines.Core.Announcer.Story(
+            "As Ironforge falters, Mekgineer Thermaplugg bursts from Gnomeregan with troggs and war machines!",
+            "Gnomeregan Revolt: Thermaplugg rises as Ironforge falls!");
+        }
+      }
+
+      if (!_firedStoryIn6 && !NazjatarFallback.IsPermanentFallbackActive
+          && (IsCapitalFallen(UNIT_N01W_BORALUS, "Kul'tiras") || IsCapitalFallen(ShatteredLegacies.Dungeons.DungeonObjects.TheramoreIsle, "Dalaran")))
+      {
+        _firedStoryIn6 = true;
+        if (!IsActive("IN-6") && Start("IN-6") != null)
+        {
+          Timelines.Core.Announcer.Story(
+            "Sensing the weakened harbors, Lady Sivara's naga surge onto Azeroth's coasts!",
+            "Nazjatar Coastal Raids: Lady Sivara strikes the weakened harbors!");
+        }
+      }
+    }
+
+    private static bool IsCapitalFallen(int cpId, string originalFaction)
+    {
+      var cp = AiApi.SafeCp(cpId);
+      if (cp?.Unit == null)
+      {
+        return false;
+      }
+
+      var owner = GetOwningPlayer(cp.Unit);
+      var pid = GetPlayerId(owner);
+      if (pid < 0 || pid >= 24)
+      {
+        return false;
+      }
+
+      var fac = owner.GetPlayerData().Faction;
+      return fac != null && fac.Name != originalFaction && !Diplomacy.IsGoodSide(owner);
     }
 
     private static void ShowOmenPlaces(ActiveInsurgency ins)
@@ -356,14 +427,25 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Insurgency
     private static void SpawnRaiders(ActiveInsurgency ins, int count, float x, float y, float tx, float ty)
     {
       AdventurerConfig.EnsureIds();
+      var turn = GameTimeManager.Turn;
       var skin = ins.Code == "IN-6" ? FourCC("nmyr") : ins.Code == "IN-3" ? FourCC("uske") : FourCC("ncgb");
+      var heavySkin = ins.Code == "IN-6" ? FourCC("nnrg") : ins.Code == "IN-3" ? FourCC("uabo") : FourCC("nsgg");
+      // 0.89.5: +35% stronger waves with turn scaling + heavy tier-2 escorts from Turn 20+ so insurgencies matter!
+      var hp = (int)((320 + turn * 24) * 1.35f);
+      var dmg = (int)((18 + turn * 1.5f) * 1.35f);
       var n = count > 18 ? 18 : count;
       for (var i = 0; i < n; i++)
       {
+        var isHeavy = turn >= 20 && (i % 4 == 0);
         var u = AdventurerUtil.SpawnRoamer(AdventurerConfig.InsurgentRaiderId, x + (i % 4) * 70f, y + (i / 4) * 70f, 270f);
         if (u != null)
         {
-          BlzSetUnitSkin(u, skin);
+          BlzSetUnitSkin(u, isHeavy ? heavySkin : skin);
+          var uHp = isHeavy ? (hp * 16) / 10 : hp;
+          var uDmg = isHeavy ? (dmg * 14) / 10 : dmg;
+          BlzSetUnitMaxHP(u, uHp);
+          SetUnitState(u, UNIT_STATE_LIFE, uHp);
+          BlzSetUnitBaseDamage(u, uDmg, 0);
         }
 
         IssuePointOrder(u, "attack", tx, ty);

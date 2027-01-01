@@ -101,7 +101,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Excavates the ground at Brann's feet when within 150 of an active dig site or boundary stone (reports remaining distance if farther)."
+      "Value": "Excavates the ground at Brann's feet when near an active dig site, boundary stone, or Mimiron's Key (reports remaining distance if farther)."
     },
     {
       "Id": "acat",

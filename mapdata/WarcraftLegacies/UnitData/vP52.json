@@ -132,16 +132,16 @@
     {
       "Id": "ureq",
       "Type": 3,
-      "Value": "othl,RT02,RT21,RT20"
+      "Value": "othl,RT21,RT20"
     },
     {
       "Id": "ubpx",
-      "Value": 1
+      "Value": 3
     },
     {
       "Id": "unsf",
       "Type": 3,
-      "Value": "(Tauren Tribes-Elite)"
+      "Value": "(Tauren Tribes)"
     },
     {
       "Id": "uhot",
@@ -172,6 +172,10 @@
       "Id": "usca",
       "Type": 1,
       "Value": 1.25
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
     }
   ]
 }

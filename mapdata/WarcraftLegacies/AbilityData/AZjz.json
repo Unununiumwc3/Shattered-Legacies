@@ -21,7 +21,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Satchel S)"
+      "Value": "(Satchel X)"
     },
     {
       "Id": "aart",
@@ -39,7 +39,7 @@
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "S"
+      "Value": "X"
     },
     {
       "Id": "Ncl1",
@@ -95,7 +95,7 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Switch Mount [|cffffcc00S|r]"
+      "Value": "Switch Mount [|cffffcc00X|r]"
     },
     {
       "Id": "aub1",

@@ -289,7 +289,7 @@ RSW2	main	used	Quest Completed: Emissary of the Firelands	-	Roch	demon	Replaceab
 RSW3	main	used	Quest Completed: Subduing Neptulon	-	Roch	demon	ReplaceableTextures\CommandButtons\BTNSteelRanged.blp	-
 RSW5	main	used	Fireland Invasion	(Skywall)	Rhde	nightelf	ReplaceableTextures\CommandButtons\BTNFireLandStrike.blp	nELC
 RT01	main	used	Tauren Chieftains	(Tauren Tribes)	Rnsb	orc	ReplaceableTextures\CommandButtons\BTNHeroTaurenChieftain.blp	nZh0,o004,o00J,othl,otnt,otwl
-RT02	main	used	Ogre Lords	(Tauren Tribes)	Rnsb	orc	ReplaceableTextures\CommandButtons\BTNOgreLord.blp	nZh0,o004,o00J,othl,otnt,otwl
+RT02	main	used	Ragetotem Berserkers	(Tauren Tribes)	Rnsb	orc	ReplaceableTextures\CommandButtons\BTNTauren.blp	nZh0,o004,o00J,othl,otnt,otwl
 RT03	main	used	Rite of Strength	(Tauren Tribes)	Robs	orc	ReplaceableTextures\CommandButtons\BTNSmash.blp	otwc
 RT04	main	used	Rite of Vision	(Tauren Tribes)	Robs	orc	ReplaceableTextures\CommandButtons\BTNEmpoweredBow.blp	otwc
 RT05	main	used	Earthcaller Adept Training	(Tauren Tribes)	Rost	orc	ReplaceableTextures\CommandButtons\BTNAdept 01.blp	otsl

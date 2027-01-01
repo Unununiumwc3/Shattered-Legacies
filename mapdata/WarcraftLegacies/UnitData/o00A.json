@@ -35,7 +35,7 @@
     },
     {
       "Id": "udef",
-      "Value": 1
+      "Value": 3
     },
     {
       "Id": "udep",
@@ -48,7 +48,7 @@
     },
     {
       "Id": "ua1b",
-      "Value": 20
+      "Value": 28
     },
     {
       "Id": "ufoo",
@@ -64,7 +64,7 @@
     },
     {
       "Id": "uhpm",
-      "Value": 1000
+      "Value": 1175
     },
     {
       "Id": "ulum",

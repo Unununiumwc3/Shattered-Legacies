@@ -28,6 +28,14 @@
       "Value": 0
     },
     {
+      "Id": "ipow",
+      "Value": 0
+    },
+    {
+      "Id": "isel",
+      "Value": 1
+    },
+    {
       "Id": "iper",
       "Value": 0
     },

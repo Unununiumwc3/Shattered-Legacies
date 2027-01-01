@@ -121,8 +121,10 @@ AZjw   skip     -      -    -       -      Call Bronzebeard's Bear (Brann Satche
 AZjx   skip     -      -    -       -      Expedition Beacon (Brann Satchel W, 0.89.4): placed by SupportHero.cs
 AZj4   skip     -      -    -       -      Survey (Brann Satchel E, 0.89.0): human-only dig survey
 AZjy   skip     -      -    -       -      Dig Here (Brann Satchel R, 0.89.4): human-only dig button
-AZj5   skip     -      -    -       -      Saddle Up (Brann Satchel A, 0.89.0): human-only mount channel
-AZjz   skip     -      -    -       -      Switch Mount (Brann Satchel S, 0.89.4): human-only mount toggle
+AZj5   skip     -      -    -       -      Saddle Up (Brann Satchel Z, 0.89.5): human-only mount channel
+AZjz   skip     -      -    -       -      Switch Mount (Brann Satchel X, 0.89.5): human-only mount toggle
+AZ7m   skip     -      -    -       -      Keeper's Map (Brann Satchel C, 0.89.5): opens 4x4 puzzle UI
+AZ7n   skip     -      -    -       -      Feign Death (Brann Satchel V, 0.89.5): human-only fake-death hide
 AZj6   instant  enemy  2    320     -      Bear Stomp (Brann Bear, 0.89.4): AoE creep stun / Break Bar pip
 AZ7g   instant  enemy  1    260     -      Primal Bite (Brann Devilsaur, 0.89.5): heavy bite + bleed in melee
 AZ7i   instant  ally   1    450     -      Wild Cheer (Brann Glibb, 0.89.5): AoE ally heal + attack/move haste

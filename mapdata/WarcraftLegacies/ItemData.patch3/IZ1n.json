@@ -28,6 +28,14 @@
       "Value": 0
     },
     {
+      "Id": "ipow",
+      "Value": 0
+    },
+    {
+      "Id": "isel",
+      "Value": 1
+    },
+    {
       "Id": "idro",
       "Value": 0
     },
@@ -48,6 +56,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Trinket (Active [D], 1 Favor): +2% Ability Speed. Roots a non-hero unit for 2.5 s (45 s cd)."
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNEnsnare.blp"
     },
     {
       "Id": "isst",

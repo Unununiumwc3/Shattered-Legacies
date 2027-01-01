@@ -21,7 +21,7 @@
     {
       "Id": "ansf",
       "Type": 3,
-      "Value": "(Satchel A)"
+      "Value": "(Satchel Z)"
     },
     {
       "Id": "aart",
@@ -39,7 +39,7 @@
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "A"
+      "Value": "Z"
     },
     {
       "Id": "Ncl1",
@@ -95,7 +95,7 @@
       "Id": "atp1",
       "Level": 1,
       "Type": 3,
-      "Value": "Saddle Up: Ram [|cffffcc00A|r]"
+      "Value": "Saddle Up: Ram [|cffffcc00Z|r]"
     },
     {
       "Id": "aub1",

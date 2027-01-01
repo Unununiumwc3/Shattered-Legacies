@@ -1074,7 +1074,7 @@ ACr2	main	used	Rejuvenation	(Seer)	ACr2	-	-	creeps	ReplaceableTextures\CommandBu
 ACrd	main	used	Call Voidwalker	(Pink - Stormreaver Warlock)	ACrd	-	-	creeps	ReplaceableTextures\CommandButtons\BTNVoidWalker.blp	nhhr,nrvd
 ACrf	main	used	Rain of Fire	(Doom Guard)	ACrf	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpell_Shadow_RainOfFire.blp	n00R,nbal
 ACrg	main	used	Rain of Fire	(Spellbook)	ACrg	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpell_Shadow_RainOfFire.blp	-
-ACrk	main	used	Resistant Skin	(1/1 position)	ACrk	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNThickFur.blp	N00D,UZwx,bHN1,e01A,e022,eZrj,+82
+ACrk	main	used	Resistant Skin	(1/1 position)	ACrk	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNThickFur.blp	N00D,UZwx,bHN1,e01A,e022,eZrj,+83
 ACrn	main	used	Reincarnation	(Neutral Hostile) (demi)	ACrn	-	-	creeps	ReplaceableTextures\PassiveButtons\PASBTNReincarnation.blp	nZs2,nwna
 ACro	main	used	Roar	(Feral Wolf/Misha)	ACro	-	-	creeps	ReplaceableTextures\CommandButtons\BTNBattleRoar.blp	n08K,ngz4,nwwd
 ACsa	main	used	Searing Arrows	(Neutral hostile - Priestess of the Moon)	ACsa	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSearingArrowsOn.blp	ncim,nskf,otci
@@ -1308,6 +1308,8 @@ AZ7i	main	used	Wild Cheer	(Glibb)	ANcl	-	-	creeps	ReplaceableTextures\CommandBut
 AZ7j	main	used	Banana Balm	(Glibb)	AIsr	-	yes	other	ReplaceableTextures\CommandButtons\PASBTNRegenerate.blp	hZjo
 AZ7k	main	used	EMP Shock	(Clockwork Guardian)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMonsoon.blp	hZjm
 AZ7l	main	used	Static Field	(Clockwork Guardian)	AIsr	-	yes	other	ReplaceableTextures\CommandButtons\PASBTNStormHammer.blp	hZjm
+AZ7m	main	used	Keeper's Map	(Satchel C)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
+AZ7n	main	used	Feign Death	(Satchel V)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNAnimateDead.blp	-
 AZa0	main	used	Corrupted Lightning	(Hakkar)	ANfl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNCorpseExplode.blp	UZa5
 AZa1	main	used	Corrupting Presence	(Xavius)	ACim	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCorruptedTreeOfLife.blp	HZn0
 AZa2	main	used	Corrupt Teldrassil	(Xavius)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStarfall.blp	HZn0
@@ -1430,8 +1432,8 @@ AZdv	main	used	Pact of the Sandfury	(Loa Pact)	ACav	-	-	creeps	ReplaceableTextur
 AZdw	main	used	Pact of Hakkar	(Loa Pact)	ACvp	-	-	creeps	ReplaceableTextures\CommandButtons\BTNVampiricAura.blp	-
 AZdx	main	used	Pact of the Eagle	(Loa Pact)	Aakb	-	-	orc	ReplaceableTextures\CommandButtons\BTNWindSerpent.blp	-
 AZdz	main	used	Pact of Bwonsamdi	(Loa Pact)	AEar	-	-	nightelf	ReplaceableTextures\CommandButtons\BTNSpiritWalker.blp	-
-AZe0	main	used	Ebon Warhorn	(Nazgrim)	ANbr	yes	-	human	ReplaceableTextures\CommandButtons\BTNLionHorn.blp	-
-AZe1	main	used	Death Pact	(Koltira)	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	-
+AZe0	main	unused	Ebon Warhorn	(Nazgrim)	ANbr	yes	-	human	ReplaceableTextures\CommandButtons\BTNLionHorn.blp	-
+AZe1	main	unused	Death Pact	(Koltira)	AUdp	yes	-	undead	ReplaceableTextures\CommandButtons\BTNDeathPact.blp	-
 AZe2	main	used	Cargo Hold (Acherus)	(Goblin Zeppelin)	Sch3	-	-	other	-	hZj5,hZjt,uZq0
 AZe3	main	used	Land / Take Flight	(Acherus)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRoot.blp	uZq0
 AZe4	main	used	Death Coil Volley	(Acherus)	Aroc	-	-	human	ReplaceableTextures\PassiveButtons\PASBTNScatterRockets.blp	uZa0
@@ -1489,7 +1491,7 @@ AZj1	main	used	Flash Powder	(Brann)	ANsi	yes	-	human	ReplaceableTextures\Command
 AZj2	main	used	Relic Savant	(Brann Innate)	AEev	-	-	nightelf	ReplaceableTextures\PassiveButtons\PASBTNElunesBlessing.blp	-
 AZj3	main	used	Gyrocopter Air Strike	(Brann)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNBombardment.blp	HZj0,HZj1,HZj3
 AZj4	main	used	Survey	(Satchel E)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSpy.blp	-
-AZj5	main	used	Saddle Up	(Satchel A)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNOrcRam.blp	-
+AZj5	main	used	Saddle Up	(Satchel Z)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNOrcRam.blp	-
 AZj6	main	used	Bear Stomp	(Brann Companion)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNNEBearRage.blp	hZja
 AZj7	main	used	Recall Brann	(Expedition Beacon)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNMassTeleport.blp	hZj7
 AZj8	main	used	Concussive Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	-
@@ -1517,7 +1519,7 @@ AZju	main	used	Air Strike Stun	(Brann Dummy)	ACtb	-	-	creeps	ReplaceableTextures
 AZjw	main	used	Call Bronzebeard's Bear	(Satchel Q)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGrizzlyBear.blp	-
 AZjx	main	used	Expedition Beacon	(Satchel W)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNRevealingLightnewalt.blp	-
 AZjy	main	used	Dig Here	(Satchel R)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGoblinMiner.blp	-
-AZjz	main	used	Switch Mount	(Satchel S)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
+AZjz	main	used	Switch Mount	(Satchel X)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGryphonRider.blp	-
 AZk0	main	used	Return Gold and Lumber	(All Teams)	Argl	-	-	other	-	oZk1,oZk2
 AZk1	main	used	Structure Spiked Barricade	(Horde)	AUts	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNSpikedBarricades.blp	oZk8
 AZk2	main	used	Fuel Refill	(goblin Fuel Tank)	Arpm	-	-	undead	ReplaceableTextures\CommandButtons\BTNGoblinFuelSpill.blp	hZk1,uZk0
@@ -1635,6 +1637,10 @@ AZt7	main	used	Fire Bolt	(Shattered Legacies 0.81.4)	ACfb	-	-	creeps	Replaceable
 AZt8	main	used	Smoke Bomb	(Shattered Legacies 0.81.4)	ACtc	-	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemThunderclap.blp	nZt1
 AZt9	main	used	Kaboom!	(Shattered Legacies 0.81.4)	Asds	-	-	creeps	ReplaceableTextures\CommandButtons\BTNSelfDestructOn.blp	nZt1
 AZta	main	used	Loot the Dead	(Forsaken Undertaker)	ACev	-	-	creeps	ReplaceableTextures\CommandButtons\BTNCannibalize.blp	uZt0
+AZtb	main	used	Ragetotem Strike	(Ragetotem Berserker)	ACct	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNCriticalStrike.blp	oZtb
+AZtc	main	used	Totem Cleave	(Ragetotem Berserker)	ACce	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNCleavingAttack.blp	oZtb
+AZtd	main	used	Ragetotem Enrage	(Ragetotem Berserker)	Absk	-	-	orc	ReplaceableTextures\CommandButtons\BTNBloodLust.blp	oZtb
+AZte	main	used	Sunder Armor	(Ragetotem Berserker)	AIcb	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNCorrosiveBreath.blp	oZtb
 AZu0	main	used	Ancestral Totem	(Nafien)	ANcl	yes	-	orc	ReplaceableTextures\CommandButtons\BTNHealingWard.blp	OZu0
 AZu1	main	used	Bear's Charge	(Nafien)	ANcl	yes	-	orc	ReplaceableTextures\CommandButtons\BTNAbility_Warrior_Charge.blp	OZu0
 AZu2	main	used	Avatar of Ursoc	(Nafien)	ANav	yes	-	other	ReplaceableTextures\CommandButtons\BTNAvatarOn.blp	OZu0
@@ -1803,7 +1809,7 @@ Ahwd	main	used	Healing Ward	(Frostwolf-Witch Doctor)	Ahwd	-	-	orc	ReplaceableTex
 Aien	main	used	Unit Inventory	(Night Elf - Light Blue, Brown)	Aien	-	-	other	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	e003,e006,e007,e00B,e00N,e00W,+34
 Aihn	main	used	Unit Inventory	(Human -Yellow,Orange,Purple,Green,DG)	Aihn	-	-	other	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	h00A,h00F,h00J,h00P,h018,h01B,+136
 Ainf	main	used	Inner Fire	(Quel'Thalas-Priest)	Ainf	-	-	human	ReplaceableTextures\CommandButtons\BTNInnerFireOn.blp	hmpr
-Aion	main	used	Unit Inventory	(Orc - Teal, Pink, Grey)	Aion	-	-	other	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	bHN1,h09T,n00O,n03F,n058,n059,+109
+Aion	main	used	Unit Inventory	(Orc - Teal, Pink, Grey)	Aion	-	-	other	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	bHN1,h09T,n00O,n03F,n058,n059,+110
 Aiun	main	used	Unit Inventory	(Undead - Red, Blue)	Aiun	-	-	other	ReplaceableTextures\CommandButtons\BTNPackBeast.blp	h00H,h01N,h09F,hZb2,n009,n04H,+31
 Aliq	main	used	Liquid Fire	(Warsong-Batrider)	Aliq	-	-	orc	ReplaceableTextures\PassiveButtons\PASBTNLiquidFire.blp	otbr
 Alit	main	used	Lightning Attack	(Brown - Chimaera. Grey - Spirit Hawk)	Alit	-	-	nightelf	-	E021,U026,U02V,UZn0,e00Y,echm,+10

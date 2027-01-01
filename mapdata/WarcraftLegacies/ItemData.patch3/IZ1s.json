@@ -28,6 +28,14 @@
       "Value": 0
     },
     {
+      "Id": "ipow",
+      "Value": 0
+    },
+    {
+      "Id": "isel",
+      "Value": 1
+    },
+    {
       "Id": "idro",
       "Value": 0
     },
@@ -48,6 +56,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Trinket (Active [D], 1 Favor): +2% Mana Efficiency. Next Survey reveals the exact spot (150 s cd)."
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNSpy.blp"
     },
     {
       "Id": "isst",

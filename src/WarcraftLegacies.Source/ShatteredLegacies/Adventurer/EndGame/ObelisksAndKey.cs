@@ -87,6 +87,41 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.EndGame
       }
     }
 
+    internal static bool CanDigKeyNow()
+    {
+      return !HasKey && ObelisksRead >= TotalObelisks && (KeyX != 0f || KeyY != 0f);
+    }
+
+    internal static bool CanSurveyTarget(float hx, float hy, out float tx, out float ty, out bool isKeyTarget)
+    {
+      tx = 0f;
+      ty = 0f;
+      isKeyTarget = false;
+      if (CanDigKeyNow())
+      {
+        tx = KeyX;
+        ty = KeyY;
+        isKeyTarget = true;
+        return true;
+      }
+
+      var best = 1e14f;
+      for (var i = 0; i < Obelisks.Count; i++)
+      {
+        var ob = Obelisks[i];
+        if (ob.Read) continue;
+        var d = AdventurerUtil.DistSq(hx, hy, ob.X, ob.Y);
+        if (d < best)
+        {
+          best = d;
+          tx = ob.X;
+          ty = ob.Y;
+        }
+      }
+
+      return best < 1e13f;
+    }
+
     internal static int OpenTilesCount(int obelisksRead)
     {
       var k = obelisksRead < 0 ? 0 : (obelisksRead > TotalObelisks ? TotalObelisks : obelisksRead);

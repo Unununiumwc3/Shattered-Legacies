@@ -45,6 +45,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static bool _channelling;
     private static effect _cloudFx;
     private static effect _vehicleFx;
+    private static fogmodifier _visionFog;
     private static timer _flight;
     private static List<float> _px = new(); // the way of this journey
     private static List<float> _py = new();
@@ -65,7 +66,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _defs.Add(new RouteDef
       {
         Id = "R1", NameA = "Menethil Harbour", NameB = "Theramore",
-        Ax = 12992f, Ay = -2048f, Bx = -7232f, By = -9856f,
+        Ax = 11908f, Ay = -2972f, Bx = -7046f, By = -9846f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = DungeonObjects.TheramoreIsle,
         FavorCost = 2, DurationSec = 35f, LineKey = "dock.r1",
         Vehicle = Ship,
@@ -114,7 +115,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _defs.Add(new RouteDef
       {
         Id = "R3", NameA = "Menethil Harbour", NameB = "Howling Fjord",
-        Ax = 12992f, Ay = -2048f, Bx = 6528f, By = 14848f,
+        Ax = 11908f, Ay = -2972f, Bx = 6528f, By = 14848f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N02J_HOWLING_FJORDS,
         FavorCost = 2, DurationSec = 30f, LineKey = "dock.r3",
         Vehicle = Ship,
@@ -128,7 +129,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _defs.Add(new RouteDef
       {
         Id = "R4", NameA = "Stormwind Harbour", NameB = "Borean Tundra",
-        Ax = 7872f, Ay = -10016f, Bx = -8608f, By = 15456f,
+        Ax = 7818f, Ay = -9846f, Bx = -8608f, By = 15456f,
         CpA = UNIT_N010_STORMWIND_CITY, CpB = UNIT_N00G_BOREAN_TUNDRA,
         FavorCost = 2, DurationSec = 40f, LineKey = "dock.r4",
         Vehicle = Ship,
@@ -149,7 +150,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _defs.Add(new RouteDef
       {
         Id = "R10", NameA = "Menethil Harbour", NameB = "Boralus",
-        Ax = 12992f, Ay = -2048f, Bx = 5088f, By = -7584f,
+        Ax = 11908f, Ay = -2972f, Bx = 4676f, By = -7096f,
         CpA = UNIT_N06W_MENETHIL_HARBOUR, CpB = UNIT_N01W_BORALUS,
         FavorCost = 2, DurationSec = 25f, LineKey = "dock.r10",
         Vehicle = Ship,
@@ -196,6 +197,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _channelling = false;
       Brann.BrannAnim.StopAll();
       Brann.SaddleUp.Stop();
+      Brann.FeignDeath.StopAll();
+      Waystations.ClearAll();
       if (AdventurerState.InTransit)
       {
         AdventurerUtil.Show(AdventurerState.Hero); // the player left in mid-air: the hero must not stay hidden for ever
@@ -399,6 +402,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       var ground = Location(x, y);
       var elapsed = 0f;
       var pan = 0f;
+      var visTick = 0f;
+      UpdateTravelVision(x, y);
       _flight = CreateTimer();
       TimerStart(_flight, 0.03f, true, () => AiApi.Safe("brann journey", () =>
       {
@@ -425,6 +430,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           if (_cloudFx != null)
           {
             BlzSetSpecialEffectPosition(_cloudFx, x, y, z - 120f);
+          }
+
+          visTick -= 0.03f;
+          if (visTick <= 0f)
+          {
+            visTick = 0.30f;
+            UpdateTravelVision(x, y);
           }
         }
 
@@ -462,6 +474,30 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         DestroyEffect(_cloudFx);
         _cloudFx = null;
       }
+
+      if (_visionFog != null)
+      {
+        FogModifierStop(_visionFog);
+        DestroyFogModifier(_visionFog);
+        _visionFog = null;
+      }
+    }
+
+    private static void UpdateTravelVision(float x, float y)
+    {
+      if (AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      if (_visionFog != null)
+      {
+        FogModifierStop(_visionFog);
+        DestroyFogModifier(_visionFog);
+      }
+
+      _visionFog = CreateFogModifierRadius(AdventurerState.Owner, FOG_OF_WAR_VISIBLE, x, y, 900f, true, false);
+      FogModifierStart(_visionFog);
     }
 
     // the point `dist` along the way and the direction there

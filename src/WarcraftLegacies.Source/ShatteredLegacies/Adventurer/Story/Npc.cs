@@ -96,11 +96,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story
       npc.HasExclamation = on;
       if (on && npc.Unit != null && GetUnitTypeId(npc.Unit) != 0)
       {
-        // Visible only for Brann's player (sync-safe: effect created on all clients, empty path for others)
+        // 0.89.5: Quest-giver NPCs display a golden '?' overhead (RandomObject.mdl), Brann-only (sync-safe empty path on others)
         var path = GetLocalPlayer() == AdventurerState.Owner
-          ? "Abilities\\Spells\\Other\\TalkToMe\\TalkToMe.mdl"
+          ? "Objects\\RandomObject\\RandomObject.mdl"
           : "";
         npc.ExclamationFx = AddSpecialEffectTarget(path, npc.Unit, "overhead");
+        BlzSetSpecialEffectScale(npc.ExclamationFx, 1.4f);
+        BlzSetSpecialEffectColor(npc.ExclamationFx, 255, 220, 60);
       }
     }
 

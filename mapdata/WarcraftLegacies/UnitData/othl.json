@@ -65,7 +65,7 @@
     {
       "Id": "utra",
       "Type": 3,
-      "Value": "vP51,vP52,vP59"
+      "Value": "vP51,oZtb,vP59"
     },
     {
       "Id": "ures",
@@ -113,12 +113,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "High Chieftain\u0027s Lodge"
+      "Value": "High Chieftain's Lodge"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "High Chieftain\u0027s Lodge"
+      "Value": "High Chieftain's Lodge"
     },
     {
       "Id": "usca",

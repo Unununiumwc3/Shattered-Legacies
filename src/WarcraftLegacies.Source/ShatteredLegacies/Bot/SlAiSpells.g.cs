@@ -82,26 +82,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
   //   73 AZt2 Throw Net -- unit enemy (ACen); on nZp4
   //   74 AZt5 Poisoned Blade -- unit enemy (ACss); on nZp3
   //   75 AZt8 Smoke Bomb -- instant enemy (ACtc); on nZt1
-  //   76 AZu2 Avatar of Ursoc -- instant self (ANav); on OZu0
-  //   77 AZw6 Self-Bloodlust -- instant self (Afzy); on oZwf
-  //   78 AZwb Living Tornado -- instant self (ANsg); on UZe5 UZw2
-  //   79 AZwe Breath of Fire -- point enemy (ANcf); on UZwx
-  //   80 AZwj AZwj -- point enemy (ACrf); on nZw1
-  //   81 AZwl AZwl -- unit ally (Alsh); on uZw1
-  //   82 AZwo AZwo -- unit ally (Aams); on nZw3
-  //   83 AZwr Corrupt Blood -- unit enemy (ANdo); on OZwh
-  //   84 AZx7 Plague of Frogs -- point enemy (ANst); on OZxi
-  //   85 AZx8 Dark Grip -- unit enemy (Amls); on OZxj
-  //   86 AZxc Animal Companion -- instant self (ACsf); on oZxe
-  //   87 AZy4 AZy4 -- unit ally (AHhb); on hZy2
-  //   88 AZy5 Light's Edict -- point ally (ANhs); on HZy3
-  //   89 AZyd AZyd -- unit ally (AHhb); on hZy8
-  //   90 AZye Light's Edict -- point ally (ANhs); on HZy9
-  //   91 AZys Entangling Roots -- unit enemy (AEer); on OZu0
-  //   92 AZz4 Perfect Avatar -- instant self (ANav); on hZz2
-  //   93 AZz7 AZz7 -- point enemy (Adis); on hZz4
-  //   94 AZzb Flame Shield -- unit ally (Alsh); on nZz0
-  //   95 AZze Curse of Executus -- instant enemy (ANht); on UZz0
+  //   76 AZtd Ragetotem Enrage -- instant self (Absk); on oZtb
+  //   77 AZu2 Avatar of Ursoc -- instant self (ANav); on OZu0
+  //   78 AZw6 Self-Bloodlust -- instant self (Afzy); on oZwf
+  //   79 AZwb Living Tornado -- instant self (ANsg); on UZe5 UZw2
+  //   80 AZwe Breath of Fire -- point enemy (ANcf); on UZwx
+  //   81 AZwj AZwj -- point enemy (ACrf); on nZw1
+  //   82 AZwl AZwl -- unit ally (Alsh); on uZw1
+  //   83 AZwo AZwo -- unit ally (Aams); on nZw3
+  //   84 AZwr Corrupt Blood -- unit enemy (ANdo); on OZwh
+  //   85 AZx7 Plague of Frogs -- point enemy (ANst); on OZxi
+  //   86 AZx8 Dark Grip -- unit enemy (Amls); on OZxj
+  //   87 AZxc Animal Companion -- instant self (ACsf); on oZxe
+  //   88 AZy4 AZy4 -- unit ally (AHhb); on hZy2
+  //   89 AZy5 Light's Edict -- point ally (ANhs); on HZy3
+  //   90 AZyd AZyd -- unit ally (AHhb); on hZy8
+  //   91 AZye Light's Edict -- point ally (ANhs); on HZy9
+  //   92 AZys Entangling Roots -- unit enemy (AEer); on OZu0
+  //   93 AZz4 Perfect Avatar -- instant self (ANav); on hZz2
+  //   94 AZz7 AZz7 -- point enemy (Adis); on hZz4
+  //   95 AZzb Flame Shield -- unit ally (Alsh); on nZz0
+  //   96 AZze Curse of Executus -- instant enemy (ANht); on UZz0
   internal static class SlAiSpells
   {
     // ability id
@@ -114,9 +115,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       1096442984, 1096442985, 1096442987, 1096442990, 1096442992, 1096443489, 1096443490, 1096443493, 1096443498, 1096443500,
       1096443501, 1096443504, 1096443505, 1096443507, 1096443510, 1096443953, 1096443954, 1096444208, 1096444526, 1096444728,
       1096444793, 1096444981, 1096444983, 1096444984, 1096445494, 1096446259, 1096446260, 1096446265, 1096446273, 1096446275,
-      1096446770, 1096446771, 1096446772, 1096447026, 1096447029, 1096447032, 1096447282, 1096447798, 1096447842, 1096447845,
-      1096447850, 1096447852, 1096447855, 1096447858, 1096448055, 1096448056, 1096448099, 1096448308, 1096448309, 1096448356,
-      1096448357, 1096448371, 1096448564, 1096448567, 1096448610, 1096448613,
+      1096446770, 1096446771, 1096446772, 1096447026, 1096447029, 1096447032, 1096447076, 1096447282, 1096447798, 1096447842,
+      1096447845, 1096447850, 1096447852, 1096447855, 1096447858, 1096448055, 1096448056, 1096448099, 1096448308, 1096448309,
+      1096448356, 1096448357, 1096448371, 1096448564, 1096448567, 1096448610, 1096448613,
     };
 
     // 1 = unit target, 2 = point target, 3 = no target
@@ -129,9 +130,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       1, 1, 3, 1, 1, 3, 2, 2, 2, 3,
       3, 3, 3, 1, 1, 2, 2, 3, 3, 2,
       2, 2, 2, 3, 1, 2, 3, 2, 2, 2,
-      1, 3, 3, 1, 1, 3, 3, 3, 3, 2,
-      2, 1, 1, 1, 2, 1, 3, 1, 2, 1,
-      2, 1, 3, 2, 1, 3,
+      1, 3, 3, 1, 1, 3, 3, 3, 3, 3,
+      2, 2, 1, 1, 1, 2, 1, 3, 1, 2,
+      1, 2, 1, 3, 2, 1, 3,
     };
 
     // 1 = enemy, 2 = ally, 3 = self
@@ -144,9 +145,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       1, 1, 1, 1, 1, 3, 1, 1, 1, 3,
       3, 2, 1, 1, 1, 1, 1, 3, 1, 1,
       1, 2, 1, 3, 1, 1, 3, 1, 1, 1,
-      2, 1, 3, 1, 1, 1, 3, 3, 3, 1,
-      1, 2, 2, 1, 1, 1, 3, 2, 2, 2,
-      2, 1, 3, 1, 2, 1,
+      2, 1, 3, 1, 1, 1, 3, 3, 3, 3,
+      1, 1, 2, 2, 1, 1, 1, 3, 2, 2,
+      2, 2, 1, 3, 1, 2, 1,
     };
 
     // least worth inside the area (unit 1, hero 3); 0 = default
@@ -159,9 +160,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       1, 1, 2, 1, 1, 2, 3, 3, 3, 3,
       3, 3, 2, 1, 1, 3, 2, 2, 2, 3,
       3, 2, 3, 2, 1, 3, 3, 3, 3, 3,
-      1, 3, 2, 1, 1, 2, 3, 2, 2, 2,
-      3, 1, 1, 1, 3, 1, 2, 1, 2, 1,
-      2, 1, 3, 3, 1, 3,
+      1, 3, 2, 1, 1, 2, 2, 3, 2, 2,
+      2, 3, 1, 1, 1, 3, 1, 2, 1, 2,
+      1, 2, 1, 3, 3, 1, 3,
     };
 
     // area used to count targets; 0 = the ability's own area of effect
@@ -174,9 +175,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       0, 0, 350, 0, 0, 900, 0, 0, 0, 800,
       800, 750, 450, 0, 0, 0, 0, 900, 450, 0,
       0, 350, 0, 700, 0, 0, 800, 0, 0, 0,
-      0, 550, 700, 0, 0, 350, 700, 700, 900, 250,
-      0, 0, 0, 0, 0, 0, 900, 0, 0, 0,
-      0, 0, 700, 0, 0, 550,
+      0, 550, 700, 0, 0, 350, 700, 700, 700, 900,
+      250, 0, 0, 0, 0, 0, 0, 900, 0, 0,
+      0, 0, 0, 700, 0, 0, 550,
     };
 
     // 1 = prefer targets with mana, 2 = ally target only below 70 % life, 4 = ground targets only,
@@ -191,8 +192,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       0, 2, 0, 8, 0, 0, 0, 0, 0, 0,
       0, 2, 0, 0, 8, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 8, 0, 10, 2, 10,
-      2, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 8, 0, 10, 2,
+      10, 2, 0, 0, 0, 0, 0,
     };
 
     // order string (Channel: Ncl6); "" = item-based, ordered by the ability id
@@ -210,10 +211,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       "frostnova", "silence", "drunkenhaze", "waterelemental", "taunt", "rainoffire",
       "dispel", "healingward", "stampede", "mirrorimage", "magicleash", "deathanddecay",
       "animatedead", "blizzard", "silence", "blizzard", "antimagicshell", "howlofterror",
-      "berserk", "ensnare", "shadowstrike", "creepthunderclap", "avatar", "frenzy",
-      "summongrizzly", "breathoffire", "rainoffire", "lightningshield", "antimagicshell", "doom",
-      "stampede", "magicleash", "spiritwolf", "holybolt", "healingspray", "holybolt",
-      "healingspray", "entanglingroots", "avatar", "dispel", "lightningshield", "howlofterror",
+      "berserk", "ensnare", "shadowstrike", "creepthunderclap", "berserk", "avatar",
+      "frenzy", "summongrizzly", "breathoffire", "rainoffire", "lightningshield", "antimagicshell",
+      "doom", "stampede", "magicleash", "spiritwolf", "holybolt", "healingspray",
+      "holybolt", "healingspray", "entanglingroots", "avatar", "dispel", "lightningshield",
+      "howlofterror",
     };
 
     // who carries what: unit type -> row (one entry per pair)
@@ -227,9 +229,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       1968858722, 1968858722, 1431987812, 1431987812, 1431987813, 1431987813, 1750754352, 1750754352, 1213884720, 1750755937,
       1868196710, 1868196711, 1851419701, 1331326001, 1331326004, 1213886000, 1968857392, 1968857392, 1163554353, 1213886773,
       1431989808, 1431990577, 1431990578, 1431986481, 1431986481, 1431986483, 1431986481, 1431986483, 1851420724, 1851420723,
-      1851421745, 1331328304, 1868199782, 1431987509, 1431992114, 1431992184, 1851422513, 1968863025, 1851422515, 1331328872,
-      1331329129, 1331329130, 1868200037, 1750759730, 1213888819, 1750759736, 1213888825, 1331328304, 1750759986, 1750759988,
-      1851423280, 1431992880,
+      1851421745, 1868199010, 1331328304, 1868199782, 1431987509, 1431992114, 1431992184, 1851422513, 1968863025, 1851422515,
+      1331328872, 1331329129, 1331329130, 1868200037, 1750759730, 1213888819, 1750759736, 1213888825, 1331328304, 1750759986,
+      1750759988, 1851423280, 1431992880,
     };
 
     internal static int[] CarrierRow = new int[]
@@ -242,9 +244,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
       59, 60, 61, 62, 63, 64, 65, 66, 67, 67,
       67, 68, 69, 70, 71, 71, 72, 72, 73, 74,
-      75, 76, 77, 78, 78, 79, 80, 81, 82, 83,
+      75, 76, 77, 78, 79, 79, 80, 81, 82, 83,
       84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
-      94, 95,
+      94, 95, 96,
     };
 
     // 0.88.2: required tech (areq) and level (arqa); 0 = no tech requirement
@@ -258,8 +260,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       0, 0, 0, 0, 0, 0, 0, 0, 0, 1381657392,
       1381657393, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      1381660465, 1381660466, 0, 0, 0, 0, 1381660722, 0, 0, 0,
-      0, 0, 0, 0, 0, 0,
+      0, 1381660465, 1381660466, 0, 0, 0, 0, 1381660722, 0, 0,
+      0, 0, 0, 0, 0, 0, 0,
     };
 
     internal static int[] ReqLvl = new int[]
@@ -272,8 +274,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
       1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-      1, 2, 0, 0, 0, 0, 1, 0, 0, 0,
-      0, 0, 0, 0, 0, 0,
+      0, 1, 2, 0, 0, 0, 0, 1, 0, 0,
+      0, 0, 0, 0, 0, 0, 0,
     };
   }
 }

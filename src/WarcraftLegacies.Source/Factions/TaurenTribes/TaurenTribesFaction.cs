@@ -128,6 +128,8 @@ public sealed class TaurenTribesFaction : Faction
     AddQuest(new QuestTheDunemaulOgres(questStonemaulDiplomacy));
     AddQuest(new QuestHighmountain(AllLegends.Tauren.CairneBloodhoof, Regions.Highmountain_Unlock, _theLongMarch,
       questStonemaulDiplomacy));
+    // [SL] 0.89.5: Rexxar's Borean Tundra quest unlocking Mammoth Wrangler (h0CO) at Wyvern Roost
+    AddQuest(new WarcraftLegacies.Source.ShatteredLegacies.Events.QuestTameMammoths(AllLegends.Tauren.Rexxar));
 
     AddQuest(new QuestTheWorldTree(AllLegends.Tauren.CairneBloodhoof, _theLongMarch));
     AddQuest(new QuestLinkWithTheMoon(AllLegends.Druids.TempleOfTheMoon, _theLongMarch));
@@ -174,7 +176,8 @@ public sealed class TaurenTribesFaction : Faction
         ResearchFunc = researchingPlayer =>
         {
           var faction = researchingPlayer.GetPlayerData().Faction;
-          faction?.ModObjectLimit(UNIT_VP52_OGRE_LORD_TAUREN_TRIBES_ELITE, 6);
+          // [SL] 0.89.5: RT02 unlocks Ragetotem Berserker (oZtb) instead of Ogre Lord
+          faction?.ModObjectLimit(WarcraftLegacies.Shared.ShatteredLegacies.SlObjects.UNIT_OZTB_RAGETOTEM_BERSERKER_TAUREN, 6);
         }
       });
     new LongMarchDeparture(this, _theLongMarch, _tent, _productionBuildings);

@@ -223,13 +223,13 @@ def write_abilities():
         field("anam", "Explorer's Satchel", TEXT), field("ansf", "(Brann T)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTN_cr_BagLEFT.blp", TEXT),
         field("abpx", 2), field("abpy", 1), field("ahky", "T", TEXT),
-        field("spb1", "AZjw,AZjl,AZjx,AZjk,AZj4,AZjy,AZj5,AZjz", TEXT, 1, 1),
+        field("spb1", "AZjw,AZjl,AZjx,AZjk,AZj4,AZjy,AZj5,AZjz,AZ7m,AZ7n", TEXT, 1, 1),
         field("spb2", 0, INT, 1, 2),
-        field("spb3", 8, INT, 1, 3),
-        field("spb4", 8, INT, 1, 4),
+        field("spb3", 10, INT, 1, 3),
+        field("spb4", 10, INT, 1, 4),
         field("spb5", "submerge", TEXT, 1, 5),
         field("atp1", "Explorer's Satchel [|cffffcc00T|r]", TEXT, 1),
-        field("aub1", "Opens Brann's field kit: Call Bronzebeard's Bear [Q], Expedition Beacon [W], Survey [E], Dig Here [R], Saddle Up [A], and Switch Mount [S].", TEXT, 1),
+        field("aub1", "Opens Brann's field kit: Call Bear [Q], Beacon [W], Survey [E], Dig Here [R], Saddle Up [Z], Switch Mount [X], Keeper's Map [C], and Feign Death [V].", TEXT, 1),
     ])
 
     # AZjw: Satchel Q -- Call Bronzebeard's Bear (innate Lv 1+, auto-scales at Lv 1 / 6 / 12 / 18)
@@ -287,21 +287,49 @@ def write_abilities():
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "harvest", TEXT, 1, 6),
         field("acdn", 1.0, UNREAL, 1), field("amcs", 0, INT, 1),
         field("atp1", "Dig Here [|cffffcc00R|r]", TEXT, 1),
-        field("aub1", "Excavates the ground at Brann's feet when within 150 of an active dig site or boundary stone (reports remaining distance if farther).", TEXT, 1),
+        field("aub1", "Excavates the ground at Brann's feet when near an active dig site, boundary stone, or Mimiron's Key (reports remaining distance if farther).", TEXT, 1),
     ])
 
-    # AZjz: Satchel S -- Switch Mount (Ram <-> Gryphon)
+    # AZjz: Satchel X -- Switch Mount (Ram <-> Gryphon)
     write_obj("AbilityData", "AZjz", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Switch Mount", TEXT), field("ansf", "(Satchel S)", TEXT),
+        field("anam", "Switch Mount", TEXT), field("ansf", "(Satchel X)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNGryphonRider.blp", TEXT),
-        field("abpx", 1), field("abpy", 1), field("ahky", "S", TEXT),
+        field("abpx", 1), field("abpy", 1), field("ahky", "X", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "defend", TEXT, 1, 6),
         field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Switch Mount [|cffffcc00S|r]", TEXT, 1),
+        field("atp1", "Switch Mount [|cffffcc00X|r]", TEXT, 1),
         field("aub1", "Toggles Saddle Up between your Ironforge Ram and Wildhammer Gryphon (once unlocked via Wings of Alterac).", TEXT, 1),
+    ])
+
+    # AZ7m: Satchel C -- Keeper's Map (opens the Heroes III-style 4x4 Obelisk / Key map window)
+    write_obj("AbilityData", "AZ7m", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Keeper's Map", TEXT), field("ansf", "(Satchel C)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNSpy.blp", TEXT),
+        field("abpx", 2), field("abpy", 1), field("ahky", "C", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "reveal", TEXT, 1, 6),
+        field("acdn", 0.5, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Keeper's Map [|cffffcc00C|r]", TEXT, 1),
+        field("aub1", "Opens the 4x4 Keeper's Map puzzle showing uncovered tiles from Titan Obelisks, the area to search for Mimiron's Key, and quick Ping / Dig controls.", TEXT, 1),
+    ])
+
+    # AZ7n: Satchel V -- Feign Death (drop to the floor in death pose, immovable & invulnerable, up to 15 s)
+    write_obj("AbilityData", "AZ7n", "ANcl", [
+        field("aher", 0), field("alev", 1),
+        field("anam", "Feign Death", TEXT), field("ansf", "(Satchel V)", TEXT),
+        field("aart", "ReplaceableTextures\\CommandButtons\\BTNAnimateDead.blp", TEXT),
+        field("abpx", 3), field("abpy", 1), field("ahky", "V", TEXT),
+        field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
+        field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
+        field("Ncl5", 0, INT, 1, 5), field("Ncl6", "unburrow", TEXT, 1, 6),
+        field("acdn", 45.0, UNREAL, 1), field("amcs", 0, INT, 1),
+        field("atp1", "Feign Death [|cffffcc00V|r]", TEXT, 1),
+        field("aub1", "Brann collapses onto the floor pretending to be dead for up to 15 seconds: immovable, invulnerable, and nearby enemies drop target. Press Stop or Feign Death again (after 1.5 s) to stand up early. Disabled in boss arenas.", TEXT, 1),
     ])
 
     # AZjm: Explorer's Field Flask item ability (aite=1, instant ANcl on IZjg, 200 HP + 60 Mana over 10 s, breaks on hit)
@@ -404,17 +432,17 @@ def write_abilities():
         field("aub1", "Allies in the Beacon's light attack 15% faster and deal bonus damage to Bosses (+25%), creeps (+10%) and enemies (+6%).", TEXT, 1),
     ])
 
-    # AZj5: Satchel A -- Saddle Up (innate unit ANcl, 1 level, instant -> scripted 3 s channel + mount).
+    # AZj5: Satchel Z -- Saddle Up (moved off A so it never clashes with Attack Move!)
     write_obj("AbilityData", "AZj5", "ANcl", [
         field("aher", 0), field("alev", 1),
-        field("anam", "Saddle Up", TEXT), field("ansf", "(Satchel A)", TEXT),
+        field("anam", "Saddle Up", TEXT), field("ansf", "(Satchel Z)", TEXT),
         field("aart", "ReplaceableTextures\\CommandButtons\\BTNOrcRam.blp", TEXT),
-        field("abpx", 0), field("abpy", 1), field("ahky", "A", TEXT),
+        field("abpx", 0), field("abpy", 1), field("ahky", "Z", TEXT),
         field("Ncl1", 0.0, UNREAL, 1, 1), field("Ncl2", 0, INT, 1, 2),
         field("Ncl3", 1, INT, 1, 3), field("Ncl4", 0.0, UNREAL, 1, 4),
         field("Ncl5", 0, INT, 1, 5), field("Ncl6", "berserk", TEXT, 1, 6),
         field("acdn", 0.0, UNREAL, 1), field("amcs", 0, INT, 1),
-        field("atp1", "Saddle Up: Ram [|cffffcc00A|r]", TEXT, 1),
+        field("atp1", "Saddle Up: Ram [|cffffcc00Z|r]", TEXT, 1),
         field("aub1", "After a 3-second mount channel, Brann rides his ram at 400 speed until he attacks, casts or takes damage (8 s cooldown after dismounting, 1 s if interrupted). Not usable in dungeons or boss arenas.", TEXT, 1),
     ])
 
@@ -1624,16 +1652,28 @@ def write_patch3_items():
         "IZ1o": 100, "IZ1p": 100, "IZ1r": 100,
         "IZ1u": 120, "IZ1v": 120, "IZ1w": 120, "IZ1x": 120,
     }
+    direct_icons = {
+        "IZ1m": "ReplaceableTextures\\CommandButtons\\BTNFlash.blp",
+        "IZ1n": "ReplaceableTextures\\CommandButtons\\BTNEnsnare.blp",
+        "IZ1o": "ReplaceableTextures\\CommandButtons\\BTNStoneForm.blp",
+        "IZ1p": "ReplaceableTextures\\CommandButtons\\BTNGlyph.blp",
+        "IZ1q": "ReplaceableTextures\\CommandButtons\\BTNFlare.blp",
+        "IZ1r": "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp",
+        "IZ1s": "ReplaceableTextures\\CommandButtons\\BTNSpy.blp",
+    }
     for code, base, name, tip, iabi in equip_items:
         gold = direct_gold.get(code, 0)
         mods = [
             field("unam", name, TEXT),
             field("iabi", iabi, TEXT),
             field("igol", gold), field("ilum", 0),
-            field("iusa", 0), field("idro", 0), field("ipaw", 0), field("iper", 0),
+            field("iusa", 0), field("ipow", 0), field("isel", 1),
+            field("idro", 0), field("ipaw", 0), field("iper", 0),
             field("utip", name, TEXT),
             field("utub", tip, TEXT),
         ]
+        if code in direct_icons:
+            mods.append(field("iico", direct_icons[code], TEXT))
         if gold > 0:
             mods += [field("isst", 1), field("isto", 1), field("istr", 5)]
         write_obj("ItemData.patch3", code, base, mods)

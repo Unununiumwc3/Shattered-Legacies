@@ -139,8 +139,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       }
 
       // 1) Direct Favor Active 3.0 Item bought at a Workshop (costs Favor + Gold, NO recipe!)
-      if (_activeIndexByItemId.TryGetValue(id, out var aIdx) && !_paidActiveHandles.Contains(it))
+      if (_activeIndexByItemId.TryGetValue(id, out var aIdx))
       {
+        if (_paidActiveHandles.Contains(it))
+        {
+          return;
+        }
+
         var fav = RecipeData.WorkshopActiveFavor[aIdx];
         var gold = RecipeData.WorkshopActiveGold[aIdx];
         if (Favor.Get() < fav)
@@ -152,7 +157,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         Favor.Pay(fav, "Direct Active " + GetItemName(it));
         _paidActiveHandles.Add(it);
         SetItemDroppable(it, false);
-        Tell.NoteBrann("Bought Active 3.0 Item: " + GetItemName(it) + " (-" + I2S(fav) + " Favor). Equip in 3.0 slots to use on [D]!");
+        var equippedNow = HeroBag.Equip(hero, it);
+        if (equippedNow)
+        {
+          Gadgets.NoteGearEquipped(id);
+          Gadgets.SyncCommandBar(hero);
+          Tell.NoteBrann("Bought & equipped |cffffcc00" + GetItemName(it) + "|r (-" + I2S(fav) + " Favor). Ready on [D]!");
+        }
+        else
+        {
+          Tell.NoteBrann("Bought |cffffcc00" + GetItemName(it) + "|r (-" + I2S(fav) + " Favor) -- stored in your 30-slot Backpack (click Backpack to equip on [D]).");
+        }
+
         return;
       }
 
@@ -185,8 +201,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       // 3) Basic Component picked up -> track handle (works even after moving into 30-slot 3.0 bag!) & auto-check held recipes
       if (_basicItemIds.Contains(id))
       {
+        var isNew = !_carriedItems.Contains(it);
         TrackHandle(it);
         TryCombineAll(hero);
+        if (isNew && GetItemTypeId(it) != 0)
+        {
+          Tell.NoteBrann("Carried component: |cff80d8ff" + GetItemName(it) + "|r (in inventory or 30-slot Backpack).");
+        }
       }
     }
 

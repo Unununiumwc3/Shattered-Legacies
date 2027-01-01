@@ -232,7 +232,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       var serrated = BrannTalents.Has(BrannTalentDefs.CrackTheShell) ? 1.35f : 1.0f;
       var pid = GetPlayerId(GetOwningPlayer(victim));
       var pvpScale = pid >= 0 && pid < 24 ? 0.50f : 1.0f;
-      var burst = TrapBurst[t.Level - 1] * serrated * pvpScale;
+      var burst = TrapBurst[t.Level - 1] * serrated * World.Waystations.TrapDamageFactor() * pvpScale;
       if (BossFrame.IsBarOpen(victim))
       {
         burst *= 0.10f;
@@ -255,7 +255,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         {
           Target = victim,
           Caster = hero,
-          DmgPerTick = TrapDotPerTick[t.Level - 1] * serrated * pvpScale,
+          DmgPerTick = TrapDotPerTick[t.Level - 1] * serrated * World.Waystations.TrapDamageFactor() * pvpScale,
           TicksLeft = 12,
         });
       }
@@ -269,6 +269,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
       }
 
       AdventurerConfig.EnsureIds();
+      if (World.Waystations.HasCooldownBonus)
+      {
+        var cdHero = caster;
+        AdventurerUtil.Defer("brann airstrike waystation cd", () =>
+        {
+          if (AdventurerUtil.IsAlive(cdHero))
+          {
+            var rem = BlzGetUnitAbilityCooldownRemaining(cdHero, AdventurerConfig.AirStrikeAbilId);
+            if (rem > 1f)
+            {
+              BlzStartUnitAbilityCooldown(cdHero, AdventurerConfig.AirStrikeAbilId, rem * World.Waystations.CooldownFactor());
+            }
+          }
+        });
+      }
+
       var lvl = GetUnitAbilityLevel(caster, AdventurerConfig.AirStrikeAbilId);
       if (lvl < 1) lvl = 1;
       if (lvl > 3) lvl = 3;

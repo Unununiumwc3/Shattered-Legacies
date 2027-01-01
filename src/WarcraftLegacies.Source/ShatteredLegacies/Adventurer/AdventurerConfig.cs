@@ -150,6 +150,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
     internal static int DevilsaurBiteAbilId;
     internal static int GlibbCheerAbilId;
     internal static int ClockworkEmpAbilId;
+    internal static int KeepersMapAbilId;
+    internal static int FeignDeathAbilId;
     internal static int BannerAuraAbilId;
     internal static int StarterTrinketAbilId;
 
@@ -275,6 +277,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       DevilsaurBiteAbilId = FourCC("AZ7g");
       GlibbCheerAbilId = FourCC("AZ7i");
       ClockworkEmpAbilId = FourCC("AZ7k");
+      KeepersMapAbilId = FourCC("AZ7m");
+      FeignDeathAbilId = FourCC("AZ7n");
       BannerAuraAbilId = FourCC("AZjo");
       StarterTrinketAbilId = FourCC("AZ7c");
 

@@ -33,7 +33,7 @@
     },
     {
       "Id": "uhpm",
-      "Value": 1200
+      "Value": 1350
     },
     {
       "Id": "upri",
@@ -177,7 +177,7 @@
     {
       "Id": "unsf",
       "Type": 3,
-      "Value": "(Frostwolf)"
+      "Value": "(Tauren Tribes)"
     },
     {
       "Id": "umdl",
@@ -223,6 +223,14 @@
       "Id": "ua1m",
       "Type": 3,
       "Value": "Abilities\\Weapons\\Axe\\AxeMissile.mdl"
+    },
+    {
+      "Id": "ubpx",
+      "Value": 2
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
     }
   ]
 }

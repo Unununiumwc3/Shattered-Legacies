@@ -65,7 +65,7 @@
     {
       "Id": "utra",
       "Type": 3,
-      "Value": "vP51,vP52,vP59"
+      "Value": "vP51,oZtb,vP59"
     },
     {
       "Id": "uupt",
@@ -118,12 +118,12 @@
     {
       "Id": "unam",
       "Type": 3,
-      "Value": "Warchief\u0027s Lodge"
+      "Value": "Warchief's Lodge"
     },
     {
       "Id": "utip",
       "Type": 3,
-      "Value": "Warchief\u0027s Lodge"
+      "Value": "Warchief's Lodge"
     },
     {
       "Id": "usca",

@@ -396,7 +396,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.TwilightH
   /// </summary>
   internal static class DeathwingHealth
   {
-    private const float DrainPerTick = 2.5f; // 10 HP/s at 0.25s tick
+    private const float DrainPerTick = 0.75f; // 0.89.5: 3 HP/s at 0.25s tick (was 2.5f = 10 HP/s, ~4.5 min -> ~15 min lifespan)
 
     internal static void Watch(unit dw)
     {

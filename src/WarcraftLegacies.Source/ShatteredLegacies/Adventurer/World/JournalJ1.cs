@@ -29,7 +29,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         "300 XP, 2 Favor, Excavator's Claw.",
         "Complete the dig in Loch Modan (Satchel [T] -> Survey [E], then Dig [R])",
         "Visit the League Smith in Ironforge",
-        "Ride once with Satchel [T] -> Saddle Up [A]");
+        "Ride once with Satchel [T] -> Saddle Up [Z]");
 
       if (!Dig.HasActive)
       {
@@ -65,7 +65,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       DidWorkshop = true;
       _quest?.StepDone(1);
-      Tell.Hint("Try Explorer's Satchel [T] -> Saddle Up [A] to ride at 400 speed.");
+      Tell.Hint("Try Explorer's Satchel [T] -> Saddle Up [Z] to ride at 400 speed.");
       CheckDone();
     }
 

@@ -1,0 +1,142 @@
+{
+  "OldId": "otau",
+  "NewId": "oZtb",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Ragetotem Berserker"
+    },
+    {
+      "Id": "unsf",
+      "Type": 3,
+      "Value": "(Tauren Tribes-Elite)"
+    },
+    {
+      "Id": "urac",
+      "Type": 3,
+      "Value": "orc"
+    },
+    {
+      "Id": "umdl",
+      "Type": 3,
+      "Value": "war3mapImported\\bourrin.mdl"
+    },
+    {
+      "Id": "uico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNTauren.blp"
+    },
+    {
+      "Id": "usca",
+      "Type": 1,
+      "Value": 1.15
+    },
+    {
+      "Id": "ussc",
+      "Type": 1,
+      "Value": 1.7
+    },
+    {
+      "Id": "uhpm",
+      "Value": 1650
+    },
+    {
+      "Id": "uhpr",
+      "Type": 2,
+      "Value": 2.0
+    },
+    {
+      "Id": "udef",
+      "Value": 5
+    },
+    {
+      "Id": "udty",
+      "Type": 3,
+      "Value": "medium"
+    },
+    {
+      "Id": "umvs",
+      "Value": 280
+    },
+    {
+      "Id": "ua1b",
+      "Value": 54
+    },
+    {
+      "Id": "ua1d",
+      "Value": 2
+    },
+    {
+      "Id": "ua1s",
+      "Value": 6
+    },
+    {
+      "Id": "ua1c",
+      "Type": 2,
+      "Value": 1.55
+    },
+    {
+      "Id": "ua1t",
+      "Type": 3,
+      "Value": "normal"
+    },
+    {
+      "Id": "ugol",
+      "Value": 75
+    },
+    {
+      "Id": "ulum",
+      "Value": 0
+    },
+    {
+      "Id": "ufoo",
+      "Value": 1
+    },
+    {
+      "Id": "ubld",
+      "Value": 18
+    },
+    {
+      "Id": "ubpx",
+      "Value": 1
+    },
+    {
+      "Id": "ubpy",
+      "Value": 0
+    },
+    {
+      "Id": "uhot",
+      "Type": 3,
+      "Value": "W"
+    },
+    {
+      "Id": "ureq",
+      "Type": 3,
+      "Value": "othl,RT02,RT20"
+    },
+    {
+      "Id": "upgr",
+      "Type": 3,
+      "Value": "Rhme,Rhar,R00W"
+    },
+    {
+      "Id": "uabi",
+      "Type": 3,
+      "Value": "AZtb,AZtc,AZtd,AZte,ACrk,Aion"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Train Ragetotem Berserker [|cffffcc00W|r]"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "Fierce elite warrior of the Ragetotem Tribe. Carries Ragetotem Strike (Critical Strike), Totem Cleave, active Ragetotem Enrage (Bloodlust), and Sunder Armor (-5 armor on hit).|n|n|cff99b4d1Can only train 6.|r"
+    }
+  ]
+}

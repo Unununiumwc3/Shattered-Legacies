@@ -69,6 +69,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
       _buyTrig = CreateTrigger();
       TriggerRegisterPlayerUnitEvent(_buyTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_PICKUP_ITEM, null);
+      TriggerRegisterPlayerUnitEvent(_buyTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SELL_ITEM, null);
       TriggerAddAction(_buyTrig, () => AiApi.Safe("brann workshop buy", OnItemAcquired));
 
       _tickTask = AiApi.Every("brann workshops", 1f, Tick);
@@ -432,13 +433,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     private static void OnItemAcquired()
     {
-      var hero = GetTriggerUnit();
-      if (hero != AdventurerState.Hero)
+      var isSale = GetTriggerEventId() == EVENT_PLAYER_UNIT_SELL_ITEM;
+      var hero = isSale ? GetBuyingUnit() : GetTriggerUnit();
+      var it = isSale ? GetSoldItem() : GetManipulatedItem();
+      if (hero != AdventurerState.Hero || it == null)
       {
         return;
       }
 
-      RecipeEngine.OnHeroPickup(hero, GetManipulatedItem());
+      RecipeEngine.OnHeroPickup(hero, it);
 
       for (var i = 0; i < _entries.Count; i++)
       {

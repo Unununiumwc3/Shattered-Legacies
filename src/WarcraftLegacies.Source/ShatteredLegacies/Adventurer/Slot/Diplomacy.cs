@@ -212,14 +212,18 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot
     {
       var passive = rel != RelHostile;
       var helpAndSpells = rel == RelAllyNoVision || rel == RelSwornAlly;
-      var vision = rel == RelSwornAlly;
+      var mutualVision = rel == RelSwornAlly;
+      // 0.89.5: One-way allied vision -- Brann sees all friendly/allied factions' vision (Passport, Ironforge, Sworn)
+      // so he knows what is happening on the map, while non-sworn allies do NOT see Brann's vision (no spying).
+      var allyToBrannVision = rel != RelHostile;
 
       // Never set SharedExperience or SharedControl for Brann
       SetBoth(brann, other, ALLIANCE_PASSIVE, passive);
       SetBoth(brann, other, ALLIANCE_HELP_REQUEST, helpAndSpells);
       SetBoth(brann, other, ALLIANCE_HELP_RESPONSE, helpAndSpells);
       SetBoth(brann, other, ALLIANCE_SHARED_SPELLS, helpAndSpells);
-      SetBoth(brann, other, ALLIANCE_SHARED_VISION, vision);
+      SetPlayerAlliance(other, brann, ALLIANCE_SHARED_VISION, allyToBrannVision);
+      SetPlayerAlliance(brann, other, ALLIANCE_SHARED_VISION, mutualVision);
       SetBoth(brann, other, ALLIANCE_SHARED_XP, false);
       SetBoth(brann, other, ALLIANCE_SHARED_CONTROL, false);
       SetBoth(brann, other, ALLIANCE_SHARED_ADVANCED_CONTROL, false);

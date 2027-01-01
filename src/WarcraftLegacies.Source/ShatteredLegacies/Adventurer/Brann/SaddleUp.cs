@@ -267,7 +267,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
 
       AdventurerConfig.EnsureIds();
       AdventurerState.Mounted = true;
-      SetUnitMoveSpeed(hero, AdventurerConfig.SaddleSpeed);
+      SetUnitMoveSpeed(hero, AdventurerConfig.SaddleSpeed * World.Waystations.MountSpeedFactor());
       PlayPuff(GetUnitX(hero), GetUnitY(hero), false);
       // Clear foot blunderbuss "alternate" tag so BrannRam.mdx plays its native Stand/Walk/Attack animations cleanly
       AddUnitAnimationProperties(hero, "alternate", false);
@@ -574,7 +574,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Brann
         AdventurerState.Mounted = mounted;
       }
 
-      SetUnitMoveSpeed(hero, mounted ? AdventurerConfig.SaddleSpeed : GetUnitDefaultMoveSpeed(hero));
+      SetUnitMoveSpeed(hero, mounted ? AdventurerConfig.SaddleSpeed * World.Waystations.MountSpeedFactor() : GetUnitDefaultMoveSpeed(hero));
       var wantSkin = mounted ? AdventurerConfig.MountedBrannId : FootSkinId();
       AdventurerUtil.Defer("brann test mount skin", () =>
       {

@@ -569,9 +569,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       else if (arg == "1") stage = 1;
       else if (arg == "2") stage = 2;
       else if (arg == "3") stage = 3;
+      if (ObelisksAndKey.Obelisks.Count == 0 && ObelisksAndKey.KeyX == 0f && ObelisksAndKey.KeyY == 0f)
+      {
+        ObelisksAndKey.DrawObelisksAndKey();
+      }
+
+      if (stage >= 3)
+      {
+        ObelisksAndKey.ObelisksRead = ObelisksAndKey.TotalObelisks;
+        ObelisksAndKey.NextKeyDigTurn = 0;
+      }
+
       KeepersMapUi.OpenFor(p, stage);
       Say(p, "|cffffcc00bt4 (Keeper's Map visual UI):|r opened 4x4 puzzle preview at " + I2S(stage) + "/3 Obelisks ("
-             + I2S(ObelisksAndKey.OpenTilesCount(stage)) + "/16 tiles uncovered). Use -testkit bt4 0|1|2|3.");
+             + I2S(ObelisksAndKey.OpenTilesCount(stage)) + "/16 tiles uncovered). Key site: " + ObelisksAndKey.KeySiteName
+             + ". Use Satchel [T] -> Dig Here [R] or the Dig for Key button.");
     }
 
     // T5: Divine vs Hero armor test target

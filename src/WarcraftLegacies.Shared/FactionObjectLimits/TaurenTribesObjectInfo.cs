@@ -39,8 +39,12 @@ public static class TaurenTribesObjectInfo
     yield return new(UPGRADE_RORB_REINFORCED_DEFENSES_FEL_HORDE_ORCISH_HORDE_TAUREN_TRIBES, Unlimited);
 
     yield return new(UNIT_VP51_TAUREN_CHIEFTAIN_TAUREN_TRIBES_ELITE, 0, new List<UnitCategory> { Elite, Fighter });
-    yield return new(UNIT_VP52_OGRE_LORD_TAUREN_TRIBES_ELITE, 0, new List<UnitCategory> { Elite, Destroyer });
+    // [SL] 0.89.5: Tauren elite choice is Tauren Chieftain (vP51) vs Ragetotem Berserker (oZtb); Ogre Lord (vP52) moves to Ogre Mound as a regular unit
+    yield return new(ShatteredLegacies.SlObjects.UNIT_OZTB_RAGETOTEM_BERSERKER_TAUREN, 0, new List<UnitCategory> { Elite, Fighter });
+    yield return new(UNIT_VP52_OGRE_LORD_TAUREN_TRIBES_ELITE, 4, Destroyer);
     yield return new(UNIT_VP56_SUNWALKER_CHAMPION_TAUREN_TRIBES, 6, Support);
+    // [SL] 0.89.5: Mammoth Wrangler (h0CO, unused by active factions) unlocked by Rexxar's "Tame the Mammoths" quest
+    yield return new(UNIT_H0CO_MAMMOTH_WRANGLER_FROSTWOLF, 4, new List<UnitCategory> { Fighter, Support });
 
     yield return new(UNIT_OTAU_TAUREN_TAUREN_TRIBES, Unlimited, Tank);
     yield return new(UNIT_N049_BLUFFWATCHER_TAUREN_TRIBES, Unlimited, Marksman);
@@ -87,5 +91,7 @@ public static class TaurenTribesObjectInfo
 
     yield return new(UPGRADE_RT20_QUEST_CONCLUDED_THE_LONG_MARCH_TAUREN_TRIBES, Unlimited);
     yield return new(UPGRADE_RT21_QUEST_CONCLUDED_STONEMAUL_DIPLOMACY_TAUREN_TRIBES, Unlimited);
+    // [SL] 0.89.5: unlocks Mammoth Wrangler (h0CO) via QuestTameMammoths
+    yield return new(UPGRADE_R0AA_QUEST_COMPLETED_LONE_WANDERER, Unlimited);
   }
 }

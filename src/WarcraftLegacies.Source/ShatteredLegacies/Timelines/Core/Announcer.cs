@@ -35,14 +35,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
     internal static void Setup()
     {
-      var t = CreateTimer();
-      TimerStart(t, 2f, false, () =>
-      {
-        PauseTimer(t);
-        DestroyTimer(t);
-        AiApi.Safe("world chronicle init", CreateChronicleQuest);
-      });
-
+      // 0.89.5: Create World Chronicle synchronously in ShatteredLegaciesSetup (before SharedQuestSetup & InfoQuests)
+      // so it is guaranteed to appear as the #1 entry under Shared Quests in F9!
+      AiApi.Safe("world chronicle init", CreateChronicleQuest);
       AiApi.Every("announcer", FlushEvery, Flush);
     }
 

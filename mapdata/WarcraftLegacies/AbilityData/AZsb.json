@@ -55,7 +55,7 @@
       "Level": 1,
       "Pointer": 1,
       "Type": 3,
-      "Value": "AZjw,AZjl,AZjx,AZjk,AZj4,AZjy,AZj5,AZjz"
+      "Value": "AZjw,AZjl,AZjx,AZjk,AZj4,AZjy,AZj5,AZjz,AZ7m,AZ7n"
     },
     {
       "Id": "spb2",
@@ -67,13 +67,13 @@
       "Id": "spb3",
       "Level": 1,
       "Pointer": 3,
-      "Value": 8
+      "Value": 10
     },
     {
       "Id": "spb4",
       "Level": 1,
       "Pointer": 4,
-      "Value": 8
+      "Value": 10
     },
     {
       "Id": "spb5",
@@ -92,7 +92,7 @@
       "Id": "aub1",
       "Level": 1,
       "Type": 3,
-      "Value": "Opens Brann's field kit: Call Bronzebeard's Bear [Q], Expedition Beacon [W], Survey [E], Dig Here [R], Saddle Up [A], and Switch Mount [S]."
+      "Value": "Opens Brann's field kit: Call Bear [Q], Beacon [W], Survey [E], Dig Here [R], Saddle Up [Z], Switch Mount [X], Keeper's Map [C], and Feign Death [V]."
     }
   ]
 }

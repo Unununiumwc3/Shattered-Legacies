@@ -29,6 +29,12 @@ public sealed class ObjectiveExpire : Objective
 
   public ObjectiveExpire(int expirationTurn, string questName)
   {
+    // [SL] (0.89.5): double quest turn deadlines unless entangled with cross-faction scripted events (Plague / Blackrock) or already >= 24t.
+    if (ShouldDoubleDeadline(expirationTurn, questName))
+    {
+      expirationTurn *= 2;
+    }
+
     expirationTurn += ExpirationOffset; // [SL]
     ExpirationTurn = expirationTurn;    // [SL]
     SetDescription("Turn {turn} hasn't started", ("{turn}", expirationTurn.ToString()));
@@ -41,6 +47,21 @@ public sealed class ObjectiveExpire : Objective
     {
       GameTimeManager.RegisterOnTurn(expirationTurn - WarningTurnsBeforeExpiry, OnWarning, diagnosticName: "ObjectiveExpire:42");
     }
+  }
+
+  // [SL] (0.89.5): excludes Lordaeron Plague-entangled quests and Blackrock Unification from turn doubling.
+  private static bool ShouldDoubleDeadline(int turn, string questName)
+  {
+    if (turn <= 0 || turn >= 24)
+    {
+      return false;
+    }
+
+    return questName != "Blackrock and Roll"
+           && questName != "Hearthlands"
+           && questName != "Hearthglen"
+           && questName != "The Defense of Strahnbrad"
+           && questName != "Blackrock Unification";
   }
 
   public override void OnAdd(Faction whichFaction)

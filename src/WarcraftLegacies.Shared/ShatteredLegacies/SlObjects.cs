@@ -36,5 +36,7 @@ namespace WarcraftLegacies.Shared.ShatteredLegacies
     public const int UNIT_OZA3_NEERU_FIREBLADE_ORCISH_HORDE = 1331323187; // OZa3
     // 0.88.3: Lord Marrowgar (Scourge quest hero)
     public const int UNIT_UZAA_LORD_MARROWGAR_SCOURGE = 1431986529; // UZaa
+    // 0.89.5: Ragetotem Berserker (Tauren Tribes elite choice opposite Tauren Chieftains)
+    public const int UNIT_OZTB_RAGETOTEM_BERSERKER_TAUREN = 1868199010; // oZtb
   }
 }

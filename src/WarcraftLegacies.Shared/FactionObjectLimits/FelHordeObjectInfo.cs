@@ -26,19 +26,19 @@ public static class FelHordeObjectInfo
     yield return new(UNIT_N0AN_IMPROVED_FLAME_PILLAR_FEL_TOWER_2, Unlimited, Tower);
     yield return new(UNIT_OCBW_FEL_BURROW_FEL_FARM, Unlimited, Farm);
     yield return new(UNIT_N0AP_FOCAL_DEMON_GATE_FEL_SIEGE, Unlimited, Unique);
-    yield return new(UNIT_NBDK_OBSIDIAN_DRAKE_FEL, 6, new List<UnitCategory> { Flyer, Marksman });
-    yield return new(UNIT_ODKT_EREDAR_OCCULTIST_FEL, 6, new List<UnitCategory> { Support, Destroyer });
+    yield return new(UNIT_NBDK_OBSIDIAN_DRAKE_FEL, 4, new List<UnitCategory> { Flyer, Marksman }); // [SL] 0.89.5: Kul Tiras-style cap (was 6)
+    yield return new(UNIT_ODKT_EREDAR_OCCULTIST_FEL, 4, new List<UnitCategory> { Support, Destroyer }); // [SL] 0.89.5: cap (was 6)
     yield return new(UNIT_NCHW_FEL_WARLOCK_FEL, Unlimited, Support);
     yield return new(UNIT_NCHG_FEL_GRUNT_FEL, Unlimited, Fighter);
-    yield return new(UNIT_NCHR_FEL_RAIDER_FEL, Unlimited, new List<UnitCategory> { Fighter, Siege });
+    yield return new(UNIT_NCHR_FEL_RAIDER_FEL, 10, new List<UnitCategory> { Fighter, Siege }); // [SL] 0.89.5: Kul Tiras-style cap (was Unlimited)
     yield return new(UNIT_NCPN_FEL_PEON_FEL_WORKER, Unlimited, Builder);
-    yield return new(UNIT_OWAR_BONEBREAKER_FEL, 12, Fighter);
+    yield return new(UNIT_OWAR_BONEBREAKER_FEL, 8, Fighter); // [SL] 0.89.5: cap (was 12)
     yield return new(UNIT_O01L_EXECUTIONER_FEL_ELITE, 4, new List<UnitCategory> { Elite, Fighter }); // [SL] 0.88.3: was 6
-    yield return new(UNIT_O01O_DEMOLISHER_FEL, 8, Siege);
+    yield return new(UNIT_O01O_DEMOLISHER_FEL, 6, Siege); // [SL] 0.89.5: cap (was 8)
     yield return new(UNIT_U018_EYE_OF_GRILLOK_FEL, 10, Scout);
     yield return new(UNIT_U00V_NECROLYTE_FEL, Unlimited, Support);
     yield return new(UNIT_N058_FEL_CROSSBOWMAN_FEL, Unlimited, Marksman);
-    yield return new(UNIT_NINA_INFERNAL_JUGGERNAUT_FEL, 4, new List<UnitCategory> { Siege, Marksman });
+    yield return new(UNIT_NINA_INFERNAL_JUGGERNAUT_FEL, 3, new List<UnitCategory> { Siege, Marksman }); // [SL] 0.89.5: cap (was 4)
     yield return new(UNIT_N086_FEL_DEATH_KNIGHT_FEL_ELITE_TIER, 4, new List<UnitCategory> { Elite, Tank, Support }); // [SL] 0.88.3: was 6
 
     yield return new(UNIT_OBOT_HORDE_TRANSPORT_SHIP_WARSONG_FROSTWOLF_FEL_HORDE, Unlimited);

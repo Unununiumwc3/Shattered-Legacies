@@ -102,6 +102,29 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Bosses
     internal static bool ApplyingTelegraphDamage;
     internal static int ActiveBeamTimers;
 
+    internal static bool IsInAnyBossArena(float x, float y)
+    {
+      for (var i = 0; i < Active.Count; i++)
+      {
+        var b = Active[i];
+        if (!b.Alive || b.Marches || b.ArenaHalf <= 0f)
+        {
+          continue;
+        }
+
+        var dx = x - b.HomeX;
+        if (dx < 0f) dx = -dx;
+        var dy = y - b.HomeY;
+        if (dy < 0f) dy = -dy;
+        if (dx <= b.ArenaHalf && dy <= b.ArenaHalf)
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
     private static AiRepeat _tickTask;
     private static trigger _deathTrig;
     private static trigger _dmgTrig;

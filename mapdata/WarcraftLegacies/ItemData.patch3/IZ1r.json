@@ -28,6 +28,14 @@
       "Value": 0
     },
     {
+      "Id": "ipow",
+      "Value": 0
+    },
+    {
+      "Id": "isel",
+      "Value": 1
+    },
+    {
       "Id": "idro",
       "Value": 0
     },
@@ -48,6 +56,11 @@
       "Id": "utub",
       "Type": 3,
       "Value": "Trinket (Active [D], 2 Favor): +3% Spell Resistance. Turns up to 6 nearby OTHER allied units invisible for 45 s (never Brann, not structures; breaks on attack/cast, 90 s cd)."
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp"
     },
     {
       "Id": "isst",

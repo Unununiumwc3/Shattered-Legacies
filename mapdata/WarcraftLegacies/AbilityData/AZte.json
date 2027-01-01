@@ -1,0 +1,106 @@
+{
+  "OldId": "AIcb",
+  "NewId": "AZte",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "aher",
+      "Value": 0
+    },
+    {
+      "Id": "aite",
+      "Value": 0
+    },
+    {
+      "Id": "alev",
+      "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "orc"
+    },
+    {
+      "Id": "anam",
+      "Type": 3,
+      "Value": "Sunder Armor"
+    },
+    {
+      "Id": "ansf",
+      "Type": 3,
+      "Value": "(Ragetotem Berserker)"
+    },
+    {
+      "Id": "aart",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\PassiveButtons\\PASBTNCorrosiveBreath.blp"
+    },
+    {
+      "Id": "abpx",
+      "Value": 3
+    },
+    {
+      "Id": "abpy",
+      "Value": 2
+    },
+    {
+      "Id": "Idic",
+      "Level": 1,
+      "Pointer": 1,
+      "Value": 0
+    },
+    {
+      "Id": "Iarp",
+      "Level": 1,
+      "Pointer": 2,
+      "Value": 5
+    },
+    {
+      "Id": "adur",
+      "Level": 1,
+      "Type": 2,
+      "Value": 5.0
+    },
+    {
+      "Id": "ahdu",
+      "Level": 1,
+      "Type": 2,
+      "Value": 5.0
+    },
+    {
+      "Id": "atar",
+      "Level": 1,
+      "Type": 3,
+      "Value": "ground,enemy,neutral"
+    },
+    {
+      "Id": "amat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "asat",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "atp1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Sunder Armor"
+    },
+    {
+      "Id": "aub1",
+      "Level": 1,
+      "Type": 3,
+      "Value": "Brutal strikes shatter the primary target's armor by 5 for 5 seconds."
+    }
+  ]
+}
