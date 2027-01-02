@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Rules;
@@ -6,7 +7,10 @@ using WarcraftLegacies.Source.ShatteredLegacies.Rules;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 {
   // 0.89.5: Runtime engine for Brann's 14 Direct Favor Active 3.0 Workshop items and 8-Smith Visual Recipe Crafting.
-  // - Direct Active items at Workshops check Favor cost on buy; refund gold & remove item if Favor is insufficient.
+  // - Workshops stock OldId="rag1" inert shop vouchers (IZ20..IZ4x for basics, IZ50..IZ5d for Direct Actives) because
+  //   raw Patch 3.0 e* items fail to deliver via AddItemToStock, whereas rag1 items (like the 78 Smith recipes) sell
+  //   cleanly every time. On SELL_ITEM / PICKUP_ITEM, the voucher is removed immediately and replaced via CreateItem().
+  // - Direct Active items at Workshops check Favor cost on buy; refund gold & remove voucher if Favor is insufficient.
   // - Basic components at Workshops cost Gold ONLY (0 Favor) and can sit in classic slots 0..5, 3.0 equipment slots 0..8,
   //   or the 30-slot Patch 3.0 Backpack (tracked via live item handles).
   // - Buying a Smith Recipe (IZr0..IZt5) pays Favor once and immediately auto-forges if all components are carried,
@@ -15,11 +19,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
   {
     private static bool _loaded;
     private static Dictionary<int, int> _activeIndexByItemId = new();
+    private static Dictionary<int, int> _activeVoucherToIdx = new();
+    private static Dictionary<int, int> _basicVoucherToRealId = new();
+    private static Dictionary<int, int> _basicVoucherGold = new();
     private static Dictionary<int, int> _recipeIndexByItemId = new();
     private static HashSet<int> _basicItemIds = new();
     private static List<item> _carriedItems = new();
     private static HashSet<item> _paidRecipeHandles = new();
     private static HashSet<item> _paidActiveHandles = new();
+    private static HashSet<item> _redeemedVouchers = new();
 
     internal static void EnsureLoaded()
     {
@@ -33,10 +41,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       {
         var actId = FourCC(RecipeData.WorkshopActiveId[i]);
         _activeIndexByItemId[actId] = i;
+        var actVoucherId = FourCC(RecipeData.WorkshopActiveVoucherId[i]);
+        _activeVoucherToIdx[actVoucherId] = i;
+
         var basics = SplitCsv(RecipeData.WorkshopBasicCsv[i]);
+        var basicVouchers = SplitCsv(RecipeData.WorkshopBasicVoucherCsv[i]);
+        var basicGolds = SplitCsv(RecipeData.WorkshopBasicGoldCsv[i]);
         for (var k = 0; k < basics.Count; k++)
         {
-          _basicItemIds.Add(FourCC(basics[k]));
+          var realId = FourCC(basics[k]);
+          _basicItemIds.Add(realId);
+          if (k < basicVouchers.Count)
+          {
+            var vId = FourCC(basicVouchers[k]);
+            _basicVoucherToRealId[vId] = realId;
+            _basicVoucherGold[vId] = k < basicGolds.Count ? S2I(basicGolds[k]) : 60;
+          }
         }
       }
 
@@ -51,6 +71,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       _carriedItems.Clear();
       _paidRecipeHandles.Clear();
       _paidActiveHandles.Clear();
+      _redeemedVouchers.Clear();
     }
 
     internal static void StockWorkshop(unit shop, string wsName)
@@ -75,13 +96,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           continue;
         }
 
-        // 1 Direct Favor Active 3.0 Item (NO recipe needed!)
-        AddItemToStock(shop, FourCC(RecipeData.WorkshopActiveId[i]), 1, 1);
-        // 5-8 Gold-only Basic Components
-        var basics = SplitCsv(RecipeData.WorkshopBasicCsv[i]);
-        for (var k = 0; k < basics.Count; k++)
+        // 1 Direct Favor Active rag1 shop voucher (swapped for real Patch 3.0 item on buy)
+        AddItemToStock(shop, FourCC(RecipeData.WorkshopActiveVoucherId[i]), 1, 1);
+        // 5-8 Gold-only Basic Component rag1 shop vouchers
+        var basicVouchers = SplitCsv(RecipeData.WorkshopBasicVoucherCsv[i]);
+        for (var k = 0; k < basicVouchers.Count; k++)
         {
-          AddItemToStock(shop, FourCC(basics[k]), 1, 1);
+          AddItemToStock(shop, FourCC(basicVouchers[k]), 1, 1);
         }
 
         return;
@@ -138,7 +159,84 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
         return;
       }
 
-      // 1) Direct Favor Active 3.0 Item bought at a Workshop (costs Favor + Gold, NO recipe!)
+      // 0a) Direct Favor Active rag1 voucher -> validate Favor, remove voucher, spawn & equip real Patch 3.0 item
+      if (_activeVoucherToIdx.TryGetValue(id, out var avIdx))
+      {
+        if (!_redeemedVouchers.Add(it))
+        {
+          return;
+        }
+
+        var fav = RecipeData.WorkshopActiveFavor[avIdx];
+        var gold = RecipeData.WorkshopActiveGold[avIdx];
+        var voucherName = GetItemName(it);
+        if (Favor.Get() < fav)
+        {
+          RefundAndRemove(hero, it, gold, "Needs " + I2S(fav) + " Favor for " + voucherName);
+          return;
+        }
+
+        RemoveItem(it);
+        var realId = FourCC(RecipeData.WorkshopActiveId[avIdx]);
+        var real = CreateItem(realId, GetUnitX(hero), GetUnitY(hero));
+        if (real == null)
+        {
+          RefundGoldOnly(hero, gold, "Could not spawn " + voucherName + " (gold refunded)");
+          AiApi.LogPin("RecipeEngine: CreateItem failed for Direct Active " + RecipeData.WorkshopActiveId[avIdx]);
+          return;
+        }
+
+        Favor.Pay(fav, "Direct Active " + GetItemName(real));
+        _paidActiveHandles.Add(real);
+        SetItemDroppable(real, false);
+        var equippedNow = HeroBag.Equip(hero, real);
+        if (equippedNow)
+        {
+          Gadgets.NoteGearEquipped(realId);
+          Gadgets.SyncCommandBar(hero);
+          Tell.NoteBrann("Bought & equipped |cffffcc00" + GetItemName(real) + "|r (-" + I2S(fav) + " Favor). Ready on [D]!");
+        }
+        else
+        {
+          UnitAddItem(hero, real);
+          Tell.NoteBrann("Bought |cffffcc00" + GetItemName(real) + "|r (-" + I2S(fav) + " Favor) -- carried in inventory (equip to use on [D]).");
+        }
+
+        return;
+      }
+
+      // 0b) Basic Component rag1 voucher -> remove voucher immediately, spawn real Patch 3.0 item, deliver & auto-forge!
+      if (_basicVoucherToRealId.TryGetValue(id, out var realBasicId))
+      {
+        if (!_redeemedVouchers.Add(it))
+        {
+          return;
+        }
+
+        var gold = _basicVoucherGold.TryGetValue(id, out var gVal) ? gVal : 60;
+        var voucherName = GetItemName(it);
+        RemoveItem(it);
+
+        var real = CreateItem(realBasicId, GetUnitX(hero), GetUnitY(hero));
+        if (real == null)
+        {
+          RefundGoldOnly(hero, gold, "Could not spawn " + voucherName + " (gold refunded)");
+          AiApi.LogPin("RecipeEngine: CreateItem failed for basic voucher " + voucherName);
+          return;
+        }
+
+        DeliverBasicItem(hero, real);
+        TrackHandle(real);
+        TryCombineAll(hero);
+        if (GetItemTypeId(real) != 0)
+        {
+          Tell.NoteBrann("Bought component: |cff80d8ff" + GetItemName(real) + "|r.");
+        }
+
+        return;
+      }
+
+      // 1) Direct Favor Active 3.0 Item picked up directly (e.g. loot / -testkit)
       if (_activeIndexByItemId.TryGetValue(id, out var aIdx))
       {
         if (_paidActiveHandles.Contains(it))
@@ -209,6 +307,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
           Tell.NoteBrann("Carried component: |cff80d8ff" + GetItemName(it) + "|r (in inventory or 30-slot Backpack).");
         }
       }
+    }
+
+    private static void DeliverBasicItem(unit hero, item real)
+    {
+      if (UnitAddItem(hero, real))
+      {
+        return;
+      }
+
+      if (HeroBag.Equip(hero, real))
+      {
+        return;
+      }
+
+      SetItemPosition(real, GetUnitX(hero), GetUnitY(hero));
+      Tell.NoteBrann("Inventory full -- dropped |cff80d8ff" + GetItemName(real) + "|r at your feet.");
     }
 
     internal static void TryCombineAll(unit hero)
@@ -365,7 +479,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
       return !IsItemOwned(it);
     }
 
-    private static void RefundAndRemove(unit hero, item it, int gold, string msg)
+    private static void RefundGoldOnly(unit hero, int gold, string msg)
     {
       if (gold > 0 && AdventurerState.Owner != null)
       {
@@ -374,6 +488,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment
 
       Cue.Play(Cue.Error, AdventurerState.Owner);
       AdventurerUtil.FloatError(hero, msg);
+    }
+
+    private static void RefundAndRemove(unit hero, item it, int gold, string msg)
+    {
+      RefundGoldOnly(hero, gold, msg);
       var rm = it;
       AdventurerUtil.Defer("brann recipe refund rm", () =>
       {

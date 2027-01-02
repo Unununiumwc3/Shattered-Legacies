@@ -346,7 +346,8 @@ namespace WarcraftLegacies.Source.Ai
     // army pass (SimpleBot.Process): every living non-worker army unit of the bot
     internal static void Note(unit u)
     {
-      if (Mode == AiAb.Off || _known.Contains(u) || !SimpleBot.ControlsSpellFor(GetOwningPlayer(u), u))
+      if (Mode == AiAb.Off || u == null || _known.Contains(u) || IsUnitType(u, UNIT_TYPE_STRUCTURE)
+          || !SimpleBot.ControlsSpellFor(GetOwningPlayer(u), u))
       {
         return;
       }

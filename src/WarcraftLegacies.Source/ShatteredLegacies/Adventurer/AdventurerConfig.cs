@@ -3,10 +3,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
   // 0.89.0: all ids, slots and tuning numbers for Brann Bronzebeard.
   internal static class AdventurerConfig
   {
-    // X2: Brann owns P18 (index 17) as his lobby slot; P15 (index 14) is reserved for the Legion impostor
-    // (undefined in the lobby, Stop 3). The slot pool keeps P11 (10), P14 (13), P21 (20), P22 (21).
+    // 0.89.5: Brann owns P18 (index 17) as his lobby slot; Legion impostor shares P22 ("NPC Events", EventSlot)
+    // instead of burning P15 (index 14), leaving P15 100% clean for a future faction. SlotPool uses hidden P11/P14/P21.
     internal const int BrannSlot = 17;
-    internal const int ImpostorSlot = 14;
+    internal const int ImpostorSlot = 21;
 
     internal const float IronforgeX = 11232f;
     internal const float IronforgeY = -4736f;

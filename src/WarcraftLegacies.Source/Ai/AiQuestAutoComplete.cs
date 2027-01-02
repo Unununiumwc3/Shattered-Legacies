@@ -41,7 +41,7 @@ namespace WarcraftLegacies.Source.Ai
         }
 
         var f = FindFaction(r.Faction);
-        if (f == null || f.Player == null || GetPlayerController(f.Player) != MAP_CONTROL_COMPUTER)
+        if (f == null || f.Player == null || !SimpleBot.IsBot(f.Player))
         {
           _timedDone.Add(i); // faction absent or human-played: never applies
           continue;
@@ -257,7 +257,7 @@ namespace WarcraftLegacies.Source.Ai
       for (var i = 0; i < factions.Count; i++)
       {
         var f = factions[i];
-        if (f.Player == null || GetPlayerController(f.Player) != MAP_CONTROL_COMPUTER)
+        if (f.Player == null || !SimpleBot.IsBot(f.Player))
         {
           continue;
         }

@@ -3,14 +3,17 @@ using MacroTools.GameTime;
 using WarcraftLegacies.Source.Ai;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Story;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
 {
-  // 0.89.0: Legion Impostor on P15 (index 14).
+  // 0.89.5: Legion Impostor runs on P22 ("NPC Events", EventSlot) instead of burning P15 (index 14).
   // Passive to good players; moved by script (T9 safe variant, no shared control).
   // Sabotages good CP towers for 60 s; unmasked by real Brann within 800 -> hostile for 30 s, lasts 4 turns.
   internal static class LegionImpostor
   {
+    private const string EventName = "Brann Bronzebeard";
+
     internal static unit Unit;
     internal static bool Unmasked;
     private static int _expiresTurn;
@@ -27,22 +30,34 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       var x = GetUnitX(hero);
       var y = GetUnitY(hero);
       var turn = GameTimeManager.Turn;
-      AdventurerUtil.After(10f, "brann impostor spawn", () => SpawnAt(x, y, turn + 4, legionPlayer));
+      AdventurerUtil.After(10f, "brann impostor spawn", () => SpawnAt(x, y, turn + 4, legionPlayer, 0));
     }
 
-    private static void SpawnAt(float x, float y, int expiresTurn, player legionPlayer)
+    private static void SpawnAt(float x, float y, int expiresTurn, player legionPlayer, int tries)
     {
       AdventurerConfig.EnsureIds();
-      var p15 = Player(AdventurerConfig.ImpostorSlot);
-      for (var i = 0; i < 24; i++)
+      var slot = EventSlot.Acquire(EventName, true, p =>
       {
-        if (i == AdventurerConfig.ImpostorSlot) continue;
-        var passive = Diplomacy.MayHire(Player(i));
-        SetPlayerAlliance(p15, Player(i), ALLIANCE_PASSIVE, passive);
-        SetPlayerAlliance(Player(i), p15, ALLIANCE_PASSIVE, passive);
+        for (var i = 0; i < 24; i++)
+        {
+          if (i == EventSlot.SlotPid) continue;
+          var passive = Diplomacy.MayHire(Player(i));
+          SetPlayerAlliance(p, Player(i), ALLIANCE_PASSIVE, passive);
+          SetPlayerAlliance(Player(i), p, ALLIANCE_PASSIVE, passive);
+        }
+      });
+      if (slot == null)
+      {
+        // Another short-lived event (e.g. Tauren Kodo Caravan) currently owns P22: retry cleanly once it finishes.
+        if (tries < 6)
+        {
+          AdventurerUtil.After(30f, "brann impostor retry", () => SpawnAt(x, y, expiresTurn, legionPlayer, tries + 1));
+        }
+
+        return;
       }
 
-      Unit = CreateUnit(p15, AdventurerConfig.ImpostorUnitId, x, y, 270f);
+      Unit = CreateUnit(slot, AdventurerConfig.ImpostorUnitId, x, y, 270f);
       BlzSetHeroProperName(Unit, "Brann Bronzebeard");
       Unmasked = false;
       _expiresTurn = expiresTurn;
@@ -66,6 +81,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
 
       Unit = null;
       Unmasked = false;
+      EventSlot.Release(EventName);
     }
 
     private static void Tick()
@@ -84,12 +100,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Hunt
       if (!Unmasked && AdventurerUtil.IsAlive(hero) && AdventurerUtil.DistSq(ix, iy, GetUnitX(hero), GetUnitY(hero)) <= 800f * 800f)
       {
         Unmasked = true;
-        var p15 = Player(AdventurerConfig.ImpostorSlot);
+        var slot = EventSlot.Slot;
+        SetPlayerName(slot, "Legion Dreadlord Impostor");
         for (var i = 0; i < 24; i++)
         {
-          if (i == AdventurerConfig.ImpostorSlot) continue;
-          SetPlayerAlliance(p15, Player(i), ALLIANCE_PASSIVE, false);
-          SetPlayerAlliance(Player(i), p15, ALLIANCE_PASSIVE, false);
+          if (i == EventSlot.SlotPid) continue;
+          SetPlayerAlliance(slot, Player(i), ALLIANCE_PASSIVE, false);
+          SetPlayerAlliance(Player(i), slot, ALLIANCE_PASSIVE, false);
         }
 
         BlzSetHeroProperName(Unit, "Legion Dreadlord Impostor");

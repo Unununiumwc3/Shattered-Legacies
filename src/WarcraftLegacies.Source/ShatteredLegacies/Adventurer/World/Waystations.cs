@@ -19,6 +19,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     {
       internal string Id;
       internal string Name;
+      internal string WorldTitle;
       internal float X;
       internal float Y;
       internal int Role;
@@ -29,15 +30,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       internal bool Discovered;
       internal bool PerkLearned;
       internal float NextFlaskSec;
-      internal Npc Guide;
+      internal unit Building;
+      internal effect MarkerFx;
     }
 
     private static List<WaystationDef> _sites = new();
+    private static bool _worldSetup;
     private static AiRepeat _tickTask;
+    private static trigger _selectTrig;
     private static unit _activeMerc;
     private static float _yakNextStrideSec;
     private static bool _yakStrideActive;
-    private static Npc _yakNpc;
+    private static unit _yakUnit;
+    private static effect _yakFx;
 
     internal static int DiscoveredCount;
     internal static bool HasTrapBonus;      // Thandol Lumber Mill: +25% Steel Trap dmg
@@ -52,11 +57,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
 
     internal static void Setup()
     {
-      if (_sites.Count > 0 || !AdventurerState.IsHuman || AdventurerState.Owner == null)
+      SetupWorld();
+      SetupBrann();
+    }
+
+    // 0.89.5: Always-visible world conversion -- finds and renames the 12 actual preplaced Neutral Passive buildings
+    // (Kasernes hbar, Lumber Mill hlum, Forges hbla, Windmill, Merc Posts) plus Yak (Otch) in every game.
+    internal static void SetupWorld()
+    {
+      if (_worldSetup)
       {
         return;
       }
 
+      _worldSetup = true;
       AdventurerConfig.EnsureIds();
 
       // 6 Field Academies (one-time permanent upgrades on decorative neutral buildings)
@@ -83,17 +97,130 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       Add("ws_lordamere", "Lordamere Garrison", 8480f, 6816f, RoleCheckpoint, "", "", "", 0);
       Add("ws_havenshire", "Havenshire Smithy", 21216f, 8992f, RoleCheckpoint, "", "", "", 0);
 
-      // Yak (Otch) Easter Egg in Mulgore/Barrens (-12787, -3416): Remote Recipe Forge + Nomad's Stride
-      var yx = -12660f;
-      var yy = -3416f;
-      AdventurerUtil.FindWalkable(ref yx, ref yy);
-      _yakNpc = NpcManager.Spawn("ws_yak", "Yak, the Nomad Guide", AdventurerConfig.ScoutUnitId, yx, yy, "", true, null, OnTalkYak);
-      if (_yakNpc != null)
+      // Yak (Otch) Easter Egg in Mulgore/Barrens (-12787, -3417): convert the real preplaced Yak unit directly
+      _yakUnit = FindPreplacedPassive(-12787f, -3417f, FourCC("Otch"));
+      if (_yakUnit != null)
       {
-        _yakNpc.Hint = "Founder Easter Egg: Click Talk for remote Smith Recipe forging in Kalimdor, Field Flask refill, and Nomad's Stride (+15% MS for 3 min).";
+        BlzSetUnitName(_yakUnit, "Yak, the Nomad Guide (Explorers' League)");
+        SetUnitInvulnerable(_yakUnit, true);
+        _yakFx = AddSpecialEffectTarget("Abilities\\Spells\\Other\\GeneralAuraTarget\\GeneralAuraTarget.mdl",
+          _yakUnit, "origin");
+      }
+    }
+
+    // Brann-only interactivity: clicking any converted Neutral Passive building or Yak opens its menu for human Brann.
+    internal static void SetupBrann()
+    {
+      SetupWorld();
+      if (_tickTask != null || !AdventurerState.IsHuman || AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      // Add Brann-only overhead markers on the converted buildings & Yak
+      for (var i = 0; i < _sites.Count; i++)
+      {
+        var s = _sites[i];
+        if (s.Building != null && GetUnitTypeId(s.Building) != 0 && s.MarkerFx == null)
+        {
+          var path = GetLocalPlayer() == AdventurerState.Owner
+            ? "Objects\\RandomObject\\RandomObject.mdl"
+            : "";
+          s.MarkerFx = AddSpecialEffectTarget(path, s.Building, "overhead");
+          BlzSetSpecialEffectScale(s.MarkerFx, 1.35f);
+          BlzSetSpecialEffectColor(s.MarkerFx, 110, 215, 255);
+        }
+      }
+
+      if (_selectTrig == null)
+      {
+        _selectTrig = CreateTrigger();
+        TriggerRegisterPlayerUnitEvent(_selectTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SELECTED, null);
+        TriggerAddAction(_selectTrig, () => AiApi.Safe("brann waystation select", OnUnitSelected));
       }
 
       _tickTask = AiApi.Every("brann waystations", 1f, Tick);
+    }
+
+    private static unit FindPreplacedPassive(float x, float y, int preferredType)
+    {
+      var passive = Player(PLAYER_NEUTRAL_PASSIVE);
+      var g = CreateGroup();
+      GroupEnumUnitsInRange(g, x, y, 260f, null);
+      unit best = null;
+      var bestDistSq = 260f * 260f + 1f;
+      unit u;
+      while ((u = FirstOfGroup(g)) != null)
+      {
+        GroupRemoveUnit(g, u);
+        if (GetOwningPlayer(u) != passive || GetUnitState(u, UNIT_STATE_LIFE) <= 0.405f)
+        {
+          continue;
+        }
+
+        var tid = GetUnitTypeId(u);
+        if (preferredType != 0 && tid != preferredType)
+        {
+          continue;
+        }
+
+        if (preferredType == 0 && !IsUnitType(u, UNIT_TYPE_STRUCTURE))
+        {
+          continue;
+        }
+
+        var d2 = AdventurerUtil.DistSq(GetUnitX(u), GetUnitY(u), x, y);
+        if (d2 < bestDistSq)
+        {
+          bestDistSq = d2;
+          best = u;
+        }
+      }
+
+      DestroyGroup(g);
+      return best;
+    }
+
+    private static void OnUnitSelected()
+    {
+      if (!AdventurerState.Active || !AdventurerState.IsHuman)
+      {
+        return;
+      }
+
+      var u = GetTriggerUnit();
+      if (u == null)
+      {
+        return;
+      }
+
+      if (_yakUnit != null && u == _yakUnit)
+      {
+        var hero = AdventurerState.Hero;
+        if (!AdventurerUtil.IsAlive(hero))
+        {
+          return;
+        }
+
+        if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), GetUnitX(_yakUnit), GetUnitY(_yakUnit)) > 600f * 600f)
+        {
+          Tell.NoteBrann("Walk Brann closer to |cffffcc00Yak, the Nomad Guide|r in Mulgore for remote Smith Recipe forging, Field Flask refill, and Nomad's Stride (+15% MS).");
+          return;
+        }
+
+        OnTalkYak();
+        return;
+      }
+
+      for (var i = 0; i < _sites.Count; i++)
+      {
+        var s = _sites[i];
+        if (s.Building == u)
+        {
+          OpenMenu(s);
+          return;
+        }
+      }
     }
 
     internal static void ClearAll()
@@ -102,18 +229,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
       _tickTask = null;
       for (var i = 0; i < _sites.Count; i++)
       {
-        if (_sites[i].Guide != null)
+        if (_sites[i].MarkerFx != null)
         {
-          NpcManager.Remove(_sites[i].Guide);
-          _sites[i].Guide = null;
+          DestroyEffect(_sites[i].MarkerFx);
+          _sites[i].MarkerFx = null;
         }
-      }
-
-      _sites.Clear();
-      if (_yakNpc != null)
-      {
-        NpcManager.Remove(_yakNpc);
-        _yakNpc = null;
       }
 
       if (_activeMerc != null && GetUnitTypeId(_activeMerc) != 0)
@@ -127,30 +247,28 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
     private static void Add(string id, string name, float x, float y, int role,
       string perkId, string perkName, string perkDesc, int perkGold)
     {
-      var nx = x + 150f;
-      var ny = y - 120f;
-      AdventurerUtil.FindWalkable(ref nx, ref ny);
+      var suffix = role == RoleAcademy ? " (League Academy)"
+        : role == RoleMerc ? " (League Merc Post)"
+        : " (League Waystation)";
       var def = new WaystationDef
       {
         Id = id,
         Name = name,
+        WorldTitle = name + suffix,
         X = x,
         Y = y,
         Role = role,
         PerkId = perkId,
         PerkName = perkName,
         PerkDesc = perkDesc,
-        PerkGold = perkGold
+        PerkGold = perkGold,
+        Building = FindPreplacedPassive(x, y, 0)
       };
-      var captured = def;
-      def.Guide = NpcManager.Spawn(id, name + " Guide", AdventurerConfig.ScoutUnitId, nx, ny, "", true, null, () => OpenMenu(captured));
-      if (def.Guide != null)
+
+      if (def.Building != null)
       {
-        def.Guide.Hint = role == RoleAcademy
-          ? "Field Academy: heals nearby, 10g Forward Revive Checkpoint, and teaches " + perkName + " (" + I2S(perkGold) + "g): " + perkDesc
-          : role == RoleMerc
-            ? "Utility Merc Post: heals nearby, 10g Forward Revive Checkpoint, and hires temporary Utility Helpers (Sapper / Scout Balloon / Apothecary)."
-            : "Forward Waystation: heals nearby, refills Field Flask, and sets a 10g Forward Revive Checkpoint.";
+        BlzSetUnitName(def.Building, def.WorldTitle);
+        SetUnitInvulnerable(def.Building, true);
       }
 
       _sites.Add(def);
@@ -188,7 +306,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
           AdventurerUtil.AddGold(AdventurerState.Owner, 25);
           Cue.Play(Cue.StepDone, AdventurerState.Owner);
           AdventurerUtil.FloatText(hx, hy, "Discovered " + s.Name + "! (+150 XP, +25g)", 140, 235, 255, 2.4f);
-          Tell.NoteBrann("Discovered Field Waystation: |cffffcc00" + s.Name + "|r (" + I2S(DiscoveredCount) + "/12). Click the Guide to interact!");
+          Tell.NoteBrann("Discovered Field Waystation: |cffffcc00" + s.Name + "|r (" + I2S(DiscoveredCount) + "/12). Click the building directly to interact!");
         }
 
         // Gentle field rest healing (+25 HP/s, +10 MP/s) + 2-min flask refill
@@ -236,9 +354,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World
         return;
       }
 
-      if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), s.X, s.Y) > 550f * 550f)
+      if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), s.X, s.Y) > 600f * 600f)
       {
-        AdventurerUtil.FloatError(hero, "Walk closer to " + s.Name);
+        var info = s.Role == RoleAcademy
+          ? "teaches " + s.PerkName + " (" + I2S(s.PerkGold) + "g: " + s.PerkDesc + ")"
+          : s.Role == RoleMerc
+            ? "hires Utility Mercs (Sapper / Scout Balloon / Apothecary)"
+            : "sets a 10g Forward Revive Checkpoint & refills Field Flask";
+        Tell.NoteBrann("Walk Brann closer to |cffffcc00" + s.WorldTitle + "|r (" + info + ").");
         return;
       }
 

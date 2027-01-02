@@ -16,8 +16,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects
   // faction (AiApi.ReserveSlot / TakeOver). A slot is free while it has no faction and no human plays it.
   internal static class SplitFaction
   {
-    // 0.89.0: P20 (19) plays Twilight's Hammer now (Factions/TwilightHammer/TwilightStart)
-    internal static int[] FreeSlotOrder = { 10, 13 }; // player ids of P11, P14
+    // 0.89.5: 3 hidden SlotPool bot slots (P11=10, P14=13, P21=20); P21 reclaimed from frame-0 creeps (OwnerId 20 -> 24).
+    // None of them appear in the lobby (Info.json); Force 6 ("NPC") keeps them out of Force 0 Scourge/Legion alliances.
+    internal static int[] FreeSlotOrder = { 10, 13, 20 }; // player ids of P11, P14, P21
 
     internal static player FindFreeSlot()
     {

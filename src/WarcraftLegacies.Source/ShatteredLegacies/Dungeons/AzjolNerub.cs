@@ -357,28 +357,96 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     }
   }
 
-  // 0.89.5: Live Ahn'Qiraj <-> Azjol-Nerub tunnel excavation (replaces old 90 s research).
-  // - Opens naturally at 50:00 (3000 s) with debris rocks & visible Qiraji ant diggers (u019) working the wall.
-  // - Ahn'Qiraj can research Deploy Excavation Brood (RZ72, 1000g, up to 3x): each adds +3 visible diggers & shaves -5m (down to 35m).
-  // - Brann's OP-10 sabotage delays the breach by +5m on win (up to +15m total), or shaves -3m on fail.
+  // 0.89.5: 50 evenly spaced verified walkable centerline slices through the entire 16,581-unit Nerubian Tunnel
+  // corridor (from Ruins of Azj'Aqir north entrance (-25104, -25840) winding south-east to Azjol-Nerub (-23952, -31216)).
+  internal static class AqTunnelPath
+  {
+    internal const int Count = 50;
+    internal static float[] X =
+    {
+      -25104f, -25168f, -25328f, -25584f, -25904f, -26256f, -26576f, -26896f, -27216f, -27536f,
+      -27824f, -28048f, -28144f, -27952f, -27728f, -27376f, -27056f, -26704f, -26352f, -26032f,
+      -25712f, -25456f, -25200f, -25136f, -25296f, -25584f, -25936f, -26224f, -26544f, -26864f,
+      -27184f, -27536f, -27824f, -28048f, -28144f, -27952f, -27664f, -27312f, -26992f, -26672f,
+      -26352f, -26064f, -25712f, -25456f, -25264f, -25136f, -24912f, -24592f, -24272f, -23952f,
+    };
+
+    internal static float[] Y =
+    {
+      -25840f, -26128f, -26384f, -26608f, -26640f, -26672f, -26672f, -26640f, -26704f, -26608f,
+      -26704f, -26928f, -27248f, -27504f, -27728f, -27760f, -27760f, -27760f, -27760f, -27792f,
+      -27792f, -27952f, -28208f, -28528f, -28784f, -28912f, -28912f, -28976f, -29040f, -29040f,
+      -29008f, -29008f, -29136f, -29360f, -29680f, -29936f, -30032f, -30032f, -30032f, -30064f,
+      -30000f, -30096f, -30128f, -30320f, -30576f, -30864f, -31088f, -31184f, -31216f, -31216f,
+    };
+
+    internal static float[] NX =
+    {
+      0.89f, 0.99f, 0.71f, 0.35f, 0.24f, 0.0f, -0.12f, 0.0f, 0.24f, -0.35f,
+      0.6f, 0.75f, 0.97f, 0.71f, 0.53f, 0.0f, 0.0f, 0.0f, 0.0f, 0.12f,
+      0.12f, 0.71f, 0.8f, 0.99f, 0.71f, 0.0f, 0.0f, 0.45f, -0.12f, 0.12f,
+      -0.12f, 0.0f, 0.71f, 0.75f, 0.97f, 0.66f, 0.0f, 0.0f, 0.0f, 0.0f,
+      0.0f, 0.35f, 0.24f, 0.71f, 0.85f, 0.85f, 0.66f, 0.0f, 0.12f, 0.0f,
+    };
+
+    internal static float[] NY =
+    {
+      -0.45f, -0.12f, -0.71f, -0.94f, -0.97f, -1.0f, -0.99f, -1.0f, -0.97f, -0.94f,
+      -0.8f, -0.66f, 0.24f, 0.71f, 0.85f, 1.0f, 1.0f, 1.0f, 1.0f, 0.99f,
+      0.99f, 0.71f, 0.6f, -0.12f, -0.71f, -1.0f, -1.0f, -0.89f, -0.99f, -0.99f,
+      -0.99f, -1.0f, -0.71f, -0.66f, 0.24f, 0.75f, 1.0f, 1.0f, 1.0f, 1.0f,
+      1.0f, 0.94f, 0.97f, 0.71f, 0.53f, 0.53f, 0.75f, 1.0f, 0.99f, 1.0f,
+    };
+
+    internal static float[] WNeg =
+    {
+      416f, 288f, 192f, 256f, 256f, 288f, 288f, 384f, 320f, 256f,
+      96f, 416f, 256f, 416f, 352f, 256f, 256f, 256f, 416f, 352f,
+      224f, 192f, 320f, 192f, 128f, 224f, 224f, 32f, 352f, 160f,
+      320f, 320f, 416f, 416f, 256f, 416f, 416f, 160f, 160f, 256f,
+      128f, 384f, 320f, 192f, 224f, 416f, 416f, 416f, 256f, 384f,
+    };
+
+    internal static float[] WPos =
+    {
+      0f, 320f, 416f, 288f, 224f, 320f, 320f, 224f, 288f, 128f,
+      64f, 96f, 352f, 224f, 224f, 224f, 224f, 224f, 352f, 256f,
+      256f, 416f, 416f, 288f, 416f, 384f, 384f, 64f, 128f, 256f,
+      288f, 288f, 224f, 160f, 224f, 128f, 192f, 192f, 192f, 224f,
+      160f, 288f, 288f, 416f, 416f, 32f, 288f, 192f, 224f, 224f,
+    };
+  }
+
+  // 0.89.5: Live Ahn'Qiraj <-> Azjol-Nerub full-corridor 50-step visual debris excavation.
+  // - Fills the ENTIRE winding Nerubian Tunnel (50 sequential slices) with unselectable, invulnerable BZ70 rock debris.
+  // - Unselectable Qiraji ant diggers (u019, Locust + Invulnerable) physically stand at the active front slice, loop dig
+  //   animations with rock dust, shatter 1 debris slice per minute (50 slices = 50:00 base), and march deeper each step.
+  // - Ahn'Qiraj can research Deploy Excavation Brood (RZ72, 1000g, up to 3x): each adds +2 visible diggers marching to
+  //   the front and speeds up clearing to finish 5 minutes sooner (45:00 / 40:00 / 35:00).
+  // - Brann's OP-10 sabotage re-collapses 5 cleared debris slices (+5m delay, up to +15m) on win, or shatters 3 (-3m) on fail.
   internal static class AqTunnelExcavation
   {
-    private const float BaseOpenSeconds = 3000f; // 50:00
+    private const float BaseOpenSeconds = 3000f; // 50:00 (50 slices * 60 s)
     private const float BroodShaveSeconds = 300f; // -5:00 per 1000g workforce (max 3 -> 35:00)
     private const float MaxBrannDelaySeconds = 900f;
-    private const float WallX = -25112f;
-    private const float WallY = -25840f;
+    private const float EntryX = -25104f;
+    private const float EntryY = -25620f;
 
     internal static bool IsSealed = true;
     internal static int BroodsDeployed;
     internal static float TotalBrannDelta;
+    internal static int ClearedSlices;
 
     private static float _elapsed;
+    private static float _stepAccum;
     private static float _targetSeconds = BaseOpenSeconds;
+    private static List<destructable>[] _slices;
     private static List<unit> _diggers = new();
     private static texttag _label;
     private static AiRepeat _task;
     private static QuestSunderedTunnels _quest;
+    private static int _debrisId;
+    private static int _locustId;
     private static int[] _aqHalls =
     {
       UNIT_U020_MONUMENT_CTHUN_T1,
@@ -407,23 +475,170 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       _quest = quest;
       if (_task != null) return;
 
+      _debrisId = FourCC("BZ70");
+      _locustId = FourCC("Aloc");
       IsSealed = Seals.IsClosed(Seals.NerubianTunnels);
       _elapsed = 0f;
+      _stepAccum = 0f;
+      ClearedSlices = 0;
       _targetSeconds = BaseOpenSeconds;
       BroodsDeployed = 0;
       TotalBrannDelta = 0f;
 
       if (IsSealed)
       {
-        SpawnDiggers(4);
+        // Replace the old 6-rock north choke visually with the full 50-slice unselectable debris corridor
+        // while keeping Seals.IsClosed(NerubianTunnels) == true until step 50/50.
+        Seals.ClearNerubianNorthVisualRocks();
+        _slices = new List<destructable>[AqTunnelPath.Count];
+        for (var i = 0; i < AqTunnelPath.Count; i++)
+        {
+          _slices[i] = new List<destructable>();
+          SpawnSlice(i, false);
+        }
+
+        SpawnDiggers(3);
         _label = CreateTextTag();
-        SetTextTagPos(_label, WallX, WallY + 120f, 90f);
         SetTextTagColor(_label, 255, 200, 90, 255);
+        SetTextTagPermanent(_label, true);
         SetTextTagVisibility(_label, true);
         UpdateLabel();
       }
 
       _task = AiApi.Every("aq tunnel dig", 3f, Tick);
+    }
+
+    private static void SpawnSlice(int idx, bool withFx)
+    {
+      if (_slices == null || idx < 0 || idx >= AqTunnelPath.Count)
+      {
+        return;
+      }
+
+      var list = _slices[idx];
+      if (list.Count > 0)
+      {
+        return;
+      }
+
+      var cx = AqTunnelPath.X[idx];
+      var cy = AqTunnelPath.Y[idx];
+      var nx = AqTunnelPath.NX[idx];
+      var ny = AqTunnelPath.NY[idx];
+      var wn = AqTunnelPath.WNeg[idx];
+      var wp = AqTunnelPath.WPos[idx];
+      if (wn > 280f) wn = 280f;
+      if (wp > 280f) wp = 280f;
+
+      // Span wall-to-wall across the corridor with 150-unit spacing (typically 2-4 large unselectable rock chunks)
+      var span = wn + wp;
+      var count = R2I(span / 150f) + 1;
+      if (count < 2) count = 2;
+      if (count > 5) count = 5;
+
+      for (var k = 0; k < count; k++)
+      {
+        var t = count == 1 ? 0f : -wn + (span * k) / (count - 1);
+        var rx = cx + nx * t;
+        var ry = cy + ny * t;
+        var scale = 0.95f + 0.25f * ((idx + k) % 3);
+        var d = CreateDestructable(_debrisId, rx, ry, ((idx * 47 + k * 91) % 360), scale, (idx + k) % 3);
+        if (d != null)
+        {
+          SetDestructableInvulnerable(d, true);
+          list.Add(d);
+        }
+      }
+
+      if (withFx)
+      {
+        var fx = AddSpecialEffect("Abilities\\Spells\\Orc\\Earthquake\\EarthquakeTarget.mdl", cx, cy);
+        BlzSetSpecialEffectScale(fx, 1.1f);
+        DestroyEffect(fx);
+      }
+    }
+
+    private static void ClearSlice(int idx)
+    {
+      if (_slices == null || idx < 0 || idx >= AqTunnelPath.Count)
+      {
+        return;
+      }
+
+      var list = _slices[idx];
+      for (var k = 0; k < list.Count; k++)
+      {
+        var d = list[k];
+        if (d != null)
+        {
+          SetDestructableInvulnerable(d, false);
+          KillDestructable(d);
+          RemoveDestructable(d);
+        }
+      }
+
+      list.Clear();
+      var cx = AqTunnelPath.X[idx];
+      var cy = AqTunnelPath.Y[idx];
+      var fx = AddSpecialEffect("Abilities\\Spells\\Orc\\Earthquake\\EarthquakeTarget.mdl", cx, cy);
+      BlzSetSpecialEffectScale(fx, 1.0f);
+      DestroyEffect(fx);
+    }
+
+    private static void FrontStandPos(out float sx, out float sy, out float targetX, out float targetY)
+    {
+      var f = ClearedSlices;
+      if (f >= AqTunnelPath.Count) f = AqTunnelPath.Count - 1;
+      targetX = AqTunnelPath.X[f];
+      targetY = AqTunnelPath.Y[f];
+      if (f == 0)
+      {
+        sx = EntryX;
+        sy = EntryY;
+      }
+      else
+      {
+        sx = AqTunnelPath.X[f - 1];
+        sy = AqTunnelPath.Y[f - 1];
+      }
+    }
+
+    private static void AdvanceDiggers()
+    {
+      FrontStandPos(out var sx, out var sy, out var tx, out var ty);
+      var dx = tx - sx;
+      var dy = ty - sy;
+      var face = Atan2(dy, dx) * 57.29578f;
+      var f = ClearedSlices < AqTunnelPath.Count ? ClearedSlices : AqTunnelPath.Count - 1;
+      var nx = AqTunnelPath.NX[f];
+      var ny = AqTunnelPath.NY[f];
+
+      for (var i = 0; i < _diggers.Count; i++)
+      {
+        var w = _diggers[i];
+        if (w == null || GetUnitTypeId(w) == 0) continue;
+        var slot = (i % 5) - 2;
+        var gx = sx + nx * (slot * 55f);
+        var gy = sy + ny * (slot * 55f);
+        var ddx = GetUnitX(w) - gx;
+        var ddy = GetUnitY(w) - gy;
+        if (ddx * ddx + ddy * ddy > 160f * 160f)
+        {
+          IssuePointOrder(w, "move", gx, gy);
+        }
+        else
+        {
+          SetUnitFacing(w, face);
+          SetUnitAnimation(w, "attack");
+          if (i % 2 == 0)
+          {
+            var fx = AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl",
+              (GetUnitX(w) + tx) * 0.5f, (GetUnitY(w) + ty) * 0.5f);
+            BlzSetSpecialEffectScale(fx, 0.65f);
+            DestroyEffect(fx);
+          }
+        }
+      }
     }
 
     internal static void ApplyBrannDelay(float deltaSec, string announcement)
@@ -439,6 +654,42 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       TotalBrannDelta += deltaSec;
       _targetSeconds += deltaSec;
       if (_targetSeconds < _elapsed + 30f) _targetSeconds = _elapsed + 30f;
+
+      if (deltaSec > 0f && ClearedSlices > 0)
+      {
+        // Brann sabotage win: visually re-collapse up to 5 cleared debris slices behind the dig front
+        var back = R2I(deltaSec / 60f);
+        if (back < 1) back = 1;
+        for (var k = 0; k < back && ClearedSlices > 0; k++)
+        {
+          ClearedSlices--;
+          SpawnSlice(ClearedSlices, true);
+        }
+
+        // Push diggers back behind the newly collapsed rubble
+        FrontStandPos(out var sx, out var sy, out var tx0, out var ty0);
+        for (var i = 0; i < _diggers.Count; i++)
+        {
+          var w = _diggers[i];
+          if (w != null && GetUnitTypeId(w) != 0)
+          {
+            SetUnitPosition(w, sx, sy);
+          }
+        }
+      }
+      else if (deltaSec < 0f)
+      {
+        // Brann sabotage fail: AQ surges forward, shattering up to 3 debris slices immediately
+        var fwd = R2I((-deltaSec) / 60f);
+        if (fwd < 1) fwd = 1;
+        for (var k = 0; k < fwd && ClearedSlices < AqTunnelPath.Count - 1; k++)
+        {
+          ClearSlice(ClearedSlices);
+          ClearedSlices++;
+        }
+      }
+
+      AdvanceDiggers();
       UpdateLabel();
 
       if (!string.IsNullOrEmpty(announcement))
@@ -446,7 +697,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         for (var i = 0; i < 24; i++)
         {
           DisplayTimedTextToPlayer(Player(i), 0, 0, 12f,
-            announcement + " (" + FormatRemaining() + " remaining)");
+            announcement + " (" + FormatRemaining() + " remaining, " + I2S(ClearedSlices) + "/50 cleared)");
         }
       }
     }
@@ -468,21 +719,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
       }
 
       _elapsed += 3f;
-
-      // Animate visual ant diggers working the rubble wall
-      for (var i = 0; i < _diggers.Count; i++)
-      {
-        var d = _diggers[i];
-        if (d == null || GetUnitTypeId(d) == 0) continue;
-        SetUnitAnimation(d, "attack");
-        if (i % 2 == 0)
-        {
-          var fx = AddSpecialEffect("Objects\\Spawnmodels\\Undead\\ImpaleTargetDust\\ImpaleTargetDust.mdl",
-            GetUnitX(d), GetUnitY(d) - 64f);
-          BlzSetSpecialEffectScale(fx, 0.55f);
-          DestroyEffect(fx);
-        }
-      }
+      _stepAccum += 3f;
 
       // Check Ahn'Qiraj RZ72 workforce level (1..3)
       if (FactionManager.TryGetFactionByName("Ahn'qiraj", out var aq) && aq.Player != null)
@@ -494,11 +731,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         {
           BroodsDeployed++;
           _targetSeconds -= BroodShaveSeconds;
-          SpawnDiggers(3);
+          SpawnDiggers(2);
           for (var i = 0; i < 24; i++)
           {
             DisplayTimedTextToPlayer(Player(i), 0, 0, 12f,
-              "|cffff8833Ahn'Qiraj deployed Excavation Brood " + I2S(BroodsDeployed) + "/3!|r The Sundered Tunnels breach 5 minutes sooner (" + FormatRemaining() + " left).");
+              "|cffff8833Ahn'Qiraj deployed Excavation Brood " + I2S(BroodsDeployed) + "/3!|r Extra diggers joined the tunnel (" + FormatRemaining() + " left).");
           }
         }
 
@@ -510,6 +747,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         }
       }
 
+      // Remove debris slices one by one (every 60 s base, speeding up proportionally when extra broods are deployed)
+      var remainingSlices = AqTunnelPath.Count - ClearedSlices;
+      if (remainingSlices > 0)
+      {
+        var remSec = RemainingSeconds();
+        var secPerSlice = remSec / remainingSlices;
+        if (secPerSlice < 10f) secPerSlice = 10f;
+        while (ClearedSlices < AqTunnelPath.Count && _stepAccum >= secPerSlice)
+        {
+          _stepAccum -= secPerSlice;
+          ClearSlice(ClearedSlices);
+          ClearedSlices++;
+          if (ClearedSlices >= AqTunnelPath.Count)
+          {
+            Breach();
+            return;
+          }
+        }
+      }
+
+      AdvanceDiggers();
       UpdateLabel();
       if (_elapsed >= _targetSeconds)
       {
@@ -553,17 +811,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         owner = aq.Player;
       }
 
-      var baseIdx = _diggers.Count;
+      FrontStandPos(out var sx, out var sy, out var tx, out var ty);
+      var face = Atan2(ty - sy, tx - sx) * 57.29578f;
       var workerId = FourCC("u019");
       for (var i = 0; i < count; i++)
       {
-        var idx = baseIdx + i;
-        var x = WallX - 240f + (idx % 7) * 80f;
-        var y = WallY + (idx / 7) * 75f;
-        var w = CreateUnit(owner, workerId, x, y, 270f);
+        var w = CreateUnit(owner, workerId, sx + GetRandomReal(-70f, 70f), sy + GetRandomReal(-70f, 70f), face);
         if (w == null) continue;
+        UnitAddAbility(w, _locustId);
         SetUnitInvulnerable(w, true);
-        PauseUnit(w, true);
+        SetUnitUseFood(w, false);
         SetUnitAnimation(w, "attack");
         _diggers.Add(w);
       }
@@ -572,7 +829,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
     private static void UpdateLabel()
     {
       if (_label == null) return;
-      SetTextTagText(_label, "Sundered Tunnels: " + FormatRemaining() + " (Broods " + I2S(BroodsDeployed) + "/3)", 0.023f);
+      FrontStandPos(out var sx0, out var sy0, out var tx, out var ty);
+      SetTextTagPos(_label, tx, ty + 120f, 95f);
+      SetTextTagText(_label,
+        "Excavating Tunnel: " + I2S(ClearedSlices) + "/50 (" + FormatRemaining() + ", Broods " + I2S(BroodsDeployed) + "/3)",
+        0.023f);
     }
 
     private static void Breach()
@@ -586,6 +847,19 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
         DestroyTextTag(_label);
         _label = null;
       }
+
+      if (_slices != null)
+      {
+        for (var i = 0; i < AqTunnelPath.Count; i++)
+        {
+          if (_slices[i].Count > 0)
+          {
+            ClearSlice(i);
+          }
+        }
+      }
+
+      ClearedSlices = AqTunnelPath.Count;
 
       for (var i = 0; i < _diggers.Count; i++)
       {
@@ -602,7 +876,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Dungeons
           "|cffff6600The Sundered Tunnels have breached!|r Ahn'Qiraj's diggers broke through to Azjol-Nerub.");
       }
 
-      PingMinimap(WallX, WallY, 5f);
+      PingMinimap(AqTunnelPath.X[AqTunnelPath.Count - 1], AqTunnelPath.Y[AqTunnelPath.Count - 1], 5f);
     }
   }
 

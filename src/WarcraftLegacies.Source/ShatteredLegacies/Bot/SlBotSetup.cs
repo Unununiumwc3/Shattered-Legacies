@@ -154,11 +154,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Bot
       // 0.63: the Ashtongue -- Akama, and Xi'ri once Karabor is restored (Ishanah is placed by code, never trained)
       AiApi.RegisterHeroes(AshtongueConfig.Name, new List<int> { UNIT_NAKA_ELDER_SAGE_ILLIDARI, AshtongueObjects.Xiri });
       AiApi.RegisterHeroes(AshtongueConfig.FinalName, new List<int> { UNIT_NAKA_ELDER_SAGE_ILLIDARI, AshtongueObjects.Xiri });
-      // 0.57.1: the free slots (computer "NPC" in the lobby) get no bot until a split hands them a faction
+      // 0.89.5: reserve all hidden SlotPool slots + the lobby "NPC Events" slot (P22) so no bot runs on them uninvited
       for (var i = 0; i < SplitFaction.FreeSlotOrder.Length; i++)
       {
         AiApi.ReserveSlot(SplitFaction.FreeSlotOrder[i]);
       }
+
+      AiApi.ReserveSlot(EventSlot.SlotPid);
 
       // 0.54 / 0.55: the Forsaken (Quel'thalas' betrayal) -- Sylvanas first, then the 24p tree's apothecaries
       // 0.82.0 (N14): Vengeance Landing & Undercity are their HQs

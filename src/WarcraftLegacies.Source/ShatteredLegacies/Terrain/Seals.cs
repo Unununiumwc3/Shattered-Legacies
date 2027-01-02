@@ -43,6 +43,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       }
     }
 
+    // 0.89.5: removes the 6 northern LTrc rocks at y=-26000 visually so AqTunnelExcavation's 50-step unselectable
+    // debris corridor & marching diggers take over physically, while keeping Closed[NerubianTunnels] = true until step 50/50.
+    internal static void ClearNerubianNorthVisualRocks()
+    {
+      Each(NerubianTunnels, true);
+    }
+
     // the event that opens a passage: its rocks die
     internal static void Open(int seal)
     {

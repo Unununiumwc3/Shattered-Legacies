@@ -26,12 +26,12 @@
     {
       "Id": "aart",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\PASBTNHardenedSkin.blp"
+      "Value": "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp"
     },
     {
       "Id": "arar",
       "Type": 3,
-      "Value": "ReplaceableTextures\\CommandButtons\\PASBTNHardenedSkin.blp"
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNHardenedSkin.blp"
     },
     {
       "Id": "abpx",

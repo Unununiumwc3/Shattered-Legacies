@@ -7,6 +7,8 @@ using WarcraftLegacies.Source.Factions.OrcishHorde.Quests;
 using WarcraftLegacies.Source.Factions.ScarletCrusade;
 using WarcraftLegacies.Source.Setup;
 using WarcraftLegacies.Source.Shared;
+using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
+using WarcraftLegacies.Source.ShatteredLegacies.Terrain;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Quelthalas;
@@ -17,8 +19,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
   // 0.84.0 (N67/N68/N69): Burning Legion's single Temptation slot (directed by immovable Kil'jaeden on Argus) +
   // the Horde temptation chain (D18 Orcs -> D19 Tauren & D20 Trolls) + D21 Forsaken coup + D22 Scarlet Balnazzar.
   // - Legion pays 500g up front per offer; target has 90s to Accept or Refuse on its Hourglass (timeout = Refuse).
-  // - Targets become eligible when alive, free (Forsaken after Free Will, Scarlet unconquered), and weakened
-  //   (lost >= 1 CP from peak or capital/major structure attacked recently).
+  // - 0.89.5: Replaced generic IsWeakened with concrete per-faction triggers (each faction can only be tempted once):
+  //     * Orcs (D18): once they cut down the Ashenvale forest line (ForestLine.GapCut).
+  //     * Forsaken (D21): once free (QuestFreeWill) AND controlling Undercity (Undercity open + Undercity CP owned).
+  //     * Scarlet Crusade / Saidan (D22): once Tyr's Hand has fallen (citadel dead/enemy or Tyr's Hand CP enemy).
   // - If Sunfury completes "The Deceiver" (N73), immovable Argus Kil'jaeden vanishes and closes Legion's slot forever.
   // - D18 accepted: Thrall is replaced by Neeru Fireblade (OZa3) for good (ReplaceThrallWithNeeru).
   // - 0.85.0: D22 matched the faction name "Scarlet" (it is "Scarlet Crusade"), so Balnazzar's Mask never opened.
@@ -43,8 +47,10 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     private static string _slotRecruitFaction;
 
     private static readonly int[] PeakCps = new int[24];
-    private static readonly float[] CapitalAttackedUntil = new float[24];
-    private static readonly float[] SwapGraceUntil = new float[24]; // 0.88.1: 3-min grace after faction swap so Scarlet doesn't flip on tick 1
+    private static readonly float[] SwapGraceUntil = new float[24]; // brief settle window on faction swap
+    private static readonly bool[] DebugUnlocked = new bool[5];
+    private static bool _tyrsHandSeen;
+    private static bool _tyrsHandFell;
     private static float _clock;
 
     // 0 = D18 Orcs, 1 = D19 Tauren, 2 = D20 Trolls, 3 = D21 Forsaken, 4 = D22 Scarlet
@@ -87,44 +93,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         Hourglass.Give(legion.Player);
       }
 
-      // 0.88.1: Reset peak CP history & grant a 3-minute grace window on faction swap (prevents instant D22 flip on Lordaeron -> Scarlet)
+      // Reset peak CP history & grant a brief settle window on faction swap.
       PlayerData.FactionChange += e =>
       {
         var pid = e.Player != null ? GetPlayerId(e.Player) : -1;
         if (pid >= 0 && pid < 24)
         {
           PeakCps[pid] = 0;
-          CapitalAttackedUntil[pid] = 0f;
-          SwapGraceUntil[pid] = _clock + 180f;
+          SwapGraceUntil[pid] = _clock + 15f;
         }
       };
-
-      // Listen for capital / stronghold attacks to detect weakened targets.
-      var atk = CreateTrigger();
-      for (var pid = 0; pid < 24; pid++)
-      {
-        TriggerRegisterPlayerUnitEvent(atk, Player(pid), EVENT_PLAYER_UNIT_ATTACKED, null);
-      }
-
-      TriggerAddAction(atk, () =>
-      {
-        var victim = GetTriggerUnit();
-        if (victim == null || !IsUnitType(victim, UNIT_TYPE_STRUCTURE))
-        {
-          return;
-        }
-
-        if (GetUnitState(victim, UNIT_STATE_MAX_LIFE) < 2000f)
-        {
-          return;
-        }
-
-        var pid = GetPlayerId(GetOwningPlayer(victim));
-        if (pid >= 0 && pid < 24)
-        {
-          CapitalAttackedUntil[pid] = _clock + 120f;
-        }
-      });
 
       // Listen for Hourglass temptation research completions.
       var res = CreateTrigger();
@@ -191,21 +169,106 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       return false;
     }
 
-    private static bool IsWeakened(player p)
+    private static void UpdateTyrsHandStatus()
     {
-      var pid = GetPlayerId(p);
-      if (pid < 0 || pid >= 24)
+      var leg = AllLegends.Lordaeron.TyrsHand;
+      var u = leg?.Unit;
+      if (u == null)
+      {
+        return;
+      }
+
+      var alive = GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f;
+      var owner = GetOwningPlayer(u);
+      var oid = owner != null ? GetPlayerId(owner) : 27;
+      if (alive && oid < 24 && !IsPlayerEnemy(owner, Player(9)))
+      {
+        _tyrsHandSeen = true;
+        return;
+      }
+
+      if (_tyrsHandSeen && (!alive || (oid < 24 && IsPlayerEnemy(owner, Player(9)))))
+      {
+        _tyrsHandFell = true;
+      }
+    }
+
+    private static bool ControlsUndercity(player p)
+    {
+      if (ForsakenUndercity.Square == null || !ForsakenUndercity.Square.IsOpen)
       {
         return false;
       }
 
-      if (_clock < SwapGraceUntil[pid])
+      var cp = AiApi.SafeCp(DungeonObjects.Undercity);
+      return cp != null && cp.Unit != null && GetOwningPlayer(cp.Unit) == p;
+    }
+
+    private static bool HasTyrsHandFallen(player scarletPlayer)
+    {
+      var pid = GetPlayerId(scarletPlayer);
+      if (pid < 0 || pid >= 24 || _clock < SwapGraceUntil[pid])
       {
         return false;
       }
 
-      var cps = p.GetPlayerData().ControlPoints.Count;
-      return (PeakCps[pid] >= 2 && cps <= PeakCps[pid] - 1) || CapitalAttackedUntil[pid] > _clock;
+      if (_tyrsHandFell)
+      {
+        return true;
+      }
+
+      var u = AllLegends.Lordaeron.TyrsHand?.Unit;
+      if (u != null && _tyrsHandSeen)
+      {
+        var alive = GetUnitTypeId(u) != 0 && GetUnitState(u, UNIT_STATE_LIFE) > 0.405f;
+        if (!alive)
+        {
+          return true;
+        }
+
+        var owner = GetOwningPlayer(u);
+        if (owner != null && GetPlayerId(owner) < 24 && IsPlayerEnemy(owner, scarletPlayer))
+        {
+          return true;
+        }
+      }
+
+      var cp = AiApi.SafeCp(UNIT_N02W_TYR_S_HAND);
+      if (cp != null && cp.Unit != null)
+      {
+        var cpOwn = GetOwningPlayer(cp.Unit);
+        if (cpOwn != null && GetPlayerId(cpOwn) < 24 && IsPlayerEnemy(cpOwn, scarletPlayer))
+        {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    private static bool ConditionMet(int index, player p)
+    {
+      if (DebugUnlocked[index])
+      {
+        return true;
+      }
+
+      if (index == 0)
+      {
+        return ForestLine.GapCut;
+      }
+
+      if (index == 3)
+      {
+        return ControlsUndercity(p);
+      }
+
+      if (index == 4)
+      {
+        return HasTyrsHandFallen(p);
+      }
+
+      return false;
     }
 
     private static player FindEligibleTarget(int index)
@@ -225,18 +288,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
           continue;
         }
 
-        if (index == 0 && fac.Name == "Orcish Horde" && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion && IsWeakened(p))
+        if (index == 0 && fac.Name == "Orcish Horde" && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion
+            && ConditionMet(0, p))
         {
           return p;
         }
 
         if (index == 3 && fac.Name == ForsakenConfig.Name && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion
-            && GetPlayerTechCount(p, ForsakenObjects.QuestFreeWill, true) > 0 && IsWeakened(p))
+            && GetPlayerTechCount(p, ForsakenObjects.QuestFreeWill, true) > 0 && ConditionMet(3, p))
         {
           return p;
         }
 
-        if (index == 4 && fac is ScarletCrusadeFaction && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion && IsWeakened(p))
+        if (index == 4 && fac is ScarletCrusadeFaction && !Conquest.IsVassal(p) && data.Team != TeamSetup.Legion
+            && ConditionMet(4, p))
         {
           return p;
         }
@@ -248,6 +313,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
     private static void Tick()
     {
       _clock += 5f;
+      UpdateTyrsHandStatus();
       for (var pid = 0; pid < 24; pid++)
       {
         var p = Player(pid);
@@ -270,9 +336,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       var eligForsaken = free && FindEligibleTarget(3) != null;
       var eligScarlet = free && FindEligibleTarget(4) != null;
 
-      SyncOffer(lp, HourglassData.TemptOfferOrcs, HourglassData.TemptOfferOrcsCond, free, eligOrcs);
-      SyncOffer(lp, HourglassData.TemptOfferForsaken, HourglassData.TemptOfferForsakenCond, free, eligForsaken);
-      SyncOffer(lp, HourglassData.TemptOfferScarlet, HourglassData.TemptOfferScarletCond, free, eligScarlet);
+      SyncOffer(lp, HourglassData.TemptOfferOrcs, HourglassData.TemptOfferOrcsCond, free && !Opened[0], eligOrcs);
+      SyncOffer(lp, HourglassData.TemptOfferForsaken, HourglassData.TemptOfferForsakenCond, free && !Opened[3], eligForsaken);
+      SyncOffer(lp, HourglassData.TemptOfferScarlet, HourglassData.TemptOfferScarletCond, free && !Opened[4], eligScarlet);
 
       // Legion bot offers immediately when slot is free, target is eligible, and it has >= 500 gold.
       if (free && AiApi.IsBot(lp) && AiApi.ControlsHourglass(lp) && GetPlayerState(lp, PLAYER_STATE_RESOURCE_GOLD) >= OfferGoldCost)
@@ -605,8 +671,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         var target = PendingTarget[i] ?? (i == 0 || i == 3 || i == 4 ? FindTargetIgnoringWeakness(i) : null);
         text += "\n  " + DebugNames[i] + ": " + (Resolved[i] ? "resolved" : Opened[i] ? "|cffffcc00open|r" : "closed")
                 + (target != null ? " -> P" + I2S(GetPlayerId(target)) + (i == 0 || i == 3 || i == 4
-                  ? (IsWeakened(target) ? " weakened" : " not weakened") + " (CPs "
-                    + I2S(target.GetPlayerData().ControlPoints.Count) + ", peak " + I2S(PeakCps[GetPlayerId(target)]) + ")"
+                  ? (ConditionMet(i, target) ? " eligible" : " locked")
                   : "") : " (no target)");
       }
 
@@ -637,13 +702,13 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       return null;
     }
 
-    // marks the target as weakened (as if its capital had just been attacked): the next tick unlocks the offer
+    // unlocks the offer condition for testing (as if forest cut / Undercity held / Tyr's Hand fallen)
     internal static player DebugWeaken(int index)
     {
       var p = FindTargetIgnoringWeakness(index);
-      if (p != null)
+      if (p != null && index >= 0 && index < DebugUnlocked.Length)
       {
-        CapitalAttackedUntil[GetPlayerId(p)] = _clock + 600f;
+        DebugUnlocked[index] = true;
       }
 
       return p;
@@ -716,6 +781,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         CloseDecisionUi(i, PendingTarget[i]);
         Opened[i] = false;
         Resolved[i] = false;
+        DebugUnlocked[i] = false;
         PendingTarget[i] = null;
       }
 

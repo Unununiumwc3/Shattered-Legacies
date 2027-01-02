@@ -877,20 +877,15 @@ Marks: *decided* = the maintainer said so; *default* = proposed, taken unless ch
 A slot is rented and given back; no slot belongs to one faction. The first use is for **short-lived factions**: Argent
 Dawn against the Scarlet Crusade, the Cult of the Damned, a naga kingdom late in the game.
 
-- **Slots** (2026-12-28, *decided*: Brann comes first): **Brann has P18, and P15 for the Legion's impostor. Four are left for the
-  pool, so the concept still works:**
+- **Slots (0.89.5 — Clean 20-Slot Lobby, Hidden 3-Slot `SlotPool` & Merged `NPC Events`)**:
 
-| Slot | Free from | What else touches it |
+| Slot (`pid`) | In Lobby? | Role & Lifecycle |
 |---|---|---|
-| P11, P14 | the start | in the lobby as "NPC". The Forsaken split takes one of them |
-| P21 (index 20) | the first second | its 187 preplaced creeps go to Neutral Hostile at the start. Not in the lobby |
-| P22 (index 21) | the end of the Tauren caravan | the caravan renames the slot, makes it non-capturing and allies it with the Horde: undo all three first. Not in the lobby |
-
-  With the *default* of at most two short-lived factions at a time, four slots are enough even while the Forsaken hold one. Later also: start
-  slots whose bot faction ended.
-- **Before P21 and P22 join**: a debug line lists owner, units, team and alliances of both every 5 minutes of a long game. Both are missing in
-  `Info.json` (copy the entry of P14 and move their bits to the "NPC" force), and the tech locks differ per slot (locked entries of
-  1166: P11 1047, P14 1024): make them equal.
+| **18 Factions** + **P18 (`17`) Explorers' League** | Yes (19 playable slots) | Permanent playable factions + Brann Bronzebeard |
+| **P22 (`21`) `NPC Events`** | Yes (20th lobby slot, fixed Computer) | **Merged Scripted-Events Slot (`EventSlot.cs`)** — Tauren Kodo Caravan (`"Kodo Caravan"`), Brann Legion Impostor (`"Brann Bronzebeard"`), and future short-lived non-bot scripted events. Reserved out of bot AI (`AiApi.ReserveSlot(21)`). `EventSlot.Acquire(...)` resets alliances, renames P22 dynamically in-game, sets per-event alliances; `EventSlot.Release(...)` cleans leftover units, resets to passive neutral, and restores `"NPC Events"`. |
+| **P11 (`10`), P14 (`13`), P21 (`20`)** | **No (Hidden)** | **3-Slot Dynamic `SlotPool`** (`Force 6 "NPC"` bitmask only, out of Force 0; `TechData`/`UpgradeData` aligned to `pid 10`). `P21` was reclaimed by migrating its 187 frame-0 creeps (`OwnerId: 20 -> 24` Neutral Aggressive) via `slot_pool_0895.py`. `AiQuestAutoComplete.cs` checks `!SimpleBot.IsBot(f.Player)` so hidden bot slots get full quest & production support. Permanent leases (Forsaken) are protected by `reserveForForsaken: true` AND automatic `onPreempt` recall of temporary leases (e.g. `NazjatarAlarmBot.GoHomeNow`) if all 3 slots are ever busy. |
+| **P15 (`14`)** | **No (Hidden)** | **100% clean, 0 preplaced units** — held free for a future **20th playable faction** (or a 4th `SlotPool` slot in 1 line). |
+| **`Player 24` (Neutral Aggressive)** | Engine Neutral (outside 0..23) | Built-in WC3 Creeps player — consumes 0 player slots, keeps standard name `"Neutral Hostile"`. |
 - **One class decides** (`SlotPool`): `Lease(role)`, `Release(slot, reason)`, `CanLease()`, `RoleOf(slot)`, a queue
   `Request(role, start, giveUpAfter)`. States Free -> Leased -> Closing -> Free. Same choice on every client. No slot
   free = the caller has a plan B. Everything goes to the pinned log. A human's slot is never in the pool.

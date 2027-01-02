@@ -107,7 +107,6 @@ AZa7   instant  enemy  3    1000    -      Meteor Starfall (Avatar of Sargeras, 
 AZa8   instant  enemy  4    900     -      Cataclysmic Eruption (Avatar of Sargeras, 0.87.0 N30): 4-volcano channel
 AZac   instant  enemy  2    500     -      Awaken the Watchers (Archaedas, 0.87.0 N48): summons Stone Watchers
 AZad   unit     enemy  -    -       -      Bouncing Boulder (Archaedas, 0.87.0 N48): chain stun boulder
-AZah   instant  self   -    400     hurt   Earthmeld (Archaedas, 0.87.0 N48): 4s invulnerable stone burrow + heal
 AZak   skip     -      -    -       -      Tentacle Slam (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
 AZal   skip     -      -    -       -      Nightmare (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs
 AZam   skip     -      -    -       -      Digestive Acid (Iso'rath, 0.87.0 N8): 4100-range bot casting in MawOfMadness.cs

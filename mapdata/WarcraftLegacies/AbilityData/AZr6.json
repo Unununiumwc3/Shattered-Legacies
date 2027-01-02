@@ -34,16 +34,16 @@
     },
     {
       "Id": "abpx",
-      "Value": 3
+      "Value": 2
     },
     {
       "Id": "abpy",
-      "Value": 0
+      "Value": 1
     },
     {
       "Id": "ahky",
       "Type": 3,
-      "Value": "R"
+      "Value": "D"
     },
     {
       "Id": "Ncl1",
@@ -82,7 +82,7 @@
       "Level": 1,
       "Pointer": 6,
       "Type": 3,
-      "Value": "berserk"
+      "Value": "whirlwind"
     },
     {
       "Level": 1,
@@ -99,7 +99,7 @@
       "Level": 1,
       "Id": "atp1",
       "Type": 3,
-      "Value": "Autopilot: Toggle All [|cffffcc00R|r]"
+      "Value": "Autopilot: Toggle All [|cffffcc00D|r]"
     },
     {
       "Level": 1,

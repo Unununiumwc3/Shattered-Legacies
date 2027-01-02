@@ -43,6 +43,22 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
       AdventurerDump.Setup();
       InsurgencyDirector.Setup();
       NazjatarAlarmBot.Setup();
+
+      // 0.89.5: Always-visible world fixtures (Void Quest Arena rim/rift, Undercity DOsv Sewer Vent gate,
+      // and the 12 renamed Neutral Passive Field Waystations + Yak) so every player sees them in-game,
+      // while Brann-only interactions still activate exclusively when Brann is human.
+      var wt = CreateTimer();
+      TimerStart(wt, 1.5f, false, () =>
+      {
+        PauseTimer(wt);
+        DestroyTimer(wt);
+        AiApi.Safe("brann world fixtures", () =>
+        {
+          BrannArena.SetupWorld();
+          RatInfestationContract.EnsureSewerGates();
+          Waystations.SetupWorld();
+        });
+      });
     }
 
     // Called from BrannFaction.OnRegistered() once P18 is created (only when slot is occupied in lobby).
@@ -74,7 +90,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         Dig.Setup();
         Workshops.Setup();
         TravelMasters.Setup();
-        Waystations.Setup();
+        Waystations.SetupBrann();
         Cast.Setup();
         ContractEngine.Setup();
         Board.Setup();
@@ -86,7 +102,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         JournalStop2.Setup();
         HuntDirector.Setup();
         BrannDungeons.Setup();
-        BrannArena.Setup();
+        BrannArena.SetupBrann();
         RatInfestationContract.EnsureSewerGates();
         ObelisksAndKey.Setup();
         Oath.Setup();

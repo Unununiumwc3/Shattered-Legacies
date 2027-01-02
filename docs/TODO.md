@@ -2,7 +2,7 @@
 
 Open work and playtest checks only. `[ai]` = implementation work, `[you]` = human playtest check or design decision.
 Finished items are deleted here and recorded in `CHANGELOG.md`; designs live in `docs/DESIGN.md`; testing commands
-and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archive.md`. Current version: `0.89.3`.
+and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archive.md`. Current version: `0.89.5`.
 
 ---
 
@@ -10,6 +10,9 @@ and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archiv
 
 ### Ready & Short-Term
 - [you] **Unresolved MP freeze from commit `ad68a8d8d3` (`0.89.4`, log `none-20261230-222551`)**: A 2-player MP game froze around `8:07` right after the Deepholm Rift opened (`WLAI_reentry.txt` clean `max=0`; `WLAI_heartbeat.txt` clean to `8:05` with `hourglass autopilot click` + `brann board cast` + 1/s `HeroBag` `BlzUnitItemInEquipmentSlot` `loadoutslot` tick error; last `WLAI_checkpoint.txt` was `8:07 UZa9 AZam L3`). `HeroBag.cs` (`ConvertLoadoutSlot`) is now fixed and `AiSpells` writes `pre-bot-cast` checkpoints under `-trace freeze`: re-test in MP past Turn 10 and grab `WLAI_checkpoint.txt` (or `freeze_stackdump.py` on Proton) if a freeze recurs.
+- [you] **Burning Legion Elite Choice rework (needs more thought)**: Legion's Turn-10 Hourglass choice currently locks **Dreadlords (`u007`)** vs **Doom Lords (`n04O`)**, which does not make sense — Legion should have access to both elite units and get a different 2-path choice instead (without dumping 4+ extra heroes that break balance).
+  - **Named Dreadlords (Nathrezim) already on the map**: **Tichondrius** (*The Darkener*, `Utic`, Legion hero), **Anetheron** (*Envoy of Archimonde*, `U00L`, Legion hero), **Mal'Ganis** (*The Cunning*, `Umal`, Legion hero), **Varimathras** (`UZa8`, Forsaken Temptation — joins Legion if Forsaken refuse the coup), and **Balnazzar** (`UZa4`, Scarlet Crusade Temptation — unmasks if Scarlet accepts), plus generic elite Dreadlords (`u007`), Nathrezim Warlocks (`o04P`), and Dreadlord-disguised Dalaran/Theramore heroes (`HZq1`–`HZq5`).
+  - **Famous WC3 / Burning Legion Dreadlords still missing from lore**: **Detheroc** (3rd of the Three Brothers of Lordaeron alongside Balnazzar & Varimathras in WC3 *TFT*; mind-controlled Garithos), **Mephistroth** (high-ranking Nathrezim architect of shadow-craft & illusions who took command after Tichondrius), **Dalvengyr** (WC3 *TFT* Dreadlord commander in the Plaguelands / Nordrassil), and **Kathra'natir** (ancient Tirisfal/Dalaran possessing Dreadlord). *(Non-Dreadlord Third War Legion commanders also missing: **Azgalor** Pit Lord & **Kaz'rogal** Doom Lord from Mount Hyjal — potential 2nd-path counterpoints alongside a pure doctrine/unit-upgrade split.)*
 - [ai] **N91 -- Variety by difficulty** (**READY**, `DESIGN.md` 19.8): 0 / 10 / 20 / 35 / 50% random picks in `AiProduction`; the vote's text names it (`AiApi.SetDifficultyNote`).
 - [ai] **Deferred 0.89.0 Brann follow-ups**: (1) Deadmines and Shadowforge as solo dormant dungeons (`B9 Magmus`), (2) Raid contracts `RA-1` to `RA-6` (Ragnaros, Tomb of Sargeras, Yogg-Saron, Dragons of Nightmare, Broodmother, Dimensius), (3) secondary insurgencies `IN-1, 2, 4, 5, 8, 9, 10, 11` and bosses `B4`–`B8`, `B10` (`Gahz'rilla`, `Firallon`, `Ingvar`, `Atal'alarion`, `Elemental Lords`, `Anhuur`), (4) `Features.BrannMapWindow` 256x256 BLP parchment-tile frame popup (currently Plan B text dialog).
 - [ai] **Patch 3.0 post-test work**: final kits (Garek, Levi, Anya), fix any named freeze, hero list / skill order / spell data for the bot, object database and checks for 3.0 ids.
@@ -19,7 +22,7 @@ and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archiv
 ### Faction Rework & Slot Pool (`DESIGN.md` 19)
 - [ai] **N94 -- The Scourge's Acherus flies** (19.6): awaiting `[you]` decision on all four knights as condition.
 - [ai] **N95 -- Farstrider ambush** (19.10): awaiting `[you]` decision (this variant vs. alternatives; human-only?).
-- [ai] **N97 -- Slot pool steps 2 to 5** (19.1): handover queue, kinds; P21 and P22 join after in-game check (P15 and P18 belong to Brann).
+- [ai] **N97 -- Slot pool remaining steps** (19.1): handover queue & kinds (`P11`, `P14`, `P21` are now hidden `SlotPool` slots with preemption; `P22` is merged lobby slot `"NPC Events"` via `EventSlot`; `P15` is 100% clean/free).
 - [ai] **N98 -- Step 6: Argent Dawn against the Scarlet Crusade** (19.3): Hearthglen against Tyr's Hand, second bases Light's Hope and Scarlet Harbour (awaiting `[you]` chapel placement & team choice).
 - [ai] **N103 -- 24p content** (19.12): make a *set* the unit of `import_24p.py` (units, abilities, models, icons, limits, credits in one entry); Order Inquisitor for Lordaeron first, Scarlet/Argent sets with N98 (`docs/CONTENT_24P.md`, `docs/24P_CONCEPTS.md`).
 - [ai] **N104 -- Citadels with a condition each, and the Naxxramas scene** (19.6): awaiting `[you]` three conditions & whether the scene can be stopped.
@@ -30,6 +33,13 @@ and procedures live in `docs/TESTING.md`. Older lists: `docs/history/TODO-archiv
 ## Playtest Checklist (`[you]`)
 
 Every in-game verification item grouped by version, newest first.
+
+### 0.89.5
+- [you] **20-slot lobby, hidden `SlotPool`, Brann Workshop vouchers & Archaedas**:
+  1. Lobby: confirm exactly **20 lobby slots** (18 playable factions + `Explorers' League` + fixed Computer `NPC Events` on P22; zero pool slots in the lobby; `Neutral Hostile` name unchanged).
+  2. `-nagawake` -> `-nagahome` -> `-nagawake` -> `-slotpool`: verify hidden pool slots (`P11`/`P14`/`P21`) train units, auto-complete quests, wake/sleep repeatedly, and report clean status; verify Tauren Long March renames P22 to `"Kodo Caravan"` and resets to `"NPC Events"` on finish.
+  3. `-testkit shop`: buy Ironforge Workshop basic components (verify `rag1` voucher -> real Patch 3.0 item delivery + held Smith Recipe auto-forging) and Direct Favor Actives on `[D]`.
+  4. Archaedas (`HZa2`): verify Granite Skin (`AZae`) passive/research icons and Earthmeld (`AZah` on `ACds`, hotkey `[D]`) native 8 s invulnerability + stone-walk + 240 HP heal.
 
 ### 0.89.3
 - [you] **Brann 3.0 talents, E/D bar, starter kit & mount models (`-testkit kit30`, ~10 min)**:

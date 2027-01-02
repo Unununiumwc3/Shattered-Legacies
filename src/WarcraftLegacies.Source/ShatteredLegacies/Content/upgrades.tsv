@@ -332,11 +332,11 @@ RZa4	main	used	Quest Completed: Stonemaul Champion	(Condition)	Roch	demon	Replac
 RZa5	main	used	Quest Completed: Shaladrassil Corrupted	(Condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa6	main	used	Fireland Invasion	(Ahn'Qiraj)	Roch	demon	ReplaceableTextures\CommandButtons\BTNFireLandStrike.blp	n05A
 RZa7	main	used	Tempt: Whispers to the Horde	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNChaosGrunt.blp	nZh0
-RZa8	main	used	Orcish Horde weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZa8	main	used	Orcs felled the Ashenvale forest line & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZa9	main	used	Tempt: Varimathras' Envoy	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNHeroDreadLord.blp	nZh0
-RZaa	main	used	Free Forsaken weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZaa	main	used	Free Forsaken control Undercity & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZab	main	used	Tempt: The Grand Crusader's Mask	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNDivine_Reckoning_Icon.blp	nZh0
-RZac	main	used	Free Scarlet Crusade weakened & Legion temptation slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
+RZac	main	used	Tyr's Hand has fallen & free Scarlet Crusade present & Legion slot free	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-
 RZad	main	used	Accept: Embrace the Burning Blade	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNChaosGrunt.blp	nZh0
 RZae	main	used	Refuse: Defy the Legion	(Temptation)	Roch	demon	ReplaceableTextures\CommandButtons\BTNThrall.blp	nZh0
 RZaf	main	used	Legion temptation received (90s)	(Temptation condition)	Roch	demon	ReplaceableTextures\CommandButtons\BTNOrcMeleeUpOne.blp	-

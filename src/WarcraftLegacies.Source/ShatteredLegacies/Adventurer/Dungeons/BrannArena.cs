@@ -41,7 +41,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
     internal static bool IsBusy => ActiveEvent != "";
 
     private static unit _exitRune;
-    private static Npc _curatorRift;
+    private static unit _curatorRiftUnit;
+    private static effect _curatorRiftFx;
+    private static trigger _riftSelectTrig;
+    private static bool _worldBuilt;
+    private static List<destructable> _rimProps = new();
     private static List<destructable> _props = new();
     private static List<effect> _fx = new();
     private static weathereffect _weather;
@@ -90,27 +94,94 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       return bounced;
     }
 
-    internal static void Setup()
+    // Always-visible world fixture: builds the Void Vault stone rim, permanent Exit Rune, and Karazhan Vault Rift
+    // in every game (even when Brann is not human).
+    internal static void SetupWorld()
     {
-      if (_tickTask != null || !AdventurerState.IsHuman)
+      if (_worldBuilt)
       {
         return;
       }
 
+      _worldBuilt = true;
       AdventurerConfig.EnsureIds();
-      _curatorRift = NpcManager.Spawn("arena.curator", "Karazhan Vault Rift (The Curator)",
-        AdventurerConfig.DockMasterUnitId, CuratorRiftX, CuratorRiftY, "", false, null, () =>
-        {
-          if (BossCurator.Defeated)
-          {
-            Tell.NoteBrann("The Curator has already been defeated in this game.");
-            return;
-          }
+      var passive = Player(PLAYER_NEUTRAL_PASSIVE);
 
-          Enter("curator", ThemeArcane, CuratorRiftX + 160f, CuratorRiftY);
-        });
+      // Visible stone wall perimeter markers around the 18x18 Void Quest Arena
+      var rockId = FourCC("LTrc");
+      for (var i = 0; i < 4; i++)
+      {
+        var cx = (i == 0 || i == 2) ? MinX - 48f : MaxX + 48f;
+        var cy = (i == 0 || i == 1) ? MinY - 48f : MaxY + 48f;
+        var d = CreateDestructable(rockId, cx, cy, 270f, 1.25f, 0);
+        if (d != null)
+        {
+          SetDestructableInvulnerable(d, true);
+          _rimProps.Add(d);
+        }
+      }
+
+      _exitRune = CreateUnit(passive, AdventurerConfig.VaultRuneId, ExitX, ExitY, 270f);
+      if (_exitRune != null)
+      {
+        SetUnitInvulnerable(_exitRune, true);
+        BlzSetUnitName(_exitRune, "Exit / Abort Vault (stand 2 s)");
+      }
+
+      _curatorRiftUnit = CreateUnit(passive, AdventurerConfig.VaultRuneId, CuratorRiftX, CuratorRiftY, 270f);
+      if (_curatorRiftUnit != null)
+      {
+        SetUnitInvulnerable(_curatorRiftUnit, true);
+        BlzSetUnitName(_curatorRiftUnit, "Karazhan Vault Rift (Brann: The Curator)");
+        _curatorRiftFx = AddSpecialEffect("Abilities\\Spells\\Undead\\DarkSummoning\\DarkSummonTarget.mdl",
+          CuratorRiftX, CuratorRiftY);
+      }
+    }
+
+    internal static void SetupBrann()
+    {
+      SetupWorld();
+      if (_tickTask != null || !AdventurerState.IsHuman || AdventurerState.Owner == null)
+      {
+        return;
+      }
+
+      if (_riftSelectTrig == null)
+      {
+        _riftSelectTrig = CreateTrigger();
+        TriggerRegisterPlayerUnitEvent(_riftSelectTrig, AdventurerState.Owner, EVENT_PLAYER_UNIT_SELECTED, null);
+        TriggerAddAction(_riftSelectTrig, () => AiApi.Safe("brann curator rift select", OnRiftSelected));
+      }
 
       _tickTask = AiApi.Every("brann void arena", 0.5f, Tick);
+    }
+
+    private static void OnRiftSelected()
+    {
+      if (!AdventurerState.IsHuman || GetTriggerUnit() != _curatorRiftUnit)
+      {
+        return;
+      }
+
+      var hero = AdventurerState.Hero;
+      if (!AdventurerUtil.IsAlive(hero))
+      {
+        return;
+      }
+
+      if (AdventurerUtil.DistSq(GetUnitX(hero), GetUnitY(hero), CuratorRiftX, CuratorRiftY) > 650f * 650f)
+      {
+        Tell.NoteBrann("Walk Brann near the |cffaa77ffKarazhan Vault Rift|r in Deadwind Pass and click it to challenge |cffffcc00The Curator|r!");
+        return;
+      }
+
+      if (BossCurator.Defeated)
+      {
+        Tell.NoteBrann("The Curator has already been defeated in this game.");
+        return;
+      }
+
+      Enter("curator", ThemeArcane, CuratorRiftX + 160f, CuratorRiftY);
     }
 
     internal static void Stop()
@@ -118,12 +189,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       if (IsBusy)
       {
         Abort(false);
-      }
-
-      if (_curatorRift != null)
-      {
-        NpcManager.Remove(_curatorRift);
-        _curatorRift = null;
       }
 
       _tickTask?.Stop();
@@ -154,11 +219,14 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       AdventurerState.InArenaOrDungeon = true;
 
       ApplyTheme(theme);
-      _exitRune = CreateUnit(AdventurerState.Owner, AdventurerConfig.VaultRuneId, ExitX, ExitY, 270f);
-      if (_exitRune != null)
+      if (_exitRune == null || GetUnitTypeId(_exitRune) == 0)
       {
-        SetUnitInvulnerable(_exitRune, true);
-        BlzSetUnitName(_exitRune, "Exit / Abort Vault (stand 2 s)");
+        _exitRune = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), AdventurerConfig.VaultRuneId, ExitX, ExitY, 270f);
+        if (_exitRune != null)
+        {
+          SetUnitInvulnerable(_exitRune, true);
+          BlzSetUnitName(_exitRune, "Exit / Abort Vault (stand 2 s)");
+        }
       }
 
       SetUnitPosition(hero, SpawnX, SpawnY);
@@ -197,12 +265,6 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       }
 
       ClearEnvironment();
-      if (_exitRune != null && GetUnitTypeId(_exitRune) != 0)
-      {
-        RemoveUnit(_exitRune);
-      }
-
-      _exitRune = null;
 
       var hero = AdventurerState.Hero;
       if (AdventurerUtil.IsAlive(hero) && IsInside(GetUnitX(hero), GetUnitY(hero)))

@@ -4,6 +4,7 @@ using MacroTools.Extensions;
 using MacroTools.Factions;
 using MacroTools.PreplacedWidgets;
 using WarcraftLegacies.Source.Factions.TaurenTribes.Quests;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core; // [SL] 0.89.5: EventSlot ("NPC Events")
 using WCSharp.Events;
 
 namespace WarcraftLegacies.Source.Factions.TaurenTribes.Mechanics;
@@ -14,9 +15,8 @@ namespace WarcraftLegacies.Source.Factions.TaurenTribes.Mechanics;
 /// </summary>
 public sealed class LongMarchDeparture
 {
-  // [SL] 0.85.3: WL's slot 8 (P9) is the Darkspear Tribe's since 0.84.0 -- the caravan renamed the trolls "Kodo Caravan",
-  // made them non-capturing and rewrote their alliances. P22 (index 21) is unused: no lobby slot, a start location only.
-  private const int KodoControllerSlot = 21;
+  // [SL] 0.89.5: Kodo Caravan shares P22 ("NPC Events", EventSlot) with other short-lived scripted events.
+  private const string CaravanEventName = "Kodo Caravan";
   private const float PackUpAnimationSeconds = 1.50f;
   private const int GuardCount = 4;
   private const float GuardSpawnSpacing = 60f;
@@ -80,16 +80,17 @@ public sealed class LongMarchDeparture
 
   private void Depart()
   {
-    var kodoController = player.Create(KodoControllerSlot);
-    kodoController.Name = "Kodo Caravan";
-    ControlPointManager.Instance.NonCapturingPlayers.Add(kodoController);
-    foreach (var ally in GetCaravanAllies())
+    // [SL] 0.89.5: acquire P22 ("NPC Events") dynamically as "Kodo Caravan" and reset on LongMarchCaravan.Conclude()
+    var kodoController = EventSlot.Acquire(CaravanEventName, true, slot =>
     {
-      kodoController.SetAlliance(ally, alliancetype.Passive, true);
-      kodoController.SetAlliance(ally, alliancetype.SharedVision, true);
-      ally.SetAlliance(kodoController, alliancetype.Passive, true);
-      ally.SetAlliance(kodoController, alliancetype.SharedVision, true);
-    }
+      foreach (var ally in GetCaravanAllies())
+      {
+        slot.SetAlliance(ally, alliancetype.Passive, true);
+        slot.SetAlliance(ally, alliancetype.SharedVision, true);
+        ally.SetAlliance(slot, alliancetype.Passive, true);
+        ally.SetAlliance(slot, alliancetype.SharedVision, true);
+      }
+    }) ?? player.Create(EventSlot.SlotPid);
 
     var allBuildings = new List<unit> { _tent };
     allBuildings.AddRange(_productionBuildings);

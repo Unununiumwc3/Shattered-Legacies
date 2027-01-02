@@ -107,7 +107,7 @@ AUTOPILOT_TOGGLES = [
     ("AutopilotProduction", "AZr5", (1, 1), "S", "fanofknives", "BTNHumanBarracks",
      "Autopilot: Unit Production",
      "Toggle AI training of army units and workers plus fair building recovery. Always spends your own gold, lumber, and food -- never free."),
-    ("AutopilotToggleAll", "AZr6", (3, 0), "R", "berserk", "BTNMechanism",
+    ("AutopilotToggleAll", "AZr6", (2, 1), "D", "whirlwind", "BTNMechanism",
      "Autopilot: Toggle All",
      "Quick switch: enables all 5 fair autopilot systems if any are off, or turns everything off to return full manual control."),
 ]
@@ -116,17 +116,20 @@ AUTOPILOT_TOGGLES = [
 # (buttons (0,1) Accept, (1,1) Refuse). All use free RZa7..RZar ids.
 TEMPT_OFFERS = [
     ("OfferOrcs", "RZa7", "RZa8", (0, 1), 500, "Tempt: Whispers to the Horde",
-     "Spend 500 gold to offer the weakened Orcish Horde demonic power (Burning Blade). Uses the Burning Legion's "
-     "temptation slot while pending or accepted. If they refuse, the slot reopens.",
-     "Orcish Horde weakened & Legion temptation slot free", "BTNChaosGrunt"),
+     "Spend 500 gold to offer the Orcish Horde demonic power (Burning Blade) once they have felled the Ashenvale "
+     "forest line. Can only be offered once. Uses the Burning Legion's temptation slot while pending or accepted. "
+     "If they refuse, the slot reopens.",
+     "Orcs felled the Ashenvale forest line & Legion temptation slot free", "BTNChaosGrunt"),
     ("OfferForsaken", "RZa9", "RZaa", (1, 1), 500, "Tempt: Varimathras' Envoy",
-     "Spend 500 gold to activate Varimathras' coup inside the weakened free Forsaken. Uses the Burning Legion's "
-     "temptation slot while pending or accepted. If they refuse, Varimathras defects to the Legion.",
-     "Free Forsaken weakened & Legion temptation slot free", "BTNHeroDreadLord"),
+     "Spend 500 gold to activate Varimathras' coup once the free Forsaken control the Undercity. Can only be offered "
+     "once. Uses the Burning Legion's temptation slot while pending or accepted. If they refuse, Varimathras defects "
+     "to the Legion.",
+     "Free Forsaken control Undercity & Legion temptation slot free", "BTNHeroDreadLord"),
     ("OfferScarlet", "RZab", "RZac", (2, 1), 500, "Tempt: The Grand Crusader's Mask",
-     "Spend 500 gold to unmask Balnazzar inside the weakened free Scarlet Crusade. Uses the Burning Legion's "
-     "temptation slot while pending or accepted. If they refuse, Saiden Dathrohan is purged.",
-     "Free Scarlet Crusade weakened & Legion temptation slot free", "BTNDivine_Reckoning_Icon"),
+     "Spend 500 gold to unmask Balnazzar inside the free Scarlet Crusade once Tyr's Hand has fallen. Can only be "
+     "offered once. Uses the Burning Legion's temptation slot while pending or accepted. If they refuse, Saiden "
+     "Dathrohan is purged.",
+     "Tyr's Hand has fallen & free Scarlet Crusade present & Legion slot free", "BTNDivine_Reckoning_Icon"),
 ]
 
 TEMPT_CHOICES = [

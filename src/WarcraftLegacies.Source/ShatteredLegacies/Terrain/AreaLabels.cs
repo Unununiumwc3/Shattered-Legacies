@@ -2,8 +2,12 @@ using System;
 using System.Collections.Generic;
 using MacroTools.Factions;
 using WarcraftLegacies.Source.Ai;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core.Effects;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
 {
@@ -156,6 +160,11 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Terrain
       Func<bool> argusTeleporterExists = () => !AiApi.LegionSummoned();
       Fixed("Portal to Azeroth", 22952f, -29964f, argusOpen, argusTeleporterExists);
       Fixed("Legion Teleporter", 23072f, -29344f + 160f, argusOpen, argusTeleporterExists);
+
+      // 0.89.5: Brann's Void Quest Arena & Undercity Sewer Vent labels (visible in every game)
+      Fixed("Explorer's Vault", BrannArena.CenterX, BrannArena.CenterY, () => true);
+      Fixed("Undercity Sewers", RatInfestationContract.SewerOuterX, RatInfestationContract.SewerOuterY + 140f,
+        () => AdventurerState.IsHuman || (ForsakenUndercity.Square != null && ForsakenUndercity.Square.IsOpen));
 
       Refresh();
       AiApi.Every("area labels", Poll, Refresh);

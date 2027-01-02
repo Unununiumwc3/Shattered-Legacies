@@ -121,6 +121,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       Refresh(p);
     }
 
+    // 0.89.5: remove a leased slot's Hourglass cleanly so Watch() cannot respawn it after SlotPool.Release().
+    internal static void Remove(player p)
+    {
+      if (p == null)
+      {
+        return;
+      }
+
+      var pid = GetPlayerId(p);
+      if (_building.TryGetValue(pid, out var u))
+      {
+        _building.Remove(pid);
+        _x.Remove(pid);
+        _y.Remove(pid);
+        if (u != null && GetUnitTypeId(u) != 0)
+        {
+          RemoveUnit(u);
+        }
+      }
+    }
+
     // 0.54: after a turning point changed the player's faction, his Hourglass shows the new faction's turning points
     internal static void Refresh(player p)
     {

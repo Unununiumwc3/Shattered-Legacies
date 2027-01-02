@@ -35,9 +35,9 @@ public static class PlayerSetup
     SetupPlayer(player.Create(11), new DruidsFaction());
     SetupPlayer(player.Create(12), new BlackEmpireFaction());
     SetupPlayer(player.Create(16), new AhnqirajFaction());
-    // [SL] (0.89.0, X2): P18 (index 17) is Brann Bronzebeard (Explorers' League); P15 (index 14) stays undefined in
-    // the lobby and is reserved for the Legion's impostor (AdventurerConfig.ImpostorSlot). If P18 is closed in the
-    // lobby or Features.Brann is off, nothing runs for Brann.
+    // [SL] (0.89.5): P18 (index 17) is Brann Bronzebeard (Explorers' League); P22 (index 21) is the merged "NPC Events"
+    // lobby slot (Kodo Caravan, Legion Impostor); P15 (index 14) is 100% clean/unused. If P18 is closed in the lobby or
+    // Features.Brann is off, nothing runs for Brann.
     if (WarcraftLegacies.Source.ShatteredLegacies.Adventurer.AdventurerState.IsSlotPlayingInLobby())
     {
       SetupPlayer(player.Create(17), new WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Slot.BrannFaction());

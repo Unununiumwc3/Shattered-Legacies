@@ -58,7 +58,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Testing
           var target = TemptationManager.DebugWeaken(index);
           reply = target == null
             ? "no living " + who + " faction"
-            : who + " (P" + I2S(GetPlayerId(target)) + ") counts as weakened for 10 minutes -- the offer unlocks within 5 s";
+            : who + " (P" + I2S(GetPlayerId(target)) + ") temptation condition unlocked -- the offer unlocks within 5 s";
         }
         else if (what == "offer")
         {

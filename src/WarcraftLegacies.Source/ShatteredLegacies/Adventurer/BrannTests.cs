@@ -701,16 +701,16 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
         : "|cffff6600-testkit boss:|r use b1/ironaya, b2/stitches, b3/thermaplugg, b4/immolthar, b11/sivara, b11b/behemoth, or b12/sjonnir [tier 1..4].");
     }
 
-    // T9: Impostor on P15 (index 14), passive to good players
+    // T9: Impostor on P22 ("NPC Events", index 21), passive to good players
     private static void RunBt9(player p, float x, float y)
     {
-      var p15 = Player(AdventurerConfig.ImpostorSlot);
-      SetPlayerAlliance(p15, p, ALLIANCE_PASSIVE, true);
-      SetPlayerAlliance(p, p15, ALLIANCE_PASSIVE, true);
-      var imp = CreateUnit(p15, AdventurerConfig.BrannHeroId, x + 220f, y, 270f);
+      var slot = Player(AdventurerConfig.ImpostorSlot);
+      SetPlayerAlliance(slot, p, ALLIANCE_PASSIVE, true);
+      SetPlayerAlliance(p, slot, ALLIANCE_PASSIVE, true);
+      var imp = CreateUnit(slot, AdventurerConfig.BrannHeroId, x + 220f, y, 270f);
       BlzSetHeroProperName(imp, "Brann Bronzebeard");
       _spawned.Add(imp);
-      Say(p, "|cffffcc00bt9 (T9 impostor):|r spawned P15 Brann copy (passive to you). Check that your units ignore him.");
+      Say(p, "|cffffcc00bt9 (T9 impostor):|r spawned P22 Brann copy (passive to you). Check that your units ignore him.");
     }
 
     private static AiRepeat _brannAllRepeat;

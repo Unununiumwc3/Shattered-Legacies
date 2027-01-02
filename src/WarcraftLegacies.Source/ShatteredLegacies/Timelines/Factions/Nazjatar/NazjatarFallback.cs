@@ -82,6 +82,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
     private static readonly List<unit> _towers = new();
     private static readonly Dictionary<int, List<unit>> _districts = new();
     private static readonly HashSet<int> _claimedDistricts = new();
+    private static readonly List<trigger> _wakeTriggers = new();
     private static readonly int ExploitSeaFloor = FourCC("RZb3");
     private static readonly int BuildEmpire = FourCC("RZb4");
     private static readonly int[] SeaFloorItems =
@@ -136,6 +137,15 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
     // 0.89.0 (7.4): builds or rebuilds the Neutral Extra invulnerable dormant base from BaseTypes/BaseX/BaseY.
     internal static void RebuildDormantBase()
     {
+      for (var i = 0; i < _wakeTriggers.Count; i++)
+      {
+        if (_wakeTriggers[i] != null)
+        {
+          DestroyTrigger(_wakeTriggers[i]);
+        }
+      }
+
+      _wakeTriggers.Clear();
       for (var i = 0; i < _base.Count; i++)
       {
         var u = _base[i];
@@ -259,6 +269,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
       }
 
       var t = CreateTrigger();
+      _wakeTriggers.Add(t);
       TriggerRegisterUnitEvent(t, cp.Unit, EVENT_UNIT_CHANGE_OWNER);
       TriggerAddAction(t, () =>
       {
@@ -291,6 +302,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
     private static void WatchTempleResearches(player p)
     {
       var t = CreateTrigger();
+      _wakeTriggers.Add(t);
       TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_RESEARCH_FINISH, null);
       TriggerAddAction(t, () => AiApi.Safe("nazjatar temple research", () =>
       {
@@ -368,6 +380,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Nazjatar
 
       DestroyGroup(grp);
       var t = CreateTrigger();
+      _wakeTriggers.Add(t);
       TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CONSTRUCT_FINISH, null);
       TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_UPGRADE_FINISH, null);
       TriggerRegisterPlayerUnitEvent(t, p, EVENT_PLAYER_UNIT_CHANGE_OWNER, null);

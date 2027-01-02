@@ -1326,10 +1326,10 @@ AZaa	main	used	Super Rain of Chaos	(Avatar of Sargeras)	ANrc	yes	-	creeps	Replac
 AZab	main	used	Impale	(Crypt Lord Elite)	AUim	-	-	undead	ReplaceableTextures\CommandButtons\BTNImpale.blp	uZab
 AZac	main	used	Awaken the Watchers	(Archaedas)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	HZa2
 AZad	main	used	Bouncing Boulder	(Archaedas)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNGolemStormBolt.blp	HZa2
-AZae	main	used	Granite Skin	(Archaedas)	AUts	yes	-	undead	ReplaceableTextures\CommandButtons\PASBTNHardenedSkin.blp	HZa2
+AZae	main	used	Granite Skin	(Archaedas)	AUts	yes	-	undead	ReplaceableTextures\PassiveButtons\PASBTNHardenedSkin.blp	HZa2
 AZaf	main	used	Shatter	(Archaedas)	AOre	yes	-	orc	ReplaceableTextures\CommandButtons\BTNEarthquake.blp	HZa2
 AZag	main	used	Reform	(Earthen Fragment)	Ahea	-	-	human	ReplaceableTextures\CommandButtons\BTNRockGolem.blp	nZa7
-AZah	main	used	Earthmeld	(Archaedas)	ANcl	-	-	creeps	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	HZa2
+AZah	main	used	Earthmeld	(Archaedas)	ACds	-	-	human	ReplaceableTextures\CommandButtons\BTNStoneForm.blp	HZa2
 AZai	main	used	Spiked Carapace	(Crypt Lord Elite)	AUts	-	-	undead	ReplaceableTextures\CommandButtons\BTNThornShield.blp	uZab
 AZaj	main	used	Penance	(Purged Illidan)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNHolyBolt.blp	EZa1
 AZak	main	used	Tentacle Slam	(Iso'rath)	ANcl	yes	-	creeps	ReplaceableTextures\CommandButtons\BTNForgottenOne.blp	UZa9

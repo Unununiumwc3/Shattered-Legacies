@@ -1,0 +1,78 @@
+{
+  "OldId": "rag1",
+  "NewId": "IZ28",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "unam",
+      "Type": 3,
+      "Value": "Lordaeron Shield"
+    },
+    {
+      "Id": "iabi",
+      "Type": 3,
+      "Value": ""
+    },
+    {
+      "Id": "igol",
+      "Value": 60
+    },
+    {
+      "Id": "ilum",
+      "Value": 0
+    },
+    {
+      "Id": "iusa",
+      "Value": 0
+    },
+    {
+      "Id": "ipow",
+      "Value": 0
+    },
+    {
+      "Id": "isel",
+      "Value": 1
+    },
+    {
+      "Id": "iper",
+      "Value": 0
+    },
+    {
+      "Id": "idro",
+      "Value": 1
+    },
+    {
+      "Id": "ipaw",
+      "Value": 1
+    },
+    {
+      "Id": "isst",
+      "Value": 1
+    },
+    {
+      "Id": "isto",
+      "Value": 1
+    },
+    {
+      "Id": "istr",
+      "Value": 5
+    },
+    {
+      "Id": "iico",
+      "Type": 3,
+      "Value": "ReplaceableTextures\\CommandButtons\\BTNDefend.blp"
+    },
+    {
+      "Id": "utip",
+      "Type": 3,
+      "Value": "Buy Lordaeron Shield"
+    },
+    {
+      "Id": "utub",
+      "Type": 3,
+      "Value": "|cff80d8ffBasic Component (Offhand/Shield)|r -- 60 gold (0 Favor).|nBasic +Armor/+HP alliance shield|n|n|cffffcc00Used in Smith Recipes:|r|n  - Protector of the Silver Hand (Boralus)"
+    }
+  ]
+}

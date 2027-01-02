@@ -385,8 +385,8 @@ def build_n48_archaedas():
         {"Id": "alev", "Value": 4},
         {"Id": "anam", "Type": 3, "Value": "Granite Skin"},
         {"Id": "ansf", "Type": 3, "Value": "(Archaedas)"},
-        {"Id": "aart", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\PASBTNHardenedSkin.blp"},
-        {"Id": "arar", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\PASBTNHardenedSkin.blp"},
+        {"Id": "aart", "Type": 3, "Value": "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp"},
+        {"Id": "arar", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\BTNHardenedSkin.blp"},
         {"Id": "abpx", "Value": 2},
         {"Id": "abpy", "Value": 2},
         {"Id": "arpx", "Value": 2},
@@ -456,16 +456,25 @@ def build_n48_archaedas():
     ]
     write_new("AbilityData", "AZag", "Ahea", refmods)
 
-    # AZah: D Earthmeld (8 s invulnerable stone-walk, button (1,1) hotkey D -- never (3,1) which collides with Hero Skills +)
-    channel_abil(
-        "AZah", "Earthmeld", "(Archaedas)",
-        "ReplaceableTextures\\CommandButtons\\BTNStoneForm.blp",
-        hero=False, levels=1, bx=1, by=1, rbx=1, rby=1, hotkey="D",
-        ncl1=0, ncl2=0, ncl3=1, ncl6="barkskin",
-        acdn=[35], amcs=[50], aran=[0], aare=[0],
-        tips=["Earthmeld [|cffffcc00D|r]"],
-        ubs=["Archaedas sinks into living stone for 8 seconds, becoming invulnerable, walking through units at 70% speed, unable to attack or cast, and regenerating 30 hit points per second (240 HP total)."],
-    )
+    # AZah: D Earthmeld (native ACds Divine Shield Creep base: 8 s invulnerable stone-walk, button (1,1) hotkey D)
+    write_new("AbilityData", "AZah", "ACds", [
+        {"Id": "aher", "Value": 0},
+        {"Id": "alev", "Value": 1},
+        {"Id": "arac", "Type": 3, "Value": "human"},
+        {"Id": "anam", "Type": 3, "Value": "Earthmeld"},
+        {"Id": "ansf", "Type": 3, "Value": "(Archaedas)"},
+        {"Id": "aart", "Type": 3, "Value": "ReplaceableTextures\\CommandButtons\\BTNStoneForm.blp"},
+        {"Id": "abpx", "Value": 1},
+        {"Id": "abpy", "Value": 1},
+        {"Id": "ahky", "Type": 3, "Value": "D"},
+        {"Id": "acat", "Type": 3, "Value": ""},
+        {"Level": 1, "Id": "acdn", "Type": 2, "Value": 35},
+        {"Level": 1, "Id": "amcs", "Value": 50},
+        {"Level": 1, "Id": "adur", "Type": 2, "Value": 8.0},
+        {"Level": 1, "Id": "ahdu", "Type": 2, "Value": 8.0},
+        {"Level": 1, "Id": "atp1", "Type": 3, "Value": "Earthmeld [|cffffcc00D|r]"},
+        {"Level": 1, "Id": "aub1", "Type": 3, "Value": "Archaedas sinks into living stone for 8 seconds, becoming invulnerable, walking through units at 70% speed, and regenerating 30 hit points per second (240 HP total)."},
+    ])
 
     # nZa7: Earthen Fragment (no Earthmeld; carries autocast Reform AZag)
     write_new("UnitData", "nZa7", "ngrk", [

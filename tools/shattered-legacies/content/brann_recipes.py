@@ -559,6 +559,81 @@ def recipe_id_for_index(idx):
     return prefixes[idx // 36] + digits[idx % 36]
 
 
+def basic_voucher_id(idx):
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    prefixes = ["IZ2", "IZ3", "IZ4"]
+    return prefixes[idx // 36] + digits[idx % 36]
+
+
+def active_voucher_id(idx):
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    return "IZ5" + digits[idx]
+
+
+VOUCHER_SLOT_ICONS = {
+    "Weapons": "ReplaceableTextures\\CommandButtons\\BTNSteelMelee.blp",
+    "Offhand/Shield": "ReplaceableTextures\\CommandButtons\\BTNSteelArmor.blp",
+    "Helmets": "ReplaceableTextures\\CommandButtons\\BTNHelmOfValor.blp",
+    "Armor": "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp",
+    "Gloves": "ReplaceableTextures\\CommandButtons\\BTNGloves.blp",
+    "Boots": "ReplaceableTextures\\CommandButtons\\BTNBootsOfSpeed.blp",
+    "Rings": "ReplaceableTextures\\CommandButtons\\BTNRingGreen.blp",
+    "Amulets": "ReplaceableTextures\\CommandButtons\\BTNAmulet.blp",
+    "Trinkets": "ReplaceableTextures\\CommandButtons\\BTNCrystalBall.blp",
+}
+
+VOUCHER_NAME_ICONS = [
+    ("dagger", "ReplaceableTextures\\CommandButtons\\BTNDaggerOfEscape.blp"),
+    ("knife", "ReplaceableTextures\\CommandButtons\\BTNDaggerOfEscape.blp"),
+    ("knives", "ReplaceableTextures\\CommandButtons\\BTNDaggerOfEscape.blp"),
+    ("shiv", "ReplaceableTextures\\CommandButtons\\BTNDaggerOfEscape.blp"),
+    ("claw", "ReplaceableTextures\\CommandButtons\\BTNClawsOfAttack.blp"),
+    ("wand", "ReplaceableTextures\\CommandButtons\\BTNWandOfCyclone.blp"),
+    ("staff", "ReplaceableTextures\\CommandButtons\\BTNStaffOfSanctuary.blp"),
+    ("axe", "ReplaceableTextures\\CommandButtons\\BTNOrcMeleeUpOne.blp"),
+    ("cleaver", "ReplaceableTextures\\CommandButtons\\BTNOrcMeleeUpTwo.blp"),
+    ("pickaxe", "ReplaceableTextures\\CommandButtons\\BTNThoriumMelee.blp"),
+    ("flail", "ReplaceableTextures\\CommandButtons\\BTNThoriumMelee.blp"),
+    ("mace", "ReplaceableTextures\\CommandButtons\\BTNHammer.blp"),
+    ("club", "ReplaceableTextures\\CommandButtons\\BTNHammer.blp"),
+    ("shield", "ReplaceableTextures\\CommandButtons\\BTNDefend.blp"),
+    ("buckler", "ReplaceableTextures\\CommandButtons\\BTNDefend.blp"),
+    ("robe", "ReplaceableTextures\\CommandButtons\\BTNRobeOfTheMagi.blp"),
+    ("mantle", "ReplaceableTextures\\CommandButtons\\BTNMantleOfIntelligence.blp"),
+    ("circlet", "ReplaceableTextures\\CommandButtons\\BTNCirclet.blp"),
+    ("hood", "ReplaceableTextures\\CommandButtons\\BTNCloak.blp"),
+    ("goggles", "ReplaceableTextures\\CommandButtons\\BTNEngineeringUpgrade.blp"),
+    ("skull", "ReplaceableTextures\\CommandButtons\\BTNGuldanSkull.blp"),
+    ("frost", "ReplaceableTextures\\CommandButtons\\BTNOrbOfFrost.blp"),
+    ("ice", "ReplaceableTextures\\CommandButtons\\BTNOrbOfFrost.blp"),
+    ("glacial", "ReplaceableTextures\\CommandButtons\\BTNOrbOfFrost.blp"),
+    ("fire", "ReplaceableTextures\\CommandButtons\\BTNOrbOfFire.blp"),
+    ("flame", "ReplaceableTextures\\CommandButtons\\BTNOrbOfFire.blp"),
+    ("lightning", "ReplaceableTextures\\CommandButtons\\BTNOrbOfLightning.blp"),
+    ("storm", "ReplaceableTextures\\CommandButtons\\BTNOrbOfLightning.blp"),
+    ("shadow", "ReplaceableTextures\\CommandButtons\\BTNOrbOfDarkness.blp"),
+    ("twilight", "ReplaceableTextures\\CommandButtons\\BTNOrbOfDarkness.blp"),
+    ("orb", "ReplaceableTextures\\CommandButtons\\BTNOrbOfFrost.blp"),
+]
+
+
+def pick_voucher_icon(code, name, slot):
+    p = P3_DIR / f"{code}.json"
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            ic = next((m.get("Value") for m in d.get("Modifications", []) if m.get("Id") == "iico"), None)
+            if ic:
+                return ic
+        except Exception:
+            pass
+    low = name.lower()
+    for kw, ic in VOUCHER_NAME_ICONS:
+        if kw in low:
+            return ic
+    return VOUCHER_SLOT_ICONS.get(slot, "ReplaceableTextures\\CommandButtons\\BTNCrystalBall.blp")
+
+
 # Match a thematic real .blp source icon from /run/sandbox/source for each crafted recipe
 SLOT_KEYWORDS = {
     "Weapons": ["sword", "blade", "axe", "hammer", "staff", "gun", "rifle", "blunderbuss", "mace", "glaive", "wand", "scythe"],
@@ -677,10 +752,86 @@ def main():
 
     IMP_BTN.mkdir(parents=True, exist_ok=True)
     IMP_DIS.mkdir(parents=True, exist_ok=True)
-    # Remove any stale generated recipe JSONs
-    for pref in ("IZr", "IZs", "IZt"):
+    # Remove any stale generated recipe or workshop voucher JSONs
+    for pref in ("IZr", "IZs", "IZt", "IZ2", "IZ3", "IZ4", "IZ5"):
         for old in P3_DIR.glob(f"{pref}*.json"):
             old.unlink()
+
+    # Pre-index which Smith recipes use each basic component for clear workshop tooltips
+    used_in_recipes = {}
+    for smith, out_c, slot, tier, fav, gold, ins, note in RECIPES:
+        for ic in ins:
+            used_in_recipes.setdefault(ic, []).append(f"{all_items[out_c]} ({smith})")
+
+    # Generate inert rag1 shop vouchers for all 106 basic components (IZ20..IZ4x) and 14 Direct Actives (IZ50..IZ5d).
+    # Patch 3.0 raw e* items fail to deliver reliably via AddItemToStock on a shop, while OldId="rag1" items (like the
+    # 78 working Smith recipes) sell cleanly every time and are immediately swapped for CreateItem(realId) in RecipeEngine.
+    basic_vouchers = {}   # real code -> (voucher_id, gold)
+    active_vouchers = {}  # ws -> voucher_id
+    b_idx = 0
+    for ws_idx, (ws, info) in enumerate(WORKSHOPS.items()):
+        # 1) Direct Favor Active voucher (IZ50..IZ5d)
+        ac, a_slot, a_fav, a_gold, a_desc = DIRECT_ACTIVES[ws]
+        av_id = active_voucher_id(ws_idx)
+        active_vouchers[ws] = av_id
+        a_name = all_items[ac]
+        a_icon = pick_voucher_icon(ac, a_name, a_slot)
+        a_tip = (
+            f"|cffffcc00Direct Active ({a_slot})|r -- Costs |cffffd040{a_fav} Favor|r + {a_gold} gold.|n"
+            f"{a_desc.replace('`', '')}|n|n"
+            f"Equips automatically on purchase (no recipe needed)."
+        )
+        a_obj = {
+            "OldId": "rag1",
+            "NewId": av_id,
+            "Unk": [0],
+            "Modifications": [
+                field("unam", a_name, TEXT),
+                field("iabi", "", TEXT),
+                field("igol", a_gold), field("ilum", 0),
+                field("iusa", 0), field("ipow", 0), field("isel", 1),
+                field("iper", 0), field("idro", 1), field("ipaw", 1),
+                field("isst", 1), field("isto", 1), field("istr", 5),
+                field("iico", a_icon, TEXT),
+                field("utip", f"|cffffcc00{a_name}|r ({a_fav} Favor)", TEXT),
+                field("utub", a_tip, TEXT),
+            ],
+        }
+        (P3_DIR / f"{av_id}.json").write_text(json.dumps(a_obj, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        # 2) Basic component vouchers (IZ20..IZ4x)
+        for code, b_slot, b_desc in info["items"]:
+            bv_id = basic_voucher_id(b_idx)
+            b_idx += 1
+            b_gold = 80 if ("Proc:" in b_desc or "On Attack:" in b_desc or "On Spellcast:" in b_desc or "Aura:" in b_desc) else 60
+            basic_vouchers[code] = (bv_id, b_gold)
+            b_name = all_items[code]
+            b_icon = pick_voucher_icon(code, b_name, b_slot)
+            rec_list = used_in_recipes.get(code, [])
+            rec_line = ("|n|n|cffffcc00Used in Smith Recipes:|r|n  - " + "|n  - ".join(rec_list[:5])) if rec_list else ""
+            if len(rec_list) > 5:
+                rec_line += f"|n  ...and {len(rec_list) - 5} more"
+            b_tip = (
+                f"|cff80d8ffBasic Component ({b_slot})|r -- {b_gold} gold (0 Favor).|n"
+                f"{b_desc.replace('`', '')}{rec_line}"
+            )
+            b_obj = {
+                "OldId": "rag1",
+                "NewId": bv_id,
+                "Unk": [0],
+                "Modifications": [
+                    field("unam", b_name, TEXT),
+                    field("iabi", "", TEXT),
+                    field("igol", b_gold), field("ilum", 0),
+                    field("iusa", 0), field("ipow", 0), field("isel", 1),
+                    field("iper", 0), field("idro", 1), field("ipaw", 1),
+                    field("isst", 1), field("isto", 1), field("istr", 5),
+                    field("iico", b_icon, TEXT),
+                    field("utip", f"Buy {b_name}", TEXT),
+                    field("utub", b_tip, TEXT),
+                ],
+            }
+            (P3_DIR / f"{bv_id}.json").write_text(json.dumps(b_obj, indent=2, ensure_ascii=False), encoding="utf-8")
 
     crafted_info = {}
     recipe_records = []
@@ -757,14 +908,20 @@ def main():
     # Emit compact C# RecipeData.g.cs (low static field count for CSharp.lua!)
     ws_names = list(WORKSHOPS.keys())
     ws_basics = []
+    ws_basic_vouchers = []
+    ws_basic_golds = []
     ws_act_ids = []
+    ws_act_vouchers = []
     ws_act_fav = []
     ws_act_gold = []
     for ws in ws_names:
         b_codes = [c for c, _, _ in WORKSHOPS[ws]["items"]]
         ws_basics.append(",".join(b_codes))
+        ws_basic_vouchers.append(",".join(basic_vouchers[c][0] for c in b_codes))
+        ws_basic_golds.append(",".join(str(basic_vouchers[c][1]) for c in b_codes))
         ac, _, af, ag, _ = DIRECT_ACTIVES[ws]
         ws_act_ids.append(ac)
+        ws_act_vouchers.append(active_vouchers[ws])
         ws_act_fav.append(af)
         ws_act_gold.append(ag)
 
@@ -772,7 +929,7 @@ def main():
         "// <auto-generated> tools/shattered-legacies/content/brann_recipes.py -- do not edit </auto-generated>",
         "namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment",
         "{",
-        "  // 0.89.5: Compact runtime catalog for 14 Workshops (106 basic items + 14 direct Favor actives) and 8 Smiths (78 recipes).",
+        "  // 0.89.5: Compact runtime catalog for 14 Workshops (106 basic items + 14 direct Favor actives, rag1 vouchers) and 8 Smiths (78 recipes).",
         "  internal static class RecipeData",
         "  {",
         "    internal static string[] WorkshopNames = {",
@@ -781,8 +938,17 @@ def main():
         "    internal static string[] WorkshopBasicCsv = {",
         "      " + ", ".join(f'"{esc_cs(s)}"' for s in ws_basics),
         "    };",
+        "    internal static string[] WorkshopBasicVoucherCsv = {",
+        "      " + ", ".join(f'"{esc_cs(s)}"' for s in ws_basic_vouchers),
+        "    };",
+        "    internal static string[] WorkshopBasicGoldCsv = {",
+        "      " + ", ".join(f'"{esc_cs(s)}"' for s in ws_basic_golds),
+        "    };",
         "    internal static string[] WorkshopActiveId = {",
         "      " + ", ".join(f'"{esc_cs(s)}"' for s in ws_act_ids),
+        "    };",
+        "    internal static string[] WorkshopActiveVoucherId = {",
+        "      " + ", ".join(f'"{esc_cs(s)}"' for s in ws_act_vouchers),
         "    };",
         "    internal static int[] WorkshopActiveFavor = { " + ", ".join(str(x) for x in ws_act_fav) + " };",
         "    internal static int[] WorkshopActiveGold = { " + ", ".join(str(x) for x in ws_act_gold) + " };",

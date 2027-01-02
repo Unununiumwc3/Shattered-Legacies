@@ -7,16 +7,17 @@ using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Factions.Forsaken;
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 {
   // 0.89.5: OP-9 -- "Undercity Drain Purge" (Undercity Sewer Entrance + Plague Rat Infestation).
-  // - Places the exterior Undercity Sewer Entrance west of Capital City at (6336, 8544) linked to Undercity's
-  //   north-west iron gate DZv1 (-12846, -28366) per DESIGN.md 19.4, usable by Brann BEFORE Forsaken cultivate Undercity.
+  // - Places the exterior Undercity Sewer Entrance directly at the stock DOsv Sewer Vent west of Capital City
+  //   (6080, 8480, right in front of DOsv at 5984, 8480) linked to Undercity's north-west iron gate DZv1
+  //   (-12846, -28366) per DESIGN.md 19.4, visible in all games and usable by Brann BEFORE Forsaken cultivate Undercity.
   // - Surface sewer exit leaks Plague Rats (nZ53, AZ7p Pestilence) into Tirisfal; inside dormant Undercity sit
   //   4 hidden Plague Rat Nests (nZ52) that periodically spawn rats until Brann finds and burns them out.
   // - Reward: Apothecary Antitoxin (+40% Poison/Magic resistance & heal for client's heroes for 5 min + 100g)
   //   & Brann Field Flask refill + Sewer Antitoxin Boon (50% Poison DR).
   internal static class RatInfestationContract
   {
-    internal const float SewerOuterX = 6336f;
-    internal const float SewerOuterY = 8544f;
+    internal const float SewerOuterX = 6080f;
+    internal const float SewerOuterY = 8480f;
     internal const float SewerInnerX = -12846f;
     internal const float SewerInnerY = -28366f;
     internal const float SewerInnerArriveX = -12640f;
@@ -52,11 +53,12 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
 
       AdventurerConfig.EnsureIds();
       var passive = Player(PLAYER_NEUTRAL_PASSIVE);
-      _outerGate = CreateUnit(passive, AdventurerConfig.VaultRuneId, SewerOuterX, SewerOuterY, 270f);
+      _outerGate = CreateUnit(passive, DungeonObjects.UndercityGate, SewerOuterX, SewerOuterY, 0f);
       if (_outerGate != null)
       {
         SetUnitInvulnerable(_outerGate, true);
-        BlzSetUnitName(_outerGate, "Undercity Sewer Grate");
+        SetUnitScale(_outerGate, 0.85f, 0.85f, 0.85f);
+        BlzSetUnitName(_outerGate, "Undercity Sewer Entrance");
       }
 
       _innerGate = CreateUnit(passive, DungeonObjects.UndercityGate, SewerInnerX, SewerInnerY, 270f);
@@ -92,7 +94,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       EnsureRatDeathHook();
       _active = c;
       _nextWaveAt = AdventurerState.Clock + 2f;
-      c.Step("Go to the Undercity Sewer Grate west of Capital City (6336, 8544) and purge 4 Rat Nests inside");
+      c.Step("Go to the Undercity Sewer Entrance west of Capital City (6080, 8480) and purge 4 Rat Nests inside");
     }
 
     internal static void Tick(ContractInstance c)
@@ -254,7 +256,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts
       var hy = GetUnitY(hero);
 
       // Allow Brann through the Sewer Grate while OP-9 is active (or while dormant after completing OP-9)
-      var canUse = _active != null && (ForsakenUndercity.Square == null || !ForsakenUndercity.Square.IsOpen);
+      // Brann can use the Sewer Entrance anytime BEFORE Forsaken cultivate Undercity (not just while OP-9 is active)
+      var canUse = ForsakenUndercity.Square == null || !ForsakenUndercity.Square.IsOpen;
       if (!_brannInside && canUse && AdventurerUtil.DistSq(hx, hy, SewerOuterX, SewerOuterY) <= 150f * 150f)
       {
         _portalCooldownUntil = AdventurerState.Clock + 2.5f;

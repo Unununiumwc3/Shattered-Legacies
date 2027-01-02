@@ -1,6 +1,7 @@
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Contracts;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons;
 using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Equipment;
+using WarcraftLegacies.Source.ShatteredLegacies.Adventurer.World;
 using WarcraftLegacies.Source.ShatteredLegacies.Dungeons;
 
 namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
@@ -11,6 +12,27 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer
   {
     internal static bool TryHandle(player p, string what, float x, float y)
     {
+      if (what == "shop")
+      {
+        if (!AdventurerState.Active || !AdventurerState.IsHuman || !AdventurerUtil.IsAlive(AdventurerState.Hero))
+        {
+          DisplayTimedTextToPlayer(p, 0, 0, 10, "|cffff6600-testkit shop:|r requires living human Brann.");
+          return true;
+        }
+
+        AdventurerUtil.AddGold(AdventurerState.Owner, 1000);
+        Favor.Set(AdventurerConfig.FavorCap);
+        SetUnitPosition(AdventurerState.Hero, AdventurerConfig.IronforgeX, AdventurerConfig.IronforgeY - 120f);
+        if (GetLocalPlayer() == AdventurerState.Owner)
+        {
+          PanCameraToTimed(AdventurerConfig.IronforgeX, AdventurerConfig.IronforgeY - 100f, 0.25f);
+        }
+
+        DisplayTimedTextToPlayer(p, 0, 0, 14,
+          "|cffffcc00-testkit shop:|r warped Brann to Ironforge Workshop + Smith with +1000g & +10 Favor. Buy any Workshop item (voucher -> real 3.0 item) or Smith Recipe!");
+        return true;
+      }
+
       if (what == "qline")
       {
         AdventurerConfig.EnsureIds();

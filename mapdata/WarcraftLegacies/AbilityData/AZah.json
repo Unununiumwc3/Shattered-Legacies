@@ -1,5 +1,5 @@
 {
-  "OldId": "ANcl",
+  "OldId": "ACds",
   "NewId": "AZah",
   "Unk": [
     0
@@ -12,6 +12,11 @@
     {
       "Id": "alev",
       "Value": 1
+    },
+    {
+      "Id": "arac",
+      "Type": 3,
+      "Value": "human"
     },
     {
       "Id": "anam",
@@ -42,64 +47,15 @@
       "Value": "D"
     },
     {
-      "Level": 1,
-      "Id": "Ncl1",
-      "Value": 0,
-      "Pointer": 1,
-      "Type": 2
-    },
-    {
-      "Level": 1,
-      "Id": "Ncl2",
-      "Value": 0,
-      "Pointer": 2
-    },
-    {
-      "Level": 1,
-      "Id": "Ncl3",
-      "Value": 1,
-      "Pointer": 3
-    },
-    {
-      "Level": 1,
-      "Id": "Ncl4",
-      "Value": 0.0,
-      "Pointer": 4,
-      "Type": 2
-    },
-    {
-      "Level": 1,
-      "Id": "Ncl5",
-      "Value": 0,
-      "Pointer": 5
-    },
-    {
-      "Level": 1,
-      "Id": "Ncl6",
-      "Value": "barkskin",
-      "Pointer": 6,
-      "Type": 3
-    },
-    {
       "Id": "acat",
-      "Type": 3,
-      "Value": ""
-    },
-    {
-      "Id": "atat",
-      "Type": 3,
-      "Value": ""
-    },
-    {
-      "Id": "aeat",
       "Type": 3,
       "Value": ""
     },
     {
       "Level": 1,
       "Id": "acdn",
-      "Value": 35,
-      "Type": 2
+      "Type": 2,
+      "Value": 35
     },
     {
       "Level": 1,
@@ -108,27 +64,27 @@
     },
     {
       "Level": 1,
-      "Id": "aran",
-      "Value": 0,
-      "Type": 2
+      "Id": "adur",
+      "Type": 2,
+      "Value": 8.0
     },
     {
       "Level": 1,
-      "Id": "aare",
-      "Value": 0,
-      "Type": 2
+      "Id": "ahdu",
+      "Type": 2,
+      "Value": 8.0
     },
     {
       "Level": 1,
       "Id": "atp1",
-      "Value": "Earthmeld [|cffffcc00D|r]",
-      "Type": 3
+      "Type": 3,
+      "Value": "Earthmeld [|cffffcc00D|r]"
     },
     {
       "Level": 1,
       "Id": "aub1",
-      "Value": "Archaedas sinks into living stone for 8 seconds, becoming invulnerable, walking through units at 70% speed, unable to attack or cast, and regenerating 30 hit points per second (240 HP total).",
-      "Type": 3
+      "Type": 3,
+      "Value": "Archaedas sinks into living stone for 8 seconds, becoming invulnerable, walking through units at 70% speed, and regenerating 30 hit points per second (240 HP total)."
     }
   ]
 }

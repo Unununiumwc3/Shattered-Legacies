@@ -8,6 +8,7 @@ using MacroTools.Factions;
 using MacroTools.Utils;
 using WarcraftLegacies.Source.Factions.TaurenTribes.Quests;
 using WarcraftLegacies.Source.Objectives;
+using WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core; // [SL] 0.89.5: EventSlot ("NPC Events")
 using WCSharp.Shared.Data;
 
 namespace WarcraftLegacies.Source.Factions.TaurenTribes.Mechanics;
@@ -656,6 +657,8 @@ public sealed class LongMarchCaravan
         guard.Dispose();
       }
     }
+
+    EventSlot.Release("Kodo Caravan"); // [SL] 0.89.5: free P22 ("NPC Events") for later scripted events
   }
 
   private void TryAmbush()

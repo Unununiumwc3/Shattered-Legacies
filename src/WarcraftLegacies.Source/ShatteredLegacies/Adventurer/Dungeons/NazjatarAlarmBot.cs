@@ -63,10 +63,21 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       AiApi.RegisterDebugCommand("-nagahome", () => AiApi.Safe("nagahome cmd", () =>
       {
         var p = GetTriggerPlayer();
+        if (!IsAwake && !LandingsActive)
+        {
+          DisplayTimedTextToPlayer(p, 0, 0, 12, "|cffff6600-nagahome:|r Nazjatar is not awake.");
+          return;
+        }
+
         var ok = GoHomeNow("Recalled by -nagahome.");
         DisplayTimedTextToPlayer(p, 0, 0, 12, ok
           ? "|cffffcc00-nagahome:|r Nazjatar returned home cleanly. Free pool slots: " + I2S(SlotPool.FreeSlotCount()) + "."
-          : "|cffff6600-nagahome:|r Nazjatar was not awake.");
+          : "|cffff6600-nagahome:|r Nazjatar withdrew, but SlotPool release failed (" + SlotPool.LastReleaseError + ").");
+      }));
+
+      AiApi.RegisterDebugCommand("-slotpool", () => AiApi.Safe("slotpool cmd", () =>
+      {
+        DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 15, "|cffffcc00-slotpool:|r " + SlotPool.DebugSummary());
       }));
     }
 
@@ -88,7 +99,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Adventurer.Dungeons
       // -nagawake tries the bot even while the switch is off: that is what the command is for
       if ((Features.NazjatarBot || forceDebug) && SlotPool.CanLease(reserveForForsaken: true))
       {
-        var slot = SlotPool.Lease(SlotPool.RoleNazjatar, reserveForForsaken: true);
+        var slot = SlotPool.Lease(SlotPool.RoleNazjatar, reserveForForsaken: true,
+          onPreempt: () => GoHomeNow("Preempted by priority faction split."));
         if (slot != null)
         {
           LeasedSlot = slot;

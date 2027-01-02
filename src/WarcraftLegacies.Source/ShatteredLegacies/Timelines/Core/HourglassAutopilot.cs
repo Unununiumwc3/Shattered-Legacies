@@ -129,7 +129,20 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
         return;
       }
 
-      RefreshLocalTooltips(change.Player, change.Flags);
+      var owner = change.Player;
+      var flags = change.Flags;
+      Defer("hourglass autopilot tips", () => RefreshLocalTooltips(owner, flags));
+    }
+
+    private static void Defer(string label, System.Action run)
+    {
+      var t = CreateTimer();
+      TimerStart(t, 0f, false, () =>
+      {
+        PauseTimer(t);
+        DestroyTimer(t);
+        AiApi.Safe(label, run);
+      });
     }
 
     private static void OnSpellEffect()
@@ -149,7 +162,8 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
       if (abil == HourglassData.AutopilotToggleAll)
       {
-        AiApi.ToggleAllAutopilot(owner);
+        AiApi.Checkpoint("autopilot toggle-all P" + I2S(GetPlayerId(owner)));
+        Defer("hourglass autopilot all", () => AiApi.ToggleAllAutopilot(owner));
         return;
       }
 
@@ -157,7 +171,9 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
       {
         if (abil == ToggleAbils[i])
         {
-          AiApi.ToggleAutopilotFlag(owner, ToggleBits[i]);
+          var bit = ToggleBits[i];
+          AiApi.Checkpoint("autopilot toggle bit=" + I2S(bit) + " P" + I2S(GetPlayerId(owner)));
+          Defer("hourglass autopilot flag", () => AiApi.ToggleAutopilotFlag(owner, bit));
           return;
         }
       }
@@ -189,7 +205,7 @@ namespace WarcraftLegacies.Source.ShatteredLegacies.Timelines.Core
 
       var allOn = flags == AiApi.AutoAll;
       BlzSetAbilityTooltip(HourglassData.AutopilotToggleAll,
-        "Autopilot: " + (allOn ? "Turn All OFF" : "Turn All ON") + " [|cffffcc00R|r]", 0);
+        "Autopilot: " + (allOn ? "Turn All OFF" : "Turn All ON") + " [|cffffcc00D|r]", 0);
       BlzSetAbilityExtendedTooltip(HourglassData.AutopilotToggleAll,
         (allOn
           ? "|cff44ff88All 5 fair autopilot systems are ON.|r Click to turn everything OFF and resume manual control."

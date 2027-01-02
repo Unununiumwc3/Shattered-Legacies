@@ -1,0 +1,74 @@
+{
+  "OldId": "LTrc",
+  "NewId": "BZ70",
+  "Unk": [
+    0
+  ],
+  "Modifications": [
+    {
+      "Id": "bnam",
+      "Type": 3,
+      "Value": "Tunnel Debris"
+    },
+    {
+      "Id": "bsuf",
+      "Type": 3,
+      "Value": "(Ahn'Qiraj Excavation)"
+    },
+    {
+      "Id": "bgse",
+      "Value": 0
+    },
+    {
+      "Id": "bgsc",
+      "Type": 1,
+      "Value": 0
+    },
+    {
+      "Id": "btar",
+      "Type": 3,
+      "Value": "decoration"
+    },
+    {
+      "Id": "bptx",
+      "Type": 3,
+      "Value": "PathTextures\\4x4SimpleSolid.tga"
+    },
+    {
+      "Id": "bhps",
+      "Type": 2,
+      "Value": 10000
+    },
+    {
+      "Id": "bfil",
+      "Type": 3,
+      "Value": "Doodads\\Terrain\\RockChunks\\RockChunks"
+    },
+    {
+      "Id": "bvar",
+      "Value": 3
+    },
+    {
+      "Id": "bmas",
+      "Type": 2,
+      "Value": 1.5
+    },
+    {
+      "Id": "bmis",
+      "Type": 2,
+      "Value": 0.85
+    },
+    {
+      "Id": "bvcr",
+      "Value": 150
+    },
+    {
+      "Id": "bvcg",
+      "Value": 130
+    },
+    {
+      "Id": "bvcb",
+      "Value": 105
+    }
+  ]
+}
